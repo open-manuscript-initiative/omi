@@ -1,0 +1,164 @@
+{
+  "profile": "urn:omi:profile:exchange-mapping-catalog:0.1.0",
+  "specVersion": "0.3.0",
+  "status": "unapproved",
+  "scope": "Proposed construct mappings, not tested adapter capability. All directions require independent extraction and format validation.",
+  "mappings": [
+    {
+      "id": "urn:omi:mapping:docx:review:0.1.0",
+      "version": "0.1.0",
+      "format": "docx",
+      "sourceStandard": "ECMA-376",
+      "directions": [
+        "import",
+        "export"
+      ],
+      "status": "unverified",
+      "constructs": {
+        "text": "w:p/w:r",
+        "hierarchy": "w:pStyle",
+        "notes": "w:footnoteReference",
+        "references": "w:hyperlink / field",
+        "assets": "w:drawing / relationship",
+        "language": "w:lang"
+      },
+      "fallback": "report-unknown-or-unsupported",
+      "exclusions": [
+        "pagination",
+        "revision-history",
+        "private-review-data",
+        "extension-restoration"
+      ]
+    },
+    {
+      "id": "urn:omi:mapping:odt:review:0.1.0",
+      "version": "0.1.0",
+      "format": "odt",
+      "sourceStandard": "ODF 1.3",
+      "directions": [
+        "import",
+        "export"
+      ],
+      "status": "unverified",
+      "constructs": {
+        "text": "text:p/text:span",
+        "hierarchy": "text:h",
+        "notes": "text:note",
+        "references": "text:bookmark-ref",
+        "assets": "draw:image / manifest",
+        "language": "fo:language / fo:country"
+      },
+      "fallback": "report-unknown-or-unsupported",
+      "exclusions": [
+        "pagination",
+        "revision-history",
+        "private-review-data",
+        "extension-restoration"
+      ]
+    },
+    {
+      "id": "urn:omi:mapping:jats:review:0.1.0",
+      "version": "0.1.0",
+      "format": "jats",
+      "sourceStandard": "JATS 1.4",
+      "directions": [
+        "import",
+        "export"
+      ],
+      "status": "unverified",
+      "constructs": {
+        "text": "p",
+        "hierarchy": "sec/title",
+        "notes": "xref ref-type=fn / fn",
+        "references": "xref / ref-list",
+        "assets": "graphic / xlink:href",
+        "language": "xml:lang"
+      },
+      "fallback": "report-unknown-or-unsupported",
+      "exclusions": [
+        "pagination",
+        "revision-history",
+        "private-review-data",
+        "extension-restoration"
+      ]
+    },
+    {
+      "id": "urn:omi:mapping:html:review:0.1.0",
+      "version": "0.1.0",
+      "format": "html",
+      "sourceStandard": "HTML Living Standard (unpinned)",
+      "directions": [
+        "import",
+        "export"
+      ],
+      "status": "unverified",
+      "constructs": {
+        "text": "p",
+        "hierarchy": "h1-h6 / section",
+        "notes": "role=doc-noteref / doc-footnote",
+        "references": "a[href]",
+        "assets": "img[src]",
+        "language": "lang"
+      },
+      "fallback": "report-unknown-or-unsupported",
+      "exclusions": [
+        "pagination",
+        "revision-history",
+        "private-review-data",
+        "extension-restoration"
+      ]
+    },
+    {
+      "id": "urn:omi:mapping:epub:review:0.1.0",
+      "version": "0.1.0",
+      "format": "epub",
+      "sourceStandard": "EPUB 3.3",
+      "directions": [
+        "import",
+        "export"
+      ],
+      "status": "unverified",
+      "constructs": {
+        "text": "XHTML p",
+        "hierarchy": "XHTML headings / section",
+        "notes": "epub:type=noteref / footnote",
+        "references": "XHTML a[href]",
+        "assets": "manifest + XHTML img",
+        "language": "xml:lang / lang"
+      },
+      "fallback": "report-unknown-or-unsupported",
+      "exclusions": [
+        "pagination",
+        "revision-history",
+        "private-review-data",
+        "extension-restoration"
+      ]
+    },
+    {
+      "id": "urn:omi:mapping:idml:review:0.1.0",
+      "version": "0.1.0",
+      "format": "idml",
+      "sourceStandard": "IDML (version unspecified)",
+      "directions": [
+        "import",
+        "export"
+      ],
+      "status": "unverified",
+      "constructs": {
+        "text": "ParagraphStyleRange / CharacterStyleRange",
+        "hierarchy": "ParagraphStyleRange / named styles",
+        "notes": "Footnote (when representable)",
+        "references": "Hyperlink / CrossReferenceSource",
+        "assets": "Link / Image",
+        "language": "AppliedLanguage"
+      },
+      "fallback": "report-unknown-or-unsupported",
+      "exclusions": [
+        "pagination",
+        "revision-history",
+        "private-review-data",
+        "extension-restoration"
+      ]
+    }
+  ]
+}
