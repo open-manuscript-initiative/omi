@@ -185,3 +185,7 @@ The snapshot pins the specification baseline and Studio main commit, and records
 ## Versioning model follow-up — 2026-11-29
 
 [OMI-SPEC-160 Draft 0.2.0](https://openmanuscript.org/docs/specifications/versioning-change-model/) adds ten requirements, a bounded graph schema and deterministic local validator with executable cases. Graph validity is not event replay, digest verification or independent conformance. The historical four-model baseline remains unchanged.
+
+## Validation model follow-up — 2026-11-29
+
+[OMI-SPEC-180 Draft 0.2.0](https://openmanuscript.org/docs/specifications/validation-model/) adds eight permanent requirements and a bounded report review profile, with independently supplied manifest, report/subject outcome separation and freshness checks. A four-model adapter covers the new Anchor, Annotation, Identity and Versioning review profiles only. The historical four-model baseline remains unchanged.
