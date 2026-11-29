@@ -169,3 +169,7 @@ The main Studio producer continues to declare its existing exact semantic specif
 ## Current source limits
 
 The snapshot pins the specification baseline and Studio main commit, and records PR #785 as open at review time. It does not claim that a successful PR was merged or deployed. Earlier matrix counts mixed dated baselines and newer changes; they should not be used as completion percentages. Re-run consistency checks and refresh evidence after merges or substantive model changes.
+
+## Anchor model follow-up — 2026-11-29
+
+[OMI-SPEC-110 Draft 0.2.0](https://openmanuscript.org/docs/specifications/anchor-model/) adds 12 permanent requirements and a separate executable review profile. It is outside the historical four-model 66-requirement baseline. No promotion or Studio coverage increase is claimed.

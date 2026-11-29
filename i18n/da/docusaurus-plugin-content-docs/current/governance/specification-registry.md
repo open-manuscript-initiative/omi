@@ -129,7 +129,7 @@ Udviklingen blev afsluttet, før specifikationen blev »Stable«. Identifikatore
 |---|---|---|---|---|---|
 | `OMI-SPEC-000` | Grundlæggende principper | Aktiv | Udkast | 0.1.0 | `docs/foundations/core-principles.md` |
 | `OMI-SPEC-100` | Dokumentmodel | Aktiv | Udkast | 0.1.0 | `docs/specifications/document-model.md` |
-| `OMI-SPEC-110` | Anchor-model | Aktiv | Udkast | 0.1.0 | `docs/specifications/anchor-model.md` |
+| `OMI-SPEC-110` | Anchor-model | Aktiv | Udkast | 0.2.0 | `docs/specifications/anchor-model.md` |
 | `OMI-SPEC-120` | Scholarly Object Model | Aktiv | Udkast | 0.1.0 | `docs/specifications/core/scholarly-object-model.md` |
 | `OMI-SPEC-130` | Annotationsmodel | Aktiv | Udkast | 0.2.0 | `docs/specifications/annotation-model.md` |
 | `OMI-SPEC-140` | Metadatamodel | Aktiv | Udkast | 0.1.0 | `docs/specifications/metadata-model.md` |

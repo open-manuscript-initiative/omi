@@ -5,6 +5,8 @@ sidebar_label: Anker-Modell
 sidebar_position: 12
 ---
 
+> Historical translation: Draft 0.1.0. [Current normative Draft 0.2.0](https://openmanuscript.org/docs/specifications/anchor-model/).
+
 # OMI-SPEC-110 – Anker-Modell
 
 ## Status

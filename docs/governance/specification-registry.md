@@ -129,7 +129,7 @@ Development ended before the specification became Stable. The identifier remains
 |---|---|---|---|---|---|
 | `OMI-SPEC-000` | Core Principles | Active | Draft | 0.2.0 | `docs/foundations/core-principles.md` |
 | `OMI-SPEC-100` | Document Model | Active | Draft | 0.2.0 | `docs/specifications/document-model.md` |
-| `OMI-SPEC-110` | Anchor Model | Active | Draft | 0.1.0 | `docs/specifications/anchor-model.md` |
+| `OMI-SPEC-110` | Anchor Model | Active | Draft | 0.2.0 | `docs/specifications/anchor-model.md` |
 | `OMI-SPEC-120` | Scholarly Object Model | Active | Draft | 0.3.0 | `docs/specifications/core/scholarly-object-model.md` |
 | `OMI-SPEC-130` | Annotation Model | Active | Draft | 0.2.0 | `docs/specifications/annotation-model.md` |
 | `OMI-SPEC-140` | Metadata Model | Active | Draft | 0.2.0 | `docs/specifications/metadata-model.md` |
