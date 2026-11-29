@@ -197,3 +197,7 @@ The snapshot pins the specification baseline and Studio main commit, and records
 ## Collaboration model follow-up — 2026-11-29
 
 [OMI-SPEC-190 Draft 0.2.0](https://openmanuscript.org/docs/specifications/collaboration-permission-model/) adds ten permanent requirements and a bounded authorization-decision schema and local evaluator. The historical evidence remains unchanged. The review evaluator is not a live enforcement service; authentication, revocation races, confidential projections and multi-node behavior need separate evidence.
+
+## Review model follow-up — 2026-11-29
+
+[OMI-SPEC-200 Draft 0.2.0](https://openmanuscript.org/docs/specifications/review-model/) adds 20 permanent requirements, a bounded schema and workflow validator, and a minimal author-facing structural index. Historical evidence remains unchanged; no full anonymity or Studio conformance claim is made.
