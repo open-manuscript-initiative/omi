@@ -19,17 +19,17 @@ keywords:
 |---|---|
 | Identifier | `OMI-SPEC-170` |
 | Title | Translation Model |
-| Version | `0.1.0` |
+| Version | `0.2.0` |
 | Status | Draft |
 | Document type | Normative (draft requirements); examples and implementation notes are informative |
 | Normative language | English |
 | Editors | OMI maintainers |
-| Last updated | 2026-10-31 |
-| Replaces | None |
+| Last updated | 2026-11-29 |
+| Replaces | 0.1.0 Draft |
 | Replaced by | None |
 | Depends on | `OMI-SPEC-100`, `OMI-SPEC-110`, `OMI-SPEC-120`, `OMI-SPEC-140`, `OMI-SPEC-150`, `OMI-SPEC-160` |
 | Used by | Publishing, review, validation, import/export and future conformance profiles |
-| Schemas | No canonical OMI-SPEC-170 schema published |
+| Schemas | [Bounded translation snapshot review schema](https://openmanuscript.org/schemas/omi-translation-snapshot-0.1.schema.json); no Stable canonical schema |
 | Profiles | [Studio experimental translation profile](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/main/docs/omi-spec-170-translation-model.md) (non-normative, `studio-translation-0.1`) |
 | Implementation status | [OMI Implementation Status Matrix](https://openmanuscript.org/docs/governance/implementation-status-matrix/) |
 | Issue tracker | [OMI specification issues](https://github.com/open-manuscript-initiative/omi/issues) |
@@ -40,7 +40,7 @@ OMI-SPEC-170 defines a provider-independent semantic relationship between a sour
 
 The model supports multiple translations, individual alignment records, version-aware detection of changed or missing sources, non-destructive resynchronization, translation provenance and portable preservation of review evidence. The source manuscript remains freely editable even when translations become outdated. It does not require any particular editor, translation service or user-interface language.
 
-This Draft sets the interoperable semantic direction; a canonical wire schema, complete fixture suite and independent conformance tests have **not** yet been published. The existing Studio implementation is a useful experimental profile, **not** a certification of OMI-SPEC-170@0.1.0 conformance.
+This Draft sets the interoperable semantic direction; a canonical wire schema, complete fixture suite and independent conformance tests have **not** yet been published. The existing Studio implementation is a useful experimental profile, **not** a certification of OMI-SPEC-170@0.2.0 conformance.
 
 ## 2. Status of this document
 
@@ -223,6 +223,44 @@ Processors distinguish syntax, semantic, referential, integrity and release-read
 
 No OMI-SPEC-170 canonical JSON Schema or independent conformance corpus is currently accepted. Studio's local validator and test suite are implementation evidence only.
 
+### 10.1 Additional normative requirements
+
+**REQ-TRN-073:** A translation review MUST bind the source scope and baseline, the exact target state and the equivalence decision; modifying any of these MUST NOT silently retain a current review.
+
+**REQ-TRN-074:** A source fingerprint used for freshness MUST declare its projection, encoding and digest method. Identical text in another source unit MUST NOT substitute for the declared unit identity.
+
+**REQ-TRN-075:** A review profile MUST distinguish stale, missing and unassessable evidence from malformed data, and MUST preserve existing target work when reporting those conditions.
+
+**REQ-TRN-076:** Coverage MUST be assessed against the independently selected source inventory and publication policy, not merely the alignments already present in a variant.
+
+**REQ-TRN-077:** A processor MUST distinguish required metadata translation from required full-content translation when a publication profile makes that distinction. It MUST NOT infer either policy solely from the interface locale or available target text.
+
+**REQ-TRN-078:** Multiple target-language variants MUST retain separate review and readiness results. A current reviewed variant MUST NOT cause another variant to be considered reviewed.
+
+**REQ-TRN-079:** A review assertion MUST identify the responsible agent and review context. A recorded human-review claim MUST NOT be equated with verified identity, competence or authorization.
+
+**REQ-TRN-080:** A validation or readiness assessment MUST be bounded and non-mutating. Resource exhaustion or absent trusted coverage evidence MUST NOT yield a complete-reviewed assertion.
+
+**REQ-TRN-081:** A target-language assignment or contributor language preference MUST NOT by itself authorize access to a manuscript, external disclosure, or publication.
+
+**REQ-TRN-082:** A late machine-generated response MUST be bound to the intended variant, source baseline and target edit context; a mismatch MUST NOT silently overwrite current work.
+
+### 10.2 Bounded translation snapshot review profile
+
+The unapproved profile `urn:omi:profile:translation-snapshot-review:0.1.0` is a closed plain-text review projection, not the OMI-SPEC-320 format, Studio's extension, or a full translation interchange contract. The [JSON Schema](https://openmanuscript.org/schemas/omi-translation-snapshot-0.1.schema.json) and [local Node.js reference module](https://openmanuscript.org/tools/translation-snapshot-review-0.1.mjs) examine source and target text without contacting external services.
+
+The envelope declares a source manuscript, current revision, language, a source inventory of identified title, abstract, keywords and body units, and separately identified target variants. The profile supports one-to-one whole-unit alignments only. Keyword groups are a supplied text projection rather than a normalized keyword array. Language tags in this bounded subset use canonical ASCII casing: a two- or three-letter lowercase primary subtag, optional title-case script, optional uppercase two-letter or three-digit region. This is a lexical subset of BCP 47; registry validity, deprecated aliases, grandfathered tags, extensions and equivalence beyond exact tag equality are not assessed. Producers must supply supported, well-formed BCP 47 tags. Unsupported language semantics require a different profile, not silent coercion.
+
+The independently supplied local policy selects metadata-only or full-text scope and declares whether the current inventory is complete. This journal-style policy requires exactly one title, abstract and keywords projection (all nonblank) and, for full text, at least one nonblank body unit; it is not a universal OMI publication requirement. All body units in the supplied inventory are required in full-text mode. Incomplete inventory or missing policy yields indeterminate readiness. The caller is responsible for deriving the inventory from the actual manuscript and verifying that the policy matches the publication. The snapshot cannot attest to its own coverage.
+
+An active alignment has a stable ID, source unit ID, baseline revision and SHA-256 digest, target text, origin (human or machine), equivalence decision and optional review assertion. The digest method in this profile is SHA-256 of exact UTF-8 text, with no normalization, newline rewriting or markup interpretation. The module calculates current source and target digests from supplied text. A changed revision with an identical same-ID source text is current for this limited text projection; a changed digest is stale; an absent unit is missing. This does not prove unchanged scholarly structure or semantics. Archived records are retained, but do not satisfy coverage. Active alignments cannot duplicate the same source unit within a variant.
+
+A review binds source revision and digest, target digest, equivalence, reviewer agent assertion and time. A review may remain recorded after editing, but only matching evidence is current. The evaluator distinguishes unreviewed, stale and current review evidence. It does not authenticate the reviewer, prove linguistic quality or authorize publication. A variant is ready-within-scope only if all required units have current active alignments, nonblank target text, assessed equivalence and current review. Missing/stale evidence and unreviewed text are readiness findings rather than necessarily malformed snapshot data. The source and target data are never mutated. A structural/semantic integrity failure makes readiness unavailable; a valid-within-scope graph can still be unready.
+
+Callers MUST enforce a 2 MiB UTF-8 input limit and schema validation before invoking the module. Bounds are 256 source units, 16 variants, 256 alignments per variant and 16384 UTF-16 units per text projection, with identifier strings limited by the schema. Unicode scalar validity is checked before hashing. Diagnostics use structural paths and codes only; the module does not output source or target text, actor IDs, hashes or credentials. No public projection is provided.
+
+Many-to-many alignment, structured/rich text, mixed-language source scopes, external provider requests and response adoption, assignment authorization, complete identity/revision verification, event history, migration, publication export and independent conformance remain outside the executable profile. Unknown data must be preserved or explicitly reported unsupported. The existing four-model OMI-SPEC-180 manifest is unchanged; adding this check to a composite manifest requires a new manifest version.
+
 ## 11. Extensibility
 
 Implementations MAY store translation relationships in namespaced OMI extensions until a canonical serialization is adopted. Namespaces MUST avoid collisions with existing fields; processors MUST NOT reinterpret unknown extension members as normative OMI-SPEC-170 semantics.
@@ -325,6 +363,7 @@ These tests validate the local implementation profile, **not** the canonical OMI
 
 | Version | Date | Change |
 |---|---|---|
+| 0.2.0 | 2026-11-29 | Added ten normative requirements, bounded translation snapshot schema, source/target freshness and readiness evaluator, and executable cases; Draft retained. |
 | 0.1.0 | 2026-10-31 | Initial canonical Draft derived from and critically separated from Studio's experimental translation profile. |
 
 ## 23. Acknowledgements

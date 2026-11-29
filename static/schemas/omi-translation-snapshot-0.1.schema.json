@@ -1,0 +1,206 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openmanuscript.org/schemas/omi-translation-snapshot-0.1.schema.json",
+  "title": "OMI Translation Snapshot Review",
+  "type": "object",
+  "properties": {
+    "profile": {
+      "const": "urn:omi:profile:translation-snapshot-review:0.1.0"
+    },
+    "sourceManuscriptId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256,
+      "pattern": "\\S"
+    },
+    "sourceRevisionId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256,
+      "pattern": "\\S"
+    },
+    "sourceLanguage": {
+      "type": "string",
+      "pattern": "^[a-z]{2,3}(?:-[A-Z][a-z]{3})?(?:-[A-Z]{2}|-[0-9]{3})?$"
+    },
+    "sourceUnits": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": "\\S"
+          },
+          "kind": {
+            "enum": [
+              "title",
+              "abstract",
+              "keywords",
+              "body"
+            ]
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 16384
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "text"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 256,
+      "minItems": 0
+    },
+    "variants": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": "\\S"
+          },
+          "targetLanguage": {
+            "type": "string",
+            "pattern": "^[a-z]{2,3}(?:-[A-Z][a-z]{3})?(?:-[A-Z]{2}|-[0-9]{3})?$"
+          },
+          "alignments": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256,
+                  "pattern": "\\S"
+                },
+                "sourceUnitId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256,
+                  "pattern": "\\S"
+                },
+                "baselineRevisionId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256,
+                  "pattern": "\\S"
+                },
+                "baselineDigest": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "targetText": {
+                  "type": "string",
+                  "maxLength": 16384
+                },
+                "origin": {
+                  "enum": [
+                    "human",
+                    "machine"
+                  ]
+                },
+                "equivalence": {
+                  "enum": [
+                    "unassessed",
+                    "equivalent",
+                    "adapted"
+                  ]
+                },
+                "state": {
+                  "enum": [
+                    "active",
+                    "archived"
+                  ]
+                },
+                "review": {
+                  "type": "object",
+                  "properties": {
+                    "sourceRevisionId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 256,
+                      "pattern": "\\S"
+                    },
+                    "sourceDigest": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{64}$"
+                    },
+                    "targetDigest": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{64}$"
+                    },
+                    "equivalence": {
+                      "enum": [
+                        "equivalent",
+                        "adapted"
+                      ]
+                    },
+                    "reviewerAgentId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 256,
+                      "pattern": "\\S"
+                    },
+                    "reviewedAt": {
+                      "type": "string",
+                      "format": "date-time"
+                    }
+                  },
+                  "required": [
+                    "sourceRevisionId",
+                    "sourceDigest",
+                    "targetDigest",
+                    "equivalence",
+                    "reviewerAgentId",
+                    "reviewedAt"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "id",
+                "sourceUnitId",
+                "baselineRevisionId",
+                "baselineDigest",
+                "targetText",
+                "origin",
+                "equivalence",
+                "state"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 256,
+            "minItems": 0
+          }
+        },
+        "required": [
+          "id",
+          "targetLanguage",
+          "alignments"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 16,
+      "minItems": 1
+    }
+  },
+  "required": [
+    "profile",
+    "sourceManuscriptId",
+    "sourceRevisionId",
+    "sourceLanguage",
+    "sourceUnits",
+    "variants"
+  ],
+  "additionalProperties": false
+}

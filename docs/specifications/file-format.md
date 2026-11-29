@@ -811,7 +811,7 @@ The [conformance profile](./file-format-conformance.md) defines the runner's par
 - [JSON Schema Validation, Draft 2020-12](https://json-schema.org/draft/2020-12/json-schema-validation)
 - [OMI Specification Registry](../governance/specification-registry.md)
 - [OMI Versioning Policy](../governance/versioning-policy.md)
-- [OMI-SPEC-160 — Versioning and Change Model](./versioning-change-model.md)
+- [OMI-SPEC-160 — Versioning and Change Model](https://openmanuscript.org/docs/specifications/versioning-change-model/)
 - [OMI-SPEC-180 — Validation Model (Draft)](https://openmanuscript.org/docs/specifications/validation-model/)
 - [OMI-SPEC-330 — Container Architecture](./container-architecture.md)
 

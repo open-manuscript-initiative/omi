@@ -189,3 +189,7 @@ The snapshot pins the specification baseline and Studio main commit, and records
 ## Validation model follow-up — 2026-11-29
 
 [OMI-SPEC-180 Draft 0.2.0](https://openmanuscript.org/docs/specifications/validation-model/) adds eight permanent requirements and a bounded report review profile, with independently supplied manifest, report/subject outcome separation and freshness checks. A four-model adapter covers the new Anchor, Annotation, Identity and Versioning review profiles only. The historical four-model baseline remains unchanged.
+
+## Translation model follow-up — 2026-11-29
+
+[OMI-SPEC-170 Draft 0.2.0](https://openmanuscript.org/docs/specifications/translation-model/) adds ten permanent requirements and a bounded plain-text review profile with exact SHA-256 source/target checks, review binding and per-variant readiness. The journal-style coverage policy is explicitly supplied by the caller; it does not define a universal OMI policy. Historical evidence remains unchanged.
