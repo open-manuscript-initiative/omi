@@ -4,6 +4,8 @@ title: Alapmodellek készültsége
 sidebar_label: Alapmodellek készültsége
 ---
 
+import EvidenceLink from '@site/src/components/EvidenceLink';
+
 # Alapmodellek készültsége és stabilizálási sorrendje
 
 2026. november 11-i bizonyítékfrissítés. A 24 modell forrásleltárának alapja továbbra is 2026. október 31. Tájékoztató összefoglaló; minden modell Draft marad. A Stúdió a 0.3.0-s fájlformátumot használja.
@@ -26,7 +28,7 @@ Elkészült a négy alapmodell új tervezete, 66 számozott követelmény, egy r
 
 A bekezdések szétválasztásánál és összevonásánál feltárt hiányt javítja az explicit forrás–eredmény blokkazonosító-megfeleltetés, amely megmarad a hordozható előzményekben. A teljes Stúdió-tesztfutás 1035 ellenőrzése sikeres, hiba és kihagyás nélkül. A fordítási szolgáltatás válasza szintetikus, a Yjs-próba memóriában fut, az akadálymentességi megfigyelések kiválasztott kimenetekre korlátozódnak. A valódi szolgáltatási és képernyőolvasós elfogadás továbbra is külön feladat.
 
-[Rögzített Stúdió-jelentés](/evidence/studio-remaining-2026-11-11.json) · [Aktuális közös bizonyítékleltár](/evidence/core-remaining-2026-11-11.json) · [Stúdió PR #900](https://github.com/open-manuscript-initiative/open-manuscript-studio/pull/900)
+<EvidenceLink file="studio-remaining-2026-11-11.json">Rögzített Stúdió-jelentés</EvidenceLink> · <EvidenceLink file="core-remaining-2026-11-11.json">Aktuális közös bizonyítékleltár</EvidenceLink> · [Stúdió PR #900](https://github.com/open-manuscript-initiative/open-manuscript-studio/pull/900)
 
 Hátravan a teljes követelménylefedettség, a nyilvános szakmai felülvizsgálat, a független együttműködési bizonyíték, a migrációs döntések és a dokumentált jóváhagyás. A közösen használt ellenőrzőkód nem számít független megvalósításnak.
 

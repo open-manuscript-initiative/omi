@@ -4,6 +4,8 @@ title: Core Snapshot Review Profile
 sidebar_label: Core Snapshot Review
 ---
 
+import EvidenceLink from '@site/src/components/EvidenceLink';
+
 # Core Snapshot Review Profile
 
 Version **0.1.0**, status **Draft, unapproved review profile**. This is a bounded projection of the existing OMI-SPEC-320@0.3.0 current manuscript state. It is not a new `.omi` format and is not a complete manuscript schema.
@@ -19,17 +21,17 @@ The initial corpus had **22 fixtures** mapped to **20 partially evidenced requir
 - [Structural projection schema](/schemas/omi-core-snapshot-0.1.schema.json), JSON Schema Draft 2020-12, additional properties preserved.
 - [Pure validator module](/tools/core-snapshot-validator-0.1.mjs), exported `validateCoreSnapshot(value, options)`.
 - [Versioned fixture and requirement manifest](/examples/omi-core/0.1.0/manifest.json), containing fixture SHA-256 digests, expected outcomes, exact diagnostic sets, a digest-bound behavioral module and partial requirement mappings.
-- [Readiness inventory](/evidence/readiness-2026-10-31.json), preserving the original source/code baselines and outstanding gates.
-- [2026-11-04 validation evidence supplement](/evidence/core-validation-2026-11-04.json), with current coverage, exact manifest/validator digests and remaining exclusions.
-- [Combined evidence index](/evidence/core-identity-reference-2026-11-04.json) and [archived Studio identity/reference run](/evidence/studio-identity-reference-2026-11-04.json), keeping editor/serializer observations separate from this validator's runtime scope.
-- [Third-bundle combined index](/evidence/core-export-privacy-2026-11-04.json) and [archived Studio export/privacy run](/evidence/studio-export-privacy-2026-11-04.json), adding partial source-preservation, credential and public audience-filtering observations.
-- [Fourth-bundle combined index](/evidence/core-metadata-2026-11-04.json) and [archived Studio metadata run](/evidence/studio-metadata-2026-11-04.json), adding partial assertion-state, provenance, visibility and metadata-audit observations.
-- [Fifth-bundle combined index](/evidence/core-localized-conversion-2026-11-04.json) and [archived localized conversion run](/evidence/studio-localized-conversion-2026-11-04.json), adding partial locale-preservation and declared DOCX/ODT metadata conversion-loss observations.
-- [Sixth-bundle combined index](/evidence/core-extensions-2026-11-05.json) and [archived extension run](/evidence/studio-extensions-2026-11-05.json), adding partial opaque namespace/vocabulary preservation, known-profile gates and office extension-omission observations.
-- [Seventh-bundle combined index](/evidence/core-local-authoring-2026-11-05.json) and [archived local authoring run](/evidence/studio-local-authoring-2026-11-05.json), adding partial local model/source editability observations without claiming complete offline app readiness.
+- <EvidenceLink file="readiness-2026-10-31.json">Readiness inventory</EvidenceLink>, preserving the original source/code baselines and outstanding gates.
+- <EvidenceLink file="core-validation-2026-11-04.json">2026-11-04 validation evidence supplement</EvidenceLink>, with current coverage, exact manifest/validator digests and remaining exclusions.
+- <EvidenceLink file="core-identity-reference-2026-11-04.json">Combined evidence index</EvidenceLink> and <EvidenceLink file="studio-identity-reference-2026-11-04.json">archived Studio identity/reference run</EvidenceLink>, keeping editor/serializer observations separate from this validator's runtime scope.
+- <EvidenceLink file="core-export-privacy-2026-11-04.json">Third-bundle combined index</EvidenceLink> and <EvidenceLink file="studio-export-privacy-2026-11-04.json">archived Studio export/privacy run</EvidenceLink>, adding partial source-preservation, credential and public audience-filtering observations.
+- <EvidenceLink file="core-metadata-2026-11-04.json">Fourth-bundle combined index</EvidenceLink> and <EvidenceLink file="studio-metadata-2026-11-04.json">archived Studio metadata run</EvidenceLink>, adding partial assertion-state, provenance, visibility and metadata-audit observations.
+- <EvidenceLink file="core-localized-conversion-2026-11-04.json">Fifth-bundle combined index</EvidenceLink> and <EvidenceLink file="studio-localized-conversion-2026-11-04.json">archived localized conversion run</EvidenceLink>, adding partial locale-preservation and declared DOCX/ODT metadata conversion-loss observations.
+- <EvidenceLink file="core-extensions-2026-11-05.json">Sixth-bundle combined index</EvidenceLink> and <EvidenceLink file="studio-extensions-2026-11-05.json">archived extension run</EvidenceLink>, adding partial opaque namespace/vocabulary preservation, known-profile gates and office extension-omission observations.
+- <EvidenceLink file="core-local-authoring-2026-11-05.json">Seventh-bundle combined index</EvidenceLink> and <EvidenceLink file="studio-local-authoring-2026-11-05.json">archived local authoring run</EvidenceLink>, adding partial local model/source editability observations without claiming complete offline app readiness.
 
-- [Eighth-bundle combined index](/evidence/core-authority-2026-11-05.json) and [archived authority-boundary run](/evidence/studio-authority-2026-11-05.json), adding partial identity/rights versus service-permission observations using real server source modules and an explicitly disclosed persistence test double.
-- [Current combined index](/evidence/core-relationships-2026-11-05.json) and [archived relationship/fallback run](/evidence/studio-relationships-2026-11-05.json), adding partial machine-interpretable role/target and explicit non-equivalent export observations.
+- <EvidenceLink file="core-authority-2026-11-05.json">Eighth-bundle combined index</EvidenceLink> and <EvidenceLink file="studio-authority-2026-11-05.json">archived authority-boundary run</EvidenceLink>, adding partial identity/rights versus service-permission observations using real server source modules and an explicitly disclosed persistence test double.
+- <EvidenceLink file="core-relationships-2026-11-05.json">Current combined index</EvidenceLink> and <EvidenceLink file="studio-relationships-2026-11-05.json">archived relationship/fallback run</EvidenceLink>, adding partial machine-interpretable role/target and explicit non-equivalent export observations.
 
 ## Validation behavior evidence — 2026-11-04
 
