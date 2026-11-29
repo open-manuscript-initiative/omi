@@ -362,6 +362,7 @@ The following root members are defined for interoperable exchange. Their detaile
   "locale": "en",
   "title": "A portable manuscript",
   "sections": [],
+  "sourceAttributions": [],
   "createdAt": "2026-09-05T08:00:00Z",
   "updatedAt": "2026-09-05T08:00:00Z"
 }
@@ -696,6 +697,16 @@ A migrator for the Open Manuscript Studio precursor representation should:
 10. emit a migration record.
 
 **REQ-FMT-059:** Changing only `schema` or `omi.version` does not constitute migration and MUST NOT be represented as successful conversion.
+
+
+### 17.4 Bounded 0.2.0 to 0.3.0 migration-candidate review
+
+The published 0.2 and 0.3 schemas and the approved 0.3.0-draft.1 fixture manifest remain unchanged. A local reference tool, `scripts/file-format-migration-review.mjs`, now exercises the existing requirements REQ-FMT-002, 004, 026–028, 041, 043, 045–046 and 054–059 without changing the wire version. It selects only the exact locally pinned 0.2.0 or 0.3.0 schema and quarantines unsupported versions/profiles. A recoverable UTF-8 BOM is reported; migration of BOM-bearing input requires separate recovery.
+
+The bounded route accepts only valid 0.2.0 byte input with no root sourceAttributions member and no block-level visual member (newly defined in the 0.3 schema). The caller independently confirms that no legacy source attribution conversion is needed. The candidate changes exactly the schema URI, format-version value and adds the known-empty sourceAttributions array. All other original JSON tokens, unknown values, Unicode scalar sequences, ordering, numeric spellings, model versions and revision data are preserved by token-range replacement rather than JSON reserialization. Both source and candidate are checked with local schemas and the bounded reference semantic checks. The migration record identifies exact source/target SHA-256 byte digests, deterministic steps, supplied time, warnings and local validation results. It explicitly does not assert losslessness or full semantic equivalence. It does not replace or save the input; a real migrator must durably preserve the original and establish compatibility, privacy, extension interpretation and semantic evidence before exposing the candidate as migrated. Unknown 0.2 fields that acquire 0.3 semantics require explicit conversion review.
+
+The reference tool does not migrate 0.1, downgrade 0.3, execute model-specific transformations, resolve extension semantics or claim independent interoperability. Its 2 MiB input limit is narrower than a production consumer's possible limit. The existing 72 requirement identifiers and schema version remain unchanged pending reviewed evidence and a new version decision.
+
 
 ## 18. Container integration
 

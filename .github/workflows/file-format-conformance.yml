@@ -14,6 +14,9 @@ on:
       - 'scripts/parse-unique-json.mjs'
       - 'scripts/validate-file-format-requirement-coverage.mjs'
       - 'tests/file-format-conformance.test.mjs'
+      - 'tests/file-format-migration-review.test.mjs'
+      - 'scripts/file-format-migration-review.mjs'
+      - 'static/schemas/omi-manuscript-0.2.schema.json'
       - 'static/examples/omi-spec-320/**'
       - 'static/schemas/omi-manuscript-0.3.schema.json'
   push:
@@ -31,6 +34,9 @@ on:
       - 'scripts/parse-unique-json.mjs'
       - 'scripts/validate-file-format-requirement-coverage.mjs'
       - 'tests/file-format-conformance.test.mjs'
+      - 'tests/file-format-migration-review.test.mjs'
+      - 'scripts/file-format-migration-review.mjs'
+      - 'static/schemas/omi-manuscript-0.2.schema.json'
       - 'static/examples/omi-spec-320/**'
       - 'static/schemas/omi-manuscript-0.3.schema.json'
   workflow_dispatch:
