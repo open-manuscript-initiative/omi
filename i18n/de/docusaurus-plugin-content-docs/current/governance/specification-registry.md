@@ -154,7 +154,7 @@ Die Entwicklung wurde beendet, bevor die Spezifikation den Status „Stable“ e
 
 | Kennung | Offizieller Titel | Zuweisung | Lebenszyklus | Version | Kanonischer Pfad |
 |---|---|---|---|---|---|
-| `OMI-SPEC-300` | Plugin-Architektur | Aktiv | Entwurf | 0.1.0 | `docs/specifications/plugin-architecture.md` |
+| `OMI-SPEC-300` | Plugin-Architektur | Aktiv | Entwurf | 0.2.0 | `docs/specifications/plugin-architecture.md` |
 | `OMI-SPEC-310` | Plattform API | Aktiv | Entwurf | 0.1.0 | `docs/specifications/api.md` |
 | `OMI-SPEC-320` | Dateiformat | Aktiv | Entwurf | 0.2.0 | `docs/specifications/file-format.md` |
 | `OMI-SPEC-330` | Container-Architektur | Aktiv | Entwurf | 0.1.0 | `docs/specifications/container-architecture.md` |

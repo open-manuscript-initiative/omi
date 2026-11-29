@@ -5,6 +5,8 @@ sidebar_label: Architektura pluginů
 sidebar_position: 17
 ---
 
+> Historical translation: Draft 0.1.0. [Current normative Draft 0.2.0](https://openmanuscript.org/docs/specifications/plugin-architecture/).
+
 # OMI-SPEC-300 — Architektura pluginů
 
 ## Stav

@@ -1,0 +1,212 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openmanuscript.org/schemas/omi-plugin-activation-0.1.schema.json",
+  "title": "OMI Plugin Activation Review",
+  "type": "object",
+  "properties": {
+    "profile": {
+      "const": "urn:omi:profile:plugin-activation-review:0.1.0"
+    },
+    "host": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "\\S"
+        },
+        "coreVersion": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "\\S"
+        },
+        "apiVersion": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "id",
+        "coreVersion",
+        "apiVersion"
+      ],
+      "additionalProperties": false
+    },
+    "plugins": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 256,
+            "pattern": "^[a-z][a-z0-9-]*(?:\\.[a-z][a-z0-9-]*){2,}$"
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": "\\S"
+          },
+          "packageDigest": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "coreVersions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256,
+              "pattern": "\\S"
+            },
+            "maxItems": 32,
+            "minItems": 1
+          },
+          "apiVersions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256,
+              "pattern": "\\S"
+            },
+            "maxItems": 32,
+            "minItems": 1
+          },
+          "dependencies": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "maxLength": 256,
+                  "pattern": "^[a-z][a-z0-9-]*(?:\\.[a-z][a-z0-9-]*){2,}$"
+                },
+                "version": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256,
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "id",
+                "version"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 32,
+            "minItems": 0
+          },
+          "extensions": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "scholarly-object",
+                "metadata",
+                "annotation",
+                "citation",
+                "review",
+                "renderer",
+                "import",
+                "export",
+                "validator",
+                "integration",
+                "workflow",
+                "ui",
+                "event-subscriber"
+              ]
+            },
+            "maxItems": 32,
+            "minItems": 0
+          },
+          "permissions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "action": {
+                  "enum": [
+                    "manuscript-read",
+                    "manuscript-write",
+                    "export",
+                    "network",
+                    "storage-read",
+                    "storage-write",
+                    "event-subscribe",
+                    "ui-register",
+                    "credential-use"
+                  ]
+                },
+                "scopeId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256,
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+                }
+              },
+              "required": [
+                "action",
+                "scopeId"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 32,
+            "minItems": 0
+          },
+          "isolation": {
+            "enum": [
+              "isolated-process",
+              "sandboxed-worker",
+              "host-managed"
+            ]
+          },
+          "state": {
+            "enum": [
+              "installed",
+              "registered",
+              "initialized",
+              "active",
+              "inactive",
+              "failed",
+              "removed"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "packageDigest",
+          "coreVersions",
+          "apiVersions",
+          "dependencies",
+          "extensions",
+          "permissions",
+          "isolation",
+          "state"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 128,
+      "minItems": 1
+    },
+    "requestedPluginId": {
+      "type": "string",
+      "maxLength": 256,
+      "pattern": "^[a-z][a-z0-9-]*(?:\\.[a-z][a-z0-9-]*){2,}$"
+    }
+  },
+  "required": [
+    "profile",
+    "host",
+    "plugins",
+    "requestedPluginId"
+  ],
+  "additionalProperties": false
+}

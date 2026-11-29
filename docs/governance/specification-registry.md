@@ -155,7 +155,7 @@ Development ended before the specification became Stable. The identifier remains
 
 | Identifier | Official title | Allocation | Lifecycle | Version | Canonical path |
 |---|---|---|---|---|---|
-| `OMI-SPEC-300` | Plugin Architecture | Active | Draft | 0.1.0 | `docs/specifications/plugin-architecture.md` |
+| `OMI-SPEC-300` | Plugin Architecture | Active | Draft | 0.2.0 | `docs/specifications/plugin-architecture.md` |
 | `OMI-SPEC-310` | Platform API | Active | Draft | 0.1.0 | `docs/specifications/api.md` |
 | `OMI-SPEC-320` | File Format | Active | Draft | 0.3.0 | `docs/specifications/file-format.md` |
 | `OMI-SPEC-330` | Container Architecture | Active | Draft | 0.1.0 | `docs/specifications/container-architecture.md` |

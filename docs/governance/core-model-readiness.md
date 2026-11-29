@@ -225,3 +225,7 @@ The snapshot pins the specification baseline and Studio main commit, and records
 ## Rendering model follow-up — 2026-11-29
 
 [OMI-SPEC-240 Draft 0.2.0](https://openmanuscript.org/docs/specifications/rendering-publication-profile-model/) adds 16 permanent requirements and a bounded cascade, geometry, press-intent and capability review profile. Actual rendering, font/ICC byte verification, PDF conformance and independent interoperability remain separate. Historical evidence remains unchanged.
+
+## Plugin architecture follow-up — 2026-11-29
+
+[OMI-SPEC-300 Draft 0.2.0](https://openmanuscript.org/docs/specifications/plugin-architecture/) adds 22 permanent requirements and a bounded activation-prerequisite profile. Host compatibility, dependency graph, package/manifest bindings, scoped grants and lifecycle are independently checked. Actual installation, execution isolation, revocation and independent conformance remain separate. Historical evidence remains unchanged.

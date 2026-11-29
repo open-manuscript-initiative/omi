@@ -154,7 +154,7 @@ Vývoj byl ukončen ještě předtím, než se specifikace stala stabilní. Iden
 
 | Identifikátor | Oficiální název | Přiřazení | Životní cyklus | Verze | Kanonická cesta |
 |---|---|---|---|---|---|
-| `OMI-SPEC-300` | Architektura pluginů | Aktivní | Návrh | 0.1.0 | `docs/specifications/plugin-architecture.md` |
+| `OMI-SPEC-300` | Architektura pluginů | Aktivní | Návrh | 0.2.0 | `docs/specifications/plugin-architecture.md` |
 | `OMI-SPEC-310` | Platforma API | Aktivní | Návrh | 0.1.0 | `docs/specifications/api.md` |
 | `OMI-SPEC-320` | Formát souboru | Aktivní | Návrh | 0.2.0 | `docs/specifications/file-format.md` |
 | `OMI-SPEC-330` | Architektura kontejnerů | Aktivní | Návrh | 0.1.0 | `docs/specifications/container-architecture.md` |
