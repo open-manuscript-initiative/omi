@@ -11,7 +11,7 @@ import EvidenceLink from '@site/src/components/EvidenceLink';
 
 ## Current Draft development — 2026-11-29
 
-[OMI-SPEC-340](https://openmanuscript.org/docs/specifications/import-export-model/) advances to Draft 0.2.0 with a bounded exchange review schema and consistency validator. Historical Studio evidence below remains unchanged; actual conversion, round-trip equivalence and independent conformance are unverified.
+[OMI-SPEC-340](https://openmanuscript.org/docs/specifications/import-export-model/) advances to Draft 0.3.0 with a bounded exchange review schema, consistency validator, six-format mapping catalog and semantic snapshot comparator. Historical Studio evidence below remains unchanged; actual conversion, round-trip equivalence and independent conformance are unverified.
 
 [OMI-SPEC-110](https://openmanuscript.org/docs/specifications/anchor-model/) is now Draft 0.2.0 with a bounded anchor review schema and local resolver. The October inventory below remains historical (0.1.0); new Studio adoption and independent conformance remain unverified.
 
