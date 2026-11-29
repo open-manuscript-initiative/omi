@@ -7,6 +7,6 @@ A 0.16.0-s bizonyítékleltár 2026. november 11-i kiegészítése megtartja a 2
 
 Az eredmények egy referencia-megvalósításhoz tartoznak. A részletes jelentés megadja a rögzített kódverziót, a kiválasztott megfigyelési hatókört és a további korlátokat.
 
-[Aktuális közös leltár](/evidence/core-remaining-2026-11-11.json) · [Stúdió-jelentés](/evidence/studio-remaining-2026-11-11.json)
+[Aktuális közös leltár](https://openmanuscript.org/evidence/core-remaining-2026-11-11.json) · [Stúdió-jelentés](https://openmanuscript.org/evidence/studio-remaining-2026-11-11.json)
 
-[English evidence matrix](https://openmanuscript.org/docs/governance/implementation-status-matrix/) · [Machine-readable inventory](/evidence/readiness-2026-10-31.json)
+[English evidence matrix](https://openmanuscript.org/docs/governance/implementation-status-matrix/) · [Machine-readable inventory](https://openmanuscript.org/evidence/readiness-2026-10-31.json)

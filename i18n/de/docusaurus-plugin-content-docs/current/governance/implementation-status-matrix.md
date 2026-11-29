@@ -7,6 +7,6 @@ Nachweismatrix 0.16.0 mit Ergänzung vom 11. November 2026. Der Quellenbestand f
 
 Alle Berichte betreffen eine Referenzimplementierung. Unabhängige Interoperabilität und vollständige normative Nachweise bleiben offen.
 
-[Aktueller kombinierter Index](/evidence/core-remaining-2026-11-11.json) · [Studio-Bericht](/evidence/studio-remaining-2026-11-11.json)
+[Aktueller kombinierter Index](https://openmanuscript.org/evidence/core-remaining-2026-11-11.json) · [Studio-Bericht](https://openmanuscript.org/evidence/studio-remaining-2026-11-11.json)
 
-[English evidence matrix](https://openmanuscript.org/docs/governance/implementation-status-matrix/) · [Machine-readable inventory](/evidence/readiness-2026-10-31.json)
+[English evidence matrix](https://openmanuscript.org/docs/governance/implementation-status-matrix/) · [Machine-readable inventory](https://openmanuscript.org/evidence/readiness-2026-10-31.json)

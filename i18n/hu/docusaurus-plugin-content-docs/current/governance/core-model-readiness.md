@@ -26,7 +26,7 @@ Elkészült a négy alapmodell új tervezete, 66 számozott követelmény, egy r
 
 A bekezdések szétválasztásánál és összevonásánál feltárt hiányt javítja az explicit forrás–eredmény blokkazonosító-megfeleltetés, amely megmarad a hordozható előzményekben. A teljes Stúdió-tesztfutás 1035 ellenőrzése sikeres, hiba és kihagyás nélkül. A fordítási szolgáltatás válasza szintetikus, a Yjs-próba memóriában fut, az akadálymentességi megfigyelések kiválasztott kimenetekre korlátozódnak. A valódi szolgáltatási és képernyőolvasós elfogadás továbbra is külön feladat.
 
-[Rögzített Stúdió-jelentés](/evidence/studio-remaining-2026-11-11.json) · [Aktuális közös bizonyítékleltár](/evidence/core-remaining-2026-11-11.json) · [Stúdió PR #900](https://github.com/open-manuscript-initiative/open-manuscript-studio/pull/900)
+[Rögzített Stúdió-jelentés](https://openmanuscript.org/evidence/studio-remaining-2026-11-11.json) · [Aktuális közös bizonyítékleltár](https://openmanuscript.org/evidence/core-remaining-2026-11-11.json) · [Stúdió PR #900](https://github.com/open-manuscript-initiative/open-manuscript-studio/pull/900)
 
 Hátravan a teljes követelménylefedettség, a nyilvános szakmai felülvizsgálat, a független együttműködési bizonyíték, a migrációs döntések és a dokumentált jóváhagyás. A közösen használt ellenőrzőkód nem számít független megvalósításnak.
 
