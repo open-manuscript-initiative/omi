@@ -146,7 +146,7 @@ Vývoj byl ukončen ještě předtím, než se specifikace stala stabilní. Iden
 | `OMI-SPEC-200` | Model pro přezkoumání | Aktivní | Návrh | 0.2.0 | `docs/specifications/review-model.md` |
 | `OMI-SPEC-210` | Citovací model | Aktivní | Návrh | 0.3.0 | `docs/specifications/citation-model.md` |
 | `OMI-SPEC-220` | Model bibliografického záznamu | Aktivní | Návrh | 0.2.0 | `docs/specifications/bibliographic-record-model.md` |
-| `OMI-SPEC-221` | Architektura referenční knihovny a registru | Aktivní | Návrh | 0.1.0 | `docs/specifications/reference-library-registry.md` |
+| `OMI-SPEC-221` | Architektura referenční knihovny a registru | Aktivní | Návrh | 0.2.0 | `docs/specifications/reference-library-registry.md` |
 | `OMI-SPEC-230` | Model publikování | Aktivní | Návrh | 0.1.0 | `docs/specifications/publishing-model.md` |
 | `OMI-SPEC-240` | Model profilu vykreslování a publikace | Vyhrazeno | — | — | `docs/specifications/rendering-publication-profile-model.md` |
 

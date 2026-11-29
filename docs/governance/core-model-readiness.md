@@ -209,3 +209,7 @@ The snapshot pins the specification baseline and Studio main commit, and records
 ## Bibliographic model follow-up — 2026-11-29
 
 [OMI-SPEC-220 Draft 0.2.0](https://openmanuscript.org/docs/specifications/bibliographic-record-model/) adds 22 permanent requirements and a bounded bibliographic review profile. Local identifier checksum and graph consistency checks are distinct from registry verification and reconciliation. Historical evidence remains unchanged.
+
+## Reference library follow-up — 2026-11-29
+
+[OMI-SPEC-221 Draft 0.2.0](https://openmanuscript.org/docs/specifications/reference-library-registry/) adds 20 permanent requirements and a composite reference-library review profile reusing the citation and bibliographic validators. Local graph consistency, proposed updates and actual registry/authorization/persistence evidence remain separate. Historical evidence remains unchanged.

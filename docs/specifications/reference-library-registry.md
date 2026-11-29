@@ -7,13 +7,86 @@ sidebar_position: 15
 
 # OMI-SPEC-221 — Reference Library and Registry Architecture
 
-## Status
+## Document metadata
 
-**Draft**
-
-Version: 0.1.0
+| Field | Value |
+|---|---|
+| Identifier | `OMI-SPEC-221` |
+| Title | Reference Library and Registry Architecture |
+| Version | `0.2.0` |
+| Status | Draft |
+| Document type | Normative Draft; earlier conceptual sections informative |
+| Normative language | English |
+| Editors | OMI maintainers |
+| Last updated | 2026-11-29 |
+| Replaces | 0.1.0 Draft |
+| Depends on | OMI-SPEC-140, OMI-SPEC-210@0.3.0, OMI-SPEC-220@0.2.0 |
+| Schema | [Bounded reference library schema](https://openmanuscript.org/schemas/omi-reference-library-0.1.schema.json) |
+| Profile | `urn:omi:profile:reference-library-review:0.1.0` (unapproved review profile) |
+| Implementation status | Historical Studio observations partial; new profile adoption unverified |
 
 **Legacy identifier:** `OMI-SPEC-007`
+
+## Normative requirements
+
+BCP 14 capitalized terms apply. These requirements govern the older informative sections. Discovery provider, library producer, reconciliation authority, renderer and validator are distinct roles.
+
+**REQ-LIB-001:** A manuscript library MUST retain the bibliographic state needed to interpret its citations without relying on an available account, registry or discovery provider.
+
+**REQ-LIB-002:** Personal, institutional, shared and manuscript-local library scopes MUST remain distinct; an external record reference MUST NOT substitute for a required local snapshot.
+
+**REQ-LIB-003:** Copying a record into a manuscript MUST preserve source identity, revision and provenance where available without granting access to the originating library.
+
+**REQ-LIB-004:** Every citation target MUST resolve to a manuscript-local record, or be reported explicitly as unresolved. Citation insertion MUST NOT silently create a different target.
+
+**REQ-LIB-005:** A bibliography selection MUST distinguish cited records, explicitly included uncited records and excluded background records; exclusion MUST NOT silently remove a cited target.
+
+**REQ-LIB-006:** Source derivation MUST remain distinct from intentional citation; inclusion rules for source lists MUST be explicitly defined by the publication profile.
+
+**REQ-LIB-007:** Registry discovery MUST remain optional and MUST NOT require a single central provider.
+
+**REQ-LIB-008:** Provider candidates MUST retain provider identity, retrieval time, source record reference and conflicting assertions; confidence MUST NOT be interpreted as identity verification.
+
+**REQ-LIB-009:** Provider errors, unavailable services and zero search results MUST remain distinguishable; failed resolution MUST NOT destroy existing local records.
+
+**REQ-LIB-010:** Reconciliation MUST distinguish exact-equivalence assertions, probable matches, separate versions, translations, distinct records and unresolved conflicts.
+
+**REQ-LIB-011:** An identifier collision MUST NOT by itself authorize record merging or identity migration.
+
+**REQ-LIB-012:** A merge MUST preserve or explicitly map every affected citation target, source relationship, prior identifier and provenance record; uncertain matches MUST NOT be committed automatically.
+
+**REQ-LIB-013:** Refresh proposals MUST identify the exact local record revision they inspect and the incoming candidate; stale proposals MUST NOT overwrite newer local work.
+
+**REQ-LIB-014:** Locally accepted corrections MUST NOT be overwritten without an explicit authorized decision identifying the replacement and its provenance.
+
+**REQ-LIB-015:** Accepted updates MUST create a new record revision; previously committed manuscript and publication snapshots MUST remain reproducible.
+
+**REQ-LIB-016:** Sharing or exporting a manuscript bibliography MUST NOT expose unrelated private personal-library records, provider credentials or confidential discovery queries.
+
+**REQ-LIB-017:** External resolution and preview requests MUST be separately authorized and protected against unsafe network access; imported metadata MUST remain inert.
+
+**REQ-LIB-018:** Import and export MUST preserve supported local identity, citation relationships, selection and provenance or explicitly report losses.
+
+**REQ-LIB-019:** A library validator MUST separate reference integrity, record readiness and reconciliation evidence; successful local validation MUST NOT imply registry verification or publication authorization.
+
+**REQ-LIB-020:** Validation MUST be deterministic, bounded and non-mutating; missing trusted evidence or incomplete inspection MUST NOT be reported as full conformance.
+
+## Bounded reference library review profile
+
+The unapproved profile is a closed, offline snapshot, not an operational registry API or OMI-SPEC-320 package. Its [JSON Schema](https://openmanuscript.org/schemas/omi-reference-library-0.1.schema.json) and [local validator](https://openmanuscript.org/tools/reference-library-review-0.1.mjs) reuse the OMI-SPEC-210 citation and OMI-SPEC-220 bibliographic review schemas and validators. The caller MUST enforce a 2 MiB UTF-8 byte gate and validate all referenced schemas before invocation.
+
+The envelope binds a document and revision, a complete supplied local bibliographic snapshot, its citation snapshot, library entries, provider candidates and refresh proposals. Each local record has exactly one entry carrying a local record revision ID, optional source-library provenance (scope, library ID, source record and revision), explicit bibliography selection (include, exclude or automatic), and a list of locally protected title assertion IDs. These links are provenance only and do not grant permissions. Citation target stubs must reference local records and the exact entry revision; their status must match the bibliographic status (verified maps to resolved in the narrower citation profile). The profile requires cited targets to be included regardless of automatic selection; explicit exclusion of a cited target is invalid. Uncited records are selected only by explicit inclusion. Source-derivation lists and nonstandard bibliography policies are outside the profile.
+
+Candidates describe a provider outcome using provider ID, retrieval instant, candidate reference and status (found, no-result, unavailable or error). Only found outcomes may contain a source record reference and support a refresh proposal. They are assertions, not actual provider responses verified by this module. A refresh proposal binds an entry, its current revision, candidate, a proposed fresh revision ID and a nonempty ordered set of title-assertion changes. For this bounded profile a change names the existing title assertion and records a replacement text, with decision pending, keep-local or accept-incoming. A pending change cannot be applied; an accepted replacement of a protected assertion requires an explicit approval reference. An applied proposal must have all changes decided, at least one accepted, and an approval reference. The module validates proposals **against the supplied base snapshot**, not the resulting revision, and never applies them. A stale proposal cannot be represented as applied. Pending stale proposals are retained with readiness findings. At most one applied proposal per local base record revision is permitted. Actual atomic updates, actor authorization, candidate value verification and revision persistence require separate evidence.
+
+The validator returns validity of the supplied relationships and a separate readiness result. The bibliographic and citation validators' incomplete inspections are propagated. Local unresolved records or conflicts block readiness only when selected or when a subordinate finding cannot safely be scoped; the implementation conservatively propagates all subordinate bibliographic readiness findings for this first profile. Pending refreshes alone do not erase a valid local record. The separate bibliography-selection function returns only local selected record IDs after structural consistency validation; it is not a public export or access decision. It never returns candidate metadata, personal-library IDs or private query content. No network access, automatic merging or mutation is performed.
+
+Limits: 256 entries, 256 provider candidates, 256 proposals, 32 changes per proposal, 32 protected assertion references per entry, and 256 UTF-16 units per local string. Subordinate profile limits apply. Diagnostics contain structural paths and codes only. No actual provider lookup, credentials, external URLs, permissions, full metadata refresh, source-derivation mapping, identity merge, historical replay, CSL/JATS export or independent conformance is established.
+
+## Compatibility and review gates
+
+The existing Studio personal-library implementation note below is historical evidence, not proof of this profile's adoption. Migration, full reconciliation events, provider security, cross-scope authorization and publication integration require separately reviewed implementations. No lifecycle promotion is performed.
+
 
 ---
 
@@ -450,6 +523,7 @@ Future specifications may define:
 
 ## Change history
 
+- **0.2.0** — Added 20 permanent requirements, a bounded composite library schema, reference/selection and refresh-proposal checks; Draft retained.
 - **0.1.0** — Migrated from provisional `OMI-SPEC-007` to canonical `OMI-SPEC-221`.
 
 ---
