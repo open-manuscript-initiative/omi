@@ -177,3 +177,7 @@ The snapshot pins the specification baseline and Studio main commit, and records
 ## Annotation model follow-up — 2026-11-29
 
 [OMI-SPEC-130 Draft 0.3.0](https://openmanuscript.org/docs/specifications/annotation-model/) adds 18 permanent requirements and a separate annotation snapshot review profile building on OMI-SPEC-110 Draft 0.2.0. This supplements rather than rewrites the historical 66-requirement core baseline. No promotion or Studio coverage increase is claimed.
+
+## Identity model follow-up — 2026-11-29
+
+[OMI-SPEC-150 Draft 0.2.0](https://openmanuscript.org/docs/specifications/identity-contributor-model/) adds eight permanent requirements and an executable identity review profile with reference, ORCID syntax/checksum, provenance-presence and contextual attribution checks. This is separate from the historical four-model baseline; no lifecycle promotion or Studio coverage increase is recorded.

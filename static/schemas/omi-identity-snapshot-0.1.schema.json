@@ -1,0 +1,426 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openmanuscript.org/schemas/omi-identity-snapshot-0.1.schema.json",
+  "title": "OMI Identity Snapshot Review",
+  "type": "object",
+  "properties": {
+    "profile": {
+      "const": "urn:omi:profile:identity-snapshot-review:0.1.0"
+    },
+    "documentId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256,
+      "pattern": "\\S"
+    },
+    "revisionId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256,
+      "pattern": "\\S"
+    },
+    "targets": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256,
+        "pattern": "\\S"
+      },
+      "maxItems": 256,
+      "minItems": 0
+    },
+    "agents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": "\\S"
+          },
+          "type": {
+            "enum": [
+              "person",
+              "organization",
+              "consortium",
+              "project",
+              "service",
+              "unidentified"
+            ]
+          },
+          "identityState": {
+            "enum": [
+              "identified",
+              "unidentified",
+              "anonymous",
+              "withheld",
+              "pseudonymous"
+            ]
+          },
+          "names": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256,
+                  "pattern": "\\S"
+                },
+                "display": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256,
+                  "pattern": "\\S"
+                },
+                "language": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256,
+                  "pattern": "\\S"
+                },
+                "script": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256,
+                  "pattern": "\\S"
+                },
+                "usage": {
+                  "enum": [
+                    "published",
+                    "preferred",
+                    "former",
+                    "pseudonym",
+                    "transliteration",
+                    "translation"
+                  ]
+                },
+                "preferred": {
+                  "type": "boolean"
+                },
+                "visibility": {
+                  "enum": [
+                    "public",
+                    "restricted",
+                    "private"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "display",
+                "visibility"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 16,
+            "minItems": 0
+          },
+          "identifiers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256,
+                  "pattern": "\\S"
+                },
+                "scheme": {
+                  "enum": [
+                    "orcid",
+                    "ror",
+                    "other"
+                  ]
+                },
+                "value": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256,
+                  "pattern": "\\S"
+                },
+                "subject": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256,
+                  "pattern": "\\S"
+                },
+                "verification": {
+                  "enum": [
+                    "unverified",
+                    "self-asserted",
+                    "source-verified",
+                    "registry-verified",
+                    "rejected"
+                  ]
+                },
+                "verifiedAt": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "verifiedBy": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256,
+                  "pattern": "\\S"
+                },
+                "evidence": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256,
+                  "pattern": "\\S"
+                },
+                "source": {
+                  "type": "object",
+                  "properties": {
+                    "sourceType": {
+                      "enum": [
+                        "user",
+                        "registry",
+                        "imported-record",
+                        "institution",
+                        "service",
+                        "migration"
+                      ]
+                    },
+                    "source": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 256,
+                      "pattern": "\\S"
+                    }
+                  },
+                  "required": [
+                    "sourceType"
+                  ],
+                  "additionalProperties": false
+                },
+                "visibility": {
+                  "enum": [
+                    "public",
+                    "restricted",
+                    "private"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "scheme",
+                "value",
+                "subject",
+                "verification",
+                "source",
+                "visibility"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 16,
+            "minItems": 0
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "identityState",
+          "names",
+          "identifiers"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 256,
+      "minItems": 0
+    },
+    "affiliations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": "\\S"
+          },
+          "agent": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": "\\S"
+          },
+          "organization": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": "\\S"
+          },
+          "validFrom": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+          },
+          "validUntil": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+          },
+          "source": {
+            "type": "object",
+            "properties": {
+              "sourceType": {
+                "enum": [
+                  "user",
+                  "registry",
+                  "imported-record",
+                  "institution",
+                  "service",
+                  "migration"
+                ]
+              },
+              "source": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256,
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "sourceType"
+            ],
+            "additionalProperties": false
+          },
+          "visibility": {
+            "enum": [
+              "public",
+              "restricted",
+              "private"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "agent",
+          "organization",
+          "source",
+          "visibility"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 256,
+      "minItems": 0
+    },
+    "contributions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": "\\S"
+          },
+          "agent": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": "\\S"
+          },
+          "target": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": "\\S"
+          },
+          "roles": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256,
+                  "pattern": "\\S"
+                },
+                "term": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256,
+                  "pattern": "\\S"
+                },
+                "scheme": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256,
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "id",
+                "term"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 16,
+            "minItems": 1
+          },
+          "order": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000000
+          },
+          "orderContext": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": "\\S"
+          },
+          "corresponding": {
+            "type": "boolean"
+          },
+          "affiliations": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256,
+              "pattern": "\\S"
+            },
+            "maxItems": 16,
+            "minItems": 0
+          },
+          "visibility": {
+            "enum": [
+              "public",
+              "restricted",
+              "private"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "agent",
+          "target",
+          "roles",
+          "visibility"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 256,
+      "minItems": 0
+    }
+  },
+  "required": [
+    "profile",
+    "documentId",
+    "revisionId",
+    "targets",
+    "agents",
+    "affiliations",
+    "contributions"
+  ],
+  "additionalProperties": false
+}

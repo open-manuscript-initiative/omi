@@ -15,6 +15,8 @@ import EvidenceLink from '@site/src/components/EvidenceLink';
 
 [OMI-SPEC-130](https://openmanuscript.org/docs/specifications/annotation-model/) advances to Draft 0.3.0 with 18 requirements and a bounded annotation/thread/audience profile. The October inventory remains historical (0.2.0); no new Studio conformance is claimed.
 
+[OMI-SPEC-150](https://openmanuscript.org/docs/specifications/identity-contributor-model/) advances to Draft 0.2.0 with eight additional normative requirements and a bounded identity review profile. Historical Studio evidence and the October inventory (0.1.0) remain unchanged. No registry verification, authorization or new Studio conformance is claimed.
+
 ## Evidence baseline
 
 Version **0.16.0**, core validation, identity/reference, export/privacy, metadata, localized conversion, extension, local authoring, authority-boundary and semantic-relationship and remaining-core evidence updated 2026-11-11. The 24-model source/Studio inventory below retains its 2026-10-31 baseline; the separate Studio suites pin newer candidate commits and do not re-audit the deployed release. Informative evidence report; no lifecycle promotion. The registry and exact versioned normative text remain authoritative.

@@ -21,18 +21,18 @@ keywords:
 |---|---|
 | Identifier | `OMI-SPEC-150` |
 | Title | Identity and Contributor Model |
-| Version | `0.1.0` |
+| Version | `0.2.0` |
 | Status | Draft |
 | Document type | Normative |
 | Normative language | English |
 | Editors | OMI maintainers |
-| Last updated | 2026-08-06 |
-| Replaces | None |
+| Last updated | 2026-11-29 |
+| Replaces | 0.1.0 Draft |
 | Replaced by | None |
 | Depends on | `OMI-SPEC-120`, `OMI-SPEC-140` |
 | Used by | `OMI-SPEC-160`, `OMI-SPEC-170`, `OMI-SPEC-190`, `OMI-SPEC-200`, `OMI-SPEC-220`, `OMI-SPEC-310` |
-| Schemas | None published |
-| Profiles | None published |
+| Schemas | [Bounded identity review schema](https://openmanuscript.org/schemas/omi-identity-snapshot-0.1.schema.json) |
+| Profiles | `urn:omi:profile:identity-snapshot-review:0.1.0` (unapproved review profile) |
 | Implementation status | [OMI Implementation Status Matrix](https://openmanuscript.org/docs/governance/implementation-status-matrix/) |
 | Issue tracker | Open Manuscript Initiative repository issues |
 
@@ -591,6 +591,34 @@ Validation includes:
 
 **REQ-IDN-111:** A validator MUST report the location and classification of each identity-model error without exposing restricted values in logs intended for broader audiences.
 
+### 10.5 Bounded identity snapshot review profile
+
+This unapproved review projection (`urn:omi:profile:identity-snapshot-review:0.1.0`) is a closed subset of the abstract model, not the OMI-SPEC-320 wire format or a Studio migration. It contains agents, target identifiers, contributions and affiliation assertions; each name, identifier and affiliation retains its own assertion identity. The envelope has one local document/revision scope. All identifiers are opaque case-sensitive strings except the declared ORCID value format. Record IDs, including nested name, identifier and role IDs, are unique across this projection. Targets are distinct from agents. Each name and contribution has explicit visibility. Identity states distinguish identified, unidentified, withheld, anonymous and pseudonymous; unidentified agents may have no names, while pseudonymous agents require a pseudonym form. Private identity and contact records MUST NOT be published by this validator.
+
+The [schema](https://openmanuscript.org/schemas/omi-identity-snapshot-0.1.schema.json) requires canonical hyphenated ORCID values (uppercase X if applicable); the [local validator](https://openmanuscript.org/tools/identity-snapshot-review-0.1.mjs) verifies ISO 7064 MOD 11-2 check digits, ORCID person/ROR organisation scope, verification evidence presence, reference integrity, duplicate scoped order and same-agent affiliation references. ROR syntax is not verified by this profile; no ROR or ORCID service is contacted. A registry-verified assertion is an imported claim with recorded evidence references, not a verification result. Conflicting non-rejected ORCID assertions across agents are reported; different agents are never merged. Names use exact source text without normalization. Affiliation dates, when supplied, are date-only Gregorian values; absent boundaries mean unknown, not current. Contribution order is a positive integer paired with its context. Role vocabulary and term remain separate; no role grants permission.
+
+The consumer MUST enforce a 2 MiB UTF-8 JSON input limit and validate against the schema before calling the reference validator. The validator additionally bounds collection sizes and UTF-16 string lengths. Diagnostics contain only codes and structural paths, not names, identifiers, or assertion values. A successful result is validity within this narrow profile, not authentication, registry verification, authorization, full normative conformance or permission to publish. No public projection is provided: recursive disclosure, confidential review identities and provenance filtering require explicit trusted policy and further review.
+
+Account associations, credentials, contacts, merge/split event histories, complete multilingual name negotiation, full ROR syntax/registry checks, CRediT vocabulary validation, external exchange and disclosure remain outside the executable profile. Unsupported data MUST be retained or explicitly reported as loss. The review schema is deliberately closed and must not be used as a destructive migration filter.
+
+### 10.6 Additional normative requirements
+
+**REQ-IDN-207:** A syntactically valid external identifier MUST NOT by itself establish control of the identifier, legal identity, employment, authorship or authorization.
+
+**REQ-IDN-208:** A registry-verification assertion MUST carry a reference to recorded verification evidence, time and verifier. Untrusted imported evidence MUST NOT itself be treated as a trusted verification operation.
+
+**REQ-IDN-209:** A contribution role, including author, editor, reviewer, translator or a controlled vocabulary term, MUST NOT be interpreted as an access grant.
+
+**REQ-IDN-210:** A consumer MUST preserve separate identity assertions when identifiers collide across distinct agents and MUST report the conflict without automatically merging them.
+
+**REQ-IDN-211:** A bounded validator MUST distinguish incomplete inspection from validity and MUST NOT perform remote identifier resolution, repair or identity merging as an implicit part of validation.
+
+**REQ-IDN-212:** An ordered contribution list MUST distinguish an absent order from an explicit position. A profile that requires unique positions MUST report collisions within the same target and order context without silently renumbering.
+
+**REQ-IDN-213:** A contribution referencing an affiliation MUST reference an assertion belonging to that contribution's agent; an affiliation of another agent MUST NOT be silently substituted.
+
+**REQ-IDN-214:** A restricted, anonymous or withheld attribution MUST NOT become public solely because a related agent or another contribution is public. Disclosure decisions MUST be contextual and fail closed when policy is missing.
+
 ## 11. Extensibility
 
 ### 11.1 Extension points
@@ -804,7 +832,7 @@ Renderers MUST apply safe bidirectional-text handling and MUST NOT alter stored 
 
 ## 17. Examples
 
-The examples are informative until canonical schemas and fixtures are published.
+The examples describe the broader abstract model and remain informative; the bounded review schema is not a canonical full-model serialization.
 
 ### 17.1 Minimal person and contribution
 
@@ -1014,6 +1042,7 @@ The authoritative evidence classification is maintained in the [Implementation S
 
 | Version | Date | Status | Change classification | Summary |
 |---|---|---|---|---|
+| `0.2.0` | 2026-11-29 | Draft | Normative expansion | Added eight permanent requirements and a bounded identity snapshot schema, local validator and executable tests; no lifecycle promotion. |
 | `0.1.0` | 2026-08-06 | Draft | Initial draft | Activated `OMI-SPEC-150` and defined agents, names, external identity assertions, affiliations, contributions, account separation, privacy, validation, and interoperability requirements. |
 
 ## 23. Acknowledgements

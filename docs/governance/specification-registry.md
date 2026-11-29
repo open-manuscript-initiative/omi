@@ -133,7 +133,7 @@ Development ended before the specification became Stable. The identifier remains
 | `OMI-SPEC-120` | Scholarly Object Model | Active | Draft | 0.3.0 | `docs/specifications/core/scholarly-object-model.md` |
 | `OMI-SPEC-130` | Annotation Model | Active | Draft | 0.3.0 | `docs/specifications/annotation-model.md` |
 | `OMI-SPEC-140` | Metadata Model | Active | Draft | 0.2.0 | `docs/specifications/metadata-model.md` |
-| `OMI-SPEC-150` | Identity and Contributor Model | Active | Draft | 0.1.0 | `docs/specifications/identity-contributor-model.md` |
+| `OMI-SPEC-150` | Identity and Contributor Model | Active | Draft | 0.2.0 | `docs/specifications/identity-contributor-model.md` |
 | `OMI-SPEC-160` | Versioning and Change Model | Active | Draft | 0.1.0 | `docs/specifications/versioning-change-model.md` |
 | `OMI-SPEC-170` | Translation Model | Active | Draft | 0.1.0 | `docs/specifications/translation-model.md` |
 | `OMI-SPEC-180` | Validation Model | Active | Draft | 0.1.0 | `docs/specifications/validation-model.md` |
