@@ -6,7 +6,17 @@ description: Current programme, completed foundations, reference-implementation 
 
 # Roadmap to OMI 1.0
 
-**Updated 20 November 2026:** [RC2 versions and build evidence](/docs/studio/releases/1.0.0-rc.2). See the new guides for [publication templates, cover sheets and OJS Production](/docs/studio/publication-editor), [editable notes](/docs/studio/notes-and-formatting) and [family trees/research projects](/docs/studio/research-projects).
+**Updated 29 November 2026.** Web Studio RC6 is deployed (PR #1121); RC6 source also includes merged #1122, whose production rollout and long-document acceptance are not yet verified. The last verified direct Android APK is RC2; desktop and Store channels remain separate. [Development update](/docs/studio/updates/2026-11-29) · [RC6](/docs/studio/releases/1.0.0-rc.6) · [Studio #1121](https://github.com/open-manuscript-initiative/open-manuscript-studio/pull/1121) · [Studio #1122](https://github.com/open-manuscript-initiative/open-manuscript-studio/pull/1122) · [Deployment evidence](https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/46286851711)
+
+### Reference-implementation priorities before 1.0
+
+- ICC-managed PDF/X-4 and PDF/X-1a targets, configurable inks, crop/registration/bleed marks, CMYK and gray control strips, fold marks and job tickets for AM/FM/hybrid RIP screening. An eight-page PDF/X-4 proof and marks were observed in production; long documents and independent PDF/X validation remain open.
+- OJS/OMP role-specific return, review closure, translation-language isolation, localized metadata and work statements; batch author metadata updates and protected OMP volume identity. Plugin source versions: OJS 1.13.0.0; OMP 1.8.0.0 (Preview).
+- Unified menu with account and language selection, compact toolbar, read-only mobile publication presentation, reduced repeated layout measurements and prewarmed editor caches. Long-document and device performance acceptance continues.
+- Complete long-issue and monograph press acceptance, bounded asynchronous job processing, cancellation, progress and artifact retention; independent PDF/X validation and printer preflight (TAC, resolution, trapping and bleed coverage) remain required for stronger print-readiness claims.
+- Complete exact-version PKP acceptance, independent interoperability, canonical schemas and public review. Studio RC6 does not promote any specification lifecycle state.
+
+**Historical update — 20 November 2026:** [RC2 versions and build evidence](/docs/studio/releases/1.0.0-rc.2). See the new guides for [publication templates, cover sheets and OJS Production](/docs/studio/publication-editor), [editable notes](/docs/studio/notes-and-formatting) and [family trees/research projects](/docs/studio/research-projects).
 
 **20 November 2026 — Web and Android RC2 available.** Web Studio and the direct-install Android APK use `1.0.0-rc.2`. [Open Web Studio](https://studio.openmanuscript.org) or [download the Android RC package](https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/44704656922/artifacts/14615141484). Desktop downloads remain `0.3.0-beta.13`; Linux native and macOS are Preview, iOS/iPadOS Experimental. See [RC2 availability and changes](/docs/studio/releases/1.0.0-rc.2).
 
@@ -18,9 +28,9 @@ description: Current programme, completed foundations, reference-implementation 
 |---|---|
 | Document type | Governance and planning |
 | Status | Draft |
-| Version | 0.5.0 |
+| Version | 0.5.1 |
 | Normative language | English |
-| Last updated | 2026-10-31 (OMI-SPEC-190 Draft and collaboration roadmap alignment) |
+| Last updated | 2026-11-29 (RC6 implementation evidence and production priorities) |
 | Planning horizon | OMI 1.0 |
 | Authoritative identifier source | [OMI Specification Registry](./specification-registry.md) |
 | Product implementation baseline | [Studio Implementation Status](/docs/governance/studio-implementation-status) |
@@ -48,13 +58,13 @@ The programme has moved well beyond the initial documentation-audit stage. Gover
 |---|---|---|
 | Documentation audit | **Completed** | Original English documentation was inventoried, classified and reorganised. |
 | Governance foundation | **Largely completed** | Charter, lifecycle, versioning, style, terminology, registry, documentation architecture, specification template and code-signing policy are published. |
-| Website/product synchronization | **Active and maintained** | The public Studio page and dated Studio status report track implemented product capabilities separately from normative conformance, with release/version data synchronized to the current public beta line. |
+| Website/product synchronization | **Active and maintained** | The public Studio page and dated Studio status report track implemented product capabilities separately from normative conformance, with separate verified web, source, direct APK, desktop and Store identities. |
 | Identifier migration | **Completed for active specifications** | Active specifications use the canonical `OMI-SPEC-*` allocation architecture. |
 | Core semantic models | **In progress** | Identity/contributor and versioning/change models have substantive reference implementation evidence; translation, validation and collaboration/permission models are now Drafts, while canonical validation/authorization artefacts, independent fixtures and cross-server authorization remain incomplete. |
-| Reference implementation | **Web/Android RC (`1.0.0-rc.2`); desktop beta/Preview** | Structured editing, multilingual UI/help, server-backed accounts, accepted-invitation live collaboration, peer review, native OJS/OMP integration, imports/exports, publisher profiles, search, desktop/mobile builds, cross-platform update notifications, immutable release provenance, nine domain-focused research modules, semantic source attribution for imported visuals, viewport-aware study notes and Android version-code diagnostics in Help are present. |
+| Reference implementation | **Web RC6; last verified direct Android APK RC2; desktop beta/Preview** | Structured editing, multilingual UI/help, server-backed accounts, accepted-invitation live collaboration, peer review, native OJS/OMP integration, imports/exports, publisher profiles, search, desktop/mobile builds, cross-platform update notifications, immutable release provenance, nine domain-focused research modules, semantic source attribution for imported visuals, viewport-aware study notes and Android version-code diagnostics in Help are present. |
 | Peer review | **Operational implementation** | Double-blind review foundations, reviewer workspaces, editor review dashboard and externally assigned review handling are implemented. Formal specification conformance remains future work. |
-| OJS integration | **Operational / configuration-dependent** | The v1.8.7 plugin and Studio workflow provide signed author/editor/reviewer launch, scoped file transfer, native review forms, corrections, separated feedback and signed writeback; native OJS 3.5 E2E verification is green. Full profile coverage and conformance remain incomplete. |
-| OMP integration | **Operational / configuration-dependent** | The v1.5.1 plugin and Studio workflow provide signed author/editor/reviewer launch, monograph/publication/study mapping, assigned-study-only review access, native forms, corrections, separated feedback and signed writeback; native OMP 3.5 E2E verification is green. |
+| OJS integration | **Operational / configuration-dependent** | The current OJS plugin source is 1.13.0.0; the Studio workflow provide signed author/editor/reviewer launch, scoped file transfer, native review forms, corrections, separated feedback and signed writeback; native OJS 3.5 E2E verification is green. Full profile coverage and conformance remain incomplete. |
+| OMP integration | **Operational / configuration-dependent** | The current OMP plugin source is 1.8.0.0 (Preview); the Studio workflow provide signed author/editor/reviewer launch, monograph/publication/study mapping, assigned-study-only review access, native forms, corrections, separated feedback and signed writeback; native OMP 3.5 E2E verification is green. |
 | Identity integrations | **Configuration-dependent** | ORCID OAuth deployment infrastructure and ROR/bibliographic identity foundations exist. Production configuration is deployment-specific. |
 | Integration platform | **Operational foundation / configuration-dependent execution** | Integrations catalog, provider registry and provider authentication modes are present. Structured DeepL translation and provider-neutral agent execution are available when the corresponding external services are configured. |
 | Multilingual product support | **Operational implementation** | Studio exposes 47 selectable interface languages with localized help and reviewed translation overlays. Normative specification bodies remain English. |
@@ -154,6 +164,8 @@ OJS and OMP are operational external workflow integrations. Both provide signed 
 ### 6.6 Publishing outputs
 
 The Studio supports multiple publication-oriented outputs and profiles, including JATS XML, HTML5, DOCX, EPUB, PDF and several DTP-oriented formats. PDF output distinguishes print/archive documents, where active links are removed, from interactive documents that preserve usable internal and external links. This implementation must still be mapped to formal import/export and conformance requirements before OMI 1.0.
+
+ICC-managed PDF/X-4 and PDF/X-1a targets, configurable inks, crop/registration/bleed marks, CMYK and gray control strips, fold marks and job tickets for AM/FM/hybrid RIP screening. An eight-page PDF/X-4 proof and marks were observed in production; long documents and independent PDF/X validation remain open. The press proof is not a contract proof and requested screening is executed by the printer RIP, not baked into the PDF. See [29 November update](/docs/studio/updates/2026-11-29).
 
 ### 6.7 Desktop distribution
 
@@ -319,6 +331,8 @@ The [core review programme](https://openmanuscript.org/docs/governance/core-mode
 
 
 The highest-value next steps are:
+
+**Additional reference-product acceptance track:** verify a complete journal issue and monograph, implement bounded asynchronous press jobs with safe cancellation and progress, exercise printer preflight, and complete physical-device and PKP role/translation acceptance. This track supplements, not replaces, normative release criteria.
 
 1. finish production hardening of server-side persistence and the remaining database integration work;
 2. map operational peer-review behaviour back to `OMI-SPEC-200` requirements;

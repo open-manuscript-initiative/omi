@@ -30,6 +30,8 @@ const sidebars = {
         {type: 'doc', id: 'studio/manuscript-translation', label: 'Manuscript Translation'},
         {type: 'doc', id: 'studio/manuscript-validation', label: 'Manuscript Validation'},
         {type: 'doc', id: 'studio/updates/2026-11-01-stabilization', label: 'Studio Development Update (Nov 2026)'},
+        {type: 'doc', id: 'studio/updates/2026-11-29', label: 'Studio RC6 Press and Workflow Update (Nov 29)'},
+        {type: 'doc', id: 'studio/releases/1.0.0-rc.6', label: 'Studio RC6'},
         {type: 'doc', id: 'studio/updates/2026-11-27', label: 'Studio Publication Workflow Update (Nov 27)'},
         {type: 'doc', id: 'studio/releases/1.0.0-rc.5', label: 'Studio RC5 Source'},
         {type: 'doc', id: 'studio/releases/1.0.0-rc.4', label: 'Studio RC4 Preparation'},

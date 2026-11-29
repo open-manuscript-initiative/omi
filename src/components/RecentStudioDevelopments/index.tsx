@@ -4,9 +4,12 @@ import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 
 const copy = {
   "en": [
-    "Studio development update — 27 November 2026",
-    "RC5 is merged in the Studio source. Complete planned OJS issue import, per-study author editing, multilingual title-matter fields and study-aware running headers are integrated. OJS plugin source 1.9.2.0 includes the compact OMI launcher and subsequent native imprint/masthead changes. Public distribution and live acceptance remain separate.",
+    "Studio development update — 29 November 2026",
+    "Web Studio RC6 is deployed (PR #1121); RC6 source also includes merged #1122, whose production rollout and long-document acceptance are not yet verified. The last verified direct Android APK is RC2; desktop and Store channels remain separate.",
     [
+      ["Press production and proof review","ICC-managed PDF/X-4 and PDF/X-1a targets, configurable inks, crop/registration/bleed marks, CMYK and gray control strips, fold marks and job tickets for AM/FM/hybrid RIP screening. An eight-page PDF/X-4 proof and marks were observed in production; long documents and independent PDF/X validation remain open.","updates/2026-11-29"],
+      ["Editorial workflows","OJS/OMP role-specific return, review closure, translation-language isolation, localized metadata and work statements; batch author metadata updates and protected OMP volume identity. Plugin source versions: OJS 1.13.0.0; OMP 1.8.0.0 (Preview).","updates/2026-11-29"],
+      ["Responsive workspaces","Unified menu with account and language selection, compact toolbar, read-only mobile publication presentation, reduced repeated layout measurements and prewarmed editor caches. Long-document and device performance acceptance continues.","updates/2026-11-29"],
       [
         "Complete journal issue workflow",
         "Import ordered planned OJS issues, edit per-study authors and notes, review PDF ranges and transfer approved PDF/HTML/JATS Article Authoring files and printed page labels.",
@@ -60,9 +63,12 @@ const copy = {
     ]
   ],
   "hu": [
-    "Stúdió-fejlesztések — 2026. november 27.",
-    "Az RC5 a Stúdió forráskódjába beolvadt. A teljes tervezett OJS-lapszám importja, a tanulmányonkénti szerzőkezelés, a többnyelvű címnegyed-adatmezők és a tanulmányfüggő futó fejlécek beépültek. Az OJS-plugin 1.9.2.0 forrása tartalmazza a rövid OMI indítót és a későbbi natív impresszum- és szerkesztőbizottsági változtatásokat. A terjesztés és az éles elfogadás külön igazolandó.",
+    "Stúdió-fejlesztések — 2026. november 29.",
+    "A webes Stúdió RC6-os telepítése (#1121) sikeres. A forrásba a #1122 is beolvadt; éles telepítése és a hosszú dokumentumok elfogadása még nem igazolt. Az utoljára igazolt közvetlen Android APK RC2; az asztali és áruházi csatornák külön kezelendők.",
     [
+      ["Szerkesztőségi szerepek és nyomdai előállítás","ICC-alapú PDF/X-4 és PDF/X-1a célformátum, festékek, vágó-, passzer- és kifutójelek, CMYK- és szürkeminták, hajtásjelek, AM/FM/hibrid RIP-munkalap. Nyolcoldalas PDF/X-4 és jelei élesben igazoltak; a hosszú dokumentumok és a független PDF/X-validálás még nyitottak.","updates/2026-11-29"],
+      ["Szerkesztőségi munkafolyamat","OJS/OMP szerepkörhöz kötött visszaadás, lezárt lektorálás, fordítási nyelvek elkülönítése, lokalizált metaadatok és munkakimutatások, kötegelt szerzőiadat-mentés és védett OMP-kötetazonosság. Forrásverzió: OJS 1.13.0.0, OMP 1.8.0.0 (Preview).","updates/2026-11-29"],
+      ["Reszponzív munkaterek","Egységes menü a profillal és nyelvválasztóval, kompakt eszköztár, mobilon könnyített, csak olvasható kiadványnézet, kevesebb ismételt tördelési mérés és előmelegített gyorsítótárak. A hosszú dokumentumok és eszközök teljesítményvizsgálata folytatódik.","updates/2026-11-29"],
       [
         "Teljes folyóiratszám munkafolyamata",
         "Tervezett OJS-lapszám importja, tanulmányonkénti szerzők és jegyzetek, PDF-oldaltartományok ellenőrzése, jóváhagyott PDF/HTML/JATS Article Authoring fájlok és nyomtatott oldalszámok átadása.",
@@ -116,9 +122,12 @@ const copy = {
     ]
   ],
   "de": [
-    "Studio-Entwicklungsupdate — 27. November 2026",
-    "RC5 ist im Studio-Quellcode integriert. Vollständiger Import geplanter OJS-Ausgaben, beitragsbezogene Autorenbearbeitung, mehrsprachige Titelei-Felder und beitragsabhängige Kolumnentitel sind integriert. OJS-Plugin-Quellstand 1.9.2.0 umfasst den kompakten OMI-Start und spätere native Impressums-/Redaktionsänderungen. Vertrieb und Praxisabnahme bleiben getrennt.",
+    "Studio-Entwicklungsupdate — 29. November 2026",
+    "Web Studio RC6 ist bereitgestellt (PR #1121); der Quellstand enthält auch #1122, dessen Bereitstellung und Langdokument-Abnahme noch nicht bestätigt sind. Das zuletzt bestätigte direkte Android-APK ist RC2; Desktop- und Store-Kanäle bleiben getrennt.",
     [
+      ["Druckvorstufe und Vorschau","ICC-gestützte PDF/X-4- und PDF/X-1a-Ziele, Druckfarben, Schnitt-/Passer-/Beschnittmarken, CMYK- und Graukeile, Falzmarken und AM/FM/Hybrid-RIP-Auftrag. Achtseitige PDF/X-4-Vorschau im Betrieb beobachtet; Langdokumente und unabhängige PDF/X-Prüfung bleiben offen.","updates/2026-11-29"],
+      ["Redaktionelle Workflows","Rollenbezogene Rückgabe, Abschluss der Begutachtung, getrennte Übersetzungssprachen, lokalisierte Metadaten und Arbeitsnachweise, gebündelte Autorenmetadaten und geschützte OMP-Bandidentität. Plugin-Quellstand: OJS 1.13.0.0, OMP 1.8.0.0 (Preview).","updates/2026-11-29"],
+      ["Reaktionsfähige Arbeitsbereiche","Einheitliches Menü mit Profil und Sprache, kompakte Werkzeugleiste, mobile schreibgeschützte Publikationsansicht, weniger Layoutmessungen und vorgewärmte Caches. Langdokument- und Geräteabnahme läuft weiter.","updates/2026-11-29"],
       [
         "Vollständiger Zeitschriftenworkflow",
         "Geplante OJS-Ausgaben importieren, Autoren und Anmerkungen je Beitrag bearbeiten, PDF-Seitenbereiche prüfen und bestätigte PDF/HTML/JATS Article Authoring-Dateien und Seitenzahlen übertragen.",
@@ -184,6 +193,6 @@ export default function RecentStudioDevelopments() {
         <h3><Link to={'/docs/studio/' + slug}>{heading}</Link></h3>
         <p>{description}</p>
       </article>)}</div>
-    <Link to="/docs/studio/updates/2026-11-27">{title}</Link>
+    <Link to="/docs/studio/updates/2026-11-29">{title}</Link>
   </section>;
 }
