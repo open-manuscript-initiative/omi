@@ -16,6 +16,7 @@ export function resolveAnchorSnapshot(snapshot) {
   }
   for (const [i,a] of snapshot.anchors.entries()) {
     if (anchors.has(a.id)) diagnostics.push({code:'DUPLICATE_ANCHOR_ID',path:'/anchors/'+i+'/id'});
+    else if (objects.has(a.id)) diagnostics.push({code:'ANCHOR_OBJECT_ID_COLLISION',path:'/anchors/'+i+'/id'});
     anchors.add(a.id);
   }
   if (diagnostics.length) return finish('invalid',true);
