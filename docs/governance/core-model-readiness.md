@@ -173,3 +173,7 @@ The snapshot pins the specification baseline and Studio main commit, and records
 ## Anchor model follow-up — 2026-11-29
 
 [OMI-SPEC-110 Draft 0.2.0](https://openmanuscript.org/docs/specifications/anchor-model/) adds 12 permanent requirements and a separate executable review profile. It is outside the historical four-model 66-requirement baseline. No promotion or Studio coverage increase is claimed.
+
+## Annotation model follow-up — 2026-11-29
+
+[OMI-SPEC-130 Draft 0.3.0](https://openmanuscript.org/docs/specifications/annotation-model/) adds 18 permanent requirements and a separate annotation snapshot review profile building on OMI-SPEC-110 Draft 0.2.0. This supplements rather than rewrites the historical 66-requirement core baseline. No promotion or Studio coverage increase is claimed.

@@ -131,7 +131,7 @@ Die Entwicklung wurde beendet, bevor die Spezifikation den Status „Stable“ e
 | `OMI-SPEC-100` | Dokumentmodell | Aktiv | Entwurf | 0.2.0 | `docs/specifications/document-model.md` |
 | `OMI-SPEC-110` | Anchor-Modell | Aktiv | Entwurf | 0.2.0 | `docs/specifications/anchor-model.md` |
 | `OMI-SPEC-120` | Scholarly Object Model | Aktiv | Entwurf | 0.3.0 | `docs/specifications/core/scholarly-object-model.md` |
-| `OMI-SPEC-130` | Annotationsmodell | Aktiv | Entwurf | 0.2.0 | `docs/specifications/annotation-model.md` |
+| `OMI-SPEC-130` | Annotationsmodell | Aktiv | Entwurf | 0.3.0 | `docs/specifications/annotation-model.md` |
 | `OMI-SPEC-140` | Metadatenmodell | Aktiv | Entwurf | 0.2.0 | `docs/specifications/metadata-model.md` |
 | `OMI-SPEC-150` | Identitäts- und Mitwirkermodell | Aktiv | Entwurf | 0.1.0 | `docs/specifications/identity-contributor-model.md` |
 | `OMI-SPEC-160` | Versionsverwaltung und Änderungsmodell | Aktiv | Entwurf | 0.1.0 | `docs/specifications/versioning-change-model.md` |

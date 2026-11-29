@@ -131,7 +131,7 @@ OMI използва диапазони от числа, базирани на �
 | `OMI-SPEC-100` | Модел на документа | Активен | Чернова | 0.1.0 | `docs/specifications/document-model.md` |
 | `OMI-SPEC-110` | Модел „Anchor“ | Активен | Проект | 0.2.0 | `docs/specifications/anchor-model.md` |
 | `OMI-SPEC-120` | Модел на научни обекти | Активен | Чернова | 0.1.0 | `docs/specifications/core/scholarly-object-model.md` |
-| `OMI-SPEC-130` | Модел за анотиране | Активен | Чернова | 0.2.0 | `docs/specifications/annotation-model.md` |
+| `OMI-SPEC-130` | Модел за анотиране | Активен | Чернова | 0.3.0 | `docs/specifications/annotation-model.md` |
 | `OMI-SPEC-140` | Модел на метаданни | Активен | Чернова | 0.1.0 | `docs/specifications/metadata-model.md` |
 | `OMI-SPEC-150` | Модел за идентичност и сътрудници | Активен | Чернова | 0.1.0 | `docs/specifications/identity-contributor-model.md` |
 | `OMI-SPEC-160` | Модел за версии и промени | Активен | Чернова | 0.1.0 | `docs/specifications/versioning-change-model.md` |

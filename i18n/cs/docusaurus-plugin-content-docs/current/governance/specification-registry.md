@@ -131,7 +131,7 @@ Vývoj byl ukončen ještě předtím, než se specifikace stala stabilní. Iden
 | `OMI-SPEC-100` | Model dokumentu | Aktivní | Návrh | 0.1.0 | `docs/specifications/document-model.md` |
 | `OMI-SPEC-110` | Model Anchor | Aktivní | Verze | 0.2.0 | `docs/specifications/anchor-model.md` |
 | `OMI-SPEC-120` | Scholarly Object Model | Aktivní | Návrh | 0.1.0 | `docs/specifications/core/scholarly-object-model.md` |
-| `OMI-SPEC-130` | Model anotací | Aktivní | Návrh | 0.2.0 | `docs/specifications/annotation-model.md` |
+| `OMI-SPEC-130` | Model anotací | Aktivní | Návrh | 0.3.0 | `docs/specifications/annotation-model.md` |
 | `OMI-SPEC-140` | Model metadat | Aktivní | Návrh | 0.1.0 | `docs/specifications/metadata-model.md` |
 | `OMI-SPEC-150` | Identita a model přispěvatelů | Aktivní | Návrh | 0.1.0 | `docs/specifications/identity-contributor-model.md` |
 | `OMI-SPEC-160` | Model verzí a změn | Aktivní | Návrh | 0.1.0 | `docs/specifications/versioning-change-model.md` |

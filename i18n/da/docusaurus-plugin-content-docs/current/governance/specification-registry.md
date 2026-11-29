@@ -131,7 +131,7 @@ Udviklingen blev afsluttet, før specifikationen blev »Stable«. Identifikatore
 | `OMI-SPEC-100` | Dokumentmodel | Aktiv | Udkast | 0.1.0 | `docs/specifications/document-model.md` |
 | `OMI-SPEC-110` | Anchor-model | Aktiv | Udkast | 0.2.0 | `docs/specifications/anchor-model.md` |
 | `OMI-SPEC-120` | Scholarly Object Model | Aktiv | Udkast | 0.1.0 | `docs/specifications/core/scholarly-object-model.md` |
-| `OMI-SPEC-130` | Annotationsmodel | Aktiv | Udkast | 0.2.0 | `docs/specifications/annotation-model.md` |
+| `OMI-SPEC-130` | Annotationsmodel | Aktiv | Udkast | 0.3.0 | `docs/specifications/annotation-model.md` |
 | `OMI-SPEC-140` | Metadatamodel | Aktiv | Udkast | 0.1.0 | `docs/specifications/metadata-model.md` |
 | `OMI-SPEC-150` | Identitets- og bidragsmodellen | Aktiv | Udkast | 0.1.0 | `docs/specifications/identity-contributor-model.md` |
 | `OMI-SPEC-160` | Versionsstyring og ændringsmodel | Aktiv | Udkast | 0.1.0 | `docs/specifications/versioning-change-model.md` |
