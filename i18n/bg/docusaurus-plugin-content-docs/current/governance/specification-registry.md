@@ -155,7 +155,7 @@ OMI използва диапазони от числа, базирани на �
 | Идентификатор | Официално наименование | Разпределение | Живот | Версия | Каноничен път |
 |---|---|---|---|---|---|
 | `OMI-SPEC-300` | Архитектура на плъгините | Активна | Чернова | 0.2.0 | `docs/specifications/plugin-architecture.md` |
-| `OMI-SPEC-310` | Платформа API | Активна | Чернова | 0.1.0 | `docs/specifications/api.md` |
+| `OMI-SPEC-310` | Платформа API | Активна | Чернова | 0.2.0 | `docs/specifications/api.md` |
 | `OMI-SPEC-320` | Формат на файла | Активен | Проект | 0.2.0 | `docs/specifications/file-format.md` |
 | `OMI-SPEC-330` | Контейнерна архитектура | Активна | Чернова | 0.1.0 | `docs/specifications/container-architecture.md` |
 | `OMI-SPEC-340` | Модел за внос и износ | Запазено | — | — | `docs/specifications/import-export-model.md` |

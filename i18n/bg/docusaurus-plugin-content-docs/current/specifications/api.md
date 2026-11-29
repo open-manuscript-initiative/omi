@@ -5,6 +5,8 @@ sidebar_label: ПлатформаAPI
 sidebar_position: 19
 ---
 
+> Historical translation: Draft 0.1.0. [Current normative Draft 0.2.0](https://openmanuscript.org/docs/specifications/api/).
+
 # OMI-SPEC-310 — Платформа „API“
 
 ## Статус

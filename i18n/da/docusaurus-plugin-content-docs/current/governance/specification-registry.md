@@ -155,7 +155,7 @@ Udviklingen blev afsluttet, før specifikationen blev »Stable«. Identifikatore
 | Identifikator | Officiel titel | Tildeling | Livscyklus | Version | Kanonisk sti |
 |---|---|---|---|---|---|
 | `OMI-SPEC-300` | Plugin-arkitektur | Aktiv | Udkast | 0.2.0 | `docs/specifications/plugin-architecture.md` |
-| `OMI-SPEC-310` | Platform API | Aktiv | Udkast | 0.1.0 | `docs/specifications/api.md` |
+| `OMI-SPEC-310` | Platform API | Aktiv | Udkast | 0.2.0 | `docs/specifications/api.md` |
 | `OMI-SPEC-320` | Filformat | Aktiv | Udkast | 0.2.0 | `docs/specifications/file-format.md` |
 | `OMI-SPEC-330` | Containerarkitektur | Aktiv | Udkast | 0.1.0 | `docs/specifications/container-architecture.md` |
 | `OMI-SPEC-340` | Import- og eksportmodel | Reserveret | — | — | `docs/specifications/import-export-model.md` |

@@ -229,3 +229,7 @@ The snapshot pins the specification baseline and Studio main commit, and records
 ## Plugin architecture follow-up — 2026-11-29
 
 [OMI-SPEC-300 Draft 0.2.0](https://openmanuscript.org/docs/specifications/plugin-architecture/) adds 22 permanent requirements and a bounded activation-prerequisite profile. Host compatibility, dependency graph, package/manifest bindings, scoped grants and lifecycle are independently checked. Actual installation, execution isolation, revocation and independent conformance remain separate. Historical evidence remains unchanged.
+
+## Platform API follow-up — 2026-11-29
+
+[OMI-SPEC-310 Draft 0.2.0](https://openmanuscript.org/docs/specifications/api/) adds 23 permanent requirements and an executable operation review profile. Revision preconditions, exact fingerprints, independently bound scoped ledger evidence and current authorization are tested separately from actual API execution. Historical evidence remains unchanged.

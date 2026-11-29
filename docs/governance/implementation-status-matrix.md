@@ -125,3 +125,7 @@ Every stronger status still requires exact normative applicability, code/test ma
 | 0.6.0 | 2026-10-31 | Rebuilt all-model source/code inventory, corrected 0.3.0 runtime and version drift, added 66-requirement core review evidence and explicit open gates. No lifecycle promotion. |
 
 Earlier evidence baselines remain available in repository history; their old counts are not current completion percentages.
+
+## Platform API follow-up — 2026-11-29
+
+[OMI-SPEC-310](https://openmanuscript.org/docs/specifications/api/) advances to Draft 0.2.0 with 23 requirements and bounded operation/ledger review. No live API or atomic enforcement is claimed; historical evidence remains unchanged.
