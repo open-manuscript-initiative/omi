@@ -1,0 +1,1456 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openmanuscript.org/schemas/omi-rendering-profile-0.1.schema.json",
+  "title": "OMI Rendering Profile Review",
+  "type": "object",
+  "properties": {
+    "profile": {
+      "const": "urn:omi:profile:rendering-profile-review:0.1.0"
+    },
+    "publicationProfile": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "\\S"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "\\S"
+        },
+        "styles": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256,
+                "pattern": "\\S"
+              },
+              "version": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256,
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "id",
+              "version"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 64,
+          "minItems": 1
+        },
+        "defaultStyle": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256,
+              "pattern": "\\S"
+            },
+            "version": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256,
+              "pattern": "\\S"
+            }
+          },
+          "required": [
+            "id",
+            "version"
+          ],
+          "additionalProperties": false
+        },
+        "baselineRules": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "role": {
+                "enum": [
+                  "document-title",
+                  "subtitle",
+                  "author-list",
+                  "abstract",
+                  "keywords",
+                  "heading-1",
+                  "heading-2",
+                  "body",
+                  "blockquote",
+                  "footnote",
+                  "endnote",
+                  "figure-caption",
+                  "table-caption",
+                  "bibliography-entry",
+                  "running-header",
+                  "running-footer"
+                ]
+              },
+              "properties": {
+                "type": "object",
+                "properties": {
+                  "fontResourceId": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 256,
+                        "pattern": "\\S"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "fontSizeMpt": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 1000,
+                        "maximum": 200000
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "leadingMpt": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 1000,
+                        "maximum": 400000
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "spaceBeforeUm": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 1000000
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "spaceAfterUm": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 1000000
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "firstLineIndentUm": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": -1000000,
+                        "maximum": 1000000
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "alignment": {
+                    "anyOf": [
+                      {
+                        "enum": [
+                          "left",
+                          "right",
+                          "center",
+                          "justify",
+                          "start",
+                          "end"
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "keepWithNext": {
+                    "anyOf": [
+                      {
+                        "type": "boolean"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "widows": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 20
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "orphans": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 20
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "hyphenation": {
+                    "anyOf": [
+                      {
+                        "enum": [
+                          "off",
+                          "language-aware"
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [],
+                "additionalProperties": false,
+                "minProperties": 1
+              }
+            },
+            "required": [
+              "role",
+              "properties"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 256,
+          "minItems": 0
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "styles",
+        "defaultStyle",
+        "baselineRules"
+      ],
+      "additionalProperties": false
+    },
+    "styles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": "\\S"
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": "\\S"
+          },
+          "basedOn": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256,
+                "pattern": "\\S"
+              },
+              "version": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256,
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "id",
+              "version"
+            ],
+            "additionalProperties": false
+          },
+          "rules": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "role": {
+                  "enum": [
+                    "document-title",
+                    "subtitle",
+                    "author-list",
+                    "abstract",
+                    "keywords",
+                    "heading-1",
+                    "heading-2",
+                    "body",
+                    "blockquote",
+                    "footnote",
+                    "endnote",
+                    "figure-caption",
+                    "table-caption",
+                    "bibliography-entry",
+                    "running-header",
+                    "running-footer"
+                  ]
+                },
+                "properties": {
+                  "type": "object",
+                  "properties": {
+                    "fontResourceId": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 256,
+                          "pattern": "\\S"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "fontSizeMpt": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": 1000,
+                          "maximum": 200000
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "leadingMpt": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": 1000,
+                          "maximum": 400000
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "spaceBeforeUm": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 1000000
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "spaceAfterUm": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 1000000
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "firstLineIndentUm": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": -1000000,
+                          "maximum": 1000000
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "alignment": {
+                      "anyOf": [
+                        {
+                          "enum": [
+                            "left",
+                            "right",
+                            "center",
+                            "justify",
+                            "start",
+                            "end"
+                          ]
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "keepWithNext": {
+                      "anyOf": [
+                        {
+                          "type": "boolean"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "widows": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 20
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "orphans": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 20
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "hyphenation": {
+                      "anyOf": [
+                        {
+                          "enum": [
+                            "off",
+                            "language-aware"
+                          ]
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false,
+                  "minProperties": 1
+                }
+              },
+              "required": [
+                "role",
+                "properties"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 256,
+            "minItems": 0
+          },
+          "variants": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "target": {
+                  "enum": [
+                    "pdf-print",
+                    "pdf-interactive",
+                    "html",
+                    "epub"
+                  ]
+                },
+                "rules": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "role": {
+                        "enum": [
+                          "document-title",
+                          "subtitle",
+                          "author-list",
+                          "abstract",
+                          "keywords",
+                          "heading-1",
+                          "heading-2",
+                          "body",
+                          "blockquote",
+                          "footnote",
+                          "endnote",
+                          "figure-caption",
+                          "table-caption",
+                          "bibliography-entry",
+                          "running-header",
+                          "running-footer"
+                        ]
+                      },
+                      "properties": {
+                        "type": "object",
+                        "properties": {
+                          "fontResourceId": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 256,
+                                "pattern": "\\S"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "fontSizeMpt": {
+                            "anyOf": [
+                              {
+                                "type": "integer",
+                                "minimum": 1000,
+                                "maximum": 200000
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "leadingMpt": {
+                            "anyOf": [
+                              {
+                                "type": "integer",
+                                "minimum": 1000,
+                                "maximum": 400000
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "spaceBeforeUm": {
+                            "anyOf": [
+                              {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 1000000
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "spaceAfterUm": {
+                            "anyOf": [
+                              {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 1000000
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "firstLineIndentUm": {
+                            "anyOf": [
+                              {
+                                "type": "integer",
+                                "minimum": -1000000,
+                                "maximum": 1000000
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "alignment": {
+                            "anyOf": [
+                              {
+                                "enum": [
+                                  "left",
+                                  "right",
+                                  "center",
+                                  "justify",
+                                  "start",
+                                  "end"
+                                ]
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "keepWithNext": {
+                            "anyOf": [
+                              {
+                                "type": "boolean"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "widows": {
+                            "anyOf": [
+                              {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 20
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "orphans": {
+                            "anyOf": [
+                              {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 20
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "hyphenation": {
+                            "anyOf": [
+                              {
+                                "enum": [
+                                  "off",
+                                  "language-aware"
+                                ]
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [],
+                        "additionalProperties": false,
+                        "minProperties": 1
+                      }
+                    },
+                    "required": [
+                      "role",
+                      "properties"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "maxItems": 256,
+                  "minItems": 0
+                }
+              },
+              "required": [
+                "target",
+                "rules"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 16,
+            "minItems": 0
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "rules",
+          "variants"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 64,
+      "minItems": 1
+    },
+    "selectedStyle": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "\\S"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "id",
+        "version"
+      ],
+      "additionalProperties": false
+    },
+    "target": {
+      "enum": [
+        "pdf-print",
+        "pdf-interactive",
+        "html",
+        "epub"
+      ]
+    },
+    "renderer": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "\\S"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "id",
+        "version"
+      ],
+      "additionalProperties": false
+    },
+    "resources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": "\\S"
+          },
+          "kind": {
+            "enum": [
+              "font",
+              "icc"
+            ]
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "sha256"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 256,
+      "minItems": 0
+    },
+    "rendererBaseline": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "role": {
+            "enum": [
+              "document-title",
+              "subtitle",
+              "author-list",
+              "abstract",
+              "keywords",
+              "heading-1",
+              "heading-2",
+              "body",
+              "blockquote",
+              "footnote",
+              "endnote",
+              "figure-caption",
+              "table-caption",
+              "bibliography-entry",
+              "running-header",
+              "running-footer"
+            ]
+          },
+          "properties": {
+            "type": "object",
+            "properties": {
+              "fontResourceId": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256,
+                    "pattern": "\\S"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "fontSizeMpt": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 1000,
+                    "maximum": 200000
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "leadingMpt": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 1000,
+                    "maximum": 400000
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "spaceBeforeUm": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1000000
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "spaceAfterUm": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1000000
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "firstLineIndentUm": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": -1000000,
+                    "maximum": 1000000
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "alignment": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "left",
+                      "right",
+                      "center",
+                      "justify",
+                      "start",
+                      "end"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "keepWithNext": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "widows": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 20
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "orphans": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 20
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "hyphenation": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "off",
+                      "language-aware"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [],
+            "additionalProperties": false,
+            "minProperties": 1
+          }
+        },
+        "required": [
+          "role",
+          "properties"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 256,
+      "minItems": 0
+    },
+    "overrides": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "role": {
+            "enum": [
+              "document-title",
+              "subtitle",
+              "author-list",
+              "abstract",
+              "keywords",
+              "heading-1",
+              "heading-2",
+              "body",
+              "blockquote",
+              "footnote",
+              "endnote",
+              "figure-caption",
+              "table-caption",
+              "bibliography-entry",
+              "running-header",
+              "running-footer"
+            ]
+          },
+          "properties": {
+            "type": "object",
+            "properties": {
+              "fontResourceId": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256,
+                    "pattern": "\\S"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "fontSizeMpt": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 1000,
+                    "maximum": 200000
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "leadingMpt": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 1000,
+                    "maximum": 400000
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "spaceBeforeUm": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1000000
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "spaceAfterUm": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1000000
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "firstLineIndentUm": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": -1000000,
+                    "maximum": 1000000
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "alignment": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "left",
+                      "right",
+                      "center",
+                      "justify",
+                      "start",
+                      "end"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "keepWithNext": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "widows": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 20
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "orphans": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 20
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "hyphenation": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "off",
+                      "language-aware"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [],
+            "additionalProperties": false,
+            "minProperties": 1
+          }
+        },
+        "required": [
+          "role",
+          "properties"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 256,
+      "minItems": 0
+    },
+    "page": {
+      "type": "object",
+      "properties": {
+        "trimWidthUm": {
+          "type": "integer",
+          "minimum": 1000,
+          "maximum": 2000000
+        },
+        "trimHeightUm": {
+          "type": "integer",
+          "minimum": 1000,
+          "maximum": 2000000
+        },
+        "margins": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "mode": {
+                  "const": "single"
+                },
+                "top": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000000
+                },
+                "bottom": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000000
+                },
+                "left": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000000
+                },
+                "right": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000000
+                }
+              },
+              "required": [
+                "mode",
+                "top",
+                "bottom",
+                "left",
+                "right"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "mode": {
+                  "const": "facing"
+                },
+                "top": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000000
+                },
+                "bottom": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000000
+                },
+                "inner": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000000
+                },
+                "outer": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000000
+                },
+                "startParity": {
+                  "enum": [
+                    "odd",
+                    "even"
+                  ]
+                },
+                "binding": {
+                  "enum": [
+                    "left",
+                    "right"
+                  ]
+                }
+              },
+              "required": [
+                "mode",
+                "top",
+                "bottom",
+                "inner",
+                "outer",
+                "startParity",
+                "binding"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "bleedUm": {
+          "type": "object",
+          "properties": {
+            "top": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000
+            },
+            "bottom": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000
+            },
+            "left": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000
+            },
+            "right": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000
+            }
+          },
+          "required": [
+            "top",
+            "bottom",
+            "left",
+            "right"
+          ],
+          "additionalProperties": false
+        },
+        "mediaAllowanceUm": {
+          "type": "object",
+          "properties": {
+            "top": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000
+            },
+            "bottom": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000
+            },
+            "left": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000
+            },
+            "right": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000
+            }
+          },
+          "required": [
+            "top",
+            "bottom",
+            "left",
+            "right"
+          ],
+          "additionalProperties": false
+        },
+        "noteOverflow": {
+          "enum": [
+            "continue",
+            "fail-on-overflow"
+          ]
+        },
+        "runningHeads": {
+          "type": "boolean"
+        },
+        "pageNumbers": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "trimWidthUm",
+        "trimHeightUm",
+        "margins",
+        "bleedUm",
+        "mediaAllowanceUm",
+        "noteOverflow",
+        "runningHeads",
+        "pageNumbers"
+      ],
+      "additionalProperties": false
+    },
+    "press": {
+      "type": "object",
+      "properties": {
+        "outputIntentResourceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "\\S"
+        },
+        "process": {
+          "const": "cmyk"
+        },
+        "spotInks": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": "\\S"
+          },
+          "maxItems": 32,
+          "minItems": 0
+        },
+        "spotPolicy": {
+          "enum": [
+            "preserve",
+            "convert-to-process"
+          ]
+        },
+        "marks": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "crop",
+              "registration",
+              "colour-bar",
+              "page-info"
+            ]
+          },
+          "maxItems": 4,
+          "minItems": 0
+        },
+        "marksExtentUm": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000
+        },
+        "raster": {
+          "type": "object",
+          "properties": {
+            "scope": {
+              "enum": [
+                "images",
+                "all-content"
+              ]
+            },
+            "dpi": {
+              "type": "integer",
+              "minimum": 72,
+              "maximum": 4800
+            }
+          },
+          "required": [
+            "scope",
+            "dpi"
+          ],
+          "additionalProperties": false
+        },
+        "screen": {
+          "type": "object",
+          "properties": {
+            "linesPerInch": {
+              "type": "integer",
+              "minimum": 10,
+              "maximum": 600
+            },
+            "angleDegrees": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 179
+            }
+          },
+          "required": [
+            "linesPerInch",
+            "angleDegrees"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "outputIntentResourceId",
+        "process",
+        "spotInks",
+        "spotPolicy",
+        "marks",
+        "marksExtentUm"
+      ],
+      "additionalProperties": false
+    },
+    "requestedConformance": {
+      "enum": [
+        "PDF/X-1a",
+        "PDF/X-3",
+        "PDF/X-4",
+        "PDF/A-1b",
+        "PDF/A-2b",
+        "PDF/A-3b",
+        "PDF/A-4"
+      ]
+    }
+  },
+  "required": [
+    "profile",
+    "publicationProfile",
+    "styles",
+    "target",
+    "renderer",
+    "resources",
+    "rendererBaseline",
+    "overrides"
+  ],
+  "additionalProperties": false
+}

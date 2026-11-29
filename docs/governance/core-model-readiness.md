@@ -221,3 +221,7 @@ The snapshot pins the specification baseline and Studio main commit, and records
 ## Publishing model follow-up — 2026-11-29
 
 [OMI-SPEC-230 Draft 0.2.0](https://openmanuscript.org/docs/specifications/publishing-model/) adds 22 permanent requirements and an executable release-evidence profile. Accepted source, generated artifact, validation, approval, delivery and DOI deposit remain separate evidence states. Historical evidence remains unchanged.
+
+## Rendering model follow-up — 2026-11-29
+
+[OMI-SPEC-240 Draft 0.2.0](https://openmanuscript.org/docs/specifications/rendering-publication-profile-model/) adds 16 permanent requirements and a bounded cascade, geometry, press-intent and capability review profile. Actual rendering, font/ICC byte verification, PDF conformance and independent interoperability remain separate. Historical evidence remains unchanged.

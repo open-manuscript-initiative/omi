@@ -149,7 +149,7 @@ Development ended before the specification became Stable. The identifier remains
 | `OMI-SPEC-221` | Reference Library and Registry Architecture | Active | Draft | 0.2.0 | `docs/specifications/reference-library-registry.md` |
 | `OMI-SPEC-225` | Source and Derivation Model | Active | Draft | 0.3.0 | `docs/specifications/source-attribution-model.md` |
 | `OMI-SPEC-230` | Publishing Model | Active | Draft | 0.2.0 | `docs/specifications/publishing-model.md` |
-| `OMI-SPEC-240` | Rendering and Publication Profile Model | Active | Draft | 0.1.0 | `docs/specifications/rendering-publication-profile-model.md` |
+| `OMI-SPEC-240` | Rendering and Publication Profile Model | Active | Draft | 0.2.0 | `docs/specifications/rendering-publication-profile-model.md` |
 
 ### 6.3 Platform, exchange, and conformance
 
