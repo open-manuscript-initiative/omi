@@ -17,7 +17,7 @@ for (const locale of ['', 'hu', 'de']) {
     const html = await readFile(file, 'utf8');
     for (const name of names) {
       const canonical = 'href="https://openmanuscript.org/evidence/' + name + '"';
-      assert.ok(html.includes(canonical), file + ': missing canonical link to ' + name);
+      assert.ok(html.includes(canonical), file + ': missing canonical link to ' + name + '; found: ' + [...html.matchAll(/href="([^"<>]*remaining-2026-11-11[^"<>]*)"/g)].map(match => match[1]).join(', '));
     }
   }
 }
