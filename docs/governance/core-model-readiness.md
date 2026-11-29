@@ -181,3 +181,7 @@ The snapshot pins the specification baseline and Studio main commit, and records
 ## Identity model follow-up — 2026-11-29
 
 [OMI-SPEC-150 Draft 0.2.0](https://openmanuscript.org/docs/specifications/identity-contributor-model/) adds eight permanent requirements and an executable identity review profile with reference, ORCID syntax/checksum, provenance-presence and contextual attribution checks. This is separate from the historical four-model baseline; no lifecycle promotion or Studio coverage increase is recorded.
+
+## Versioning model follow-up — 2026-11-29
+
+[OMI-SPEC-160 Draft 0.2.0](https://openmanuscript.org/docs/specifications/versioning-change-model/) adds ten requirements, a bounded graph schema and deterministic local validator with executable cases. Graph validity is not event replay, digest verification or independent conformance. The historical four-model baseline remains unchanged.

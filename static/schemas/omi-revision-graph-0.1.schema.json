@@ -1,0 +1,450 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openmanuscript.org/schemas/omi-revision-graph-0.1.schema.json",
+  "title": "OMI Revision Graph Review",
+  "type": "object",
+  "properties": {
+    "profile": {
+      "const": "urn:omi:profile:revision-graph-review:0.1.0"
+    },
+    "entityId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256,
+      "pattern": "\\S"
+    },
+    "historyScope": {
+      "enum": [
+        "complete",
+        "partial"
+      ]
+    },
+    "omissionNotice": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256,
+      "pattern": "\\S"
+    },
+    "headRevisionIds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256,
+        "pattern": "\\S"
+      },
+      "maxItems": 256,
+      "minItems": 1
+    },
+    "revisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": "\\S"
+          },
+          "entityId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": "\\S"
+          },
+          "origin": {
+            "enum": [
+              "creation",
+              "boundary",
+              "commit"
+            ]
+          },
+          "parentRevisionIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256,
+              "pattern": "\\S"
+            },
+            "maxItems": 16,
+            "minItems": 0
+          },
+          "omittedParentIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256,
+              "pattern": "\\S"
+            },
+            "maxItems": 16,
+            "minItems": 0
+          },
+          "changeSetIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256,
+              "pattern": "\\S"
+            },
+            "maxItems": 16,
+            "minItems": 0
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "createdBy": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": "\\S"
+          },
+          "stateDigest": {
+            "type": "object",
+            "properties": {
+              "algorithm": {
+                "const": "sha256"
+              },
+              "value": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "canonicalization": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256,
+                "pattern": "\\S"
+              },
+              "scope": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256,
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "algorithm",
+              "value",
+              "canonicalization",
+              "scope"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "entityId",
+          "origin",
+          "parentRevisionIds",
+          "omittedParentIds",
+          "changeSetIds",
+          "createdAt",
+          "createdBy"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 256,
+      "minItems": 1
+    },
+    "changeSets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": "\\S"
+          },
+          "entityId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": "\\S"
+          },
+          "baseRevisionIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256,
+              "pattern": "\\S"
+            },
+            "maxItems": 16,
+            "minItems": 1
+          },
+          "actorId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": "\\S"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "atomic": {
+            "const": true
+          },
+          "outcome": {
+            "const": "committed"
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256,
+                  "pattern": "\\S"
+                },
+                "operation": {
+                  "enum": [
+                    "create",
+                    "update",
+                    "replace",
+                    "delete",
+                    "restore",
+                    "move",
+                    "reorder",
+                    "attach",
+                    "detach",
+                    "annotate",
+                    "transform",
+                    "redact",
+                    "resolve-conflict",
+                    "revert"
+                  ]
+                },
+                "targetId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256,
+                  "pattern": "\\S"
+                },
+                "revertRevisionId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256,
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "id",
+                "operation",
+                "targetId"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 32,
+            "minItems": 1
+          }
+        },
+        "required": [
+          "id",
+          "entityId",
+          "baseRevisionIds",
+          "actorId",
+          "createdAt",
+          "atomic",
+          "outcome",
+          "events"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 256,
+      "minItems": 0
+    },
+    "branches": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": "\\S"
+          },
+          "headRevisionId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "id",
+          "headRevisionId"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 256,
+      "minItems": 0
+    },
+    "merges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": "\\S"
+          },
+          "resultRevisionId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": "\\S"
+          },
+          "sourceRevisionIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256,
+              "pattern": "\\S"
+            },
+            "maxItems": 16,
+            "minItems": 2
+          },
+          "baseRevisionIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256,
+              "pattern": "\\S"
+            },
+            "maxItems": 16,
+            "minItems": 1
+          },
+          "conflicts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256,
+                  "pattern": "\\S"
+                },
+                "targetId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256,
+                  "pattern": "\\S"
+                },
+                "status": {
+                  "enum": [
+                    "resolved",
+                    "unresolved"
+                  ]
+                },
+                "resolutionEventId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256,
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "id",
+                "targetId",
+                "status"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 16,
+            "minItems": 0
+          },
+          "performedBy": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": "\\S"
+          },
+          "performedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "resultRevisionId",
+          "sourceRevisionIds",
+          "baseRevisionIds",
+          "conflicts",
+          "performedBy",
+          "performedAt"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 256,
+      "minItems": 0
+    },
+    "tombstones": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": "\\S"
+          },
+          "targetId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": "\\S"
+          },
+          "revisionId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": "\\S"
+          },
+          "eventId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "id",
+          "targetId",
+          "revisionId",
+          "eventId"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 256,
+      "minItems": 0
+    }
+  },
+  "required": [
+    "profile",
+    "entityId",
+    "historyScope",
+    "headRevisionIds",
+    "revisions",
+    "changeSets",
+    "branches",
+    "merges",
+    "tombstones"
+  ],
+  "additionalProperties": false
+}

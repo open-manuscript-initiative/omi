@@ -9,7 +9,7 @@ const rows = [...registry.matchAll(/^\| `(OMI-SPEC-\d+)` \| ([^|]+) \| Active \|
 const registryIds = rows.map(([, id]) => id);
 const snapshotIds = inventory.models.map(item => item.id);
 // Explicit post-baseline Draft evolution; dated evidence stays immutable.
-const draftRevisions = new Map([['OMI-SPEC-110', { from: '0.1.0', to: '0.2.0' }], ['OMI-SPEC-130', { from: '0.2.0', to: '0.3.0' }], ['OMI-SPEC-150', { from: '0.1.0', to: '0.2.0' }]]);
+const draftRevisions = new Map([['OMI-SPEC-110', { from: '0.1.0', to: '0.2.0' }], ['OMI-SPEC-130', { from: '0.2.0', to: '0.3.0' }], ['OMI-SPEC-150', { from: '0.1.0', to: '0.2.0' }], ['OMI-SPEC-160', { from: '0.1.0', to: '0.2.0' }]]);
 if (inventory.models.length !== 24 || new Set(snapshotIds).size !== snapshotIds.length
   || new Set(registryIds).size !== registryIds.length) throw new Error('Missing or duplicate readiness models.');
 // This inventory is an immutable 2026-10-31 snapshot. New Draft models may be

@@ -14,6 +14,8 @@ keywords:
   - merging
 ---
 
+> Historical translation: Draft 0.1.0. [Current normative Draft 0.2.0](https://openmanuscript.org/docs/specifications/versioning-change-model/).
+
 # OMI-SPEC-160 — Модел за версии и промени
 
 ## Метаданни на документа

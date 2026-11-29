@@ -22,18 +22,18 @@ keywords:
 |---|---|
 | Identifier | `OMI-SPEC-160` |
 | Title | Versioning and Change Model |
-| Version | `0.1.0` |
+| Version | `0.2.0` |
 | Status | Draft |
 | Document type | Normative |
 | Normative language | English |
 | Editors | OMI maintainers |
-| Last updated | 2026-08-06 |
-| Replaces | None |
+| Last updated | 2026-11-29 |
+| Replaces | 0.1.0 Draft |
 | Replaced by | None |
 | Depends on | `OMI-SPEC-100`, `OMI-SPEC-120`, `OMI-SPEC-140`, `OMI-SPEC-150` |
 | Used by | `OMI-SPEC-170`, `OMI-SPEC-190`, `OMI-SPEC-200`, `OMI-SPEC-230`, `OMI-SPEC-310`, `OMI-SPEC-320`, `OMI-SPEC-340` |
-| Schemas | None published |
-| Profiles | Core Revision History; Branching and Merge; Snapshot Exchange |
+| Schemas | [Bounded revision graph review schema](https://openmanuscript.org/schemas/omi-revision-graph-0.1.schema.json) |
+| Profiles | Core Revision History; Branching and Merge; Snapshot Exchange; bounded revision graph review (unapproved) |
 | Implementation status | [OMI Implementation Status Matrix](https://openmanuscript.org/docs/governance/implementation-status-matrix/) |
 | Issue tracker | Open Manuscript Initiative repository issues |
 
@@ -1035,6 +1035,42 @@ A validator SHOULD report a warning when:
 - a branch name is used as a revision identifier;
 - a large update event obscures independently meaningful semantic changes.
 
+### 22.1 Additional normative requirements
+
+**REQ-VCH-019:** A validator MUST distinguish duplicate identities, missing references and represented ancestry cycles; it MUST NOT repair the graph by discarding edges.
+
+**REQ-VCH-020:** A bounded history profile MUST identify each omitted parent at its included boundary and MUST NOT present omitted ancestry as an actual creation revision.
+
+**REQ-VCH-021:** A committed change set MUST be associated unambiguously with its result revision. Its declared base revisions MUST agree with that result's causal parents under the selected profile.
+
+**REQ-VCH-022:** A declared merge base MUST be a common ancestor of all incorporated source revisions; incomplete ancestry evidence MUST NOT be treated as proof of this relation.
+
+**REQ-VCH-023:** A conflict reported resolved MUST reference a resolution event belonging to the result revision's change sets; a resolution in unrelated history MUST NOT establish resolution of this merge.
+
+**REQ-VCH-024:** A revert target MUST identify retained prior history or explicitly unresolved external evidence; a future or unrelated revision MUST NOT be represented as a verified ancestor being reverted.
+
+**REQ-VCH-025:** A head or branch reference MUST resolve within the declared history view or be explicitly represented as unresolved; it MUST NOT implicitly create a revision.
+
+**REQ-VCH-026:** A validator MUST bound graph traversal, record counts and diagnostic disclosure. Incomplete inspection MUST NOT be reported as full validity.
+
+**REQ-VCH-027:** Successful structural or graph validation MUST NOT imply successful event replay, atomic persistence, digest verification, signature verification, actor authentication or publication authorization.
+
+**REQ-VCH-028:** A tombstone used as deletion evidence MUST bind the deleted object, deletion event and result revision consistently; detachment or redaction MUST NOT silently stand in for deletion.
+
+### 22.2 Bounded revision graph review profile
+
+The unapproved profile `urn:omi:profile:revision-graph-review:0.1.0` is a closed synthetic projection of a single versioned entity. It is not a canonical OMI-SPEC-320 serialization or a database transaction format. The [JSON Schema](https://openmanuscript.org/schemas/omi-revision-graph-0.1.schema.json) and [local reference validator](https://openmanuscript.org/tools/revision-graph-review-0.1.mjs) exercise a limited validator role without network access or mutation.
+
+The envelope identifies an entity, history scope (complete or partial), revisions, change sets, branches, heads, merges and tombstones. All record identifiers (including change events and conflict records) are unique within the profile. Actor references are opaque assertions, not credentials or authenticated identities. Each revision declares creation, boundary, or ordinary commit origin. A complete graph has exactly one creation root. A partial graph must declare an omission notice and each missing-parent reference on a boundary revision; the declared omitted parent set must exactly match its missing parents. Included parent edges remain subject to cycle checks. A boundary must have at least one omitted parent. Snapshot-only exchange is described by the broader model and is not included here.
+
+Creation and boundary revisions carry no change sets in this projection; an ordinary commit carries at least one change set. Every change set belongs to exactly one included result revision, its base set equals that revision's parent set, and its atomic outcome is committed. Actual event execution is outside this profile. All included revisions must be reachable from declared heads by following included parent edges; each branch refers to a declared head. Multiple-parent commits require exactly one merge record with the same source parent set and at least one declared common ancestor, proven through included edges. Unresolved conflicts are explicitly represented and do not establish publication readiness. Resolved conflicts require a matching resolve-conflict event in the result's change sets, targeting the same object; an event cannot resolve two conflicts. Revert events identify a strict included ancestor of their result. Delete events require exactly one matching tombstone, while other operations cannot supply deletion evidence.
+
+The schema restricts event data to stable target IDs and operation metadata. It does not contain before/after text, secrets or a full revision snapshot. A digest descriptor, if present, declares SHA-256, canonicalization and scope; the validator does not recompute it. Timestamps are explicit offset-aware instants validated by the structural gate, not used for ancestry. Clock skew alone is not a graph error.
+
+The caller MUST apply a 2 MiB UTF-8 byte limit and the published schema before invoking the module. Bounds: 256 records per top-level collection; 16 parents, change-set references, bases or conflicts per record; 32 events per change set; 256 UTF-16 units per string. The validator returns an indeterminate result on its additional resource limits, reports only stable codes and structural paths, and never performs repair. A successful result denotes graph validity within this profile, not proof of full history, replay, authentication, immutability across snapshots, digest validity, permission enforcement, or independent conformance.
+
+Cross-entity atomic transactions, event application and inverse operations, snapshot reconstruction and digest canonicalization, signatures, complete OMI-SPEC-150 identity resolution, authorization, history redaction, and external merge-base evidence remain outside this executable profile. Unknown semantics must be preserved or reported as loss. The profile must not be used as a destructive migration filter.
+
 ## 23. Processing unknown and extension data
 
 A lossless consumer MUST preserve:
@@ -1295,11 +1331,22 @@ These issues do not prevent implementation of the Core Revision History profile.
 | `REQ-VCH-016` | Timestamp and causality separation |
 | `REQ-VCH-017` | Digest algorithm and scope |
 | `REQ-VCH-018` | Atomicity |
+| `REQ-VCH-019` | Graph integrity |
+| `REQ-VCH-020` | Explicit boundary |
+| `REQ-VCH-021` | Change ownership |
+| `REQ-VCH-022` | Merge ancestry |
+| `REQ-VCH-023` | Resolution evidence |
+| `REQ-VCH-024` | Revert ancestry |
+| `REQ-VCH-025` | Head and branch integrity |
+| `REQ-VCH-026` | Bounded inspection |
+| `REQ-VCH-027` | Trust boundaries |
+| `REQ-VCH-028` | Deletion evidence |
 
 ## 35. Change history
 
 | Version | Date | Summary |
 |---|---|---|
+| 0.2.0 | 2026-11-29 | Added ten normative requirements and a bounded revision graph review schema, validator and executable cases; Draft retained. |
 | 0.1.0 | 2026-08-06 | Initial Draft defining immutable revisions, semantic change sets and events, revision graphs, snapshots, branches, merges, conflicts, reverts, tombstones, provenance, integrity, partial-history exchange, and implementation guidance. |
 
 ## 36. Summary
