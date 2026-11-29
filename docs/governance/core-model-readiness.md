@@ -237,3 +237,7 @@ The snapshot pins the specification baseline and Studio main commit, and records
 ## File-format compatibility follow-up — 2026-11-29
 
 The OMI-SPEC-320 0.2-to-0.3 migration-candidate review strengthens existing requirements without a wire-format version change. The source/candidate byte bindings and local validator checks do not establish complete migration equivalence or Studio adoption.
+
+## Container architecture follow-up — 2026-11-29
+
+[OMI-SPEC-330 Draft 0.2.0](https://openmanuscript.org/docs/specifications/container-architecture/) adds 20 normative requirements and a restricted actual-byte archive review. Historical evidence and Studio serialization remain unchanged; no extraction or independent conformance is claimed.

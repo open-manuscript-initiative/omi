@@ -133,3 +133,7 @@ Earlier evidence baselines remain available in repository history; their old cou
 ## File-format compatibility follow-up — 2026-11-29
 
 OMI-SPEC-320@0.3.0 retains its existing wire schema and approved fixture corpus. Added reference version dispatch, quarantine and bounded migration-candidate tests, plus source-attribution reference checks. The historical Studio and independent implementation evidence remains unchanged.
+
+## Container architecture follow-up — 2026-11-29
+
+[OMI-SPEC-330 Draft 0.2.0](https://openmanuscript.org/docs/specifications/container-architecture/) adds 20 normative requirements and a restricted actual-byte archive review. Historical evidence and Studio serialization remain unchanged; no extraction or independent conformance is claimed.
