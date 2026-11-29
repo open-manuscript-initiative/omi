@@ -26,6 +26,7 @@ test('quote mismatch is not reattached',()=>check(s=>{s.objects[0].text='AXXBğŸ˜
 test('missing target',()=>check(s=>{s.objects[0].id='different';},'MISSING_TARGET'));
 test('stale revision',()=>check(s=>{s.revisionId='r2';},'STALE_REVISION'));
 test('duplicate identities',()=>{check(s=>s.objects.push({id:'b'}),'DUPLICATE_OBJECT_ID');check(s=>s.anchors.push(s.anchors[0]),'DUPLICATE_ANCHOR_ID');});
+test('anchor and object IDs cannot collide in the same live scope',()=>check(s=>{s.anchors[0].id='b';},'ANCHOR_OBJECT_ID_COLLISION'));
 test('ordered multi-target result',()=>{
   const result=check(s=>s.anchors[0].targets.push({objectId:'missing',revisionId:'r1',selector:{kind:'object'}}),'MISSING_TARGET');
   assert.deepEqual(result.targets.map(t=>t.status),['resolved','unresolved']);
