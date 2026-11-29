@@ -2,12 +2,12 @@
 id: collaboration-permission-model
 title: OMI-SPEC-190 — Együttműködési és jogosultsági modell
 sidebar_label: Együttműködés és jogosultságok
-description: Az OMI-SPEC-190 Draft 0.1.0 magyar nyelvű, nem normatív összefoglalója.
+description: Az OMI-SPEC-190 Draft 0.2.0 magyar nyelvű, nem normatív összefoglalója.
 ---
 
 # OMI-SPEC-190 — Együttműködési és jogosultsági modell
 
-**Állapot:** 0.1.0 Draft — 2026. október 31.
+**Állapot:** 0.2.0 Draft — 2026. november 29.
 
 **A magyar szöveg tájékoztató jellegű.** A teljes, normatív szabványtervezet hiteles szövege angol nyelvű: [OMI-SPEC-190 — Collaboration and Permission Model](https://openmanuscript.org/docs/specifications/collaboration-permission-model/). A tervezet nem jelent hivatalos megfelelőségi tanúsítást.
 
@@ -41,3 +41,6 @@ A [Stúdió élő együttműködési funkciója](https://openmanuscript.org/hu/d
 Szükséges a jogosultságok, meghívások, döntések és auditálási események kanonikus adatsémája; a jogosultság-visszavonást, szerepkör-megkerülést és kettős vak bírálatot ellenőrző negatív tesztek; valamint független megvalósításon alapuló interoperabilitási bizonyíték.
 
 A részletes mérföldkövek az [OMI 1.0 roadmapjában](https://openmanuscript.org/hu/docs/governance/roadmap-to-omi-1.0/), az implementációs bizonyítékok a [státuszmátrixban](https://openmanuscript.org/hu/docs/governance/implementation-status-matrix/) olvashatók.
+## A 0.2.0 tervezet újdonságai
+
+A [gépi séma](https://openmanuscript.org/schemas/omi-permission-decision-0.1.schema.json) és a [helyi referencia-értékelő](https://openmanuscript.org/tools/permission-decision-review-0.1.mjs) a hatókör, a tiltások elsőbbsége, a tagság, a nyelvpárhoz és változathoz kötött fordítói megbízás, a lezárt lektorálás, a munkamenet lejárata és a jogosultsági verzió összhangját ellenőrzi. A szerepkör vagy nyelvi preferencia önmagában nem engedély. A lezárt feladat írási joga megszűnik, a többi feladat külön kezelendő. A profil függetlenül megbízható kontextust igényel; enélkül nincs hozzáférés. Nem éles jogosultságkezelő vagy hitelesítő rendszer. A szerveroldali érvényesítés, anonimitás, visszavonási késleltetés és konkurens változások ellenőrzése még hátravan.

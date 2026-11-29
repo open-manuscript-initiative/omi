@@ -193,3 +193,7 @@ The snapshot pins the specification baseline and Studio main commit, and records
 ## Translation model follow-up — 2026-11-29
 
 [OMI-SPEC-170 Draft 0.2.0](https://openmanuscript.org/docs/specifications/translation-model/) adds ten permanent requirements and a bounded plain-text review profile with exact SHA-256 source/target checks, review binding and per-variant readiness. The journal-style coverage policy is explicitly supplied by the caller; it does not define a universal OMI policy. Historical evidence remains unchanged.
+
+## Collaboration model follow-up — 2026-11-29
+
+[OMI-SPEC-190 Draft 0.2.0](https://openmanuscript.org/docs/specifications/collaboration-permission-model/) adds ten permanent requirements and a bounded authorization-decision schema and local evaluator. The historical evidence remains unchanged. The review evaluator is not a live enforcement service; authentication, revocation races, confidential projections and multi-node behavior need separate evidence.

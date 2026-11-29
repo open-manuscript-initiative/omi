@@ -23,6 +23,8 @@ import EvidenceLink from '@site/src/components/EvidenceLink';
 
 [OMI-SPEC-170](https://openmanuscript.org/docs/specifications/translation-model/) advances to Draft 0.2.0 with a bounded translation snapshot schema, source/target freshness checks and independent metadata/full-text coverage policy. Historical inventory and Studio evidence remain unchanged; no new Studio conformance is claimed.
 
+[OMI-SPEC-190](https://openmanuscript.org/docs/specifications/collaboration-permission-model/) advances to Draft 0.2.0 with a bounded policy-decision review profile, explicit deny precedence, assignment scope, session and epoch checks. Historical inventory and Studio evidence remain unchanged; no operational enforcement or independent conformance is claimed.
+
 ## Evidence baseline
 
 Version **0.16.0**, core validation, identity/reference, export/privacy, metadata, localized conversion, extension, local authoring, authority-boundary and semantic-relationship and remaining-core evidence updated 2026-11-11. The 24-model source/Studio inventory below retains its 2026-10-31 baseline; the separate Studio suites pin newer candidate commits and do not re-audit the deployed release. Informative evidence report; no lifecycle promotion. The registry and exact versioned normative text remain authoritative.

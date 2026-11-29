@@ -1,0 +1,449 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openmanuscript.org/schemas/omi-permission-decision-0.1.schema.json",
+  "title": "OMI Permission Decision Review",
+  "type": "object",
+  "properties": {
+    "profile": {
+      "const": "urn:omi:profile:permission-decision-review:0.1.0"
+    },
+    "policy": {
+      "type": "object",
+      "properties": {
+        "authorityId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "\\S"
+        },
+        "tenantId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "\\S"
+        },
+        "workspaceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "\\S"
+        },
+        "epoch": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "resources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256,
+                "pattern": "\\S"
+              },
+              "kind": {
+                "enum": [
+                  "manuscript",
+                  "section",
+                  "block",
+                  "annotation",
+                  "translation-variant",
+                  "review-assignment",
+                  "artifact"
+                ]
+              },
+              "parentId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256,
+                "pattern": "\\S"
+              },
+              "sourceLanguage": {
+                "type": "string",
+                "pattern": "^[a-z]{2,3}(?:-[A-Z][a-z]{3})?(?:-[A-Z]{2}|-[0-9]{3})?$"
+              },
+              "targetLanguage": {
+                "type": "string",
+                "pattern": "^[a-z]{2,3}(?:-[A-Z][a-z]{3})?(?:-[A-Z]{2}|-[0-9]{3})?$"
+              }
+            },
+            "required": [
+              "id",
+              "kind"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 256,
+          "minItems": 1
+        },
+        "memberships": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "principalId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256,
+                "pattern": "\\S"
+              },
+              "state": {
+                "enum": [
+                  "active",
+                  "suspended",
+                  "removed",
+                  "pending"
+                ]
+              }
+            },
+            "required": [
+              "principalId",
+              "state"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 256,
+          "minItems": 0
+        },
+        "grants": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256,
+                "pattern": "\\S"
+              },
+              "principalId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256,
+                "pattern": "\\S"
+              },
+              "resourceId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256,
+                "pattern": "\\S"
+              },
+              "actions": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "read",
+                    "edit-content",
+                    "edit-metadata",
+                    "annotate",
+                    "edit-translation",
+                    "edit-review",
+                    "submit-review",
+                    "view-history",
+                    "export",
+                    "invite",
+                    "manage-members",
+                    "manage-policy",
+                    "approve-or-publish"
+                  ]
+                },
+                "maxItems": 16,
+                "minItems": 1
+              },
+              "effect": {
+                "enum": [
+                  "allow",
+                  "deny"
+                ]
+              },
+              "status": {
+                "enum": [
+                  "active",
+                  "suspended",
+                  "revoked"
+                ]
+              },
+              "inherit": {
+                "type": "boolean"
+              },
+              "expiresAt": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "id",
+              "principalId",
+              "resourceId",
+              "actions",
+              "effect",
+              "status",
+              "inherit"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 256,
+          "minItems": 0
+        },
+        "assignments": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256,
+                "pattern": "\\S"
+              },
+              "principalId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256,
+                "pattern": "\\S"
+              },
+              "resourceId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256,
+                "pattern": "\\S"
+              },
+              "kind": {
+                "enum": [
+                  "translation",
+                  "review"
+                ]
+              },
+              "state": {
+                "enum": [
+                  "active",
+                  "submitted",
+                  "completed",
+                  "revoked"
+                ]
+              },
+              "sourceLanguage": {
+                "type": "string",
+                "pattern": "^[a-z]{2,3}(?:-[A-Z][a-z]{3})?(?:-[A-Z]{2}|-[0-9]{3})?$"
+              },
+              "targetLanguage": {
+                "type": "string",
+                "pattern": "^[a-z]{2,3}(?:-[A-Z][a-z]{3})?(?:-[A-Z]{2}|-[0-9]{3})?$"
+              }
+            },
+            "required": [
+              "id",
+              "principalId",
+              "resourceId",
+              "kind",
+              "state"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 256,
+          "minItems": 0
+        },
+        "sessions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256,
+                "pattern": "\\S"
+              },
+              "authorityId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256,
+                "pattern": "\\S"
+              },
+              "tenantId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256,
+                "pattern": "\\S"
+              },
+              "workspaceId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256,
+                "pattern": "\\S"
+              },
+              "epoch": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "principalId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256,
+                "pattern": "\\S"
+              },
+              "resourceId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256,
+                "pattern": "\\S"
+              },
+              "actions": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "read",
+                    "edit-content",
+                    "edit-metadata",
+                    "annotate",
+                    "edit-translation",
+                    "edit-review",
+                    "submit-review",
+                    "view-history",
+                    "export",
+                    "invite",
+                    "manage-members",
+                    "manage-policy",
+                    "approve-or-publish"
+                  ]
+                },
+                "maxItems": 16,
+                "minItems": 1
+              },
+              "state": {
+                "enum": [
+                  "active",
+                  "revoked",
+                  "suspended"
+                ]
+              },
+              "expiresAt": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "id",
+              "authorityId",
+              "tenantId",
+              "workspaceId",
+              "epoch",
+              "principalId",
+              "resourceId",
+              "actions",
+              "state",
+              "expiresAt"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 256,
+          "minItems": 0
+        }
+      },
+      "required": [
+        "authorityId",
+        "tenantId",
+        "workspaceId",
+        "epoch",
+        "resources",
+        "memberships",
+        "grants",
+        "assignments",
+        "sessions"
+      ],
+      "additionalProperties": false
+    },
+    "request": {
+      "type": "object",
+      "properties": {
+        "authorityId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "\\S"
+        },
+        "tenantId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "\\S"
+        },
+        "workspaceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "\\S"
+        },
+        "epoch": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "principalId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "\\S"
+        },
+        "resourceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "\\S"
+        },
+        "action": {
+          "enum": [
+            "read",
+            "edit-content",
+            "edit-metadata",
+            "annotate",
+            "edit-translation",
+            "edit-review",
+            "submit-review",
+            "view-history",
+            "export",
+            "invite",
+            "manage-members",
+            "manage-policy",
+            "approve-or-publish"
+          ]
+        },
+        "channel": {
+          "enum": [
+            "direct",
+            "sync"
+          ]
+        },
+        "sessionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "authorityId",
+        "tenantId",
+        "workspaceId",
+        "epoch",
+        "principalId",
+        "resourceId",
+        "action",
+        "channel"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "profile",
+    "policy",
+    "request"
+  ],
+  "additionalProperties": false
+}
