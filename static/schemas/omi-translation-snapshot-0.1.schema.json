@@ -154,6 +154,32 @@
                     "reviewedAt": {
                       "type": "string",
                       "format": "date-time"
+                    },
+                    "sourceManuscriptId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 256,
+                      "pattern": "\\S"
+                    },
+                    "sourceUnitId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 256,
+                      "pattern": "\\S"
+                    },
+                    "variantId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 256,
+                      "pattern": "\\S"
+                    },
+                    "sourceLanguage": {
+                      "type": "string",
+                      "pattern": "^[a-z]{2,3}(?:-[A-Z][a-z]{3})?(?:-[A-Z]{2}|-[0-9]{3})?$"
+                    },
+                    "targetLanguage": {
+                      "type": "string",
+                      "pattern": "^[a-z]{2,3}(?:-[A-Z][a-z]{3})?(?:-[A-Z]{2}|-[0-9]{3})?$"
                     }
                   },
                   "required": [
@@ -162,7 +188,12 @@
                     "targetDigest",
                     "equivalence",
                     "reviewerAgentId",
-                    "reviewedAt"
+                    "reviewedAt",
+                    "sourceManuscriptId",
+                    "sourceUnitId",
+                    "variantId",
+                    "sourceLanguage",
+                    "targetLanguage"
                   ],
                   "additionalProperties": false
                 }

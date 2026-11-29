@@ -46,7 +46,7 @@ export function evaluateTranslationSnapshot(s,policy) {
       const q=p+'/alignments/'+j, u=units.get(a.sourceUnitId);
       const freshness=!u?'missing':u.digest===a.baselineDigest?'current':'stale';
       const review=a.review;
-      const reviewState=!review?'unreviewed':review.sourceRevisionId===a.baselineRevisionId&&review.sourceDigest===a.baselineDigest&&review.targetDigest===textDigest(a.targetText)&&review.equivalence===a.equivalence&&freshness==='current'?'current':'stale';
+      const reviewState=!review?'unreviewed':review.sourceManuscriptId===s.sourceManuscriptId&&review.sourceUnitId===a.sourceUnitId&&review.sourceLanguage===s.sourceLanguage&&review.variantId===v.id&&review.targetLanguage===v.targetLanguage&&review.sourceRevisionId===a.baselineRevisionId&&review.sourceDigest===a.baselineDigest&&review.targetDigest===textDigest(a.targetText)&&review.equivalence===a.equivalence&&freshness==='current'?'current':'stale';
       const result={path:q,state:a.state,freshness,reviewState};
       alignments.push(result);
       if(a.state==='active')active.set(a.sourceUnitId,{a,result});
