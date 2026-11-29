@@ -7,7 +7,7 @@ description: Nichtnormativer deutschsprachiger Überblick über den Entwurf OMI-
 
 # OMI-SPEC-340 — Import- und Exportmodell
 
-**Stand:** Draft 0.2.0 — 29. November 2026.
+**Stand:** Draft 0.3.0 — 29. November 2026.
 
 **Diese Seite ist eine informative Zusammenfassung, keine vollständige normative Übersetzung.** Der verbindliche Text ist der [englische OMI-SPEC-340-Entwurf](https://openmanuscript.org/docs/specifications/import-export-model/) mit den Anforderungen `REQ-IO-001` bis `REQ-IO-034`. Ein Entwurf ist keine stabile Spezifikation und bestätigt keine Studio-Konformität.
 
@@ -34,5 +34,7 @@ Mögliche Resultate sind abgeschlossen, mit Verlust abgeschlossen, fehlgeschlage
 ## Offene Arbeit
 
 Der Entwurf ergänzt ein [begrenztes Prüfschema](https://openmanuscript.org/schemas/omi-exchange-review-0.1.schema.json) und einen [lokalen Berichtsvalidator](https://openmanuscript.org/tools/exchange-review-0.1.mjs) für Status, Verluste, Pflichtinvarianten, Nachweislücken, Datenschutzentscheidungen und Round-Trip-Digests. Die Prüfung führt keine Konvertierung oder Hash-Verifikation durch und bestätigt keine Studio-Konformität.
+
+Draft 0.3.0 ergänzt einen [Mapping-Katalog für sechs Formate](https://openmanuscript.org/examples/omi-exchange/0.1.0/mapping-catalog.json), ein [Snapshot-Schema](https://openmanuscript.org/schemas/omi-exchange-semantic-snapshot-0.1.schema.json) und einen [semantischen Vergleich](https://openmanuscript.org/tools/exchange-semantic-comparison-0.1.mjs). Der Vergleich benötigt separat extrahierte Snapshots und ist kein Dateikonverter oder vollständiger Konformitätsnachweis.
 
 Ein normatives JSON-Schema für Mapping-Profile und Berichte, geprüfte formatbezogene Zuordnungen (z. B. DOCX, ODT, JATS, HTML, EPUB und IDML), Test-Fixtures und unabhängige Interoperabilitätsnachweise stehen noch aus. Der tatsächliche Implementierungsstand ist in der [OMI-Statusmatrix](https://openmanuscript.org/docs/governance/implementation-status-matrix/) getrennt dokumentiert.
