@@ -129,12 +129,12 @@ Die Entwicklung wurde beendet, bevor die Spezifikation den Status „Stable“ e
 |---|---|---|---|---|---|
 | `OMI-SPEC-000` | Grundprinzipien | Aktiv | Entwurf | 0.2.0 | `docs/foundations/core-principles.md` |
 | `OMI-SPEC-100` | Dokumentmodell | Aktiv | Entwurf | 0.2.0 | `docs/specifications/document-model.md` |
-| `OMI-SPEC-110` | Anchor-Modell | Aktiv | Entwurf | 0.1.0 | `docs/specifications/anchor-model.md` |
+| `OMI-SPEC-110` | Anchor-Modell | Aktiv | Entwurf | 0.2.0 | `docs/specifications/anchor-model.md` |
 | `OMI-SPEC-120` | Scholarly Object Model | Aktiv | Entwurf | 0.3.0 | `docs/specifications/core/scholarly-object-model.md` |
-| `OMI-SPEC-130` | Annotationsmodell | Aktiv | Entwurf | 0.2.0 | `docs/specifications/annotation-model.md` |
+| `OMI-SPEC-130` | Annotationsmodell | Aktiv | Entwurf | 0.3.0 | `docs/specifications/annotation-model.md` |
 | `OMI-SPEC-140` | Metadatenmodell | Aktiv | Entwurf | 0.2.0 | `docs/specifications/metadata-model.md` |
-| `OMI-SPEC-150` | Identitäts- und Mitwirkermodell | Aktiv | Entwurf | 0.1.0 | `docs/specifications/identity-contributor-model.md` |
-| `OMI-SPEC-160` | Versionsverwaltung und Änderungsmodell | Aktiv | Entwurf | 0.1.0 | `docs/specifications/versioning-change-model.md` |
+| `OMI-SPEC-150` | Identitäts- und Mitwirkermodell | Aktiv | Entwurf | 0.2.0 | `docs/specifications/identity-contributor-model.md` |
+| `OMI-SPEC-160` | Versionsverwaltung und Änderungsmodell | Aktiv | Entwurf | 0.2.0 | `docs/specifications/versioning-change-model.md` |
 | `OMI-SPEC-170` | Übersetzungsmodell | Reserviert | — | — | `docs/specifications/translation-model.md` |
 | `OMI-SPEC-180` | Validierungsmodell | Reserviert | — | — | `docs/specifications/validation-model.md` |
 | `OMI-SPEC-190` | Modell für Zusammenarbeit und Berechtigungen | Reserviert | — | — | `docs/specifications/collaboration-permission-model.md` |
@@ -143,19 +143,19 @@ Die Entwicklung wurde beendet, bevor die Spezifikation den Status „Stable“ e
 
 | Kennung | Offizieller Titel | Zuweisung | Lebenszyklus | Version | Kanonischer Pfad |
 |---|---|---|---|---|---|
-| `OMI-SPEC-200` | Testversion | Aktiv | Entwurf | 0.1.0 | `docs/specifications/review-model.md` |
-| `OMI-SPEC-210` | Zitiermodell | Aktiv | Entwurf | 0.2.0 | `docs/specifications/citation-model.md` |
-| `OMI-SPEC-220` | Modell für bibliografische Datensätze | Aktiv | Entwurf | 0.1.0 | `docs/specifications/bibliographic-record-model.md` |
-| `OMI-SPEC-221` | Architektur für Referenzbibliothek und Registrierungsstelle | Aktiv | Entwurf | 0.1.0 | `docs/specifications/reference-library-registry.md` |
-| `OMI-SPEC-230` | Veröffentlichungsmodell | Aktiv | Entwurf | 0.1.0 | `docs/specifications/publishing-model.md` |
+| `OMI-SPEC-200` | Testversion | Aktiv | Entwurf | 0.2.0 | `docs/specifications/review-model.md` |
+| `OMI-SPEC-210` | Zitiermodell | Aktiv | Entwurf | 0.3.0 | `docs/specifications/citation-model.md` |
+| `OMI-SPEC-220` | Modell für bibliografische Datensätze | Aktiv | Entwurf | 0.2.0 | `docs/specifications/bibliographic-record-model.md` |
+| `OMI-SPEC-221` | Architektur für Referenzbibliothek und Registrierungsstelle | Aktiv | Entwurf | 0.2.0 | `docs/specifications/reference-library-registry.md` |
+| `OMI-SPEC-230` | Veröffentlichungsmodell | Aktiv | Entwurf | 0.2.0 | `docs/specifications/publishing-model.md` |
 | `OMI-SPEC-240` | Modell für Darstellung und Veröffentlichung | Reserviert | — | — | `docs/specifications/rendering-publication-profile-model.md` |
 
 ### 6.3 Plattform, Austausch und Konformität
 
 | Kennung | Offizieller Titel | Zuweisung | Lebenszyklus | Version | Kanonischer Pfad |
 |---|---|---|---|---|---|
-| `OMI-SPEC-300` | Plugin-Architektur | Aktiv | Entwurf | 0.1.0 | `docs/specifications/plugin-architecture.md` |
-| `OMI-SPEC-310` | Plattform API | Aktiv | Entwurf | 0.1.0 | `docs/specifications/api.md` |
+| `OMI-SPEC-300` | Plugin-Architektur | Aktiv | Entwurf | 0.2.0 | `docs/specifications/plugin-architecture.md` |
+| `OMI-SPEC-310` | Plattform API | Aktiv | Entwurf | 0.2.0 | `docs/specifications/api.md` |
 | `OMI-SPEC-320` | Dateiformat | Aktiv | Entwurf | 0.2.0 | `docs/specifications/file-format.md` |
 | `OMI-SPEC-330` | Container-Architektur | Aktiv | Entwurf | 0.1.0 | `docs/specifications/container-architecture.md` |
 | `OMI-SPEC-340` | Import- und Exportmodell | Aktiv | Entwurf | 0.1.0 | `docs/specifications/import-export-model.md` |

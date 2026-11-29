@@ -7,7 +7,7 @@ sidebar_label: Forrás- és eredetkapcsolati modell
 # OMI-SPEC-225 — Forrás- és eredetkapcsolati modell
 
 **Állapot:** Tervezet  
-**Verzió:** 0.2.0
+**Verzió:** 0.3.0
 **Angol normatív szöveg:** [Source and Derivation Model](https://github.com/open-manuscript-initiative/omi/blob/main/docs/specifications/source-attribution-model.md)
 
 ## Cél és fogalmak
@@ -49,3 +49,7 @@ Az import önmagában nem hozhat létre bibliográfiai forrásállítást vagy l
 A forrásmetaadat nem akadályozhat szerkesztést, átrendezést vagy törlést. Egy forráskapcsolattal rendelkező objektum törlésekor a kapcsolatot ugyanabban a tranzakcióban törölni vagy feloldani kell.
 
 A Studio DOCX/ODT/PDF importnál a kifejezett sajátmű-választást a dokumentum `https://openmanuscript.org/extensions/manuscript-import-origin/1` kiterjesztésében őrzi: `version: 1`, `sourceFormat` (`docx`, `odt`, `pdf`), `importedAt` (UTC), `assertion: author-declared:self-authored-outside-omi`. Nem tartalmaz fájlnevet, útvonalat, URL-t, account- vagy tartalomazonosítót. Nincs blokkhoz vagy címsorhoz horgonyozva: minden dokumentumrész szabadon szerkeszthető, cserélhető, mozgatható és törölhető. Történeti önnyilatkozat, nem a későbbi módosítások szerzőségének igazolása. A munkafájl és a core-snapshot megőrzi; a nyilvános publikáció és anonim review-projekció kihagyja. Ehhez nem szükséges új OMI-fájlformátum-verzió.
+
+## A 0.3.0 tervezet újdonságai
+
+A [gépi séma](https://openmanuscript.org/schemas/omi-source-derivation-0.1.schema.json) és a [helyi referencia-ellenőrző](https://openmanuscript.org/tools/source-derivation-review-0.1.mjs) a bibliográfiai rekordok, származtatott objektumok, lokátorok és revízióhoz kötött megerősítési állítások összhangját vizsgálja. A forrás vagy objektum változása a korábbi megerősítést elavulttá teheti. A feloldatlan kapcsolat megőrizhető; nem helyettesíthető önkényesen. A jogi állítások elkülönülnek a származtatási adatoktól. A saját mű importja továbbra sem igényel látható hivatkozást, és az eredetjelölés nem korlátozza a szerkesztést. A profil nem módosítja a 320-as fájlformátumot, nem végez plágiumvizsgálatot, és nem igazol felhasználási engedélyt. A teljes Studio-integráció és független megfelelőség még hátravan.

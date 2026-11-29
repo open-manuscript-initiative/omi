@@ -8,6 +8,8 @@ const registry = await readFile(join(root, 'docs/governance/specification-regist
 const rows = [...registry.matchAll(/^\| `(OMI-SPEC-\d+)` \| ([^|]+) \| Active \| Draft \| ([^|]+) \| `([^`]+)` \|/gm)];
 const registryIds = rows.map(([, id]) => id);
 const snapshotIds = inventory.models.map(item => item.id);
+// Explicit post-baseline Draft evolution; dated evidence stays immutable.
+const draftRevisions = new Map([['OMI-SPEC-110', { from: '0.1.0', to: '0.2.0' }], ['OMI-SPEC-130', { from: '0.2.0', to: '0.3.0' }], ['OMI-SPEC-150', { from: '0.1.0', to: '0.2.0' }], ['OMI-SPEC-160', { from: '0.1.0', to: '0.2.0' }], ['OMI-SPEC-180', { from: '0.1.0', to: '0.2.0' }], ['OMI-SPEC-170', { from: '0.1.0', to: '0.2.0' }], ['OMI-SPEC-190', { from: '0.1.0', to: '0.2.0' }], ['OMI-SPEC-200', { from: '0.1.0', to: '0.2.0' }], ['OMI-SPEC-210', { from: '0.2.0', to: '0.3.0' }], ['OMI-SPEC-220', { from: '0.1.0', to: '0.2.0' }], ['OMI-SPEC-221', { from: '0.1.0', to: '0.2.0' }], ['OMI-SPEC-225', { from: '0.2.0', to: '0.3.0' }], ['OMI-SPEC-230', { from: '0.1.0', to: '0.2.0' }], ['OMI-SPEC-240', { from: '0.1.0', to: '0.2.0' }], ['OMI-SPEC-300', { from: '0.1.0', to: '0.2.0' }], ['OMI-SPEC-310', { from: '0.1.0', to: '0.2.0' }]]);
 if (inventory.models.length !== 24 || new Set(snapshotIds).size !== snapshotIds.length
   || new Set(registryIds).size !== registryIds.length) throw new Error('Missing or duplicate readiness models.');
 // This inventory is an immutable 2026-10-31 snapshot. New Draft models may be
@@ -16,12 +18,14 @@ for (const item of inventory.models) {
   const row = rows.find(([, id]) => id === item.id);
   if (!row) throw new Error(`Snapshot model is missing from the current registry: ${item.id}`);
   const [, id, , version, path] = row;
-  if (item.version !== version.trim() || item.canonicalPath !== path || item.status !== 'Draft' || item.promotion !== 'not-requested') throw new Error(`Registry/inventory drift: ${id}`);
+  const evolution = draftRevisions.get(id);
+  const currentVersion = evolution?.to ?? item.version;
+  if ((evolution && evolution.from !== item.version) || currentVersion !== version.trim() || item.canonicalPath !== path || item.status !== 'Draft' || item.promotion !== 'not-requested') throw new Error(`Registry/inventory drift: ${id}`);
   const text = await readFile(join(root, path), 'utf8');
   const sourceVersion = /\| Version \| `?([0-9.]+)`? \|/.exec(text)?.[1]
     ?? /\*\*Version:\*\*\s*([0-9.]+)/.exec(text)?.[1]
     ?? /^Version:\s*([0-9.]+)/m.exec(text)?.[1];
-  if (sourceVersion !== item.version) throw new Error(`Registry/source version drift: ${id}: ${sourceVersion} vs ${item.version}`);
+  if (sourceVersion !== currentVersion) throw new Error(`Registry/source version drift: ${id}: ${sourceVersion} vs ${currentVersion}`);
   if (!item.evidence.length || item.evidence.some(evidence => !/^[a-f0-9]{64}$/.test(evidence.sha256) || evidence.path.startsWith('/') || evidence.path.includes('..'))) throw new Error(`Invalid pinned evidence: ${id}`);
 }
 const manifest = JSON.parse(await readFile(join(root, 'static/examples/omi-core/0.1.0/manifest.json'), 'utf8'));

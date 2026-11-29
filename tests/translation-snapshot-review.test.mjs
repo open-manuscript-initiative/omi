@@ -1,0 +1,40 @@
+import assert from 'node:assert/strict';
+import {test} from 'node:test';
+import {readFile} from 'node:fs/promises';
+import Ajv2020 from 'ajv/dist/2020.js';
+import addFormats from 'ajv-formats';
+import {textDigest,evaluateTranslationSnapshot} from '../static/tools/translation-snapshot-review-0.1.mjs';
+const ajv=new Ajv2020({strict:true});addFormats(ajv);
+const structural=ajv.compile(JSON.parse(await readFile(new URL('../static/schemas/omi-translation-snapshot-0.1.schema.json',import.meta.url),'utf8')));
+const policy={scope:'metadata-only',inventoryComplete:true};
+const sourceUnits=[{id:'title',kind:'title',text:'Magyar cím'},{id:'abstract',kind:'abstract',text:'Összefoglaló'},{id:'keywords',kind:'keywords',text:'történelem'},{id:'body',kind:'body',text:'Szöveg 😀'}];
+const align=(u,i,prefix='a')=>{const targetText='Translated '+u.kind,baselineDigest=textDigest(u.text);return {id:prefix+i,sourceUnitId:u.id,baselineRevisionId:'r1',baselineDigest,targetText,origin:'human',equivalence:'equivalent',state:'active',review:{sourceManuscriptId:'d',sourceUnitId:u.id,sourceLanguage:'hu',variantId:'v',targetLanguage:'en',sourceRevisionId:'r1',sourceDigest:baselineDigest,targetDigest:textDigest(targetText),equivalence:'equivalent',reviewerAgentId:'reviewer',reviewedAt:'2026-11-29T00:00:00Z'}};};
+const snapshot=()=>({profile:'urn:omi:profile:translation-snapshot-review:0.1.0',sourceManuscriptId:'d',sourceRevisionId:'r1',sourceLanguage:'hu',sourceUnits:structuredClone(sourceUnits),variants:[{id:'v',targetLanguage:'en',alignments:sourceUnits.slice(0,3).map((u,i)=>align(u,i))}]});
+function check(change,readiness='ready-within-scope',p=policy){const s=snapshot();change(s);assert.equal(structural(s),true,JSON.stringify(structural.errors));const before=JSON.stringify(s),r=evaluateTranslationSnapshot(s,p);assert.deepEqual(evaluateTranslationSnapshot(s,p),r);assert.equal(JSON.stringify(s),before);assert.equal(r.outcome,'valid-within-scope');assert.equal(r.variants[0].readiness,readiness,JSON.stringify(r));return r;}
+function invalid(change,code){const s=snapshot();change(s);assert.equal(structural(s),true,JSON.stringify(structural.errors));const r=evaluateTranslationSnapshot(s,policy);assert.equal(r.outcome,'invalid');assert.ok(r.diagnostics.some(d=>d.code===code),JSON.stringify(r));assert.deepEqual(r.variants,[]);}
+test('metadata-only complete reviewed variant',()=>check(()=>{}));
+test('full text requires every body unit',()=>{check(()=>{},'not-ready',{scope:'full-text',inventoryComplete:true});check(s=>s.variants[0].alignments.push(align(sourceUnits[3],3)),'ready-within-scope',{scope:'full-text',inventoryComplete:true});});
+test('incomplete inventory never implies readiness',()=>check(()=>{},'indeterminate',{scope:'metadata-only',inventoryComplete:false}));
+test('missing independent policy never implies readiness',()=>{const r=evaluateTranslationSnapshot(snapshot());assert.equal(r.variants[0].readiness,'indeterminate');});
+test('missing metadata inventory prevents readiness',()=>check(s=>{s.sourceUnits=s.sourceUnits.filter(u=>u.kind!=='abstract');},'not-ready'));
+test('missing body inventory in full-text policy',()=>check(s=>{s.sourceUnits.pop();},'not-ready',{scope:'full-text',inventoryComplete:true}));
+test('source changes retain target but stale review',()=>{const r=check(s=>{s.sourceUnits[0].text+=' changed';s.sourceRevisionId='r2';},'not-ready');assert.equal(r.variants[0].alignments[0].freshness,'stale');assert.equal(r.variants[0].alignments[0].reviewState,'stale');});
+test('unrelated revision change with identical unit text remains current',()=>check(s=>{s.sourceRevisionId='r2';}));
+test('missing source cannot be rebound by identical text',()=>{const r=check(s=>{s.sourceUnits[0].id='new-title';},'not-ready');assert.equal(r.variants[0].alignments[0].freshness,'missing');});
+test('target edit invalidates prior review',()=>{const r=check(s=>{s.variants[0].alignments[0].targetText+=' edited';},'not-ready');assert.equal(r.variants[0].alignments[0].reviewState,'stale');});
+test('changed equivalence or baseline revision invalidates review',()=>{check(s=>{s.variants[0].alignments[0].equivalence='adapted';},'not-ready');check(s=>{s.variants[0].alignments[0].baselineRevisionId='r2';},'not-ready');});
+test('machine output not automatically reviewed',()=>check(s=>{s.variants[0].alignments[0].origin='machine';delete s.variants[0].alignments[0].review;},'not-ready'));
+test('recorded reviewer assertion can cover machine output',()=>check(s=>{s.variants[0].alignments[0].origin='machine';}));
+test('empty or unassessed target not ready',()=>{check(s=>{s.variants[0].alignments[0].targetText='  ';},'not-ready');check(s=>{s.variants[0].alignments[0].equivalence='unassessed';},'not-ready');});
+test('archived alignment not counted toward coverage',()=>check(s=>{s.variants[0].alignments[0].state='archived';},'not-ready'));
+test('archived history and replacement active alignment can coexist',()=>check(s=>{s.variants[0].alignments[0].state='archived';s.variants[0].alignments.push(align(sourceUnits[0],0,'replacement'));}));
+test('multiple variants same target language have independent readiness',()=>{const r=check(s=>s.variants.push({id:'v2',targetLanguage:'en',alignments:[]}));assert.deepEqual(r.variants.map(v=>v.readiness),['ready-within-scope','not-ready']);});
+test('canonical region/script subset and same language',()=>{check(s=>{s.variants[0].targetLanguage='zh-Hant-TW';},'not-ready');check(s=>{s.variants[0].targetLanguage='zh-Hant-TW';for(const a of s.variants[0].alignments)a.review.targetLanguage='zh-Hant-TW';});invalid(s=>{s.variants[0].targetLanguage='hu';},'SAME_LANGUAGE_TRANSLATION');});
+test('duplicate active source or identity rejected',()=>{invalid(s=>s.variants[0].alignments.push(align(sourceUnits[0],0,'duplicate')),'DUPLICATE_ACTIVE_ALIGNMENT');invalid(s=>{s.variants[0].alignments[0].id='title';},'IDENTITY_COLLISION');});
+test('schema rejects unsupported locale syntax or missing review provenance',()=>{for(const change of [s=>{s.variants[0].targetLanguage='hu_HU';},s=>{s.variants[0].targetLanguage='EN';},s=>{delete s.variants[0].alignments[0].review.reviewerAgentId;}]){const s=snapshot();change(s);assert.equal(structural(s),false);}});
+test('exact UTF-8 digest and no Unicode normalization',()=>{assert.equal(textDigest('abc'),'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad');assert.notEqual(textDigest('é'),textDigest('e\u0301'));});
+test('invalid scalar and UTF-16 resource budget',()=>{invalid(s=>{s.sourceUnits[0].text=String.fromCharCode(0xd800);},'INVALID_UNICODE');const s=snapshot();s.sourceUnits[0].text='😀'.repeat(8193);assert.equal(structural(s),true);assert.equal(evaluateTranslationSnapshot(s,policy).outcome,'indeterminate');});
+test('no private text or reviewer identifiers in results',()=>{const r=check(s=>{s.variants[0].alignments[0].targetText='PRIVATE-TEXT';s.variants[0].alignments[0].review.reviewerAgentId='PRIVATE-ID';},'not-ready');assert.ok(!JSON.stringify(r).includes('PRIVATE'));});
+test('permanent requirement IDs and Draft version',async()=>{const t=await readFile(new URL('../docs/specifications/translation-model.md',import.meta.url),'utf8');const ids=[...t.matchAll(/\*\*REQ-TRN-(\d{3}):\*\*/g)].map(m=>m[1]);assert.equal(new Set(ids).size,ids.length);for(let i=73;i<=82;i++)assert.ok(ids.includes(String(i).padStart(3,'0')));assert.ok(t.includes('| Version | '+String.fromCharCode(96)+'0.2.0'+String.fromCharCode(96)+' |'));assert.ok(t.includes('| Status | Draft |'));});
+
+test('review evidence cannot migrate to another manuscript, unit, source language or variant',()=>{for(const change of [s=>{s.sourceManuscriptId='different';},s=>{s.sourceLanguage='de';},s=>{s.variants[0].id='different';},s=>{s.variants[0].alignments[0].review.sourceUnitId='abstract';}])check(change,'not-ready');});

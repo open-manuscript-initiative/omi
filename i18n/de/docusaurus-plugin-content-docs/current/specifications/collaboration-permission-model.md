@@ -2,12 +2,12 @@
 id: collaboration-permission-model
 title: OMI-SPEC-190 — Kollaborations- und Berechtigungsmodell
 sidebar_label: Zusammenarbeit und Berechtigungen
-description: Informative deutschsprachige Zusammenfassung des OMI-SPEC-190 Draft 0.1.0.
+description: Informative deutschsprachige Zusammenfassung des OMI-SPEC-190 Draft 0.2.0.
 ---
 
 # OMI-SPEC-190 — Kollaborations- und Berechtigungsmodell
 
-**Stand:** Draft 0.1.0 — 31. Oktober 2026.
+**Stand:** Draft 0.1.0 — 29. November 2026.
 
 **Diese deutsche Seite ist informativ und keine verbindliche Übersetzung.** Maßgeblich ist ausschließlich der vollständige englische Text: [OMI-SPEC-190 — Collaboration and Permission Model](https://openmanuscript.org/docs/specifications/collaboration-permission-model/). Das Vorliegen eines Entwurfs bescheinigt keine formale Konformität.
 
@@ -37,3 +37,6 @@ Berechtigte Autorinnen und Autoren müssen ihre eigenen Manuskriptinhalte frei b
 Ausstehend sind verbindliche versionierte Rechte-/Einladungs-/Audit-Schemas, unabhängige Negativtests für Zugriffsentzug und Rollenwechsel, umfassende Anonymitätsprüfungen sowie Interoperabilitätsnachweise außerhalb von Studio.
 
 Siehe die [Roadmap zu OMI 1.0](https://openmanuscript.org/de/docs/governance/roadmap-to-omi-1.0/), die [Implementierungsstatusmatrix](https://openmanuscript.org/de/docs/governance/implementation-status-matrix/) und den [englischen Normtext](https://openmanuscript.org/docs/specifications/collaboration-permission-model/).
+## Neuerungen in 0.2.0
+
+Das [Review-Schema](https://openmanuscript.org/schemas/omi-permission-decision-0.1.schema.json) und der [lokale Referenzauswerter](https://openmanuscript.org/tools/permission-decision-review-0.1.mjs) prüfen Mitgliedschaft, explizite Verbote, Ressourcengrenzen, sprach- und variantengebundene Aufgaben, abgeschlossene Begutachtungen, Sitzungsablauf und aktuelle Policy-Epochen. Ohne unabhängig vertrauenswürdigen Kontext wird kein Zugriff erlaubt. Das Profil ist kein produktiver Autorisierungsdienst; tatsächliche Durchsetzung, Anonymität, Widerrufslatenz und verteilte Konsistenz bleiben zu prüfen.

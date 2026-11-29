@@ -24,17 +24,17 @@ keywords:
 |---|---|
 | Identifier | `OMI-SPEC-240` |
 | Title | Rendering and Publication Profile Model |
-| Version | `0.1.0` |
+| Version | `0.2.0` |
 | Status | Draft |
 | Document type | Normative with informative examples |
 | Normative language | English |
 | Editors | Open Manuscript Initiative maintainers |
-| Last updated | 2026-09-18 |
-| Replaces | None |
+| Last updated | 2026-11-29 |
+| Replaces | 0.1.0 Draft |
 | Replaced by | None |
 | Depends on | `OMI-SPEC-100`, `OMI-SPEC-140`, `OMI-SPEC-210` |
 | Used by | `OMI-SPEC-230` |
-| Schemas | None in this Draft |
+| Schemas | [Bounded rendering profile review schema](https://openmanuscript.org/schemas/omi-rendering-profile-0.1.schema.json); canonical schema not approved |
 | Profiles | This specification defines the profile model; registered profile vocabularies are future work |
 | Implementation status | Partial reference implementation in Open Manuscript Studio; see the implementation-status documents |
 | Issue tracker | `open-manuscript-initiative/omi` GitHub issues |
@@ -968,8 +968,57 @@ The following issues must be resolved before this specification can progress to 
 10. reconcile legacy architecture-map wording that currently places some profile detail directly under `OMI-SPEC-230`;
 11. define profile registration/discovery if official publisher profiles become distributable OMI artefacts.
 
+## 21.1 Additional normative requirements
+
+**REQ-RPP-232:** Each render context MUST identify the exact profile and style versions; a missing parent or version mismatch MUST NOT silently fall back to an unrelated style.
+
+**REQ-RPP-233:** Each supported property MUST declare its units and removal semantics; absence, explicit removal and an explicit zero value MUST remain distinguishable.
+
+**REQ-RPP-234:** Paged geometry MUST distinguish finished trim size, bleed and media allowance, and MUST preserve a positive content area after applying margins.
+
+**REQ-RPP-235:** Facing-page policies MUST declare start parity and binding direction. Mirrored inner and outer margins MUST resolve relative to physical page side, not to text alignment.
+
+**REQ-RPP-236:** Page-style or section-specific running heads, generated page numbers and imposed blank pages MUST remain presentation-derived state.
+
+**REQ-RPP-237:** Note overflow MUST be reported or handled by a declared continuation policy; a renderer MUST NOT silently overlap, clip or discard note text.
+
+**REQ-RPP-238:** Hyphenation and font fallback MUST use declared language and resource bindings without changing canonical characters.
+
+**REQ-RPP-239:** Print production MUST distinguish process colour, named spot colour and their intended output conversion policy; spot names MUST NOT silently be treated as process inks.
+
+**REQ-RPP-240:** An ICC output-intent binding MUST identify the intended resource and its integrity digest; a profile label alone MUST NOT establish the actual printing condition.
+
+**REQ-RPP-241:** Crop marks, registration marks, colour bars and page information MUST be separately selectable, and the renderer MUST report clipping or intrusion into the intended trim area.
+
+**REQ-RPP-242:** Requested rasterization or halftone screening MUST declare scope and relevant resolution or screening parameters; a screen request MUST NOT be claimed implemented solely because an output PDF was generated.
+
+**REQ-RPP-243:** A target declaring PDF/X or PDF/A MUST identify its exact requested conformance designation and independently check the actual artifact against the applicable standard. Structural profile validation is not PDF conformance.
+
+**REQ-RPP-244:** Renderer capability evidence MUST be independently supplied and version-bound; missing evidence MUST NOT imply that a requested feature is supported.
+
+**REQ-RPP-245:** Unsupported material effective rules MUST block a full-fidelity readiness assertion; degradation MUST be reported and MUST NOT silently remove semantic content.
+
+**REQ-RPP-246:** Render manifests MUST distinguish configured resources and intended rendering settings from verified bytes and actual renderer execution results.
+
+**REQ-RPP-247:** A bounded reference evaluator MUST be deterministic, non-mutating and resource-limited; it MUST distinguish malformed configuration from unavailable capability evidence and MUST NOT execute embedded styles or fetch resources.
+
+## 21.2 Bounded rendering profile review
+
+The unapproved profile `urn:omi:profile:rendering-profile-review:0.1.0` is a closed configuration review projection, not the canonical profile serialization or a renderer. The [JSON Schema](https://openmanuscript.org/schemas/omi-rendering-profile-0.1.schema.json) and [local reference evaluator](https://openmanuscript.org/tools/rendering-profile-review-0.1.mjs) resolve a narrow role/property cascade and assess explicit paged and print settings. The caller MUST enforce a 2 MiB UTF-8 byte limit and schema validation before invocation. No input is executed as CSS, XML, template code or a network request.
+
+The envelope carries one versioned publication profile, available style references, included styles, selected style, target, renderer identity/version, resource descriptors, baseline rules and instance overrides. A style reference is an exact pair of ID and version. All supplied style graphs must be acyclic and resolve their parent references. Resolution applies renderer baseline, profile baseline, ancestor-to-descendant base style rules, ancestor-to-descendant rules for the selected target, then instance overrides. A rule applies to an explicit semantic role; duplicate role/property assignments within one layer are rejected. A null property removes the effective property; absent properties leave earlier layers unchanged. Zero remains an ordinary value where the vocabulary permits it. Effective rule order is deterministic and independent of input record ordering. This profile supports a small fixed role vocabulary and property set, not arbitrary CSS or the complete abstract model.
+
+Typography uses integer milli-points for font size and leading, integer micrometres for spacing/indentation, explicit alignment, keep-with-next, widow/orphan counts and language-aware hyphenation intent. A font resource reference must resolve to a font descriptor. Required resources carry SHA-256 digest declarations; actual bytes, licence permission and glyph coverage are not verified. No font bytes are embedded or redistributed. Unsupported properties require a different review profile; do not discard them in migration.
+
+For paged targets, geometry uses integer micrometres: positive trim width/height, nonnegative margins, bleed and additional media allowance on each side. Opposing margins must leave positive content space. Facing pages require explicit odd/even starting parity and left/right binding. For left binding, odd pages have inner margin on the left, even pages on the right; right binding reverses this convention. Single pages use explicit left/right margins. The evaluator resolves sample first and second physical page margins; it does not paginate. The note policy is continue or fail-on-overflow; clipping is unsupported. Reflowable targets reject paged and press configuration; explicit role alignment remains independent of page geometry.
+
+The print PDF target may declare a press configuration. It distinguishes process CMYK and named spot inks, spot preserve/convert policy, an ICC output-intent resource and optional raster/screen request. Marks are a unique list of crop, registration, colour-bar and page-info. For this review profile the single requested marks extent is additional media allowance beyond bleed on every side; nonzero extent is required if marks are selected. This conservative geometry test is not actual mark placement or PDF page-box verification. Screening parameters are intent only; this profile does not assert that a PDF or RIP implements them. PDF targets may declare a requested conformance designation from the bounded vocabulary; the PDF/X and PDF/A intent labels are not proof of compliance or combined-standard compatibility. A trusted capability declaration is matched to exact renderer identity/version and target; its declared feature list is compared with all effective configured properties and requested target features. Missing capability context yields indeterminate assessment; unsupported configured features yield not-ready. Unknown resource bytes, colour conversion, rasterization, actual layout, print marks, font embedding and external PDF conformance remain separately testable obligations.
+
+Bounds: 64 styles, 64 available style references, 256 resources, 256 rules per layer, 16 variants per style and 256 UTF-16 units per string. Diagnostics contain codes and structural paths only. The result distinguishes graph validity from configuration readiness; resolved rules contain only the supplied bounded values. This is not a publication approval, proof of rendering success, actual PDF compliance, or byte-identical reproducibility. The existing Studio rendering implementation and OMI-SPEC-230 release profile are unchanged. The unresolved issues above remain open for the full model.
+
 ## 22. Change history
 
+- **0.2.0 — 2026-11-29:** Added 16 permanent requirements and bounded cascade, geometry, press and capability review profile; Draft retained.
 - **0.1.0 — 2026-09-09:** Initial Draft created from reserved `OMI-SPEC-240`; defines publication profiles, reusable publication styles, output targets, deterministic cascade, rendering provenance, validation, interoperability, security, accessibility and internationalisation requirements.
 
 ## 23. Acknowledgements

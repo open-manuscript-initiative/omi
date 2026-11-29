@@ -7,10 +7,81 @@ description: Semantic annotation architecture for portable scholarly manuscripts
 
 # OMI-SPEC-130 — Annotation Model
 
-**Status:** Draft  
-**Version:** 0.2.0  
-**Legacy identifier:** `OMI-SPEC-003`  
-**Depends on:** OMI-SPEC-100 (Document Model), OMI-SPEC-110 (Anchor Model), OMI-SPEC-120 (Scholarly Object Model)
+## Document metadata
+
+| Field | Value |
+|---|---|
+| Identifier | `OMI-SPEC-130` |
+| Version | `0.3.0` |
+| Status | Draft |
+| Document type | Normative Draft with informative examples |
+| Normative language | English |
+| Editors | OMI maintainers |
+| Last updated | 2026-11-29 |
+| Replaces | 0.2.0 Draft |
+| Depends on | OMI-SPEC-100@0.2.0, OMI-SPEC-110@0.2.0, OMI-SPEC-120@0.3.0 |
+| Schema | [Annotation review schema](https://openmanuscript.org/schemas/omi-annotation-snapshot-0.1.schema.json) |
+| Profile | `urn:omi:profile:annotation-snapshot-review:0.1.0` (unapproved review profile) |
+| Implementation status | Historical Studio observations partial; new profile adoption unverified |
+
+**Legacy identifier:** `OMI-SPEC-003`
+
+## Normative requirements
+
+BCP 14 capitalized terms apply. The following requirements take precedence over the older informative conceptual description. Producer, editor, validator, renderer and projection roles are distinct.
+
+**REQ-ANN-001:** Annotations MUST have opaque stable identifiers unique among live addressable objects and MUST remain independent of page placement and presentation.
+
+**REQ-ANN-002:** An annotation MUST declare its semantic kind and one or more anchor references in the same document scope; references MUST NOT be silently replaced by page coordinates or guessed targets.
+
+**REQ-ANN-003:** An unresolved anchor MUST remain explicit; an implementation MUST NOT silently discard or reattach the annotation when a target is deleted or changed.
+
+**REQ-ANN-004:** Multiple anchor references MUST preserve declared order and MUST NOT contain duplicates.
+
+**REQ-ANN-005:** The semantic body MUST be distinguishable from its rendering hint. A renderer MUST NOT reinterpret a footnote as an editorial instruction or a comment as an author note.
+
+**REQ-ANN-006:** A body MUST declare its representation. Unsupported rich content MUST be retained or reported with explicit conversion loss; a consumer MUST NOT invent a plain-text equivalent.
+
+**REQ-ANN-007:** A thread reply MUST reference an existing compatible parent; thread containment MUST be acyclic and MUST NOT widen access beyond its parent.
+
+**REQ-ANN-008:** Lifecycle state MUST distinguish open, resolved and withdrawn records. Withdrawal MUST NOT be silently treated as physical deletion or publication approval.
+
+**REQ-ANN-009:** Resolution and reopening MUST be explicit authorized revisioned operations; a resolved record MUST NOT be silently reopened by rendering or importing it.
+
+**REQ-ANN-010:** An annotation MUST distinguish creator identity assertions from verified identity, and creator identity MUST NOT be inferred from a display label.
+
+**REQ-ANN-011:** Visibility MUST be explicit or conservatively inherited under a declared policy. An absent or unknown audience MUST NOT be interpreted as public.
+
+**REQ-ANN-012:** A public projection MUST exclude nonpublic, withdrawn or unresolved annotations and their dependent replies, unless a separately authorized disclosure profile explicitly governs them.
+
+**REQ-ANN-013:** An anonymous review projection MUST NOT disclose reviewer identity, private thread content or hidden annotation payload through metadata, filenames, previews or diagnostics.
+
+**REQ-ANN-014:** Annotation type, identity, anchor references and audience semantics MUST be preserved in lossless exchange. Any weaker export representation MUST be recorded as a conversion loss.
+
+**REQ-ANN-015:** Extension kinds MUST identify their namespace and MUST NOT silently acquire public visibility or executable semantics.
+
+**REQ-ANN-016:** Validation MUST be deterministic, non-mutating and bounded; diagnostics MUST use stable codes and locations rather than private annotation bodies or creator identifiers.
+
+**REQ-ANN-017:** Display numbering, note placement and custom reference marks MUST NOT change annotation identity or create a new semantic annotation.
+
+**REQ-ANN-018:** Editorial decisions, review outcomes and publication authorization MUST be governed by their own specifications; an annotation status alone MUST NOT grant authority.
+
+## Bounded annotation snapshot review profile
+
+This profile is an implementation-independent review projection, not an OMI-SPEC-320 container or the Studio wire format. The envelope contains a single document and revision, a complete schema-validated OMI-SPEC-110 anchor snapshot for that scope, and ordered annotations. An annotation has an ID, kind, anchor IDs, body, audience, lifecycle state and optional parent ID. Text bodies are exact Unicode strings. Rich content, creator verification, revision events, anonymous review payloads, role grants and extension execution are deliberately outside this profile; retain source and report unsupported semantics rather than pretending they are covered.
+
+Core profile kinds are footnote, endnote, author-note, margin-note, comment, editorial, review and translator-note. These are semantic kinds for this projection; display placement remains independent. The review profile permits replies only between matching kinds with identical ordered anchor references. Audience is one of public, author-and-editor or editor-only. Audience ordering restricts replies, but these labels are not access credentials and confer no permission.
+
+The consumer MUST enforce a 2 MiB UTF-8 input limit and validate the complete envelope with the published annotation and anchor schemas before invoking the local validator. Resource limits: 256 annotations, 16 references per annotation, 16384 UTF-16 code units per body, and the anchor profile's own limits. The validator rejects document/revision mismatch, duplicate or colliding identities, missing or unresolved anchors, duplicate anchor references, missing parents, incompatible threads, audience escalation, cycles and public review/editorial/comment payloads. A valid result is limited to these checks; an exhausted inspection is indeterminate.
+
+The [reference module](https://openmanuscript.org/tools/annotation-snapshot-review-0.1.mjs) supplies a deliberately minimal public-note projection: only validated public footnote, endnote, author-note or margin-note records that are not withdrawn and whose complete ancestor chain is eligible. Invalid or indeterminate snapshots produce no public records. The projection exposes only annotation IDs, kind, body and anchor IDs; it is not a review anonymizer, permission engine or authorization to publish. The caller MUST independently authorize publication and construct an appropriately filtered anchor/document projection. It MUST NOT publish the private source envelope alongside this projection. No identity data or private body is emitted in diagnostics.
+
+## Compatibility and review gates
+
+Studio currently represents annotations with a note subtype, rendering hint, anchor and block fields, optional status, reply and visibility. These are implementation observations, not the normative serialization. Legacy records without explicit audience cannot be assumed public. Legacy margin rendering does not by itself prove a margin-note semantic kind. Rich bodies, custom marks, revision lineage and source provenance need loss-aware migration; no data migration is performed here.
+
+Next review gates: structured body representation, authorized transition events, mapping to OMI-SPEC-150/160/190/200, complete confidential projection and anonymization, note/citation exchange, accessible rendering, and independent implementations. This Draft does not approve those unresolved models or assert full conformance.
+
 
 ---
 
@@ -349,6 +420,7 @@ and provides the foundation for:
 
 # 15. Change history
 
+- **0.3.0** — Added 18 normative requirements, bounded snapshot schema, thread/audience validation and minimal public-note projection. Draft retained.
 - **0.2.0** — Migrated from provisional `OMI-SPEC-003` to canonical `OMI-SPEC-130` and corrected dependencies.
 
 ---

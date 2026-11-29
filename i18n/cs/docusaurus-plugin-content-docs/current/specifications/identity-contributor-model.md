@@ -13,6 +13,8 @@ keywords:
   - affiliations
 ---
 
+> Historical translation: Draft 0.1.0. [Current normative Draft 0.2.0](https://openmanuscript.org/docs/specifications/identity-contributor-model/).
+
 # OMI-SPEC-150 — Identita a model přispěvatelů
 
 ## Metadata dokumentu

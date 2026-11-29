@@ -5,6 +5,8 @@ sidebar_label: Модел за цитиране
 sidebar_position: 14
 ---
 
+> Historical translation: Draft 0.2.0. [Current normative Draft 0.3.0](https://openmanuscript.org/docs/specifications/citation-model/).
+
 # OMI-SPEC-210 — Модел за цитиране
 
 ## Статус

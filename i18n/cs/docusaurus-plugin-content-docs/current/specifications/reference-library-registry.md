@@ -5,6 +5,8 @@ sidebar_label: Referenční knihovna a registr
 sidebar_position: 15
 ---
 
+> Historical translation: Draft 0.1.0. [Current normative Draft 0.2.0](https://openmanuscript.org/docs/specifications/reference-library-registry/).
+
 # OMI-SPEC-221 — Architektura referenční knihovny a registru
 
 ## Stav

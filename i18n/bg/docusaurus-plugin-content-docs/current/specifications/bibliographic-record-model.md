@@ -5,6 +5,8 @@ sidebar_label: Модел на библиографска записка
 sidebar_position: 13
 ---
 
+> Historical translation: Draft 0.1.0. [Current normative Draft 0.2.0](https://openmanuscript.org/docs/specifications/bibliographic-record-model/).
+
 # OMI-SPEC-220 — Модел на библиографска записка
 
 ## Статус

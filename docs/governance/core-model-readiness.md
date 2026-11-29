@@ -169,3 +169,67 @@ The main Studio producer continues to declare its existing exact semantic specif
 ## Current source limits
 
 The snapshot pins the specification baseline and Studio main commit, and records PR #785 as open at review time. It does not claim that a successful PR was merged or deployed. Earlier matrix counts mixed dated baselines and newer changes; they should not be used as completion percentages. Re-run consistency checks and refresh evidence after merges or substantive model changes.
+
+## Anchor model follow-up — 2026-11-29
+
+[OMI-SPEC-110 Draft 0.2.0](https://openmanuscript.org/docs/specifications/anchor-model/) adds 12 permanent requirements and a separate executable review profile. It is outside the historical four-model 66-requirement baseline. No promotion or Studio coverage increase is claimed.
+
+## Annotation model follow-up — 2026-11-29
+
+[OMI-SPEC-130 Draft 0.3.0](https://openmanuscript.org/docs/specifications/annotation-model/) adds 18 permanent requirements and a separate annotation snapshot review profile building on OMI-SPEC-110 Draft 0.2.0. This supplements rather than rewrites the historical 66-requirement core baseline. No promotion or Studio coverage increase is claimed.
+
+## Identity model follow-up — 2026-11-29
+
+[OMI-SPEC-150 Draft 0.2.0](https://openmanuscript.org/docs/specifications/identity-contributor-model/) adds eight permanent requirements and an executable identity review profile with reference, ORCID syntax/checksum, provenance-presence and contextual attribution checks. This is separate from the historical four-model baseline; no lifecycle promotion or Studio coverage increase is recorded.
+
+## Versioning model follow-up — 2026-11-29
+
+[OMI-SPEC-160 Draft 0.2.0](https://openmanuscript.org/docs/specifications/versioning-change-model/) adds ten requirements, a bounded graph schema and deterministic local validator with executable cases. Graph validity is not event replay, digest verification or independent conformance. The historical four-model baseline remains unchanged.
+
+## Validation model follow-up — 2026-11-29
+
+[OMI-SPEC-180 Draft 0.2.0](https://openmanuscript.org/docs/specifications/validation-model/) adds eight permanent requirements and a bounded report review profile, with independently supplied manifest, report/subject outcome separation and freshness checks. A four-model adapter covers the new Anchor, Annotation, Identity and Versioning review profiles only. The historical four-model baseline remains unchanged.
+
+## Translation model follow-up — 2026-11-29
+
+[OMI-SPEC-170 Draft 0.2.0](https://openmanuscript.org/docs/specifications/translation-model/) adds ten permanent requirements and a bounded plain-text review profile with exact SHA-256 source/target checks, review binding and per-variant readiness. The journal-style coverage policy is explicitly supplied by the caller; it does not define a universal OMI policy. Historical evidence remains unchanged.
+
+## Collaboration model follow-up — 2026-11-29
+
+[OMI-SPEC-190 Draft 0.2.0](https://openmanuscript.org/docs/specifications/collaboration-permission-model/) adds ten permanent requirements and a bounded authorization-decision schema and local evaluator. The historical evidence remains unchanged. The review evaluator is not a live enforcement service; authentication, revocation races, confidential projections and multi-node behavior need separate evidence.
+
+## Review model follow-up — 2026-11-29
+
+[OMI-SPEC-200 Draft 0.2.0](https://openmanuscript.org/docs/specifications/review-model/) adds 20 permanent requirements, a bounded schema and workflow validator, and a minimal author-facing structural index. Historical evidence remains unchanged; no full anonymity or Studio conformance claim is made.
+
+## Citation model follow-up — 2026-11-29
+
+[OMI-SPEC-210 Draft 0.3.0](https://openmanuscript.org/docs/specifications/citation-model/) adds 20 permanent requirements and a bounded citation review profile. Local citation consistency is separate from bibliographic source verification and rendering fidelity. Historical evidence remains unchanged.
+
+## Bibliographic model follow-up — 2026-11-29
+
+[OMI-SPEC-220 Draft 0.2.0](https://openmanuscript.org/docs/specifications/bibliographic-record-model/) adds 22 permanent requirements and a bounded bibliographic review profile. Local identifier checksum and graph consistency checks are distinct from registry verification and reconciliation. Historical evidence remains unchanged.
+
+## Reference library follow-up — 2026-11-29
+
+[OMI-SPEC-221 Draft 0.2.0](https://openmanuscript.org/docs/specifications/reference-library-registry/) adds 20 permanent requirements and a composite reference-library review profile reusing the citation and bibliographic validators. Local graph consistency, proposed updates and actual registry/authorization/persistence evidence remain separate. Historical evidence remains unchanged.
+
+## Source and derivation follow-up — 2026-11-29
+
+[OMI-SPEC-225 Draft 0.3.0](https://openmanuscript.org/docs/specifications/source-attribution-model/) adds 18 permanent requirements and an executable source-derivation review profile reusing the bibliographic validator. Confirmation is a revision-bound assertion, not proof of source fidelity or rights clearance. Existing file-format and import-origin behavior remain unchanged.
+
+## Publishing model follow-up — 2026-11-29
+
+[OMI-SPEC-230 Draft 0.2.0](https://openmanuscript.org/docs/specifications/publishing-model/) adds 22 permanent requirements and an executable release-evidence profile. Accepted source, generated artifact, validation, approval, delivery and DOI deposit remain separate evidence states. Historical evidence remains unchanged.
+
+## Rendering model follow-up — 2026-11-29
+
+[OMI-SPEC-240 Draft 0.2.0](https://openmanuscript.org/docs/specifications/rendering-publication-profile-model/) adds 16 permanent requirements and a bounded cascade, geometry, press-intent and capability review profile. Actual rendering, font/ICC byte verification, PDF conformance and independent interoperability remain separate. Historical evidence remains unchanged.
+
+## Plugin architecture follow-up — 2026-11-29
+
+[OMI-SPEC-300 Draft 0.2.0](https://openmanuscript.org/docs/specifications/plugin-architecture/) adds 22 permanent requirements and a bounded activation-prerequisite profile. Host compatibility, dependency graph, package/manifest bindings, scoped grants and lifecycle are independently checked. Actual installation, execution isolation, revocation and independent conformance remain separate. Historical evidence remains unchanged.
+
+## Platform API follow-up — 2026-11-29
+
+[OMI-SPEC-310 Draft 0.2.0](https://openmanuscript.org/docs/specifications/api/) adds 23 permanent requirements and an executable operation review profile. Revision preconditions, exact fingerprints, independently bound scoped ledger evidence and current authorization are tested separately from actual API execution. Historical evidence remains unchanged.

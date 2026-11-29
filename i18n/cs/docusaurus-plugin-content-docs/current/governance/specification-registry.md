@@ -129,12 +129,12 @@ Vývoj byl ukončen ještě předtím, než se specifikace stala stabilní. Iden
 |---|---|---|---|---|---|
 | `OMI-SPEC-000` | Základní zásady | Aktivní | Návrh | 0.1.0 | `docs/foundations/core-principles.md` |
 | `OMI-SPEC-100` | Model dokumentu | Aktivní | Návrh | 0.1.0 | `docs/specifications/document-model.md` |
-| `OMI-SPEC-110` | Model Anchor | Aktivní | Verze | 0.1.0 | `docs/specifications/anchor-model.md` |
+| `OMI-SPEC-110` | Model Anchor | Aktivní | Verze | 0.2.0 | `docs/specifications/anchor-model.md` |
 | `OMI-SPEC-120` | Scholarly Object Model | Aktivní | Návrh | 0.1.0 | `docs/specifications/core/scholarly-object-model.md` |
-| `OMI-SPEC-130` | Model anotací | Aktivní | Návrh | 0.2.0 | `docs/specifications/annotation-model.md` |
+| `OMI-SPEC-130` | Model anotací | Aktivní | Návrh | 0.3.0 | `docs/specifications/annotation-model.md` |
 | `OMI-SPEC-140` | Model metadat | Aktivní | Návrh | 0.1.0 | `docs/specifications/metadata-model.md` |
-| `OMI-SPEC-150` | Identita a model přispěvatelů | Aktivní | Návrh | 0.1.0 | `docs/specifications/identity-contributor-model.md` |
-| `OMI-SPEC-160` | Model verzí a změn | Aktivní | Návrh | 0.1.0 | `docs/specifications/versioning-change-model.md` |
+| `OMI-SPEC-150` | Identita a model přispěvatelů | Aktivní | Návrh | 0.2.0 | `docs/specifications/identity-contributor-model.md` |
+| `OMI-SPEC-160` | Model verzí a změn | Aktivní | Návrh | 0.2.0 | `docs/specifications/versioning-change-model.md` |
 | `OMI-SPEC-170` | Překladový model | Vyhrazeno | — | — | `docs/specifications/translation-model.md` |
 | `OMI-SPEC-180` | Validační model | Vyhrazeno | — | — | `docs/specifications/validation-model.md` |
 | `OMI-SPEC-190` | Model spolupráce a oprávnění | Vyhrazeno | — | — | `docs/specifications/collaboration-permission-model.md` |
@@ -143,19 +143,19 @@ Vývoj byl ukončen ještě předtím, než se specifikace stala stabilní. Iden
 
 | Identifikátor | Oficiální název | Přiřazení | Životní cyklus | Verze | Kanonická cesta |
 |---|---|---|---|---|---|
-| `OMI-SPEC-200` | Model pro přezkoumání | Aktivní | Návrh | 0.1.0 | `docs/specifications/review-model.md` |
-| `OMI-SPEC-210` | Citovací model | Aktivní | Návrh | 0.2.0 | `docs/specifications/citation-model.md` |
-| `OMI-SPEC-220` | Model bibliografického záznamu | Aktivní | Návrh | 0.1.0 | `docs/specifications/bibliographic-record-model.md` |
-| `OMI-SPEC-221` | Architektura referenční knihovny a registru | Aktivní | Návrh | 0.1.0 | `docs/specifications/reference-library-registry.md` |
-| `OMI-SPEC-230` | Model publikování | Aktivní | Návrh | 0.1.0 | `docs/specifications/publishing-model.md` |
+| `OMI-SPEC-200` | Model pro přezkoumání | Aktivní | Návrh | 0.2.0 | `docs/specifications/review-model.md` |
+| `OMI-SPEC-210` | Citovací model | Aktivní | Návrh | 0.3.0 | `docs/specifications/citation-model.md` |
+| `OMI-SPEC-220` | Model bibliografického záznamu | Aktivní | Návrh | 0.2.0 | `docs/specifications/bibliographic-record-model.md` |
+| `OMI-SPEC-221` | Architektura referenční knihovny a registru | Aktivní | Návrh | 0.2.0 | `docs/specifications/reference-library-registry.md` |
+| `OMI-SPEC-230` | Model publikování | Aktivní | Návrh | 0.2.0 | `docs/specifications/publishing-model.md` |
 | `OMI-SPEC-240` | Model profilu vykreslování a publikace | Vyhrazeno | — | — | `docs/specifications/rendering-publication-profile-model.md` |
 
 ### 6.3 Platforma, výměna a shoda
 
 | Identifikátor | Oficiální název | Přiřazení | Životní cyklus | Verze | Kanonická cesta |
 |---|---|---|---|---|---|
-| `OMI-SPEC-300` | Architektura pluginů | Aktivní | Návrh | 0.1.0 | `docs/specifications/plugin-architecture.md` |
-| `OMI-SPEC-310` | Platforma API | Aktivní | Návrh | 0.1.0 | `docs/specifications/api.md` |
+| `OMI-SPEC-300` | Architektura pluginů | Aktivní | Návrh | 0.2.0 | `docs/specifications/plugin-architecture.md` |
+| `OMI-SPEC-310` | Platforma API | Aktivní | Návrh | 0.2.0 | `docs/specifications/api.md` |
 | `OMI-SPEC-320` | Formát souboru | Aktivní | Návrh | 0.2.0 | `docs/specifications/file-format.md` |
 | `OMI-SPEC-330` | Architektura kontejnerů | Aktivní | Návrh | 0.1.0 | `docs/specifications/container-architecture.md` |
 | `OMI-SPEC-340` | Model importu a exportu | Vyhrazeno | — | — | `docs/specifications/import-export-model.md` |

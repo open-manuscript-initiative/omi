@@ -5,6 +5,8 @@ sidebar_position: 3
 description: Arkitektur til semantisk annotering af bærbare videnskabelige manuskripter.
 ---
 
+> Historical translation: Draft 0.2.0. [Current normative Draft 0.3.0](https://openmanuscript.org/docs/specifications/annotation-model/).
+
 # OMI-SPEC-130 — Annotationsmodel
 
 **Status:** Udkast  

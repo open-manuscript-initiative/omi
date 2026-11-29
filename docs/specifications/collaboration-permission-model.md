@@ -21,16 +21,16 @@ keywords:
 |---|---|
 | Identifier | OMI-SPEC-190 |
 | Title | Collaboration and Permission Model |
-| Version | 0.1.0 |
+| Version | 0.2.0 |
 | Status | Draft |
 | Document type | Normative draft (requirements); examples and Studio mappings informative |
 | Normative language | English |
 | Editors | OMI maintainers |
-| Last updated | 2026-10-31 |
-| Replaces / replaced by | None / None |
+| Last updated | 2026-11-29 |
+| Replaces / replaced by | 0.1.0 Draft / None |
 | Depends on | OMI-SPEC-100, OMI-SPEC-120, OMI-SPEC-150, OMI-SPEC-160 |
 | Related | OMI-SPEC-110, OMI-SPEC-130, OMI-SPEC-170, OMI-SPEC-180, OMI-SPEC-200, OMI-SPEC-240, OMI-SPEC-310, OMI-SPEC-320, OMI-SPEC-350 |
-| Schemas / fixtures | Canonical permission/grant/event schema and normative fixtures **not yet published** |
+| Schemas / fixtures | [Bounded permission decision review schema](https://openmanuscript.org/schemas/omi-permission-decision-0.1.schema.json); canonical operational schema not approved |
 | Reference implementation | [Studio collaboration architecture (ADR-023)](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/main/docs/architecture/adr-023-manuscript-collaboration.md) |
 | Evidence tracking | [OMI Implementation Status Matrix](https://openmanuscript.org/docs/governance/implementation-status-matrix/) |
 | Issues | [OMI specification issues](https://github.com/open-manuscript-initiative/omi/issues) |
@@ -43,7 +43,7 @@ Collaboration MUST preserve the portability of manuscript semantics. Neither a l
 
 ## 2. Status and language
 
-This is a proposed **Draft 0.1.0**, not Stable, a deployment claim or a certification. The [Specification Registry](https://openmanuscript.org/docs/governance/specification-registry/) determines the authoritative lifecycle state after review and merge. **MUST**, **MUST NOT**, **SHOULD**, **SHOULD NOT** and **MAY** are normative requirement terms. Statements under “Implementation evidence”, examples and roadmap are informative.
+This is a proposed **Draft 0.2.0**, not Stable, a deployment claim or a certification. The [Specification Registry](https://openmanuscript.org/docs/governance/specification-registry/) determines the authoritative lifecycle state after review and merge. **MUST**, **MUST NOT**, **SHOULD**, **SHOULD NOT** and **MAY** are normative requirement terms. Statements under “Implementation evidence”, examples and roadmap are informative.
 
 This draft establishes a semantic requirement set, not a canonical interoperable JSON authorization token, permission manifest or transport API. Formal OMI-SPEC-190 conformance must await accepted schemas, versioned fixtures, normative authorization profiles and independent validation.
 
@@ -217,6 +217,40 @@ An auditable event conceptually includes event ID, authority, actor, acting cont
 
 A UI may cache a **display** of permissions but must not substitute it for server enforcement.
 
+### 13.1 Additional normative requirements
+
+**REQ-COL-065:** An authorization decision MUST bind the current authoritative policy epoch, tenant, authority, workspace, principal, resource and requested action. A decision for another context MUST NOT be reused.
+
+**REQ-COL-066:** An explicit applicable denial MUST take precedence over positive grants, including inherited grants. Unknown policy, unsupported scope or invalid policy evidence MUST NOT authorize an action.
+
+**REQ-COL-067:** A request to edit a translation variant MUST match the assigned variant and language pair in authoritative evidence; a language preference MUST NOT substitute for an assignment.
+
+**REQ-COL-068:** Submitting a review or completing a work assignment MUST cause its write capability to end according to the declared workflow policy. Reopening MUST be a separately authorized, auditable transition.
+
+**REQ-COL-069:** An expired, suspended, revoked or stale-epoch session MUST NOT authorize new protected operations, including replay of offline changes.
+
+**REQ-COL-070:** An enforcement point MUST re-evaluate current policy at the protected operation boundary and prevent policy-change races between authorization and commitment. A reference decision alone MUST NOT be treated as an enforcement mechanism.
+
+**REQ-COL-071:** A bounded authorization evaluator MUST distinguish denial from unavailable or invalid evidence, while refusing access in either case. It MUST NOT turn malformed policy into an allow decision.
+
+**REQ-COL-072:** A review fixture or portable policy declaration MUST NOT be accepted as operational authority merely because it passes schema or semantic validation.
+
+**REQ-COL-073:** Assignment completion, review submission, grant revocation and membership removal MUST remain distinct transitions; closing one assignment MUST NOT silently close unrelated assignments.
+
+**REQ-COL-074:** Authorization diagnostics MUST avoid confidential manuscript content, identity disclosures, bearer tokens and private policy details in untrusted audience projections.
+
+### 13.2 Bounded permission-decision review profile
+
+The unapproved profile `urn:omi:profile:permission-decision-review:0.1.0` is a synthetic review case consisting of a policy snapshot and a request. Its [JSON Schema](https://openmanuscript.org/schemas/omi-permission-decision-0.1.schema.json) and [local reference evaluator](https://openmanuscript.org/tools/permission-decision-review-0.1.mjs) are test artefacts, not authorization tokens, an ACL exchange format, or an enforcement service. The caller MUST enforce a 2 MiB UTF-8 byte limit and the schema before invoking the evaluator. For operational use a service would have to obtain policy, current time, authenticated principal and policy epoch from independent authoritative sources, not a client-provided fixture. The evaluator requires a separate trusted context argument; no such evidence means no access.
+
+The profile supports one tenant, authority and workspace, explicit resource IDs, and a rooted manuscript resource tree. Resource kinds are manuscript, section, block, annotation, translation-variant, review-assignment and artifact. The tree is bounded, acyclic and contains exactly one manuscript root. Grants name a principal, resource, action list, effect, lifecycle and optional expiry, with explicit descendant inheritance. Active membership is mandatory. Applicable active denials prevail over allows. Invitations, scholarly roles, group/delegation expansion, institution administration and foreign grants cannot create authority in this profile. A pending invitation is not represented as an active membership.
+
+Translation editing and review editing/submission are assignment-gated even when an ancestor grant allows the action. Translation assignments must match the exact variant, source and target languages; review assignments must match the exact review resource. In this journal-style profile active assignments permit the corresponding operations only with a matching grant. Submitted, completed and revoked assignments cannot authorize further protected writes. Reopening is not modeled; a real authority must record a separately authorized transition. Reading or exporting remains a separate permission. No universal editorial lifecycle is implied. Author, translator, reviewer and editor role names are not permission tokens.
+
+A supplied session must bind principal, authority, tenant, workspace, resource, action, current epoch and expiry. It narrows but never creates an effective permission. Direct requests can omit session evidence; a synchronization request must supply it. Trusted time uses integer Unix seconds; expiry is exclusive. The trusted context binds current epoch, principal, authority, tenant and workspace and must be independently obtained. An inconsistent snapshot, missing trusted context, stale epoch or unsupported evidence returns indeterminate with allowed=false; valid evidence without permission returns denied. Only a validated matching grant, active membership and all applicable constraints can yield allowed=true.
+
+Limits: 256 resources, memberships, grants, assignments and sessions per collection; 16 actions per grant/session; 256 UTF-16 units per string; bounded tree walk. Outputs contain only decision and stable reason codes, never credentials, personal identities or manuscript contents. A consistent decision does not establish authentication, atomic enforcement, revocation latency, live CRDT consistency, anonymity or permission to publish. These require service-boundary tests. Delegation, cross-authority trust, invitation token exchange, audit signatures, confidential projection, offline recovery and concurrent policy-change enforcement are outside this executable profile.
+
 ## 14. Minimum test scenarios (proposed, not normative fixtures)
 
 | ID | Scenario | Required outcome |
@@ -281,4 +315,5 @@ The separately maintained [Studio implementation status](https://openmanuscript.
 
 | Version | Date | Change |
 |---|---|---|
+| 0.2.0 | 2026-11-29 | Added ten normative requirements and a bounded policy-decision schema, evaluator and executable cases; Draft retained. |
 | 0.1.0 | 2026-10-31 | Initial implementation-independent Draft: authority and scope, grants, invitations, sessions, review confidentiality, audit, federation and evidence gaps. |

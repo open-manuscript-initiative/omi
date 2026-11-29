@@ -5,6 +5,8 @@ sidebar_position: 3
 description: Архитектура за семантично анотиране на преносими научни ръкописи.
 ---
 
+> Historical translation: Draft 0.2.0. [Current normative Draft 0.3.0](https://openmanuscript.org/docs/specifications/annotation-model/).
+
 # OMI-SPEC-130 — Модел за анотиране
 
 **Статус:** Чернова  

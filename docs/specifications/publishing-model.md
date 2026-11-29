@@ -7,13 +7,92 @@ sidebar_position: 16
 
 # OMI-SPEC-230 — Publishing Model
 
-## Status
+## Document metadata
 
-**Draft**
-
-Version: 0.1.0
+| Field | Value |
+|---|---|
+| Identifier | `OMI-SPEC-230` |
+| Title | Publishing Model |
+| Version | `0.2.0` |
+| Status | Draft |
+| Document type | Normative Draft with bounded review profile |
+| Normative language | English |
+| Editors | OMI maintainers |
+| Last updated | 2026-11-29 |
+| Replaces | 0.1.0 Draft |
+| Depends on | OMI-SPEC-100, OMI-SPEC-140, OMI-SPEC-180, OMI-SPEC-210, OMI-SPEC-240, OMI-SPEC-320 |
+| Schema | [Bounded publication release schema](https://openmanuscript.org/schemas/omi-publication-release-0.1.schema.json) |
+| Profile | `urn:omi:profile:publication-release-review:0.1.0` (unapproved review profile) |
+| Implementation status | Historical Studio observations partial; new profile adoption unverified |
 
 **Legacy identifier:** `OMI-SPEC-007`
+
+## Normative requirements
+
+BCP 14 capitalized terms apply. These requirements govern the earlier informative conceptual description. Producer, renderer, validator, release authority, delivery service and registry are separate roles.
+
+**REQ-PUB-001:** A publication MUST retain a stable identity independent of its platform identifier, output format and release revision.
+
+**REQ-PUB-002:** A publication release MUST identify the exact accepted source revision or ordered set of component revisions. A planned issue MUST NOT be interpreted as published.
+
+**REQ-PUB-003:** An issue, monograph or collected volume MUST preserve the explicitly declared order and identity of its components; display numbering MUST NOT substitute for identity.
+
+**REQ-PUB-004:** Rendering MUST NOT silently mutate the accepted semantic source. Substantive corrections MUST be attributable to a new source revision.
+
+**REQ-PUB-005:** A build MUST bind its source state, versioned publication profile, renderer identity/version, and exact generated artifact digest.
+
+**REQ-PUB-006:** An artifact MUST declare its output format and profile. A format label alone MUST NOT imply conformance to PDF/X, PDF/A, JATS, EPUB or an accessibility standard.
+
+**REQ-PUB-007:** Validation evidence MUST bind the exact artifact and required validation profile/version. Stale evidence MUST NOT be accepted for modified bytes or source.
+
+**REQ-PUB-008:** Known failed checks and incomplete required checks MUST prevent a positive release-readiness assertion.
+
+**REQ-PUB-009:** Editorial acceptance, artifact creation, artifact validation, release authorization, actual publication and metadata deposit MUST be independent evidence states.
+
+**REQ-PUB-010:** Release authorization MUST identify the controlling publisher, exact release revision, source inventory, intended artifact set and applicable policy.
+
+**REQ-PUB-011:** A release gate MUST derive required targets and checks from independently supplied trusted policy, not from the subset of successful outputs in the release record.
+
+**REQ-PUB-012:** A release MUST NOT be represented as authorized solely because an imported record asserts approval or possesses a valid schema.
+
+**REQ-PUB-013:** Publication delivery to external systems MUST bind destination authority, intended operation, release identity and artifact evidence; successful transport MUST NOT imply editorial authorization or public availability.
+
+**REQ-PUB-014:** Retries MUST use an explicitly scoped operation identity. Reuse of an operation identity for different payloads MUST be treated as conflict rather than silent replacement.
+
+**REQ-PUB-015:** A DOI or other persistent identifier assertion MUST remain distinct from metadata deposit submission, provider acceptance, registration and resolution.
+
+**REQ-PUB-016:** Failed or pending deposit MUST remain explicit; it MUST NOT silently erase the identifier assertion or imply successful registration.
+
+**REQ-PUB-017:** A correction, replacement or withdrawal MUST preserve prior release identity and attributable history. Previously delivered bytes MUST NOT be silently overwritten as an unchanged release.
+
+**REQ-PUB-018:** Audience-specific output MUST apply explicit disclosure policy; confidential review material, internal credentials and private workflow evidence MUST NOT become public by default.
+
+**REQ-PUB-019:** Exporters MUST preserve required semantics or report known loss; unsupported target formats or incomplete preservation evidence MUST NOT be presented as fully conformant.
+
+**REQ-PUB-020:** An implementation MUST distinguish reproducibility evidence from a claim of byte-identical rebuild; exact regeneration requires the declared dependencies and separately verified output.
+
+**REQ-PUB-021:** A bounded validator MUST be deterministic, non-mutating, and report incomplete inspection separately from validity. Diagnostics MUST avoid manuscript content and confidential delivery data.
+
+**REQ-PUB-022:** Validation of a release snapshot MUST NOT be represented as verification of actual authorization, remote publication, DOI registration, artifact bytes or independent conformance.
+
+## Bounded publication release review profile
+
+The unapproved profile `urn:omi:profile:publication-release-review:0.1.0` is an offline review snapshot, not the OMI-SPEC-320 file format, an OJS/OMP API, or an operational release gate. The [JSON Schema](https://openmanuscript.org/schemas/omi-publication-release-0.1.schema.json) and [local Node.js reference module](https://openmanuscript.org/tools/publication-release-review-0.1.mjs) exercise local evidence consistency. Callers MUST enforce a 2 MiB UTF-8 input limit and validate the envelope before invoking the module.
+
+The snapshot contains one publication and release revision, kind (article, issue, monograph or collected-volume), ordered component inventory, artifacts, validation assertions, optional release approval, optional persistent identifier assertion and delivery/deposit operation records. Each component has a stable local ID, declared source revision, SHA-256 state digest and acceptance state. The profile computes a source binding digest over the exact UTF-8 JSON serialization of the ordered list of tuples [componentId, sourceRevisionId, stateDigest]. This binds order as well as revision/state. A one-component article and a multi-component issue both use the same inventory; actual source digest verification and editorial acceptance evidence remain external. The manifest must contain at least one component.
+
+An artifact has a stable ID, target ID, format, publication profile identity/version, renderer identity/version, source binding and declared SHA-256 artifact digest. Exactly one artifact per target is permitted. Required targets, formats, publication profiles and validation profile IDs/versions are provided by an independently trusted policy, bound to authority, publication, policy ID and version. A report in this profile is only a reference to OMI-SPEC-180-style evidence, with declared outcome and completeness and exact source/artifact bindings; the validator does not execute or authenticate the report. An invalid or stale report cannot make a target ready. An absent required artifact, absent/failed/incomplete check, unaccepted source or unsupported target blocks readiness. Missing trusted policy yields indeterminate inspection.
+
+The module computes an approval binding digest over [publicationId, releaseRevisionId, authorityId, policyId, policyVersion, sourceBinding, target tuples sorted by target ID]. Each target tuple includes target ID, format, publication profile ID/version, renderer ID/version and artifact digest. An approval assertion binds this digest and records approving agent and time. An absent or stale approval blocks readiness. This is a deterministic profile-local encoding, not a signature or proof of actual authorization. A recorded approval cannot override failed/incomplete checks. Validation assertions are separate from the approval binding and must independently satisfy the current policy.
+
+A publication-delivery operation (including OJS/OMP destinations) references a local artifact and the exact digest, destination ID, release revision, operation ID and outcome. A metadata-deposit operation additionally requires a local DOI assertion and exact metadata-artifact digest; the allowed artifact formats for this bounded deposit profile are crossref-xml and datacite-xml. The DOI is a recorded bare ASCII name, not a registry response; lexical checks use a deliberately narrow syntax subset and no remote resolution. Operations have pending, failed or succeeded status, with a receipt reference required for succeeded. Operation IDs are unique in the snapshot; cross-snapshot idempotency enforcement requires external durable history. A recorded successful operation is not a proof of actual remote delivery, public availability or DOI registration. A release with stale or failed current evidence can retain historical operation records, with a readiness finding. A withdrawn release is not ready even if its former evidence remains valid. No network request, state mutation, publication, or deposit is performed.
+
+Limits: 256 components, artifacts, validation assertions and operations per collection, 64 trusted targets; 256 UTF-16 units per string. Diagnostics use codes and structural paths only. The result distinguishes malformed relationships, incomplete inspection and readiness. Even ready-within-scope denotes consistency of supplied evidence against the supplied policy only, not verification of acceptance, rights, authorization, bytes, conformance, remote availability or registration. Real release enforcement requires a trusted authority and atomic revalidation at commitment.
+
+## Compatibility and review gates
+
+The historical examples below are informative. In particular, reproducibility and automation are design goals rather than unconditional guarantees. Release correction history, actual output byte verification, complete OMI-SPEC-180 report validation, public disclosure and anonymization, persistent retry ledgers, external API mappings, full DOI registration evidence, Studio integration and independent interoperability require separate evidence. No lifecycle promotion or change to the current OMI file format is performed.
+
 
 ---
 
@@ -47,9 +126,7 @@ Publishing is not document conversion.
 
 Publishing is the process of rendering semantic knowledge into publication-specific representations.
 
-The manuscript never changes.
-
-Only its presentation changes.
+Rendering does not mutate the accepted manuscript revision. Substantive corrections create a new source revision.
 
 ---
 
@@ -415,7 +492,7 @@ Future integrations include:
 
 # Versioning
 
-Every publication is reproducible.
+A publication should retain sufficient evidence to support reproducibility; byte-identical regeneration must be verified separately.
 
 A published output should always be traceable to:
 
@@ -450,6 +527,7 @@ Future specifications will define:
 
 # Change history
 
+- **0.2.0** — Added 22 permanent requirements and a bounded publication release review schema, evidence binding and executable checks; Draft retained.
 - **0.1.0** — Migrated from provisional `OMI-SPEC-007` to canonical `OMI-SPEC-230`.
 
 ---

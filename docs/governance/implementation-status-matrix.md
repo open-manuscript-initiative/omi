@@ -9,6 +9,38 @@ import EvidenceLink from '@site/src/components/EvidenceLink';
 
 # OMI Implementation Status Matrix
 
+## Current Draft development — 2026-11-29
+
+[OMI-SPEC-110](https://openmanuscript.org/docs/specifications/anchor-model/) is now Draft 0.2.0 with a bounded anchor review schema and local resolver. The October inventory below remains historical (0.1.0); new Studio adoption and independent conformance remain unverified.
+
+[OMI-SPEC-130](https://openmanuscript.org/docs/specifications/annotation-model/) advances to Draft 0.3.0 with 18 requirements and a bounded annotation/thread/audience profile. The October inventory remains historical (0.2.0); no new Studio conformance is claimed.
+
+[OMI-SPEC-150](https://openmanuscript.org/docs/specifications/identity-contributor-model/) advances to Draft 0.2.0 with eight additional normative requirements and a bounded identity review profile. Historical Studio evidence and the October inventory (0.1.0) remain unchanged. No registry verification, authorization or new Studio conformance is claimed.
+
+[OMI-SPEC-160](https://openmanuscript.org/docs/specifications/versioning-change-model/) advances to Draft 0.2.0 with ten additional normative requirements and a bounded revision graph review profile. The historical inventory and pinned Studio evidence remain unchanged; full history replay and Studio adoption are not established.
+
+[OMI-SPEC-180](https://openmanuscript.org/docs/specifications/validation-model/) advances to Draft 0.2.0 with a bounded validation-report schema, consistency/freshness checks and four-model review adapter. Historical inventory and Studio evidence remain unchanged; no new Studio conformance is claimed.
+
+[OMI-SPEC-170](https://openmanuscript.org/docs/specifications/translation-model/) advances to Draft 0.2.0 with a bounded translation snapshot schema, source/target freshness checks and independent metadata/full-text coverage policy. Historical inventory and Studio evidence remain unchanged; no new Studio conformance is claimed.
+
+[OMI-SPEC-190](https://openmanuscript.org/docs/specifications/collaboration-permission-model/) advances to Draft 0.2.0 with a bounded policy-decision review profile, explicit deny precedence, assignment scope, session and epoch checks. Historical inventory and Studio evidence remain unchanged; no operational enforcement or independent conformance is claimed.
+
+[OMI-SPEC-200](https://openmanuscript.org/docs/specifications/review-model/) advances to Draft 0.2.0 with 20 requirements and a bounded workflow review profile. Historical inventory and Studio evidence remain unchanged; operational authorization and complete anonymity are not established.
+
+[OMI-SPEC-210](https://openmanuscript.org/docs/specifications/citation-model/) advances to Draft 0.3.0 with 20 requirements, a bounded citation snapshot schema and anchor/target/group/locator checks. Historical inventory and Studio evidence remain unchanged; no new Studio conformance is claimed.
+
+[OMI-SPEC-220](https://openmanuscript.org/docs/specifications/bibliographic-record-model/) advances to Draft 0.2.0 with 22 requirements, a bounded bibliographic snapshot schema and identifier, provenance, relationship and conflict checks. Historical inventory and Studio evidence remain unchanged; no registry verification or new Studio conformance is claimed.
+
+[OMI-SPEC-221](https://openmanuscript.org/docs/specifications/reference-library-registry/) advances to Draft 0.2.0 with 20 requirements and a composite reference-library review profile covering portable records, selection, provider outcomes and refresh proposals. Historical inventory and Studio evidence remain unchanged.
+
+[OMI-SPEC-225](https://openmanuscript.org/docs/specifications/source-attribution-model/) advances to Draft 0.3.0 with 18 requirements and a bounded source-derivation profile, including confirmation binding and separate rights/import assertions. Historical inventory and Studio evidence remain unchanged; no change to OMI-SPEC-320@0.3.0 is implied.
+
+[OMI-SPEC-230](https://openmanuscript.org/docs/specifications/publishing-model/) advances to Draft 0.2.0 with 22 requirements and a bounded publication-release review profile. Historical inventory and Studio evidence remain unchanged; no live delivery or registry verification is claimed.
+
+[OMI-SPEC-240](https://openmanuscript.org/docs/specifications/rendering-publication-profile-model/) advances to Draft 0.2.0 with 16 requirements and a bounded rendering configuration review profile. Historical inventory and Studio evidence remain unchanged; actual rendering and PDF conformance are not claimed.
+
+[OMI-SPEC-300](https://openmanuscript.org/docs/specifications/plugin-architecture/) advances to Draft 0.2.0 with 22 requirements and a bounded activation-prerequisite review profile. Historical inventory and Studio evidence remain unchanged; no actual sandbox or permission enforcement is claimed.
+
 ## Evidence baseline
 
 Version **0.16.0**, core validation, identity/reference, export/privacy, metadata, localized conversion, extension, local authoring, authority-boundary and semantic-relationship and remaining-core evidence updated 2026-11-11. The 24-model source/Studio inventory below retains its 2026-10-31 baseline; the separate Studio suites pin newer candidate commits and do not re-audit the deployed release. Informative evidence report; no lifecycle promotion. The registry and exact versioned normative text remain authoritative.
@@ -93,3 +125,7 @@ Every stronger status still requires exact normative applicability, code/test ma
 | 0.6.0 | 2026-10-31 | Rebuilt all-model source/code inventory, corrected 0.3.0 runtime and version drift, added 66-requirement core review evidence and explicit open gates. No lifecycle promotion. |
 
 Earlier evidence baselines remain available in repository history; their old counts are not current completion percentages.
+
+## Platform API follow-up — 2026-11-29
+
+[OMI-SPEC-310](https://openmanuscript.org/docs/specifications/api/) advances to Draft 0.2.0 with 23 requirements and bounded operation/ledger review. No live API or atomic enforcement is claimed; historical evidence remains unchanged.

@@ -20,17 +20,17 @@ keywords:
 |---|---|
 | Identifier | `OMI-SPEC-180` |
 | Title | Validation Model |
-| Version | `0.1.0` |
+| Version | `0.2.0` |
 | Status | Draft |
 | Document type | Normative draft (requirements); examples and Studio-specific material informative |
 | Normative language | English |
 | Editors | OMI maintainers |
-| Last updated | 2026-10-31 |
-| Replaces | None |
+| Last updated | 2026-11-29 |
+| Replaces | 0.1.0 Draft |
 | Replaced by | None |
 | Depends on | `OMI-SPEC-000`, `OMI-SPEC-100`, `OMI-SPEC-110`, `OMI-SPEC-120`, `OMI-SPEC-130`, `OMI-SPEC-140` |
 | Related specifications | `OMI-SPEC-160`, `OMI-SPEC-170`, `OMI-SPEC-230`, `OMI-SPEC-240`, `OMI-SPEC-320`, `OMI-SPEC-330`, `OMI-SPEC-350` |
-| Schemas | No canonical OMI-SPEC-180 report schema published |
+| Schemas | [Bounded validation report review schema](https://openmanuscript.org/schemas/omi-validation-report-0.1.schema.json); no Stable canonical schema |
 | Profiles | Authoring, exchange, and publication-preflight (conceptual examples; profile manifests require explicit versions) |
 | Reference implementation | [Studio experimental profile and implementation PR #783](https://github.com/open-manuscript-initiative/open-manuscript-studio/pull/783) |
 | Implementation status | [OMI Implementation Status Matrix](https://openmanuscript.org/docs/governance/implementation-status-matrix/) |
@@ -46,7 +46,7 @@ This initial Draft is independent of any one editor, service or serialization. O
 
 ## 2. Status of this document
 
-This is an OMI **Draft 0.1.0** submitted for review. It is not Stable, not a certification standard and not a guarantee of backwards-compatible report exchange. The [Specification Registry](https://openmanuscript.org/docs/governance/specification-registry/) is authoritative for lifecycle status; the proposed Reserved-to-Draft transition becomes effective after acceptance and merge of the corresponding documentation PR.
+This is an OMI **Draft 0.2.0** submitted for review. It is not Stable, not a certification standard and not a guarantee of backwards-compatible report exchange. The [Specification Registry](https://openmanuscript.org/docs/governance/specification-registry/) is authoritative for lifecycle status; this revision does not change lifecycle status.
 
 This document makes requirements testable where practical but does not claim that all normative requirements have a published canonical schema or conformance suite. A reported implementation version or check identifier MUST NOT be construed as formal adoption of an absent upstream validation schema.
 
@@ -262,6 +262,38 @@ Validation occurs at multiple independent boundaries:
 
 **REQ-VAL-051:** A report consumer MUST reject a report that contradicts the declared manifest or internally inconsistent outcome/counts, or clearly identify it as unverified/unsupported without treating it as a valid report.
 
+### 10.1 Additional normative requirements
+
+**REQ-VAL-084:** A report consumer MUST resolve the expected check manifest from an independently trusted profile definition; a manifest embedded in a report MUST NOT alone establish coverage.
+
+**REQ-VAL-085:** Each required check MUST have exactly one result for the declared version. A producer MUST explicitly record an unperformed check instead of omitting it.
+
+**REQ-VAL-086:** A failed check MUST preserve evidence of a known document error even when diagnostic truncation removes its details. A check execution failure MUST NOT by itself imply a document error.
+
+**REQ-VAL-087:** Diagnostic ownership MUST be unambiguous. A diagnostic MUST NOT count toward several check results or refer to a different check version.
+
+**REQ-VAL-088:** A report MUST distinguish the validity of its own envelope from the outcome of the inspected subject. A consistent report about an invalid subject is not itself invalid.
+
+**REQ-VAL-089:** Freshness MUST compare the exact source binding and profile/check versions against independently supplied current evidence. Missing current evidence MUST NOT imply freshness.
+
+**REQ-VAL-090:** Adapters MUST identify the source model and review profile, preserve known failures and incomplete coverage, and MUST NOT elevate bounded review results to complete normative conformance.
+
+**REQ-VAL-091:** Reports MUST NOT implicitly become public or authorize a release; a consumer MUST apply independent access and release policies even to a current, consistent report.
+
+### 10.2 Bounded validation-report review profile
+
+The unapproved profile `urn:omi:profile:validation-report-review:0.1.0` defines a closed review envelope, not a Stable canonical report format. Its [JSON Schema](https://openmanuscript.org/schemas/omi-validation-report-0.1.schema.json) and [local reference module](https://openmanuscript.org/tools/validation-report-review-0.1.mjs) validate report consistency independently of the subject's outcome. The caller MUST enforce a 2 MiB UTF-8 input limit, structural schema validation, and provide an independently trusted expected manifest. The expected manifest is an application policy input, not obtained from the report being checked.
+
+The envelope contains a report ID, creation instant, versioned manifest, explicit subject binding, check results, diagnostics, summary and exclusions. A subject declares representation, kind (working-state, committed-revision or raw-file), SHA-256 state digest and canonicalization, with an optional evidence digest and committed baseline. The bounded profile requires a revision ID for committed subjects, forbids one for raw-file subjects, and permits a working-state baseline without claiming commitment. Digests are declarations; the validator does not recompute them. Profile identity, version and the set of check ID/version pairs must exactly match the independently supplied manifest. Every required check has one result. No optional checks are defined in this bounded profile.
+
+A check has status pass, fail, skipped or error; complete and truncated flags; a knownError flag; and owned diagnostic IDs. A pass is complete with no known errors. A fail has a known document error and may be incomplete. Skipped/error indicate incomplete execution, not a document finding. Truncation implies incomplete coverage. An error diagnostic requires knownError; a known error requires a retained error diagnostic or declared truncation. Skipped/error may retain warning/info diagnostics but not document error findings in this profile. Adapters observing a known document error alongside incomplete execution use fail with complete=false. A report summary counts retained error/warning/info findings only and derives invalid if any known error, valid if all required checks complete and no known error, otherwise indeterminate. Exclusions disclose unexamined domains outside the required manifest and do not expand its coverage.
+
+A consistent envelope returns valid-within-scope even when its subject is invalid or indeterminate. The validator returns only stable codes and structural paths; resource exhaustion returns indeterminate. A separate freshness function compares trusted current subject bindings and manifests after envelope validation; absent current evidence returns unknown, mismatches return stale. No timestamp alone establishes freshness. Neither consistency nor freshness verifies signatures, digest bytes, the correctness of findings or release authority.
+
+The reference module also provides a fixed, versioned four-model review manifest and a bounded adapter for the existing Anchor, Annotation, Identity and Revision Graph review results. Each adapter maps the domain outcome and completeness, preserving invalid plus incomplete results. Domain diagnostics are represented as error findings only for invalid domain outcomes, and as warning findings for indeterminate resource/coverage results. It does not run the domain validators, verify their inputs, or assemble a composite source digest: the caller must capture a consistent detached bundle, run the corresponding domain checks, and bind the report to the exact bundle. The four-check manifest covers only these bounded review profiles, not all OMI requirements.
+
+Limits: 64 manifest checks, 64 check results, 512 retained diagnostics, 512 diagnostic references per check, 64 exclusions, and 512 UTF-16 units per string. Diagnostic locations are RFC 6901 JSON Pointers in the named inspected representation, not editor anchors. No manuscript excerpts or raw exceptions are part of the closed schema; consumers must nevertheless treat all strings as untrusted and protect report access. Full raw-file validation, digest recomputation, cryptographic signing, optional/applicability rules, extension negotiation, report redaction and independent interoperability remain open.
+
 ## 11. Extensibility
 
 Profiles MAY add external domain-specific check packages, namespaced codes and additional evidence, provided they identify their versions and do not override core outcome/coverage semantics. Unknown future extensions MAY be preserved as opaque data by an application, but MUST NOT be silently evaluated as known checks.
@@ -278,7 +310,7 @@ Versioned report formats, check manifests, rule IDs and processing semantics mus
 
 **REQ-VAL-071:** A producer claiming portable round-trip preservation MUST retain supported check references, diagnostic identities and evidence/exclusion metadata or report an explicit fidelity loss.
 
-Future schemas SHOULD define a migration path for experimental profiles, including loss reporting and a versioned deprecation procedure. OMI-SPEC-180@0.1.0 is not wire-stable.
+Future schemas SHOULD define a migration path for experimental profiles, including loss reporting and a versioned deprecation procedure. OMI-SPEC-180@0.2.0 is not wire-stable.
 
 ## 13. Interoperability
 
@@ -370,6 +402,7 @@ The implementation does not check raw file syntax before import, prove scholarly
 
 | Version | Date | Change |
 |---|---|---|
+| 0.2.0 | 2026-11-29 | Added eight normative requirements, bounded report schema, reference consistency and freshness validator, and four-model adapter; Draft retained. |
 | 0.1.0 | 2026-10-31 | First canonical Draft proposed from Studio's explicitly experimental validation report/profile contract; normative core separated from local serialization. |
 
 ## 23. Acknowledgements

@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openmanuscript.org/schemas/omi-annotation-snapshot-0.1.schema.json",
+  "title": "OMI Annotation Snapshot Review",
+  "type": "object",
+  "properties": {
+    "profile": {
+      "const": "urn:omi:profile:annotation-snapshot-review:0.1.0"
+    },
+    "documentId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256,
+      "pattern": "\\S"
+    },
+    "revisionId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256,
+      "pattern": "\\S"
+    },
+    "anchorSnapshot": {
+      "$ref": "https://openmanuscript.org/schemas/omi-anchor-snapshot-0.1.schema.json"
+    },
+    "annotations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": "\\S"
+          },
+          "kind": {
+            "enum": [
+              "footnote",
+              "endnote",
+              "author-note",
+              "margin-note",
+              "comment",
+              "editorial",
+              "review",
+              "translator-note"
+            ]
+          },
+          "anchorIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256,
+              "pattern": "\\S"
+            },
+            "maxItems": 16,
+            "minItems": 1
+          },
+          "body": {
+            "type": "object",
+            "properties": {
+              "format": {
+                "const": "text/plain"
+              },
+              "text": {
+                "type": "string",
+                "maxLength": 16384
+              }
+            },
+            "required": [
+              "format",
+              "text"
+            ],
+            "additionalProperties": false
+          },
+          "audience": {
+            "enum": [
+              "public",
+              "author-and-editor",
+              "editor-only"
+            ]
+          },
+          "state": {
+            "enum": [
+              "open",
+              "resolved",
+              "withdrawn"
+            ]
+          },
+          "parentId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "anchorIds",
+          "body",
+          "audience",
+          "state"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 256,
+      "minItems": 0
+    }
+  },
+  "required": [
+    "profile",
+    "documentId",
+    "revisionId",
+    "anchorSnapshot",
+    "annotations"
+  ],
+  "additionalProperties": false
+}
