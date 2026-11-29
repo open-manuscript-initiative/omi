@@ -1,0 +1,303 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openmanuscript.org/schemas/omi-source-derivation-0.1.schema.json",
+  "title": "OMI Source Derivation Review",
+  "type": "object",
+  "properties": {
+    "profile": {
+      "const": "urn:omi:profile:source-derivation-review:0.1.0"
+    },
+    "documentId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256,
+      "pattern": "\\S"
+    },
+    "revisionId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256,
+      "pattern": "\\S"
+    },
+    "objects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": "\\S"
+          },
+          "kind": {
+            "enum": [
+              "text",
+              "image",
+              "table",
+              "media",
+              "other"
+            ]
+          },
+          "stateDigest": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "stateDigest"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 256,
+      "minItems": 0
+    },
+    "bibliography": {
+      "$ref": "https://openmanuscript.org/schemas/omi-bibliographic-snapshot-0.1.schema.json"
+    },
+    "recordBindings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "recordId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": "\\S"
+          },
+          "revisionId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "recordId",
+          "revisionId"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 256,
+      "minItems": 0
+    },
+    "attributions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": "\\S"
+          },
+          "sourceObjectId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": "\\S"
+          },
+          "targetBibliographicRecordId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": "\\S"
+          },
+          "predicate": {
+            "const": "prov:wasDerivedFrom"
+          },
+          "assertionStatus": {
+            "enum": [
+              "machine-inferred",
+              "author-declared",
+              "author-confirmed"
+            ]
+          },
+          "state": {
+            "enum": [
+              "live",
+              "unresolved"
+            ]
+          },
+          "role": {
+            "enum": [
+              "import-source",
+              "transcription-source",
+              "illustration-source",
+              "data-source",
+              "translation-source",
+              "adaptation-source",
+              "quotation-source",
+              "other"
+            ]
+          },
+          "locator": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "enum": [
+                  "page",
+                  "page-range",
+                  "folio",
+                  "section",
+                  "timestamp",
+                  "archival-unit",
+                  "other"
+                ]
+              },
+              "value": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256,
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "type",
+              "value"
+            ],
+            "additionalProperties": false
+          },
+          "confirmation": {
+            "type": "object",
+            "properties": {
+              "agentId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256,
+                "pattern": "\\S"
+              },
+              "confirmedAt": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "bindingDigest": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            },
+            "required": [
+              "agentId",
+              "confirmedAt",
+              "bindingDigest"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "sourceObjectId",
+          "targetBibliographicRecordId",
+          "predicate",
+          "assertionStatus",
+          "state"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 256,
+      "minItems": 0
+    },
+    "rightsAssertions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": "\\S"
+          },
+          "attributionId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": "\\S"
+          },
+          "basis": {
+            "enum": [
+              "license",
+              "permission",
+              "public-domain-claim",
+              "exception-claim",
+              "unknown"
+            ]
+          },
+          "evidenceRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": "\\S"
+          },
+          "state": {
+            "enum": [
+              "asserted",
+              "reviewed",
+              "disputed"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "attributionId",
+          "basis",
+          "evidenceRef",
+          "state"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 256,
+      "minItems": 0
+    },
+    "importDeclarations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "const": 1
+          },
+          "sourceFormat": {
+            "enum": [
+              "docx",
+              "odt",
+              "pdf"
+            ]
+          },
+          "importedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "assertion": {
+            "const": "author-declared:self-authored-outside-omi"
+          }
+        },
+        "required": [
+          "version",
+          "sourceFormat",
+          "importedAt",
+          "assertion"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 16,
+      "minItems": 0
+    }
+  },
+  "required": [
+    "profile",
+    "documentId",
+    "revisionId",
+    "objects",
+    "bibliography",
+    "recordBindings",
+    "attributions",
+    "rightsAssertions",
+    "importDeclarations"
+  ],
+  "additionalProperties": false
+}
