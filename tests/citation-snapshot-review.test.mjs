@@ -1,0 +1,36 @@
+import assert from 'node:assert/strict';
+import {test} from 'node:test';
+import {readFile} from 'node:fs/promises';
+import Ajv2020 from 'ajv/dist/2020.js';
+import {validateCitationSnapshot} from '../static/tools/citation-snapshot-review-0.1.mjs';
+const read=async p=>JSON.parse(await readFile(new URL(p,import.meta.url),'utf8'));
+const ajv=new Ajv2020({strict:true});
+ajv.addSchema(await read('../static/schemas/omi-anchor-snapshot-0.1.schema.json'));
+const structural=ajv.compile(await read('../static/schemas/omi-citation-snapshot-0.1.schema.json'));
+const occurrence=(id='c1',targetId='b1',anchorId='a1')=>({id,targetId,anchorId,mode:'note-citation',locators:[{type:'folio',interpretation:'lexical',from:'12r',to:'13v'}]});
+const snapshot=()=>({profile:'urn:omi:profile:citation-snapshot-review:0.1.0',documentId:'d',revisionId:'r1',anchorSnapshot:{profile:'urn:omi:profile:anchor-snapshot-review:0.1.0',documentId:'d',revisionId:'r1',objects:[{id:'block',text:'Text'}],anchors:[{id:'a1',targets:[{objectId:'block',revisionId:'r1',selector:{kind:'object'}}]},{id:'a2',targets:[{objectId:'block',revisionId:'r1',selector:{kind:'object'}}]}]},targets:[{id:'b1',status:'resolved',recordRevisionId:'br1'}],occurrences:[occurrence()],groups:[]});
+function check(change,code,readiness=code?'not-ready':'ready-within-scope'){
+ const s=snapshot();change(s);assert.equal(structural(s),true,JSON.stringify(structural.errors));const before=JSON.stringify(s),r=validateCitationSnapshot(s);assert.deepEqual(validateCitationSnapshot(s),r);assert.equal(JSON.stringify(s),before);assert.equal(r.outcome,code?'invalid':'valid-within-scope');assert.equal(r.readiness,readiness);if(code)assert.ok(r.diagnostics.some(d=>d.code===code),JSON.stringify(r));return r;
+}
+test('historical folio range retains lexical form',()=>check(()=>{}));
+test('same record cited multiple times with independent locators',()=>check(s=>s.occurrences.push({...occurrence('c2'),locators:[{type:'page',interpretation:'positive-decimal',value:'45'}]})));
+test('multiple locator kinds remain ordered',()=>check(s=>s.occurrences[0].locators.push({type:'archival-unit',interpretation:'lexical',value:'Fond 12, box 3, item 8'})));
+test('numeric range checked only when explicitly declared',()=>{check(s=>{s.occurrences[0].locators=[{type:'page',interpretation:'positive-decimal',from:'47',to:'45'}];},'NUMERIC_RANGE_REVERSED');check(s=>{s.occurrences[0].locators=[{type:'page',interpretation:'lexical',from:'xii',to:'v'}];});});
+test('missing target never inferred from text',()=>check(s=>{s.occurrences[0].targetId='unknown';},'TARGET_MISSING'));
+test('non-resolved targets preserve graph but block readiness',()=>{for(const status of ['provisional','unresolved','conflicted','deprecated']){const r=check(s=>{s.targets[0].status=status;},undefined,'not-ready');assert.equal(r.readinessFindings[0].code,'TARGET_NOT_RESOLVED');}});
+test('uncited targets are not citation occurrences',()=>check(s=>s.targets.push({id:'unused',status:'unresolved'})));
+test('missing citation anchor',()=>check(s=>{s.occurrences[0].anchorId='unknown';},'ANCHOR_MISSING'));
+test('anchor revision mismatch not automatically reattached',()=>check(s=>{s.anchorSnapshot.anchors[0].targets[0].revisionId='r0';},'ANCHOR_SNAPSHOT_INVALID'));
+test('anchor scope must match manuscript and revision',()=>{check(s=>{s.documentId='other';},'ANCHOR_SCOPE_MISMATCH');check(s=>{s.revisionId='r2';},'ANCHOR_SCOPE_MISMATCH');});
+test('identities unique across anchor, target and occurrence collections',()=>{check(s=>{s.occurrences[0].id='b1';},'IDENTITY_COLLISION');check(s=>{s.targets[0].id='a1';},'IDENTITY_COLLISION');});
+const grouped=s=>{s.occurrences.push(occurrence('c2'));s.groups.push({id:'g',anchorId:'a1',members:['c2','c1']});};
+test('valid ordered group sharing one anchor',()=>check(grouped));
+test('group member must exist',()=>check(s=>{grouped(s);s.groups[0].members[0]='missing';},'GROUP_MEMBER_MISSING'));
+test('group anchor must exist and match member anchors',()=>{check(s=>{grouped(s);s.groups[0].anchorId='missing';},'GROUP_ANCHOR_MISSING');check(s=>{grouped(s);s.occurrences[1].anchorId='a2';},'GROUP_ANCHOR_MISMATCH');});
+test('duplicate member or membership in two groups rejected',()=>{check(s=>{grouped(s);s.groups[0].members=['c1','c1'];},'DUPLICATE_GROUP_MEMBERSHIP');check(s=>{grouped(s);s.groups.push({...s.groups[0],id:'g2'});},'DUPLICATE_GROUP_MEMBERSHIP');});
+test('schema rejects rendered-only target, invalid numeric and ambiguous locator',()=>{for(const change of [s=>{delete s.occurrences[0].targetId;s.occurrences[0].rendered='ibid.';},s=>{s.occurrences[0].locators=[{type:'page',interpretation:'positive-decimal',value:'12r'}];},s=>{s.occurrences[0].locators[0].value='12r';},s=>{s.occurrences[0].mode='bibliography-only';}]){const s=snapshot();change(s);assert.equal(structural(s),false);}});
+test('affix and intent are independent of target',()=>check(s=>Object.assign(s.occurrences[0],{prefix:'see also',suffix:'emphasis added',intent:'supports'})));
+test('record metadata revision is not occurrence identity',()=>check(s=>{s.targets[0].recordRevisionId='br2';}));
+test('resource budget and invalid Unicode',()=>{const s=snapshot();s.occurrences[0].prefix='😀'.repeat(129);assert.equal(structural(s),true);assert.equal(validateCitationSnapshot(s).outcome,'indeterminate');check(s=>{s.occurrences[0].prefix=String.fromCharCode(0xd800);},'INVALID_UNICODE');});
+test('diagnostics do not disclose private strings',()=>{const r=check(s=>{s.occurrences[0].targetId='PRIVATE-ID';s.occurrences[0].prefix='PRIVATE-TEXT';},'TARGET_MISSING');assert.ok(!JSON.stringify(r).includes('PRIVATE'));});
+test('20 permanent normative IDs and Draft version',async()=>{const t=await readFile(new URL('../docs/specifications/citation-model.md',import.meta.url),'utf8');assert.deepEqual([...t.matchAll(/\*\*REQ-CIT-(\d{3}):\*\*/g)].map(m=>m[1]),Array.from({length:20},(_,i)=>String(i+1).padStart(3,'0')));assert.ok(t.includes('| Version | '+String.fromCharCode(96)+'0.3.0'+String.fromCharCode(96)+' |'));assert.ok(t.includes('| Status | Draft |'));});

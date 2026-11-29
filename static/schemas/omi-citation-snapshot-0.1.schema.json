@@ -1,0 +1,332 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openmanuscript.org/schemas/omi-citation-snapshot-0.1.schema.json",
+  "title": "OMI Citation Snapshot Review",
+  "type": "object",
+  "properties": {
+    "profile": {
+      "const": "urn:omi:profile:citation-snapshot-review:0.1.0"
+    },
+    "documentId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256,
+      "pattern": "\\S"
+    },
+    "revisionId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256,
+      "pattern": "\\S"
+    },
+    "anchorSnapshot": {
+      "$ref": "https://openmanuscript.org/schemas/omi-anchor-snapshot-0.1.schema.json"
+    },
+    "targets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": "\\S"
+          },
+          "status": {
+            "enum": [
+              "resolved",
+              "provisional",
+              "unresolved",
+              "conflicted",
+              "deprecated"
+            ]
+          },
+          "recordRevisionId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "id",
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 256,
+      "minItems": 0
+    },
+    "occurrences": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": "\\S"
+          },
+          "targetId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": "\\S"
+          },
+          "anchorId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": "\\S"
+          },
+          "locators": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "enum": [
+                        "page",
+                        "chapter",
+                        "section",
+                        "paragraph",
+                        "figure",
+                        "table",
+                        "appendix",
+                        "line",
+                        "folio",
+                        "timestamp",
+                        "verse",
+                        "article",
+                        "clause",
+                        "archival-unit"
+                      ]
+                    },
+                    "interpretation": {
+                      "const": "lexical"
+                    },
+                    "value": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 256,
+                      "pattern": "\\S"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "interpretation",
+                    "value"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "enum": [
+                        "page",
+                        "chapter",
+                        "section",
+                        "paragraph",
+                        "figure",
+                        "table",
+                        "appendix",
+                        "line",
+                        "folio",
+                        "timestamp",
+                        "verse",
+                        "article",
+                        "clause",
+                        "archival-unit"
+                      ]
+                    },
+                    "interpretation": {
+                      "const": "lexical"
+                    },
+                    "from": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 256,
+                      "pattern": "\\S"
+                    },
+                    "to": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 256,
+                      "pattern": "\\S"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "interpretation",
+                    "from",
+                    "to"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "enum": [
+                        "page",
+                        "line"
+                      ]
+                    },
+                    "interpretation": {
+                      "const": "positive-decimal"
+                    },
+                    "value": {
+                      "type": "string",
+                      "pattern": "^[1-9][0-9]{0,8}$"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "interpretation",
+                    "value"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "enum": [
+                        "page",
+                        "line"
+                      ]
+                    },
+                    "interpretation": {
+                      "const": "positive-decimal"
+                    },
+                    "from": {
+                      "type": "string",
+                      "pattern": "^[1-9][0-9]{0,8}$"
+                    },
+                    "to": {
+                      "type": "string",
+                      "pattern": "^[1-9][0-9]{0,8}$"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "interpretation",
+                    "from",
+                    "to"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "maxItems": 16,
+            "minItems": 0
+          },
+          "mode": {
+            "enum": [
+              "parenthetical",
+              "narrative",
+              "note-citation",
+              "source-note",
+              "cross-reference",
+              "hidden"
+            ]
+          },
+          "prefix": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": "\\S"
+          },
+          "suffix": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": "\\S"
+          },
+          "intent": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "id",
+          "targetId",
+          "anchorId",
+          "locators",
+          "mode"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 256,
+      "minItems": 0
+    },
+    "groups": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": "\\S"
+          },
+          "anchorId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": "\\S"
+          },
+          "members": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256,
+              "pattern": "\\S"
+            },
+            "maxItems": 64,
+            "minItems": 2
+          },
+          "prefix": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": "\\S"
+          },
+          "suffix": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "id",
+          "anchorId",
+          "members"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 256,
+      "minItems": 0
+    }
+  },
+  "required": [
+    "profile",
+    "documentId",
+    "revisionId",
+    "anchorSnapshot",
+    "targets",
+    "occurrences",
+    "groups"
+  ],
+  "additionalProperties": false
+}

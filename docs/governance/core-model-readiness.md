@@ -201,3 +201,7 @@ The snapshot pins the specification baseline and Studio main commit, and records
 ## Review model follow-up — 2026-11-29
 
 [OMI-SPEC-200 Draft 0.2.0](https://openmanuscript.org/docs/specifications/review-model/) adds 20 permanent requirements, a bounded schema and workflow validator, and a minimal author-facing structural index. Historical evidence remains unchanged; no full anonymity or Studio conformance claim is made.
+
+## Citation model follow-up — 2026-11-29
+
+[OMI-SPEC-210 Draft 0.3.0](https://openmanuscript.org/docs/specifications/citation-model/) adds 20 permanent requirements and a bounded citation review profile. Local citation consistency is separate from bibliographic source verification and rendering fidelity. Historical evidence remains unchanged.

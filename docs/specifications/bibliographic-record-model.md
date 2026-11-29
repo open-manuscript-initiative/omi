@@ -39,7 +39,7 @@ Manuscript Reference Library
 Citation Occurrences
 ```
 
-The Bibliographic Record Model describes the second layer. The [Citation Model](./citation-model.md) describes individual citation occurrences. The [Reference Library and Registry Architecture](./reference-library-registry.md) describes how records are discovered, resolved, stored, reused, synchronized, and exported.
+The Bibliographic Record Model describes the second layer. The [Citation Model](https://openmanuscript.org/docs/specifications/citation-model/) describes individual citation occurrences. The [Reference Library and Registry Architecture](./reference-library-registry.md) describes how records are discovered, resolved, stored, reused, synchronized, and exported.
 
 ---
 

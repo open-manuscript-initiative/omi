@@ -144,7 +144,7 @@ Udviklingen blev afsluttet, før specifikationen blev »Stable«. Identifikatore
 | Identifikator | Officiel titel | Tildeling | Livscyklus | Version | Kanonisk sti |
 |---|---|---|---|---|---|
 | `OMI-SPEC-200` | Testversion | Aktiv | Udkast | 0.2.0 | `docs/specifications/review-model.md` |
-| `OMI-SPEC-210` | Citation Model | Aktiv | Udkast | 0.2.0 | `docs/specifications/citation-model.md` |
+| `OMI-SPEC-210` | Citation Model | Aktiv | Udkast | 0.3.0 | `docs/specifications/citation-model.md` |
 | `OMI-SPEC-220` | Model for bibliografiske poster | Aktiv | Udkast | 0.1.0 | `docs/specifications/bibliographic-record-model.md` |
 | `OMI-SPEC-221` | Arkitektur for referencebibliotek og register | Aktiv | Udkast | 0.1.0 | `docs/specifications/reference-library-registry.md` |
 | `OMI-SPEC-230` | Udgivelsesmodel | Aktiv | Udkast | 0.1.0 | `docs/specifications/publishing-model.md` |

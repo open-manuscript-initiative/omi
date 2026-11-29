@@ -7,13 +7,84 @@ sidebar_position: 14
 
 # OMI-SPEC-210 — Citation Model
 
-## Status
+## Document metadata
 
-**Draft**
-
-Version: 0.2.0
+| Field | Value |
+|---|---|
+| Identifier | `OMI-SPEC-210` |
+| Title | Citation Model |
+| Version | `0.3.0` |
+| Status | Draft |
+| Document type | Normative Draft; earlier conceptual sections informative |
+| Normative language | English |
+| Editors | OMI maintainers |
+| Last updated | 2026-11-29 |
+| Replaces | 0.2.0 Draft |
+| Depends on | OMI-SPEC-110@0.2.0, OMI-SPEC-120@0.3.0, OMI-SPEC-220@0.1.0, OMI-SPEC-221@0.1.0 |
+| Schema | [Bounded citation snapshot schema](https://openmanuscript.org/schemas/omi-citation-snapshot-0.1.schema.json) |
+| Profile | `urn:omi:profile:citation-snapshot-review:0.1.0` (unapproved review profile) |
+| Implementation status | Historical Studio observations partial; new profile adoption unverified |
 
 **Legacy identifier:** `OMI-SPEC-005`
+
+## Normative requirements
+
+BCP 14 capitalized terms apply. The following requirements take precedence over the older informative examples. Producer, consumer, validator and renderer are separate roles.
+
+**REQ-CIT-001:** Each citation occurrence MUST have its own stable identity and reference an identified bibliographic record rather than derive identity from formatted text.
+
+**REQ-CIT-002:** A citation MUST identify its manuscript scope and anchor. A bibliography-only selection that has no act of citing MUST remain distinguishable from a citation occurrence.
+
+**REQ-CIT-003:** Repeated citations of the same identified manifestation MUST reuse its bibliographic record when the identity is established; uncertain equivalence MUST NOT trigger an automatic merge.
+
+**REQ-CIT-004:** A citation MUST preserve its target identity independently of the target's metadata, external identifiers, corrections and display labels.
+
+**REQ-CIT-005:** An unresolved or conflicting target MUST remain explicit. A processor MUST NOT invent or silently substitute a bibliographic target.
+
+**REQ-CIT-006:** A citation locator MUST identify its type and supplied value or range. The locator MUST NOT be silently interpreted as a page number in a different edition or manifestation.
+
+**REQ-CIT-007:** Lexical locators such as folios, archival shelfmarks, roman numerals and legal provisions MUST preserve their original forms. Numeric ordering MUST NOT be inferred without a declared interpretation.
+
+**REQ-CIT-008:** Multiple locators MUST retain their order and distinct types. A renderer MUST disclose any reduction or loss of locator semantics.
+
+**REQ-CIT-009:** Prefix, suffix, citation mode and optional intent MUST remain distinct from the bibliographic record, locator and rendered output.
+
+**REQ-CIT-010:** A citation group MUST preserve ordered occurrence references; all members MUST retain independent identity, target and locator.
+
+**REQ-CIT-011:** A citation occurrence MUST NOT appear in multiple incompatible positions or groups merely because its rendered string matches another occurrence.
+
+**REQ-CIT-012:** An occurrence in a grouped citation MUST refer to the group's declared insertion anchor or an explicitly mapped member anchor under the chosen profile.
+
+**REQ-CIT-013:** Changing citation style, language, numbering or repeated-citation rendering MUST NOT alter the underlying occurrence identity or target.
+
+**REQ-CIT-014:** Abbreviations such as ibid. MUST NOT be the sole retained target identity; the target and locator MUST remain explicit.
+
+**REQ-CIT-015:** Source attribution under OMI-SPEC-225 MUST NOT automatically be converted into a citation occurrence or counted as one.
+
+**REQ-CIT-016:** A lossless exchange MUST preserve citation identity, anchor, target, locator and group order; unsupported semantics MUST be retained or reported as conversion loss.
+
+**REQ-CIT-017:** Validation MUST distinguish malformed relationships from unresolved evidence and editorial warnings. A valid citation graph MUST NOT be presented as verification of the cited claim or source.
+
+**REQ-CIT-018:** A processor MUST NOT automatically fetch or execute external target content merely to validate local citation relationships; external discovery requires a separate declared operation.
+
+**REQ-CIT-019:** Validation MUST be deterministic, bounded and non-mutating; diagnostic output MUST avoid confidential source excerpts and identifier values.
+
+**REQ-CIT-020:** Bibliographic revision history and citation-occurrence revision history MUST remain independently attributable; refreshing metadata MUST NOT silently rewrite a committed occurrence.
+
+## Bounded citation snapshot review profile
+
+The unapproved profile is a closed local projection, not the OMI-SPEC-320 interchange format. The [JSON Schema](https://openmanuscript.org/schemas/omi-citation-snapshot-0.1.schema.json) and [local reference validator](https://openmanuscript.org/tools/citation-snapshot-review-0.1.mjs) reuse the OMI-SPEC-110 anchor snapshot schema and resolver. The caller MUST enforce a 2 MiB UTF-8 byte limit and validate the schema and referenced anchor schema before invoking the module. A single document/revision scope contains an anchor snapshot, bibliographic target stubs, citation occurrences, and ordered groups. Target stubs carry local identity, status (resolved, provisional, unresolved, conflicted or deprecated) and optional opaque record-revision reference. They are not complete OMI-SPEC-220 records. No DOI registry lookup, external identifier reconciliation or metadata verification is performed.
+
+Each occurrence has a stable ID, target ID, anchor ID, ordered locators, mode, optional prefix/suffix and intent. Supported locator types include page, chapter, section, paragraph, figure, table, appendix, line, folio, timestamp, verse, article, clause and archival-unit. A locator is either a single lexical value or a lexical from/to range; the bounded profile also supports explicitly numeric positive-decimal page and line locators. Numeric ranges are checked with integer-safe bounds (up to nine decimal digits); lexical ranges retain their exact strings and are not sorted or interpreted. A folio such as 12r to 13v is a lexical range, not a page range. No target-specific locator compatibility is verified. Repeated occurrences sharing a target are allowed and remain distinct. Groups contain two or more unique occurrence references in declared order, with a shared exact anchor; an occurrence belongs to at most one group. No implicit group, sorting, ibid. inference or metadata deduplication is performed.
+
+The reference validator distinguishes missing/invalid graph references from non-resolved target status. Missing targets or anchors, duplicate identities, invalid scope, unsupported numeric range semantics or incompatible group membership invalidate the projection. Non-resolved target stubs retain their occurrences and produce a separate readiness finding. A valid-within-scope result is local structural/reference validity only. The separate readiness field is ready-within-scope only if every cited target stub is resolved and the graph is valid; otherwise not-ready or indeterminate. Uncited stubs do not create occurrences or readiness findings. This is not bibliography completeness, source verification, style/rendering validity or publication authorization. Actual bibliography-only selections and OMI-SPEC-225 derivations belong to their own models and are not included.
+
+Bounds: 256 targets, 256 occurrences, 256 groups; 16 locators per occurrence and 64 members per group; 256 UTF-16 units per local identifier/locator/affix; anchor profile limits apply independently. Resource exhaustion yields indeterminate. Outputs contain stable codes and structural paths only. No manuscript text, identifiers, or locator strings are copied into diagnostics. No source or target data are mutated. Unknown extensions and richer locators must be retained or explicitly reported unsupported, not discarded by a migration filter.
+
+## Compatibility and review gates
+
+The older examples below are informative, not the bounded profile's wire shape. OMI-SPEC-220/221 govern actual bibliographic records and reconciliation, OMI-SPEC-225 governs source derivation, and OMI-SPEC-240 governs rendering. Full locator vocabularies, editor revision/anchor retargeting, CSL/BibTeX/JATS and note-based rendering fidelity, DOI/ISBN evidence, and independent interoperability remain open. No Studio migration or lifecycle promotion is performed.
+
 
 ---
 
@@ -416,6 +487,7 @@ Future specifications may define:
 
 ## Change history
 
+- **0.3.0** — Added 20 normative requirements, bounded citation snapshot schema, validator and executable cases; Draft retained.
 - **0.2.0** — Migrated from provisional `OMI-SPEC-005` to canonical `OMI-SPEC-210`.
 
 ---

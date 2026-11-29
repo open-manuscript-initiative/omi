@@ -251,7 +251,7 @@ Citation insertion may collect:
 - citation intent or relationship;
 - note or annotation.
 
-The inserted object follows the [Citation Model](./citation-model.md).
+The inserted object follows the [Citation Model](https://openmanuscript.org/docs/specifications/citation-model/).
 
 ---
 

@@ -144,7 +144,7 @@ Die Entwicklung wurde beendet, bevor die Spezifikation den Status „Stable“ e
 | Kennung | Offizieller Titel | Zuweisung | Lebenszyklus | Version | Kanonischer Pfad |
 |---|---|---|---|---|---|
 | `OMI-SPEC-200` | Testversion | Aktiv | Entwurf | 0.2.0 | `docs/specifications/review-model.md` |
-| `OMI-SPEC-210` | Zitiermodell | Aktiv | Entwurf | 0.2.0 | `docs/specifications/citation-model.md` |
+| `OMI-SPEC-210` | Zitiermodell | Aktiv | Entwurf | 0.3.0 | `docs/specifications/citation-model.md` |
 | `OMI-SPEC-220` | Modell für bibliografische Datensätze | Aktiv | Entwurf | 0.1.0 | `docs/specifications/bibliographic-record-model.md` |
 | `OMI-SPEC-221` | Architektur für Referenzbibliothek und Registrierungsstelle | Aktiv | Entwurf | 0.1.0 | `docs/specifications/reference-library-registry.md` |
 | `OMI-SPEC-230` | Veröffentlichungsmodell | Aktiv | Entwurf | 0.1.0 | `docs/specifications/publishing-model.md` |

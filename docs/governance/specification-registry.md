@@ -144,7 +144,7 @@ Development ended before the specification became Stable. The identifier remains
 | Identifier | Official title | Allocation | Lifecycle | Version | Canonical path |
 |---|---|---|---|---|---|
 | `OMI-SPEC-200` | Review Model | Active | Draft | 0.2.0 | `docs/specifications/review-model.md` |
-| `OMI-SPEC-210` | Citation Model | Active | Draft | 0.2.0 | `docs/specifications/citation-model.md` |
+| `OMI-SPEC-210` | Citation Model | Active | Draft | 0.3.0 | `docs/specifications/citation-model.md` |
 | `OMI-SPEC-220` | Bibliographic Record Model | Active | Draft | 0.1.0 | `docs/specifications/bibliographic-record-model.md` |
 | `OMI-SPEC-221` | Reference Library and Registry Architecture | Active | Draft | 0.1.0 | `docs/specifications/reference-library-registry.md` |
 | `OMI-SPEC-225` | Source and Derivation Model | Active | Draft | 0.2.0 | `docs/specifications/source-attribution-model.md` |
