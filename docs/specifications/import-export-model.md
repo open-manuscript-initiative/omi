@@ -19,19 +19,19 @@ keywords:
 |---|---|
 | Identifier | `OMI-SPEC-340` |
 | Title | Import and Export Model |
-| Version | `0.1.0` |
+| Version | `0.2.0` |
 | Status | Draft |
 | Document type | Normative draft with informative examples |
 | Normative language | English |
 | Editors | OMI maintainers |
-| Last updated | 2026-10-31 |
-| Replaces | None |
+| Last updated | 2026-11-29 |
+| Replaces | `0.1.0` Draft |
 | Replaced by | None |
 | Depends on | `OMI-SPEC-100`, `OMI-SPEC-140`, `OMI-SPEC-180`, `OMI-SPEC-220`, `OMI-SPEC-320` |
 | Related specifications | `OMI-SPEC-110`, `OMI-SPEC-130`, `OMI-SPEC-160`, `OMI-SPEC-170`, `OMI-SPEC-210`, `OMI-SPEC-225`, `OMI-SPEC-230`, `OMI-SPEC-240`, `OMI-SPEC-330`, `OMI-SPEC-350` |
 | Used by | `OMI-SPEC-350` |
-| Schemas | No canonical OMI-SPEC-340 mapping or report schema published |
-| Profiles | Import Mapping; Export Mapping; Loss-Aware Exchange; Round-Trip Assessment (Draft conceptual profiles) |
+| Schemas | [Bounded exchange review schema](https://openmanuscript.org/schemas/omi-exchange-review-0.1.schema.json) (unapproved) |
+| Profiles | Import Mapping; Export Mapping; Loss-Aware Exchange; Round-Trip Assessment; bounded exchange review (unapproved) |
 | Implementation status | [OMI Implementation Status Matrix](https://openmanuscript.org/docs/governance/implementation-status-matrix/) |
 | Issue tracker | [OMI specification issues](https://github.com/open-manuscript-initiative/omi/issues) |
 
@@ -43,7 +43,7 @@ A successful file conversion is not necessarily lossless, editable, reversible, 
 
 ## 2. Status of this document
 
-This is **OMI-SPEC-340 Draft 0.1.0**. Its data vocabulary, report serialization, profile registry and test corpus may change incompatibly before a stable edition. The canonical OMI specification registry determines the effective lifecycle state after this draft is merged. No conformant converter, certified format adapter, or approved conformance suite is implied by publishing this document.
+This is **OMI-SPEC-340 Draft 0.2.0**. Its data vocabulary, report serialization, profile registry and test corpus may change incompatibly before a stable edition. The canonical OMI specification registry determines the effective lifecycle state after this draft is merged. No conformant converter, certified format adapter, or approved conformance suite is implied by publishing this document.
 
 Implementations describing support MUST identify the exact specification revision and mapping-profile revision they implement.
 
@@ -190,6 +190,16 @@ The minimum candidate invariants are document identity (where preservable), text
 
 Proposed profile tests: clean semantic DOCX import; unresolved footnote anchor; missing linked asset; nested JATS sections and xrefs; tracked-change exclusion; private review metadata redaction; unsupported IDML styles; cross-document bibliography identifiers; unknown extension retention; round-trip with multilingual runs; malicious archive entry; corrupted/oversized input.
 
+### 13.1 Bounded exchange review profile (unapproved)
+
+The synthetic profile `urn:omi:profile:exchange-review:0.1.0` defines a closed review representation of an exchange report, not a canonical converter wire contract. Apply the [JSON Schema](https://openmanuscript.org/schemas/omi-exchange-review-0.1.schema.json) first, then the [local consistency validator](https://openmanuscript.org/tools/exchange-review-0.1.mjs). Profile and specification versions are independent.
+
+The report binds an exact direction, source and target format/version, mapping identity/version, engine and canonical version, source and output digests, options digest, explicit execution policy, diagnostic coverage and declared invariant results. Each mandatory invariant must have a pass result and evidence digest for either completed status. Missing evidence is not a pass. A completed report requires complete coverage, successful declared validation and no reported material loss or error. Completed-with-loss must disclose a loss or incomplete coverage; failed and cancelled operations must preserve the original and need not have output. Policy exclusions are distinct from accidental loss. The one-to-one identity map is deliberately limited; split/merge and opaque restoration require a broader profile.
+
+Round-trip review binds the original fixture and returned artifact digests, direction, normalization allowances and exclusions; mandatory invariants cannot be excluded. This bounded profile accepts exact format versions rather than ranges, blocks external resources and active content, and restricts arrays and resource declarations. A structural rejection or inconsistent report cannot be interpreted as a passing conversion.
+
+The reference validator is deterministic and non-mutating and returns stable diagnostic codes without copying input text. It does **not** run converters, recompute hashes, verify evidence or authorization, inspect archives, enforce process resource limits, compare manuscript semantics or establish actual losslessness. A valid-within-scope result means internal consistency only. Synthetic tests exercise REQ-IO-001–006, 008–009, 013–016, 020–021, 024–025, 027 and 029–032 in limited report contexts; they do not establish full coverage of those requirements. All 34 requirements remain subject to independent interoperability and implementation evidence.
+
 ## 14. Security, privacy and integrity considerations
 
 **REQ-IO-031:** Processors MUST bound resource consumption, reject unsafe archive paths and active payload execution, and MUST NOT fetch remote resources or dereference external entities without an explicit allowlist and authorization.
@@ -231,7 +241,7 @@ A *conceptual* loss-aware export result, not a published JSON schema or a confor
 }
 ~~~
 
-The example values are illustrative; `sha256:example` is not an actual digest. The project has not approved a canonical wire schema or fixtures for OMI-SPEC-340.
+The example values are illustrative; `sha256:example` is not an actual digest. The bounded review schema in section 13.1 is not this conceptual example's wire format. The project has not approved a canonical wire schema or conformance suite for OMI-SPEC-340.
 
 ## 18. Normative references
 
@@ -252,7 +262,7 @@ The example values are illustrative; `sha256:example` is not an actual digest. T
 
 ## 20. Implementation status
 
-Studio has DOCX import and several export paths; these do not by themselves demonstrate compliance with this draft. No canonical OMI-SPEC-340 report schema, approved mappings, requirement-mapped fixture corpus, validated round-trip suite or independent implementation evidence is yet published. Refer to the [implementation matrix](https://openmanuscript.org/docs/governance/implementation-status-matrix/) for the evidence boundary.
+Studio has DOCX import and several export paths; these do not by themselves demonstrate compliance with this draft. A bounded report review schema, consistency validator and synthetic tests are proposed in Draft 0.2.0. Canonical mapping/report schemas, approved format-specific mappings, actual conversion and validated round-trip suites, Studio integration and independent evidence remain open. Refer to the [implementation matrix](https://openmanuscript.org/docs/governance/implementation-status-matrix/) for the evidence boundary.
 
 ## 21. Unresolved issues
 
@@ -266,6 +276,7 @@ Studio has DOCX import and several export paths; these do not by themselves demo
 
 | Version | Date | Change |
 |---|---|---|
+| 0.2.0 | 2026-11-29 | Bounded exchange review schema, report consistency rules and synthetic regression tests; all 34 requirement identifiers retained. |
 | 0.1.0 | 2026-10-31 | First canonical Draft: transformation semantics, mapping profiles, loss/provenance reporting and round-trip rules. |
 
 ## 23. Acknowledgements
