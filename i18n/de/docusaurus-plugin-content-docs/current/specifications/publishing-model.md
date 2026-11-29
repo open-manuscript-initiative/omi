@@ -5,6 +5,8 @@ sidebar_label: Veröffentlichungsmodell
 sidebar_position: 16
 ---
 
+> Historical translation: Draft 0.1.0. [Current normative Draft 0.2.0](https://openmanuscript.org/docs/specifications/publishing-model/).
+
 # OMI-SPEC-230 — Veröffentlichungsmodell
 
 ## Status

@@ -217,3 +217,7 @@ The snapshot pins the specification baseline and Studio main commit, and records
 ## Source and derivation follow-up — 2026-11-29
 
 [OMI-SPEC-225 Draft 0.3.0](https://openmanuscript.org/docs/specifications/source-attribution-model/) adds 18 permanent requirements and an executable source-derivation review profile reusing the bibliographic validator. Confirmation is a revision-bound assertion, not proof of source fidelity or rights clearance. Existing file-format and import-origin behavior remain unchanged.
+
+## Publishing model follow-up — 2026-11-29
+
+[OMI-SPEC-230 Draft 0.2.0](https://openmanuscript.org/docs/specifications/publishing-model/) adds 22 permanent requirements and an executable release-evidence profile. Accepted source, generated artifact, validation, approval, delivery and DOI deposit remain separate evidence states. Historical evidence remains unchanged.

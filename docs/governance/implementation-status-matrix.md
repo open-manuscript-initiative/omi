@@ -35,6 +35,8 @@ import EvidenceLink from '@site/src/components/EvidenceLink';
 
 [OMI-SPEC-225](https://openmanuscript.org/docs/specifications/source-attribution-model/) advances to Draft 0.3.0 with 18 requirements and a bounded source-derivation profile, including confirmation binding and separate rights/import assertions. Historical inventory and Studio evidence remain unchanged; no change to OMI-SPEC-320@0.3.0 is implied.
 
+[OMI-SPEC-230](https://openmanuscript.org/docs/specifications/publishing-model/) advances to Draft 0.2.0 with 22 requirements and a bounded publication-release review profile. Historical inventory and Studio evidence remain unchanged; no live delivery or registry verification is claimed.
+
 ## Evidence baseline
 
 Version **0.16.0**, core validation, identity/reference, export/privacy, metadata, localized conversion, extension, local authoring, authority-boundary and semantic-relationship and remaining-core evidence updated 2026-11-11. The 24-model source/Studio inventory below retains its 2026-10-31 baseline; the separate Studio suites pin newer candidate commits and do not re-audit the deployed release. Informative evidence report; no lifecycle promotion. The registry and exact versioned normative text remain authoritative.
