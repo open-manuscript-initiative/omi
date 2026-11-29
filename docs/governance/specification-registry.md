@@ -159,7 +159,7 @@ Development ended before the specification became Stable. The identifier remains
 | `OMI-SPEC-310` | Platform API | Active | Draft | 0.2.0 | `docs/specifications/api.md` |
 | `OMI-SPEC-320` | File Format | Active | Draft | 0.3.0 | `docs/specifications/file-format.md` |
 | `OMI-SPEC-330` | Container Architecture | Active | Draft | 0.1.0 | `docs/specifications/container-architecture.md` |
-| `OMI-SPEC-340` | Import and Export Model | Active | Draft | 0.2.0 | `docs/specifications/import-export-model.md` |
+| `OMI-SPEC-340` | Import and Export Model | Active | Draft | 0.3.0 | `docs/specifications/import-export-model.md` |
 | `OMI-SPEC-350` | Capability and Conformance Model | Active | Draft | 0.1.0 | `docs/specifications/capability-conformance-model.md` |
 | `OMI-SPEC-360` | Research Project Model | Active | Draft | 0.1.0 | `docs/specifications/research-project-model.md` |
 
