@@ -6,7 +6,9 @@ sidebar_label: "A Stúdió aktuális állapota"
 
 # Open Manuscript Studio — aktuális megvalósítási állapot
 
-**Frissítve: 2026. november 25.** A beolvasztott formázási, Word-kompatibilitási, jegyzetbeszúrási és előnézeti, valamint adaptív memóriakezelési fejlesztéseket a [november 25-i beszámoló](/docs/studio/updates/2026-11-25) ismerteti. Az [RC4 előkészítése](/docs/studio/releases/1.0.0-rc.4) külön kezelendő az igazolt telepítéstől.
+**Frissítve: 2026. november 29.** A webes Stúdió RC6-os telepítése (#1121) sikeres. A forrásba a #1122 is beolvadt; éles telepítése és a hosszú dokumentumok elfogadása még nem igazolt. Az utoljára igazolt közvetlen Android APK RC2; az asztali és áruházi csatornák külön kezelendők. [Fejlesztési beszámoló](/docs/studio/updates/2026-11-29) · [RC6](/docs/studio/releases/1.0.0-rc.6) · [Studio #1121](https://github.com/open-manuscript-initiative/open-manuscript-studio/pull/1121) · [Studio #1122](https://github.com/open-manuscript-initiative/open-manuscript-studio/pull/1122) · [Deployment evidence](https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/46286851711)
+
+**Korábbi frissítés: 2026. november 25.** A beolvasztott formázási, Word-kompatibilitási, jegyzetbeszúrási és előnézeti, valamint adaptív memóriakezelési fejlesztéseket a [november 25-i beszámoló](/docs/studio/updates/2026-11-25) ismerteti. Az [RC4 előkészítése](/docs/studio/releases/1.0.0-rc.4) külön kezelendő az igazolt telepítéstől.
 
 **Frissítve: 2026. november 20.** A webes Stúdió és az aláírt Android APK-jelölt verziója **1.0.0-rc.2**. A mai forráshoz tartozó CI/CD, CodeQL, Readiness, PKP-integráció és natív build sikeres; a webes éles telepítés befejeződött. [Pontos forrás, futások és letöltések](/docs/studio/releases/1.0.0-rc.2).
 
@@ -16,7 +18,7 @@ sidebar_label: "A Stúdió aktuális állapota"
 | Windows csomagazonosság | MSI/Store MSIX: 1.0.1.0; az utoljára külön igazolt Store-verzió 1.0.0.0 (november 10.) |
 | Linux és macOS | Natív Preview; a Linux örökölt GLib-ügye külön követett |
 | iOS/iPadOS | Kísérleti, 1.0.0 / build 27; nyilvános áruházi terjesztés ebből nem következik |
-| OJS / OMP bővítmény | OJS 1.8.7; OMP 1.5.1, külön funkciók és kiadási csatornák |
+| OJS / OMP bővítmény | OJS 1.13.0.0; OMP 1.8.0.0 (Preview), forrásverziók, éles telepítés külön igazolandó |
 | Kéziratformátum | OMI-SPEC-320@0.3.0, változatlan |
 
 ## Novemberi fejlesztések
@@ -39,6 +41,14 @@ Lásd a [november 20-i összefoglalót](/docs/studio/updates/2026-11-20) és a [
 
 Az RC5 beolvadt: teljes tervezett OJS-lapszám importja, tanulmányonkénti szerzőkezelés, többnyelvű címnegyed-shortcode-ok és tanulmányfüggő futó fejlécek. A Stúdió #1090 és #1091, illetve az OJS-plugin #52 és #53 beolvadt. Az OJS main ág verziója 1.9.2.0; az ugyanilyen verziószámú korábbi csomagból a #53 hiányozhat. A csomag eredete és az éles munkafolyamat ellenőrzendő.
 
-Utoljára igazolt hivatkozások: web/Android 1.0.0-rc.2, asztali 0.3.0-beta.13, Store 1.0.0.0; korábbi OJS v1.8.7 és OMP v1.5.1. Nem most ellenőrzött éles verziók.
+November 27-i korábbi hivatkozások: web/Android 1.0.0-rc.2, asztali 0.3.0-beta.13, Store 1.0.0.0; korábbi OJS v1.8.7 és OMP v1.5.1. Nem most ellenőrzött éles verziók.
 
 [Studio #1091](https://github.com/open-manuscript-initiative/open-manuscript-studio/pull/1091) · [OJS #53](https://github.com/open-manuscript-initiative/omi-ojs-plugin/pull/53) · [RC5 #1089](https://github.com/open-manuscript-initiative/open-manuscript-studio/pull/1089) · [Update](/docs/studio/updates/2026-11-27)
+
+## November 29. — RC6 nyomdai és szerkesztőségi elfogadás
+
+- **Szerkesztőségi szerepek és nyomdai előállítás:** ICC-alapú PDF/X-4 és PDF/X-1a célformátum, festékek, vágó-, passzer- és kifutójelek, CMYK- és szürkeminták, hajtásjelek, AM/FM/hibrid RIP-munkalap. Nyolcoldalas PDF/X-4 és jelei élesben igazoltak; a hosszú dokumentumok és a független PDF/X-validálás még nyitottak.
+- **Szerkesztőségi munkafolyamat:** OJS/OMP szerepkörhöz kötött visszaadás, lezárt lektorálás, fordítási nyelvek elkülönítése, lokalizált metaadatok és munkakimutatások, kötegelt szerzőiadat-mentés és védett OMP-kötetazonosság. Forrásverzió: OJS 1.13.0.0, OMP 1.8.0.0 (Preview).
+- **Reszponzív munkaterek:** Egységes menü a profillal és nyelvválasztóval, kompakt eszköztár, mobilon könnyített, csak olvasható kiadványnézet, kevesebb ismételt tördelési mérés és előmelegített gyorsítótárak. A hosszú dokumentumok és eszközök teljesítményvizsgálata folytatódik.
+
+Nyitott: független PDF/X-validálás, teljes lapszám és monográfia renderelése, aszinkron feladatsor, nyomdai előellenőrzés, eszközös elfogadás és független specifikációs megfelelőség.

@@ -25,7 +25,9 @@ keywords:
 
 # Open Manuscript Studio — Current Implementation Status
 
-**Updated 25 November 2026:** Merged formatting, Word interoperability, note insertion and preview, and adaptive editor memory are described in the [25 November update](/docs/studio/updates/2026-11-25). [RC4 preparation](/docs/studio/releases/1.0.0-rc.4) is separate from verified deployment.
+**Updated 29 November 2026:** Web Studio RC6 is deployed (PR #1121); RC6 source also includes merged #1122, whose production rollout and long-document acceptance are not yet verified. The last verified direct Android APK is RC2; desktop and Store channels remain separate. [Development update](/docs/studio/updates/2026-11-29) · [RC6](/docs/studio/releases/1.0.0-rc.6) · [Studio #1121](https://github.com/open-manuscript-initiative/open-manuscript-studio/pull/1121) · [Studio #1122](https://github.com/open-manuscript-initiative/open-manuscript-studio/pull/1122) · [Deployment evidence](https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/46286851711)
+
+**Historical update — 25 November 2026:** Merged formatting, Word interoperability, note insertion and preview, and adaptive editor memory are described in the [25 November update](/docs/studio/updates/2026-11-25). [RC4 preparation](/docs/studio/releases/1.0.0-rc.4) is separate from verified deployment.
 
 **Updated 23 November 2026:** The [EuroOffice separation](/docs/studio/office-separation) was merged into Studio source on 23 November (PR #971). It removes the embedded Office UI and Office-specific API mounts; standalone EuroOffice has its own service lifecycle. Native DOCX import/export and scholarly authoring remain in Studio. This source change is not confirmation of a new signed binary or a completed production deployment.
 
@@ -39,9 +41,9 @@ keywords:
 
 | Field | Value |
 |---|---|
-| Status | **Web and Android RC; desktop beta/Preview** |
-| Snapshot date | **2026-11-23** |
-| Staged development source candidate | `1.0.0-rc.2` (Web and Android RC; desktop acceptance separate) |
+| Status | **Web RC6; verified direct Android RC2; desktop beta/Preview** |
+| Snapshot date | **2026-11-29** |
+| Staged development source candidate | `1.0.0-rc.6` (web deployment through #1121; #1122 rollout pending) |
 | Last documented public beta | `0.3.0-beta.13` |
 | Reference implementation | Open Manuscript Studio |
 | Source repository | `open-manuscript-initiative/open-manuscript-studio` |
@@ -50,7 +52,7 @@ keywords:
 | Mobile targets | Android public universal APK; iOS/iPadOS validated native simulator target, with TestFlight/App Store distribution pending Apple Developer signing |
 | Web deployment | `studio.openmanuscript.org` |
 
-Web Studio and the Android APK are **`1.0.0-rc.2`**. Desktop public downloads remain **`0.3.0-beta.13`**. See [RC availability and installation](/docs/studio/releases/1.0.0-rc.2) and [desktop beta.13 notes](/docs/studio/releases/0.3.0-beta.13). The portable manuscript format remains `OMI-SPEC-320@0.3.0`.
+Web Studio is **`1.0.0-rc.6`**; the last verified Android APK is **`1.0.0-rc.2`**. Desktop public downloads remain **`0.3.0-beta.13`**. See [RC availability and installation](/docs/studio/releases/1.0.0-rc.2) and [desktop beta.13 notes](/docs/studio/releases/0.3.0-beta.13). The portable manuscript format remains `OMI-SPEC-320@0.3.0`.
 
 ## Implemented November developments
 
@@ -234,7 +236,7 @@ The current OJS and OMP integrations are bidirectional for review work: Studio c
 
 ## Release and distribution
 
-`1.0.0-rc.2` is available for Web and the direct Android APK. Desktop packages remain on `0.3.0-beta.13`. GitHub Actions produces release artifacts from the shared source tree for Windows, Linux, macOS and Android. Desktop downloads are pinned to their published tag; the Android RC link selects its exact build artifact, while published release assets remain immutable. The application version is independent of the portable OMI manuscript format, which remains `OMI-SPEC-320@0.3.0`.
+Web RC6 is deployed; the last verified direct Android APK remains `1.0.0-rc.2`. Desktop packages remain on `0.3.0-beta.13`. GitHub Actions produces release artifacts from the shared source tree for Windows, Linux, macOS and Android. Desktop downloads are pinned to their published tag; the Android RC link selects its exact build artifact, while published release assets remain immutable. The application version is independent of the portable OMI manuscript format, which remains `OMI-SPEC-320@0.3.0`.
 
 iOS/iPadOS currently has a successful CI simulator build rather than a public IPA. The Apple distribution path is prepared but deliberately separated from simulator validation: public/device builds require the real Apple Development Team ID, distribution certificate, provisioning profile and final `apple-app-site-association` configuration before TestFlight/App Store publication can be claimed.
 
@@ -286,6 +288,14 @@ The presence of a feature in this implementation snapshot must not be interprete
 
 RC5 is merged, including complete planned OJS issue import, study-specific author editing, multilingual title-matter shortcodes and study-aware running headers. Studio #1090 and #1091, OJS #52 and #53 are merged. OJS main declares 1.9.2.0; an earlier package at the same version may predate #53. Check archive provenance and live editorial acceptance.
 
-Last verified references: web/Android 1.0.0-rc.2, desktop 0.3.0-beta.13, Store 1.0.0.0; historical OJS v1.8.7 and OMP v1.5.1. Not newly verified live versions.
+Historical references as of 27 November: web/Android 1.0.0-rc.2, desktop 0.3.0-beta.13, Store 1.0.0.0; historical OJS v1.8.7 and OMP v1.5.1. Not newly verified live versions.
 
 [Studio #1091](https://github.com/open-manuscript-initiative/open-manuscript-studio/pull/1091) · [OJS #53](https://github.com/open-manuscript-initiative/omi-ojs-plugin/pull/53) · [RC5 #1089](https://github.com/open-manuscript-initiative/open-manuscript-studio/pull/1089) · [Update](/docs/studio/updates/2026-11-27)
+
+## 29 November — RC6 production and editorial acceptance
+
+- **Press production and proof review:** ICC-managed PDF/X-4 and PDF/X-1a targets, configurable inks, crop/registration/bleed marks, CMYK and gray control strips, fold marks and job tickets for AM/FM/hybrid RIP screening. An eight-page PDF/X-4 proof and marks were observed in production; long documents and independent PDF/X validation remain open.
+- **Editorial workflows:** OJS/OMP role-specific return, review closure, translation-language isolation, localized metadata and work statements; batch author metadata updates and protected OMP volume identity. Plugin source versions: OJS 1.13.0.0; OMP 1.8.0.0 (Preview).
+- **Responsive workspaces:** Unified menu with account and language selection, compact toolbar, read-only mobile publication presentation, reduced repeated layout measurements and prewarmed editor caches. Long-document and device performance acceptance continues.
+
+Open: independent PDF/X validation, full-issue/monograph rendering, asynchronous jobs, printer preflight, device acceptance and independent specification conformance.

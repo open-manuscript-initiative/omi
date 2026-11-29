@@ -6,11 +6,15 @@ description: Current implementation status of Open Manuscript Studio integration
 
 # Integration Implementation Status
 
-**Status date:** 2026-09-19  
+**Status date:** 2026-11-29  
 **Scope:** Open Manuscript Studio reference implementation  
 **Authority:** Informative implementation report; the integration specifications remain normative where applicable.
 
 This page separates **implemented product behaviour** from **protocol design** and **planned connectors**. A documented integration profile does not by itself mean that the corresponding production connector is complete.
+
+## RC6 source snapshot — 29 November 2026
+
+OJS/OMP role-specific return, review closure, translation-language isolation, localized metadata and work statements; batch author metadata updates and protected OMP volume identity. Plugin source versions: OJS 1.13.0.0; OMP 1.8.0.0 (Preview). [OJS #59](https://github.com/open-manuscript-initiative/omi-ojs-plugin/pull/59) · [OMP #38](https://github.com/open-manuscript-initiative/omi-omp-plugin/pull/38). Source versions are not installation evidence. Confirm exact plugin package provenance, role/translation scopes, work statements and publication return in an unpublished issue or volume. OMP remains Preview; support and formal conformance tiers are unchanged. [RC6 update](/docs/studio/updates/2026-11-29).
 
 ## Status vocabulary
 

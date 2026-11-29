@@ -3,8 +3,9 @@ import { readFile } from 'node:fs/promises';
 const expected = {
   studio: '0.3.0-beta.13',
   stagedStudio: '1.0.0-rc.2',
-  sourceStudio: '1.0.0-rc.5',
-  windowsPrepared: '1.0.4.0',
+  sourceStudio: '1.0.0-rc.6',
+  webStudio: '1.0.0-rc.6',
+  windowsPrepared: '1.0.5.0',
   windowsStore: '1.0.0.0',
   ojs: 'v1.8.7',
   omp: 'v1.5.1',
@@ -114,7 +115,7 @@ for (const locale of ['en', 'hu', 'de']) {
     for (const marker of markers) if (!content.includes(marker)) failures.push(`${root}/${doc}: missing ${marker}`);
   }
 }
-if (!contents.get('src/studioReleaseVersions.ts').includes("STUDIO_NEXT_SOURCE_VERSION = '1.0.0-rc.5'")) failures.push('Missing next source candidate metadata');
+if (!contents.get('src/studioReleaseVersions.ts').includes("STUDIO_NEXT_SOURCE_VERSION = '1.0.0-rc.6'")) failures.push('Missing next source candidate metadata');
 for (const [path, content] of contents) {
   for (const version of staleProductVersions) {
     if (content.includes(version)) {
@@ -133,18 +134,21 @@ const required = [
   ['README.md', expected.stagedStudio],
   ['src/studioReleaseVersions.ts', '0a0ed53e4e61033b370de8280cfe1d5d4794bded'],
   ['src/studioReleaseVersions.ts', '44704657227'],
-  ['src/studioReleaseVersions.ts', "STUDIO_SNAPSHOT_DATE = '2026-11-27'"],
+  ['src/studioReleaseVersions.ts', "STUDIO_SNAPSHOT_DATE = '2026-11-29'"],
   ['src/studioReleaseVersions.ts', 'STUDIO_OFFICE_SEPARATION_PR_URL'],
   ['src/components/StudioReleaseStatus/index.tsx', 'STUDIO_OFFICE_SEPARATION_PR_URL'],
-  ['src/components/RecentStudioDevelopments/index.tsx', '/docs/studio/updates/2026-11-27'],
-  ['src/pages/index.tsx', '/docs/studio/updates/2026-11-27'],
-  ['src/pages/studio.tsx', '/docs/studio/updates/2026-11-27'],
+  ['src/components/RecentStudioDevelopments/index.tsx', '/docs/studio/updates/2026-11-29'],
+  ['src/pages/index.tsx', '/docs/studio/updates/2026-11-29'],
+  ['src/pages/studio.tsx', '/docs/studio/updates/2026-11-29'],
   ['src/studioReleaseVersions.ts', `STUDIO_WINDOWS_STORE_VERSION = '${expected.windowsStore}'`],
   ['src/pages/studio.tsx', 'STUDIO_WINDOWS_STORE_SEARCH_URL'],
   ['src/pages/studio.tsx', 'directWindowsTitle'],
   ['src/pages/index.tsx', 'STUDIO_WINDOWS_STORE_VERSION'],
-  ['src/studioReleaseVersions.ts', `STUDIO_WEB_VERSION = '${expected.stagedStudio}'`],
+  ['src/studioReleaseVersions.ts', `STUDIO_WEB_VERSION = '${expected.webStudio}'`],
   ['src/studioReleaseVersions.ts', `STUDIO_ANDROID_VERSION = '${expected.stagedStudio}'`],
+  ['src/pages/index.tsx', 'Android APK: {STUDIO_ANDROID_VERSION}'],
+  ['docs/governance/roadmap-to-omi-1.0.md', 'independent PDF/X validation'],
+  ['docs/integrations/ojs-plugin.md', expected.ojs],
   ['src/studioReleaseVersions.ts', '/actions/runs/44704656922/artifacts/14615141484'],
   ['src/pages/studio.tsx', 'href={STUDIO_ANDROID_RC_DOWNLOAD_URL}'],
   ['src/pages/index.tsx', 'isAndroid ? STUDIO_ANDROID_RC_DOWNLOAD_URL'],
@@ -161,8 +165,8 @@ const required = [
   ['src/pages/index.tsx', 'STUDIO_PUBLISHED_VERSION'],
   ['src/pages/studio.tsx', 'STUDIO_PUBLISHED_VERSION'],
   ['docs/governance/studio-implementation-status.md', expected.stagedStudio],
-  ['src/pages/index.tsx', expected.studio],
-  ['src/pages/studio.tsx', expected.studio],
+  ['src/pages/index.tsx', 'STUDIO_PUBLISHED_VERSION'],
+  ['src/pages/studio.tsx', 'STUDIO_PUBLISHED_VERSION'],
   ['docs/governance/studio-implementation-status.md', expected.studio],
   ['docs/governance/roadmap-to-omi-1.0.md', expected.studio],
   ['docs/studio/visual-tour.md', expected.studio],
@@ -197,8 +201,8 @@ for (const locale of ['en','hu','de']) {
   const root = locale === 'en' ? 'docs' : `i18n/${locale}/docusaurus-plugin-content-docs/current`;
   const file = `${root}/studio/releases/${expected.sourceStudio}.md`;
   const body = contents.get(file);
-  for (const marker of [expected.sourceStudio, expected.stagedStudio, expected.studio, expected.windowsPrepared, expected.windowsStore, expected.ojs, expected.omp, '1089', '1091', '1.9.2.0']) {
-    if (!body?.includes(marker)) failures.push(`${file}: missing RC5 provenance marker ${marker}`);
+  for (const marker of [expected.sourceStudio, expected.stagedStudio, expected.studio, expected.windowsPrepared, expected.windowsStore, '1108', '1121', '1122', '46286851711']) {
+    if (!body?.includes(marker)) failures.push(`${file}: missing RC6 provenance marker ${marker}`);
   }
 }
 for (const path of stagedReleaseNotesFiles) {
