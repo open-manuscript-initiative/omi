@@ -205,3 +205,7 @@ The snapshot pins the specification baseline and Studio main commit, and records
 ## Citation model follow-up — 2026-11-29
 
 [OMI-SPEC-210 Draft 0.3.0](https://openmanuscript.org/docs/specifications/citation-model/) adds 20 permanent requirements and a bounded citation review profile. Local citation consistency is separate from bibliographic source verification and rendering fidelity. Historical evidence remains unchanged.
+
+## Bibliographic model follow-up — 2026-11-29
+
+[OMI-SPEC-220 Draft 0.2.0](https://openmanuscript.org/docs/specifications/bibliographic-record-model/) adds 22 permanent requirements and a bounded bibliographic review profile. Local identifier checksum and graph consistency checks are distinct from registry verification and reconciliation. Historical evidence remains unchanged.

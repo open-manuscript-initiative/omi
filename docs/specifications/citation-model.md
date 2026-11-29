@@ -112,7 +112,7 @@ Citation Occurrence
 Rendered citation and bibliography
 ```
 
-The [Bibliographic Record Model](./bibliographic-record-model.md) describes the cited work. The [Reference Library and Registry Architecture](./reference-library-registry.md) describes discovery, reconciliation, storage, reuse, and export. This specification describes the individual citation occurrence inside the manuscript.
+The [Bibliographic Record Model](https://openmanuscript.org/docs/specifications/bibliographic-record-model/) describes the cited work. The [Reference Library and Registry Architecture](./reference-library-registry.md) describes discovery, reconciliation, storage, reuse, and export. This specification describes the individual citation occurrence inside the manuscript.
 
 ---
 

@@ -145,7 +145,7 @@ OMI използва диапазони от числа, базирани на �
 |---|---|---|---|---|---|
 | `OMI-SPEC-200` | Модел за преглед | Активен | Чернова | 0.2.0 | `docs/specifications/review-model.md` |
 | `OMI-SPEC-210` | Модел за цитиране | Активен | Чернова | 0.3.0 | `docs/specifications/citation-model.md` |
-| `OMI-SPEC-220` | Модел на библиографски запис | Активен | Чернова | 0.1.0 | `docs/specifications/bibliographic-record-model.md` |
+| `OMI-SPEC-220` | Модел на библиографски запис | Активен | Чернова | 0.2.0 | `docs/specifications/bibliographic-record-model.md` |
 | `OMI-SPEC-221` | Архитектура на справочната библиотека и регистъра | Активна | Чернова | 0.1.0 | `docs/specifications/reference-library-registry.md` |
 | `OMI-SPEC-230` | Модел на публикуване | Активен | Чернова | 0.1.0 | `docs/specifications/publishing-model.md` |
 | `OMI-SPEC-240` | Модел на профила за визуализация и публикуване | Запазено | — | — | `docs/specifications/rendering-publication-profile-model.md` |

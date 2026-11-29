@@ -58,7 +58,7 @@ The layers are intentionally separated.
 
 Each manuscript may contain or reference a dedicated library of works used by that manuscript.
 
-The library is not merely a formatted bibliography. It is a collection of structured [Bibliographic Records](./bibliographic-record-model.md).
+The library is not merely a formatted bibliography. It is a collection of structured [Bibliographic Records](https://openmanuscript.org/docs/specifications/bibliographic-record-model/).
 
 ```json
 {

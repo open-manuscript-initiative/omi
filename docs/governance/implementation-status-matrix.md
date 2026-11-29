@@ -29,6 +29,8 @@ import EvidenceLink from '@site/src/components/EvidenceLink';
 
 [OMI-SPEC-210](https://openmanuscript.org/docs/specifications/citation-model/) advances to Draft 0.3.0 with 20 requirements, a bounded citation snapshot schema and anchor/target/group/locator checks. Historical inventory and Studio evidence remain unchanged; no new Studio conformance is claimed.
 
+[OMI-SPEC-220](https://openmanuscript.org/docs/specifications/bibliographic-record-model/) advances to Draft 0.2.0 with 22 requirements, a bounded bibliographic snapshot schema and identifier, provenance, relationship and conflict checks. Historical inventory and Studio evidence remain unchanged; no registry verification or new Studio conformance is claimed.
+
 ## Evidence baseline
 
 Version **0.16.0**, core validation, identity/reference, export/privacy, metadata, localized conversion, extension, local authoring, authority-boundary and semantic-relationship and remaining-core evidence updated 2026-11-11. The 24-model source/Studio inventory below retains its 2026-10-31 baseline; the separate Studio suites pin newer candidate commits and do not re-audit the deployed release. Informative evidence report; no lifecycle promotion. The registry and exact versioned normative text remain authoritative.
