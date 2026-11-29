@@ -29,7 +29,6 @@ const ajv = new Ajv2020({
 });
 addFormats(ajv);
 const validateStructure = ajv.compile(schema);
-const validateLegacyStructure = ajv.compile(await readJson(join(repositoryRoot, 'static/schemas/omi-manuscript-0.2.schema.json')));
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
 if (
@@ -132,13 +131,11 @@ export function validateRawDocument(source, options = {}) {
   }
 }
 
-export function validateDocument(document, { maxDiagnostics = 1_000, formatVersion = '0.3.0' } = {}) {
+export function validateDocument(document, { maxDiagnostics = 1_000 } = {}) {
   const diagnostics = [];
-  const validator = formatVersion === '0.2.0' ? validateLegacyStructure : formatVersion === '0.3.0' ? validateStructure : null;
-  if (!validator) return [{code:'FMT-UNSUPPORTED-VERSION',severity:'error',instancePath:'/omi/version',requirement:'REQ-FMT-026',message:'No trusted local schema for this version.'}];
 
-  if (!validator(document)) {
-    for (const error of validator.errors ?? []) {
+  if (!validateStructure(document)) {
+    for (const error of validateStructure.errors ?? []) {
       diagnostics.push({
         code: 'FMT-SCHEMA',
         severity: 'error',
@@ -156,8 +153,8 @@ export function validateDocument(document, { maxDiagnostics = 1_000, formatVersi
   validateTimestampOrder(document, diagnostics);
   validateLanguageTags(document, diagnostics);
   validateAbsoluteAssetUris(document, diagnostics);
-  const indexes = indexAddressableObjects(document, diagnostics, formatVersion);
-  validateReferences(document, indexes, diagnostics, formatVersion);
+  const indexes = indexAddressableObjects(document, diagnostics);
+  validateReferences(document, indexes, diagnostics);
   validateHistory(document, indexes, diagnostics);
   validateForbiddenSecrets(document, diagnostics);
 
@@ -330,7 +327,7 @@ function validateTimestampOrder(document, diagnostics) {
   }
 }
 
-function indexAddressableObjects(document, diagnostics, formatVersion) {
+function indexAddressableObjects(document, diagnostics) {
   const all = new Map();
   const blocks = new Map();
   const agents = new Map();
@@ -359,10 +356,6 @@ function indexAddressableObjects(document, diagnostics, formatVersion) {
     }
   }
 
-  if (formatVersion === '0.3.0') {
-    for (const [i, value] of asArray(document.sourceAttributions).entries()) addObject(value, `/sourceAttributions/${i}`, all, diagnostics);
-  }
-
   function visitSection(section, path) {
     addObject(section, path, all, diagnostics);
     for (const [index, block] of asArray(section?.blocks).entries()) {
@@ -376,10 +369,6 @@ function indexAddressableObjects(document, diagnostics, formatVersion) {
   function visitBlock(block, path) {
     addObject(block, path, all, diagnostics);
     addObject(block, path, blocks, null);
-    if (formatVersion === '0.3.0') {
-      addObject(block?.visual?.textBox, `${path}/visual/textBox`, all, diagnostics);
-      for (const [i, box] of asArray(block?.visual?.textBoxes).entries()) addObject(box, `${path}/visual/textBoxes/${i}`, all, diagnostics);
-    }
     for (const [index, child] of asArray(block?.children).entries()) {
       visitBlock(child, `${path}/children/${index}`);
     }
@@ -419,13 +408,7 @@ function addObject(value, path, targetIndex, diagnostics, duplicateRequirement =
   targetIndex.set(value.id, path);
 }
 
-function validateReferences(document, indexes, diagnostics, formatVersion) {
-  if (formatVersion === '0.3.0') {
-    for (const [i, a] of asArray(document.sourceAttributions).entries()) {
-      requireReference(a?.sourceObjectId, indexes.all, `/sourceAttributions/${i}/sourceObjectId`, 'derived object', diagnostics);
-      requireReference(a?.targetBibliographicRecordId, indexes.bibliographicRecords, `/sourceAttributions/${i}/targetBibliographicRecordId`, 'bibliographic source', diagnostics);
-    }
-  }
+function validateReferences(document, indexes, diagnostics) {
   for (const [index, contribution] of asArray(document.contributions).entries()) {
     requireReference(
       contribution?.agentId,

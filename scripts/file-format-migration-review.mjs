@@ -1,8 +1,8 @@
 // Bounded reference review for OMI-SPEC-320@0.2.0 and @0.3.0.
 // Does not alter the published wire schemas, approve a migration or write files.
 import {createHash} from 'node:crypto';
-import {parseUniqueJson} from './parse-unique-json.mjs';
-import {validateDocument} from './validate-file-format-fixtures.mjs';
+import {parseUniqueJson} from './parse-unique-json-spans.mjs';
+import {validateDocument} from './validate-file-format-compatibility.mjs';
 const versions=new Map(['0.2.0','0.3.0'].map(v=>[v,'https://openmanuscript.org/schemas/omi-manuscript-'+v.slice(0,3)+'.schema.json']));
 const knownProfiles=new Set(['core-snapshot','history-exchange','lossless-round-trip']);
 const limit=2*1024*1024;

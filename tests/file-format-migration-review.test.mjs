@@ -3,7 +3,7 @@ import test from 'node:test';
 import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {inspectManuscriptVersion,prepareMigrationCandidate} from '../scripts/file-format-migration-review.mjs';
-import {validateDocument} from '../scripts/validate-file-format-fixtures.mjs';
+import {validateDocument} from '../scripts/validate-file-format-compatibility.mjs';
 const base=JSON.parse(await readFile(new URL('../static/examples/omi-spec-320/0.3.0/valid-minimal.omi.json',import.meta.url),'utf8'));
 const old=()=>{const d=structuredClone(base);d.schema=d.schema.replace('0.3.schema','0.2.schema');d.omi.version='0.2.0';delete d.sourceAttributions;return d;};
 const raw=d=>Buffer.from(JSON.stringify(d),'utf8');

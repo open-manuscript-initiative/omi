@@ -7,7 +7,7 @@ const DEFAULT_LIMITS = Object.freeze({
 });
 
 /** Parse JSON bytes or text without duplicate-name or lossy-number ambiguity. */
-export function parseUniqueJson(source, limits = {}, onValueSpan) {
+export function parseUniqueJson(source, limits = {}) {
   let index = 0;
   let text;
   try {
@@ -18,7 +18,7 @@ export function parseUniqueJson(source, limits = {}, onValueSpan) {
     throw parserError('INVALID_UTF8', 'Input is not valid UTF-8', '/', 0);
   }
   const configuredLimits = { ...DEFAULT_LIMITS, ...limits };
-  const inputBytes = typeof source === 'string' ? new TextEncoder().encode(source).byteLength : source.byteLength;
+  const inputBytes = new TextEncoder().encode(text).byteLength;
   if (inputBytes > configuredLimits.maxInputBytes) {
     throw parserError('RESOURCE_LIMIT', 'Input byte limit exceeded', '/', 0);
   }
@@ -71,13 +71,6 @@ export function parseUniqueJson(source, limits = {}, onValueSpan) {
 
   function value(path, depth = 0) {
     whitespace();
-    const start = index;
-    const result = readValue(path, depth);
-    onValueSpan?.(path, start, index);
-    return result;
-  }
-
-  function readValue(path, depth) {
     const character = text[index];
     if (character === '{') return object(path, depth + 1);
     if (character === '[') return array(path, depth + 1);
