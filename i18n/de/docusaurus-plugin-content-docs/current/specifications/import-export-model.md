@@ -53,4 +53,6 @@ Eine begrenzte Stilkettenbeobachtung erfasst ausgewählte DOCX-/ODT-Vererbungske
 
 Eine begrenzte HTML-Beobachtung erfasst lexikalische Textblöcke, Inline-Auszeichnungen, Sprach- und Richtungsangaben, explizite Noten- und Bibliografierollen, lokale Fragmentverweise und Bildalternativtexte aus explizit ausgeglichenen UTF-8-Dokumenten. Externe Ressourcen werden nicht abgerufen. HTML5-Fehlerkorrektur, CSS-Darstellung und vollständige semantische Konformität bleiben ungeprüft.
 
+Eine begrenzte EPUB-Beobachtung erfasst OPF-Metadaten, Manifest, Lesereihenfolge, hierarchische Navigation, ausgewählte XHTML-Textblöcke und SHA-256-Digests paketinterner Mediendateien. Externe Ressourcen werden nicht abgerufen; geschützte Pakete, alternative Darstellungen, vollständige EPUB-Validierung und visuelle Gleichwertigkeit bleiben außerhalb des Prüfumfangs.
+
 Ein normatives JSON-Schema für Mapping-Profile und Berichte, geprüfte formatbezogene Zuordnungen (z. B. DOCX, ODT, JATS, HTML, EPUB und IDML), Test-Fixtures und unabhängige Interoperabilitätsnachweise stehen noch aus. Der tatsächliche Implementierungsstand ist in der [OMI-Statusmatrix](https://openmanuscript.org/docs/governance/implementation-status-matrix/) getrennt dokumentiert.
