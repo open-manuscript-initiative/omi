@@ -10,6 +10,8 @@ _spec.loader.exec_module(native)
 PROFILE = "urn:omi:profile:native-table-topology:0.1.0"
 MAX_AXIS = 256
 MAX_SLOTS = 16384
+MAX_EXPANDED_TEXT = 1000000
+MAX_REPORT_SLOTS = 65536
 UNSUPPORTED = {
     "NESTED_TABLE_STRUCTURE_NOT_ASSESSED", "WORD_GRID_OFFSETS_NOT_ASSESSED",
     "LEGACY_HORIZONTAL_MERGE_NOT_ASSESSED", "ODT_ROW_GROUP_NOT_ASSESSED",
@@ -33,6 +35,7 @@ class Grid:
     def __init__(self):
         self.anchors = []
         self.occupied = {}
+        self.text_size = 0
 
     def place(self, r, c, rs, cs, value, header=None):
         require(0 <= r < MAX_AXIS and 0 <= c < MAX_AXIS and
@@ -40,6 +43,8 @@ class Grid:
         require(len(self.occupied)+rs*cs <= MAX_SLOTS, "GRID_RESOURCE_LIMIT")
         coords = [(i,j) for i in range(r,r+rs) for j in range(c,c+cs)]
         require(not any(p in self.occupied for p in coords), "OVERLAPPING_CELLS", "invalid")
+        self.text_size += len(value)
+        require(self.text_size <= MAX_EXPANDED_TEXT, "GRID_RESOURCE_LIMIT")
         cell = dict(row=r,column=c,rowSpan=rs,columnSpan=cs,text=value)
         if header is not None:
             cell["header"] = header
@@ -143,6 +148,8 @@ def jats_grid(table):
 def reconstruct(data, fmt):
     report = native.observe(data,fmt)
     tables = []
+    report_slots = 0
+    report_text = 0
     blocked = sorted(UNSUPPORTED.intersection(report["diagnostics"]))
     for index,table in enumerate(report["tables"]):
         item = dict(tableIndex=index,nativeId=table["nativeId"])
@@ -151,6 +158,10 @@ def reconstruct(data, fmt):
         else:
             try:
                 grid = {"docx":word_grid,"odt":odt_grid,"jats":jats_grid}[fmt](table)
+                report_slots += grid['rowCount']*grid['columnCount']
+                report_text += sum(len(c['text']) for c in grid['cells'])
+                if report_slots > MAX_REPORT_SLOTS or report_text > MAX_EXPANDED_TEXT:
+                    raise native.body.ReviewError('RESOURCE_LIMIT')
                 item.update(outcome="resolved-within-scope",grid=grid,diagnostics=[])
             except GridError as error:
                 item.update(outcome=error.outcome,diagnostics=[str(error)])
