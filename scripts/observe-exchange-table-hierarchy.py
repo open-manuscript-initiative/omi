@@ -29,7 +29,7 @@ def observe(data, fmt):
 
     tables, cells = [], []
     diagnostics = {"PARTIAL_HIERARCHY_SCOPE","POSITIONAL_IDS_ONLY","STYLE_CASCADE_NOT_RESOLVED",
-                   "RENDERED_DIRECTION_NOT_ASSESSED","GRID_COORDINATES_NOT_ASSESSED"}
+                   "RENDERED_DIRECTION_NOT_ASSESSED","GRID_COORDINATES_NOT_ASSESSED","NON_CELL_CONTENT_NOT_ASSESSED"}
     event_count = text_count = 0
     ids = set()
 
@@ -81,7 +81,7 @@ def observe(data, fmt):
                 diagnostics.add("OTHER_WORD_RUN_PROPERTIES_NOT_ASSESSED")
         return result
 
-    def paragraph(dest,node):
+    def paragraph(dest,node,parent_table,parent_cell,depth):
         event(dest,"paragraph-start",nativeId=attribute(node,W14+"paraId") if fmt=="docx" else attribute(node,X+"id") or attribute(node,"id"),
               language=attribute(node,X+"lang"))
         if fmt=="docx":
@@ -94,7 +94,7 @@ def observe(data, fmt):
         for child in node:
             if fmt=="docx" and child.tag==W+"pPr":
                 continue
-            walk(child,dest,None,None,0)
+            walk(child,dest,parent_table,parent_cell,depth+1)
         event(dest,"paragraph-end")
 
     def walk(node,dest,parent_table,parent_cell,depth):
@@ -164,7 +164,7 @@ def observe(data, fmt):
         if fmt=="docx":
             if tag==W+"p":
                 if dest is not None:
-                    paragraph(dest,node)
+                    paragraph(dest,node,parent_table,parent_cell,depth)
                 else:
                     for child in node:
                         walk(child,None,parent_table,parent_cell,depth+1)
