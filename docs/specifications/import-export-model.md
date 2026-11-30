@@ -224,6 +224,14 @@ This separate experimental observation report always declares partial coverage. 
 
 Run `python3 -B -m unittest discover -s tests -p 'exchange_native_*_test.py'` for the body and note observation regression suites. These synthetic inputs do not establish converter conformance or production Studio adoption.
 
+### 13.5 Restricted table and media observations (informative)
+
+The offline `scripts/observe-exchange-tables-media.py` tool records lexical cell content, DOCX grid spans and vertical merge markers, ODT row/cell repetitions, row/column spans and covered-cell markers, and JATS table groups, header cells and spans. It does not expand repetitions or resolve complete merged-cell topology. Unsupported constructs and missing native identities remain explicit diagnostics.
+
+For DOCX DrawingML and ODT image references, the tool reads only restricted package-local media paths after archive preflight, hashes the referenced bytes using SHA-256, and reports missing or unsupported targets. It does not decode images, verify media types, dereference external resources, or claim that a byte digest establishes visual equivalence. Repeated image references reuse computed digests. DOCX Caption-style paragraphs are unassociated candidates, ODT frame titles and descriptions remain separate metadata, and JATS table/figure captions preserve their explicit parent association. JATS graphic targets are observed without fetching sidecar or remote asset bytes.
+
+The separate observation report always declares partial coverage; the same-format comparator identifies differences in observed tables, media or captions but never asserts full equivalence. Native-file fixtures exercise bounded spans, covered cells, missing or unsafe media targets, digest changes, and captions. Table geometry resolution, nested table semantics, inline formatting, accessibility, media validation, complete caption mapping and Studio adoption remain open.
+
 ## 14. Security, privacy and integrity considerations
 
 **REQ-IO-031:** Processors MUST bound resource consumption, reject unsafe archive paths and active payload execution, and MUST NOT fetch remote resources or dereference external entities without an explicit allowlist and authorization.
