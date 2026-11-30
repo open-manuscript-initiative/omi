@@ -37,4 +37,6 @@ Der Entwurf ergänzt ein [begrenztes Prüfschema](https://openmanuscript.org/sch
 
 Draft 0.3.0 ergänzt einen [Mapping-Katalog für sechs Formate](https://openmanuscript.org/examples/omi-exchange/0.1.0/mapping-catalog.json), ein [Snapshot-Schema](https://openmanuscript.org/schemas/omi-exchange-semantic-snapshot-0.1.schema.json) und einen [semantischen Vergleich](https://openmanuscript.org/tools/exchange-semantic-comparison-0.1.mjs). Der Vergleich benötigt separat extrahierte Snapshots und ist kein Dateikonverter oder vollständiger Konformitätsnachweis.
 
+Ein begrenzter DOCX-/ODT-/JATS-Extraktor erzeugt aus tatsächlichen ZIP-/XML-Bytes Textkörper-Snapshots mit SHA-256-Digests. Noten und Verweise bleiben ungeprüft; vollständige semantische Gleichwertigkeit kann damit nicht bestätigt werden. Die synthetischen Testdateien ersetzen keinen Konvertierungsnachweis.
+
 Ein normatives JSON-Schema für Mapping-Profile und Berichte, geprüfte formatbezogene Zuordnungen (z. B. DOCX, ODT, JATS, HTML, EPUB und IDML), Test-Fixtures und unabhängige Interoperabilitätsnachweise stehen noch aus. Der tatsächliche Implementierungsstand ist in der [OMI-Statusmatrix](https://openmanuscript.org/docs/governance/implementation-status-matrix/) getrennt dokumentiert.
