@@ -175,3 +175,5 @@ OMI-SPEC-320@0.3.0 retains its existing wire schema and approved fixture corpus.
 ## Container architecture follow-up — 2026-11-29
 
 [OMI-SPEC-330 Draft 0.2.0](https://openmanuscript.org/docs/specifications/container-architecture/) adds 20 normative requirements and a restricted actual-byte archive review. Historical evidence and Studio serialization remain unchanged; no extraction or independent conformance is claimed.
+
+A bounded SPEC-180/SPEC-340 bridge checks target bytes, validation report digests, independently supplied manifest, raw subject freshness and reported validation outcomes. Validator execution and semantic conformance remain unverified.
