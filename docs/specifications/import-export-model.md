@@ -256,6 +256,22 @@ ODT review reads paragraph defaults, named and automatic paragraph/text styles, 
 
 The report retains the original artifact SHA-256, limits style counts, chain depth, records and aggregate output, and always declares partial coverage. Table and numbering style contributions, Word toggle semantics, ODT ancestor/table context, font fallback, Unicode bidi layout and complete native-format conformance are outside its scope. Native-byte regression fixtures run under the existing CI discovery. The normative Draft version and Studio conformance state are unchanged.
 
+### 13.9 Restricted native HTML observations (informative)
+
+The offline `scripts/observe-exchange-html.py` reader accepts a bounded UTF-8, explicitly balanced HTML document with a body. It records selected block types, native identifiers, nearest identified section, positional parent-block relationships, lexical text, inline mark sequences, language and direction declarations. Character references are decoded; explicit line breaks are recorded. Nested blocks remain separately observed.
+
+Explicit DPUB-ARIA footnote/endnote and bibliography entry roles identify note and reference observations. Explicit note/bibliography/backlink roles and ordinary local fragment links are recorded separately; unresolved fragments and mismatched target roles receive diagnostics. External URLs, encoded fragment targets and media bytes are not resolved. Image alternative text is observed without copying image URLs or embedded data URIs. Active and unsupported content is not executed or fetched.
+
+The parser is not an HTML5 tree builder: implicit end tags, malformed nesting requiring repair, unsupported declarations and non-void self-closing tags are rejected when detected. Balanced inputs alone do not establish HTML5 validity. The report retains the original artifact SHA-256, bounds document size, tree depth, node count, records and output, and always declares partial coverage. CSS, hidden-content rendering, complete table geometry, exact inline anchors, stable cross-format identity and browser rendering remain unassessed. The same-format comparator reports observed differences only, with an indeterminate overall outcome. The native fixture suite exercises these boundaries; this is not Studio or converter conformance evidence.
+
+### 13.10 Restricted native EPUB observations (informative)
+
+The offline `scripts/observe-exchange-epub.py` reader exercises a restricted subset of the [EPUB 3.3 package and navigation architecture](https://www.w3.org/TR/epub-33/). It preflights ZIP members without extracting them, checks the mimetype and single container rootfile, reads the OPF package, selected Dublin Core metadata, manifest identities and media declarations, spine order and linear flags, and page-progression direction. Duplicate manifest identities and unresolved spine references are rejected.
+
+Selected XHTML documents are observed in spine order, followed by navigation documents not already selected. The reader captures lexical blocks, explicit section identifiers, language/direction declarations, local link targets and image alternative text. Nested navigation lists record their parent entry; references to missing package resources and unobserved or missing fragments receive diagnostics. Manifest-listed local image, audio and video members retain SHA-256 byte digests; the report retains both original package and selected XHTML byte digests. No external resource is fetched or executed.
+
+The reader accepts only bounded UTF-8 XML, a single EPUB 3 package and restricted literal package-relative paths. It rejects protected/obfuscated packages, unsafe archives, unsupported base declarations, and XML entities/DTDs (the inert XHTML HTML5 doctype is allowed). Encoded/nonlocal paths, fallback chains, multiple renditions, media overlays, inline style semantics, complete accessibility and EPUB rendering remain outside scope. Lexical blocks may include nested content; the observation is not a normalized semantic snapshot. The report always declares partial coverage. The comparator reports observed differences, not full equivalence; no EPUBCheck result or Studio conformance is implied. Native synthetic regression fixtures use the existing CI discovery.
+
 ## 14. Security, privacy and integrity considerations
 
 **REQ-IO-031:** Processors MUST bound resource consumption, reject unsafe archive paths and active payload execution, and MUST NOT fetch remote resources or dereference external entities without an explicit allowlist and authorization.
