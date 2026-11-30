@@ -65,9 +65,14 @@ class KeywordsTest(unittest.TestCase):
                 target.parent.mkdir(parents=True)
                 target.write_text(page("<main><h1>"+title+"</h1></main>",route="/"+locale+"/docs/test/",lang=locale,title=title),encoding="utf-8")
             counts=k.process(root/"hu",ORIGIN,"/hu/",["/hu/docs/test/","/de/docs/test/","/hu/404.html"])
-            self.assertEqual(counts,{"keywords":1})
+            self.assertEqual(counts,{"rendered":1,"keywords":1})
             self.assertIn('name="keywords"',(root/"hu/docs/test/index.html").read_text())
             self.assertNotIn('name="keywords"',(root/"de/docs/test/index.html").read_text())
+
+    def test_empty_route_inventory_fails(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaisesRegex(ValueError,"No rendered routes"):
+                k.process(Path(tmp),ORIGIN,"/hu/",[])
 
     def test_unsafe_route_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
