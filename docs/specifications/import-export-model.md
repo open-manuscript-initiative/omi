@@ -374,6 +374,14 @@ Existing native reference/body and HTML observers independently read record valu
 
 Run `python3 scripts/run-exchange-web-note-roundtrip.py jats html INPUT.xml NEW_OUTPUT_DIRECTORY` or the reverse route. This is a separate synthetic test fixture, not a general JATS/HTML converter or canonical OMI representation. Native standard validation, accessibility and rendering, automatic numbering/placement, note language, multi-paragraph/formatted notes and Studio adapters remain unverified. Aggregate conformance remains incomplete and indeterminate.
 
+### 13.24 Restricted EPUB/IDML footnote fixture round trips
+
+The offline runner `scripts/run-exchange-publication-footnote-roundtrip.py` extends the synthetic publication text packages of section 13.20 with plain footnotes. EPUB `epub:type="noteref"` targets a local `epub:type="footnote"` aside; IDML uses the nested `Footnote` element within a character range, with a restricted plain-text nested range. See the [IDML story structure reference](https://idml.paged.media/stories-text/story-structure/) for the structural distinction from editorial notes. This synthetic package does not establish InDesign marker, numbering, layout or application compatibility.
+
+The fixture identity is derived from the owner story identity and local footnote ordinal. It is not a persistent native ID across edits. Existing EPUB/IDML observers and separate lexical anchor walks compare ordered record identity, text, note content and Unicode code-point offsets across the source, target and returned files. All four artifact digests are retained. The restricted profile rejects unsupported IDs, orphan or repeated calls, extra resources, altered structure and unsupported note formatting. EPUB endnote/rearnote roles and IDML endnote structures are explicitly rejected with `ENDNOTE_MAPPING_UNVERIFIED`, not flattened into plain text or footnotes. IDML endnote representation requires separate source/target relationships and independent evidence (see [example of EndnoteRange](https://gitlab.com/mihnita/Okapi/-/issues/856)).
+
+Run `python3 scripts/run-exchange-publication-footnote-roundtrip.py epub idml INPUT.epub NEW_OUTPUT_DIRECTORY` or the reverse route. Each leg distinguishes four selected fixture checks from indeterminate language, layout, native numbering and endnote checks. Native standard validation, actual Studio adapters, canonical OMI and complete conversion conformance remain unverified. These tests are separate from the six-case plain-text corpus.
+
 ## 14. Security, privacy and integrity considerations
 
 **REQ-IO-031:** Processors MUST bound resource consumption, reject unsafe archive paths and active payload execution, and MUST NOT fetch remote resources or dereference external entities without an explicit allowlist and authorization.
