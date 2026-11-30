@@ -105,7 +105,10 @@ def observe(data):
     def direct(n,tag):
         return [c for c in n.children if isinstance(c,Node) and c.tag==tag]
     html=direct(parser.root,"html")
-    if len(html)!=1 or len(direct(html[0],"body"))!=1:
+    if (len(html)!=1 or len(direct(html[0],"body"))!=1 or
+            any(isinstance(c,Node) and c.tag!="html" or isinstance(c,str) and c.strip() for c in parser.root.children) or
+            any(isinstance(c,Node) and c.tag not in ("head","body") or isinstance(c,str) and c.strip() for c in html[0].children) or
+            len(direct(html[0],"head"))>1):
         raise body.ReviewError("EXPLICIT_HTML_BODY_REQUIRED")
 
     blocks,items,links,media=[],[],[],[]
@@ -154,6 +157,8 @@ def observe(data):
         if tag in SKIP:
             diagnostics.add("ACTIVE_OR_UNSUPPORTED_CONTENT_NOT_ASSESSED")
             return
+        if "style" in n.attrs or "class" in n.attrs:
+            diagnostics.add("CSS_DECLARATIONS_NOT_ASSESSED")
         if "hidden" in n.attrs or n.attrs.get("aria-hidden")=="true":
             diagnostics.add("VISIBILITY_NOT_ASSESSED")
         lang=attr(n,"lang") if "lang" in n.attrs else lang
@@ -213,7 +218,7 @@ def observe(data):
                     add(blocks[owner]["inline"],dict(text="\n",marks=list(mark_stack),language=lang,direction=direction))
                 walk(c,lang,direction,owner,section,mark_stack,in_item)
     root=html[0]
-    walk(direct(root,"body")[0],root.attrs.get("lang") or "und",root.attrs.get("dir"))
+    walk(direct(root,"body")[0],attr(root,"lang") or "und",attr(root,"dir"))
     item_types={i["id"]:i["kind"] for i in items}
     for link in links:
         target=link["targetId"]
