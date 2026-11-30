@@ -15,8 +15,10 @@ body=ref.body
 W,W14,X,O,T=body.W,body.W14,body.X,body.O,body.T
 PROFILE="urn:omi:profile:reference-office-paragraph-roundtrip:0.1.0"
 FORMATS=("docx","odt")
-# Intersection of an XML NCName and a restricted Word paragraph hex ID.
-ID=re.compile(r"[A-F][0-9A-F]{7}")
+# Restricted positive Word paragraph ID below 0x80000000, with an
+# explicit NCName prefix in the neutral model and ODT XML identity.
+ID=re.compile(r"p[1-7][0-9A-F]{7}")
+WORD_ID=re.compile(r"[1-7][0-9A-F]{7}")
 CT='<Types xmlns="'+body.CT[1:-1]+'"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Override PartName="/word/document.xml" ContentType="'+body.DOCX_TYPE+'"/></Types>'
 RELS='<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'
 MANIFEST='<manifest:manifest xmlns:manifest="urn:oasis:names:tc:opendocument:xmlns:manifest:1.0" manifest:version="1.3"><manifest:file-entry manifest:full-path="/" manifest:media-type="application/vnd.oasis.opendocument.text"/><manifest:file-entry manifest:full-path="content.xml" manifest:media-type="text/xml"/></manifest:manifest>'
@@ -97,7 +99,10 @@ def decode_native(data,fmt):
             ref.attributes(text,{X+"space"})
             if text.get(X+"space")!="preserve":
                 fail()
-            rows.append(dict(id=paragraph.get(W14+"paraId"),language=lang.get(W+"val"),text=ref.plain(text)))
+            native_id=paragraph.get(W14+"paraId")
+            if not WORD_ID.fullmatch(native_id):
+                fail("UNSUPPORTED_OFFICE_ID")
+            rows.append(dict(id="p"+native_id,language=lang.get(W+"val"),text=ref.plain(text)))
     else:
         if p["mimetype"]!=body.ODT_TYPE or not same(strict_xml(p["META-INF/manifest.xml"]),ET.fromstring(MANIFEST)):
             fail("UNSUPPORTED_PACKAGE_METADATA")
@@ -132,7 +137,7 @@ def encode_native(rows,fmt):
         root=ET.Element(W+"document")
         container=ET.SubElement(root,W+"body")
         for row in rows:
-            p=ET.SubElement(container,W+"p",{W14+"paraId":row["id"]})
+            p=ET.SubElement(container,W+"p",{W14+"paraId":row["id"][1:]})
             run=ET.SubElement(p,W+"r")
             ET.SubElement(ET.SubElement(run,W+"rPr"),W+"lang",{W+"val":row["language"]})
             ET.SubElement(run,W+"t",{X+"space":"preserve"}).text=row["text"]
@@ -162,6 +167,11 @@ def observe(data,fmt):
             languages[ident]=codes[0] if codes and codes[0] and all(c==codes[0] for c in codes) else "und"
         for b in blocks:
             b["language"]=languages.get(b["id"],"und")
+            # Apply the published, reversible identity mapping independently
+            # of the converter. An unexpected native ID is not a match.
+            if not WORD_ID.fullmatch(b["id"]):
+                fail("UNSUPPORTED_OFFICE_ID")
+            b["id"]="p"+b["id"]
     return [dict(id=b["id"],kind=b["kind"],text=b["text"],language=b["language"]) for b in blocks]
 
 def run(source,sf,tf):
