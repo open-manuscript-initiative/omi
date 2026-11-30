@@ -73,4 +73,6 @@ Ein ausführbarer Referenzrunner konvertiert eingeschränkte JATS- und HTML-Date
 
 Ein begrenzter DOCX-/ODT-Referenzrunner erzeugt tatsächliche Paket-Rundläufe mit umkehrbarer Absatz-ID-Zuordnung und unabhängiger Beobachtung von Reihenfolge, Typ, Text und deklarierter Sprache. Zusätzliche Paketteile und komplexe Inhalte werden abgelehnt. Effektive Sprache, Formatvalidierung, Office-Kompatibilität und Studio-Adapter bleiben ungeprüft.
 
+Ein begrenzter EPUB-/IDML-Textfixture-Runner führt beide tatsächlichen Paket-Rundläufe aus und prüft explizite Story-/Absatzidentität, Reihenfolge und exakten Unicode-Text mit unabhängigen nativen Beobachtern. Sprache, Layout, native Standardvalidierung, InDesign-Kompatibilität und Studio-Adapter bleiben ungeprüft. Sechs Formate verfügen damit über sechs experimentelle gerichtete Referenzrouten, nicht über sämtliche Formatpaarungen.
+
 Ein normatives JSON-Schema für Mapping-Profile und Berichte, geprüfte formatbezogene Zuordnungen (z. B. DOCX, ODT, JATS, HTML, EPUB und IDML), Test-Fixtures und unabhängige Interoperabilitätsnachweise stehen noch aus. Der tatsächliche Implementierungsstand ist in der [OMI-Statusmatrix](https://openmanuscript.org/docs/governance/implementation-status-matrix/) getrennt dokumentiert.
