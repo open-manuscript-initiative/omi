@@ -208,6 +208,14 @@ For round-trip assessment, independent extractors may produce the [bounded seman
 
 The comparator assumes schema-validated, separately extracted inputs with truthful coverage declarations. It neither extracts binary/XML files nor proves that the supplied snapshots represent them. The profile does not assess inline spans, table geometry, note anchors within runs, asset bytes, layout, private review data, revision history or opaque extensions. Asset values are compared as strings, not independently verified hashes. Its outcome is not a full conversion or losslessness claim. The synthetic regression suite exercises limited portions of REQ-IO-005, 009–012, 029–030 and 034; independent format extraction, fixture digests and evidence binding remain required.
 
+### 13.3 Restricted native-body extraction evidence (informative)
+
+The [native-body extraction implementation and tests](https://github.com/open-manuscript-initiative/omi/tree/main/scripts) exercise a deliberately small offline subset of DOCX (WordprocessingML paragraphs and text runs), ODT (plain body paragraphs), and JATS (plain paragraphs and identified nested sections). The input SHA-256 is recomputed from actual artifact bytes, including ZIP bytes for office formats. The tool reads only selected package members in memory; it rejects unsafe archive names, duplicate entries, encryption, unsupported compression, malformed XML, DTD/entity declarations and oversized or deeply nested inputs. This is a bounded reader, not a comprehensive package validator or security certification.
+
+The output snapshot is scoped to body text and block hierarchy, not the entire manuscript. Missing native IDs and unsupported constructs make block coverage incomplete. The extracted text is lexical XML text, not a guarantee of the rendered whitespace or styling semantics of the format. Item and link coverage are always false in this prototype, so a full comparison cannot return pass. Synthetic native-byte fixtures demonstrate matching and changed text across formats; they are not outputs of an independently verified conversion pipeline, and no DTD/Office-format conformance is asserted.
+
+Run `python3 -B -m unittest discover -s tests -p exchange_native_body_test.py` after installing the repository's Node dependencies. The suite checks generated ZIP/XML inputs, byte digests, the published snapshot schema and the existing comparator. Fixture generation is deterministic for the selected stored ZIP entries. Full note, citation, table, asset and language-run extraction, real converter round trips and Studio integration are separate work.
+
 ## 14. Security, privacy and integrity considerations
 
 **REQ-IO-031:** Processors MUST bound resource consumption, reject unsafe archive paths and active payload execution, and MUST NOT fetch remote resources or dereference external entities without an explicit allowlist and authorization.
