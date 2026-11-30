@@ -47,4 +47,6 @@ Eine separate begrenzte Rasterrekonstruktion löst vertikale DOCX-Zusammenführu
 
 Eine separate Hierarchiebeobachtung erfasst verschachtelte Tabellen mit ihrer Elternzelle und geordnete Zellinhalte. Explizite DOCX-Zeichen-, Sprach- und RTL-Angaben, ODT-Stilverweise und ausgewählte JATS-Semantikelemente werden teilweise beobachtet. Effektive Stilvererbung, visuelle Schreibrichtung und vollständige verschachtelte Rastertopologie bleiben ungeprüft.
 
+Eine begrenzte Stilkettenbeobachtung erfasst ausgewählte DOCX-/ODT-Vererbungsketten, direkte Eigenschaften und ihre Herkunft sowie geerbte JATS-Sprach- und Richtungsangaben. Word-Toggle-Eigenschaften, vollständige Stilkaskade, Schriftwahl und visuelle RTL-Darstellung bleiben ungeprüft.
+
 Ein normatives JSON-Schema für Mapping-Profile und Berichte, geprüfte formatbezogene Zuordnungen (z. B. DOCX, ODT, JATS, HTML, EPUB und IDML), Test-Fixtures und unabhängige Interoperabilitätsnachweise stehen noch aus. Der tatsächliche Implementierungsstand ist in der [OMI-Statusmatrix](https://openmanuscript.org/docs/governance/implementation-status-matrix/) getrennt dokumentiert.
