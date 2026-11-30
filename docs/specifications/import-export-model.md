@@ -500,6 +500,16 @@ For each case, the runner compares original, target and returned observations wi
 
 Run `python3 scripts/run-exchange-note-roundtrip-suite.py` for JSON output or supply a new output directory to retain the case artifacts and reports. Seven regression groups cover all ten cases, wrong independent oracles, false scope and missing checks, altered intermediate bytes and digests, invalid case inventory, isolated route failures and exclusive output creation. The existing plain-text suite and individual profiles remain unchanged. Actual Studio adapter conformance, automatic numbering, persistent publication identity, inherited styles, effective rendering and native-standard validity remain unverified.
 
+### 13.38 Restricted JATS/HTML bibliography and citation round trips
+
+The offline runner `scripts/run-exchange-web-bibliography-roundtrip.py` adds a separate plain-text bibliography and single-target citation fixture. Each ordered bibliography entry has an explicit local ID, language and text; entries without citation calls are retained. Each citation occurrence carries its owning paragraph, Unicode code-point offset in the body text excluding citation labels, local target ID and exact visible label. Repeated calls and distinct calls at identical offsets retain their order.
+
+The restricted JATS representation uses ref-list/ref/mixed-citation with plain text and xref ref-type="bibr" with a single rid. The HTML representation uses an ordered list in a doc-bibliography section, explicit doc-biblioentry items and doc-biblioref anchors. These are fixture mappings, not claims of complete native schema or accessibility conformance. Strict reconstruction rejects unknown structure, multiple-target calls, unresolved targets, duplicate identities, remote links, and structured or formatted citation content rather than flattening it.
+
+Independent native reference inventories and body-text observations are reconciled with explicit anchor and label scans. Nine selected invariants compare the source, target and returned observations, including bibliography order/text/language and citation target order, offsets and labels. Eight regression groups cover both directions with independently authored native documents, uncited entries, repeated calls, same-offset order, altered labels and offsets, invalid targets, unsupported markup, limits and exclusive artifact output. SHA-256 binds all four artifacts.
+
+Run `python3 scripts/run-exchange-web-bibliography-roundtrip.py jats html INPUT.xml NEW_OUTPUT_DIRECTORY` or the reverse route. Earlier profiles remain unchanged. Structured bibliographic fields, DOI semantics, grouped citations, citation-style processing, bibliography/notes coexistence, native validation, canonical OMI and actual Studio adapter conformance remain unverified. Aggregate coverage remains incomplete.
+
 ## 14. Security, privacy and integrity considerations
 
 **REQ-IO-031:** Processors MUST bound resource consumption, reject unsafe archive paths and active payload execution, and MUST NOT fetch remote resources or dereference external entities without an explicit allowlist and authorization.
