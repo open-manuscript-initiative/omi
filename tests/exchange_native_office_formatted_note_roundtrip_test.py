@@ -72,7 +72,7 @@ class OfficeFormattedNoteTest(unittest.TestCase):
         for combination in itertools.product((False,True),repeat=3):
             for vertical in (None,"superscript","subscript"):
                 marks=[k for k,on in zip(m.MARKS[:3],combination) if on]+([vertical] if vertical else [])
-                model=json.loads(json.dumps(EXPECTED))
+                model=m.decode(archive(WORD),"docx")
                 model["notes"][0]["paragraphs"]=[[dict(text="Á😀",marks=marks)]]
                 report,files=m.run(m.office.archive(m.members(model,"docx")),"docx","odt")
                 self.assertEqual(report["fixtureOutcome"],"pass")
@@ -94,7 +94,7 @@ class OfficeFormattedNoteTest(unittest.TestCase):
                 m.run(data,fmt,target)
 
     def test_conflicting_marks_and_legacy_profile(self):
-        model=json.loads(json.dumps(EXPECTED))
+        model=m.decode(archive(WORD),"docx")
         model["notes"][0]["paragraphs"][0][0]["marks"]=["superscript","subscript"]
         with self.assertRaisesRegex(m.body.ReviewError,"UNSUPPORTED_NOTE_MARKS"):
             m.members(model,"odt")
