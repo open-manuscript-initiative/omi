@@ -29,6 +29,7 @@ def observe(data, fmt):
     diagnostics = {"PARTIAL_TABLE_MEDIA_SCOPE", "LAYOUT_NOT_ASSESSED", "IMAGE_DECODING_NOT_ASSESSED"}
     text_total = 0
     cells_total = 0
+    digest_cache = {}
 
     def bounded(value):
         nonlocal text_total
@@ -66,11 +67,15 @@ def observe(data, fmt):
         if not path or not re.fullmatch(re.escape(prefix) + r"[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*", path) or any(p in (".","..") for p in path.split("/")):
             diagnostics.add("UNSUPPORTED_MEDIA_TARGET")
             return None
+        if path in digest_cache:
+            return digest_cache[path]
         content = body.package(data, [], [path]).get(path)
         if content is None:
             diagnostics.add("MISSING_MEDIA_PART")
+            digest_cache[path] = None
             return None
-        return "sha256:" + hashlib.sha256(content).hexdigest()
+        digest_cache[path] = "sha256:" + hashlib.sha256(content).hexdigest()
+        return digest_cache[path]
 
     def table_record(native, rows, **extra):
         add(tables, dict(nativeId=bounded(native), rows=rows, **extra))
