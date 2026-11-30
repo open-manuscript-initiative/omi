@@ -1,0 +1,228 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openmanuscript.org/schemas/omi-native-observed-loss-assessment-0.1.schema.json",
+  "title": "Restricted native observed loss assessment",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "profile": {
+      "const": "urn:omi:profile:native-observed-loss-assessment:0.1.0"
+    },
+    "outcome": {
+      "const": "indeterminate"
+    },
+    "coverage": {
+      "const": "incomplete"
+    },
+    "normalization": {
+      "enum": [
+        "exact",
+        "unicode-nfc"
+      ]
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "format": {
+          "enum": [
+            "docx",
+            "odt",
+            "jats",
+            "html",
+            "epub",
+            "idml"
+          ]
+        },
+        "digest": {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "format",
+        "digest"
+      ]
+    },
+    "returned": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "format": {
+          "enum": [
+            "docx",
+            "odt",
+            "jats",
+            "html",
+            "epub",
+            "idml"
+          ]
+        },
+        "digest": {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "format",
+        "digest"
+      ]
+    },
+    "correspondenceDigest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "events": {
+      "type": "array",
+      "maxItems": 4096,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "feature": {
+            "enum": [
+              "blocks",
+              "items",
+              "blocks.kind",
+              "blocks.text",
+              "blocks.language",
+              "blocks.parent",
+              "items.kind",
+              "items.value",
+              "items.language",
+              "links.note",
+              "links.citation",
+              "links.cross-reference",
+              "links.asset"
+            ]
+          },
+          "sourceLocator": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(observation|item)-[1-9][0-9]{0,2}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "targetLocator": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(observation|item)-[1-9][0-9]{0,2}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "disposition": {
+            "enum": [
+              "preserved",
+              "normalized",
+              "degraded",
+              "unknown",
+              "unverifiable"
+            ]
+          },
+          "code": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]{0,63}$"
+          },
+          "sourceEndpoint": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(observation|item)-[1-9][0-9]{0,2}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "targetEndpoint": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(observation|item)-[1-9][0-9]{0,2}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "occurrence": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 256
+          }
+        },
+        "required": [
+          "feature",
+          "sourceLocator",
+          "targetLocator",
+          "disposition",
+          "code"
+        ]
+      }
+    },
+    "observedCounts": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "preserved": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4096
+        },
+        "normalized": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4096
+        },
+        "degraded": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4096
+        },
+        "unknown": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4096
+        },
+        "unverifiable": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4096
+        }
+      }
+    },
+    "diagnostics": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "ACTUAL_CONVERSION_NOT_VERIFIED",
+          "COMPLETE_LOSS_COUNT_UNAVAILABLE",
+          "PARTIAL_OBSERVATIONS_ONLY"
+        ]
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "profile",
+    "outcome",
+    "coverage",
+    "normalization",
+    "source",
+    "returned",
+    "correspondenceDigest",
+    "events",
+    "observedCounts",
+    "diagnostics"
+  ]
+}
