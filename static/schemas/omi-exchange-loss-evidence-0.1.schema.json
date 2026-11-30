@@ -1,0 +1,182 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openmanuscript.org/schemas/omi-exchange-loss-evidence-0.1.schema.json",
+  "title": "Bounded externally attested loss evidence review",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "profile": {
+      "const": "urn:omi:profile:exchange-loss-evidence:0.1.0"
+    },
+    "reviewDigest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "sourceDigest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "targetDigest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "scopes": {
+      "type": "array",
+      "maxItems": 64,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "feature": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "identityScope": {
+            "const": "stable-source-identities"
+          },
+          "sourceProducer": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,255}$"
+          },
+          "targetProducer": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,255}$"
+          },
+          "sourceComplete": {
+            "type": "boolean"
+          },
+          "targetComplete": {
+            "type": "boolean"
+          },
+          "source": {
+            "type": "array",
+            "maxItems": 256,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,255}$"
+                },
+                "digest": {
+                  "type": "string",
+                  "pattern": "^sha256:[a-f0-9]{64}$"
+                }
+              },
+              "required": [
+                "id",
+                "digest"
+              ]
+            }
+          },
+          "target": {
+            "type": "array",
+            "maxItems": 256,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,255}$"
+                },
+                "digest": {
+                  "type": "string",
+                  "pattern": "^sha256:[a-f0-9]{64}$"
+                },
+                "storage": {
+                  "enum": [
+                    "semantic",
+                    "opaque"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "digest",
+                "storage"
+              ]
+            }
+          }
+        },
+        "required": [
+          "feature",
+          "identityScope",
+          "sourceProducer",
+          "targetProducer",
+          "sourceComplete",
+          "targetComplete",
+          "source",
+          "target"
+        ]
+      }
+    },
+    "claims": {
+      "type": "array",
+      "maxItems": 128,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "diagnosticIndex": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 127
+          },
+          "sourceId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,255}$"
+          },
+          "disposition": {
+            "enum": [
+              "omitted",
+              "opaque",
+              "policy-excluded"
+            ]
+          },
+          "policyDecision": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "decision": {
+                "const": "exclude"
+              },
+              "feature": {
+                "const": "private-review-data"
+              },
+              "sourceId": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,255}$"
+              },
+              "authority": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,255}$"
+              }
+            },
+            "required": [
+              "decision",
+              "feature",
+              "sourceId",
+              "authority"
+            ]
+          }
+        },
+        "required": [
+          "diagnosticIndex",
+          "sourceId",
+          "disposition"
+        ]
+      }
+    }
+  },
+  "required": [
+    "profile",
+    "reviewDigest",
+    "sourceDigest",
+    "targetDigest",
+    "scopes",
+    "claims"
+  ]
+}
