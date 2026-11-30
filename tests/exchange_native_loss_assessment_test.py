@@ -93,6 +93,20 @@ class ObservedLossTest(unittest.TestCase):
         self.assertNotIn("omitted",a["observedCounts"])
         self.assertNotIn("policy-excluded",a["observedCounts"])
 
+    def test_report_schema_accepts_only_incomplete_assessments(self):
+        report=m.assess(word_notes(),"docx",word_notes(),"docx",pairing(1,2))
+        script="""
+import Ajv2020 from 'ajv/dist/2020.js';
+import {readFileSync} from 'node:fs';
+const validate=new Ajv2020({strict:true}).compile(JSON.parse(readFileSync('static/schemas/omi-native-observed-loss-assessment-0.1.schema.json','utf8')));
+const report=JSON.parse(readFileSync(0,'utf8'));
+if (!validate(report)) throw Error(JSON.stringify(validate.errors));
+if (validate({...report,coverage:'complete'})) throw Error('complete accepted');
+if (validate({...report,outcome:'pass'})) throw Error('pass accepted');
+if (validate({...report,events:[{...report.events[0],disposition:'omitted'}]})) throw Error('omitted accepted');
+"""
+        subprocess.run(["node","--input-type=module","-e",script],input=json.dumps(report).encode(),cwd=ROOT,check=True)
+
     def test_cli_and_duplicate_json_keys(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp)
