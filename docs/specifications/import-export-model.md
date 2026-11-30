@@ -422,6 +422,16 @@ The EPUB fixture emits explicit XHTML paragraphs within note containers. The syn
 
 Run `python3 scripts/run-exchange-publication-multiparagraph-note-roundtrip.py epub idml footnote INPUT.epub NEW_OUTPUT_DIRECTORY` (or specify `endnote` and the desired direction). Strict package reconstruction rejects unsupported markup. Mixed notes, formatting, effective language, numbering, layout, native-standard validation, canonical OMI and actual Studio adapter conformance remain unverified. Earlier single-paragraph profiles remain unchanged.
 
+### 13.30 Restricted office note inline formatting fixture round trips
+
+The offline runner `scripts/run-exchange-office-formatted-note-roundtrip.py` extends the separate multi-paragraph office note fixture from section 13.27 with ordered text runs and explicit mark sets. The supported declarations are bold, italic, single underline, superscript and subscript; superscript and subscript are mutually exclusive. The restricted profile defines 24 combinations including the unmarked case, preserves empty paragraphs, and bounds the total number of nonempty runs at 2048. Adjacent runs with identical marks are outside the canonical fixture form.
+
+DOCX uses direct run properties; ODT uses explicit automatic text-family style declarations and span references. The ODT mapping uses the font-weight, font-style, text-underline-style and text-position attributes from [ODF 1.3 Part 3](https://docs.oasis-open.org/office/OpenDocument/v1.3/os/part3-schema/OpenDocument-v1.3-os-part3-schema.html), with a fixed 58% relative size for subscript and superscript in this profile. These are selected declaration mappings, not effective formatting or pixel-equivalent rendering. Unknown, contradictory or unresolved declarations and nested content are rejected. Style names alone do not establish formatting.
+
+The existing native lexical and paragraph observers check the original artifacts. Native run/automatic-style declarations are separately read and checked against the selected lexical inventory. Eight selected invariants include explicit per-note, per-paragraph Unicode code-point mark ranges. Tests cover independently authored native fixtures, all 24 permitted combinations, unchanged lexical text with shifted mark boundaries, and unsupported declarations. SHA-256 binds all four artifacts.
+
+Run `python3 scripts/run-exchange-office-formatted-note-roundtrip.py docx odt INPUT.docx NEW_OUTPUT_DIRECTORY` or the reverse route. Earlier profiles remain unchanged. Effective inherited styles, script-specific properties, other formatting, paragraph styles, numbering, layout, native-standard validation, canonical OMI and actual Studio adapter conformance remain unverified. Aggregate coverage remains incomplete.
+
 ## 14. Security, privacy and integrity considerations
 
 **REQ-IO-031:** Processors MUST bound resource consumption, reject unsafe archive paths and active payload execution, and MUST NOT fetch remote resources or dereference external entities without an explicit allowlist and authorization.
