@@ -432,6 +432,16 @@ The existing native lexical and paragraph observers check the original artifacts
 
 Run `python3 scripts/run-exchange-office-formatted-note-roundtrip.py docx odt INPUT.docx NEW_OUTPUT_DIRECTORY` or the reverse route. Earlier profiles remain unchanged. Effective inherited styles, script-specific properties, other formatting, paragraph styles, numbering, layout, native-standard validation, canonical OMI and actual Studio adapter conformance remain unverified. Aggregate coverage remains incomplete.
 
+### 13.31 Restricted JATS/HTML note inline formatting fixture round trips
+
+The offline runner `scripts/run-exchange-web-formatted-note-roundtrip.py` extends the restricted multi-paragraph JATS/HTML note profile from section 13.28 with the ordered text runs and explicit mark sets from section 13.30. It exercises both directed transformations with 24 permitted combinations, including unmarked text, and retains empty paragraphs, class-scoped note identities, owners and Unicode code-point anchor offsets.
+
+The fixture maps JATS bold, italic, underline, sup and sub elements to the HTML b, i, u, sup and sub elements respectively. It uses a fixed nesting order for combinations and excludes alternative nesting, arbitrary attributes, CSS, semantic emphasis equivalence, unknown elements and conflicting vertical positions. This is a restricted declaration mapping, not a normative assertion of identical semantics or rendering for all JATS and HTML content. Strict reconstruction rejects out-of-profile markup rather than silently discarding it.
+
+Existing native reference observations check lexical text and note relationships; separate JATS XML and balanced HTML parser walks derive mark sets from native element ancestry. Eight selected invariants compare the source, target and returned observations, including explicit paragraph boundaries and Unicode code-point mark ranges. Regression fixtures exercise all 24 permitted combinations in both directions and detect changed mark boundaries with unchanged note text. SHA-256 binds all four artifacts.
+
+Run `python3 scripts/run-exchange-web-formatted-note-roundtrip.py jats html INPUT.xml NEW_OUTPUT_DIRECTORY` or the reverse route. Earlier profiles remain unchanged. Effective CSS and style inheritance, accessibility, rendering, numbering, native-standard validation, canonical OMI and actual Studio adapter conformance remain unverified. Aggregate coverage remains incomplete.
+
 ## 14. Security, privacy and integrity considerations
 
 **REQ-IO-031:** Processors MUST bound resource consumption, reject unsafe archive paths and active payload execution, and MUST NOT fetch remote resources or dereference external entities without an explicit allowlist and authorization.
