@@ -39,6 +39,8 @@ A 0.2.0 tervezet [gépi ellenőrzési sémát](https://openmanuscript.org/schema
 
 A 0.3.0 tervezet [hat formátumhoz leképezési katalógust](https://openmanuscript.org/examples/omi-exchange/0.1.0/mapping-catalog.json), [szemantikai pillanatképsémát](https://openmanuscript.org/schemas/omi-exchange-semantic-snapshot-0.1.schema.json) és [összehasonlító eszközt](https://openmanuscript.org/tools/exchange-semantic-comparison-0.1.mjs) ad. A szöveg, hierarchia, nyelv és hivatkozások ellenőrzése külön előállított pillanatképeken történik; ez nem fájlkonverter vagy teljes megfelelőségi igazolás.
 
+A korlátozott DOCX/ODT/JATS adatkinyerő tényleges ZIP/XML bájtokból állít elő törzsszöveg-pillanatképet, SHA-256 lenyomattal. A jegyzetek és hivatkozások lefedettsége még hiányos, ezért a teljes szemantikai egyezés nem igazolható. A mesterséges tesztállományok nem teljes értékű konverziós bizonyítékok.
+
 A tervezet még nem rendelkezik elfogadott leképezésiprofil-sémával, gépi jelentéssémával, teljes DOCX/JATS/ODT/HTML/EPUB/IDML megfeleltetési táblákkal vagy végleges körbejárási tesztkészlettel. Ezek kidolgozása és független ellenőrzése a következő szabványosítási szakasz feladata.
 
 A tényleges alkalmazási lefedettséget a [megvalósítási mátrix](https://openmanuscript.org/docs/governance/implementation-status-matrix/) külön követi.
