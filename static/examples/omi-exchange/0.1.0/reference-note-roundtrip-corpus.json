@@ -1,0 +1,621 @@
+{
+  "profile": "urn:omi:profile:reference-note-roundtrip-corpus:0.1.0",
+  "cases": [
+    {
+      "id": "docx-odt-mixed",
+      "sourceFormat": "docx",
+      "targetFormat": "odt",
+      "kind": "mixed",
+      "oracle": "office-web"
+    },
+    {
+      "id": "odt-docx-mixed",
+      "sourceFormat": "odt",
+      "targetFormat": "docx",
+      "kind": "mixed",
+      "oracle": "office-web"
+    },
+    {
+      "id": "jats-html-mixed",
+      "sourceFormat": "jats",
+      "targetFormat": "html",
+      "kind": "mixed",
+      "oracle": "office-web"
+    },
+    {
+      "id": "html-jats-mixed",
+      "sourceFormat": "html",
+      "targetFormat": "jats",
+      "kind": "mixed",
+      "oracle": "office-web"
+    },
+    {
+      "id": "epub-idml-footnote",
+      "sourceFormat": "epub",
+      "targetFormat": "idml",
+      "kind": "footnote",
+      "oracle": "publication-footnote"
+    },
+    {
+      "id": "epub-idml-endnote",
+      "sourceFormat": "epub",
+      "targetFormat": "idml",
+      "kind": "endnote",
+      "oracle": "publication-endnote"
+    },
+    {
+      "id": "epub-idml-mixed",
+      "sourceFormat": "epub",
+      "targetFormat": "idml",
+      "kind": "mixed",
+      "oracle": "publication-mixed"
+    },
+    {
+      "id": "idml-epub-footnote",
+      "sourceFormat": "idml",
+      "targetFormat": "epub",
+      "kind": "footnote",
+      "oracle": "publication-footnote"
+    },
+    {
+      "id": "idml-epub-endnote",
+      "sourceFormat": "idml",
+      "targetFormat": "epub",
+      "kind": "endnote",
+      "oracle": "publication-endnote"
+    },
+    {
+      "id": "idml-epub-mixed",
+      "sourceFormat": "idml",
+      "targetFormat": "epub",
+      "kind": "mixed",
+      "oracle": "publication-mixed"
+    }
+  ],
+  "oracles": {
+    "office-web": {
+      "paragraphs": [
+        {
+          "id": "p12345612",
+          "kind": "paragraph",
+          "language": "hu",
+          "text": "Árvíz & 😀 próba"
+        },
+        {
+          "id": "p12345613",
+          "kind": "paragraph",
+          "language": "hu",
+          "text": "Második"
+        }
+      ],
+      "notes": [
+        {
+          "id": "1",
+          "kind": "footnote",
+          "owner": "p12345612",
+          "offset": 5,
+          "paragraphs": [
+            {
+              "runs": [
+                {
+                  "text": "Lábjegyzet",
+                  "marks": [
+                    "bold",
+                    "italic"
+                  ]
+                },
+                {
+                  "text": " & ",
+                  "marks": []
+                },
+                {
+                  "text": "forrás",
+                  "marks": [
+                    "underline"
+                  ]
+                }
+              ],
+              "style": {
+                "alignment": "justify",
+                "left": 720,
+                "right": 120,
+                "firstLine": -240,
+                "before": 41,
+                "after": 80,
+                "lineHeight": 280
+              }
+            },
+            {
+              "runs": [],
+              "style": {
+                "alignment": "center",
+                "left": 0,
+                "right": 0,
+                "firstLine": 121,
+                "before": 0,
+                "after": 0,
+                "lineHeight": 241
+              }
+            },
+            {
+              "runs": [
+                {
+                  "text": "2😀",
+                  "marks": [
+                    "bold",
+                    "superscript"
+                  ]
+                },
+                {
+                  "text": "x",
+                  "marks": []
+                },
+                {
+                  "text": "3",
+                  "marks": [
+                    "subscript"
+                  ]
+                }
+              ],
+              "style": {}
+            }
+          ]
+        },
+        {
+          "id": "1",
+          "kind": "endnote",
+          "owner": "p12345612",
+          "offset": 9,
+          "paragraphs": [
+            {
+              "runs": [
+                {
+                  "text": "Végjegyzet – példa",
+                  "marks": [
+                    "bold",
+                    "italic"
+                  ]
+                }
+              ],
+              "style": {}
+            }
+          ]
+        }
+      ]
+    },
+    "publication-footnote": {
+      "records": [
+        {
+          "id": "u000001",
+          "text": "Árvíztűrő & <szöveg>"
+        },
+        {
+          "id": "u000002",
+          "text": "Grüße – مرحبا"
+        }
+      ],
+      "notes": [
+        {
+          "id": "u000001-f1",
+          "owner": "u000001",
+          "offset": 5,
+          "kind": "footnote",
+          "paragraphs": [
+            {
+              "runs": [
+                {
+                  "text": "Jegyzet",
+                  "marks": [
+                    "bold",
+                    "italic"
+                  ]
+                },
+                {
+                  "text": " & ",
+                  "marks": []
+                },
+                {
+                  "text": "forrás",
+                  "marks": [
+                    "underline"
+                  ]
+                }
+              ],
+              "style": {
+                "alignment": "justify",
+                "left": 720,
+                "right": 120,
+                "firstLine": -240,
+                "before": 41,
+                "after": 80,
+                "lineHeight": 280
+              }
+            },
+            {
+              "runs": [],
+              "style": {
+                "alignment": "center",
+                "left": 0,
+                "right": 0,
+                "firstLine": 121,
+                "before": 0,
+                "after": 0,
+                "lineHeight": 241
+              }
+            },
+            {
+              "runs": [
+                {
+                  "text": "Második",
+                  "marks": [
+                    "bold",
+                    "superscript"
+                  ]
+                },
+                {
+                  "text": " – ",
+                  "marks": []
+                },
+                {
+                  "text": "😀",
+                  "marks": [
+                    "subscript"
+                  ]
+                }
+              ],
+              "style": {}
+            }
+          ]
+        },
+        {
+          "id": "u000002-f1",
+          "owner": "u000002",
+          "offset": 5,
+          "kind": "footnote",
+          "paragraphs": [
+            {
+              "runs": [
+                {
+                  "text": "Anmerkung – példa",
+                  "marks": []
+                }
+              ],
+              "style": {}
+            },
+            {
+              "runs": [
+                {
+                  "text": "Fin",
+                  "marks": []
+                }
+              ],
+              "style": {}
+            }
+          ]
+        }
+      ]
+    },
+    "publication-endnote": {
+      "records": [
+        {
+          "id": "u000001",
+          "text": "Árvíztűrő & <szöveg>"
+        },
+        {
+          "id": "u000002",
+          "text": "Grüße – مرحبا"
+        }
+      ],
+      "notes": [
+        {
+          "id": "u000001-e1",
+          "owner": "u000001",
+          "offset": 5,
+          "kind": "endnote",
+          "paragraphs": [
+            {
+              "runs": [
+                {
+                  "text": "Jegyzet",
+                  "marks": [
+                    "bold",
+                    "italic"
+                  ]
+                },
+                {
+                  "text": " & ",
+                  "marks": []
+                },
+                {
+                  "text": "forrás",
+                  "marks": [
+                    "underline"
+                  ]
+                }
+              ],
+              "style": {
+                "alignment": "justify",
+                "left": 720,
+                "right": 120,
+                "firstLine": -240,
+                "before": 41,
+                "after": 80,
+                "lineHeight": 280
+              }
+            },
+            {
+              "runs": [],
+              "style": {
+                "alignment": "center",
+                "left": 0,
+                "right": 0,
+                "firstLine": 121,
+                "before": 0,
+                "after": 0,
+                "lineHeight": 241
+              }
+            },
+            {
+              "runs": [
+                {
+                  "text": "Második",
+                  "marks": [
+                    "bold",
+                    "superscript"
+                  ]
+                },
+                {
+                  "text": " – ",
+                  "marks": []
+                },
+                {
+                  "text": "😀",
+                  "marks": [
+                    "subscript"
+                  ]
+                }
+              ],
+              "style": {}
+            }
+          ]
+        },
+        {
+          "id": "u000002-e1",
+          "owner": "u000002",
+          "offset": 5,
+          "kind": "endnote",
+          "paragraphs": [
+            {
+              "runs": [
+                {
+                  "text": "Anmerkung – példa",
+                  "marks": []
+                }
+              ],
+              "style": {}
+            },
+            {
+              "runs": [
+                {
+                  "text": "Fin",
+                  "marks": []
+                }
+              ],
+              "style": {}
+            }
+          ]
+        }
+      ]
+    },
+    "publication-mixed": {
+      "records": [
+        {
+          "id": "u000001",
+          "text": "Árvíztűrő & <szöveg>"
+        },
+        {
+          "id": "u000002",
+          "text": "Grüße – مرحبا"
+        }
+      ],
+      "notes": [
+        {
+          "id": "u000001-f1",
+          "owner": "u000001",
+          "offset": 5,
+          "kind": "footnote",
+          "paragraphs": [
+            {
+              "runs": [
+                {
+                  "text": "Jegyzet",
+                  "marks": [
+                    "bold",
+                    "italic"
+                  ]
+                },
+                {
+                  "text": " & ",
+                  "marks": []
+                },
+                {
+                  "text": "forrás",
+                  "marks": [
+                    "underline"
+                  ]
+                }
+              ],
+              "style": {
+                "alignment": "justify",
+                "left": 720,
+                "right": 120,
+                "firstLine": -240,
+                "before": 41,
+                "after": 80,
+                "lineHeight": 280
+              }
+            },
+            {
+              "runs": [],
+              "style": {
+                "alignment": "center",
+                "left": 0,
+                "right": 0,
+                "firstLine": 121,
+                "before": 0,
+                "after": 0,
+                "lineHeight": 241
+              }
+            },
+            {
+              "runs": [
+                {
+                  "text": "Második",
+                  "marks": [
+                    "bold",
+                    "superscript"
+                  ]
+                },
+                {
+                  "text": " – ",
+                  "marks": []
+                },
+                {
+                  "text": "😀",
+                  "marks": [
+                    "subscript"
+                  ]
+                }
+              ],
+              "style": {}
+            }
+          ]
+        },
+        {
+          "id": "u000001-e1",
+          "owner": "u000001",
+          "offset": 5,
+          "kind": "endnote",
+          "paragraphs": [
+            {
+              "runs": [
+                {
+                  "text": "Jegyzet",
+                  "marks": [
+                    "bold",
+                    "italic"
+                  ]
+                },
+                {
+                  "text": " & ",
+                  "marks": []
+                },
+                {
+                  "text": "forrás",
+                  "marks": [
+                    "underline"
+                  ]
+                }
+              ],
+              "style": {
+                "alignment": "justify",
+                "left": 720,
+                "right": 120,
+                "firstLine": -240,
+                "before": 41,
+                "after": 80,
+                "lineHeight": 280
+              }
+            },
+            {
+              "runs": [],
+              "style": {
+                "alignment": "center",
+                "left": 0,
+                "right": 0,
+                "firstLine": 121,
+                "before": 0,
+                "after": 0,
+                "lineHeight": 241
+              }
+            },
+            {
+              "runs": [
+                {
+                  "text": "Második",
+                  "marks": [
+                    "bold",
+                    "superscript"
+                  ]
+                },
+                {
+                  "text": " – ",
+                  "marks": []
+                },
+                {
+                  "text": "😀",
+                  "marks": [
+                    "subscript"
+                  ]
+                }
+              ],
+              "style": {}
+            }
+          ]
+        },
+        {
+          "id": "u000002-e1",
+          "owner": "u000002",
+          "offset": 5,
+          "kind": "endnote",
+          "paragraphs": [
+            {
+              "runs": [
+                {
+                  "text": "Anmerkung – példa",
+                  "marks": []
+                }
+              ],
+              "style": {}
+            },
+            {
+              "runs": [
+                {
+                  "text": "Fin",
+                  "marks": []
+                }
+              ],
+              "style": {}
+            }
+          ]
+        },
+        {
+          "id": "u000002-f1",
+          "owner": "u000002",
+          "offset": 5,
+          "kind": "footnote",
+          "paragraphs": [
+            {
+              "runs": [
+                {
+                  "text": "Anmerkung – példa",
+                  "marks": []
+                }
+              ],
+              "style": {}
+            },
+            {
+              "runs": [
+                {
+                  "text": "Fin",
+                  "marks": []
+                }
+              ],
+              "style": {}
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
