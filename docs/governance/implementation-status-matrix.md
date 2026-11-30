@@ -9,9 +9,45 @@ import EvidenceLink from '@site/src/components/EvidenceLink';
 
 # OMI Implementation Status Matrix
 
-## Current Draft development — 2026-11-29
+## Current specification versions — 2026-11-30
 
-[OMI-SPEC-340](https://openmanuscript.org/docs/specifications/import-export-model/) advances to Draft 0.3.0 with a bounded exchange review schema, consistency validator, six-format mapping catalog and semantic snapshot comparator. Historical Studio evidence below remains unchanged; actual conversion, round-trip equivalence and independent conformance are unverified. A restricted native DOCX/ODT/JATS body extraction prototype and synthetic native-byte tests exercise lexical text, block identity, hierarchy and original SHA-256 digests without claiming full manuscript coverage. A separate partial native-reference observer adds DOCX and ODT footnote/endnote observations and JATS note/bibliography target observations; it does not establish equivalence or Studio conformance. Restricted native table/media observations add span and merge markers, caption candidates/associations, and package-local media byte digests; a separate bounded grid reconstruction now exercises rectangular DOCX/ODT/JATS topology, but complete geometry and independent equivalence remain unverified. A separate partial hierarchy observer captures nested table ownership and ordered cell-content events, including selected explicit marks and language/direction declarations; effective styles and nested merged-grid topology remain unverified. A bounded style-declaration observer records selected DOCX/ODT inheritance chains, direct declaration provenance and JATS language/direction inheritance; effective rendering and complete cascade semantics remain unverified.
+The 25 active Drafts below reflect the current canonical registry, not the historical evidence baseline. No lifecycle promotion or independent conformance is implied. [Canonical registry](https://openmanuscript.org/docs/governance/specification-registry/).
+
+{/* current-draft-versions:start */}
+
+| Identifier | Model | Current Draft |
+|---|---|---|
+| `OMI-SPEC-000` | Core Principles | 0.2.0 |
+| `OMI-SPEC-100` | Document Model | 0.2.0 |
+| `OMI-SPEC-110` | Anchor Model | 0.2.0 |
+| `OMI-SPEC-120` | Scholarly Object Model | 0.3.0 |
+| `OMI-SPEC-130` | Annotation Model | 0.3.0 |
+| `OMI-SPEC-140` | Metadata Model | 0.2.0 |
+| `OMI-SPEC-150` | Identity and Contributor Model | 0.2.0 |
+| `OMI-SPEC-160` | Versioning and Change Model | 0.2.0 |
+| `OMI-SPEC-170` | Translation Model | 0.2.0 |
+| `OMI-SPEC-180` | Validation Model | 0.2.0 |
+| `OMI-SPEC-190` | Collaboration and Permission Model | 0.2.0 |
+| `OMI-SPEC-200` | Review Model | 0.2.0 |
+| `OMI-SPEC-210` | Citation Model | 0.3.0 |
+| `OMI-SPEC-220` | Bibliographic Record Model | 0.2.0 |
+| `OMI-SPEC-221` | Reference Library and Registry Architecture | 0.2.0 |
+| `OMI-SPEC-225` | Source and Derivation Model | 0.3.0 |
+| `OMI-SPEC-230` | Publishing Model | 0.2.0 |
+| `OMI-SPEC-240` | Rendering and Publication Profile Model | 0.2.0 |
+| `OMI-SPEC-300` | Plugin Architecture | 0.2.0 |
+| `OMI-SPEC-310` | Platform API | 0.2.0 |
+| `OMI-SPEC-320` | File Format | 0.3.0 |
+| `OMI-SPEC-330` | Container Architecture | 0.2.0 |
+| `OMI-SPEC-340` | Import and Export Model | 0.4.0 |
+| `OMI-SPEC-350` | Capability and Conformance Model | 0.1.0 |
+| `OMI-SPEC-360` | Research Project Model | 0.1.0 |
+
+{/* current-draft-versions:end */}
+
+## Current Draft development — 2026-11-30
+
+[OMI-SPEC-340](https://openmanuscript.org/docs/specifications/import-export-model/) advances to Draft 0.4.0, consolidating the bounded native-format review tooling together with a bounded exchange review schema, consistency validator, six-format mapping catalog and semantic snapshot comparator. Historical Studio evidence below remains unchanged; actual conversion, round-trip equivalence and independent conformance are unverified. A restricted native DOCX/ODT/JATS body extraction prototype and synthetic native-byte tests exercise lexical text, block identity, hierarchy and original SHA-256 digests without claiming full manuscript coverage. A separate partial native-reference observer adds DOCX and ODT footnote/endnote observations and JATS note/bibliography target observations; it does not establish equivalence or Studio conformance. Restricted native table/media observations add span and merge markers, caption candidates/associations, and package-local media byte digests; a separate bounded grid reconstruction now exercises rectangular DOCX/ODT/JATS topology, but complete geometry and independent equivalence remain unverified. A separate partial hierarchy observer captures nested table ownership and ordered cell-content events, including selected explicit marks and language/direction declarations; effective styles and nested merged-grid topology remain unverified. A bounded style-declaration observer records selected DOCX/ODT inheritance chains, direct declaration provenance and JATS language/direction inheritance; effective rendering and complete cascade semantics remain unverified.
 
 [OMI-SPEC-110](https://openmanuscript.org/docs/specifications/anchor-model/) is now Draft 0.2.0 with a bounded anchor review schema and local resolver. The October inventory below remains historical (0.1.0); new Studio adoption and independent conformance remain unverified.
 

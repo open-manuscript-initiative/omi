@@ -5,6 +5,42 @@ title: Implementierungsstatus
 
 import EvidenceLink from '@site/src/components/EvidenceLink';
 
+## Aktuelle Spezifikationsversionen – 30.11.2026
+
+Die 25 aktiven Entwürfe entsprechen dem aktuellen kanonischen Register, nicht dem historischen Nachweisbestand. Keine Lebenszyklus-Hochstufung oder unabhängige Konformitätsbestätigung. [Canonical registry](https://openmanuscript.org/docs/governance/specification-registry/).
+
+{/* current-draft-versions:start */}
+
+| Kennung | Modell | Aktueller Draft |
+|---|---|---|
+| `OMI-SPEC-000` | Grundprinzipien | 0.2.0 |
+| `OMI-SPEC-100` | Dokumentmodell | 0.2.0 |
+| `OMI-SPEC-110` | Ankermodell | 0.2.0 |
+| `OMI-SPEC-120` | Wissenschaftliches Objektmodell | 0.3.0 |
+| `OMI-SPEC-130` | Annotationsmodell | 0.3.0 |
+| `OMI-SPEC-140` | Metadatenmodell | 0.2.0 |
+| `OMI-SPEC-150` | Identitäts- und Mitwirkermodell | 0.2.0 |
+| `OMI-SPEC-160` | Versions- und Änderungsmodell | 0.2.0 |
+| `OMI-SPEC-170` | Übersetzungsmodell | 0.2.0 |
+| `OMI-SPEC-180` | Validierungsmodell | 0.2.0 |
+| `OMI-SPEC-190` | Zusammenarbeits- und Berechtigungsmodell | 0.2.0 |
+| `OMI-SPEC-200` | Begutachtungsmodell | 0.2.0 |
+| `OMI-SPEC-210` | Zitiermodell | 0.3.0 |
+| `OMI-SPEC-220` | Bibliografisches Datensatzmodell | 0.2.0 |
+| `OMI-SPEC-221` | Referenzbibliothek und Register | 0.2.0 |
+| `OMI-SPEC-225` | Quellen- und Ableitungsmodell | 0.3.0 |
+| `OMI-SPEC-230` | Veröffentlichungsmodell | 0.2.0 |
+| `OMI-SPEC-240` | Darstellungs- und Publikationsprofilmodell | 0.2.0 |
+| `OMI-SPEC-300` | Plugin-Architektur | 0.2.0 |
+| `OMI-SPEC-310` | Plattform-API | 0.2.0 |
+| `OMI-SPEC-320` | Dateiformat | 0.3.0 |
+| `OMI-SPEC-330` | Containerarchitektur | 0.2.0 |
+| `OMI-SPEC-340` | Import- und Exportmodell | 0.4.0 |
+| `OMI-SPEC-350` | Fähigkeits- und Konformitätsmodell | 0.1.0 |
+| `OMI-SPEC-360` | Forschungsprojektmodell | 0.1.0 |
+
+{/* current-draft-versions:end */}
+
 Nachweismatrix 0.16.0 mit Ergänzung vom 11. November 2026. Der Quellenbestand für 24 Modelle behält den Stand vom 31. Oktober. Alle Modelle bleiben Draft; Studio verwendet das Dateiformat 0.3.0. Für die untersuchten 66 Anforderungen aus vier Kernmodellen bestehen nun 66 Teilnachweise, 0 Anforderungen sind ohne Beobachtung und 0 vollständig belegt. Die letzten elf IDs erhalten 22 neue Studio-Prüffälle. Dies ist weder vollständige Konformität noch ein Fertigstellungsprozentsatz.
 
 Alle Berichte betreffen eine Referenzimplementierung. Unabhängige Interoperabilität und vollständige normative Nachweise bleiben offen.

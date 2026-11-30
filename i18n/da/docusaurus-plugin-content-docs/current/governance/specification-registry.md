@@ -123,32 +123,35 @@ Udviklingen blev afsluttet, før specifikationen blev »Stable«. Identifikatore
 
 ## 6. Register over kanoniske specifikationer
 
+Aktuelle data fra det kanoniske register pr. 30.11.2026 (0.6.0). Resten af oversættelsen kan afspejle en ældre revision; den engelske tekst er autoritativ. [English registry](https://openmanuscript.org/docs/governance/specification-registry/).
+
 ### 6.1 Grundlag og centrale semantiske modeller
 
 | Identifikator | Officiel titel | Tildeling | Livscyklus | Version | Kanonisk sti |
 |---|---|---|---|---|---|
-| `OMI-SPEC-000` | Grundlæggende principper | Aktiv | Udkast | 0.1.0 | `docs/foundations/core-principles.md` |
-| `OMI-SPEC-100` | Dokumentmodel | Aktiv | Udkast | 0.1.0 | `docs/specifications/document-model.md` |
+| `OMI-SPEC-000` | Grundlæggende principper | Aktiv | Udkast | 0.2.0 | `docs/foundations/core-principles.md` |
+| `OMI-SPEC-100` | Dokumentmodel | Aktiv | Udkast | 0.2.0 | `docs/specifications/document-model.md` |
 | `OMI-SPEC-110` | Anchor-model | Aktiv | Udkast | 0.2.0 | `docs/specifications/anchor-model.md` |
-| `OMI-SPEC-120` | Scholarly Object Model | Aktiv | Udkast | 0.1.0 | `docs/specifications/core/scholarly-object-model.md` |
+| `OMI-SPEC-120` | Scholarly Object Model | Aktiv | Udkast | 0.3.0 | `docs/specifications/core/scholarly-object-model.md` |
 | `OMI-SPEC-130` | Annotationsmodel | Aktiv | Udkast | 0.3.0 | `docs/specifications/annotation-model.md` |
-| `OMI-SPEC-140` | Metadatamodel | Aktiv | Udkast | 0.1.0 | `docs/specifications/metadata-model.md` |
+| `OMI-SPEC-140` | Metadatamodel | Aktiv | Udkast | 0.2.0 | `docs/specifications/metadata-model.md` |
 | `OMI-SPEC-150` | Identitets- og bidragsmodellen | Aktiv | Udkast | 0.2.0 | `docs/specifications/identity-contributor-model.md` |
 | `OMI-SPEC-160` | Versionsstyring og ændringsmodel | Aktiv | Udkast | 0.2.0 | `docs/specifications/versioning-change-model.md` |
-| `OMI-SPEC-170` | Oversættelsesmodel | Reserveret | — | — | `docs/specifications/translation-model.md` |
-| `OMI-SPEC-180` | Valideringsmodel | Reserveret | — | — | `docs/specifications/validation-model.md` |
-| `OMI-SPEC-190` | Samarbejds- og tilladelsesmodel | Reserveret | — | — | `docs/specifications/collaboration-permission-model.md` |
+| `OMI-SPEC-170` | Oversættelsesmodel | Aktiv | Udkast | 0.2.0 | `docs/specifications/translation-model.md` |
+| `OMI-SPEC-180` | Valideringsmodel | Aktiv | Udkast | 0.2.0 | `docs/specifications/validation-model.md` |
+| `OMI-SPEC-190` | Samarbejds- og tilladelsesmodel | Aktiv | Udkast | 0.2.0 | `docs/specifications/collaboration-permission-model.md` |
 
 ### 6.2 Videnskabelig arbejdsgang, litteraturhenvisninger og publikationer
 
 | Identifikator | Officiel titel | Tildeling | Livscyklus | Version | Kanonisk sti |
 |---|---|---|---|---|---|
-| `OMI-SPEC-200` | Testversion | Aktiv | Udkast | 0.2.0 | `docs/specifications/review-model.md` |
+| `OMI-SPEC-200` | Bedømmelsesmodel | Aktiv | Udkast | 0.2.0 | `docs/specifications/review-model.md` |
 | `OMI-SPEC-210` | Citation Model | Aktiv | Udkast | 0.3.0 | `docs/specifications/citation-model.md` |
 | `OMI-SPEC-220` | Model for bibliografiske poster | Aktiv | Udkast | 0.2.0 | `docs/specifications/bibliographic-record-model.md` |
 | `OMI-SPEC-221` | Arkitektur for referencebibliotek og register | Aktiv | Udkast | 0.2.0 | `docs/specifications/reference-library-registry.md` |
+| `OMI-SPEC-225` | Kilde- og afledningsmodel | Aktiv | Udkast | 0.3.0 | `docs/specifications/source-attribution-model.md` |
 | `OMI-SPEC-230` | Udgivelsesmodel | Aktiv | Udkast | 0.2.0 | `docs/specifications/publishing-model.md` |
-| `OMI-SPEC-240` | Model for gengivelse og publikationsprofil | Reserveret | — | — | `docs/specifications/rendering-publication-profile-model.md` |
+| `OMI-SPEC-240` | Model for gengivelse og publikationsprofil | Aktiv | Udkast | 0.2.0 | `docs/specifications/rendering-publication-profile-model.md` |
 
 ### 6.3 Platform, udveksling og overensstemmelse
 
@@ -156,10 +159,11 @@ Udviklingen blev afsluttet, før specifikationen blev »Stable«. Identifikatore
 |---|---|---|---|---|---|
 | `OMI-SPEC-300` | Plugin-arkitektur | Aktiv | Udkast | 0.2.0 | `docs/specifications/plugin-architecture.md` |
 | `OMI-SPEC-310` | Platform API | Aktiv | Udkast | 0.2.0 | `docs/specifications/api.md` |
-| `OMI-SPEC-320` | Filformat | Aktiv | Udkast | 0.2.0 | `docs/specifications/file-format.md` |
-| `OMI-SPEC-330` | Containerarkitektur | Aktiv | Udkast | 0.1.0 | `docs/specifications/container-architecture.md` |
-| `OMI-SPEC-340` | Import- og eksportmodel | Reserveret | — | — | `docs/specifications/import-export-model.md` |
-| `OMI-SPEC-350` | Funktions- og overensstemmelsesmodel | Reserveret | — | — | `docs/specifications/capability-conformance-model.md` |
+| `OMI-SPEC-320` | Filformat | Aktiv | Udkast | 0.3.0 | `docs/specifications/file-format.md` |
+| `OMI-SPEC-330` | Containerarkitektur | Aktiv | Udkast | 0.2.0 | `docs/specifications/container-architecture.md` |
+| `OMI-SPEC-340` | Import- og eksportmodel | Aktiv | Udkast | 0.4.0 | `docs/specifications/import-export-model.md` |
+| `OMI-SPEC-350` | Kapacitets- og konformitetsmodel | Aktiv | Udkast | 0.1.0 | `docs/specifications/capability-conformance-model.md` |
+| `OMI-SPEC-360` | Forskningsprojektmodel | Aktiv | Udkast | 0.1.0 | `docs/specifications/research-project-model.md` |
 
 ## 7. Afhængighedsregister
 

@@ -5,6 +5,42 @@ title: Megvalósítási állapotmátrix
 
 import EvidenceLink from '@site/src/components/EvidenceLink';
 
+## Aktuális specifikációverziók – 2026. november 30.
+
+Az alábbi 25 aktív tervezet a kanonikus regiszter aktuális verzióit mutatja, nem a történeti bizonyítékleltárt. Ez nem életciklus-előrelépés vagy független megfelelőségi igazolás. [Canonical registry](https://openmanuscript.org/docs/governance/specification-registry/).
+
+{/* current-draft-versions:start */}
+
+| Azonosító | Modell | Aktuális Draft |
+|---|---|---|
+| `OMI-SPEC-000` | Alapelvek | 0.2.0 |
+| `OMI-SPEC-100` | Dokumentummodell | 0.2.0 |
+| `OMI-SPEC-110` | Horgonymodell | 0.2.0 |
+| `OMI-SPEC-120` | Tudományos objektummodell | 0.3.0 |
+| `OMI-SPEC-130` | Annotációs modell | 0.3.0 |
+| `OMI-SPEC-140` | Metaadatmodell | 0.2.0 |
+| `OMI-SPEC-150` | Azonosítási és közreműködői modell | 0.2.0 |
+| `OMI-SPEC-160` | Verzió- és változásmodell | 0.2.0 |
+| `OMI-SPEC-170` | Fordítási modell | 0.2.0 |
+| `OMI-SPEC-180` | Validációs modell | 0.2.0 |
+| `OMI-SPEC-190` | Együttműködési és jogosultsági modell | 0.2.0 |
+| `OMI-SPEC-200` | Lektorálási modell | 0.2.0 |
+| `OMI-SPEC-210` | Idézési modell | 0.3.0 |
+| `OMI-SPEC-220` | Bibliográfiai rekordmodell | 0.2.0 |
+| `OMI-SPEC-221` | Hivatkozási könyvtár és regiszter | 0.2.0 |
+| `OMI-SPEC-225` | Forrás- és származási modell | 0.3.0 |
+| `OMI-SPEC-230` | Publikálási modell | 0.2.0 |
+| `OMI-SPEC-240` | Megjelenítési és publikációs profilmodell | 0.2.0 |
+| `OMI-SPEC-300` | Bővítményarchitektúra | 0.2.0 |
+| `OMI-SPEC-310` | Platform API | 0.2.0 |
+| `OMI-SPEC-320` | Fájlformátum | 0.3.0 |
+| `OMI-SPEC-330` | Konténerarchitektúra | 0.2.0 |
+| `OMI-SPEC-340` | Import- és exportmodell | 0.4.0 |
+| `OMI-SPEC-350` | Képesség- és megfelelőségi modell | 0.1.0 |
+| `OMI-SPEC-360` | Kutatási projektmodell | 0.1.0 |
+
+{/* current-draft-versions:end */}
+
 A 0.16.0-s bizonyítékleltár 2026. november 11-i kiegészítése megtartja a 24 modell 2026. október 31-i forrásleltárát. Minden modell Draft marad. A Stúdió 0.3.0-s fájlformátumot használ. A négy alapmodell vizsgált 66 követelményéből 66 részlegesen alátámasztott, 0 teszteletlen és 0 teljesen bizonyított. Az utolsó 11 követelményhez 22 új Stúdió-próba készült. Ez nem teljes megfelelőség vagy termékkészültségi százalék.
 
 Az eredmények egy referencia-megvalósításhoz tartoznak. A részletes jelentés megadja a rögzített kódverziót, a kiválasztott megfigyelési hatókört és a további korlátokat.

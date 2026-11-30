@@ -2,12 +2,12 @@
 id: import-export-model
 title: OMI-SPEC-340 — Import- és exportmodell
 sidebar_label: Import- és exportmodell
-description: Az OMI-SPEC-340 Draft 0.3.0 magyar nyelvű, tájékoztató áttekintése.
+description: Az OMI-SPEC-340 Draft 0.4.0 magyar nyelvű, tájékoztató áttekintése.
 ---
 
 # OMI-SPEC-340 — Import- és exportmodell
 
-**Állapot:** Draft 0.3.0 — 2026. november 29.
+**Állapot:** Draft 0.4.0 — 2026. november 30.
 
 **Ez a magyar oldal tájékoztató összefoglaló, nem a teljes normatív fordítás.** A kötelező követelményeket az [angol nyelvű OMI-SPEC-340](https://openmanuscript.org/docs/specifications/import-export-model/) rögzíti, `REQ-IO-001`–`REQ-IO-034` azonosítókkal. A tervezet még nem minősül stabil szabványnak, és nem igazolja automatikusan a Studio megfelelőségét.
 
@@ -34,6 +34,8 @@ A folyamat: eredeti fájl megőrzése → típusfelismerés és biztonságos ér
 A jelentés megkülönbözteti a **sikeres**, **veszteséggel befejezett**, **hibás** és **megszakított** műveletet. Hiányzó ellenőrzési bizonyíték esetén nem állítható veszteségmentesség.
 
 ## Megvalósítandó feladatok
+
+A 0.4.0 tervezet összefoglalja a #227–#232 PR-ekben beépített natív DOCX/ODT/JATS vizsgálatokat. A normatív követelmények és a meglévő sémák azonosítói változatlanok; teljes megfelelőség továbbra sem igazolt.
 
 A 0.2.0 tervezet [gépi ellenőrzési sémát](https://openmanuscript.org/schemas/omi-exchange-review-0.1.schema.json) és [helyi jelentésvalidátort](https://openmanuscript.org/tools/exchange-review-0.1.mjs) vezet be a műveleti állapot, kötelező invariánsok, bizonyítékhiány, adatvesztés, adatvédelmi döntések és oda-vissza konverzióhoz rögzített lenyomatok belső összhangjának vizsgálatára. Ez nem végez tényleges konverziót vagy hash-ellenőrzést, és nem igazolja a Studio megfelelőségét.
 

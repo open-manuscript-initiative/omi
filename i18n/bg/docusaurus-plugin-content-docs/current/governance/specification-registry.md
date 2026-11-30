@@ -123,21 +123,23 @@ OMI използва диапазони от числа, базирани на �
 
 ## 6. Регистър на каноничните спецификации
 
+Актуални данни от каноничния регистър към 30.11.2026 г. (0.6.0). Останалият превод може да отразява по-стара редакция; определящ е английският текст. [English registry](https://openmanuscript.org/docs/governance/specification-registry/).
+
 ### 6.1 Основи и основни семантични модели
 
 | Идентификатор | Официално наименование | Разпределение | Живот | Версия | Каноничен път |
 |---|---|---|---|---|---|
-| `OMI-SPEC-000` | Основни принципи | Активен | Чернова | 0.1.0 | `docs/foundations/core-principles.md` |
-| `OMI-SPEC-100` | Модел на документа | Активен | Чернова | 0.1.0 | `docs/specifications/document-model.md` |
-| `OMI-SPEC-110` | Модел „Anchor“ | Активен | Проект | 0.2.0 | `docs/specifications/anchor-model.md` |
-| `OMI-SPEC-120` | Модел на научни обекти | Активен | Чернова | 0.1.0 | `docs/specifications/core/scholarly-object-model.md` |
+| `OMI-SPEC-000` | Основни принципи | Активен | Чернова | 0.2.0 | `docs/foundations/core-principles.md` |
+| `OMI-SPEC-100` | Модел на документа | Активен | Чернова | 0.2.0 | `docs/specifications/document-model.md` |
+| `OMI-SPEC-110` | Модел „Anchor“ | Активен | Чернова | 0.2.0 | `docs/specifications/anchor-model.md` |
+| `OMI-SPEC-120` | Модел на научни обекти | Активен | Чернова | 0.3.0 | `docs/specifications/core/scholarly-object-model.md` |
 | `OMI-SPEC-130` | Модел за анотиране | Активен | Чернова | 0.3.0 | `docs/specifications/annotation-model.md` |
-| `OMI-SPEC-140` | Модел на метаданни | Активен | Чернова | 0.1.0 | `docs/specifications/metadata-model.md` |
+| `OMI-SPEC-140` | Модел на метаданни | Активен | Чернова | 0.2.0 | `docs/specifications/metadata-model.md` |
 | `OMI-SPEC-150` | Модел за идентичност и сътрудници | Активен | Чернова | 0.2.0 | `docs/specifications/identity-contributor-model.md` |
 | `OMI-SPEC-160` | Модел за версии и промени | Активен | Чернова | 0.2.0 | `docs/specifications/versioning-change-model.md` |
-| `OMI-SPEC-170` | Модел за превод | Запазено | — | — | `docs/specifications/translation-model.md` |
-| `OMI-SPEC-180` | Модел за валидиране | Запазено | — | — | `docs/specifications/validation-model.md` |
-| `OMI-SPEC-190` | Модел за сътрудничество и разрешения | Запазено | — | — | `docs/specifications/collaboration-permission-model.md` |
+| `OMI-SPEC-170` | Модел за превод | Активен | Чернова | 0.2.0 | `docs/specifications/translation-model.md` |
+| `OMI-SPEC-180` | Модел за валидиране | Активен | Чернова | 0.2.0 | `docs/specifications/validation-model.md` |
+| `OMI-SPEC-190` | Модел за сътрудничество и разрешения | Активен | Чернова | 0.2.0 | `docs/specifications/collaboration-permission-model.md` |
 
 ### 6.2 Научен работен процес, източници и публикуване
 
@@ -146,20 +148,22 @@ OMI използва диапазони от числа, базирани на �
 | `OMI-SPEC-200` | Модел за преглед | Активен | Чернова | 0.2.0 | `docs/specifications/review-model.md` |
 | `OMI-SPEC-210` | Модел за цитиране | Активен | Чернова | 0.3.0 | `docs/specifications/citation-model.md` |
 | `OMI-SPEC-220` | Модел на библиографски запис | Активен | Чернова | 0.2.0 | `docs/specifications/bibliographic-record-model.md` |
-| `OMI-SPEC-221` | Архитектура на справочната библиотека и регистъра | Активна | Чернова | 0.2.0 | `docs/specifications/reference-library-registry.md` |
+| `OMI-SPEC-221` | Архитектура на справочната библиотека и регистъра | Активен | Чернова | 0.2.0 | `docs/specifications/reference-library-registry.md` |
+| `OMI-SPEC-225` | Модел на източниците и произхода | Активен | Чернова | 0.3.0 | `docs/specifications/source-attribution-model.md` |
 | `OMI-SPEC-230` | Модел на публикуване | Активен | Чернова | 0.2.0 | `docs/specifications/publishing-model.md` |
-| `OMI-SPEC-240` | Модел на профила за визуализация и публикуване | Запазено | — | — | `docs/specifications/rendering-publication-profile-model.md` |
+| `OMI-SPEC-240` | Модел на профила за визуализация и публикуване | Активен | Чернова | 0.2.0 | `docs/specifications/rendering-publication-profile-model.md` |
 
 ### 6.3 Платформа, обмен и съответствие
 
 | Идентификатор | Официално наименование | Разпределение | Живот | Версия | Каноничен път |
 |---|---|---|---|---|---|
-| `OMI-SPEC-300` | Архитектура на плъгините | Активна | Чернова | 0.2.0 | `docs/specifications/plugin-architecture.md` |
-| `OMI-SPEC-310` | Платформа API | Активна | Чернова | 0.2.0 | `docs/specifications/api.md` |
-| `OMI-SPEC-320` | Формат на файла | Активен | Проект | 0.2.0 | `docs/specifications/file-format.md` |
-| `OMI-SPEC-330` | Контейнерна архитектура | Активна | Чернова | 0.1.0 | `docs/specifications/container-architecture.md` |
-| `OMI-SPEC-340` | Модел за внос и износ | Запазено | — | — | `docs/specifications/import-export-model.md` |
-| `OMI-SPEC-350` | Модел на възможностите и съответствието | Запазено | — | — | `docs/specifications/capability-conformance-model.md` |
+| `OMI-SPEC-300` | Архитектура на плъгините | Активен | Чернова | 0.2.0 | `docs/specifications/plugin-architecture.md` |
+| `OMI-SPEC-310` | Платформа API | Активен | Чернова | 0.2.0 | `docs/specifications/api.md` |
+| `OMI-SPEC-320` | Формат на файла | Активен | Чернова | 0.3.0 | `docs/specifications/file-format.md` |
+| `OMI-SPEC-330` | Контейнерна архитектура | Активен | Чернова | 0.2.0 | `docs/specifications/container-architecture.md` |
+| `OMI-SPEC-340` | Модел за импорт и експорт | Активен | Чернова | 0.4.0 | `docs/specifications/import-export-model.md` |
+| `OMI-SPEC-350` | Модел за възможности и съответствие | Активен | Чернова | 0.1.0 | `docs/specifications/capability-conformance-model.md` |
+| `OMI-SPEC-360` | Модел на научноизследователски проект | Активен | Чернова | 0.1.0 | `docs/specifications/research-project-model.md` |
 
 ## 7. Регистър на зависимостите
 
