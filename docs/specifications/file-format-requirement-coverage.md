@@ -20,11 +20,11 @@ untested requirements into a passing conformance result.
 | Requirement | Status | Current evidence | Remaining evidence needed |
 |---|---|---|---|
 | `REQ-FMT-001` | partial | `valid-minimal.omi.json` passes the structural validator | Test Studio producer output and all declared serialization rules |
-| `REQ-FMT-002` | untested | — | Consumer must identify format/version before reading manuscript fields |
+| `REQ-FMT-002` | partial | bounded version dispatch and envelope tests (`file-format-migration-review.test.mjs`) | Consumer must identify format/version before reading manuscript fields |
 | `REQ-FMT-003` | partial | fixture runner checks syntax, schema, selected semantic diagnostics | Test every declared profile and all semantic constraints |
-| `REQ-FMT-004` | untested | — | Migrator preservation, migration record, and equivalent-exposure tests |
+| `REQ-FMT-004` | partial | non-destructive candidate and migration-record tests (`file-format-migration-review.test.mjs`) | Migrator preservation, migration record, and equivalent-exposure tests |
 | `REQ-FMT-005` | partial | `valid-history-extension.omi.json`; parser preserves unknown JSON values | Edit/save round trips and machine-readable loss-report behavior |
-| `REQ-FMT-006` | partial | malformed UTF-8 and JSON parser tests | BOM recovery warning and producer no-BOM behavior |
+| `REQ-FMT-006` | partial | malformed UTF-8 and JSON parser tests; BOM warning and malformed UTF-8 tests (`file-format-migration-review.test.mjs`) | BOM recovery warning and producer no-BOM behavior |
 | `REQ-FMT-007` | tested | duplicate and escape-equivalent member fixtures and parser tests | — |
 | `REQ-FMT-008` | tested | `invalid-root-array.omi.json` | — |
 | `REQ-FMT-009` | tested | parser rejects unpaired surrogates and accepts a valid surrogate pair | Producer-side Unicode guarantees |
@@ -44,13 +44,13 @@ untested requirements into a passing conformance result.
 | `REQ-FMT-023` | partial | missing and unsupported version fixtures | Producer version declaration and exact serialization-rule correspondence |
 | `REQ-FMT-024` | partial | schema requires `core-snapshot` and unique profile tokens | Validate required data for every additional claimed profile |
 | `REQ-FMT-025` | partial | schema enforces exact semantic-version syntax | Ensure every governing specification is declared and matches serialized content |
-| `REQ-FMT-026` | untested | — | Multi-version consumer selects the declared version's schema and rules |
-| `REQ-FMT-027` | untested | — | Unsupported-major quarantine, original retention, and editable-state denial |
-| `REQ-FMT-028` | untested | — | Compatibility-policy decisions, unknown-data preservation, and version diagnostics |
+| `REQ-FMT-026` | partial | exact 0.2/0.3 local schema dispatch tests (`file-format-migration-review.test.mjs`) | Multi-version consumer selects the declared version's schema and rules |
+| `REQ-FMT-027` | partial | unsupported-version quarantine decision tests (`file-format-migration-review.test.mjs`) | Unsupported-major quarantine, original retention, and editable-state denial |
+| `REQ-FMT-028` | partial | unsupported-version/profile quarantine tests (`file-format-migration-review.test.mjs`) | Compatibility-policy decisions, unknown-data preservation, and version diagnostics |
 | `REQ-FMT-029` | partial | parser test preserves JSON array order | Studio serialize/import ordering and prohibition on derived sorting |
 | `REQ-FMT-030` | untested | — | Portable scholarly representation and framework-independent recovery |
 | `REQ-FMT-031` | untested | — | Unknown block type lossless import/edit/export behavior |
-| `REQ-FMT-032` | partial | unresolved annotation target fixture; typed target indexes in validator | Type-incompatible cases for every reference kind |
+| `REQ-FMT-032` | partial | unresolved annotation target fixture; typed target indexes in validator; source-attribution and graphical text object reference tests (`file-format-migration-review.test.mjs`) | Type-incompatible cases for every reference kind |
 | `REQ-FMT-033` | untested | — | Durable-reference model and rejection of positional-only targets |
 | `REQ-FMT-034` | untested | — | Producer binary-size limits and asset externalization tests |
 | `REQ-FMT-035` | partial | asset structure is schema-validated; fixture validation uses local resources | Asset metadata resolution and proof that validation never fetches external assets |
@@ -59,12 +59,12 @@ untested requirements into a passing conformance result.
 | `REQ-FMT-038` | partial | schema condition links `history-exchange` to history fields | Negative fixture for omitted history/profile and provenance claim behavior |
 | `REQ-FMT-039` | partial | parser preserves `__proto__` as inert data without prototype mutation | Security tests for markup, URLs, formulas, templates, and extension payloads |
 | `REQ-FMT-040` | tested | tests cover byte, depth, member, array, string, and diagnostic limits | Deployment-specific limit selection and Studio integration |
-| `REQ-FMT-041` | partial | validator uses one pinned local schema; test checks local-only schema references | Trusted schema mapping and safe selection across supported versions |
+| `REQ-FMT-041` | partial | validator uses one pinned local schema; test checks local-only schema references; local schema selection and URI mismatch tests (`file-format-migration-review.test.mjs`) | Trusted schema mapping and safe selection across supported versions |
 | `REQ-FMT-042` | untested | — | Producer emits consistent UTF-8, schema, format, profile, and dependency versions |
-| `REQ-FMT-043` | partial | parser preserves array order and absent/empty/null values | Producer serialization and round-trip reference stability |
+| `REQ-FMT-043` | partial | parser preserves array order and absent/empty/null values; token-preserving candidate tests (`file-format-migration-review.test.mjs`) | Producer serialization and round-trip reference stability |
 | `REQ-FMT-044` | partial | credential fields are rejected by the reference validator | Producer omits transient state and all secret categories |
-| `REQ-FMT-045` | untested | — | Digest/signature metadata and cross-canonicalization comparison behavior |
-| `REQ-FMT-046` | partial | parser preserves Unicode scalar values | Import/edit/export round trip without normalization or text rewriting |
+| `REQ-FMT-045` | partial | source/candidate exact-byte SHA-256 binding tests (`file-format-migration-review.test.mjs`) | Digest/signature metadata and cross-canonicalization comparison behavior |
+| `REQ-FMT-046` | partial | parser preserves Unicode scalar values; opaque Unicode token-preservation test (`file-format-migration-review.test.mjs`) | Import/edit/export round trip without normalization or text rewriting |
 | `REQ-FMT-047` | tested | fixture runner rejects expected-invalid documents with errors | Every validation layer and declared profile |
 | `REQ-FMT-048` | tested | repeated validation returns stable diagnostics and ordering | Determinism across policy and extension-capability configurations |
 | `REQ-FMT-049` | partial | unresolved reference and duplicate-ID diagnostics omit manuscript values while retaining pointer and requirement | Restricted-content redaction for every error class and authorization policies |
@@ -72,12 +72,12 @@ untested requirements into a passing conformance result.
 | `REQ-FMT-051` | partial | extension schema constrains namespace keys | Producer placement of non-core data and collision prevention |
 | `REQ-FMT-052` | partial | parser preserves unknown values without interpreting them | Consumer extension processing and presentation behavior |
 | `REQ-FMT-053` | untested | — | Warning on unknown unnamespaced members and non-destructive validation |
-| `REQ-FMT-054` | partial | parser preserves member values, names, containing objects, and array positions | Lossless preservation through actual edits and serialization |
-| `REQ-FMT-055` | untested | — | Stop-before-overwrite and authorization from a machine-readable loss report |
-| `REQ-FMT-056` | untested | — | Producer tests distinguish all format, schema, model, revision, container, and app versions |
-| `REQ-FMT-057` | untested | — | Repeated migration yields equivalent output and ordered steps under pinned options |
-| `REQ-FMT-058` | untested | — | Migrator refuses a lossless claim with losses or discarded unknown data |
-| `REQ-FMT-059` | untested | — | Migration tests reject version/schema relabeling as successful conversion |
+| `REQ-FMT-054` | partial | parser preserves member values, names, containing objects, and array positions; unknown-member and array-preservation candidate test (`file-format-migration-review.test.mjs`) | Lossless preservation through actual edits and serialization |
+| `REQ-FMT-055` | partial | new-field collision quarantine test (`file-format-migration-review.test.mjs`) | Stop-before-overwrite and authorization from a machine-readable loss report |
+| `REQ-FMT-056` | partial | model, generator and history-version preservation test (`file-format-migration-review.test.mjs`) | Producer tests distinguish all format, schema, model, revision, container, and app versions |
+| `REQ-FMT-057` | partial | deterministic candidate and record test (`file-format-migration-review.test.mjs`) | Repeated migration yields equivalent output and ordered steps under pinned options |
+| `REQ-FMT-058` | partial | explicit no-lossless-claim test (`file-format-migration-review.test.mjs`) | Migrator refuses a lossless claim with losses or discarded unknown data |
+| `REQ-FMT-059` | partial | target validation and required source-attribution review tests (`file-format-migration-review.test.mjs`) | Migration tests reject version/schema relabeling as successful conversion |
 | `REQ-FMT-060` | untested | — | Container integration identifies exact logical format without inferred package rules |
 | `REQ-FMT-061` | untested | — | Container extraction preserves identities, order, references, history, and extensions |
 | `REQ-FMT-062` | untested | — | Import reports loss/approximation and preserves source provenance and meaning |
