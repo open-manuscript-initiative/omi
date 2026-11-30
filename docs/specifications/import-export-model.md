@@ -344,6 +344,14 @@ The restricted identity mapping prefixes a positive eight-digit hexadecimal Word
 
 Run `python3 scripts/run-exchange-office-roundtrip.py docx odt INPUT.docx NEW_OUTPUT_DIRECTORY` or the reverse route. This is a synthetic fixture adapter, not general DOCX/ODT conversion or native standard validation. Effective formatting, whitespace rendering, ODF language style semantics, package compatibility with office applications, canonical OMI and actual Studio adapters remain unverified. A fixture pass is distinct from the aggregate indeterminate outcome. Regression cases cover both actual routes, multilingual text, identity mapping, byte binding, mutation detection and rejected package/content cases.
 
+### 13.20 Executable restricted EPUB/IDML text fixture round trips
+
+The offline runner `scripts/run-exchange-publication-roundtrip.py` executes EPUB-to-IDML-to-EPUB and IDML-to-EPUB-to-IDML text fixture transformations through a serialized neutral record model. It accepts a deliberately narrow package inventory: one linear XHTML content document and fixed EPUB metadata/navigation, or a synthetic IDML spread and one simple story per text record. Explicit restricted story identifiers correspond to EPUB paragraph identifiers. This is not a general IDML writer or a canonical OMI representation.
+
+The runner independently observes the original, emitted target and returned artifact using the existing native EPUB/IDML observers. Ordered story/paragraph identity and exact Unicode text are checked on all three legs. Language and layout checks remain indeterminate, including when the restricted text fixture passes. SHA-256 binds all four artifacts, including the serialized intermediate. Every package member must match the supported fixture structure; altered metadata, navigation, geometry, extra resources, inline content and unsafe archives are rejected, not silently flattened.
+
+Run `python3 scripts/run-exchange-publication-roundtrip.py epub idml INPUT.epub NEW_OUTPUT_DIRECTORY` or the reverse route. The runner produces deterministic fixture packages and never overwrites an existing input or output directory. Independently authored regression fixtures exercise both actual routes, mutation detection, package inventory, resource limits and CLI behavior. The generated synthetic IDML package is not demonstrated to open in InDesign; EPUBCheck, effective reading order, language, layout, fonts, notes, tables, media, native standard validation and Studio adapters remain unverified. Together with sections 13.18 and 13.19, this provides six experimental directed round-trip routes across six formats, not all pairwise conversions or complete conformance.
+
 ## 14. Security, privacy and integrity considerations
 
 **REQ-IO-031:** Processors MUST bound resource consumption, reject unsafe archive paths and active payload execution, and MUST NOT fetch remote resources or dereference external entities without an explicit allowlist and authorization.
