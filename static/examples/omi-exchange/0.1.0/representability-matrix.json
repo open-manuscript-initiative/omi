@@ -1,0 +1,692 @@
+{
+  "profile": "urn:omi:profile:exchange-representability-matrix:0.1.0",
+  "specVersion": "0.4.0",
+  "status": "unapproved",
+  "scope": "Proposed construct candidates and bounded native observation evidence only. No adapter capability, target impossibility or transformation conformance is asserted.",
+  "features": [
+    {
+      "id": "text",
+      "label": "Plain lexical blocks"
+    },
+    {
+      "id": "hierarchy",
+      "label": "Section and block hierarchy"
+    },
+    {
+      "id": "language",
+      "label": "Declared language"
+    },
+    {
+      "id": "inline-marks",
+      "label": "Inline formatting declarations"
+    },
+    {
+      "id": "notes",
+      "label": "Footnote/endnote content"
+    },
+    {
+      "id": "bibliography",
+      "label": "Bibliographic records"
+    },
+    {
+      "id": "note-calls",
+      "label": "Note references"
+    },
+    {
+      "id": "citation-links",
+      "label": "Bibliographic citations"
+    },
+    {
+      "id": "cross-references",
+      "label": "Local cross references"
+    },
+    {
+      "id": "asset-bytes",
+      "label": "Packaged asset byte digests"
+    },
+    {
+      "id": "table-grid",
+      "label": "Rectangular table topology"
+    },
+    {
+      "id": "style-declarations",
+      "label": "Style declarations and inheritance references"
+    },
+    {
+      "id": "reading-order",
+      "label": "Explicit native reading/story order"
+    },
+    {
+      "id": "page-layout",
+      "label": "Page and frame declarations"
+    },
+    {
+      "id": "effective-rendering",
+      "label": "Effective typography and rendered equivalence"
+    },
+    {
+      "id": "private-review-data",
+      "label": "Private review information"
+    }
+  ],
+  "formats": [
+    {
+      "format": "docx",
+      "import": "unverified",
+      "export": "unverified",
+      "features": [
+        {
+          "feature": "text",
+          "evidence": "projected",
+          "construct": "w:p/w:r/w:t",
+          "limitation": "Restricted body paragraphs; no complete run semantics."
+        },
+        {
+          "feature": "hierarchy",
+          "evidence": "candidate",
+          "construct": "w:pStyle",
+          "limitation": "Heading/outline mapping not established by common projection."
+        },
+        {
+          "feature": "language",
+          "evidence": "observed",
+          "construct": "w:lang",
+          "limitation": "Selected language declarations; common body language remains und."
+        },
+        {
+          "feature": "inline-marks",
+          "evidence": "observed",
+          "construct": "w:rPr",
+          "limitation": "Selected explicit cell-content marks; effective styling not established."
+        },
+        {
+          "feature": "notes",
+          "evidence": "projected",
+          "construct": "w:footnote / w:endnote",
+          "limitation": "Selected note text; native note class retained in provenance."
+        },
+        {
+          "feature": "bibliography",
+          "evidence": "unassessed",
+          "construct": null,
+          "limitation": "DOCX bibliography not assessed."
+        },
+        {
+          "feature": "note-calls",
+          "evidence": "projected",
+          "construct": "w:footnoteReference / w:endnoteReference",
+          "limitation": "Unique projected source and correctly typed target only."
+        },
+        {
+          "feature": "citation-links",
+          "evidence": "unassessed",
+          "construct": null,
+          "limitation": "DOCX citation fields not assessed."
+        },
+        {
+          "feature": "cross-references",
+          "evidence": "candidate",
+          "construct": "w:hyperlink / field",
+          "limitation": "Proposed mapping; cross-reference projection not established."
+        },
+        {
+          "feature": "asset-bytes",
+          "evidence": "projected",
+          "construct": "w:drawing / package relationship",
+          "limitation": "Supported local media only; no ownership link."
+        },
+        {
+          "feature": "table-grid",
+          "evidence": "observed",
+          "construct": "w:tbl / w:gridSpan / w:vMerge",
+          "limitation": "Restricted rectangular grid reconstruction."
+        },
+        {
+          "feature": "style-declarations",
+          "evidence": "observed",
+          "construct": "w:styles / w:basedOn",
+          "limitation": "Selected inheritance declarations, not effective cascade."
+        },
+        {
+          "feature": "reading-order",
+          "evidence": "unassessed",
+          "construct": null,
+          "limitation": "No bounded evidence for this feature in the current review profile."
+        },
+        {
+          "feature": "page-layout",
+          "evidence": "unassessed",
+          "construct": null,
+          "limitation": "No bounded evidence for this feature in the current review profile."
+        },
+        {
+          "feature": "effective-rendering",
+          "evidence": "unassessed",
+          "construct": null,
+          "limitation": "No bounded evidence for this feature in the current review profile."
+        },
+        {
+          "feature": "private-review-data",
+          "evidence": "unassessed",
+          "construct": null,
+          "limitation": "No bounded evidence for this feature in the current review profile."
+        }
+      ]
+    },
+    {
+      "format": "odt",
+      "import": "unverified",
+      "export": "unverified",
+      "features": [
+        {
+          "feature": "text",
+          "evidence": "projected",
+          "construct": "text:p / text:h",
+          "limitation": "Restricted lexical paragraphs and headings."
+        },
+        {
+          "feature": "hierarchy",
+          "evidence": "candidate",
+          "construct": "text:h / text:outline-level",
+          "limitation": "Complete outline hierarchy not reconstructed."
+        },
+        {
+          "feature": "language",
+          "evidence": "projected",
+          "construct": "xml:lang",
+          "limitation": "Explicit language only; effective style language not established."
+        },
+        {
+          "feature": "inline-marks",
+          "evidence": "observed",
+          "construct": "text:span / text:style-name",
+          "limitation": "Selected style references in cell content, not effective formatting."
+        },
+        {
+          "feature": "notes",
+          "evidence": "projected",
+          "construct": "text:note / text:note-body",
+          "limitation": "Selected footnotes and endnotes."
+        },
+        {
+          "feature": "bibliography",
+          "evidence": "unassessed",
+          "construct": null,
+          "limitation": "ODT bibliography not assessed."
+        },
+        {
+          "feature": "note-calls",
+          "evidence": "projected",
+          "construct": "text:note",
+          "limitation": "Explicit note ownership in uniquely identified projected block."
+        },
+        {
+          "feature": "citation-links",
+          "evidence": "unassessed",
+          "construct": null,
+          "limitation": "ODT citation semantics not assessed."
+        },
+        {
+          "feature": "cross-references",
+          "evidence": "candidate",
+          "construct": "text:bookmark-ref",
+          "limitation": "Proposed construct; not projected."
+        },
+        {
+          "feature": "asset-bytes",
+          "evidence": "projected",
+          "construct": "draw:image / Pictures/",
+          "limitation": "Supported package-local media only."
+        },
+        {
+          "feature": "table-grid",
+          "evidence": "observed",
+          "construct": "table:table / table:covered-table-cell",
+          "limitation": "Restricted grid with bounded repetitions and spans."
+        },
+        {
+          "feature": "style-declarations",
+          "evidence": "observed",
+          "construct": "style:style / style:parent-style-name",
+          "limitation": "Selected declarations and inheritance chains."
+        },
+        {
+          "feature": "reading-order",
+          "evidence": "unassessed",
+          "construct": null,
+          "limitation": "No bounded evidence for this feature in the current review profile."
+        },
+        {
+          "feature": "page-layout",
+          "evidence": "unassessed",
+          "construct": null,
+          "limitation": "No bounded evidence for this feature in the current review profile."
+        },
+        {
+          "feature": "effective-rendering",
+          "evidence": "unassessed",
+          "construct": null,
+          "limitation": "No bounded evidence for this feature in the current review profile."
+        },
+        {
+          "feature": "private-review-data",
+          "evidence": "unassessed",
+          "construct": null,
+          "limitation": "No bounded evidence for this feature in the current review profile."
+        }
+      ]
+    },
+    {
+      "format": "jats",
+      "import": "unverified",
+      "export": "unverified",
+      "features": [
+        {
+          "feature": "text",
+          "evidence": "projected",
+          "construct": "p / sec/title",
+          "limitation": "Restricted lexical body text."
+        },
+        {
+          "feature": "hierarchy",
+          "evidence": "projected",
+          "construct": "sec / title",
+          "limitation": "Explicit section-parent relationships only."
+        },
+        {
+          "feature": "language",
+          "evidence": "projected",
+          "construct": "xml:lang",
+          "limitation": "Selected inherited language declarations."
+        },
+        {
+          "feature": "inline-marks",
+          "evidence": "observed",
+          "construct": "bold / italic",
+          "limitation": "Selected explicit cell-content events."
+        },
+        {
+          "feature": "notes",
+          "evidence": "projected",
+          "construct": "fn",
+          "limitation": "Selected note text."
+        },
+        {
+          "feature": "bibliography",
+          "evidence": "projected",
+          "construct": "ref-list / ref",
+          "limitation": "Selected bibliographic lexical values."
+        },
+        {
+          "feature": "note-calls",
+          "evidence": "projected",
+          "construct": "xref ref-type=fn",
+          "limitation": "Unique resolved endpoints."
+        },
+        {
+          "feature": "citation-links",
+          "evidence": "projected",
+          "construct": "xref ref-type=bibr",
+          "limitation": "Multiple explicit targets supported."
+        },
+        {
+          "feature": "cross-references",
+          "evidence": "candidate",
+          "construct": "xref",
+          "limitation": "Other cross-reference types not projected."
+        },
+        {
+          "feature": "asset-bytes",
+          "evidence": "unassessed",
+          "construct": "graphic / xlink:href",
+          "limitation": "External media bytes not assessed."
+        },
+        {
+          "feature": "table-grid",
+          "evidence": "observed",
+          "construct": "table / td / th",
+          "limitation": "Restricted rectangular span reconstruction."
+        },
+        {
+          "feature": "style-declarations",
+          "evidence": "unassessed",
+          "construct": null,
+          "limitation": "No effective style mapping established."
+        },
+        {
+          "feature": "reading-order",
+          "evidence": "unassessed",
+          "construct": null,
+          "limitation": "No bounded evidence for this feature in the current review profile."
+        },
+        {
+          "feature": "page-layout",
+          "evidence": "unassessed",
+          "construct": null,
+          "limitation": "No bounded evidence for this feature in the current review profile."
+        },
+        {
+          "feature": "effective-rendering",
+          "evidence": "unassessed",
+          "construct": null,
+          "limitation": "No bounded evidence for this feature in the current review profile."
+        },
+        {
+          "feature": "private-review-data",
+          "evidence": "unassessed",
+          "construct": null,
+          "limitation": "No bounded evidence for this feature in the current review profile."
+        }
+      ]
+    },
+    {
+      "format": "html",
+      "import": "unverified",
+      "export": "unverified",
+      "features": [
+        {
+          "feature": "text",
+          "evidence": "projected",
+          "construct": "p / h1-h6",
+          "limitation": "Balanced restricted HTML lexical blocks."
+        },
+        {
+          "feature": "hierarchy",
+          "evidence": "projected",
+          "construct": "nested block elements",
+          "limitation": "Explicit block parents only; section hierarchy not projected."
+        },
+        {
+          "feature": "language",
+          "evidence": "projected",
+          "construct": "lang",
+          "limitation": "Explicit/inherited block language."
+        },
+        {
+          "feature": "inline-marks",
+          "evidence": "observed",
+          "construct": "strong / em / span",
+          "limitation": "Selected inline marks; no CSS cascade."
+        },
+        {
+          "feature": "notes",
+          "evidence": "projected",
+          "construct": "role=doc-footnote / doc-endnote",
+          "limitation": "Explicit supported DPUB-ARIA roles."
+        },
+        {
+          "feature": "bibliography",
+          "evidence": "projected",
+          "construct": "role=doc-biblioentry",
+          "limitation": "Explicit supported role."
+        },
+        {
+          "feature": "note-calls",
+          "evidence": "projected",
+          "construct": "role=doc-noteref",
+          "limitation": "Local fragment and typed endpoint only."
+        },
+        {
+          "feature": "citation-links",
+          "evidence": "projected",
+          "construct": "role=doc-biblioref",
+          "limitation": "Local fragment and typed endpoint only."
+        },
+        {
+          "feature": "cross-references",
+          "evidence": "projected",
+          "construct": "a[href]",
+          "limitation": "Local unencoded fragment; no backlinks."
+        },
+        {
+          "feature": "asset-bytes",
+          "evidence": "unassessed",
+          "construct": "img[src]",
+          "limitation": "Alternative text is observed, not image bytes."
+        },
+        {
+          "feature": "table-grid",
+          "evidence": "unassessed",
+          "construct": null,
+          "limitation": "HTML grid reconstruction not established."
+        },
+        {
+          "feature": "style-declarations",
+          "evidence": "unassessed",
+          "construct": null,
+          "limitation": "CSS declaration/cascade semantics not assessed."
+        },
+        {
+          "feature": "reading-order",
+          "evidence": "unassessed",
+          "construct": null,
+          "limitation": "No bounded evidence for this feature in the current review profile."
+        },
+        {
+          "feature": "page-layout",
+          "evidence": "unassessed",
+          "construct": null,
+          "limitation": "No bounded evidence for this feature in the current review profile."
+        },
+        {
+          "feature": "effective-rendering",
+          "evidence": "unassessed",
+          "construct": null,
+          "limitation": "No bounded evidence for this feature in the current review profile."
+        },
+        {
+          "feature": "private-review-data",
+          "evidence": "unassessed",
+          "construct": null,
+          "limitation": "No bounded evidence for this feature in the current review profile."
+        }
+      ]
+    },
+    {
+      "format": "epub",
+      "import": "unverified",
+      "export": "unverified",
+      "features": [
+        {
+          "feature": "text",
+          "evidence": "projected",
+          "construct": "XHTML p / headings",
+          "limitation": "Linear spine lexical blocks; nested blocks may overlap."
+        },
+        {
+          "feature": "hierarchy",
+          "evidence": "observed",
+          "construct": "XHTML section",
+          "limitation": "Section IDs observed; hierarchy not projected."
+        },
+        {
+          "feature": "language",
+          "evidence": "projected",
+          "construct": "xml:lang / lang",
+          "limitation": "Selected XHTML language declarations."
+        },
+        {
+          "feature": "inline-marks",
+          "evidence": "unassessed",
+          "construct": null,
+          "limitation": "Inline style semantics not assessed."
+        },
+        {
+          "feature": "notes",
+          "evidence": "candidate",
+          "construct": "epub:type=footnote",
+          "limitation": "Proposed construct; note ownership not projected."
+        },
+        {
+          "feature": "bibliography",
+          "evidence": "unassessed",
+          "construct": null,
+          "limitation": "Bibliographic mapping not established."
+        },
+        {
+          "feature": "note-calls",
+          "evidence": "candidate",
+          "construct": "epub:type=noteref",
+          "limitation": "Note ownership not projected."
+        },
+        {
+          "feature": "citation-links",
+          "evidence": "unassessed",
+          "construct": null,
+          "limitation": "Citation ownership not projected."
+        },
+        {
+          "feature": "cross-references",
+          "evidence": "observed",
+          "construct": "XHTML a[href]",
+          "limitation": "Local package targets observed; not common links."
+        },
+        {
+          "feature": "asset-bytes",
+          "evidence": "projected",
+          "construct": "OPF manifest",
+          "limitation": "Selected local media bytes; no owner association."
+        },
+        {
+          "feature": "table-grid",
+          "evidence": "unassessed",
+          "construct": null,
+          "limitation": "No bounded evidence for this feature in the current review profile."
+        },
+        {
+          "feature": "style-declarations",
+          "evidence": "unassessed",
+          "construct": null,
+          "limitation": "No bounded evidence for this feature in the current review profile."
+        },
+        {
+          "feature": "reading-order",
+          "evidence": "observed",
+          "construct": "OPF spine / nav",
+          "limitation": "Linear spine occurrences and selected nested navigation."
+        },
+        {
+          "feature": "page-layout",
+          "evidence": "unassessed",
+          "construct": null,
+          "limitation": "No bounded evidence for this feature in the current review profile."
+        },
+        {
+          "feature": "effective-rendering",
+          "evidence": "unassessed",
+          "construct": null,
+          "limitation": "No bounded evidence for this feature in the current review profile."
+        },
+        {
+          "feature": "private-review-data",
+          "evidence": "unassessed",
+          "construct": null,
+          "limitation": "No bounded evidence for this feature in the current review profile."
+        }
+      ]
+    },
+    {
+      "format": "idml",
+      "import": "unverified",
+      "export": "unverified",
+      "features": [
+        {
+          "feature": "text",
+          "evidence": "projected",
+          "construct": "ParagraphStyleRange / CharacterStyleRange",
+          "limitation": "Restricted story lexical text and breaks."
+        },
+        {
+          "feature": "hierarchy",
+          "evidence": "candidate",
+          "construct": "ParagraphStyleRange / named styles",
+          "limitation": "Document semantic hierarchy not established."
+        },
+        {
+          "feature": "language",
+          "evidence": "candidate",
+          "construct": "AppliedLanguage",
+          "limitation": "Effective language not projected."
+        },
+        {
+          "feature": "inline-marks",
+          "evidence": "observed",
+          "construct": "CharacterStyleRange",
+          "limitation": "Selected direct declarations; not effective style."
+        },
+        {
+          "feature": "notes",
+          "evidence": "candidate",
+          "construct": "Footnote",
+          "limitation": "Complex note content not assessed."
+        },
+        {
+          "feature": "bibliography",
+          "evidence": "unassessed",
+          "construct": null,
+          "limitation": "Bibliographic mapping not established."
+        },
+        {
+          "feature": "note-calls",
+          "evidence": "unassessed",
+          "construct": null,
+          "limitation": "Note anchors not assessed."
+        },
+        {
+          "feature": "citation-links",
+          "evidence": "unassessed",
+          "construct": null,
+          "limitation": "Citation semantics not assessed."
+        },
+        {
+          "feature": "cross-references",
+          "evidence": "candidate",
+          "construct": "Hyperlink / CrossReferenceSource",
+          "limitation": "Proposed mapping; no observed common link."
+        },
+        {
+          "feature": "asset-bytes",
+          "evidence": "unassessed",
+          "construct": "Link / Image",
+          "limitation": "Link presence observed; media bytes not assessed."
+        },
+        {
+          "feature": "table-grid",
+          "evidence": "unassessed",
+          "construct": null,
+          "limitation": "No bounded evidence for this feature in the current review profile."
+        },
+        {
+          "feature": "style-declarations",
+          "evidence": "observed",
+          "construct": "ParagraphStyle / CharacterStyle / ObjectStyle",
+          "limitation": "Selected base-style references and declarations."
+        },
+        {
+          "feature": "reading-order",
+          "evidence": "observed",
+          "construct": "StoryList / frame thread",
+          "limitation": "Declared story order and frame links; not physical reading order."
+        },
+        {
+          "feature": "page-layout",
+          "evidence": "observed",
+          "construct": "Spread / Page / TextFrame",
+          "limitation": "Declared bounds, transforms and grouping, not rendered geometry."
+        },
+        {
+          "feature": "effective-rendering",
+          "evidence": "unassessed",
+          "construct": null,
+          "limitation": "No bounded evidence for this feature in the current review profile."
+        },
+        {
+          "feature": "private-review-data",
+          "evidence": "unassessed",
+          "construct": null,
+          "limitation": "No bounded evidence for this feature in the current review profile."
+        }
+      ]
+    }
+  ]
+}
