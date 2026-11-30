@@ -820,7 +820,7 @@ The [conformance profile](./file-format-conformance.md) defines the runner's par
 - [RFC 3986 — Uniform Resource Identifier (URI): Generic Syntax](https://www.rfc-editor.org/rfc/rfc3986)
 - [JSON Schema Core, Draft 2020-12](https://json-schema.org/draft/2020-12/json-schema-core)
 - [JSON Schema Validation, Draft 2020-12](https://json-schema.org/draft/2020-12/json-schema-validation)
-- [OMI Specification Registry](../governance/specification-registry.md)
+- [OMI Specification Registry](https://openmanuscript.org/docs/governance/specification-registry/)
 - [OMI Versioning Policy](../governance/versioning-policy.md)
 - [OMI-SPEC-160 — Versioning and Change Model](https://openmanuscript.org/docs/specifications/versioning-change-model/)
 - [OMI-SPEC-180 — Validation Model (Draft)](https://openmanuscript.org/docs/specifications/validation-model/)
