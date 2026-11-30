@@ -70,7 +70,7 @@ class Page(HTMLParser):
         self.feed(source)
         self.close()
 
-    def offset(self):
+    def source_position(self):
         line, col = self.getpos()
         return self.offsets[line - 1] + col
 
@@ -84,7 +84,7 @@ class Page(HTMLParser):
                 name = (a.get("name") or "").lower()
                 if name in ("keywords", "description"):
                     if a.get(MARKER) == "1":
-                        self.generated.append((self.offset(), self.offset() + len(self.get_starttag_text())))
+                        self.generated.append((self.source_position(), self.source_position() + len(self.get_starttag_text())))
                     else:
                         self.meta.add(name)
                 if name in ("robots", "googlebot") and set(re.split(r"[\s,]+", (a.get("content") or "").lower())) & {"noindex", "none"}:
@@ -106,7 +106,7 @@ class Page(HTMLParser):
 
     def handle_endtag(self, tag):
         if tag == "head" and self.head_end is None:
-            self.head_end = self.offset()
+            self.head_end = self.source_position()
         for i in range(len(self.stack)-1,-1,-1):
             if self.stack[i][0] == tag:
                 _, excluded, chunks = self.stack[i]
