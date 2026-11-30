@@ -178,4 +178,4 @@ OMI-SPEC-320@0.3.0 retains its existing wire schema and approved fixture corpus.
 
 A bounded SPEC-180/SPEC-340 bridge checks target bytes, validation report digests, independently supplied manifest, raw subject freshness and reported validation outcomes. Validator execution and semantic conformance remain unverified.
 
-An executable restricted JATS/HTML reference round-trip runner compares ordered paragraph identity, kind, text and language on all three native artifacts. Canonical OMI, standard validation and Studio adapters remain unverified.
+An executable restricted JATS/HTML reference round-trip runner compares ordered paragraph identity, kind, text and language on all three native artifacts. Canonical OMI, standard validation and Studio adapters remain unverified. A separate restricted DOCX/ODT runner executes actual package round trips with reversible paragraph identity mapping and independently observed text, kind, order and declared language. Effective language, standard validation and office application interoperability remain unverified.
