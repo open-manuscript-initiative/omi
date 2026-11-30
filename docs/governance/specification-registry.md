@@ -13,11 +13,11 @@ description: Authoritative registry of Open Manuscript Initiative specification 
 |---|---|
 | Document type | Governance registry |
 | Status | Draft |
-| Version | 0.6.0 |
+| Version | 0.7.0 |
 | Normative language | English |
 | Registry namespace | `OMI-SPEC` |
 | Applies to | Normative OMI specifications and reserved specification identifiers |
-| Last updated | 2026-11-30 (Draft version reconciliation) |
+| Last updated | 2026-11-30 (SPEC-340 Draft 0.5.0) |
 
 ## 1. Purpose
 
@@ -159,7 +159,7 @@ Development ended before the specification became Stable. The identifier remains
 | `OMI-SPEC-310` | Platform API | Active | Draft | 0.2.0 | `docs/specifications/api.md` |
 | `OMI-SPEC-320` | File Format | Active | Draft | 0.3.0 | `docs/specifications/file-format.md` |
 | `OMI-SPEC-330` | Container Architecture | Active | Draft | 0.2.0 | `docs/specifications/container-architecture.md` |
-| `OMI-SPEC-340` | Import and Export Model | Active | Draft | 0.4.0 | `docs/specifications/import-export-model.md` |
+| `OMI-SPEC-340` | Import and Export Model | Active | Draft | 0.5.0 | `docs/specifications/import-export-model.md` |
 | `OMI-SPEC-350` | Capability and Conformance Model | Active | Draft | 0.1.0 | `docs/specifications/capability-conformance-model.md` |
 | `OMI-SPEC-360` | Research Project Model | Active | Draft | 0.1.0 | `docs/specifications/research-project-model.md` |
 
@@ -572,6 +572,7 @@ The adoption does not by itself change the lifecycle status of any specification
 
 | Version | Date | Summary |
 |---|---|---|
+| 0.7.0 | 2026-11-30 | Records OMI-SPEC-340 Draft 0.5.0 after merged reference exchange evidence (PRs #233–#271). No lifecycle promotion or schema/profile identifier changes. |
 | 0.6.0 | 2026-11-30 | Reconciled current Draft versions and localized registry tables; OMI-SPEC-340 advances to 0.4.0 after merged native review tooling. No lifecycle promotion. |
 | 0.5.0 | 2026-10-31 | Published template-complete core Draft revisions and bounded review evidence; corrected source-model version and dependency entry. No lifecycle promotion. |
 | 0.4.3 | 2026-10-31 | Activated `OMI-SPEC-340` Import and Export Model and `OMI-SPEC-350` Capability and Conformance Model as Draft 0.1.0; canonical mapping/report schemas, suites and independent evidence remain open. |

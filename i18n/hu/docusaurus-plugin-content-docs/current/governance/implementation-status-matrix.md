@@ -35,11 +35,13 @@ Az alábbi 25 aktív tervezet a kanonikus regiszter aktuális verzióit mutatja,
 | `OMI-SPEC-310` | Platform API | 0.2.0 |
 | `OMI-SPEC-320` | Fájlformátum | 0.3.0 |
 | `OMI-SPEC-330` | Konténerarchitektúra | 0.2.0 |
-| `OMI-SPEC-340` | Import- és exportmodell | 0.4.0 |
+| `OMI-SPEC-340` | Import- és exportmodell | 0.5.0 |
 | `OMI-SPEC-350` | Képesség- és megfelelőségi modell | 0.1.0 |
 | `OMI-SPEC-360` | Kutatási projektmodell | 0.1.0 |
 
 {/* current-draft-versions:end */}
+
+**OMI-SPEC-340 Draft 0.5.0:** a 13.39. szakaszig beépített referencia-konverziós vizsgálatok (#233–#271), több bekezdéses és formázott jegyzetek, vegyes jegyzettípusok, tízes jegyzetkorpusz és strukturált JATS–HTML bibliográfia. A végső fejlesztési ágon 291 natív teszt sikeres; ez nem teljes szabványvalidáció vagy Studio-megfelelőség.
 
 A 0.16.0-s bizonyítékleltár 2026. november 11-i kiegészítése megtartja a 24 modell 2026. október 31-i forrásleltárát. Minden modell Draft marad. A Stúdió 0.3.0-s fájlformátumot használ. A négy alapmodell vizsgált 66 követelményéből 66 részlegesen alátámasztott, 0 teszteletlen és 0 teljesen bizonyított. Az utolsó 11 követelményhez 22 új Stúdió-próba készült. Ez nem teljes megfelelőség vagy termékkészültségi százalék.
 
