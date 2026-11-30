@@ -1,8 +1,10 @@
 import hashlib
+import io
+import zipfile
 import importlib.util
 import unittest
 from pathlib import Path
-from exchange_native_body_test import docx, odt, compare
+from exchange_native_body_test import docx, odt, compare, archive, m as native_body
 from exchange_native_references_test import word_notes, jats_refs
 from exchange_native_tables_media_test import word_media, odt_media, jats_media
 from exchange_native_html_test import html
@@ -49,12 +51,17 @@ class ItemProjectionTest(unittest.TestCase):
 
     def test_unprojected_or_ambiguous_native_paragraph_not_linked(self):
         body='<w:p w14:paraId="A"><w:r><w:t>Main</w:t></w:r></w:p><w:tbl><w:tr><w:tc><w:p w14:paraId="A"><w:r><w:footnoteReference w:id="1"/></w:r></w:p></w:tc></w:tr></w:tbl>'
-        # A nested source has the same ID as a projected block. Even if
-        # the target is missing, the ambiguity must not result in a link.
-        a=m.project(docx(body=body),"docx")
+        # Keep a valid note target, but duplicate its source ID in an
+        # unprojected nested paragraph. No link may be guessed.
+        with zipfile.ZipFile(io.BytesIO(word_notes())) as original:
+            entries=[(name,original.read(name)) for name in original.namelist() if name!="word/document.xml"]
+        document='<w:document xmlns:w="'+native_body.W[1:-1]+'" xmlns:w14="'+native_body.W14[1:-1]+'"><w:body>'+body+'</w:body></w:document>'
+        data=archive(entries+[("word/document.xml",document)])
+        a=m.project(data,"docx")
+        self.assertEqual(len(a["snapshot"]["items"]),2)
         self.assertEqual(a["snapshot"]["links"],[])
         self.assertIn("UNPROJECTED_LINK_ENDPOINT",a["diagnostics"])
-        self.assertEqual(m.native_source_counts(docx(body=body),"docx")["A"],2)
+        self.assertEqual(m.native_source_counts(data,"docx")["A"],2)
 
     def test_digest_backed_asset_projection(self):
         for fmt,data in [("docx",word_media()),("odt",odt_media()),("epub",epub())]:
