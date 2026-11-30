@@ -24,6 +24,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v5
+        with:
+          fetch-depth: 0 # Preserve source history for route lastmod metadata.
 
       - name: Set up Node.js
         uses: actions/setup-node@v5
@@ -36,6 +38,9 @@ jobs:
 
       - name: Build all locales
         run: npm run build
+
+      - name: Verify all public sitemap URLs and locale index
+        run: node scripts/build-sitemap-index.mjs --verify
 
       - name: Verify canonical evidence downloads in rendered locales
         run: node scripts/validate-evidence-downloads.mjs
@@ -152,6 +157,10 @@ jobs:
           test -s verified-site/index.html
           test -s verified-site/hu/index.html
           test -s verified-site/de/index.html
+          test -s verified-site/sitemap.xml
+          test -s verified-site/sitemap-en.xml
+          test -s verified-site/hu/sitemap.xml
+          test -s verified-site/de/sitemap.xml
           bash -n scripts/deploy-website-artifact.sh
 
       - name: Deploy site with SSH identity and pinned host key
