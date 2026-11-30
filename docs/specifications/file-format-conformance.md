@@ -115,3 +115,7 @@ requirement. The remaining gates include:
 Do not describe this Draft profile as fully conformant until these gates have
 evidence and the specification maturity status advances under the published
 governance process.
+
+## Additional compatibility review (2026-11-29)
+
+`tests/file-format-migration-review.test.mjs` adds separately scoped reference evidence for exact local version dispatch, unsupported-format quarantine, BOM recovery, non-destructive migration candidates, original token preservation, exact-byte digests and source-attribution references (including graphical text objects). The approved 0.3.0-draft.1 fixture corpus and both wire schemas are unchanged. This is not a full migrator or an approval of a new file-format version.
