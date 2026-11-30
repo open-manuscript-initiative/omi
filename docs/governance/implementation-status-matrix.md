@@ -189,3 +189,5 @@ A separate restricted JATS/HTML note runner checks both actual round-trip routes
 A restricted EPUB/IDML footnote fixture runner compares ordered record identity, lexical content, note text and Unicode anchor offsets in both directions. IDs are positional; native numbering, endnote mapping, language, layout and application interoperability remain unverified. Endnotes are explicitly rejected.
 
 A bounded IDML endnote observer checks reciprocal Endnote/EndnoteRange links, endnote story roles and frame threads, and selected lexical digests with separate ACE marker observations. Synthetic structural fixtures do not establish native endnote generation or EPUB/IDML endnote conversion; the latter remains explicitly rejected.
+
+A separate restricted EPUB/IDML endnote fixture runner exercises both directed synthetic routes, checking lexical anchors, explicit EPUB note targets, reciprocal IDML relationships and selected text digests. Native application-generated fixtures, numbering, layout, mixed notes and Studio conformance remain unverified. File-format CI path filters now include native exchange tests and scripts.
