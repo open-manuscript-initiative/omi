@@ -7,7 +7,7 @@ import unicodedata
 from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import unquote, urlsplit
+from urllib.parse import unquote
 
 MAX_HTML = 16 * 1024 * 1024
 MAX_TEXT = 200000
@@ -208,7 +208,11 @@ def process(root, origin, base, routes):
     done=set()
     counts=Counter()
     for route in routes:
-        if not isinstance(route,str) or not route.startswith(base) or any(c in route for c in ("?","#","*")):
+        if not isinstance(route,str) or any(c in route for c in ("?","#","*")):
+            continue
+        if route == base.rstrip("/"):
+            route = base
+        if not route.startswith(base):
             continue
         rel=unquote(route[len(base):],errors="strict").strip("/")
         if any(x in (".","..") for x in rel.split("/")) or "\\" in rel or "\x00" in rel:
@@ -221,6 +225,7 @@ def process(root, origin, base, routes):
         if file in done or not file.is_file():
             continue
         done.add(file)
+        counts["rendered"]+=1
         if file.stat().st_size>MAX_HTML:
             counts["oversized"]+=1
             continue
@@ -232,6 +237,8 @@ def process(root, origin, base, routes):
         if original!=updated:
             file.write_text(updated,encoding="utf-8")
         counts.update(fields)
+    if not counts["rendered"]:
+        raise ValueError("No rendered routes found for metadata generation")
     return dict(counts)
 
 
