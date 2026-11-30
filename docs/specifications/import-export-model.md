@@ -358,6 +358,14 @@ The offline runner `scripts/run-exchange-roundtrip-suite.py` executes the six di
 
 Run `python3 scripts/run-exchange-roundtrip-suite.py` for JSON output and a process exit code, or add a new output directory argument to retain the source, intermediate, target, returned artifacts and per-case reports. Existing directories are not overwritten. The optional artifacts contain synthetic public fixture data, not production manuscripts. Six successful fixture cases do not establish native-standard conformance, canonical OMI conversion or Studio adapter validation; aggregate coverage remains incomplete and the conformance outcome indeterminate. EPUB/IDML language and layout checks remain indeterminate on each leg.
 
+### 13.22 Restricted office footnote/endnote round trips
+
+The offline runner `scripts/run-exchange-office-note-roundtrip.py` executes DOCX-to-ODT-to-DOCX and ODT-to-DOCX-to-ODT conversions of restricted synthetic paragraphs with footnotes and endnotes. Its neutral fixture records note class, positive native number, owner paragraph, Unicode code-point offset in the plain paragraph text, and one plain note paragraph. Note identities are scoped by class, so footnote 1 and endnote 1 remain distinct. The ODT identity has an explicit class prefix; the DOCX identity uses the separate native note parts. The reversible paragraph identity mapping from section 13.19 is retained.
+
+The existing native reference observer independently reads note records and calls; a separate lexical anchor walk excludes note body and citation text from the containing paragraph and checks offsets and call order. Six selected invariants compare paragraph identity/order, paragraph text, declared paragraph language, note identity/type, note text and anchor/order across the source, target and returned files. All four artifact byte digests are recorded. The runner rejects unsupported formatting, extra package members, orphan notes, duplicate calls, external relationships, custom citation labels and other structures outside the fixture rather than silently discarding them.
+
+Run `python3 scripts/run-exchange-office-note-roundtrip.py docx odt INPUT.docx NEW_OUTPUT_DIRECTORY` or the reverse route. The runner is separate from the six-case plain-text corpus in section 13.21 and its regression tests enter the same native exchange test discovery. A restricted fixture pass does not certify canonical OMI, Word/LibreOffice interoperability, native standard validity, automatic numbering or placement, effective note language, multi-paragraph/formatted notes or actual Studio conversion. Aggregate conformance remains incomplete and indeterminate.
+
 ## 14. Security, privacy and integrity considerations
 
 **REQ-IO-031:** Processors MUST bound resource consumption, reject unsafe archive paths and active payload execution, and MUST NOT fetch remote resources or dereference external entities without an explicit allowlist and authorization.
