@@ -102,6 +102,9 @@ def name_value(entry,role):
     return " and ".join(out)
 
 class Parser:
+    types=TYPES
+    allowed=ALLOWED
+
     def __init__(self,data):
         if not isinstance(data,bytes) or len(data)>MAX_INPUT:
             fail("RESOURCE_LIMIT")
@@ -164,7 +167,7 @@ class Parser:
         while self.peek():
             self.take("@")
             typ=self.token(TOKEN).lower()
-            if typ not in TYPES:
+            if typ not in self.types:
                 fail("UNSUPPORTED_BIBTEX_ENTRY_TYPE")
             self.take("{")
             ident=self.token(KEY)
@@ -175,7 +178,7 @@ class Parser:
             fields={}
             while self.peek()!="}":
                 field=self.token(TOKEN).lower()
-                if field not in ALLOWED or field in fields:
+                if field not in self.allowed or field in fields:
                     fail("UNKNOWN_OR_DUPLICATE_BIBTEX_FIELD")
                 self.take("=")
                 fields[field]=self.value(field)
