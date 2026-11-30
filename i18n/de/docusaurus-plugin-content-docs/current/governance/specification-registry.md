@@ -123,6 +123,8 @@ Die Entwicklung wurde beendet, bevor die Spezifikation den Status „Stable“ e
 
 ## 6. Register für kanonische Spezifikationen
 
+Aktuelle Daten aus dem kanonischen Register zum 30.11.2026 (0.6.0). Der übrige übersetzte Text kann eine ältere Revision wiedergeben; maßgeblich ist die englische Fassung. [English registry](https://openmanuscript.org/docs/governance/specification-registry/).
+
 ### 6.1 Grundlagen und zentrale semantische Modelle
 
 | Kennung | Offizieller Titel | Zuweisung | Lebenszyklus | Version | Kanonischer Pfad |
@@ -135,20 +137,21 @@ Die Entwicklung wurde beendet, bevor die Spezifikation den Status „Stable“ e
 | `OMI-SPEC-140` | Metadatenmodell | Aktiv | Entwurf | 0.2.0 | `docs/specifications/metadata-model.md` |
 | `OMI-SPEC-150` | Identitäts- und Mitwirkermodell | Aktiv | Entwurf | 0.2.0 | `docs/specifications/identity-contributor-model.md` |
 | `OMI-SPEC-160` | Versionsverwaltung und Änderungsmodell | Aktiv | Entwurf | 0.2.0 | `docs/specifications/versioning-change-model.md` |
-| `OMI-SPEC-170` | Übersetzungsmodell | Reserviert | — | — | `docs/specifications/translation-model.md` |
-| `OMI-SPEC-180` | Validierungsmodell | Reserviert | — | — | `docs/specifications/validation-model.md` |
-| `OMI-SPEC-190` | Modell für Zusammenarbeit und Berechtigungen | Reserviert | — | — | `docs/specifications/collaboration-permission-model.md` |
+| `OMI-SPEC-170` | Übersetzungsmodell | Aktiv | Entwurf | 0.2.0 | `docs/specifications/translation-model.md` |
+| `OMI-SPEC-180` | Validierungsmodell | Aktiv | Entwurf | 0.2.0 | `docs/specifications/validation-model.md` |
+| `OMI-SPEC-190` | Modell für Zusammenarbeit und Berechtigungen | Aktiv | Entwurf | 0.2.0 | `docs/specifications/collaboration-permission-model.md` |
 
 ### 6.2 Wissenschaftlicher Arbeitsablauf, Literaturangaben und Veröffentlichung
 
 | Kennung | Offizieller Titel | Zuweisung | Lebenszyklus | Version | Kanonischer Pfad |
 |---|---|---|---|---|---|
-| `OMI-SPEC-200` | Testversion | Aktiv | Entwurf | 0.2.0 | `docs/specifications/review-model.md` |
+| `OMI-SPEC-200` | Begutachtungsmodell | Aktiv | Entwurf | 0.2.0 | `docs/specifications/review-model.md` |
 | `OMI-SPEC-210` | Zitiermodell | Aktiv | Entwurf | 0.3.0 | `docs/specifications/citation-model.md` |
 | `OMI-SPEC-220` | Modell für bibliografische Datensätze | Aktiv | Entwurf | 0.2.0 | `docs/specifications/bibliographic-record-model.md` |
 | `OMI-SPEC-221` | Architektur für Referenzbibliothek und Registrierungsstelle | Aktiv | Entwurf | 0.2.0 | `docs/specifications/reference-library-registry.md` |
+| `OMI-SPEC-225` | Quellen- und Ableitungsmodell | Aktiv | Entwurf | 0.3.0 | `docs/specifications/source-attribution-model.md` |
 | `OMI-SPEC-230` | Veröffentlichungsmodell | Aktiv | Entwurf | 0.2.0 | `docs/specifications/publishing-model.md` |
-| `OMI-SPEC-240` | Modell für Darstellung und Veröffentlichung | Reserviert | — | — | `docs/specifications/rendering-publication-profile-model.md` |
+| `OMI-SPEC-240` | Modell für Darstellung und Veröffentlichung | Aktiv | Entwurf | 0.2.0 | `docs/specifications/rendering-publication-profile-model.md` |
 
 ### 6.3 Plattform, Austausch und Konformität
 
@@ -156,10 +159,11 @@ Die Entwicklung wurde beendet, bevor die Spezifikation den Status „Stable“ e
 |---|---|---|---|---|---|
 | `OMI-SPEC-300` | Plugin-Architektur | Aktiv | Entwurf | 0.2.0 | `docs/specifications/plugin-architecture.md` |
 | `OMI-SPEC-310` | Plattform API | Aktiv | Entwurf | 0.2.0 | `docs/specifications/api.md` |
-| `OMI-SPEC-320` | Dateiformat | Aktiv | Entwurf | 0.2.0 | `docs/specifications/file-format.md` |
-| `OMI-SPEC-330` | Container-Architektur | Aktiv | Entwurf | 0.1.0 | `docs/specifications/container-architecture.md` |
-| `OMI-SPEC-340` | Import- und Exportmodell | Aktiv | Entwurf | 0.1.0 | `docs/specifications/import-export-model.md` |
+| `OMI-SPEC-320` | Dateiformat | Aktiv | Entwurf | 0.3.0 | `docs/specifications/file-format.md` |
+| `OMI-SPEC-330` | Container-Architektur | Aktiv | Entwurf | 0.2.0 | `docs/specifications/container-architecture.md` |
+| `OMI-SPEC-340` | Import- und Exportmodell | Aktiv | Entwurf | 0.4.0 | `docs/specifications/import-export-model.md` |
 | `OMI-SPEC-350` | Funktions- und Konformitätsmodell | Aktiv | Entwurf | 0.1.0 | `docs/specifications/capability-conformance-model.md` |
+| `OMI-SPEC-360` | Forschungsprojektmodell | Aktiv | Entwurf | 0.1.0 | `docs/specifications/research-project-model.md` |
 
 ## 7. Abhängigkeitsregister
 
