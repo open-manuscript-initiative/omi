@@ -51,4 +51,6 @@ Eine separate Hierarchiebeobachtung erfasst verschachtelte Tabellen mit ihrer El
 
 Eine begrenzte Stilkettenbeobachtung erfasst ausgewählte DOCX-/ODT-Vererbungsketten, direkte Eigenschaften und ihre Herkunft sowie geerbte JATS-Sprach- und Richtungsangaben. Word-Toggle-Eigenschaften, vollständige Stilkaskade, Schriftwahl und visuelle RTL-Darstellung bleiben ungeprüft.
 
+Eine begrenzte HTML-Beobachtung erfasst lexikalische Textblöcke, Inline-Auszeichnungen, Sprach- und Richtungsangaben, explizite Noten- und Bibliografierollen, lokale Fragmentverweise und Bildalternativtexte aus explizit ausgeglichenen UTF-8-Dokumenten. Externe Ressourcen werden nicht abgerufen. HTML5-Fehlerkorrektur, CSS-Darstellung und vollständige semantische Konformität bleiben ungeprüft.
+
 Ein normatives JSON-Schema für Mapping-Profile und Berichte, geprüfte formatbezogene Zuordnungen (z. B. DOCX, ODT, JATS, HTML, EPUB und IDML), Test-Fixtures und unabhängige Interoperabilitätsnachweise stehen noch aus. Der tatsächliche Implementierungsstand ist in der [OMI-Statusmatrix](https://openmanuscript.org/docs/governance/implementation-status-matrix/) getrennt dokumentiert.

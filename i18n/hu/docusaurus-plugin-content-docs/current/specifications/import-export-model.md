@@ -53,6 +53,8 @@ A külön hierarchiamegfigyelő a beágyazott táblázatok szülőcelláját és
 
 A korlátozott stíluslánc-megfigyelő a DOCX és ODT kijelölt öröklési láncait, közvetlen tulajdonságait és azok eredetét rögzíti. A JATS nyelvi és írásirány-deklarációk öröklését is vizsgálja. A Word kapcsolójellegű stílustulajdonságai, a teljes stíluskaszkád, a betűhelyettesítés és a tényleges RTL-megjelenítés továbbra sem igazolt.
 
+A korlátozott HTML-megfigyelő a szabályosan lezárt, explicit törzsszel rendelkező UTF-8 dokumentumokból szövegblokkokat, nyelvi és írásirány-jelöléseket, szövegközi formázást, explicit jegyzet- és bibliográfiai szerepeket, belső hivatkozásokat és képek alternatív szövegét rögzíti. Nem tölti le a külső erőforrásokat; a böngésző HTML5-hibajavítása, CSS-megjelenítés és teljes szemantikai megfelelőség nem igazolt.
+
 A tervezet még nem rendelkezik elfogadott leképezésiprofil-sémával, gépi jelentéssémával, teljes DOCX/JATS/ODT/HTML/EPUB/IDML megfeleltetési táblákkal vagy végleges körbejárási tesztkészlettel. Ezek kidolgozása és független ellenőrzése a következő szabványosítási szakasz feladata.
 
 A tényleges alkalmazási lefedettséget a [megvalósítási mátrix](https://openmanuscript.org/docs/governance/implementation-status-matrix/) külön követi.
