@@ -382,6 +382,14 @@ The fixture identity is derived from the owner story identity and local footnote
 
 Run `python3 scripts/run-exchange-publication-footnote-roundtrip.py epub idml INPUT.epub NEW_OUTPUT_DIRECTORY` or the reverse route. Each leg distinguishes four selected fixture checks from indeterminate language, layout, native numbering and endnote checks. Native standard validation, actual Studio adapters, canonical OMI and complete conversion conformance remain unverified. These tests are separate from the six-case plain-text corpus.
 
+### 13.25 Bounded IDML endnote relationship observation
+
+The offline tool `scripts/observe-exchange-idml-endnotes.py` observes the native relationships described by the [generated story schema](https://github.com/metanorma/idml/blob/main/reference-docs/schemas/package/Stories/Story.rnc), [spread schema](https://github.com/metanorma/idml/blob/main/reference-docs/schemas/package/Spreads/Spread.rnc) and [reported native endnote story example](https://gitlab.com/mihnita/Okapi/-/issues/856). An `Endnote` source may reference an `EndnoteRange` through `EndnoteTextRange`; the range references its source through `SourceEndnote`. The observer identifies separate `IsEndnoteStory` stories and `EndnoteTextFrame` parent-story and thread declarations. It reports reciprocal links, orphan/unresolved ranges, wrong story roles, and inconsistent or cyclic frame threads.
+
+Selected lexical content in a range is represented by a SHA-256 digest and code-point length, not raw text. Processing instructions are retained during parsing; observed numeric ACE instructions are reported separately without interpreting their numbering semantics. Unknown lexical events invalidate the selected lexical digest. This is a partial structural observation, not an assertion that the entire story, anchors, typography, numbering, or IDML package is valid. The fixtures are synthetic structural examples, not application-generated conformance fixtures.
+
+Run `python3 scripts/observe-exchange-idml-endnotes.py INPUT.idml` to obtain a bounded JSON report. Native endnote generation, EPUB/IDML endnote conversion, independent InDesign validation and actual Studio adapter conformance remain unverified. Section 13.24 continues to reject endnotes explicitly.
+
 ## 14. Security, privacy and integrity considerations
 
 **REQ-IO-031:** Processors MUST bound resource consumption, reject unsafe archive paths and active payload execution, and MUST NOT fetch remote resources or dereference external entities without an explicit allowlist and authorization.
