@@ -1,0 +1,36 @@
+name: CSL reference rendering
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/csl-reference-rendering.yml'
+      - 'scripts/csl-reference/**'
+      - 'scripts/*exchange*.py'
+      - 'tests/exchange_native_*_test.py'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/csl-reference-rendering.yml'
+      - 'scripts/csl-reference/**'
+      - 'scripts/*exchange*.py'
+      - 'tests/exchange_native_*_test.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  csl-reference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: scripts/csl-reference/package-lock.json
+      - name: Install isolated locked CSL processor
+        run: npm ci --ignore-scripts --prefix scripts/csl-reference
+      - name: Render and verify CSL reference fixtures
+        run: npm test --prefix scripts/csl-reference
