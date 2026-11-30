@@ -97,4 +97,6 @@ Ein separater eingeschränkter DOCX-/ODT-Notizrunner prüft direkte Zeichenforma
 
 Ein separater eingeschränkter JATS-/HTML-Notizrunner prüft beide Richtungen mit direkten verschachtelten Zeichenmarkierungen, 24 zulässigen Kombinationen, geordneten Absätzen und Unicode-Codepunktbereichen. Alternative Verschachtelung, CSS und nicht unterstützte Attribute liegen außerhalb des Profils. Effektive Darstellung, Barrierefreiheit, native Validierung und Studio-Konformität bleiben ungeprüft.
 
+Ein separater eingeschränkter EPUB-/IDML-Notizrunner prüft direkte Zeichenmarkierungen in beiden Richtungen für reine Fußnoten- und Endnotenfixtures. Explizite XHTML-Elemente und synthetische FontStyle-, Underline- und Position-Deklarationen werden mit Absatzgrenzen, Unicode-Codepunktbereichen und Endnotenbeziehungen verglichen. 96 Kombinationsfälle sind vorgesehen. Effektive Schriftauflösung, Darstellung, gemischte Notizen, native Validierung und Studio-Konformität bleiben ungeprüft.
+
 Ein normatives JSON-Schema für Mapping-Profile und Berichte, geprüfte formatbezogene Zuordnungen (z. B. DOCX, ODT, JATS, HTML, EPUB und IDML), Test-Fixtures und unabhängige Interoperabilitätsnachweise stehen noch aus. Der tatsächliche Implementierungsstand ist in der [OMI-Statusmatrix](https://openmanuscript.org/docs/governance/implementation-status-matrix/) getrennt dokumentiert.
