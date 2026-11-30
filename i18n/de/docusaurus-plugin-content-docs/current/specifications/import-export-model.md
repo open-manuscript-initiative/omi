@@ -91,4 +91,6 @@ Ein separater eingeschränkter DOCX-/ODT-Notizrunner prüft beide synthetischen 
 
 Ein separater eingeschränkter JATS-/HTML-Notizrunner prüft beide synthetischen Rundläufe mit geordneten Notizabsätzen einschließlich leerer Absätze. Explizite Absatzgrenzen werden unabhängig von den unterschiedlichen lexikalischen Projektionen geprüft; Absatzverlust kann auch bei unverändertem HTML-Text erkannt werden. Das Einzelabsatzprofil bleibt unverändert. Formatierung, Nummerierung, Barrierefreiheit, native Validierung und Studio-Konformität bleiben ungeprüft.
 
+Ein separater eingeschränkter EPUB-/IDML-Notizrunner prüft beide Richtungen für reine Fußnoten- und Endnotenfixtures mit geordneten Absätzen einschließlich leerer Absätze. Explizite Absatzgrenzen, Textprojektionen und reziproke Endnotenbeziehungen werden verglichen. Gemischte Notizen, Formatierung, native Nummerierung, Layout, Anwendungsinteroperabilität und Studio-Konformität bleiben ungeprüft.
+
 Ein normatives JSON-Schema für Mapping-Profile und Berichte, geprüfte formatbezogene Zuordnungen (z. B. DOCX, ODT, JATS, HTML, EPUB und IDML), Test-Fixtures und unabhängige Interoperabilitätsnachweise stehen noch aus. Der tatsächliche Implementierungsstand ist in der [OMI-Statusmatrix](https://openmanuscript.org/docs/governance/implementation-status-matrix/) getrennt dokumentiert.
