@@ -32,12 +32,11 @@ def assess(source_data,source_format,returned_data,returned_format,correspondenc
     b=items.project(returned_data,returned_format)
     events=[]
     maps={}
-    paired_targets={}
-    def emit(feature,source,returned,disposition,code):
+    def emit(feature,source,returned,disposition,code,**extra):
         if len(events)>=MAX_EVENTS:
             raise body.ReviewError("RESOURCE_LIMIT")
         events.append(dict(feature=feature,sourceLocator=source,targetLocator=returned,
-                           disposition=disposition,code=code))
+                           disposition=disposition,code=code,**extra))
     def compare_text(feature,x,y,l,r):
         if l==r:
             emit(feature,x,y,"preserved","OBSERVED_EXACT_MATCH")
@@ -63,7 +62,6 @@ def assess(source_data,source_format,returned_data,returned_format,correspondenc
             mapping[x]=y
             used.add(y)
         maps[group]=mapping
-        paired_targets[group]=used
         for x,l in left.items():
             y=mapping.get(x)
             if y is None:
@@ -112,15 +110,15 @@ def assess(source_data,source_format,returned_data,returned_format,correspondenc
     for (x,z,kind),count in sorted(left_links.items()):
         y,w=combined.get(x),combined.get(z)
         matched=min(count,right_links.get((y,w,kind),0)) if y and w else 0
-        for _ in range(matched):
-            emit("links."+kind,x,y,"preserved","OBSERVED_LINK_OCCURRENCE_MATCH")
-        for _ in range(count-matched):
-            emit("links."+kind,x,y,"unverifiable","SOURCE_LINK_OCCURRENCE_UNCONFIRMED")
+        for i in range(matched):
+            emit("links."+kind,x,y,"preserved","OBSERVED_LINK_OCCURRENCE_MATCH",sourceEndpoint=z,targetEndpoint=w,occurrence=i+1)
+        for i in range(matched,count):
+            emit("links."+kind,x,y,"unverifiable","SOURCE_LINK_OCCURRENCE_UNCONFIRMED",sourceEndpoint=z,targetEndpoint=w,occurrence=i+1)
     for (y,w,kind),count in sorted(right_links.items()):
         x,z=reverse.get(y),reverse.get(w)
         matched=min(count,left_links.get((x,z,kind),0)) if x and z else 0
-        for _ in range(count-matched):
-            emit("links."+kind,x,y,"unverifiable","RETURNED_LINK_OCCURRENCE_UNCONFIRMED")
+        for i in range(matched,count):
+            emit("links."+kind,x,y,"unverifiable","RETURNED_LINK_OCCURRENCE_UNCONFIRMED",sourceEndpoint=z,targetEndpoint=w,occurrence=i+1)
 
     counts=Counter(e["disposition"] for e in events)
     # Never infer omissions, policy exclusions, opaque retention or full success.
