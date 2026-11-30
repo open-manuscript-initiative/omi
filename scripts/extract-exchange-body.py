@@ -61,7 +61,7 @@ def xml(data):
     return root
 
 
-def package(data, required):
+def package(data, required, optional=()):
     try:
         with zipfile.ZipFile(io.BytesIO(data)) as z:
             infos = z.infolist()
@@ -82,7 +82,7 @@ def package(data, required):
             if any(n not in z.namelist() for n in required):
                 raise ReviewError("MISSING_PACKAGE_PART")
             output = {}
-            for n in required:
+            for n in dict.fromkeys([*required, *(n for n in optional if n in z.namelist())]):
                 with z.open(n) as stream:
                     value = stream.read(MAX_BYTES + 1)
                 if len(value) > MAX_BYTES:

@@ -216,6 +216,14 @@ The output snapshot is scoped to body text and block hierarchy, not the entire m
 
 Run `python3 -B -m unittest discover -s tests -p exchange_native_body_test.py` after installing the repository's Node dependencies. The suite checks generated ZIP/XML inputs, byte digests, the published snapshot schema and the existing comparator. Fixture generation is deterministic for the selected stored ZIP entries. Full note, citation, table, asset and language-run extraction, real converter round trips and Studio integration are separate work.
 
+### 13.4 Restricted native note and reference observations (informative)
+
+The offline reference observation tool (`scripts/observe-exchange-references.py`) reads bounded DOCX footnote and endnote parts with exact internal relationship targets, ODT inline note bodies and classes, and JATS footnotes and bibliographic records with typed xrefs, including multiple targets. It records native identities, lexical text, available language metadata, paragraph-level source identifiers, target identifiers and the original artifact digest. Native note identities are qualified by their type. Missing identities, unsupported relationship targets and unresolved calls receive stable diagnostics; duplicate item identities are rejected. No remote references are dereferenced.
+
+This separate experimental observation report always declares partial coverage. The same-format comparator reports observed differences only and returns indeterminate even for equal observations. Native identities across formats are not presumed equivalent. Inline offsets, note formatting, complete citation semantics, styles, language spans, tables, asset bytes, and all non-observed content remain outside the evidence scope. DOCX and ODT bibliography extraction is not implemented. The existing body snapshot schema and profile version remain unchanged.
+
+Run `python3 -B -m unittest discover -s tests -p 'exchange_native_*_test.py'` for the body and note observation regression suites. These synthetic inputs do not establish converter conformance or production Studio adoption.
+
 ## 14. Security, privacy and integrity considerations
 
 **REQ-IO-031:** Processors MUST bound resource consumption, reject unsafe archive paths and active payload execution, and MUST NOT fetch remote resources or dereference external entities without an explicit allowlist and authorization.
