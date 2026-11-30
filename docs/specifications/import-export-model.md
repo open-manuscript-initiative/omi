@@ -442,6 +442,16 @@ Existing native reference observations check lexical text and note relationships
 
 Run `python3 scripts/run-exchange-web-formatted-note-roundtrip.py jats html INPUT.xml NEW_OUTPUT_DIRECTORY` or the reverse route. Earlier profiles remain unchanged. Effective CSS and style inheritance, accessibility, rendering, numbering, native-standard validation, canonical OMI and actual Studio adapter conformance remain unverified. Aggregate coverage remains incomplete.
 
+### 13.32 Restricted EPUB/IDML note inline formatting fixture round trips
+
+The offline runner `scripts/run-exchange-publication-formatted-note-roundtrip.py` extends the separate footnote-only and endnote-only multi-paragraph profiles of section 13.29 with ordered text runs and the 24 permitted mark combinations from section 13.30. Both directed transformations are exercised for each note class. Empty paragraphs and Unicode code-point offsets are retained; at least one paragraph per note contains text.
+
+XHTML uses the restricted b, i, u, sup and sub element nesting of section 13.31. Synthetic IDML character ranges declare FontStyle (Bold, Italic, or Bold Italic), Underline (true) and Position (Superscript or Subscript). These attribute names are documented in the [generated IDML story schema](https://github.com/metanorma/idml/blob/main/reference-docs/schemas/package/Stories/Story.rnc). FontStyle strings are fixture conventions, not universal font-face identifiers. The profile does not resolve installed fonts, inherited styles, effective CSS, or rendering. Endnotes retain one reciprocal range and the existing synthetic ACE marker; Br events delimit paragraphs. Unknown attributes, markup, conflicting positions and alternative structures are rejected.
+
+Original native lexical observations, note targets, endnote relationships, frame and text digests are reconciled with explicit paragraph and mark-range observations. Six selected invariants and four indeterminate checks are reported on each leg. Regression fixtures cover independent native examples, all 24 combinations for each of the four directed routes (96 combination cases), and declaration or boundary mutations with unchanged text. All four artifacts are digest-bound.
+
+Run `python3 scripts/run-exchange-publication-formatted-note-roundtrip.py epub idml footnote INPUT.epub NEW_OUTPUT_DIRECTORY` (or specify `endnote` and the desired direction). Earlier profiles are unchanged. Mixed notes, paragraph formatting, effective typography, numbering, layout, native-standard validation, canonical OMI and actual Studio adapter conformance remain unverified. Aggregate coverage remains incomplete.
+
 ## 14. Security, privacy and integrity considerations
 
 **REQ-IO-031:** Processors MUST bound resource consumption, reject unsafe archive paths and active payload execution, and MUST NOT fetch remote resources or dereference external entities without an explicit allowlist and authorization.
