@@ -55,6 +55,8 @@ A korlátozott stíluslánc-megfigyelő a DOCX és ODT kijelölt öröklési lá
 
 A korlátozott HTML-megfigyelő a szabályosan lezárt, explicit törzsszel rendelkező UTF-8 dokumentumokból szövegblokkokat, nyelvi és írásirány-jelöléseket, szövegközi formázást, explicit jegyzet- és bibliográfiai szerepeket, belső hivatkozásokat és képek alternatív szövegét rögzíti. Nem tölti le a külső erőforrásokat; a böngésző HTML5-hibajavítása, CSS-megjelenítés és teljes szemantikai megfelelőség nem igazolt.
 
+Az EPUB-megfigyelő az EPUB 3 csomag OPF-metaadatait, manifestjét, olvasási sorrendjét, hierarchikus navigációját, kiválasztott XHTML-szövegblokkjait és a csomagban tárolt médiafájlok SHA-256 lenyomatait rögzíti. A külső erőforrások nem töltődnek le; a védett csomagok, alternatív megjelenítések, teljes EPUB-validáció és vizuális megfelelőség nem tartoznak a részleges vizsgálatba.
+
 A tervezet még nem rendelkezik elfogadott leképezésiprofil-sémával, gépi jelentéssémával, teljes DOCX/JATS/ODT/HTML/EPUB/IDML megfeleltetési táblákkal vagy végleges körbejárási tesztkészlettel. Ezek kidolgozása és független ellenőrzése a következő szabványosítási szakasz feladata.
 
 A tényleges alkalmazási lefedettséget a [megvalósítási mátrix](https://openmanuscript.org/docs/governance/implementation-status-matrix/) külön követi.

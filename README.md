@@ -134,6 +134,16 @@ Public documentation: **https://openmanuscript.org/**
 - [Integration Status](https://openmanuscript.org/docs/integrations/implementation-status/)
 - [Roadmap to OMI 1.0](https://openmanuscript.org/docs/governance/roadmap-to-omi-1.0/)
 
+## Search indexing and sitemap
+
+The public sitemap index is https://openmanuscript.org/sitemap.xml and is advertised in robots.txt. Each production website build regenerates Docusaurus route maps for every configured locale. The post-build generator publishes the English map at /sitemap-en.xml and localized maps at /<locale>/sitemap.xml, retaining valid source-derived lastmod dates and omitting unavailable dates.
+
+The sitemap contains only rendered, self-canonical routes without explicit noindex or meta-refresh directives, and excludes search and error pages. The website workflow validates every language map, the complete sitemap index and robots.txt before uploading the deployment artifact. Production verification checks the public index and representative locale maps against that artifact. No Google ping endpoint, indexing API credentials or server-side scheduled job is needed.
+
+Submit the index URL once in Google Search Console; subsequent successful website deployments update the same URL. Sitemap submission supports discovery but does not guarantee indexing. See [Google's sitemap guidance](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap).
+
+Local checks: `npm run test:sitemap` and, after the full `npm run build`, `node scripts/build-sitemap-index.mjs --verify`.
+
 ## Repositories
 
 - `open-manuscript-initiative/omi` — specifications, architecture, governance and public website;
