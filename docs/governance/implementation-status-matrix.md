@@ -185,3 +185,5 @@ The unified six-route synthetic corpus runner checks explicit expected source/ta
 A separate restricted office-note runner performs DOCX/ODT round trips with explicit footnote/endnote identity, lexical content, owner and Unicode code-point anchor checks using the existing native reference observer. Numbering, rendering, effective note language, native standard validity and actual Studio adapters remain unverified.
 
 A separate restricted JATS/HTML note runner checks both actual round-trip routes, explicit profile-specific JATS note class and HTML DPUB-ARIA role, note content, identity, ownership and Unicode anchor offsets. Native standard validity, accessibility, rendering and actual Studio adapters remain unverified.
+
+A restricted EPUB/IDML footnote fixture runner compares ordered record identity, lexical content, note text and Unicode anchor offsets in both directions. IDs are positional; native numbering, endnote mapping, language, layout and application interoperability remain unverified. Endnotes are explicitly rejected.
