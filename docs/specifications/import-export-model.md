@@ -390,6 +390,14 @@ Selected lexical content in a range is represented by a SHA-256 digest and code-
 
 Run `python3 scripts/observe-exchange-idml-endnotes.py INPUT.idml` to obtain a bounded JSON report. Native endnote generation, EPUB/IDML endnote conversion, independent InDesign validation and actual Studio adapter conformance remain unverified. Section 13.24 continues to reject endnotes explicitly.
 
+### 13.26 Restricted EPUB/IDML endnote fixture round trips
+
+The offline runner `scripts/run-exchange-publication-endnote-roundtrip.py` executes both directed synthetic endnote routes using separate plain-text endnote fixtures. The EPUB output uses a section with `epub:type="endnotes"` and `role="doc-endnotes"`, an ordered list of explicitly identified entries and local `noteref` links, following the [EPUB structural semantics vocabulary](https://www.w3.org/TR/epub-ssv/). The individual deprecated `endnote` and `rearnote` vocabulary terms are not emitted. The IDML output has a separate synthetic endnote story and frame, reciprocal Endnote/EndnoteRange links, and a retained synthetic ACE event. The positional test identity is derived from the owner story and local ordinal; it is not a persistent native ID across edits.
+
+The runner requires an exact restricted package structure, performs both actual transformations, checks the selected text and anchor observations, and independently checks the IDML reciprocal links, frame and text digests with the observer in section 13.25. Existing EPUB observations check the explicit link targets and lexical records. All four artifact digests are recorded. Native language, layout, numbering and complete endnote semantics remain indeterminate on each leg. Mixed footnotes/endnotes, formatted notes, alternative native structures and extra resources remain outside this fixture. The footnote-only runner still rejects endnotes rather than flattening them.
+
+Run `python3 scripts/run-exchange-publication-endnote-roundtrip.py epub idml INPUT.epub NEW_OUTPUT_DIRECTORY` or the reverse route. The file-format CI workflow now triggers for native exchange scripts, regression tests and exchange fixture/schema/tool changes, so the existing Python test discovery runs even for stacked pull requests. A successful synthetic fixture does not establish a native application-generated conformance corpus, EPUBCheck/InDesign validation, canonical OMI or actual Studio converter conformance. Aggregate coverage remains incomplete.
+
 ## 14. Security, privacy and integrity considerations
 
 **REQ-IO-031:** Processors MUST bound resource consumption, reject unsafe archive paths and active payload execution, and MUST NOT fetch remote resources or dereference external entities without an explicit allowlist and authorization.
