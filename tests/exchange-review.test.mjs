@@ -70,3 +70,88 @@ test('representability boundaries remain explicit',()=>{
  }
  assert.ok(matrix.formats.every(f=>f.features.find(r=>r.feature==='effective-rendering').evidence==='unassessed'));
 });
+
+import {createHash} from 'node:crypto';
+import {reviewLossEvidence} from '../scripts/review-exchange-loss-evidence.mjs';
+const hash=v=>'sha256:'+createHash('sha256').update(v).digest('hex');
+const encode=v=>Buffer.from(JSON.stringify(v));
+function lossEvidenceFixture() {
+ const sourceBytes=Buffer.from('synthetic source'),targetBytes=Buffer.from('synthetic target');
+ const payload=Buffer.from('synthetic opaque bytes'),payloadDigest=hash(payload);
+ const review=sample();
+ review.source.digest=hash(sourceBytes);review.target.digest=hash(targetBytes);
+ review.status='completed-with-loss';
+ review.diagnostics=[
+  {...loss(),feature:'optional-formatting',sourceLocator:'f1',disposition:'omitted'},
+  {...loss(),feature:'extension',sourceLocator:'e1',disposition:'opaque'},
+  {...loss(),feature:'private-review-data',sourceLocator:'p1',disposition:'policy-excluded'}
+ ];
+ const scopes=review.diagnostics.map(d=>({feature:d.feature,identityScope:'stable-source-identities',
+   sourceProducer:'source-inspector',targetProducer:'target-inspector',sourceComplete:true,targetComplete:true,
+   source:[{id:d.sourceLocator,digest:payloadDigest}],
+   target:d.disposition==='opaque'?[{id:d.sourceLocator,digest:payloadDigest,storage:'opaque'}]:[]}));
+ const manifest={profile:'urn:omi:profile:exchange-loss-evidence:0.1.0',
+   reviewDigest:hash(encode(review)),sourceDigest:review.source.digest,targetDigest:review.target.digest,scopes,
+   claims:review.diagnostics.map((d,i)=>({diagnosticIndex:i,sourceId:d.sourceLocator,disposition:d.disposition,
+     ...(d.disposition==='policy-excluded'?{policyDecision:{decision:'exclude',feature:'private-review-data',sourceId:'p1',authority:'policy-owner'}}:{})}))};
+ const opaquePayloads=new Map([[payloadDigest,payload]]);
+ return {review,manifest,sourceBytes,targetBytes,opaquePayloads};
+}
+function reviewEvidence(f=lossEvidenceFixture()) {
+ return reviewLossEvidence({reviewBytes:encode(f.review),evidenceBytes:encode(f.manifest),
+   sourceBytes:f.sourceBytes,targetBytes:f.targetBytes,opaquePayloads:f.opaquePayloads});
+}
+function bindReview(f) {f.manifest.reviewDigest=hash(encode(f.review));return f;}
+test('loss claims consistent with attested evidence but no conformance pass',()=>{
+ const f=lossEvidenceFixture(),before=JSON.stringify([f.review,f.manifest]);
+ const result=reviewEvidence(f);
+ assert.equal(result.outcome,'indeterminate');assert.equal(result.coverage,'incomplete');
+ assert.deepEqual(result.claims.map(x=>x.disposition),['omitted','opaque','policy-excluded']);
+ assert.deepEqual(result.claims.map(x=>x.bytePayloadChecked),[false,true,false]);
+ assert.ok(result.claims.every(x=>x.outcome==='consistent-with-attested-evidence'));
+ assert.deepEqual(reviewEvidence(f),result);assert.equal(JSON.stringify([f.review,f.manifest]),before);
+});
+test('exact source target and report digest binding',()=>{
+ for(const change of [f=>f.sourceBytes=Buffer.from('different source'),f=>f.targetBytes=Buffer.from('different target'),f=>f.review.diagnostics[0].reason='changed']){
+  const f=lossEvidenceFixture();change(f);assert.deepEqual(reviewEvidence(f).diagnostics,['ARTIFACT_BINDING_MISMATCH']);
+ }
+});
+test('omission needs complete independent attested inventories',()=>{
+ for(const [change,code] of [
+  [f=>f.manifest.scopes[0].sourceComplete=false,'INCOMPLETE_INVENTORY'],
+  [f=>f.manifest.scopes[0].targetComplete=false,'INCOMPLETE_INVENTORY'],
+  [f=>f.manifest.scopes[0].targetProducer=f.manifest.scopes[0].sourceProducer,'INDEPENDENT_PRODUCER_IDS_REQUIRED'],
+  [f=>f.manifest.scopes[0].source=[],'SOURCE_OBJECT_NOT_ATTESTED'],
+  [f=>f.manifest.scopes[0].target=[{...f.manifest.scopes[0].source[0],storage:'semantic'}],'ABSENCE_CONTRADICTED'],
+  [f=>f.review.identityMap.push({sourceId:'f1',targetId:'mapped'}),'ABSENCE_CONTRADICTED']
+ ]) {const f=lossEvidenceFixture();change(f);bindReview(f);assert.deepEqual(reviewEvidence(f).diagnostics,[code]);}
+});
+test('opaque claim requires matching sidecar bytes and attested digest',()=>{
+ for(const [change,code] of [
+  [f=>f.opaquePayloads.clear(),'OPAQUE_PAYLOAD_MISSING'],
+  [f=>f.manifest.scopes[1].target[0].storage='semantic','OPAQUE_INVENTORY_MISMATCH'],
+  [f=>f.manifest.scopes[1].target[0].digest=digest,'OPAQUE_INVENTORY_MISMATCH'],
+  [f=>f.opaquePayloads.set([...f.opaquePayloads.keys()][0],Buffer.from('tampered')),'OPAQUE_DIGEST_MISMATCH']
+ ]) {const f=lossEvidenceFixture();change(f);assert.deepEqual(reviewEvidence(f).diagnostics,[code]);}
+});
+test('policy exclusion requires explicit scoped decision and granted policy',()=>{
+ for(const change of [f=>delete f.manifest.claims[2].policyDecision,f=>f.manifest.claims[2].policyDecision.sourceId='other',f=>f.review.policy.privateData='included']){
+  const f=lossEvidenceFixture();change(f);bindReview(f);assert.deepEqual(reviewEvidence(f).diagnostics,['POLICY_EXCLUSION_UNSUPPORTED']);
+ }
+});
+test('missing duplicate or conflicting claim evidence fails closed',()=>{
+ for(const [change,code] of [
+  [f=>f.manifest.claims.pop(),'MISSING_DIAGNOSTIC_EVIDENCE'],
+  [f=>f.manifest.claims.push(f.manifest.claims[0]),'DUPLICATE_DIAGNOSTIC_CLAIM'],
+  [f=>f.manifest.scopes.push(f.manifest.scopes[0]),'DUPLICATE_FEATURE_SCOPE'],
+  [f=>f.manifest.scopes[0].source.push(f.manifest.scopes[0].source[0]),'DUPLICATE_INVENTORY_ID'],
+  [f=>f.manifest.claims[0].sourceId='other','CLAIM_DIAGNOSTIC_MISMATCH'],
+  [f=>f.manifest.scopes.shift(),'MISSING_FEATURE_SCOPE']
+ ]) {const f=lossEvidenceFixture();change(f);assert.deepEqual(reviewEvidence(f).diagnostics,[code]);}
+});
+test('schema and report limits reject unsupported claims and malformed inputs',()=>{
+ const f=lossEvidenceFixture();f.manifest.claims[0].disposition='preserved';assert.deepEqual(reviewEvidence(f).diagnostics,['SCHEMA_INVALID']);
+ const g=lossEvidenceFixture();g.review.status='completed';bindReview(g);assert.deepEqual(reviewEvidence(g).diagnostics,['EXCHANGE_REVIEW_INVALID']);
+ const h=lossEvidenceFixture();h.sourceBytes=Buffer.alloc(4*1024*1024+1);assert.deepEqual(reviewEvidence(h).diagnostics,['RESOURCE_OR_INPUT_LIMIT']);
+ assert.deepEqual(reviewLossEvidence({reviewBytes:Buffer.from('{'),evidenceBytes:Buffer.from('{}'),sourceBytes:Buffer.alloc(0),targetBytes:Buffer.alloc(0)}).diagnostics,['INVALID_JSON']);
+});
