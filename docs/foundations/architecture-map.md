@@ -512,7 +512,7 @@ The format should prioritize:
 
 ## 8.4 Container Architecture
 
-**[OMI-SPEC-330 — Container Architecture](../specifications/container-architecture.md)** defines how related files are assembled into one inspectable `.omi` package.
+**[OMI-SPEC-330 — Container Architecture](https://openmanuscript.org/docs/specifications/container-architecture/)** defines how related files are assembled into one inspectable `.omi` package.
 
 A container may contain:
 
