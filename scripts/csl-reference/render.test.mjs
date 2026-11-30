@@ -195,3 +195,102 @@ test('note rendering CLI keeps original bridge and explicit context unchanged',(
     assert.throws(()=>main([source,'chicago-notes-bibliography','en-US',dest,'--notes',notePath]));
   }finally{rmSync(dir,{recursive:true,force:true});}
 });
+
+function optionsContext(files){
+  return {profile:'urn:omi:profile:reference-csl-citation-options:0.1.0',
+    itemsDigest:noteDigest(files['items.json']),contextDigest:noteDigest(files['context.json']),
+    citationsDigest:noteDigest(files['citations.json']),
+    citations:JSON.parse(files['citations.json']).map(c=>({citationID:c.citationID,
+      items:c.citationItems.map(item=>({id:item.id,options:{}}))}))};
+}
+const locatorStyle=Buffer.from('<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0"><info><title>OMI locators</title><id>urn:omi:test:locators</id><updated>2026-11-30T00:00:00+00:00</updated></info><citation><layout delimiter="; "><group delimiter=" "><text variable="title"/><label variable="locator" form="short"/><text variable="locator"/></group></layout></citation><bibliography><layout><text variable="title"/></layout></bibliography></style>');
+test('per-item locator labels, ranges and affixes preserve grouped identities',()=>{
+  const files=fixture(),ctx=optionsContext(files);
+  ctx.citations[0].items[0].options={label:'page',locator:'007–019',prefix:'See ',suffix:', emphasis added'};
+  ctx.citations[0].items[1].options={label:'folio',locator:'42r–43v'};
+  ctx.citations[0].items[2].options={label:'section',locator:'MNL OL, P 123, 4. d.',prefix:'Vö. '};
+  const citationOptions=bytes(ctx);
+  const report=render({files,style:locatorStyle,citationOptions});
+  assert.equal(report.profile,'urn:omi:profile:reference-csl-citation-options-rendering:0.1.0');
+  assert.equal(report.fixtureOutcome,'pass');
+  assert.equal(report.outcome,'indeterminate');
+  assert.deepEqual(report.citations[0].citationItems,ctx.citations[0].items.map(i=>({id:i.id,...i.options})));
+  for(const term of ['007','42r','43v','MNL OL','P 123','See','emphasis added','Vö.'])
+    assert.ok(report.citations[0].text.includes(term),report.citations[0].text);
+  assert.equal(report.artifacts.citationOptions,noteDigest(citationOptions));
+  assert.deepEqual(report.bibliography,render({files,style:locatorStyle}).bibliography);
+  assert.deepEqual(render({files,style:locatorStyle,citationOptions}),report);
+});
+test('actual APA and Chicago note styles receive explicit locators',()=>{
+  const files=fixture('notes'),ctx=optionsContext(files);
+  ctx.citations[0].items[0].options={label:'page',locator:'42',prefix:'See '};
+  ctx.citations[1].items[0].options={label:'page',locator:'43'};
+  ctx.citations[3].items[0].options={label:'chapter',locator:'7'};
+  const citationOptions=bytes(ctx),notes=bytes(noteContext(files,[1,2,4,5]));
+  const apa=render({files,style:builtinStyle('apa'),citationOptions});
+  assert.match(apa.citations[0].text,/42/);
+  assert.match(apa.citations[1].text,/43/);
+  const chicago=render({files,style:builtinStyle('chicago-notes-bibliography'),notes,citationOptions});
+  assert.deepEqual(chicago.citations.map(c=>c.noteIndex),[1,2,4,5]);
+  assert.match(chicago.citations[0].text,/42/);
+  assert.match(chicago.citations[1].text,/43/);
+  assert.equal(chicago.citations[3].citationItems[0].label,'chapter');
+  assert.equal(chicago.artifacts.notes,noteDigest(notes));
+  assert.equal(chicago.artifacts.citationOptions,noteDigest(citationOptions));
+});
+test('options reject mismatched artifact digests, occurrences and item order',()=>{
+  const files=fixture(),ctx=optionsContext(files);
+  const bad=[
+    {...ctx,itemsDigest:'sha256:wrong'},
+    {...ctx,contextDigest:'sha256:wrong'},
+    {...ctx,citationsDigest:'sha256:wrong'},
+    {...ctx,citations:ctx.citations.slice(1)},
+    {...ctx,citations:[...ctx.citations].reverse()}
+  ];
+  const reversed=structuredClone(ctx);reversed.citations[0].items.reverse();bad.push(reversed);
+  const missing=structuredClone(ctx);missing.citations[0].items.pop();bad.push(missing);
+  for(const item of bad)
+    assert.throws(()=>render({files,style:locatorStyle,citationOptions:bytes(item)}),/INVALID_CITATION_OPTIONS/);
+});
+test('options reject unknown fields, invalid locator pairs, markup and duplicate members',()=>{
+  const files=fixture(),ctx=optionsContext(files);
+  for(const fields of [
+    {locator:'5'}, {label:'page'}, {locator:'5',label:'unknown'},
+    {locator:5,label:'page'}, {locator:' 5',label:'page'}, {locator:'',label:'page'},
+    {locator:'x'.repeat(257),label:'page'}, {prefix:'x'.repeat(513)},
+    {suffix:'<b>unsafe</b>'}, {prefix:'line\nbreak'}, {prefix:true},
+    {prefix:' '}, {'suppress-author':true}
+  ]){
+    const changed=structuredClone(ctx);changed.citations[0].items[0].options=fields;
+    assert.throws(()=>render({files,style:locatorStyle,citationOptions:bytes(changed)}),/INVALID_CITATION_OPTIONS/);
+  }
+  const duplicate=bytes(ctx).toString().replace('"options":{}','"options":{"prefix":"a","prefix":"b"}');
+  assert.throws(()=>render({files,style:locatorStyle,citationOptions:Buffer.from(duplicate)}),/INVALID_CITATION_OPTIONS/);
+});
+test('citation options CLI and explicit note context remain unchanged',()=>{
+  const files=fixture('notes'),ctx=optionsContext(files);
+  ctx.citations[0].items[0].options={label:'page',locator:'42'};
+  const citationOptions=bytes(ctx),notes=bytes(noteContext(files,[1,2,4,5]));
+  const dir=mkdtempSync(join(tmpdir(),'omi-csl-options-'));
+  try{
+    const source=join(dir,'source'),dest=join(dir,'dest'),notePath=join(dir,'notes.json'),optionsPath=join(dir,'citation-options.json');
+    mkdirSync(source);
+    for(const [k,v] of Object.entries(files))writeFileSync(join(source,k),v);
+    writeFileSync(notePath,notes);writeFileSync(optionsPath,citationOptions);
+    const report=main([source,'chicago-notes-bibliography','en-US',dest,'--notes',notePath,'--citation-options',optionsPath,'--include-uncited']);
+    assert.deepEqual(JSON.parse(readFileSync(join(dest,'rendered.json'),'utf8')),report);
+    for(const [k,v] of Object.entries(files))assert.deepEqual(readFileSync(join(source,k)),v);
+    assert.deepEqual(readFileSync(notePath),notes);
+    assert.deepEqual(readFileSync(optionsPath),citationOptions);
+    assert.throws(()=>main([source,'apa','en-US',dest,'--citation-options',optionsPath,'--citation-options',optionsPath]),/USAGE/);
+  }finally{rmSync(dir,{recursive:true,force:true});}
+});
+test('empty occurrence inventory and unchanged legacy rendering',()=>{
+  const files=fixture('empty'),citationOptions=bytes(optionsContext(files));
+  const result=render({files,style:locatorStyle,citationOptions});
+  assert.deepEqual(result.citations,[]);
+  assert.deepEqual(result.bibliography,[]);
+  const legacy=render({files,style:locatorStyle});
+  assert.equal(legacy.profile,'urn:omi:profile:reference-csl-style-rendering:0.1.0');
+  assert.ok(!Object.hasOwn(legacy.artifacts,'citationOptions'));
+});
