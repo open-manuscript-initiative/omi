@@ -320,6 +320,14 @@ Omission requires a declared complete source and target inventory, an attested s
 
 The verifier rejects mismatched artifact digests, missing or conflicting claims, ambiguous inventory identities, incomplete inventories and contradictory absence claims. The existing bounded exchange report schema and consistency validator remain unchanged. Producer identities, authority and inventory completeness are externally attested and are not independently authenticated or verified by this tool. No source or target parser, converter, signature verification, independently proven omission or publication approval is implied. A consistent claim is reported as consistent with attested evidence only; the aggregate outcome is indeterminate and coverage incomplete. No raw payload is echoed in the returned assessment. Synthetic tests exercise byte binding, manifest consistency, policy scope and negative cases.
 
+### 13.17 SPEC-180 validation evidence bridge
+
+The offline reference helper `scripts/review-exchange-validation-evidence.mjs` links the pinned exchange review report to a separately supplied [OMI-SPEC-180 validation report](https://openmanuscript.org/schemas/omi-validation-report-0.1.schema.json) and actual target bytes. Both report schemas and consistency validators are reused without modification. The caller must independently supply the expected check manifest and representation; a manifest declared solely by the submitted validation report is insufficient.
+
+The bridge recomputes the SHA-256 target byte digest and the exact validation report digest and checks their bindings to the exchange report. This restricted profile accepts only a raw-file validation subject with `raw-file-bytes` canonicalization and the expected representation. A semantic working state or revision digest is not a substitute for raw artifact identity. The existing SPEC-180 freshness comparison detects stale or mismatched subjects and profiles.
+
+A reported pass requires a complete valid summary and all expected checks passed without truncation. An indeterminate summary cannot support a pass/fail claim. Both completed and completed-with-loss operations require a reported valid result in this bridge profile; missing evidence is unverified, not successful. A consistent reported failure remains distinct from an invalid report. The aggregate bridge assessment remains incomplete and indeterminate because it does not execute or authenticate the external validator, prove mandatory semantic invariants, or grant release approval. Synthetic tests exercise binding, completeness, trusted manifest, stale report and failure cases.
+
 ## 14. Security, privacy and integrity considerations
 
 **REQ-IO-031:** Processors MUST bound resource consumption, reject unsafe archive paths and active payload execution, and MUST NOT fetch remote resources or dereference external entities without an explicit allowlist and authorization.
