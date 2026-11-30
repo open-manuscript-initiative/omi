@@ -304,6 +304,14 @@ The assessment classifies selected exact matches as preserved within the observe
 
 Omitted, opaque and policy-excluded dispositions require separate evidence and are deliberately not generated. No transformation status, authorization assertion, target representability, complete validation, round-trip execution or full semantic preservation is claimed. Asset comparisons concern observed byte digests, not visual equivalence. Synthetic tests exercise explicit normalization, ambiguous correspondence rejection, partial coverage, link multiplicity, deterministic reporting, privacy and schema validation. The assessment is a bounded diagnostic input for a future conversion report; it does not replace that report.
 
+### 13.15 Informative representability and review planning matrix
+
+The [six-format matrix](https://openmanuscript.org/examples/omi-exchange/0.1.0/representability-matrix.json) and its [bounded schema](https://openmanuscript.org/schemas/omi-exchange-representability-matrix-0.1.schema.json) enumerate 16 selected features for DOCX, ODT, JATS, HTML, EPUB and IDML. The matrix supplements the historical construct catalog and is derived from the existing draft mappings, native observers and projections. It does not assert the complete capabilities or limitations of the external standards.
+
+Each cell distinguishes `projected` (selected constructs enter the common snapshot), `observed` (selected native evidence outside that projection), `candidate` (proposed mapping requiring verification), or `unassessed` (insufficient evidence). Every cell records its limitation. Import and export adapter status remain separately unverified for every format.
+
+The helper `static/tools/exchange-representability-0.1.mjs` checks unique format and feature coverage after schema validation and plans an explicitly selected required/optional feature review for one format and direction. It identifies independent semantic checks, projection extensions, mapping verification or investigation needs. It rejects duplicate or unknown requests. A plan always has incomplete coverage and an indeterminate outcome; neither an observed construct nor an unassessed cell proves preservation, impossibility, actual loss or successful conversion. Existing schemas and normative requirement IDs remain unchanged.
+
 ## 14. Security, privacy and integrity considerations
 
 **REQ-IO-031:** Processors MUST bound resource consumption, reject unsafe archive paths and active payload execution, and MUST NOT fetch remote resources or dereference external entities without an explicit allowlist and authorization.
