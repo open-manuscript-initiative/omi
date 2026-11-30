@@ -152,7 +152,8 @@ def scan_ranges(data,*,property_reader=properties,field_reader=field_payload,man
                     else:
                         if not label or len(label)>body.MAX_TEXT:
                             fail("INVALID_CACHED_CITATION_LABEL")
-                        payload,code_digest=active["info"]
+                        payload,code_digest,*flags=active["info"]
+                        diagnostics.update(flags)
                         calls.append(dict(**loc,offset=active["offset"],fieldKind=active["kind"],manager=manager,
                                           cachedLabel=label,instructionDigest=code_digest,payload=payload))
                     active=None

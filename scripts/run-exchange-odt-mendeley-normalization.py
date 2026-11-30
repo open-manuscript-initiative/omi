@@ -76,7 +76,8 @@ def field_payload(name,kind,props,used):
     parsed=inventory.parse_field("ADDIN CSL_CITATION "+raw)
     if parsed is None or parsed[1]!=payload:
         fail("INVALID_CITATION_JSON")
-    return payload,inventory.digest(code.encode("utf-8"))
+    flags=("MENDELEY_EDITED_CITATION_UNMAPPED",) if code.startswith("Mendeley Edited Citation") else ()
+    return payload,inventory.digest(code.encode("utf-8")),*flags
 
 def neutral_project(payload,label):
     # Original manager properties stay in the source inventory.
@@ -97,7 +98,7 @@ def scan(data):
 def run(source,paragraph_language,record_language=None):
     return normalization.normalize_inventory(scan(source),paragraph_language,record_language,
         body_part=odt.PART,profile=PROFILE,extra_blockers={"OTHER_ODT_MARK_NOT_INTERPRETED",
-            "ORPHAN_MENDELEY_BOOKMARK_PROPERTY","ODT_NOTE_PLACEMENT_UNVERIFIED"},
+            "ORPHAN_MENDELEY_BOOKMARK_PROPERTY","ODT_NOTE_PLACEMENT_UNVERIFIED","MENDELEY_EDITED_CITATION_UNMAPPED"},
         payload_projector=neutral_project,
         diagnostics=["RESTRICTED_ODT_MENDELEY_LEGACY_BODY_NORMALIZATION_ONLY","SOURCE_INVENTORY_RETAINED",
                      "CACHE_ONLY_EXTENSION_PROJECTED_ONLY_WHEN_EXACT","GENERATED_IDENTIFIERS_NOT_PERSISTENT",

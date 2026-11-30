@@ -66,6 +66,11 @@ class LegacyMendeleyODTTest(unittest.TestCase):
             self.assertEqual(json.loads(files["inventory.json"])["citations"][0]["payload"],payload)
             self.assertEqual(set(files),{"inventory.json"})
 
+        report,files=m.run(previous.odt(previous.p(ref(prefix="Mendeley Edited Citation{123} CSL_CITATION "))),"hu")
+        self.assertFalse(report["bridgeReady"])
+        self.assertIn("MENDELEY_EDITED_CITATION_UNMAPPED",[b["code"] for b in report["blockers"]])
+        self.assertEqual(json.loads(files["inventory.json"])["citations"][0]["payload"],PAYLOAD)
+
     def test_bad_ranges_chunks_and_json(self):
         broken=previous.marks("reference-mark","ADDIN CSL_CITATION {"+'\"citationItems\":[]}'+" RNDaBcDe12345","[1]")
         duplicate=previous.marks("reference-mark",'ADDIN CSL_CITATION {"citationItems":[{"id":1,"id":2}]} RNDaBcDe12345',"[1]")
