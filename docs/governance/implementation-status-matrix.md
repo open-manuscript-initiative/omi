@@ -187,3 +187,5 @@ A separate restricted office-note runner performs DOCX/ODT round trips with expl
 A separate restricted JATS/HTML note runner checks both actual round-trip routes, explicit profile-specific JATS note class and HTML DPUB-ARIA role, note content, identity, ownership and Unicode anchor offsets. Native standard validity, accessibility, rendering and actual Studio adapters remain unverified.
 
 A restricted EPUB/IDML footnote fixture runner compares ordered record identity, lexical content, note text and Unicode anchor offsets in both directions. IDs are positional; native numbering, endnote mapping, language, layout and application interoperability remain unverified. Endnotes are explicitly rejected.
+
+A bounded IDML endnote observer checks reciprocal Endnote/EndnoteRange links, endnote story roles and frame threads, and selected lexical digests with separate ACE marker observations. Synthetic structural fixtures do not establish native endnote generation or EPUB/IDML endnote conversion; the latter remains explicitly rejected.
