@@ -155,3 +155,78 @@ test('schema and report limits reject unsupported claims and malformed inputs',(
  const h=lossEvidenceFixture();h.sourceBytes=Buffer.alloc(4*1024*1024+1);assert.deepEqual(reviewEvidence(h).diagnostics,['RESOURCE_OR_INPUT_LIMIT']);
  assert.deepEqual(reviewLossEvidence({reviewBytes:Buffer.from('{'),evidenceBytes:Buffer.from('{}'),sourceBytes:Buffer.alloc(0),targetBytes:Buffer.alloc(0)}).diagnostics,['INVALID_JSON']);
 });
+
+import {reviewExchangeValidation} from '../scripts/review-exchange-validation-evidence.mjs';
+import {summarizeValidation} from '../static/tools/validation-report-review-0.1.mjs';
+function validationBridgeFixture() {
+ const targetBytes=Buffer.from('synthetic target bytes');
+ const expectedManifest={id:'synthetic-raw-target',version:'0.1.0',checks:[{id:'raw-structure',version:'0.1.0'},{id:'raw-references',version:'0.1.0'}]};
+ const expectedRepresentation='docx';
+ const report={profile:'urn:omi:profile:validation-report-review:0.1.0',id:'synthetic-validation',createdAt:'2026-11-30T00:00:00Z',
+  manifest:structuredClone(expectedManifest),subject:{kind:'raw-file',representation:expectedRepresentation,stateDigest:{algorithm:'sha256',value:hash(targetBytes).slice(7),canonicalization:'raw-file-bytes'}},
+  checks:expectedManifest.checks.map(c=>({...c,status:'pass',complete:true,truncated:false,knownError:false,diagnosticIds:[]})),diagnostics:[],exclusions:['Semantic equivalence not assessed']};
+ report.summary=summarizeValidation(report.checks,report.diagnostics);
+ const exchange=sample();exchange.target.digest=hash(targetBytes);exchange.validation={outcome:'pass',evidenceDigest:hash(encode(report))};
+ return {exchange,report,targetBytes,expectedManifest,expectedRepresentation};
+}
+function bridge(f=validationBridgeFixture()) {
+ return reviewExchangeValidation({exchangeBytes:encode(f.exchange),validationBytes:f.report===undefined?undefined:encode(f.report),
+  targetBytes:f.targetBytes,expectedManifest:f.expectedManifest,expectedRepresentation:f.expectedRepresentation});
+}
+function bindValidation(f) {f.exchange.validation.evidenceDigest=hash(encode(f.report));return f;}
+function validationFinding(f) {
+ const c=f.report.checks[0];Object.assign(c,{status:'fail',knownError:true,diagnosticIds:['finding-1']});
+ f.report.diagnostics=[{id:'finding-1',checkId:c.id,checkVersion:c.version,code:'RAW_FINDING',severity:'error',path:''}];
+ f.report.summary=summarizeValidation(f.report.checks,f.report.diagnostics);
+}
+test('SPEC-180 bridge binds reported pass without claiming executed validation',()=>{
+ const f=validationBridgeFixture(),before=JSON.stringify(f);
+ const result=bridge(f);assert.equal(result.outcome,'indeterminate');assert.equal(result.coverage,'incomplete');
+ assert.equal(result.validationOutcome,'reported-pass');assert.equal(result.targetDigest,hash(f.targetBytes));
+ assert.equal(result.reportDigest,hash(encode(f.report)));assert.deepEqual(bridge(f),result);assert.equal(JSON.stringify(f),before);
+});
+test('SPEC-180 bridge rejects changed target or report bytes',()=>{
+ for(const [change,code] of [[f=>f.targetBytes=Buffer.from('other'),'TARGET_DIGEST_MISMATCH'],[f=>f.report.id='other','VALIDATION_REPORT_DIGEST_MISMATCH']]){
+  const f=validationBridgeFixture();change(f);assert.deepEqual(bridge(f).diagnostics,[code]);
+ }
+});
+test('SPEC-180 bridge rejects stale raw digest, wrong representation or canonicalization',()=>{
+ for(const change of [f=>f.report.subject.stateDigest.value='f'.repeat(64),f=>f.report.subject.representation='html',f=>f.report.subject.stateDigest.canonicalization='canonical-json']){
+  const f=validationBridgeFixture();change(f);bindValidation(f);assert.deepEqual(bridge(f).diagnostics,['STALE_OR_WRONG_TARGET_VALIDATION']);
+ }
+});
+test('SPEC-180 bridge cannot substitute working state or revision for raw artifact',()=>{
+ for(const change of [f=>f.report.subject.kind='working-state',f=>f.report.subject.manuscriptId='m1',f=>f.report.subject.evidenceDigest=structuredClone(f.report.subject.stateDigest)]){
+  const f=validationBridgeFixture();change(f);bindValidation(f);assert.deepEqual(bridge(f).diagnostics,['UNSUPPORTED_SUBJECT_BINDING']);
+ }
+});
+test('SPEC-180 bridge requires independent expected profile',()=>{
+ const f=validationBridgeFixture();delete f.expectedManifest;assert.deepEqual(bridge(f).diagnostics,['TRUSTED_PROFILE_UNAVAILABLE']);
+ const g=validationBridgeFixture();g.report.manifest.checks.pop();g.report.checks.pop();g.report.summary=summarizeValidation(g.report.checks,[]);bindValidation(g);
+ assert.deepEqual(bridge(g).diagnostics,['VALIDATION_REPORT_INCONSISTENT']);
+ const h=validationBridgeFixture();h.expectedManifest.checks=[];assert.deepEqual(bridge(h).diagnostics,['TRUSTED_PROFILE_INVALID']);
+});
+test('SPEC-180 bridge rejects incomplete and forged pass summaries',()=>{
+ for(const status of ['skipped','error']){
+  const f=validationBridgeFixture();Object.assign(f.report.checks[0],{status,complete:false});
+  f.report.summary=summarizeValidation(f.report.checks,[]);bindValidation(f);assert.deepEqual(bridge(f).diagnostics,['INDETERMINATE_VALIDATION_CLAIM']);
+  f.report.summary.outcome='valid';bindValidation(f);assert.deepEqual(bridge(f).diagnostics,['VALIDATION_REPORT_INCONSISTENT']);
+ }
+});
+test('SPEC-180 bridge distinguishes reported failure and outcome mismatch',()=>{
+ const f=validationBridgeFixture();validationFinding(f);bindValidation(f);
+ assert.deepEqual(bridge(f).diagnostics,['VALIDATION_OUTCOME_MISMATCH']);
+ f.exchange.status='failed';f.exchange.validation.outcome='fail';
+ assert.equal(bridge(f).validationOutcome,'reported-fail');
+});
+test('SPEC-180 bridge does not accept completion with no validation',()=>{
+ const f=validationBridgeFixture();f.exchange.status='completed-with-loss';f.exchange.coverage='incomplete';f.exchange.validation={outcome:'not-run'};delete f.report;
+ assert.deepEqual(bridge(f).diagnostics,['COMPLETION_REQUIRES_VALIDATION']);
+ f.exchange.status='failed';assert.deepEqual(bridge(f).diagnostics,['VALIDATION_NOT_RUN']);
+ const g=validationBridgeFixture();delete g.report;assert.deepEqual(bridge(g).diagnostics,['VALIDATION_EVIDENCE_UNAVAILABLE']);
+});
+test('SPEC-180 bridge checks schema and resource bounds',()=>{
+ const f=validationBridgeFixture();f.report.createdAt='not-a-date';bindValidation(f);assert.deepEqual(bridge(f).diagnostics,['VALIDATION_SCHEMA_INVALID']);
+ const g=validationBridgeFixture();g.targetBytes=Buffer.alloc(4*1024*1024+1);assert.deepEqual(bridge(g).diagnostics,['RESOURCE_OR_INPUT_LIMIT']);
+ assert.deepEqual(reviewExchangeValidation({exchangeBytes:Buffer.from('{'),targetBytes:Buffer.alloc(0)}).diagnostics,['INVALID_JSON']);
+});
