@@ -2,12 +2,12 @@
 id: import-export-model
 title: OMI-SPEC-340 — Import- és exportmodell
 sidebar_label: Import- és exportmodell
-description: Az OMI-SPEC-340 Draft 0.4.0 magyar nyelvű, tájékoztató áttekintése.
+description: Az OMI-SPEC-340 Draft 0.5.0 magyar nyelvű, tájékoztató áttekintése.
 ---
 
 # OMI-SPEC-340 — Import- és exportmodell
 
-**Állapot:** Draft 0.4.0 — 2026. november 30.
+**Állapot:** Draft 0.5.0 — 2026. november 30.
 
 **Ez a magyar oldal tájékoztató összefoglaló, nem a teljes normatív fordítás.** A kötelező követelményeket az [angol nyelvű OMI-SPEC-340](https://openmanuscript.org/docs/specifications/import-export-model/) rögzíti, `REQ-IO-001`–`REQ-IO-034` azonosítókkal. A tervezet még nem minősül stabil szabványnak, és nem igazolja automatikusan a Studio megfelelőségét.
 
@@ -118,3 +118,5 @@ Az egységes jegyzetkonverziós referencia-tesztkorpusz tíz rögzített esetet 
 A külön JATS–HTML bibliográfiai referenciaadapter mindkét irányban megőrzi a rendezett, szöveges bibliográfiai tételeket, azonosítóikat és nyelvi jelöléseiket, a még nem idézett tételeket, a szövegközi hivatkozások helyi céljait, ismétlődéseit, Unicode-kódpontpozícióit és látható idézetjelöléseit. A strukturált bibliográfiai mezők, DOI-szemantika, csoportos idézetek, hivatkozási stílusfeldolgozás, jegyzetekkel való együttes konverzió, teljes szabványvalidáció és a Studio-adapterek még nem igazoltak.
 
 A külön strukturált JATS–HTML bibliográfiai profil folyóiratcikkek és könyvek rendezett személynévadatait, címét, folyóiratát, évét, kiadóját, évfolyamát, füzetszámát, kezdő és záró oldalszámát, DOI-, ISBN- és ISSN-mezőit őrzi meg. A JATS elemeihez kísérleti HTML `data-omi-*` mezőjelölések tartoznak; a hiányzó opcionális mezőket nem egészíti ki. A mezőhatárokat és a szerzők sorrendjét az összefűzött szövegtől külön ellenőrzi. Az azonosítók érvényessége, feloldása, a publikációra kész bibliográfiai megjelenítés, egyéb kiadványtípusok, csoportos idézetek, teljes szabványvalidáció és a Studio-adapterek még nem igazoltak.
+
+A Draft 0.5.0 a #233–#271 PR-ekben beépített, 13.9–13.39. szakaszokhoz tartozó referencia-vizsgálatokat és konverziókat összegzi: hat formátum, formázott és vegyes jegyzetek, egységes jegyzetkorpusz, szöveges és strukturált JATS–HTML bibliográfia. A végső fejlesztési ágon 291 natív teszt sikeres volt. A 34 normatív követelmény, a meglévő séma- és profilazonosítók, valamint a Draft állapot változatlan. A teljes szabványvalidáció és a Studio-megfelelőség továbbra sem igazolt.

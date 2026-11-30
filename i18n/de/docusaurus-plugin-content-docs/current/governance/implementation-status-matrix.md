@@ -35,11 +35,13 @@ Die 25 aktiven Entwürfe entsprechen dem aktuellen kanonischen Register, nicht d
 | `OMI-SPEC-310` | Plattform-API | 0.2.0 |
 | `OMI-SPEC-320` | Dateiformat | 0.3.0 |
 | `OMI-SPEC-330` | Containerarchitektur | 0.2.0 |
-| `OMI-SPEC-340` | Import- und Exportmodell | 0.4.0 |
+| `OMI-SPEC-340` | Import- und Exportmodell | 0.5.0 |
 | `OMI-SPEC-350` | Fähigkeits- und Konformitätsmodell | 0.1.0 |
 | `OMI-SPEC-360` | Forschungsprojektmodell | 0.1.0 |
 
 {/* current-draft-versions:end */}
+
+**OMI-SPEC-340 Draft 0.5.0:** integrierte Referenztests bis Abschnitt 13.39 (#233–#271), formatierte mehrabsätzige und gemischte Notizen, zehn Notizfälle und strukturierte JATS-/HTML-Bibliografie. 291 native Tests auf dem letzten Entwicklungsstand bestanden; keine vollständige native Validierung oder Studio-Konformität.
 
 Nachweismatrix 0.16.0 mit Ergänzung vom 11. November 2026. Der Quellenbestand für 24 Modelle behält den Stand vom 31. Oktober. Alle Modelle bleiben Draft; Studio verwendet das Dateiformat 0.3.0. Für die untersuchten 66 Anforderungen aus vier Kernmodellen bestehen nun 66 Teilnachweise, 0 Anforderungen sind ohne Beobachtung und 0 vollständig belegt. Die letzten elf IDs erhalten 22 neue Studio-Prüffälle. Dies ist weder vollständige Konformität noch ein Fertigstellungsprozentsatz.
 

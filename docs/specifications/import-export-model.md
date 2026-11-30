@@ -19,13 +19,13 @@ keywords:
 |---|---|
 | Identifier | `OMI-SPEC-340` |
 | Title | Import and Export Model |
-| Version | `0.4.0` |
+| Version | `0.5.0` |
 | Status | Draft |
 | Document type | Normative draft with informative examples |
 | Normative language | English |
 | Editors | OMI maintainers |
 | Last updated | 2026-11-30 |
-| Replaces | `0.3.0` Draft |
+| Replaces | `0.4.0` Draft |
 | Replaced by | None |
 | Depends on | `OMI-SPEC-100`, `OMI-SPEC-140`, `OMI-SPEC-180`, `OMI-SPEC-220`, `OMI-SPEC-320` |
 | Related specifications | `OMI-SPEC-110`, `OMI-SPEC-130`, `OMI-SPEC-160`, `OMI-SPEC-170`, `OMI-SPEC-210`, `OMI-SPEC-225`, `OMI-SPEC-230`, `OMI-SPEC-240`, `OMI-SPEC-330`, `OMI-SPEC-350` |
@@ -43,7 +43,7 @@ A successful file conversion is not necessarily lossless, editable, reversible, 
 
 ## 2. Status of this document
 
-This is **OMI-SPEC-340 Draft 0.4.0**. Its data vocabulary, report serialization, profile registry and test corpus may change incompatibly before a stable edition. The canonical OMI specification registry determines the effective lifecycle state after this draft is merged. No conformant converter, certified format adapter, or approved conformance suite is implied by publishing this document.
+This is **OMI-SPEC-340 Draft 0.5.0**. Its data vocabulary, report serialization, profile registry and test corpus may change incompatibly before a stable edition. The canonical OMI specification registry determines the effective lifecycle state after this draft is merged. No conformant converter, certified format adapter, or approved conformance suite is implied by publishing this document.
 
 Implementations describing support MUST identify the exact specification revision and mapping-profile revision they implement.
 
@@ -582,7 +582,7 @@ The example values are illustrative; `sha256:example` is not an actual digest. T
 
 ## 20. Implementation status
 
-Studio has DOCX import and several export paths; these do not by themselves demonstrate compliance with this draft. Draft 0.2.0 proposes a bounded report review schema and consistency validator; Draft 0.3.0 adds a six-format construct catalog, bounded semantic snapshot schema and comparator with synthetic tests. Draft 0.4.0 consolidates the merged informative native DOCX/ODT/JATS body, reference, table/media, grid, nested hierarchy and style-declaration review tools (sections 13.3–13.8). Their scope is partial; the existing schema and profile identifiers and all 34 normative requirement identifiers remain unchanged. Canonical mapping/report schemas, approved format-specific mappings, actual conversion and validated round-trip suites, Studio integration and independent evidence remain open. Refer to the [implementation matrix](https://openmanuscript.org/docs/governance/implementation-status-matrix/) for the evidence boundary.
+Studio has DOCX import and several export paths; these do not by themselves demonstrate compliance with this draft. Draft 0.2.0 proposes a bounded report review schema and consistency validator; Draft 0.3.0 adds a six-format construct catalog, bounded semantic snapshot schema and comparator with synthetic tests. Draft 0.4.0 consolidates the merged informative native DOCX/ODT/JATS body, reference, table/media, grid, nested hierarchy and style-declaration review tools (sections 13.3–13.8). Draft 0.5.0 incorporates the merged informative evidence in sections 13.9–13.39 (PRs #233–#271): six-format native observations and projections, bounded loss and validation checks, restricted bidirectional conversions, multi-paragraph and formatted notes, mixed note classes, the ten-case note corpus, and plain and structured JATS/HTML bibliographies. The final stacked head passed 291 native exchange tests. These are restricted reference conversions, not verified production adapters. The existing schema and profile identifiers and all 34 normative requirement identifiers remain unchanged. Canonical mapping/report schemas, approved format-specific mappings and conformance suites, production conversion, complete native validation, Studio integration and independent evidence remain open. Refer to the [implementation matrix](https://openmanuscript.org/docs/governance/implementation-status-matrix/) for the evidence boundary.
 
 ## 21. Unresolved issues
 
@@ -596,6 +596,7 @@ Studio has DOCX import and several export paths; these do not by themselves demo
 
 | Version | Date | Change |
 |---|---|---|
+| 0.5.0 | 2026-11-30 | Consolidated informative six-format reference exchange, loss/validation evidence, formatted and mixed notes, unified note corpus and structured bibliography (PRs #233–#271; sections 13.9–13.39). No normative requirement, existing schema/profile identifier or lifecycle change. |
 | 0.4.0 | 2026-11-30 | Consolidated merged native-format observation and bounded topology/style review evidence (PRs #227–#232); no change to the normative requirement set, existing schema identifiers or lifecycle. |
 | 0.3.0 | 2026-11-29 | Proposed six-format mapping catalog and bounded semantic snapshot comparison; no lifecycle promotion. |
 | 0.2.0 | 2026-11-29 | Bounded exchange review schema, report consistency rules and synthetic regression tests; all 34 requirement identifiers retained. |

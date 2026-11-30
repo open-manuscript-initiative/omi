@@ -2,12 +2,12 @@
 id: import-export-model
 title: OMI-SPEC-340 — Import- und Exportmodell
 sidebar_label: Import- und Exportmodell
-description: Nichtnormativer deutschsprachiger Überblick über den Entwurf OMI-SPEC-340 0.4.0.
+description: Nichtnormativer deutschsprachiger Überblick über den Entwurf OMI-SPEC-340 0.5.0.
 ---
 
 # OMI-SPEC-340 — Import- und Exportmodell
 
-**Stand:** Draft 0.4.0 — 30. November 2026.
+**Stand:** Draft 0.5.0 — 30. November 2026.
 
 **Diese Seite ist eine informative Zusammenfassung, keine vollständige normative Übersetzung.** Der verbindliche Text ist der [englische OMI-SPEC-340-Entwurf](https://openmanuscript.org/docs/specifications/import-export-model/) mit den Anforderungen `REQ-IO-001` bis `REQ-IO-034`. Ein Entwurf ist keine stabile Spezifikation und bestätigt keine Studio-Konformität.
 
@@ -114,3 +114,5 @@ Ein separater eingeschränkter JATS-/HTML-Bibliografierunner prüft beide Richtu
 Ein separater eingeschränkter strukturierter JATS-/HTML-Bibliografierunner prüft Zeitschriftenartikel und Bücher, geordnete Personennamen und elf ausgewählte Felder einschließlich DOI, ISBN und ISSN. Explizite experimentelle HTML-Feldmarkierungen und JATS-Zitationselemente werden verglichen; fehlende optionale Felder werden nicht ergänzt. Kennungsvalidität, Auflösung, publikationsfertige Darstellung, weitere Publikationstypen, gruppierte Zitationen, native Validierung und Studio-Konformität bleiben ungeprüft.
 
 Ein normatives JSON-Schema für Mapping-Profile und Berichte, geprüfte formatbezogene Zuordnungen (z. B. DOCX, ODT, JATS, HTML, EPUB und IDML), Test-Fixtures und unabhängige Interoperabilitätsnachweise stehen noch aus. Der tatsächliche Implementierungsstand ist in der [OMI-Statusmatrix](https://openmanuscript.org/docs/governance/implementation-status-matrix/) getrennt dokumentiert.
+
+Draft 0.5.0 fasst die integrierten Referenzprüfungen und Konvertierungen der Abschnitte 13.9–13.39 (#233–#271) zusammen: sechs Formate, formatierte und gemischte Notizen, einheitlicher Notizkorpus sowie textuelle und strukturierte JATS-/HTML-Bibliografie. 291 native Tests auf dem letzten Entwicklungsstand bestanden. Alle 34 normativen Anforderungen, vorhandene Schema- und Profilkennungen und der Draft-Status bleiben unverändert. Vollständige native Validierung und Studio-Konformität sind nicht nachgewiesen.
