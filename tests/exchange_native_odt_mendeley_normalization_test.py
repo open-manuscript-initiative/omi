@@ -88,8 +88,12 @@ class LegacyMendeleyODTTest(unittest.TestCase):
         report,files=m.run(source,"hu")
         self.assertFalse(report["bridgeReady"])
         self.assertEqual(len(json.loads(files["inventory.json"])["citations"]),1)
-        zotero=previous.m.run(previous.odt(previous.p(previous.ref())),"hu")[0]
+        zotero=previous.m.run(previous.odt(previous.p("Body "+previous.ref())),"hu")[0]
         self.assertTrue(zotero["bridgeReady"],zotero["blockers"])
+        empty,files=previous.m.run(previous.odt(previous.p(previous.ref())),"hu")
+        self.assertFalse(empty["bridgeReady"])
+        self.assertEqual(set(files),{"inventory.json"})
+        self.assertIn("BRIDGE_PROFILE_VALIDATION_FAILED",[b["code"] for b in empty["blockers"]])
         source=previous.odt(previous.p(ref())+'<text:section text:name="Mendeley Bibliography CSL_BIBLIOGRAPHY"><text:p>Reference</text:p></text:section>')
         report,files=m.run(source,"hu")
         self.assertFalse(report["bridgeReady"])
