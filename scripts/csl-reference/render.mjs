@@ -32,17 +32,15 @@ function read(path,max=MAX){
   }finally{closeSync(fd);}
 }
 function xml(raw,kind){
-  const text=new TextDecoder('utf-8',{fatal:true}).decode(bounded(raw,XML_MAX));
-  if(/<!\s*(?:DOCTYPE|ENTITY)\b/i.test(text)||text.includes('\0'))fail('UNSAFE_CSL_XML');
-  const clean=text.replace(/<!--[\s\S]*?-->/g,'').trim().replace(/^<\?xml\s+[^?]*\?>\s*/,'');
-  if(clean.includes('<?')||clean.includes('<!'))fail('UNSAFE_CSL_XML');
-  if(kind==='style'){
-    const root=clean.match(/^<style\b[^>]*>/);
-    if(!root||!/\bclass\s*=\s*["']in-text["']/.test(root[0])||
-       /\brel\s*=\s*["']independent-parent["']/.test(clean)||!/<bibliography(?:\s|>)/.test(clean))
-      fail('UNSUPPORTED_CSL_STYLE');
-  }else if(!/^<locale\b/.test(clean))fail('UNSUPPORTED_CSL_LOCALE');
-  return text;
+  const p=spawnSync('python3',['-B',join(HERE,'validate-xml.py'),kind],{
+    input:bounded(raw,XML_MAX),encoding:'utf8',timeout:15000,maxBuffer:XML_MAX*4
+  });
+  if(p.error||p.status!==0){
+    const code=p.stderr?.trim();
+    fail(['UNSAFE_CSL_XML','UNSUPPORTED_CSL_STYLE','UNSUPPORTED_CSL_LOCALE','RESOURCE_LIMIT'].includes(code)?code:'UNSAFE_CSL_XML');
+  }
+  if(!p.stdout)fail('UNSAFE_CSL_XML');
+  return p.stdout;
 }
 function verifyBridge(files){
   if(!files||Object.keys(files).length!==NAMES.length||NAMES.some(k=>!Object.hasOwn(files,k)))
