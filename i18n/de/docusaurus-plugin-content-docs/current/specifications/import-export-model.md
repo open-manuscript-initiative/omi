@@ -55,4 +55,6 @@ Eine begrenzte HTML-Beobachtung erfasst lexikalische Textblöcke, Inline-Auszeic
 
 Eine begrenzte EPUB-Beobachtung erfasst OPF-Metadaten, Manifest, Lesereihenfolge, hierarchische Navigation, ausgewählte XHTML-Textblöcke und SHA-256-Digests paketinterner Mediendateien. Externe Ressourcen werden nicht abgerufen; geschützte Pakete, alternative Darstellungen, vollständige EPUB-Validierung und visuelle Gleichwertigkeit bleiben außerhalb des Prüfumfangs.
 
+Eine begrenzte IDML-Beobachtung erfasst Designmap-Verweise, Druckbögen, Seiten, gruppierte Rahmen, verkettete Textrahmen, Textabschnitte sowie ausgewählte Absatz-, Zeichen- und Objektstildeklarationen. Fehlende Verweise, inkonsistente Rahmenverkettungen und Zyklen werden diagnostiziert. Externe Bild-URIs werden weder kopiert noch abgerufen. Effektive Stilkaskaden, komplexe Textstrukturen, Mediendateien, Seitenzuordnung und visuelle Gleichwertigkeit bleiben ungeprüft.
+
 Ein normatives JSON-Schema für Mapping-Profile und Berichte, geprüfte formatbezogene Zuordnungen (z. B. DOCX, ODT, JATS, HTML, EPUB und IDML), Test-Fixtures und unabhängige Interoperabilitätsnachweise stehen noch aus. Der tatsächliche Implementierungsstand ist in der [OMI-Statusmatrix](https://openmanuscript.org/docs/governance/implementation-status-matrix/) getrennt dokumentiert.
