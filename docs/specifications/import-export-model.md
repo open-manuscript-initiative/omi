@@ -406,6 +406,14 @@ Both directed conversions create native paragraph elements rather than encoding 
 
 Run `python3 scripts/run-exchange-office-multiparagraph-note-roundtrip.py docx odt INPUT.docx NEW_OUTPUT_DIRECTORY` or the reverse route. Native-standard validation, automatic numbering, pagination, note formatting and effective note language, canonical OMI and actual Studio adapter conformance remain unverified. Aggregate coverage remains incomplete.
 
+### 13.28 Restricted multi-paragraph JATS/HTML note fixture round trips
+
+The offline runner `scripts/run-exchange-web-multiparagraph-note-roundtrip.py` extends the separate plain multi-paragraph note model from section 13.27 to JATS and HTML. It retains the experimental note-class markers and local reference mappings from section 13.23, class-scoped IDs, owning paragraph and Unicode code-point offsets. Each note contains an ordered array of up to 16 plain paragraphs, including empty paragraphs, with a total limit of 256 note paragraphs per fixture. Both directed transformations emit explicit native paragraph elements.
+
+The existing native JATS and HTML observers read the original note inventory, text and anchors. JATS joins note paragraphs with a line feed, whereas the HTML lexical observer concatenates their content without separators. A separate native paragraph walk checks the ordered array and reconciles it with the format-specific lexical observation. Seven selected invariants compare the source, target and returned observations. Regression fixtures demonstrate that merging or deleting empty HTML paragraphs can leave the original lexical observation unchanged, but is detected by the new paragraph-boundary check. SHA-256 binds all four artifacts.
+
+Run `python3 scripts/run-exchange-web-multiparagraph-note-roundtrip.py jats html INPUT.xml NEW_OUTPUT_DIRECTORY` or the reverse route. Strict reconstruction rejects unknown structure, formatting, orphan notes and repeated calls. The previous single-paragraph profiles remain unchanged. The JATS class markers are profile-specific, not normative classifications. Native-standard validation, accessibility, rendering, effective note language, numbering, formatted note content, canonical OMI and actual Studio adapter conformance remain unverified. Aggregate coverage remains incomplete.
+
 ## 14. Security, privacy and integrity considerations
 
 **REQ-IO-031:** Processors MUST bound resource consumption, reject unsafe archive paths and active payload execution, and MUST NOT fetch remote resources or dereference external entities without an explicit allowlist and authorization.
