@@ -10,6 +10,7 @@ import re
 import stat
 import sys
 import zipfile
+import zlib
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
@@ -71,7 +72,7 @@ def package(data, required):
                 n = i.filename
                 parts = n.rstrip("/").split("/")
                 mode = i.external_attr >> 16
-                if (not n or n.startswith("/") or "\\" in n or ":" in n or
+                if (not n or "\x00" in i.orig_filename or n.startswith("/") or "\\" in n or ":" in n or
                     any(p in ("", ".", "..") for p in parts) or
                     n.casefold() in seen or stat.S_ISLNK(mode) or i.flag_bits & 1):
                     raise ReviewError("UNSAFE_ARCHIVE")
@@ -88,7 +89,7 @@ def package(data, required):
                     raise ReviewError("RESOURCE_LIMIT")
                 output[n] = value
             return output
-    except (zipfile.BadZipFile, RuntimeError, NotImplementedError, OSError, EOFError):
+    except (zipfile.BadZipFile, RuntimeError, NotImplementedError, OSError, EOFError, zlib.error):
         raise ReviewError("INVALID_ARCHIVE") from None
 
 
@@ -123,6 +124,10 @@ def extract(data, fmt):
         blocks.append(dict(id=identifier, parentId=parent, kind=kind, text=text, language=lang or "und"))
         return identifier
 
+    def check_container_text(node):
+        if (node.text or '').strip() or any((c.tail or '').strip() for c in node):
+            incomplete('UNSUPPORTED_MIXED_CONTENT')
+
     def simple_text(node):
         if len(node):
             incomplete("UNSUPPORTED_INLINE")
@@ -140,17 +145,20 @@ def extract(data, fmt):
         body = root.find(W + "body")
         if root.tag != W + "document" or body is None:
             raise ReviewError("INVALID_DOCUMENT_ROOT")
+        check_container_text(body)
         for p in body:
             if p.tag == W + "sectPr":
                 continue
             if p.tag != W + "p":
                 incomplete("UNSUPPORTED_BLOCK")
                 continue
+            check_container_text(p)
             text = []
             for run in p:
                 if run.tag != W + "r":
                     incomplete("UNSUPPORTED_INLINE_OR_STYLE")
                     continue
+                check_container_text(run)
                 for n in run:
                     if n.tag == W + "t":
                         text.append(simple_text(n))
@@ -182,6 +190,7 @@ def extract(data, fmt):
             raise ReviewError("INVALID_DOCUMENT_ROOT")
 
         def walk(container, parent, lang):
+            check_container_text(container)
             lang = container.get(X + "lang", lang)
             for p in container:
                 local_lang = p.get(X + "lang", lang)
