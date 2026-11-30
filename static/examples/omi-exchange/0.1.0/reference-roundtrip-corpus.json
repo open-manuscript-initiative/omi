@@ -1,0 +1,222 @@
+{
+  "profile": "urn:omi:profile:reference-roundtrip-corpus:0.1.0",
+  "scope": "Synthetic multilingual text fixtures, independently authored; no private data or native application conformance.",
+  "cases": [
+    {
+      "id": "jats-html",
+      "sourceFormat": "jats",
+      "targetFormat": "html",
+      "source": {
+        "text": "<article xml:lang=\"en\" dtd-version=\"1.4\"><front><article-meta><title-group><article-title>OMI exchange fixture</article-title></title-group></article-meta></front><body><p id=\"p1\" xml:lang=\"hu\">Árvíztűrő &amp; &lt;szöveg&gt;</p><p id=\"p2\" xml:lang=\"de\">Grüße – Beispiel</p><p id=\"p3\" xml:lang=\"ar\">مرحبا بالعالم</p></body></article>"
+      },
+      "expected": [
+        {
+          "id": "p1",
+          "kind": "paragraph",
+          "text": "Árvíztűrő & <szöveg>",
+          "language": "hu"
+        },
+        {
+          "id": "p2",
+          "kind": "paragraph",
+          "text": "Grüße – Beispiel",
+          "language": "de"
+        },
+        {
+          "id": "p3",
+          "kind": "paragraph",
+          "text": "مرحبا بالعالم",
+          "language": "ar"
+        }
+      ]
+    },
+    {
+      "id": "html-jats",
+      "sourceFormat": "html",
+      "targetFormat": "jats",
+      "source": {
+        "text": "<!doctype html><html lang=\"en\"><head><title>OMI exchange fixture</title></head><body><p id=\"p1\" lang=\"hu\">Árvíztűrő &amp; &lt;szöveg&gt;</p><p id=\"p2\" lang=\"de\">Grüße – Beispiel</p><p id=\"p3\" lang=\"ar\">مرحبا بالعالم</p></body></html>"
+      },
+      "expected": [
+        {
+          "id": "p1",
+          "kind": "paragraph",
+          "text": "Árvíztűrő & <szöveg>",
+          "language": "hu"
+        },
+        {
+          "id": "p2",
+          "kind": "paragraph",
+          "text": "Grüße – Beispiel",
+          "language": "de"
+        },
+        {
+          "id": "p3",
+          "kind": "paragraph",
+          "text": "مرحبا بالعالم",
+          "language": "ar"
+        }
+      ]
+    },
+    {
+      "id": "docx-odt",
+      "sourceFormat": "docx",
+      "targetFormat": "odt",
+      "source": {
+        "members": [
+          [
+            "[Content_Types].xml",
+            "<Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\"><Default Extension=\"rels\" ContentType=\"application/vnd.openxmlformats-package.relationships+xml\"/><Override PartName=\"/word/document.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml\"/></Types>"
+          ],
+          [
+            "_rels/.rels",
+            "<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Id=\"rId1\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument\" Target=\"word/document.xml\"/></Relationships>"
+          ],
+          [
+            "word/document.xml",
+            "<w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" xmlns:w14=\"http://schemas.microsoft.com/office/word/2010/wordml\"><w:body><w:p w14:paraId=\"12345612\"><w:r><w:rPr><w:lang w:val=\"hu\"/></w:rPr><w:t xml:space=\"preserve\">Árvíztűrő &amp; &lt;szöveg&gt;</w:t></w:r></w:p><w:p w14:paraId=\"12345613\"><w:r><w:rPr><w:lang w:val=\"de\"/></w:rPr><w:t xml:space=\"preserve\">Grüße – Beispiel</w:t></w:r></w:p><w:p w14:paraId=\"12345614\"><w:r><w:rPr><w:lang w:val=\"ar\"/></w:rPr><w:t xml:space=\"preserve\">مرحبا بالعالم</w:t></w:r></w:p></w:body></w:document>"
+          ]
+        ]
+      },
+      "expected": [
+        {
+          "id": "p12345612",
+          "kind": "paragraph",
+          "text": "Árvíztűrő & <szöveg>",
+          "language": "hu"
+        },
+        {
+          "id": "p12345613",
+          "kind": "paragraph",
+          "text": "Grüße – Beispiel",
+          "language": "de"
+        },
+        {
+          "id": "p12345614",
+          "kind": "paragraph",
+          "text": "مرحبا بالعالم",
+          "language": "ar"
+        }
+      ]
+    },
+    {
+      "id": "odt-docx",
+      "sourceFormat": "odt",
+      "targetFormat": "docx",
+      "source": {
+        "members": [
+          [
+            "mimetype",
+            "application/vnd.oasis.opendocument.text"
+          ],
+          [
+            "content.xml",
+            "<office:document-content xmlns:office=\"urn:oasis:names:tc:opendocument:xmlns:office:1.0\" xmlns:text=\"urn:oasis:names:tc:opendocument:xmlns:text:1.0\" office:version=\"1.3\"><office:body><office:text><text:p xml:id=\"p12345612\" xml:lang=\"hu\">Árvíztűrő &amp; &lt;szöveg&gt;</text:p><text:p xml:id=\"p12345613\" xml:lang=\"de\">Grüße – Beispiel</text:p><text:p xml:id=\"p12345614\" xml:lang=\"ar\">مرحبا بالعالم</text:p></office:text></office:body></office:document-content>"
+          ],
+          [
+            "META-INF/manifest.xml",
+            "<manifest:manifest xmlns:manifest=\"urn:oasis:names:tc:opendocument:xmlns:manifest:1.0\" manifest:version=\"1.3\"><manifest:file-entry manifest:full-path=\"/\" manifest:media-type=\"application/vnd.oasis.opendocument.text\"/><manifest:file-entry manifest:full-path=\"content.xml\" manifest:media-type=\"text/xml\"/></manifest:manifest>"
+          ]
+        ]
+      },
+      "expected": [
+        {
+          "id": "p12345612",
+          "kind": "paragraph",
+          "text": "Árvíztűrő & <szöveg>",
+          "language": "hu"
+        },
+        {
+          "id": "p12345613",
+          "kind": "paragraph",
+          "text": "Grüße – Beispiel",
+          "language": "de"
+        },
+        {
+          "id": "p12345614",
+          "kind": "paragraph",
+          "text": "مرحبا بالعالم",
+          "language": "ar"
+        }
+      ]
+    },
+    {
+      "id": "epub-idml",
+      "sourceFormat": "epub",
+      "targetFormat": "idml",
+      "source": {
+        "members": [
+          [
+            "mimetype",
+            "application/epub+zip"
+          ],
+          [
+            "META-INF/container.xml",
+            "<container xmlns=\"urn:oasis:names:tc:opendocument:xmlns:container\" version=\"1.0\"><rootfiles><rootfile full-path=\"EPUB/book.opf\" media-type=\"application/oebps-package+xml\"/></rootfiles></container>"
+          ],
+          [
+            "EPUB/book.opf",
+            "<package xmlns=\"http://www.idpf.org/2007/opf\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" version=\"3.0\" unique-identifier=\"uid\"><metadata><dc:identifier id=\"uid\">urn:omi:fixture:publication-text</dc:identifier><dc:title>OMI exchange fixture</dc:title><dc:language>en</dc:language><meta property=\"dcterms:modified\">2020-01-01T00:00:00Z</meta></metadata><manifest><item id=\"text\" href=\"text.xhtml\" media-type=\"application/xhtml+xml\"/><item id=\"nav\" href=\"nav.xhtml\" media-type=\"application/xhtml+xml\" properties=\"nav\"/></manifest><spine><itemref idref=\"text\"/></spine></package>"
+          ],
+          [
+            "EPUB/text.xhtml",
+            "<html xmlns=\"http://www.w3.org/1999/xhtml\" xmlns:epub=\"http://www.idpf.org/2007/ops\" xml:lang=\"en\" lang=\"en\"><head><title>OMI exchange fixture</title></head><body><p id=\"u000001\">Árvíztűrő &amp; &lt;szöveg&gt;</p><p id=\"u000002\">Grüße – مرحبا</p></body></html>"
+          ],
+          [
+            "EPUB/nav.xhtml",
+            "<html xmlns=\"http://www.w3.org/1999/xhtml\" xmlns:epub=\"http://www.idpf.org/2007/ops\" xml:lang=\"en\" lang=\"en\"><head><title>OMI exchange fixture</title></head><body><nav epub:type=\"toc\"><h1>OMI exchange fixture</h1><ol><li><a href=\"text.xhtml\">OMI exchange fixture</a></li></ol></nav></body></html>"
+          ]
+        ]
+      },
+      "expected": [
+        {
+          "id": "u000001",
+          "text": "Árvíztűrő & <szöveg>"
+        },
+        {
+          "id": "u000002",
+          "text": "Grüße – مرحبا"
+        }
+      ]
+    },
+    {
+      "id": "idml-epub",
+      "sourceFormat": "idml",
+      "targetFormat": "epub",
+      "source": {
+        "members": [
+          [
+            "mimetype",
+            "application/vnd.adobe.indesign-idml-package"
+          ],
+          [
+            "designmap.xml",
+            "<Document xmlns:idPkg=\"http://ns.adobe.com/AdobeInDesign/idml/1.0/packaging\" DOMVersion=\"20.0\" StoryList=\"u000001 u000002\"><idPkg:Spread src=\"Spreads/Spread_fixture.xml\"/><idPkg:Story src=\"Stories/Story_u000001.xml\"/><idPkg:Story src=\"Stories/Story_u000002.xml\"/></Document>"
+          ],
+          [
+            "Spreads/Spread_fixture.xml",
+            "<idPkg:Spread xmlns:idPkg=\"http://ns.adobe.com/AdobeInDesign/idml/1.0/packaging\" DOMVersion=\"20.0\"><Spread Self=\"fixture-spread\" PageCount=\"1\"><Page Self=\"fixture-page\" Name=\"1\" GeometricBounds=\"0 0 842 595\"/><TextFrame Self=\"fixture-frame-1\" ParentStory=\"u000001\" PreviousTextFrame=\"n\" NextTextFrame=\"n\"/><TextFrame Self=\"fixture-frame-2\" ParentStory=\"u000002\" PreviousTextFrame=\"n\" NextTextFrame=\"n\"/></Spread></idPkg:Spread>"
+          ],
+          [
+            "Stories/Story_u000001.xml",
+            "<idPkg:Story xmlns:idPkg=\"http://ns.adobe.com/AdobeInDesign/idml/1.0/packaging\" DOMVersion=\"20.0\"><Story Self=\"u000001\"><ParagraphStyleRange><CharacterStyleRange><Content>Árvíztűrő &amp; &lt;szöveg&gt;</Content></CharacterStyleRange></ParagraphStyleRange></Story></idPkg:Story>"
+          ],
+          [
+            "Stories/Story_u000002.xml",
+            "<idPkg:Story xmlns:idPkg=\"http://ns.adobe.com/AdobeInDesign/idml/1.0/packaging\" DOMVersion=\"20.0\"><Story Self=\"u000002\"><ParagraphStyleRange><CharacterStyleRange><Content>Grüße – مرحبا</Content></CharacterStyleRange></ParagraphStyleRange></Story></idPkg:Story>"
+          ]
+        ]
+      },
+      "expected": [
+        {
+          "id": "u000001",
+          "text": "Árvíztűrő & <szöveg>"
+        },
+        {
+          "id": "u000002",
+          "text": "Grüße – مرحبا"
+        }
+      ]
+    }
+  ]
+}
