@@ -44,13 +44,13 @@ This specification defines the portable logical representation of an Open Manusc
 
 The format represents scholarly state rather than page layout or an editor's runtime state. An implementation may store the same manuscript in a database, an event log, multiple files, or another internal form, but an exported OMI manuscript conforming to this specification has the same observable JSON semantics.
 
-This specification deliberately does not define the physical `.omi` archive, ZIP entry layout, checksums, compression, or package path rules. Those concerns belong to [OMI-SPEC-330 — Container Architecture](./container-architecture.md). A container may carry a document conforming to this specification as one of its parts.
+This specification deliberately does not define the physical `.omi` archive, ZIP entry layout, checksums, compression, or package path rules. Those concerns belong to [OMI-SPEC-330 — Container Architecture](https://openmanuscript.org/docs/specifications/container-architecture/). A container may carry a document conforming to this specification as one of its parts.
 
 ### Choosing a file (informative)
 
 For most people, `.omi` is the recommended choice for saving, sharing, transferring, or backing up a complete manuscript. It is the portable package format and can include the manuscript and related resources such as media assets. You do not normally need to export both formats.
 
-Choose `.omi.json` when you specifically need the manuscript as directly readable JSON for inspection, automation, or a software integration. It is the logical manuscript representation, not the `.omi` ZIP package; related media files may not be bundled with it. If you are unsure, choose `.omi`. See [OMI-SPEC-330 — Container Architecture](./container-architecture.md) for package details.
+Choose `.omi.json` when you specifically need the manuscript as directly readable JSON for inspection, automation, or a software integration. It is the logical manuscript representation, not the `.omi` ZIP package; related media files may not be bundled with it. If you are unsure, choose `.omi`. See [OMI-SPEC-330 — Container Architecture](https://openmanuscript.org/docs/specifications/container-architecture/) for package details.
 
 ## 2. Status of this document
 
@@ -362,6 +362,7 @@ The following root members are defined for interoperable exchange. Their detaile
   "locale": "en",
   "title": "A portable manuscript",
   "sections": [],
+  "sourceAttributions": [],
   "createdAt": "2026-09-05T08:00:00Z",
   "updatedAt": "2026-09-05T08:00:00Z"
 }
@@ -697,6 +698,16 @@ A migrator for the Open Manuscript Studio precursor representation should:
 
 **REQ-FMT-059:** Changing only `schema` or `omi.version` does not constitute migration and MUST NOT be represented as successful conversion.
 
+
+### 17.4 Bounded 0.2.0 to 0.3.0 migration-candidate review
+
+The published 0.2 and 0.3 schemas and the approved 0.3.0-draft.1 fixture manifest remain unchanged. A local reference tool, `scripts/file-format-migration-review.mjs`, now exercises the existing requirements REQ-FMT-002, 004, 026–028, 041, 043, 045–046 and 054–059 without changing the wire version. It selects only the exact locally pinned 0.2.0 or 0.3.0 schema and quarantines unsupported versions/profiles. A recoverable UTF-8 BOM is reported; migration of BOM-bearing input requires separate recovery.
+
+The bounded route accepts only valid 0.2.0 byte input with no root sourceAttributions member and no block-level visual member (newly defined in the 0.3 schema). The caller independently confirms that no legacy source attribution conversion is needed. The candidate changes exactly the schema URI, format-version value and adds the known-empty sourceAttributions array. All other original JSON tokens, unknown values, Unicode scalar sequences, ordering, numeric spellings, model versions and revision data are preserved by token-range replacement rather than JSON reserialization. Both source and candidate are checked with local schemas and the bounded reference semantic checks. The migration record identifies exact source/target SHA-256 byte digests, deterministic steps, supplied time, warnings and local validation results. It explicitly does not assert losslessness or full semantic equivalence. It does not replace or save the input; a real migrator must durably preserve the original and establish compatibility, privacy, extension interpretation and semantic evidence before exposing the candidate as migrated. Unknown 0.2 fields that acquire 0.3 semantics require explicit conversion review.
+
+The reference tool does not migrate 0.1, downgrade 0.3, execute model-specific transformations, resolve extension semantics or claim independent interoperability. Its 2 MiB input limit is narrower than a production consumer's possible limit. The existing 72 requirement identifiers and schema version remain unchanged pending reviewed evidence and a new version decision.
+
+
 ## 18. Container integration
 
 The standalone `.omi.json` representation and the `.omi` container have different media types and responsibilities:
@@ -813,7 +824,7 @@ The [conformance profile](./file-format-conformance.md) defines the runner's par
 - [OMI Versioning Policy](../governance/versioning-policy.md)
 - [OMI-SPEC-160 — Versioning and Change Model](https://openmanuscript.org/docs/specifications/versioning-change-model/)
 - [OMI-SPEC-180 — Validation Model (Draft)](https://openmanuscript.org/docs/specifications/validation-model/)
-- [OMI-SPEC-330 — Container Architecture](./container-architecture.md)
+- [OMI-SPEC-330 — Container Architecture](https://openmanuscript.org/docs/specifications/container-architecture/)
 
 ## 25. Informative references
 
