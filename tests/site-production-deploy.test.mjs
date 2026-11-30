@@ -45,6 +45,9 @@ function packageSite(f, id, files = {}) {
   utimesSync(join(site, 'index.html'), equalTimestamp, equalTimestamp);
   writeFileSync(join(site, 'hu', 'index.html'), 'Új magyar ' + id);
   writeFileSync(join(site, 'de', 'index.html'), 'Neues Deutsch ' + id);
+  for (const path of ['sitemap.xml', 'sitemap-en.xml', 'hu/sitemap.xml', 'de/sitemap.xml']) {
+    writeFileSync(join(site, path), '<fixture>Map ' + id + '</fixture>\n');
+  }
   mkdirSync(join(site, 'omi-releases'), { recursive: true });
   writeFileSync(join(site, 'omi-releases', commit + '.txt'), commit + '\n');
   for (const [path, contents] of Object.entries(files)) {
@@ -91,6 +94,7 @@ test('publish verified site without erasing untracked Plesk and ACME files', (t)
   assert.ok(!existsSync(join(f.target, 'old-managed.html')));
   assert.equal(readFileSync(join(f.target, 'new-managed.html'), 'utf8'), 'new generated page');
   assert.equal(readFileSync(join(f.target, 'custom.html'), 'utf8'), 'Unmanaged file');
+  assert.equal(readFileSync(join(f.target, 'sitemap.xml'), 'utf8'), '<fixture>Map 101</fixture>\n');
 });
 
 test('failed post-publication verification restores full previous content', (t) => {

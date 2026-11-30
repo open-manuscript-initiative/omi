@@ -55,7 +55,8 @@ const config = {
     ({
       docs: {sidebarPath: './sidebars.js'},
       blog: false,
-      sitemap: {filename: 'sitemap.xml', changefreq: 'weekly', priority: 0.5, lastmod: 'date'},
+      // Candidate maps are combined and checked against rendered pages after all locales build.
+      sitemap: {filename: 'sitemap-pages.xml', changefreq: null, priority: null, lastmod: 'date'},
       theme: {customCss: './src/css/custom.css'},
     }),
   ]],
