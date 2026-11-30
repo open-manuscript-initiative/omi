@@ -112,22 +112,25 @@ def location(row):
     return (row["part"],row["noteId"],row["paragraphOrdinal"])
 
 def run(source,paragraph_language,record_language=None):
+    return normalize_inventory(inventory.scan(source),paragraph_language,record_language)
+
+def normalize_inventory(observed,paragraph_language,record_language=None,body_part="word/document.xml",profile=PROFILE,extra_blockers=(),diagnostics=None):
+    """Internal shared projection of a freshly scanned trusted inventory."""
     language(paragraph_language)
     if record_language is not None:
         language(record_language)
-    observed=inventory.scan(source)
     raw_inventory=inventory.dump(observed)
     blockers=[]
     def block(code,**where):
         blockers.append(dict(code=code,**where))
-    for code in sorted(set(observed["diagnostics"])&BLOCKING_INVENTORY):
+    for code in sorted(set(observed["diagnostics"])&(BLOCKING_INVENTORY|set(extra_blockers))):
         block(code)
     paragraphs=[]
     origins={}
     for i,p in enumerate(observed["paragraphs"],1):
         ident="p"+str(i)
         origins[location(p)]=ident
-        if p["part"]!="word/document.xml":
+        if p["part"]!=body_part:
             continue
         paragraphs.append(dict(id=ident,language=paragraph_language,text=p["text"]))
     records=[]
@@ -138,7 +141,7 @@ def run(source,paragraph_language,record_language=None):
     for c in observed["citations"]:
         ordinal=c["occurrenceOrdinal"]
         payload=c["payload"]
-        if c["part"]!="word/document.xml":
+        if c["part"]!=body_part:
             block("NOTE_ORDER_AND_PLACEMENT_UNVERIFIED",occurrenceOrdinal=ordinal)
         if set(payload)-{"citationID","citationItems","properties","schema","mendeley"}:
             block("UNMAPPED_CITATION_PROPERTIES",occurrenceOrdinal=ordinal)
@@ -197,7 +200,7 @@ def run(source,paragraph_language,record_language=None):
                     block("INVALID_CITATION_OPTIONS",**where)
         if len(set(targets))!=len(targets):
             block("DUPLICATE_GROUP_TARGET",occurrenceOrdinal=ordinal)
-        if len(targets)==len(payload["citationItems"]) and c["part"]=="word/document.xml":
+        if len(targets)==len(payload["citationItems"]) and c["part"]==body_part:
             calls.append(dict(owner=origins[location(c)],offset=c["offset"],targets=targets,label=c["cachedLabel"]))
             options.append(dict(citationID="citation-"+str(len(calls)),items=option_items))
     if not records or not calls:
@@ -222,14 +225,14 @@ def run(source,paragraph_language,record_language=None):
             block("BRIDGE_PROFILE_VALIDATION_FAILED")
             files={"inventory.json":raw_inventory}
     ready=not blockers
-    report=dict(profile=PROFILE,outcome="indeterminate",coverage="incomplete",
+    report=dict(profile=profile,outcome="indeterminate",coverage="incomplete",
                 bridgeReady=ready,sourceDigest=observed["sourceDigest"],
                 paragraphLanguage=paragraph_language,explicitRecordLanguageFallback=record_language,
                 normalizedRecords=records,itemCandidates=candidates,blockers=blockers,
                 paragraphOrigins=[dict(id=origins[location(p)],**{k:p[k] for k in ("part","noteId","paragraphOrdinal","nativeParagraphId")})
-                                  for p in observed["paragraphs"] if p["part"]=="word/document.xml"],
+                                  for p in observed["paragraphs"] if p["part"]==body_part],
                 artifacts={k:inventory.digest(v) for k,v in files.items()},
-                diagnostics=["RESTRICTED_BODY_CITATION_NORMALIZATION_ONLY","SOURCE_INVENTORY_RETAINED",
+                diagnostics=diagnostics if diagnostics is not None else ["RESTRICTED_BODY_CITATION_NORMALIZATION_ONLY","SOURCE_INVENTORY_RETAINED",
                              "GENERATED_IDENTIFIERS_NOT_PERSISTENT","NO_NATIVE_FIELD_EXPORT_OR_LIBRARY_SYNC",
                              "MODERN_MENDELEY_CITE_AND_ODT_NOT_IMPORTED","NATIVE_NOTE_ORDER_NOT_ESTABLISHED",
                              "STYLE_RENDERING_REQUIRES_SEPARATE_PROCESSOR","STUDIO_ADAPTER_NOT_TESTED"])
