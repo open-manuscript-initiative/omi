@@ -126,6 +126,14 @@ Public documentation: **https://openmanuscript.org/**
 - [Integration Status](https://openmanuscript.org/docs/integrations/implementation-status/)
 - [Roadmap to OMI 1.0](https://openmanuscript.org/docs/governance/roadmap-to-omi-1.0/)
 
+## Automatic page keywords
+
+Every Docusaurus locale build enriches rendered, self-canonical, indexable pages with up to ten content-derived keywords when an editor has not already supplied a keywords meta tag. Title and heading words receive extra weight; common words are filtered using lightweight locale-specific stop lists. Navigation, footer, code and hidden content are excluded. Missing meta descriptions can use an extract of a substantive paragraph. Editorial descriptions and keywords are preserved.
+
+The generator runs offline with Python's standard library. Generated tags are in the initial HTML, not dependent on JavaScript; stale generated tags are removed on client-side route changes. Keywords are lexical suggestions, not a semantic translation or ranking guarantee. Google Search does not use meta keywords for ranking or indexing; descriptions may inform snippets. See [Google Search metadata guidance](https://developers.google.com/search/docs/crawling-indexing/special-tags).
+
+Test with `python3 -B -m unittest discover -s tests -p page_keywords_test.py`.
+
 ## Repositories
 
 - `open-manuscript-initiative/omi` — specifications, architecture, governance and public website;
