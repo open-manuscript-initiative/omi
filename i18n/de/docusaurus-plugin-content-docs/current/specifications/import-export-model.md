@@ -69,4 +69,6 @@ Ein [Verlustnachweismanifest](https://openmanuscript.org/schemas/omi-exchange-lo
 
 Eine begrenzte SPEC-180/SPEC-340-Brücke überprüft Zielbytes, Berichtsdigests, ein unabhängig vorgegebenes Prüfmanifest sowie Aktualität und gemeldetes Validierungsergebnis. Abgeschlossene Vorgänge erfordern einen vollständigen gemeldeten Prüferfolg. Externe Prüferausführung und semantische Konformität werden dadurch nicht nachgewiesen.
 
+Ein ausführbarer Referenzrunner konvertiert eingeschränkte JATS- und HTML-Dateien in beide Richtungen über ein neutrales Absatz-Testmodell. Unabhängige native Beobachter vergleichen Identitätsreihenfolge, Blocktyp, Text und Sprache auf allen drei Artefakten. Das Zwischenmodell ist kein kanonisches OMI-Manuskript; native Standardvalidierung, komplexe Inhalte und Studio-Adapter bleiben ungeprüft.
+
 Ein normatives JSON-Schema für Mapping-Profile und Berichte, geprüfte formatbezogene Zuordnungen (z. B. DOCX, ODT, JATS, HTML, EPUB und IDML), Test-Fixtures und unabhängige Interoperabilitätsnachweise stehen noch aus. Der tatsächliche Implementierungsstand ist in der [OMI-Statusmatrix](https://openmanuscript.org/docs/governance/implementation-status-matrix/) getrennt dokumentiert.
