@@ -182,13 +182,25 @@ def observe(data, fmt):
         root = body.xml(data)
         for wrap in root.iter("table-wrap"):
             rows = []
-            for table in wrap.findall("table"):
+            if len(wrap.findall("table")) != 1:
+                diagnostics.add("JATS_MULTIPLE_OR_MISSING_TABLES")
+            for table_index, table in enumerate(wrap.findall("table")):
+                if any(n is not table for n in table.iter("table")):
+                    diagnostics.add("NESTED_TABLE_STRUCTURE_NOT_ASSESSED")
+                group_index = 0
+                previous_direct = False
                 for group in table:
                     if group.tag == "tr":
+                        if not previous_direct:
+                            group_index += 1
+                        previous_direct = True
                         candidates = [(group, "direct")]
                     elif group.tag in ("thead","tbody","tfoot"):
+                        group_index += 1
+                        previous_direct = False
                         candidates = [(tr,group.tag) for tr in group.findall("tr")]
                     else:
+                        previous_direct = False
                         continue
                     for tr, section in candidates:
                         row = []
@@ -198,7 +210,7 @@ def observe(data, fmt):
                                 continue
                             cell(row, dict(text=bounded(text(c)), columnSpan=span(c.get("colspan")),
                                            rowSpan=span(c.get("rowspan")), header=c.tag=="th"))
-                        add(rows, dict(section=section,cells=row))
+                        add(rows, dict(section=section,groupId=f"{table_index}:{group_index}",cells=row))
             if not wrap.findall("table"):
                 diagnostics.add("UNSUPPORTED_TABLE_REPRESENTATION")
             table_record(wrap.get("id"),rows,caption=bounded(text(wrap.find("caption"))))
