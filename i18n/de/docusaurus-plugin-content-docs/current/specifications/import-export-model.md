@@ -2,12 +2,12 @@
 id: import-export-model
 title: OMI-SPEC-340 — Import- und Exportmodell
 sidebar_label: Import- und Exportmodell
-description: Nichtnormativer deutschsprachiger Überblick über den Entwurf OMI-SPEC-340 0.1.0.
+description: Nichtnormativer deutschsprachiger Überblick über den Entwurf OMI-SPEC-340 0.2.0.
 ---
 
 # OMI-SPEC-340 — Import- und Exportmodell
 
-**Stand:** Draft 0.1.0 — 31. Oktober 2026.
+**Stand:** Draft 0.2.0 — 29. November 2026.
 
 **Diese Seite ist eine informative Zusammenfassung, keine vollständige normative Übersetzung.** Der verbindliche Text ist der [englische OMI-SPEC-340-Entwurf](https://openmanuscript.org/docs/specifications/import-export-model/) mit den Anforderungen `REQ-IO-001` bis `REQ-IO-034`. Ein Entwurf ist keine stabile Spezifikation und bestätigt keine Studio-Konformität.
 
@@ -32,5 +32,7 @@ Quelldatei sichern → Format und Sicherheitsbedingungen prüfen → Abbildungsp
 Mögliche Resultate sind abgeschlossen, mit Verlust abgeschlossen, fehlgeschlagen oder abgebrochen. Fehlt erforderliche Evidenz, darf die Verarbeitung nicht als verlustfrei ausgewiesen werden.
 
 ## Offene Arbeit
+
+Der Entwurf ergänzt ein [begrenztes Prüfschema](https://openmanuscript.org/schemas/omi-exchange-review-0.1.schema.json) und einen [lokalen Berichtsvalidator](https://openmanuscript.org/tools/exchange-review-0.1.mjs) für Status, Verluste, Pflichtinvarianten, Nachweislücken, Datenschutzentscheidungen und Round-Trip-Digests. Die Prüfung führt keine Konvertierung oder Hash-Verifikation durch und bestätigt keine Studio-Konformität.
 
 Ein normatives JSON-Schema für Mapping-Profile und Berichte, geprüfte formatbezogene Zuordnungen (z. B. DOCX, ODT, JATS, HTML, EPUB und IDML), Test-Fixtures und unabhängige Interoperabilitätsnachweise stehen noch aus. Der tatsächliche Implementierungsstand ist in der [OMI-Statusmatrix](https://openmanuscript.org/docs/governance/implementation-status-matrix/) getrennt dokumentiert.

@@ -2,12 +2,12 @@
 id: import-export-model
 title: OMI-SPEC-340 — Import- és exportmodell
 sidebar_label: Import- és exportmodell
-description: Az OMI-SPEC-340 Draft 0.1.0 magyar nyelvű, tájékoztató áttekintése.
+description: Az OMI-SPEC-340 Draft 0.2.0 magyar nyelvű, tájékoztató áttekintése.
 ---
 
 # OMI-SPEC-340 — Import- és exportmodell
 
-**Állapot:** Draft 0.1.0 — 2026. október 31.
+**Állapot:** Draft 0.2.0 — 2026. november 29.
 
 **Ez a magyar oldal tájékoztató összefoglaló, nem a teljes normatív fordítás.** A kötelező követelményeket az [angol nyelvű OMI-SPEC-340](https://openmanuscript.org/docs/specifications/import-export-model/) rögzíti, `REQ-IO-001`–`REQ-IO-034` azonosítókkal. A tervezet még nem minősül stabil szabványnak, és nem igazolja automatikusan a Studio megfelelőségét.
 
@@ -35,6 +35,8 @@ A jelentés megkülönbözteti a **sikeres**, **veszteséggel befejezett**, **hi
 
 ## Megvalósítandó feladatok
 
-A 0.1.0 tervezet még nem rendelkezik elfogadott leképezésiprofil-sémával, gépi jelentéssémával, teljes DOCX/JATS/ODT/HTML/EPUB/IDML megfeleltetési táblákkal vagy végleges körbejárási tesztkészlettel. Ezek kidolgozása és független ellenőrzése a következő szabványosítási szakasz feladata.
+A 0.2.0 tervezet [gépi ellenőrzési sémát](https://openmanuscript.org/schemas/omi-exchange-review-0.1.schema.json) és [helyi jelentésvalidátort](https://openmanuscript.org/tools/exchange-review-0.1.mjs) vezet be a műveleti állapot, kötelező invariánsok, bizonyítékhiány, adatvesztés, adatvédelmi döntések és oda-vissza konverzióhoz rögzített lenyomatok belső összhangjának vizsgálatára. Ez nem végez tényleges konverziót vagy hash-ellenőrzést, és nem igazolja a Studio megfelelőségét.
+
+A tervezet még nem rendelkezik elfogadott leképezésiprofil-sémával, gépi jelentéssémával, teljes DOCX/JATS/ODT/HTML/EPUB/IDML megfeleltetési táblákkal vagy végleges körbejárási tesztkészlettel. Ezek kidolgozása és független ellenőrzése a következő szabványosítási szakasz feladata.
 
 A tényleges alkalmazási lefedettséget a [megvalósítási mátrix](https://openmanuscript.org/docs/governance/implementation-status-matrix/) külön követi.

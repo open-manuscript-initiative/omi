@@ -1,0 +1,462 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openmanuscript.org/schemas/omi-exchange-review-0.1.schema.json",
+  "title": "OMI bounded exchange review",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "profile": {
+      "const": "urn:omi:profile:exchange-review:0.1.0"
+    },
+    "specVersion": {
+      "const": "0.2.0"
+    },
+    "operation": {
+      "enum": [
+        "import",
+        "export",
+        "round-trip"
+      ]
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "format": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "versionDetection": {
+          "enum": [
+            "declared",
+            "detected",
+            "unknown"
+          ]
+        },
+        "digest": {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "format",
+        "versionDetection",
+        "digest"
+      ]
+    },
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "format": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "digest": {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "format",
+        "version"
+      ]
+    },
+    "mapping": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "sourceFormat": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "sourceVersion": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "targetFormat": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "targetVersion": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "operation": {
+          "enum": [
+            "import",
+            "export",
+            "round-trip"
+          ]
+        },
+        "unsupportedPolicy": {
+          "enum": [
+            "report",
+            "opaque",
+            "fallback"
+          ]
+        },
+        "requiredInvariants": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "maxItems": 128,
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "preconditions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "maxItems": 128,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "sourceFormat",
+        "sourceVersion",
+        "targetFormat",
+        "targetVersion",
+        "operation",
+        "unsupportedPolicy",
+        "requiredInvariants",
+        "preconditions"
+      ]
+    },
+    "engine": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        }
+      },
+      "required": [
+        "id",
+        "version"
+      ]
+    },
+    "canonicalVersion": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "optionsDigest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "originalRetained": {
+          "type": "boolean"
+        },
+        "authorization": {
+          "enum": [
+            "granted",
+            "denied",
+            "unknown"
+          ]
+        },
+        "externalResources": {
+          "enum": [
+            "blocked"
+          ]
+        },
+        "activeContent": {
+          "enum": [
+            "blocked"
+          ]
+        },
+        "maxBytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1073741824
+        },
+        "maxDepth": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 128
+        },
+        "maxTimeMs": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3600000
+        },
+        "privateData": {
+          "enum": [
+            "excluded",
+            "redacted",
+            "included",
+            "unknown"
+          ]
+        }
+      },
+      "required": [
+        "originalRetained",
+        "authorization",
+        "externalResources",
+        "activeContent",
+        "maxBytes",
+        "maxDepth",
+        "maxTimeMs",
+        "privateData"
+      ]
+    },
+    "status": {
+      "enum": [
+        "completed",
+        "completed-with-loss",
+        "failed",
+        "cancelled"
+      ]
+    },
+    "coverage": {
+      "enum": [
+        "complete",
+        "incomplete"
+      ]
+    },
+    "diagnostics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]{0,63}$"
+          },
+          "severity": {
+            "enum": [
+              "info",
+              "warning",
+              "error"
+            ]
+          },
+          "disposition": {
+            "enum": [
+              "preserved",
+              "normalized",
+              "degraded",
+              "omitted",
+              "unknown",
+              "unverifiable",
+              "opaque",
+              "policy-excluded"
+            ]
+          },
+          "feature": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "sourceLocator": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "consequence": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          }
+        },
+        "required": [
+          "code",
+          "severity",
+          "disposition",
+          "feature",
+          "sourceLocator",
+          "reason",
+          "consequence"
+        ]
+      },
+      "maxItems": 128
+    },
+    "identityMap": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "sourceId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "targetId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          }
+        },
+        "required": [
+          "sourceId",
+          "targetId"
+        ]
+      },
+      "maxItems": 128
+    },
+    "validation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "outcome": {
+          "enum": [
+            "pass",
+            "fail",
+            "not-run"
+          ]
+        },
+        "evidenceDigest": {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "outcome"
+      ]
+    },
+    "invariants": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "outcome": {
+            "enum": [
+              "pass",
+              "fail",
+              "indeterminate"
+            ]
+          },
+          "evidenceDigest": {
+            "type": "string",
+            "pattern": "^sha256:[a-f0-9]{64}$"
+          }
+        },
+        "required": [
+          "id",
+          "outcome"
+        ]
+      },
+      "maxItems": 128
+    },
+    "roundTrip": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "direction": {
+          "enum": [
+            "source-canonical-source",
+            "canonical-target-canonical"
+          ]
+        },
+        "fixtureDigest": {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        },
+        "returnedDigest": {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        },
+        "normalization": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "maxItems": 128
+        },
+        "exclusions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "maxItems": 128
+        }
+      },
+      "required": [
+        "direction",
+        "fixtureDigest",
+        "returnedDigest",
+        "normalization",
+        "exclusions"
+      ]
+    }
+  },
+  "required": [
+    "profile",
+    "specVersion",
+    "operation",
+    "source",
+    "target",
+    "mapping",
+    "engine",
+    "canonicalVersion",
+    "optionsDigest",
+    "policy",
+    "status",
+    "coverage",
+    "diagnostics",
+    "identityMap",
+    "validation",
+    "invariants"
+  ]
+}
