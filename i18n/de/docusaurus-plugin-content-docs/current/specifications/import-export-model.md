@@ -79,4 +79,6 @@ Ein einheitlicher Referenztest-Runner führt alle sechs gerichteten Routen anhan
 
 Ein begrenzter DOCX-/ODT-Notizrunner prüft Fuß- und Endnotenidentität, Typ, Text, Absatzzuordnung und Unicode-Codepunktposition in beiden tatsächlichen Paket-Rundläufen. Verwaiste Notizen, doppelte Verweise und nicht unterstützte Inhalte werden abgelehnt. Nummerierung, Layout, effektive Sprache, formatierte Notizen, native Standardvalidierung und Studio-Adapter bleiben ungeprüft.
 
+Ein begrenzter JATS-/HTML-Notizrunner prüft beide tatsächlichen Rundläufe mit expliziter profilbezogener JATS-Klassifikation (`specific-use`) und HTML-DPUB-ARIA-Rollen. Notizidentität, Typ, Text, Absatzzuordnung und Unicode-Codepunktposition werden verglichen. Die Marker sind keine normative JATS-Klassifikation. Native Validierung, Barrierefreiheit, Darstellung und Studio-Adapter bleiben ungeprüft.
+
 Ein normatives JSON-Schema für Mapping-Profile und Berichte, geprüfte formatbezogene Zuordnungen (z. B. DOCX, ODT, JATS, HTML, EPUB und IDML), Test-Fixtures und unabhängige Interoperabilitätsnachweise stehen noch aus. Der tatsächliche Implementierungsstand ist in der [OMI-Statusmatrix](https://openmanuscript.org/docs/governance/implementation-status-matrix/) getrennt dokumentiert.
