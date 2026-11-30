@@ -41,4 +41,6 @@ Ein begrenzter DOCX-/ODT-/JATS-Extraktor erzeugt aus tatsächlichen ZIP-/XML-Byt
 
 Ein separater Referenzextraktor untersucht DOCX-/ODT-Fuß- und Endnoten sowie JATS-Noten und bibliografische Verweise. Die Beobachtung bleibt unvollständig; auch gleiche Beobachtungen bestätigen keine vollständige semantische Gleichwertigkeit.
 
+Eine begrenzte Tabellen- und Medienbeobachtung erfasst DOCX-/ODT-/JATS-Zellspannen und Zusammenführungsmarkierungen, Bildverweise und SHA-256-Digests paketinterner Bilddateien. JATS-Beschriftungen behalten ihre Zuordnung; DOCX-Caption-Absätze sind nur Kandidaten. Vollständige Zelltopologie und visuelle Gleichwertigkeit bleiben ungeprüft.
+
 Ein normatives JSON-Schema für Mapping-Profile und Berichte, geprüfte formatbezogene Zuordnungen (z. B. DOCX, ODT, JATS, HTML, EPUB und IDML), Test-Fixtures und unabhängige Interoperabilitätsnachweise stehen noch aus. Der tatsächliche Implementierungsstand ist in der [OMI-Statusmatrix](https://openmanuscript.org/docs/governance/implementation-status-matrix/) getrennt dokumentiert.
