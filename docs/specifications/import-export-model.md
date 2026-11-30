@@ -240,6 +240,14 @@ Invalid overlap, orphan vertical continuations, inconsistent merge widths, orpha
 
 The positional comparator evaluates geometry and lexical cell text across resolved grids, but never establishes native table identity, header equivalence, layout, nested table semantics, or full exchange conformance. Equal projections return an indeterminate overall result with the bounded equality observation. Synthetic positive and negative fixtures run under the existing native-file CI discovery. The preceding raw-observation tool remains separate and its limitations still apply.
 
+### 13.7 Native nested-table hierarchy and cell content observations (informative)
+
+The offline `scripts/observe-exchange-table-hierarchy.py` tool observes DOCX, ODT and JATS table ancestry using document-local positional table and cell indices. Nested table events preserve their position in the owning cell's content sequence; descendant cell text is not flattened into the parent cell. Native identifiers, row-group markers, ODT repetition declarations, and JATS header flags are recorded where present.
+
+The supported cell-content event stream records DOCX explicit run marks (including explicit false), language attributes, RTL and paragraph-direction declarations, tabs and breaks; ODT inline style references and language declarations; and selected JATS inline semantic elements with explicit language/direction attributes. Style references are not resolved into effective formatting. Positional identifiers do not establish stable cross-conversion identity, and native row/cell ordinals are not reconstructed merged-grid coordinates. Repeated nested cells, effective bidi rendering, style inheritance, non-cell content and complete inline semantics remain outside the profile.
+
+The report is bound to the original artifact SHA-256, limits table/cell/event counts and text size, and always declares partial coverage. The comparator reports observed same-format hierarchy and content changes only. Equal reports remain indeterminate for complete exchange equivalence. Regression fixtures run under existing native-file CI discovery. No change to the normative Draft version or production Studio conformance is implied.
+
 ## 14. Security, privacy and integrity considerations
 
 **REQ-IO-031:** Processors MUST bound resource consumption, reject unsafe archive paths and active payload execution, and MUST NOT fetch remote resources or dereference external entities without an explicit allowlist and authorization.
