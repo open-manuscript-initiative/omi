@@ -520,6 +520,14 @@ The existing native reference observers inspect the original bytes and reconcile
 
 Run `python3 scripts/run-exchange-web-structured-bibliography-roundtrip.py jats html INPUT.xml NEW_OUTPUT_DIRECTORY` or the reverse route. Earlier profiles remain unchanged. Other publication types, corporate authors, editors, identifiers beyond the selected fields, multiple identifiers per type, grouped citations, citation-style processing, native validation, canonical OMI and actual Studio adapter conformance remain unverified. Aggregate coverage remains incomplete.
 
+### 13.40 Restricted book chapters, edited collections and contributor roles
+
+The offline runner `scripts/run-exchange-web-contributor-bibliography-roundtrip.py` introduces a separate experimental reference profile. It preserves journal articles, authored books, book chapters and editor-only collected volumes; the chapter title and containing book title are distinct fields. Ordered contributors retain author, editor or translator roles, with personal family/given names or an institutional literal name. Roles are grouped in author/editor/translator order, preserving member order within each role; interleaved roles are outside this bounded profile. A collection requires editors and no authors, whereas a chapter requires authors, a containing title, year and publisher. Optional publication place, pages and identifiers are not inferred.
+
+JATS uses `publication-type="book"`, `part-title` and `source` for chapters, and `person-group` with role-specific `name` or `collab` members, following the [JATS 1.4 part-title inventory](https://jats.nlm.nih.gov/publishing/tag-library/1.4/element/part-title.html). HTML uses experimental explicit type, role, kind and field attributes. The existing original-byte reference observations are reconciled with the selected lexical projection. Twelve checks compare each leg, including contributor order, role, kind and exact field boundaries. Tests cover independently authored examples in both directions, role and chapter boundary changes with unchanged text, invalid role/type combinations, unsupported markup and optional fields. Earlier profiles and all normative requirement identifiers are unchanged.
+
+Run `python3 scripts/run-exchange-web-contributor-bibliography-roundtrip.py jats html INPUT.xml NEW_OUTPUT_DIRECTORY` or the reverse route. This is not a production citation formatter, complete JATS validator, CSL processor or verified Studio adapter. Grouped citations, general mixed bibliographic markup, identifier resolution, other formats and effective rendering remain unverified. Aggregate coverage remains incomplete.
+
 ## 14. Security, privacy and integrity considerations
 
 **REQ-IO-031:** Processors MUST bound resource consumption, reject unsafe archive paths and active payload execution, and MUST NOT fetch remote resources or dereference external entities without an explicit allowlist and authorization.
