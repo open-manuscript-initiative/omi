@@ -132,7 +132,8 @@ def observe(data,fmt):
             parser=html.RestrictedParser()
             parser.feed(data.decode("utf-8"))
             parser.close()
-            main=next(n for n in parser.root.children[0].children if isinstance(n,html.Node) and n.tag=="body")
+            root=next(n for n in parser.root.children if isinstance(n,html.Node) and n.tag=="html")
+            main=next(n for n in root.children if isinstance(n,html.Node) and n.tag=="body")
             types={n.attrs["id"]:n.attrs.get("role","")[4:] for n in main.children if isinstance(n,html.Node) and n.tag=="aside"}
             for item in report["items"]:
                 records[item["id"]]=(types[item["id"]],item["text"])
