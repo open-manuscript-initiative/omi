@@ -528,6 +528,16 @@ JATS uses `publication-type="book"`, `part-title` and `source` for chapters, and
 
 Run `python3 scripts/run-exchange-web-contributor-bibliography-roundtrip.py jats html INPUT.xml NEW_OUTPUT_DIRECTORY` or the reverse route. This is not a production citation formatter, complete JATS validator, CSL processor or verified Studio adapter. Grouped citations, general mixed bibliographic markup, identifier resolution, other formats and effective rendering remain unverified. Aggregate coverage remains incomplete.
 
+### 13.41 Restricted grouped scientific citation round trips
+
+The offline runner `scripts/run-exchange-web-grouped-citation-roundtrip.py` extends the contributor bibliography fixture of section 13.40 with ordered citation groups. Each occurrence retains its owning paragraph, Unicode code-point offset, an ordered array of one to sixteen distinct local bibliography targets and its exact visible label. Separate occurrences at the same offset and repeated targets across groups remain distinct. The combined target count is bounded at 256; empty, duplicate or unresolved targets are rejected.
+
+JATS represents a group as one `xref ref-type="bibr"` with space-separated `rid` tokens. HTML uses a restricted experimental `data-omi-citation-targets` attribute on the first target's `doc-biblioref` anchor. The original visible label is retained without guessing its internal segmentation. Secondary HTML targets are metadata only, not independently navigable links; this is explicitly reported as a limitation, not accessibility equivalence. The original JATS expanded reference inventory and an independent HTML parser's group inventory are reconciled with the primary-target projection and structured bibliography observations.
+
+Fourteen selected checks cover the three comparison legs, including full target order and occurrence boundaries independently of primary targets and visible labels. Six regression groups cover both independently authored directions, secondary target reordering, group boundary changes, equal-offset occurrences, unresolved or duplicate targets, resource limits and legacy single-target profiles. SHA-256 binds all four artifacts.
+
+Run `python3 scripts/run-exchange-web-grouped-citation-roundtrip.py jats html INPUT.xml NEW_OUTPUT_DIRECTORY` or the reverse route. This reference profile does not perform citation-style rendering, interpret per-item locators or prefixes/suffixes, establish complete native validation, or prove Studio adapter or accessibility conformance. All earlier profiles and normative requirement identifiers remain unchanged. Aggregate coverage remains incomplete.
+
 ## 14. Security, privacy and integrity considerations
 
 **REQ-IO-031:** Processors MUST bound resource consumption, reject unsafe archive paths and active payload execution, and MUST NOT fetch remote resources or dereference external entities without an explicit allowlist and authorization.
