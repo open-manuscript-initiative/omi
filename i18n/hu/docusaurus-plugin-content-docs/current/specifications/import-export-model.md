@@ -62,3 +62,5 @@ A korlátozott IDML-megfigyelő a designmap hivatkozásait, oldalpárokat, oldal
 A tervezet még nem rendelkezik elfogadott leképezésiprofil-sémával, gépi jelentéssémával, teljes DOCX/JATS/ODT/HTML/EPUB/IDML megfeleltetési táblákkal vagy végleges körbejárási tesztkészlettel. Ezek kidolgozása és független ellenőrzése a következő szabványosítási szakasz feladata.
 
 A tényleges alkalmazási lefedettséget a [megvalósítási mátrix](https://openmanuscript.org/docs/governance/implementation-status-matrix/) külön követi.
+
+A közös natív lexikai leképezés mind a hat formátum megfigyeléseit a meglévő szemantikai snapshot-sémába vetíti, az eredeti SHA-256 lenyomat és a megfigyelési eredet megőrzésével. A helyi azonosítók nem bizonyítanak formátumok közötti azonosságot. Az explicit párosítás szöveg-, elemtípus- és nyelvi eltéréseket jelez; az ismeretlen nyelv és a nem párosított megfigyelés nem igazolt egyezés vagy adatvesztés. Az EPUB csak a lineáris spine-sorrendet, az IDML a deklarált szövegfolyam-sorrendet használja. A teljes dokumentum lefedettsége továbbra is részleges; konverziós megfelelőség nem állapítható meg.
