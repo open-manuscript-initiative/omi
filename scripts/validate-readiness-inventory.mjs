@@ -51,3 +51,28 @@ if (supplement.baselineInventory !== '/evidence/readiness-2026-10-31.json'
   || supplement.independent !== false || supplement.lifecyclePromotions.length !== 0) throw new Error('Invalid behavioral evidence supplement or unauthorized promotion.');
 console.log(`Readiness inventory: all ${inventory.models.length} dated snapshot models reconcile with the current registry; ${rows.length - inventory.models.length} later registry models are outside this snapshot; no lifecycle promotions.`);
 console.log(`Core validation supplement: ${summary.behaviors} behavioral cases; ${summary.partial} partial and ${summary.untested} untested requirements.`);
+
+// Current website tables must not silently drift from the canonical registry.
+const current = new Map(rows.map(([, id, , version, path]) => [id, [version.trim(), path]]));
+function assertCurrent(tableRows, label, withPath = false) {
+  if (tableRows.length !== current.size || new Set(tableRows.map(r => r[1])).size !== current.size)
+    throw new Error('Missing or duplicate current website versions: ' + label);
+  for (const [, id, version, path] of tableRows) {
+    const expected = current.get(id);
+    if (!expected || version.trim() !== expected[0] || (withPath && path !== expected[1]))
+      throw new Error('Current website version drift: ' + label + ' ' + id);
+  }
+}
+for (const locale of ['bg','cs','da','de']) {
+  const label = 'i18n/' + locale + '/docusaurus-plugin-content-docs/current/governance/specification-registry.md';
+  const localized = await readFile(join(root, label), 'utf8');
+  const section = localized.slice(localized.search(/^## 6\./m), localized.search(/^## 7\./m));
+  assertCurrent([...section.matchAll(/^\| \x60(OMI-SPEC-\d+)\x60 \| [^|]+ \| [^|]+ \| [^|]+ \| ([0-9.]+) \| \x60([^\x60]+)\x60 \|/gm)], label, true);
+}
+for (const locale of ['en','hu','de']) {
+  const label = (locale === 'en' ? 'docs/' : 'i18n/' + locale + '/docusaurus-plugin-content-docs/current/') + 'governance/implementation-status-matrix.md';
+  const matrix = await readFile(join(root, label), 'utf8');
+  const section = matrix.split('{/* current-draft-versions:start */}')[1]?.split('{/* current-draft-versions:end */}')[0] ?? '';
+  assertCurrent([...section.matchAll(/^\| \x60(OMI-SPEC-\d+)\x60 \| [^|]+ \| ([0-9.]+) \|/gm)], label);
+}
+console.log('Current website version tables reconcile with the canonical registry.');
