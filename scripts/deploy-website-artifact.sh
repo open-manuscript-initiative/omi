@@ -90,6 +90,11 @@ tar -xzf "$artifact" --no-same-owner --no-same-permissions -C "$release"
    "$(cat "$release/omi-releases/$sha.txt")" == "$sha" ]] || {
   echo 'The build artifact is missing its exact commit identity marker.' >&2; exit 1;
 }
+# The public sitemap index and representative locale maps must be in the
+# same verified artifact as the HTML pages.
+for sitemap in sitemap.xml sitemap-en.xml hu/sitemap.xml de/sitemap.xml; do
+  [[ -s "$release/$sitemap" ]] || { echo "Missing sitemap in release: $sitemap" >&2; exit 1; }
+done
 if find "$release" -type l -print -quit | grep -q .; then
   echo 'Symlinks are not allowed in the published site artifact.' >&2; exit 1;
 fi
@@ -155,6 +160,11 @@ fi
 [[ -s "$target/index.html" && -s "$target/hu/index.html" ]] || {
   echo 'Published site verification failed.' >&2; exit 1;
 }
+for sitemap in sitemap.xml sitemap-en.xml hu/sitemap.xml de/sitemap.xml; do
+  cmp -s "$release/$sitemap" "$target/$sitemap" || {
+    echo "Published sitemap differs from verified artifact: $sitemap" >&2; exit 1;
+  }
+done
 if [[ "${OMI_SITE_DEPLOY_TEST_MODE:-}" == 1 ]]; then
   [[ "${OMI_SITE_DEPLOY_TEST_FAIL:-0}" != 1 ]] || {
     echo 'Injected test failure after publishing.' >&2; exit 1;
@@ -167,6 +177,13 @@ else
   [[ "$verified" == "$sha" ]] || {
     echo 'Public OMI site did not serve the deployed commit marker.' >&2; exit 1;
   }
+  # Check the public index and representative language maps before committing
+  # the deployment. A stale cached or missing XML response triggers rollback.
+  for sitemap in sitemap.xml sitemap-en.xml hu/sitemap.xml de/sitemap.xml; do
+    if ! curl -fsSL --max-time 30 --retry 2 "https://openmanuscript.org/$sitemap?run=$run_id" | cmp -s - "$release/$sitemap"; then
+      echo "Public sitemap verification failed: $sitemap" >&2; exit 1
+    fi
+  done
 fi
 
 mv "$new_manifest" "$manifest"
