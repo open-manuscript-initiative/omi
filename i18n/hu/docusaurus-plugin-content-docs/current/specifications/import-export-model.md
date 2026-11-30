@@ -41,6 +41,8 @@ A 0.3.0 tervezet [hat formátumhoz leképezési katalógust](https://openmanuscr
 
 A korlátozott DOCX/ODT/JATS adatkinyerő tényleges ZIP/XML bájtokból állít elő törzsszöveg-pillanatképet, SHA-256 lenyomattal. A jegyzetek és hivatkozások lefedettsége még hiányos, ezért a teljes szemantikai egyezés nem igazolható. A mesterséges tesztállományok nem teljes értékű konverziós bizonyítékok.
 
+A külön jegyzet- és hivatkozáskinyerő a DOCX és ODT láb- és végjegyzeteit, illetve a JATS jegyzeteit és bibliográfiai célpontjait vizsgálja. A jelentés részleges; az egyező megfigyelések sem igazolják a teljes szemantikai azonosságot.
+
 A tervezet még nem rendelkezik elfogadott leképezésiprofil-sémával, gépi jelentéssémával, teljes DOCX/JATS/ODT/HTML/EPUB/IDML megfeleltetési táblákkal vagy végleges körbejárási tesztkészlettel. Ezek kidolgozása és független ellenőrzése a következő szabványosítási szakasz feladata.
 
 A tényleges alkalmazási lefedettséget a [megvalósítási mátrix](https://openmanuscript.org/docs/governance/implementation-status-matrix/) külön követi.

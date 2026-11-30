@@ -39,4 +39,6 @@ Draft 0.3.0 ergänzt einen [Mapping-Katalog für sechs Formate](https://openmanu
 
 Ein begrenzter DOCX-/ODT-/JATS-Extraktor erzeugt aus tatsächlichen ZIP-/XML-Bytes Textkörper-Snapshots mit SHA-256-Digests. Noten und Verweise bleiben ungeprüft; vollständige semantische Gleichwertigkeit kann damit nicht bestätigt werden. Die synthetischen Testdateien ersetzen keinen Konvertierungsnachweis.
 
+Ein separater Referenzextraktor untersucht DOCX-/ODT-Fuß- und Endnoten sowie JATS-Noten und bibliografische Verweise. Die Beobachtung bleibt unvollständig; auch gleiche Beobachtungen bestätigen keine vollständige semantische Gleichwertigkeit.
+
 Ein normatives JSON-Schema für Mapping-Profile und Berichte, geprüfte formatbezogene Zuordnungen (z. B. DOCX, ODT, JATS, HTML, EPUB und IDML), Test-Fixtures und unabhängige Interoperabilitätsnachweise stehen noch aus. Der tatsächliche Implementierungsstand ist in der [OMI-Statusmatrix](https://openmanuscript.org/docs/governance/implementation-status-matrix/) getrennt dokumentiert.
