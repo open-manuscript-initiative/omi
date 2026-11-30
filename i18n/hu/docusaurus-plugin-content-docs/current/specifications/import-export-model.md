@@ -43,6 +43,8 @@ A korlátozott DOCX/ODT/JATS adatkinyerő tényleges ZIP/XML bájtokból állít
 
 A külön jegyzet- és hivatkozáskinyerő a DOCX és ODT láb- és végjegyzeteit, illetve a JATS jegyzeteit és bibliográfiai célpontjait vizsgálja. A jelentés részleges; az egyező megfigyelések sem igazolják a teljes szemantikai azonosságot.
 
+A táblázat- és médiamegfigyelő rögzíti a DOCX, ODT és JATS cellaegyesítési jelöléseit, a képek hivatkozásait és a támogatott csomagon belüli képfájlok SHA-256 lenyomatait. A JATS képaláírások kapcsolata megőrizhető, a DOCX Caption stílusú bekezdései csak jelöltek. A teljes cellatopológia és a képek vizuális azonossága nem igazolt.
+
 A tervezet még nem rendelkezik elfogadott leképezésiprofil-sémával, gépi jelentéssémával, teljes DOCX/JATS/ODT/HTML/EPUB/IDML megfeleltetési táblákkal vagy végleges körbejárási tesztkészlettel. Ezek kidolgozása és független ellenőrzése a következő szabványosítási szakasz feladata.
 
 A tényleges alkalmazási lefedettséget a [megvalósítási mátrix](https://openmanuscript.org/docs/governance/implementation-status-matrix/) külön követi.
