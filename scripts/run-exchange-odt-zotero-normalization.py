@@ -24,7 +24,7 @@ PART="content.xml"
 def fail(code):
     raise body.ReviewError(code)
 
-def properties(parts):
+def properties(parts,prefix="ZOTERO_BREF_",pattern=CHUNK):
     result={}
     if "meta.xml" not in parts:
         return result
@@ -34,9 +34,9 @@ def properties(parts):
         fail("INVALID_ODT_METADATA")
     for n in meta.findall(META+"user-defined"):
         name=n.get(META+"name","")
-        if not name.startswith("ZOTERO_BREF_"):
+        if not name.startswith(prefix):
             continue
-        match=CHUNK.fullmatch(name)
+        match=pattern.fullmatch(name)
         if not match or len(n) or n.get(META+"value-type","string")!="string":
             fail("INVALID_ZOTERO_BOOKMARK_PROPERTY")
         ident,index=match.group(1),int(match.group(2))
@@ -78,6 +78,12 @@ def field_payload(name,kind,props,used):
     return parsed[1],inventory.digest(code.encode("utf-8"))
 
 def scan(data):
+    return scan_ranges(data)
+
+def scan_ranges(data,*,property_reader=properties,field_reader=field_payload,manager="zotero",
+                profile=INV_PROFILE,inventory_diagnostic="RESTRICTED_ODT_ZOTERO_INVENTORY_ONLY",
+                orphan_diagnostic="ORPHAN_ZOTERO_BOOKMARK_PROPERTY"):
+    """Shared bounded paragraph-local range scanner for native manager profiles."""
     if not isinstance(data,bytes) or len(data)>body.MAX_BYTES:
         fail("RESOURCE_LIMIT")
     parts=body.package(data,("mimetype",PART,"META-INF/manifest.xml"),("meta.xml",))
@@ -97,13 +103,13 @@ def scan(data):
             continue
         if name not in entries or entries[name].get(MAN+"media-type")!=media or len(entries[name]):
             fail("INVALID_ODT_MANIFEST")
-    props=properties(parts)
+    props=property_reader(parts)
     used=set()
     root=body.xml(parts[PART])
     main=root.find(O+"body/"+O+"text")
     if root.tag!=O+"document-content" or main is None:
         fail("INVALID_DOCUMENT_ROOT")
-    diagnostics={"RESTRICTED_ODT_ZOTERO_INVENTORY_ONLY","NO_FIELD_EXECUTION_OR_NETWORK_LOOKUP",
+    diagnostics={inventory_diagnostic,"NO_FIELD_EXECUTION_OR_NETWORK_LOOKUP",
                  "NATIVE_APPLICATION_VALIDATION_NOT_RUN","STUDIO_ADAPTER_NOT_TESTED"}
     paragraphs,calls,candidates=[],[],[]
     seen=set()
@@ -129,7 +135,7 @@ def scan(data):
                         fail("NESTED_OR_INVALID_ZOTERO_RANGE")
                     kind="reference-mark" if tag==T+"reference-mark-start" else "bookmark"
                     name=n.get(T+"name","")
-                    info=field_payload(name,kind,props,used)
+                    info=field_reader(name,kind,props,used)
                     if info is None:
                         diagnostics.add("OTHER_ODT_MARK_NOT_INTERPRETED")
                     else:
@@ -147,7 +153,7 @@ def scan(data):
                         if not label or len(label)>body.MAX_TEXT:
                             fail("INVALID_CACHED_CITATION_LABEL")
                         payload,code_digest=active["info"]
-                        calls.append(dict(**loc,offset=active["offset"],fieldKind=active["kind"],manager="zotero",
+                        calls.append(dict(**loc,offset=active["offset"],fieldKind=active["kind"],manager=manager,
                                           cachedLabel=label,instructionDigest=code_digest,payload=payload))
                     active=None
                 elif tag==T+"span":
@@ -167,7 +173,7 @@ def scan(data):
                 elif tag in (T+"bookmark",T+"reference-mark"):
                     if active is not None:
                         fail("NESTED_OR_INVALID_ZOTERO_RANGE")
-                    if field_payload(n.get(T+"name",""),"bookmark" if tag==T+"bookmark" else "reference-mark",props,used) is not None:
+                    if field_reader(n.get(T+"name",""),"bookmark" if tag==T+"bookmark" else "reference-mark",props,used) is not None:
                         fail("EMPTY_ZOTERO_RANGE")
                     diagnostics.add("OTHER_ODT_MARK_NOT_INTERPRETED")
                 else:
@@ -201,7 +207,7 @@ def scan(data):
                 continue
             scan_p(p,i,ident)
     if set(props)-used:
-        diagnostics.add("ORPHAN_ZOTERO_BOOKMARK_PROPERTY")
+        diagnostics.add(orphan_diagnostic)
     for i,c in enumerate(calls,1):
         c["occurrenceOrdinal"]=i
         for j,item in enumerate(c["payload"]["citationItems"],1):
@@ -217,9 +223,9 @@ def scan(data):
                 copies.add(fingerprint)
                 if len(copies)>1:
                     diagnostics.add("CONFLICTING_EMBEDDED_ITEM_DATA")
-            candidates.append(dict(occurrenceOrdinal=i,itemOrdinal=j,manager="zotero",sourceId=ident,
+            candidates.append(dict(occurrenceOrdinal=i,itemOrdinal=j,manager=manager,sourceId=ident,
                                    itemDataPresent=record is not None,itemDataDigest=fingerprint))
-    result=dict(profile=INV_PROFILE,outcome="indeterminate",coverage="incomplete",
+    result=dict(profile=profile,outcome="indeterminate",coverage="incomplete",
                 sourceDigest=inventory.digest(data),paragraphs=paragraphs,citations=calls,
                 itemCandidates=candidates,diagnostics=sorted(diagnostics))
     inventory.dump(result)
