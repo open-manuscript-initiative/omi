@@ -482,6 +482,16 @@ Original lexical observations and endnote relationships are reconciled with the 
 
 Run `python3 scripts/run-exchange-publication-paragraph-note-roundtrip.py epub idml footnote INPUT.epub NEW_OUTPUT_DIRECTORY` (or specify `endnote` and the desired direction). Earlier profiles are unchanged. Mixed notes, inherited styles, effective CSS and font resolution, line composition and pagination, native-standard validation, canonical OMI and actual Studio adapter conformance remain unverified. Aggregate coverage remains incomplete.
 
+### 13.36 Restricted mixed EPUB/IDML note fixture round trips
+
+The offline runner `scripts/run-exchange-publication-mixed-note-roundtrip.py` combines the separate formatted footnote and endnote fixtures of section 13.35 into one synthetic document. Both note classes are required. The neutral fixture retains class-specific positional identifiers, owning records, Unicode code-point offsets and a single ordered call inventory, including distinct calls at identical offsets. The combined resource limits apply across both classes, not independently per class.
+
+EPUB carries footnote asides and an endnote section in the same XHTML document, with a single ordered noteref sequence. IDML carries inline Footnote events and Endnote references in the same story and retains the separate reciprocal endnote story and frame. The existing restricted note paragraph and inline declaration mappings remain intact. Strict package reconstruction rejects orphaned or repeated calls, mismatched identities and targets, unknown markup and additional resources rather than flattening notes.
+
+Original EPUB lexical blocks and link inventory and original IDML body and endnote relationship observations are reconciled with native note-content, paragraph and declaration scans. Eight selected invariants and four indeterminate checks are reported on each leg, including a separate mixed-note call-order check. Seven regression groups cover both directions with independently authored native structures, equal-offset calls in opposite class orders, declaration changes, unresolved and cross-class targets, resource limits and CLI artifact binding.
+
+Run `python3 scripts/run-exchange-publication-mixed-note-roundtrip.py epub idml INPUT.epub NEW_OUTPUT_DIRECTORY` or the reverse route. All four artifacts are digest-bound. Earlier single-class profiles remain unchanged. Global fixture labels are not native automatic numbering; persistent identity, effective typography, pagination, full native-standard validation, canonical OMI and actual Studio adapter conformance remain unverified. Aggregate coverage remains incomplete.
+
 ## 14. Security, privacy and integrity considerations
 
 **REQ-IO-031:** Processors MUST bound resource consumption, reject unsafe archive paths and active payload execution, and MUST NOT fetch remote resources or dereference external entities without an explicit allowlist and authorization.
