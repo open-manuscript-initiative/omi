@@ -12,11 +12,11 @@ m=importlib.util.module_from_spec(spec)
 spec.loader.exec_module(m)
 
 # Independently authored native package fixtures.
-ROWS=[("ABCDEF12","hu","Árvíztűrő &amp; &lt;szöveg&gt;"),
-      ("ABCDEF13","de","Grüße – Beispiel"),
-      ("ABCDEF14","ar","مرحبا بالعالم")]
+ROWS=[("12345612","hu","Árvíztűrő &amp; &lt;szöveg&gt;"),
+      ("12345613","de","Grüße – Beispiel"),
+      ("12345614","ar","مرحبا بالعالم")]
 WORD=''.join('<w:p w14:paraId="'+i+'"><w:r><w:rPr><w:lang w:val="'+l+'"/></w:rPr><w:t xml:space="preserve">'+t+'</w:t></w:r></w:p>' for i,l,t in ROWS)
-ODF=''.join('<text:p xml:id="'+i+'" xml:lang="'+l+'">'+t+'</text:p>' for i,l,t in ROWS)
+ODF=''.join('<text:p xml:id="p'+i+'" xml:lang="'+l+'">'+t+'</text:p>' for i,l,t in ROWS)
 DOCX=docx(body=WORD)
 ODT=odt(body=ODF)
 
@@ -47,11 +47,13 @@ class OfficeRoundTripTest(unittest.TestCase):
             self.assertEqual(z.read("mimetype"),native.ODT_TYPE)
         rows=json.loads(files["intermediate.json"])["paragraphs"]
         self.assertEqual(rows[0]["text"],"Árvíztűrő & <szöveg>")
+        self.assertEqual(rows[0]["id"],"p12345612")
+        self.assertEqual(m.observe(DOCX,"docx")[0]["id"],"p12345612")
         self.assertEqual([r["language"] for r in rows],["hu","de","ar"])
 
     def test_independent_observer_detects_mutations(self):
         source=m.observe(DOCX,"docx")
-        for changed,feature in [(WORD.replace('ABCDEF12','ABCDEF15'),"identity-order"),
+        for changed,feature in [(WORD.replace('12345612','12345615'),"identity-order"),
                                 (WORD.replace('w:val="hu"','w:val="en"'),"language"),
                                 (WORD.replace('Árvíztűrő','Changed'),"text")]:
             result=m.ref.compare_observations(source,m.observe(docx(body=changed),"docx"))
@@ -74,8 +76,8 @@ class OfficeRoundTripTest(unittest.TestCase):
                 m.run(data,fmt,"odt" if fmt=="docx" else "docx")
 
     def test_ids_languages_and_whitespace(self):
-        for changed,code in [(ODF.replace("ABCDEF13","ABCDEF12"),"DUPLICATE_IDENTITY"),
-                             (ODF.replace("ABCDEF12","p1"),"UNSUPPORTED_OFFICE_ID"),
+        for changed,code in [(ODF.replace("12345613","12345612"),"DUPLICATE_IDENTITY"),
+                             (ODF.replace("p12345612","p1"),"UNSUPPORTED_OFFICE_ID"),
                              (ODF.replace('xml:lang="hu"','xml:lang="und"'),"INVALID_FIXTURE_ID_OR_LANGUAGE"),
                              (ODF.replace("Grüße –","Grüße  –"),"UNSUPPORTED_OFFICE_WHITESPACE"),
                              (ODF.replace("Grüße –","Grüße\t–"),"UNSUPPORTED_OFFICE_WHITESPACE")]:
