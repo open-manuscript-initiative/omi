@@ -49,8 +49,8 @@ def normalize(raw,kind):
     if "<!DOCTYPE" in text or "<!ENTITY" in text or "<![CDATA[" in text or "\x00" in text:
         raise Invalid("UNSAFE_CSL_XML")
     root=ET.fromstring(text,parser=ET.XMLParser(target=SafeTree()))
-    if kind=="style":
-        if (root.tag!=Q+"style" or root.get("class")!="in-text"
+    if kind in ("style","note-style"):
+        if (root.tag!=Q+"style" or root.get("class")!=("note" if kind=="note-style" else "in-text")
                 or any(n.get("rel")=="independent-parent" for n in root.iter(Q+"link"))
                 or root.find(Q+"bibliography") is None):
             raise Invalid("UNSUPPORTED_CSL_STYLE")
