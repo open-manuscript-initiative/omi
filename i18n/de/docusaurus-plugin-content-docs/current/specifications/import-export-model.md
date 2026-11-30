@@ -77,4 +77,6 @@ Ein begrenzter EPUB-/IDML-Textfixture-Runner führt beide tatsächlichen Paket-R
 
 Ein einheitlicher Referenztest-Runner führt alle sechs gerichteten Routen anhand eines eigenständigen synthetischen Testkorpus aus, prüft erwartete Beobachtungen und Artefaktdigests und zählt bestandene, fehlgeschlagene und nicht ausführbare Fälle getrennt. Native Standardvalidierung und Studio-Konformität bleiben ungeprüft.
 
+Ein begrenzter DOCX-/ODT-Notizrunner prüft Fuß- und Endnotenidentität, Typ, Text, Absatzzuordnung und Unicode-Codepunktposition in beiden tatsächlichen Paket-Rundläufen. Verwaiste Notizen, doppelte Verweise und nicht unterstützte Inhalte werden abgelehnt. Nummerierung, Layout, effektive Sprache, formatierte Notizen, native Standardvalidierung und Studio-Adapter bleiben ungeprüft.
+
 Ein normatives JSON-Schema für Mapping-Profile und Berichte, geprüfte formatbezogene Zuordnungen (z. B. DOCX, ODT, JATS, HTML, EPUB und IDML), Test-Fixtures und unabhängige Interoperabilitätsnachweise stehen noch aus. Der tatsächliche Implementierungsstand ist in der [OMI-Statusmatrix](https://openmanuscript.org/docs/governance/implementation-status-matrix/) getrennt dokumentiert.
