@@ -462,6 +462,16 @@ The original native reference observations establish the lexical and anchor inve
 
 Run `python3 scripts/run-exchange-office-paragraph-note-roundtrip.py docx odt INPUT.docx NEW_OUTPUT_DIRECTORY` or the reverse route. Earlier profiles remain unchanged. Effective inherited styles, writing-direction effects, automatic and minimum line spacing, layout, native-standard validation, canonical OMI and actual Studio adapter conformance remain unverified. Aggregate coverage remains incomplete.
 
+### 13.34 Restricted JATS/HTML note paragraph declaration round trips
+
+The offline runner `scripts/run-exchange-web-paragraph-note-roundtrip.py` combines the formatted JATS/HTML note fixture of section 13.31 with the paragraph declaration model of section 13.33. Each note paragraph may have no declaration or an explicit seven-field declaration: alignment, left and right indents, signed first-line indent, before and after spacing, and fixed positive line height. Integral twips are retained without rounding.
+
+The HTML fixture maps these values to inline CSS text-align, margin-left, margin-right, text-indent, margin-top, margin-bottom and line-height with exact point lengths. The JATS fixture uses a profile-specific `specific-use="omi-para-v1:alignment:left:right:firstLine:before:after:lineHeight"` value (length fields are integral twips). This marker carries experimental interchange metadata only: it is not a native JATS layout declaration or a claim that a JATS renderer applies it. Both representations require the restricted canonical declaration syntax; other attributes, CSS shorthands, duplicate properties, relative lengths, priorities and unknown profile versions are rejected.
+
+Original native lexical and note-anchor observations are reconciled with independently read HTML declarations and mark ancestry, and original JATS XML mark ancestry. A declaration-only projection reuses the existing formatted-note adapter. Nine selected invariants compare all three legs, including paragraph declarations separately from text, mark ranges and paragraph boundaries. Seven regression groups cover both routes, all four alignments and three signed indent cases in both directions, styled empty paragraphs, fractional point lengths, unsupported declarations and changed spacing with unchanged text. SHA-256 binds all four artifacts.
+
+Run `python3 scripts/run-exchange-web-paragraph-note-roundtrip.py jats html INPUT.xml NEW_OUTPUT_DIRECTORY` or the reverse route. Earlier profiles remain unchanged. The restricted profile does not establish effective CSS cascade, margin collapse, automatic/minimum line spacing, layout, native-standard validation, canonical OMI or actual Studio adapter conformance. Aggregate coverage remains incomplete.
+
 ## 14. Security, privacy and integrity considerations
 
 **REQ-IO-031:** Processors MUST bound resource consumption, reject unsafe archive paths and active payload execution, and MUST NOT fetch remote resources or dereference external entities without an explicit allowlist and authorization.
