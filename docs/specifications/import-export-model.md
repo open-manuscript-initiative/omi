@@ -280,6 +280,14 @@ Selected page items retain native identities, group containment, declared object
 
 The reader uses the existing bounded ZIP and UTF-8 XML preflight. It rejects unsafe paths, duplicate declared parts or observed identities, missing selected parts, unsupported XML base declarations and XML entities/DTDs. Complex story structures, anchored items, notes, tables, master overrides, media bytes, exact page assignment, overset text, font metrics and visual layout remain outside scope. The observation and comparator always declare partial/indeterminate coverage; synthetic regression fixtures are included in existing native CI discovery. Neither full IDML validation nor Studio import/export conformance is established.
 
+### 13.12 Common native lexical projection
+
+The reference prototype `scripts/project-exchange-native-snapshot.py` projects bounded DOCX, ODT, JATS, HTML, EPUB and IDML observations into the existing pinned semantic snapshot schema. The report retains source-byte SHA-256, diagnostic codes and a separate provenance inventory connecting each local observation identifier to its available native identity and extraction location. Local observation identifiers are not stable manuscript identifiers and do not establish correspondence across formats.
+
+The projection records selected lexical blocks and explicit parent relationships where supported. EPUB uses linear spine occurrences, excluding navigation-only and nonlinear resources unless present in the linear sequence; repeated occurrences remain distinct. IDML uses declared story order, not inferred page reading order, and preserves text ranges and break events without inferring effective language or style. Nested EPUB lexical blocks may overlap. All whole-document coverage flags remain false; items and links are not projected by this stage.
+
+The selected-pair comparison accepts explicit one-to-one correspondence between local observation IDs, reports lexical text, kind and declared language differences, and counts unpaired observations without treating them as proven loss. Unknown language is not a match. Exact comparison is the default; Unicode NFC normalization is opt-in. Both equal and different selected observations retain an overall indeterminate outcome. The published snapshot schema and whole-document comparator are unchanged. Synthetic tests validate native projections for all six formats against the existing schema and exercise correspondence, exclusions and diagnostic behavior; actual conversion and round-trip equivalence remain unverified.
+
 ## 14. Security, privacy and integrity considerations
 
 **REQ-IO-031:** Processors MUST bound resource consumption, reject unsafe archive paths and active payload execution, and MUST NOT fetch remote resources or dereference external entities without an explicit allowlist and authorization.
