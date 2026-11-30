@@ -366,6 +366,14 @@ The existing native reference observer independently reads note records and call
 
 Run `python3 scripts/run-exchange-office-note-roundtrip.py docx odt INPUT.docx NEW_OUTPUT_DIRECTORY` or the reverse route. The runner is separate from the six-case plain-text corpus in section 13.21 and its regression tests enter the same native exchange test discovery. A restricted fixture pass does not certify canonical OMI, Word/LibreOffice interoperability, native standard validity, automatic numbering or placement, effective note language, multi-paragraph/formatted notes or actual Studio conversion. Aggregate conformance remains incomplete and indeterminate.
 
+### 13.23 Restricted JATS/HTML footnote/endnote round trips
+
+The offline runner `scripts/run-exchange-web-note-roundtrip.py` executes both JATS–HTML–JATS and HTML–JATS–HTML synthetic note transformations. It reuses the bounded neutral paragraph/note fixture from section 13.22. The JATS `xref ref-type="fn"` targets a `fn` whose `specific-use` is explicitly `omi-footnote` or `omi-endnote`; these values belong to this experimental mapping profile, not a normative JATS classification. HTML `doc-noteref` links target explicitly classified `doc-footnote` or `doc-endnote` asides. Note identities are class-scoped. The runner rejects missing or conflicting class markers and does not infer a class from the native identifier alone.
+
+Existing native reference/body and HTML observers independently read record values, calls and declared paragraph languages. Separate native anchor walks exclude visible reference labels from paragraph text and measure Unicode code-point offsets. Six selected invariants compare source, target and returned observations, including note identity/class, text, owner and anchor order. SHA-256 binds all four artifacts. Strict fixture structure rejects extra content, orphan or duplicate calls, unsupported formatting, arbitrary labels and unsafe markup rather than silently flattening them.
+
+Run `python3 scripts/run-exchange-web-note-roundtrip.py jats html INPUT.xml NEW_OUTPUT_DIRECTORY` or the reverse route. This is a separate synthetic test fixture, not a general JATS/HTML converter or canonical OMI representation. Native standard validation, accessibility and rendering, automatic numbering/placement, note language, multi-paragraph/formatted notes and Studio adapters remain unverified. Aggregate conformance remains incomplete and indeterminate.
+
 ## 14. Security, privacy and integrity considerations
 
 **REQ-IO-031:** Processors MUST bound resource consumption, reject unsafe archive paths and active payload execution, and MUST NOT fetch remote resources or dereference external entities without an explicit allowlist and authorization.
