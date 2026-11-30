@@ -107,4 +107,6 @@ Ein separater eingeschränkter EPUB-/IDML-Notizrunner prüft sieben Absatzdeklar
 
 Ein separater eingeschränkter gemischter EPUB-/IDML-Notizrunner prüft beide Richtungen mit Fuß- und Endnoten im selben Dokument, typbezogenen positionalen IDs, gemeinsamer Aufrufreihenfolge auch bei identischen Offsets sowie Absatz- und Zeichenformatierungsdeklarationen. Verwaiste, wiederholte oder falsch verknüpfte Aufrufe werden abgelehnt. Native Nummerierung, effektive Darstellung, native Validierung und Studio-Konformität bleiben ungeprüft.
 
+Eine einheitliche Notiz-Referenztestsuite prüft zehn festgelegte Fälle auf sechs gerichteten DOCX-/ODT-, JATS-/HTML- und EPUB-/IDML-Routen. Handgefertigte native Testeingaben und getrennt festgelegte semantische Sollwerte werden verglichen; Zwischenmodell, Artefaktdigests und ausgewählte Invarianten werden geprüft. Alle möglichen Formatpaare, native Validierung und Studio-Konformität bleiben ungeprüft.
+
 Ein normatives JSON-Schema für Mapping-Profile und Berichte, geprüfte formatbezogene Zuordnungen (z. B. DOCX, ODT, JATS, HTML, EPUB und IDML), Test-Fixtures und unabhängige Interoperabilitätsnachweise stehen noch aus. Der tatsächliche Implementierungsstand ist in der [OMI-Statusmatrix](https://openmanuscript.org/docs/governance/implementation-status-matrix/) getrennt dokumentiert.
