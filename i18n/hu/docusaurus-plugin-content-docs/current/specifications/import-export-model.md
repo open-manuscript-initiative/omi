@@ -47,6 +47,8 @@ A táblázat- és médiamegfigyelő rögzíti a DOCX, ODT és JATS cellaegyesít
 
 A külön rácsrekonstrukciós modul a támogatott téglalap alakú táblázatok DOCX függőleges összevonásait, ODT ismétlődéseit és lefedett celláit, valamint JATS sor- és oszlopkiterjedéseit közös koordinátákra vezeti vissza. A hibás átfedések és hiányzó összevonási célpontok diagnosztizálhatók. A pozíció szerinti egyezés nem teljes szemantikai megfelelőség; a beágyazott és összetett táblázatok még nem igazoltak.
 
+A külön hierarchiamegfigyelő a beágyazott táblázatok szülőcelláját és a cellatartalom sorrendjét rögzíti. A DOCX közvetlen karakterformázási, nyelvi és RTL-jelölései, az ODT stílushivatkozásai és a JATS szemantikai elemei részlegesen megfigyelhetők. A tényleges stílusöröklés, a vizuális írásirány és a beágyazott egyesített cellák teljes rácstopológiája még nem igazolt.
+
 A tervezet még nem rendelkezik elfogadott leképezésiprofil-sémával, gépi jelentéssémával, teljes DOCX/JATS/ODT/HTML/EPUB/IDML megfeleltetési táblákkal vagy végleges körbejárási tesztkészlettel. Ezek kidolgozása és független ellenőrzése a következő szabványosítási szakasz feladata.
 
 A tényleges alkalmazási lefedettséget a [megvalósítási mátrix](https://openmanuscript.org/docs/governance/implementation-status-matrix/) külön követi.

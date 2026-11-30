@@ -45,4 +45,6 @@ Eine begrenzte Tabellen- und Medienbeobachtung erfasst DOCX-/ODT-/JATS-Zellspann
 
 Eine separate begrenzte Rasterrekonstruktion löst vertikale DOCX-Zusammenführungen, ODT-Wiederholungen und abgedeckte Zellen sowie JATS-Zellspannen für unterstützte rechteckige Tabellen auf. Überschneidungen und ungültige Fortsetzungen werden diagnostiziert. Positionsgleiche Raster belegen keine vollständige semantische Konformität; verschachtelte Tabellen bleiben ungeprüft.
 
+Eine separate Hierarchiebeobachtung erfasst verschachtelte Tabellen mit ihrer Elternzelle und geordnete Zellinhalte. Explizite DOCX-Zeichen-, Sprach- und RTL-Angaben, ODT-Stilverweise und ausgewählte JATS-Semantikelemente werden teilweise beobachtet. Effektive Stilvererbung, visuelle Schreibrichtung und vollständige verschachtelte Rastertopologie bleiben ungeprüft.
+
 Ein normatives JSON-Schema für Mapping-Profile und Berichte, geprüfte formatbezogene Zuordnungen (z. B. DOCX, ODT, JATS, HTML, EPUB und IDML), Test-Fixtures und unabhängige Interoperabilitätsnachweise stehen noch aus. Der tatsächliche Implementierungsstand ist in der [OMI-Statusmatrix](https://openmanuscript.org/docs/governance/implementation-status-matrix/) getrennt dokumentiert.
