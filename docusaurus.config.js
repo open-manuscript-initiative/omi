@@ -23,6 +23,7 @@ const config = {
   clientModules: [
     './src/client/localeRedirect.js',
     './src/client/socialShare.js',
+    './src/client/pageKeywords.js',
   ],
 
   i18n: {
@@ -47,7 +48,7 @@ const config = {
     },
   },
 
-  plugins: ['./plugins/documentation-menu/index.js'],
+  plugins: ['./plugins/documentation-menu/index.js', './plugins/page-keywords/index.js'],
 
   presets: [[
     'classic',
