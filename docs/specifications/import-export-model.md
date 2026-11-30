@@ -248,6 +248,14 @@ The supported cell-content event stream records DOCX explicit run marks (includi
 
 The report is bound to the original artifact SHA-256, limits table/cell/event counts and text size, and always declares partial coverage. The comparator reports observed same-format hierarchy and content changes only. Equal reports remain indeterminate for complete exchange equivalence. Regression fixtures run under existing native-file CI discovery. No change to the normative Draft version or production Studio conformance is implied.
 
+### 13.8 Bounded style-declaration cascade and language provenance (informative)
+
+The offline `scripts/observe-exchange-style-cascade.py` tool records selected native style declarations and their origins for lexical text segments. DOCX review follows the canonical internal styles relationship, document defaults, paragraph and character basedOn chains, and selected direct run/paragraph properties. Word style-level toggles are deliberately marked unresolved rather than treated as ordinary overrides; explicit direct boolean declarations are recorded separately. Missing parents, cycles and duplicate style IDs cannot silently produce a resolved chain.
+
+ODT review reads paragraph defaults, named and automatic paragraph/text styles, parent-style chains and inline span overrides, recording language/country declarations, selected font properties and writing mode. JATS review records inherited xml:lang and explicit dir declarations and selected semantic marks. Nested inline declarations do not leak into following text. These observations represent property declarations, not computed language tags, full style-cascade semantics or effective rendering.
+
+The report retains the original artifact SHA-256, limits style counts, chain depth, records and aggregate output, and always declares partial coverage. Table and numbering style contributions, Word toggle semantics, ODT ancestor/table context, font fallback, Unicode bidi layout and complete native-format conformance are outside its scope. Native-byte regression fixtures run under the existing CI discovery. The normative Draft version and Studio conformance state are unchanged.
+
 ## 14. Security, privacy and integrity considerations
 
 **REQ-IO-031:** Processors MUST bound resource consumption, reject unsafe archive paths and active payload execution, and MUST NOT fetch remote resources or dereference external entities without an explicit allowlist and authorization.
