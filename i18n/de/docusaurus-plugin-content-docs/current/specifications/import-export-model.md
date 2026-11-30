@@ -83,4 +83,6 @@ Ein begrenzter JATS-/HTML-Notizrunner prüft beide tatsächlichen Rundläufe mit
 
 Ein begrenzter EPUB-/IDML-Fußnotenrunner prüft beide synthetischen Paket-Rundläufe anhand von Text, Reihenfolge, Notizinhalt und Unicode-Codepunktposition. Notizidentitäten sind positionsbezogen. Endnoten werden ausdrücklich abgelehnt; native Nummerierung, Layout, Sprache, Anwendungsinteroperabilität und Studio-Adapter bleiben ungeprüft.
 
+Ein begrenzter IDML-Endnotenbeobachter prüft reziproke Endnote-/EndnoteRange-Beziehungen, Endnotentextabschnitte und Rahmenverkettung. Ausgewählte Textbereiche werden durch SHA-256 und Codepunktlänge beschrieben; ACE-Marker werden separat beobachtet. Native Erzeugung, InDesign-Interoperabilität und EPUB-/IDML-Endnotenkonvertierung bleiben ungeprüft; letztere wird weiterhin ausdrücklich abgelehnt.
+
 Ein normatives JSON-Schema für Mapping-Profile und Berichte, geprüfte formatbezogene Zuordnungen (z. B. DOCX, ODT, JATS, HTML, EPUB und IDML), Test-Fixtures und unabhängige Interoperabilitätsnachweise stehen noch aus. Der tatsächliche Implementierungsstand ist in der [OMI-Statusmatrix](https://openmanuscript.org/docs/governance/implementation-status-matrix/) getrennt dokumentiert.
