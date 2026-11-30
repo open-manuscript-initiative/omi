@@ -208,7 +208,8 @@ def compare(a,b):
             dict(id="text",outcome="pass" if a==b else "fail"),
             dict(id="language",outcome="indeterminate"),
             dict(id="layout",outcome="indeterminate")]
-    return dict(outcome="fail" if any(c["outcome"]=="fail" for c in checks) else "pass",checks=checks)
+    failed=any(c["outcome"]=="fail" for c in checks)
+    return dict(outcome="fail" if failed else "indeterminate",fixtureOutcome="fail" if failed else "pass",checks=checks)
 
 def run(source,sf,tf):
     if sf not in FORMATS or tf not in FORMATS or sf==tf:
@@ -224,7 +225,7 @@ def run(source,sf,tf):
     a,b,c=observe(source,sf),observe(target,tf),observe(returned,sf)
     forward,backward,roundtrip=compare(a,b),compare(b,c),compare(a,c)
     report=dict(profile=PROFILE,outcome="indeterminate",coverage="incomplete",
-                fixtureOutcome="pass" if all(x["outcome"]=="pass" for x in (forward,backward,roundtrip)) else "fail",
+                fixtureOutcome="pass" if all(x["fixtureOutcome"]=="pass" for x in (forward,backward,roundtrip)) else "fail",
                 sourceFormat=sf,targetFormat=tf,recordCount=len(rows),forward=forward,backward=backward,roundTrip=roundtrip,
                 artifacts=dict(source=ref.digest(source),intermediate=ref.digest(intermediate),target=ref.digest(target),returned=ref.digest(returned)),
                 diagnostics=["RESTRICTED_PUBLICATION_TEXT_FIXTURE_ONLY","NOT_CANONICAL_OMI","LANGUAGE_AND_LAYOUT_NOT_VERIFIED",
