@@ -191,3 +191,5 @@ A restricted EPUB/IDML footnote fixture runner compares ordered record identity,
 A bounded IDML endnote observer checks reciprocal Endnote/EndnoteRange links, endnote story roles and frame threads, and selected lexical digests with separate ACE marker observations. Synthetic structural fixtures do not establish native endnote generation or EPUB/IDML endnote conversion; the latter remains explicitly rejected.
 
 A separate restricted EPUB/IDML endnote fixture runner exercises both directed synthetic routes, checking lexical anchors, explicit EPUB note targets, reciprocal IDML relationships and selected text digests. Native application-generated fixtures, numbering, layout, mixed notes and Studio conformance remain unverified. File-format CI path filters now include native exchange tests and scripts.
+
+A separate restricted office multi-paragraph note runner exercises both DOCX/ODT directions, preserving ordered explicit paragraph arrays including empty paragraphs and checking the original native reference inventory and paragraph-boundary evidence. Formatting, numbering, layout and actual Studio conformance remain unverified.
