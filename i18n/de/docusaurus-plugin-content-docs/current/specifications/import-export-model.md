@@ -87,4 +87,6 @@ Ein begrenzter IDML-Endnotenbeobachter prüft reziproke Endnote-/EndnoteRange-Be
 
 Ein separater eingeschränkter EPUB-/IDML-Endnotenrunner führt beide synthetischen Rundläufe mit expliziten EPUB-Verweisen, reziproken IDML-Beziehungen und Textdigests aus. Native Nummerierung, Layout, gemischte Notizen, anwendungsgenerierte Testpakete und Studio-Konformität bleiben ungeprüft. Die Dateiformat-CI reagiert nun auch auf native Exchange-Skripte und Tests.
 
+Ein separater eingeschränkter DOCX-/ODT-Notizrunner prüft beide synthetischen Rundläufe mit geordneten Notizabsätzen einschließlich leerer Absätze und expliziter Absatzgrenzen. Das frühere Einzelabsatzprofil bleibt unverändert. Formatierung, Nummerierung, Layout, native Validierung und Studio-Konformität bleiben ungeprüft.
+
 Ein normatives JSON-Schema für Mapping-Profile und Berichte, geprüfte formatbezogene Zuordnungen (z. B. DOCX, ODT, JATS, HTML, EPUB und IDML), Test-Fixtures und unabhängige Interoperabilitätsnachweise stehen noch aus. Der tatsächliche Implementierungsstand ist in der [OMI-Statusmatrix](https://openmanuscript.org/docs/governance/implementation-status-matrix/) getrennt dokumentiert.
