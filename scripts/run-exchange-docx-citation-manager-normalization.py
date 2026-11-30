@@ -114,7 +114,7 @@ def location(row):
 def run(source,paragraph_language,record_language=None):
     return normalize_inventory(inventory.scan(source),paragraph_language,record_language)
 
-def normalize_inventory(observed,paragraph_language,record_language=None,body_part="word/document.xml",profile=PROFILE,extra_blockers=(),diagnostics=None):
+def normalize_inventory(observed,paragraph_language,record_language=None,body_part="word/document.xml",profile=PROFILE,extra_blockers=(),diagnostics=None,payload_projector=None):
     """Internal shared projection of a freshly scanned trusted inventory."""
     language(paragraph_language)
     if record_language is not None:
@@ -141,6 +141,8 @@ def normalize_inventory(observed,paragraph_language,record_language=None,body_pa
     for c in observed["citations"]:
         ordinal=c["occurrenceOrdinal"]
         payload=c["payload"]
+        if payload_projector is not None:
+            payload=payload_projector(payload,c["cachedLabel"])
         if c["part"]!=body_part:
             block("NOTE_ORDER_AND_PLACEMENT_UNVERIFIED",occurrenceOrdinal=ordinal)
         if set(payload)-{"citationID","citationItems","properties","schema","mendeley"}:
