@@ -452,6 +452,16 @@ Original native lexical observations, note targets, endnote relationships, frame
 
 Run `python3 scripts/run-exchange-publication-formatted-note-roundtrip.py epub idml footnote INPUT.epub NEW_OUTPUT_DIRECTORY` (or specify `endnote` and the desired direction). Earlier profiles are unchanged. Mixed notes, paragraph formatting, effective typography, numbering, layout, native-standard validation, canonical OMI and actual Studio adapter conformance remain unverified. Aggregate coverage remains incomplete.
 
+### 13.33 Restricted DOCX/ODT note paragraph declaration round trips
+
+The offline runner `scripts/run-exchange-office-paragraph-note-roundtrip.py` extends the direct inline-mark fixture in section 13.30 with an optional explicit paragraph declaration for each note paragraph. It preserves left, center, right and justified alignment; left and right indents; signed first-line indent (negative for hanging indent); before and after spacing; and fixed positive line height. Unspecified declarations remain distinct from explicit zero values. All dimensions use bounded integral twips; ODT point values are converted exactly without floating-point rounding.
+
+DOCX uses direct pPr spacing, ind and jc declarations. ODT uses explicit automatic paragraph-family styles with alignment, margins, text-indent and line-height properties. The restricted profile maps exact Word line spacing to a fixed ODF length; automatic, proportional and minimum line spacing remain outside this profile. Style names are deterministic fixture identifiers; the declarations themselves are read and checked. Unknown properties, unresolved styles, nonintegral twips and unsupported spacing rules are rejected. The mapping establishes selected declaration preservation, not effective layout equivalence.
+
+The original native reference observations establish the lexical and anchor inventory; paragraph declarations are read from native XML, while the paragraph-only projection reuses the inline-mark observer and is reconciled with the original lexical inventory. Nine selected invariants compare the source, target and returned observations, including paragraph declarations separately from text, paragraph boundaries and character marks. Regression fixtures exercise both directions, all four alignments, positive/negative/zero first-line indents, exact fractional point values, styled empty paragraphs and changed paragraph spacing with unchanged text. All four artifacts are digest-bound.
+
+Run `python3 scripts/run-exchange-office-paragraph-note-roundtrip.py docx odt INPUT.docx NEW_OUTPUT_DIRECTORY` or the reverse route. Earlier profiles remain unchanged. Effective inherited styles, writing-direction effects, automatic and minimum line spacing, layout, native-standard validation, canonical OMI and actual Studio adapter conformance remain unverified. Aggregate coverage remains incomplete.
+
 ## 14. Security, privacy and integrity considerations
 
 **REQ-IO-031:** Processors MUST bound resource consumption, reject unsafe archive paths and active payload execution, and MUST NOT fetch remote resources or dereference external entities without an explicit allowlist and authorization.
