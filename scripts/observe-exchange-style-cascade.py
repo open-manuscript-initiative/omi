@@ -71,6 +71,8 @@ def observe(data,fmt):
                 # Word style toggles are not ordinary replacement values.
                 if key.startswith("toggle:"):
                     unresolved.add(key[7:])
+                    values.pop(key[7:],None)
+                    sources.pop(key[7:],None)
                     continue
                 values[key]=value
                 sources[key]=origin
@@ -119,7 +121,7 @@ def observe(data,fmt):
         reltype="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles"
         rels=body.xml(parts["word/_rels/document.xml.rels"]) if "word/_rels/document.xml.rels" in parts else None
         refs=[] if rels is None else [n for n in rels if n.tag==relns+"Relationship" and n.get("Type")==reltype]
-        linked=len(refs)==1 and refs[0].get("Target")=="styles.xml" and refs[0].get("TargetMode","Internal")=="Internal"
+        linked=rels is not None and rels.tag==relns+"Relationships" and len(refs)==1 and refs[0].get("Target")=="styles.xml" and refs[0].get("TargetMode","Internal")=="Internal"
         if linked and "word/styles.xml" in parts:
             sr=body.xml(parts["word/styles.xml"])
             if sr.tag!=W+"styles":
@@ -196,6 +198,8 @@ def observe(data,fmt):
                 raise body.ReviewError("RESOURCE_LIMIT")
             own=list(layers)
             family="paragraph" if n.tag in (T+"p",T+"h") else "text" if n.tag==T+"span" else None
+            if n.tag==T+"a" and n.get(T+"style-name"):
+                diag.add("ODT_LINK_STYLE_NOT_ASSESSED")
             if family:
                 if family=="paragraph":
                     own=[("odt-default-paragraph",defaults.get("paragraph",{}))]
