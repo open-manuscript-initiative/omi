@@ -11,7 +11,7 @@ const PROFILE='urn:omi:profile:reference-csl-style-rendering:0.1.0';
 const ENGINE_VERSION='2.4.63';
 const MAX=4*1024*1024, XML_MAX=512*1024, OUTPUT_MAX=4*1024*1024;
 const NAMES=['items.json','citations.json','context.json'];
-const STYLES=['apa','chicago-author-date','modern-language-association'];
+const STYLES=['apa','chicago-author-date','modern-language-association','chicago-notes-bibliography'];
 const LANGS=['en-US','hu-HU','de-DE'];
 const clone=structuredClone;
 const digest=bytes=>'sha256:'+createHash('sha256').update(bytes).digest('hex');
@@ -42,14 +42,25 @@ function xml(raw,kind){
   if(!p.stdout)fail('UNSAFE_CSL_XML');
   return p.stdout;
 }
-function verifyBridge(files){
+function verifyBridge(files,notes){
   if(!files||Object.keys(files).length!==NAMES.length||NAMES.some(k=>!Object.hasOwn(files,k)))
     fail('INVALID_CSL_ARTIFACT_INVENTORY');
-  const envelope=JSON.stringify(Object.fromEntries(NAMES.map(k=>[k,bounded(files[k]).toString('base64')])));
+  const entries=NAMES.map(k=>[k,bounded(files[k]).toString('base64')]);
+  if(notes!==undefined)entries.push(['notes.json',bounded(notes,65536).toString('base64')]);
+  const envelope=JSON.stringify(Object.fromEntries(entries));
   const p=spawnSync('python3',['-B',join(HERE,'verify-bridge.py')],{
     input:envelope,encoding:'utf8',timeout:15000,maxBuffer:16384
   });
-  if(p.error||p.status!==0||p.stdout.trim()!=='OK')fail('INVALID_CSL_BRIDGE');
+  if(p.error||p.status!==0)fail(p.stderr?.trim()==='INVALID_NOTE_CONTEXT'?'INVALID_NOTE_CONTEXT':'INVALID_CSL_BRIDGE');
+  if(notes===undefined){
+    if(p.stdout.trim()!=='OK')fail('INVALID_CSL_BRIDGE');
+    return null;
+  }
+  try{
+    const indexes=JSON.parse(p.stdout);
+    if(!Array.isArray(indexes)||indexes.some(n=>!Number.isSafeInteger(n)||n<1||n>1000000))fail('INVALID_NOTE_CONTEXT');
+    return indexes;
+  }catch{fail('INVALID_NOTE_CONTEXT');}
 }
 function parse(raw){return JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(raw));}
 function builtinLocales(){
@@ -59,12 +70,16 @@ export function builtinStyle(name){
   if(!STYLES.includes(name))fail('UNKNOWN_BUILTIN_STYLE');
   return read(join(HERE,'assets',name+'.csl'),XML_MAX);
 }
-export function render({files,style,locales=builtinLocales(),language='en-US',includeUncited=false}){
+export function render({files,style,locales=builtinLocales(),language='en-US',includeUncited=false,notes}){
   if(!LANGS.includes(language)||typeof includeUncited!=='boolean')fail('INVALID_CSL_OPTIONS');
-  verifyBridge(files);
+  const indexes=verifyBridge(files,notes);
   const items=parse(files['items.json']), clusters=parse(files['citations.json']);
   const context=parse(files['context.json']);
-  const styleText=xml(style,'style');
+  const styleText=xml(style,indexes===null?'style':'note-style');
+  if(indexes!==null){
+    if(indexes.length!==clusters.length)fail('INVALID_NOTE_CONTEXT');
+    clusters.forEach((c,i)=>{c.properties.noteIndex=indexes[i];});
+  }
   if(!locales||Object.keys(locales).length!==LANGS.length||LANGS.some(k=>!Object.hasOwn(locales,k)))fail('INVALID_CSL_LOCALES');
   const localeTexts=new Map(LANGS.map(k=>[k,xml(locales[k],'locale')]));
   const byId=new Map(items.map(item=>[item.id,item]));
@@ -98,12 +113,13 @@ export function render({files,style,locales=builtinLocales(),language='en-US',in
         fail('INVALID_CSL_CITATION_OUTPUT');
       rendered.set(index,text);
     }
-    prior.push([c.citationID,0]);
+    prior.push([c.citationID,c.properties.noteIndex]);
   }
   if(rendered.size!==clusters.length)fail('INCOMPLETE_CSL_CITATION_OUTPUT');
   const citations=clusters.map((c,i)=>({
     citationID:c.citationID,owner:context.anchors[i].owner,offset:context.anchors[i].offset,
-    originalLabel:context.anchors[i].originalLabel,text:rendered.get(i)
+    originalLabel:context.anchors[i].originalLabel,text:rendered.get(i),
+    ...(indexes===null?{}:{noteIndex:indexes[i]})
   }));
   let bibliography=[];
   if(expectedIds.size){
@@ -124,25 +140,32 @@ export function render({files,style,locales=builtinLocales(),language='en-US',in
     });
     if(seen.size!==expectedIds.size)fail('INCOMPLETE_CSL_BIBLIOGRAPHY');
   }
-  const output={profile:PROFILE,engine:{package:'citeproc',version:ENGINE_VERSION},language,
+  const output={profile:indexes===null?PROFILE:'urn:omi:profile:reference-csl-note-rendering:0.1.0',engine:{package:'citeproc',version:ENGINE_VERSION},language,
     coverage:'incomplete',outcome:'indeterminate',fixtureOutcome:'pass',
     includeUncited,outputFormat:'text',citations,bibliography,
     locales:{used:[...used].sort(),unavailable:[...missing].sort()},
-    artifacts:{...Object.fromEntries(NAMES.map(k=>[k,digest(files[k])])),style:digest(style),
+    artifacts:{...Object.fromEntries(NAMES.map(k=>[k,digest(files[k])])),style:digest(style),...(notes===undefined?{}:{notes:digest(notes)}),
       locales:Object.fromEntries(LANGS.map(k=>[k,digest(locales[k])]))},
-    diagnostics:['IN_TEXT_REFERENCE_PROFILE_ONLY','CSL_STYLE_SCHEMA_VALIDATION_NOT_RUN',
+    diagnostics:[indexes===null?'IN_TEXT_REFERENCE_PROFILE_ONLY':'EXPLICIT_NOTE_INDEX_CONTEXT_REQUIRED','CSL_STYLE_SCHEMA_VALIDATION_NOT_RUN',
+      ...(indexes===null?[]:['NOTE_PLACEMENT_AND_NUMBERING_NOT_GENERATED','NATIVE_NOTE_IMPORT_NOT_ASSESSED']),
       'NOTE_LOCATORS_AND_AFFIXES_NOT_ASSESSED','OUTPUT_NOT_PUBLICATION_LAYOUT',
       'STUDIO_ADAPTER_NOT_TESTED','NO_GENERAL_CSL_CONFORMANCE_CLAIM']};
   if(Buffer.byteLength(JSON.stringify(output))>OUTPUT_MAX)fail('RESOURCE_LIMIT');
   return output;
 }
 export function main(args){
-  if(args.length!==4&&args.length!==5)fail('USAGE');
-  const [bridgeDir,styleArg,language,dest,option]=args;
-  if(option!==undefined&&option!=='--include-uncited')fail('USAGE');
+  if(args.length<4||args.length>7)fail('USAGE');
+  const [bridgeDir,styleArg,language,dest,...options]=args;
+  let includeUncited=false,notes;
+  for(let i=0;i<options.length;i++){
+    if(options[i]==='--include-uncited'&&!includeUncited)includeUncited=true;
+    else if(options[i]==='--notes'&&notes===undefined&&i+1<options.length){
+      notes=read(options[++i],65536);
+    }else fail('USAGE');
+  }
   const files=Object.fromEntries(NAMES.map(k=>[k,read(join(bridgeDir,k))]));
   const style=STYLES.includes(styleArg)?builtinStyle(styleArg):read(styleArg,XML_MAX);
-  const output=render({files,style,language,includeUncited:option!==undefined});
+  const output=render({files,style,language,includeUncited,notes});
   mkdirSync(dest);
   writeFileSync(join(dest,'rendered.json'),JSON.stringify(output,null,2)+'\n',{flag:'wx'});
   return output;

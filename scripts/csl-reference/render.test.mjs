@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
+import {createHash} from 'node:crypto';
 import {spawnSync} from 'node:child_process';
 import {mkdtempSync,writeFileSync,mkdirSync,readFileSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
@@ -25,6 +26,12 @@ if sys.argv[1]=="disambiguation":
     model["citations"]=[
         dict(owner="p1",offset=2,targets=["r1"],label="first"),
         dict(owner="p1",offset=9,targets=["r4"],label="second"),
+        dict(owner="p2",offset=0,targets=["r1"],label="repeat")]
+elif sys.argv[1]=="notes":
+    model["citations"]=[
+        dict(owner="p1",offset=2,targets=["r1"],label="first"),
+        dict(owner="p1",offset=2,targets=["r1"],label="immediate"),
+        dict(owner="p1",offset=9,targets=["r2","r3"],label="group"),
         dict(owner="p2",offset=0,targets=["r1"],label="repeat")]
 elif sys.argv[1]=="uncited":
     model["citations"]=[dict(owner="p1",offset=2,targets=["r1"],label="first")]
@@ -122,4 +129,69 @@ test('XML parsing rejects malformed comment splicing and processing instructions
   assert.deepEqual(withComment.citations,clean.citations);
   assert.deepEqual(withComment.bibliography,clean.bibliography);
   assert.notEqual(withComment.artifacts.style,clean.artifacts.style);
+});
+
+const noteDigest=raw=>'sha256:'+createHash('sha256').update(raw).digest('hex');
+function noteContext(files,indexes){
+  return {profile:'urn:omi:profile:reference-csl-note-context:0.1.0',
+    contextDigest:noteDigest(files['context.json']),citationsDigest:noteDigest(files['citations.json']),
+    notes:JSON.parse(files['citations.json']).map((c,i)=>({citationID:c.citationID,noteIndex:indexes[i]}))};
+}
+const bytes=x=>Buffer.from(JSON.stringify(x));
+const noteStyle=Buffer.from('<style xmlns="http://purl.org/net/xbiblio/csl" class="note" version="1.0"><info><title>OMI notes test</title><id>urn:omi:test:notes</id><updated>2026-11-30T00:00:00+00:00</updated></info><citation><layout delimiter="; "><choose><if position="ibid"><text value="IBID"/></if><else-if position="subsequent"><text value="SHORT"/></else-if><else><text value="FULL"/></else></choose><text variable="title" prefix=" "/></layout></citation><bibliography><layout><text variable="title"/></layout></bibliography></style>');
+test('actual Chicago notes and bibliography with repeated references',()=>{
+  const files=fixture('notes'),notes=bytes(noteContext(files,[1,2,4,5]));
+  const style=builtinStyle('chicago-notes-bibliography');
+  const report=render({files,style,notes});
+  assert.equal(report.profile,'urn:omi:profile:reference-csl-note-rendering:0.1.0');
+  assert.equal(report.fixtureOutcome,'pass');
+  assert.equal(report.outcome,'indeterminate');
+  assert.deepEqual(report.citations.map(c=>c.noteIndex),[1,2,4,5]);
+  assert.deepEqual(report.citations.map(c=>c.originalLabel),['first','immediate','group','repeat']);
+  assert.ok(report.citations.every(c=>c.text.trim()&&!c.text.includes('[NO_PRINTED_FORM]')));
+  assert.notEqual(report.citations[0].text,report.citations[3].text);
+  assert.deepEqual(report.bibliography.flatMap(x=>x.ids).sort(),['r1','r2','r3']);
+  assert.equal(report.artifacts.notes,noteDigest(notes));
+  assert.deepEqual(render({files,style,notes}),report);
+});
+test('note positions use engine state, not inferred labels',()=>{
+  const files=fixture('notes');
+  const result=render({files,style:noteStyle,notes:bytes(noteContext(files,[1,2,4,5]))});
+  assert.match(result.citations[0].text,/FULL/);
+  assert.match(result.citations[1].text,/IBID/);
+  assert.match(result.citations[3].text,/SHORT/);
+  const same=render({files,style:noteStyle,notes:bytes(noteContext(files,[3,3,7,9]))});
+  assert.deepEqual(same.citations.map(c=>c.noteIndex),[3,3,7,9]);
+  assert.equal(same.citations.length,4);
+});
+test('note context rejects mismatch, duplicate members and invalid indexes',()=>{
+  const files=fixture('notes');
+  const good=noteContext(files,[1,2,4,5]);
+  const invalid=[
+    {...good,contextDigest:'sha256:wrong'},
+    {...good,citationsDigest:'sha256:wrong'},
+    {...good,notes:good.notes.slice(0,3)},
+    {...good,notes:[...good.notes].reverse()},
+    ...[[0,2,4,5],[1,2,1,5],[1,2,true,5],[1,2,4,1000001],[1,2,4,5.5]].map(v=>noteContext(files,v))
+  ];
+  for(const ctx of invalid)assert.throws(()=>render({files,style:noteStyle,notes:bytes(ctx)}),/INVALID_NOTE_CONTEXT/);
+  const duplicate=bytes(good).toString().replace('"profile":','"profile":"duplicate","profile":');
+  assert.throws(()=>render({files,style:noteStyle,notes:Buffer.from(duplicate)}),/INVALID_NOTE_CONTEXT/);
+  assert.throws(()=>render({files,style:noteStyle}),/UNSUPPORTED_CSL_STYLE/);
+  assert.throws(()=>render({files,style:simple,notes:bytes(good)}),/UNSUPPORTED_CSL_STYLE/);
+});
+test('note rendering CLI keeps original bridge and explicit context unchanged',()=>{
+  const files=fixture('notes'),notes=bytes(noteContext(files,[1,2,4,5]));
+  const dir=mkdtempSync(join(tmpdir(),'omi-csl-notes-'));
+  try{
+    const source=join(dir,'source'),dest=join(dir,'dest'),notePath=join(dir,'notes.json');
+    mkdirSync(source);
+    for(const [k,v] of Object.entries(files))writeFileSync(join(source,k),v);
+    writeFileSync(notePath,notes);
+    const report=main([source,'chicago-notes-bibliography','en-US',dest,'--notes',notePath,'--include-uncited']);
+    assert.deepEqual(JSON.parse(readFileSync(join(dest,'rendered.json'),'utf8')),report);
+    for(const [k,v] of Object.entries(files))assert.deepEqual(readFileSync(join(source,k)),v);
+    assert.deepEqual(readFileSync(notePath),notes);
+    assert.throws(()=>main([source,'chicago-notes-bibliography','en-US',dest,'--notes',notePath]));
+  }finally{rmSync(dir,{recursive:true,force:true});}
 });
