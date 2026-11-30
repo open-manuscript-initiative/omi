@@ -41,9 +41,11 @@ def digest(data):
 def observe(data):
     if not isinstance(data,bytes) or len(data)>body.MAX_BYTES:
         raise body.ReviewError("RESOURCE_LIMIT")
-    initial=body.package(data,["mimetype","META-INF/container.xml"])
+    initial=body.package(data,["mimetype","META-INF/container.xml"],["META-INF/encryption.xml"])
     if initial["mimetype"]!=b"application/epub+zip":
         raise body.ReviewError("INVALID_PACKAGE_TYPE")
+    if "META-INF/encryption.xml" in initial:
+        raise body.ReviewError("ENCRYPTED_OR_OBFUSCATED_RESOURCES_NOT_ASSESSED")
     container=body.xml(initial["META-INF/container.xml"])
     roots=container.findall(C+"rootfiles/"+C+"rootfile")
     if container.tag!=C+"container" or len(roots)!=1:
@@ -59,11 +61,13 @@ def observe(data):
     manifest_node=package.find(P+"manifest")
     spine_node=package.find(P+"spine")
     metadata_node=package.find(P+"metadata")
-    if manifest_node is None or spine_node is None or metadata_node is None:
+    if any(len(package.findall(P+k))!=1 for k in ("manifest","spine","metadata")):
         raise body.ReviewError("MISSING_PACKAGE_STRUCTURE")
     diagnostics={"PARTIAL_EPUB_SCOPE","EPUB_CONFORMANCE_NOT_ASSESSED",
                  "CSS_AND_RENDERING_NOT_ASSESSED","MEDIA_DECODING_NOT_ASSESSED",
                  "FALLBACK_AND_MEDIA_OVERLAYS_NOT_ASSESSED"}
+    if package.get(X+"base") is not None or any(n.get(X+"base") is not None for n in package.iter()):
+        raise body.ReviewError("UNSUPPORTED_XML_BASE")
     manifest={}
     paths=set()
     spine,metadata,documents,navigation,assets=[],[],[],[],[]
@@ -127,7 +131,13 @@ def observe(data):
         if m["mediaType"]!="application/xhtml+xml" or path not in parts:
             diagnostics.add("UNSUPPORTED_OR_MISSING_XHTML")
             continue
-        root=body.xml(parts[path])
+        # EPUB XHTML often carries the inert HTML5 doctype; permit only that exact
+        # declaration, retaining the digest of the unmodified member bytes.
+        raw=parts[path]
+        raw=re.sub(br"\A((?:\xef\xbb\xbf)?\s*)(<\?xml[^?]*\?>\s*)?<!DOCTYPE html\s*>",lambda m:(m.group(1) or b"")+(m.group(2) or b""),raw,count=1)
+        root=body.xml(raw)
+        if any(n.get(X+"base") is not None or n.tag==H+"base" for n in root.iter()):
+            raise body.ReviewError("UNSUPPORTED_DOCUMENT_BASE")
         main=root.find(H+"body")
         if root.tag!=H+"html" or main is None:
             raise body.ReviewError("INVALID_XHTML_ROOT")
@@ -187,6 +197,8 @@ def observe(data):
                         add(navigation,row)
                         if anchor is not None:
                             pending.append(row)
+                            if not target:
+                                diagnostics.add("UNSUPPORTED_NAV_TARGET")
                         for sub in li.findall(H+"ol"):
                             navlist(sub,index,depth+1)
                 for ol in nav.findall(H+"ol"):
