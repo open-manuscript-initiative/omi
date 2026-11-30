@@ -9,6 +9,7 @@ from pathlib import Path
 
 _spec=importlib.util.spec_from_file_location("body",Path(__file__).with_name("extract-exchange-body.py"))
 body=importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(body)
 C="{urn:oasis:names:tc:opendocument:xmlns:container}"
 P="{http://www.idpf.org/2007/opf}"
 D="{http://purl.org/dc/elements/1.1/}"
