@@ -34,6 +34,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Verify page metadata generation
+        run: python3 -B -m unittest discover -s tests -p page_keywords_test.py
+
       - name: Build all locales
         run: npm run build
 
