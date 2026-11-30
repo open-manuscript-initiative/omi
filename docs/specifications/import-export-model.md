@@ -472,6 +472,16 @@ Original native lexical and note-anchor observations are reconciled with indepen
 
 Run `python3 scripts/run-exchange-web-paragraph-note-roundtrip.py jats html INPUT.xml NEW_OUTPUT_DIRECTORY` or the reverse route. Earlier profiles remain unchanged. The restricted profile does not establish effective CSS cascade, margin collapse, automatic/minimum line spacing, layout, native-standard validation, canonical OMI or actual Studio adapter conformance. Aggregate coverage remains incomplete.
 
+### 13.35 Restricted EPUB/IDML note paragraph declaration round trips
+
+The offline runner `scripts/run-exchange-publication-paragraph-note-roundtrip.py` combines the formatted publication notes of section 13.32 with the optional seven-field paragraph declaration of section 13.33. Both directions are exercised separately for footnote-only and endnote-only fixtures. Alignment, left/right and signed first-line indents, before/after spacing and fixed positive line height remain integral twips in the intermediate; explicit point values are converted exactly.
+
+EPUB uses the restricted inline CSS of section 13.34. IDML uses Justification (LeftAlign, CenterAlign, RightAlign, LeftJustified), LeftIndent, RightIndent, FirstLineIndent, SpaceBefore and SpaceAfter attributes and numeric Properties/Leading declarations, following attribute/property names in the [generated story schema](https://github.com/metanorma/idml/blob/main/reference-docs/schemas/package/Stories/Story.rnc). The footnote profile declares these values on paragraph ranges. The synthetic endnote profile repeats the same declarations on all character ranges within a Br-delimited paragraph and rejects inconsistent declarations. Numeric leading is a selected declaration mapping, not a claim that CSS line boxes and InDesign baselines are equivalent. Automatic leading and minimum line spacing remain outside this profile.
+
+Original lexical observations and endnote relationships are reconciled with the paragraph-only projection and the existing inline-mark observer. Seven selected invariants and four indeterminate checks are reported on each leg. Regression fixtures cover independent native examples, all four alignments and three signed indent cases for each of the four directed routes (48 combination cases), styled empty paragraphs, declaration mutations with unchanged text, and inconsistent endnote ranges. All four artifacts are digest-bound.
+
+Run `python3 scripts/run-exchange-publication-paragraph-note-roundtrip.py epub idml footnote INPUT.epub NEW_OUTPUT_DIRECTORY` (or specify `endnote` and the desired direction). Earlier profiles are unchanged. Mixed notes, inherited styles, effective CSS and font resolution, line composition and pagination, native-standard validation, canonical OMI and actual Studio adapter conformance remain unverified. Aggregate coverage remains incomplete.
+
 ## 14. Security, privacy and integrity considerations
 
 **REQ-IO-031:** Processors MUST bound resource consumption, reject unsafe archive paths and active payload execution, and MUST NOT fetch remote resources or dereference external entities without an explicit allowlist and authorization.
