@@ -43,4 +43,6 @@ Ein separater Referenzextraktor untersucht DOCX-/ODT-Fuß- und Endnoten sowie JA
 
 Eine begrenzte Tabellen- und Medienbeobachtung erfasst DOCX-/ODT-/JATS-Zellspannen und Zusammenführungsmarkierungen, Bildverweise und SHA-256-Digests paketinterner Bilddateien. JATS-Beschriftungen behalten ihre Zuordnung; DOCX-Caption-Absätze sind nur Kandidaten. Vollständige Zelltopologie und visuelle Gleichwertigkeit bleiben ungeprüft.
 
+Eine separate begrenzte Rasterrekonstruktion löst vertikale DOCX-Zusammenführungen, ODT-Wiederholungen und abgedeckte Zellen sowie JATS-Zellspannen für unterstützte rechteckige Tabellen auf. Überschneidungen und ungültige Fortsetzungen werden diagnostiziert. Positionsgleiche Raster belegen keine vollständige semantische Konformität; verschachtelte Tabellen bleiben ungeprüft.
+
 Ein normatives JSON-Schema für Mapping-Profile und Berichte, geprüfte formatbezogene Zuordnungen (z. B. DOCX, ODT, JATS, HTML, EPUB und IDML), Test-Fixtures und unabhängige Interoperabilitätsnachweise stehen noch aus. Der tatsächliche Implementierungsstand ist in der [OMI-Statusmatrix](https://openmanuscript.org/docs/governance/implementation-status-matrix/) getrennt dokumentiert.

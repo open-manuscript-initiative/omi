@@ -232,6 +232,14 @@ For DOCX DrawingML and ODT image references, the tool reads only restricted pack
 
 The separate observation report always declares partial coverage; the same-format comparator identifies differences in observed tables, media or captions but never asserts full equivalence. Native-file fixtures exercise bounded spans, covered cells, missing or unsafe media targets, digest changes, and captions. Table geometry resolution, nested table semantics, inline formatting, accessibility, media validation, complete caption mapping and Studio adoption remain open.
 
+### 13.6 Bounded rectangular table topology reconstruction (informative)
+
+The offline `scripts/reconstruct-exchange-table-grid.py` tool builds a separate zero-based grid projection from actual native artifact bytes. For the supported rectangular subset, it resolves DOCX gridSpan and consecutive vMerge restart/continue chains, expands ODT row/cell repetitions and explicit covered-cell markers, and places JATS rowspan/colspan cells within their original row group. JATS header cells retain their header flag. Original artifact SHA-256 and partial coverage remain explicit.
+
+Invalid overlap, orphan vertical continuations, inconsistent merge widths, orphan/missing covered cells, and spans crossing the supported JATS row-group boundary or table extent are reported. Missing DOCX grids, unsupported grid offsets, legacy horizontal merge, ODT grouped rows, nested tables, nonrectangular grids and other unassessed structures prevent a resolved-within-scope result. Bounds are 256 rows/columns, 16,384 occupied slots per grid, 65,536 aggregate slots, and 1,000,000 expanded text code points. These are review limits, not format constraints.
+
+The positional comparator evaluates geometry and lexical cell text across resolved grids, but never establishes native table identity, header equivalence, layout, nested table semantics, or full exchange conformance. Equal projections return an indeterminate overall result with the bounded equality observation. Synthetic positive and negative fixtures run under the existing native-file CI discovery. The preceding raw-observation tool remains separate and its limitations still apply.
+
 ## 14. Security, privacy and integrity considerations
 
 **REQ-IO-031:** Processors MUST bound resource consumption, reject unsafe archive paths and active payload execution, and MUST NOT fetch remote resources or dereference external entities without an explicit allowlist and authorization.
