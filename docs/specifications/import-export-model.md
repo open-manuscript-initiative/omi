@@ -398,6 +398,14 @@ The runner requires an exact restricted package structure, performs both actual 
 
 Run `python3 scripts/run-exchange-publication-endnote-roundtrip.py epub idml INPUT.epub NEW_OUTPUT_DIRECTORY` or the reverse route. The file-format CI workflow now triggers for native exchange scripts, regression tests and exchange fixture/schema/tool changes, so the existing Python test discovery runs even for stacked pull requests. A successful synthetic fixture does not establish a native application-generated conformance corpus, EPUBCheck/InDesign validation, canonical OMI or actual Studio converter conformance. Aggregate coverage remains incomplete.
 
+### 13.27 Restricted multi-paragraph office note fixture round trips
+
+The offline runner `scripts/run-exchange-office-multiparagraph-note-roundtrip.py` adds a separate synthetic DOCX/ODT note profile with an ordered array of plain note paragraphs, including explicitly empty paragraphs. It retains the existing class-scoped note identity, owner paragraph and Unicode code-point anchor model from section 13.22. Each note is limited to 16 paragraphs and the fixture to 256 note paragraphs, with existing text, archive and XML resource limits. The earlier single-paragraph profile is unchanged.
+
+Both directed conversions create native paragraph elements rather than encoding paragraph boundaries as inline newlines. The existing native reference observer independently checks the original note text, calls and ownership; a separate native walk checks paragraph arrays and their correspondence to the joined text. Seven selected invariants compare the source, target and returned observations, including an explicit note-paragraph-boundary check. SHA-256 binds all four artifacts. Strict package reconstruction rejects formatted or nested notes, lists, unknown markup, orphan notes and extra package resources instead of flattening them.
+
+Run `python3 scripts/run-exchange-office-multiparagraph-note-roundtrip.py docx odt INPUT.docx NEW_OUTPUT_DIRECTORY` or the reverse route. Native-standard validation, automatic numbering, pagination, note formatting and effective note language, canonical OMI and actual Studio adapter conformance remain unverified. Aggregate coverage remains incomplete.
+
 ## 14. Security, privacy and integrity considerations
 
 **REQ-IO-031:** Processors MUST bound resource consumption, reject unsafe archive paths and active payload execution, and MUST NOT fetch remote resources or dereference external entities without an explicit allowlist and authorization.
