@@ -57,6 +57,8 @@ A korlátozott HTML-megfigyelő a szabályosan lezárt, explicit törzsszel rend
 
 Az EPUB-megfigyelő az EPUB 3 csomag OPF-metaadatait, manifestjét, olvasási sorrendjét, hierarchikus navigációját, kiválasztott XHTML-szövegblokkjait és a csomagban tárolt médiafájlok SHA-256 lenyomatait rögzíti. A külső erőforrások nem töltődnek le; a védett csomagok, alternatív megjelenítések, teljes EPUB-validáció és vizuális megfelelőség nem tartoznak a részleges vizsgálatba.
 
+A korlátozott IDML-megfigyelő a designmap hivatkozásait, oldalpárokat, oldalakat, csoportosított kereteket, kapcsolt szövegkereteket, szövegfolyamokat, bekezdés-, karakter- és objektumstílus-deklarációkat rögzíti. Jelzi a hiányzó hivatkozásokat, az inkonzisztens keretkapcsolatokat és a ciklusokat. A képek külső URI-jait nem másolja és nem követi. A tényleges oldaltördelés, stíluskaszkád, összetett szöveges elemek, médiaállományok és vizuális megfelelőség továbbra sem igazoltak.
+
 A tervezet még nem rendelkezik elfogadott leképezésiprofil-sémával, gépi jelentéssémával, teljes DOCX/JATS/ODT/HTML/EPUB/IDML megfeleltetési táblákkal vagy végleges körbejárási tesztkészlettel. Ezek kidolgozása és független ellenőrzése a következő szabványosítási szakasz feladata.
 
 A tényleges alkalmazási lefedettséget a [megvalósítási mátrix](https://openmanuscript.org/docs/governance/implementation-status-matrix/) külön követi.
