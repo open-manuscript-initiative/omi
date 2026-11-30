@@ -103,3 +103,23 @@ test('CLI output is exclusive and all original bridge artifacts remain unchanged
     for(const [k,v] of Object.entries(files))assert.deepEqual(readFileSync(join(source,k)),v);
   }finally{rmSync(dir,{recursive:true,force:true});}
 });
+
+test('XML parsing rejects malformed comment splicing and processing instructions',()=>{
+  const files=fixture();
+  const raw=simple.toString();
+  for(const style of [
+    raw.replace('<style','<st<!-- split -->yle'),
+    raw.replace('<info>','<info><!-- malformed <!-- inner --> -->'),
+    raw.replace('<info>','<info><?unexpected instruction?>'),
+    raw.replace('<info>','<info><!DOCTYPE fake [<!ENTITY x "x">]>'),
+    raw.replace('<title>','<title><![CDATA[hidden]]>'),
+    raw.replace('<style xmlns="http://purl.org/net/xbiblio/csl"','<style xmlns="urn:wrong"'),
+  ]){
+    assert.throws(()=>render({files,style:Buffer.from(style)}),/UNSAFE_CSL_XML/);
+  }
+  const clean=render({files,style:simple});
+  const withComment=render({files,style:Buffer.from(raw.replace('<info>','<!-- <style class="note"> <?fake?> --><info>'))});
+  assert.deepEqual(withComment.citations,clean.citations);
+  assert.deepEqual(withComment.bibliography,clean.bibliography);
+  assert.notEqual(withComment.artifacts.style,clean.artifacts.style);
+});

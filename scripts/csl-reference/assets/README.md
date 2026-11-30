@@ -24,3 +24,7 @@ entry is also recorded by the upstream Citation.js project.
 Only trusted local CSL files should be supplied. The reference runner is not
 a sandbox for arbitrary third-party styles, does not fetch remote resources,
 and does not perform full CSL schema validation.
+
+Input XML is parsed with a bounded namespace-aware Python XML parser before
+serialization to the processor. Malformed markup, DTDs, CDATA and processing
+instructions are rejected; legal comments are omitted by the XML serializer.
