@@ -49,6 +49,8 @@ A külön rácsrekonstrukciós modul a támogatott téglalap alakú táblázatok
 
 A külön hierarchiamegfigyelő a beágyazott táblázatok szülőcelláját és a cellatartalom sorrendjét rögzíti. A DOCX közvetlen karakterformázási, nyelvi és RTL-jelölései, az ODT stílushivatkozásai és a JATS szemantikai elemei részlegesen megfigyelhetők. A tényleges stílusöröklés, a vizuális írásirány és a beágyazott egyesített cellák teljes rácstopológiája még nem igazolt.
 
+A korlátozott stíluslánc-megfigyelő a DOCX és ODT kijelölt öröklési láncait, közvetlen tulajdonságait és azok eredetét rögzíti. A JATS nyelvi és írásirány-deklarációk öröklését is vizsgálja. A Word kapcsolójellegű stílustulajdonságai, a teljes stíluskaszkád, a betűhelyettesítés és a tényleges RTL-megjelenítés továbbra sem igazolt.
+
 A tervezet még nem rendelkezik elfogadott leképezésiprofil-sémával, gépi jelentéssémával, teljes DOCX/JATS/ODT/HTML/EPUB/IDML megfeleltetési táblákkal vagy végleges körbejárási tesztkészlettel. Ezek kidolgozása és független ellenőrzése a következő szabványosítási szakasz feladata.
 
 A tényleges alkalmazási lefedettséget a [megvalósítási mátrix](https://openmanuscript.org/docs/governance/implementation-status-matrix/) külön követi.
