@@ -44,13 +44,13 @@ This specification defines the portable logical representation of an Open Manusc
 
 The format represents scholarly state rather than page layout or an editor's runtime state. An implementation may store the same manuscript in a database, an event log, multiple files, or another internal form, but an exported OMI manuscript conforming to this specification has the same observable JSON semantics.
 
-This specification deliberately does not define the physical `.omi` archive, ZIP entry layout, checksums, compression, or package path rules. Those concerns belong to [OMI-SPEC-330 — Container Architecture](./container-architecture.md). A container may carry a document conforming to this specification as one of its parts.
+This specification deliberately does not define the physical `.omi` archive, ZIP entry layout, checksums, compression, or package path rules. Those concerns belong to [OMI-SPEC-330 — Container Architecture](https://openmanuscript.org/docs/specifications/container-architecture/). A container may carry a document conforming to this specification as one of its parts.
 
 ### Choosing a file (informative)
 
 For most people, `.omi` is the recommended choice for saving, sharing, transferring, or backing up a complete manuscript. It is the portable package format and can include the manuscript and related resources such as media assets. You do not normally need to export both formats.
 
-Choose `.omi.json` when you specifically need the manuscript as directly readable JSON for inspection, automation, or a software integration. It is the logical manuscript representation, not the `.omi` ZIP package; related media files may not be bundled with it. If you are unsure, choose `.omi`. See [OMI-SPEC-330 — Container Architecture](./container-architecture.md) for package details.
+Choose `.omi.json` when you specifically need the manuscript as directly readable JSON for inspection, automation, or a software integration. It is the logical manuscript representation, not the `.omi` ZIP package; related media files may not be bundled with it. If you are unsure, choose `.omi`. See [OMI-SPEC-330 — Container Architecture](https://openmanuscript.org/docs/specifications/container-architecture/) for package details.
 
 ## 2. Status of this document
 
@@ -824,7 +824,7 @@ The [conformance profile](./file-format-conformance.md) defines the runner's par
 - [OMI Versioning Policy](../governance/versioning-policy.md)
 - [OMI-SPEC-160 — Versioning and Change Model](https://openmanuscript.org/docs/specifications/versioning-change-model/)
 - [OMI-SPEC-180 — Validation Model (Draft)](https://openmanuscript.org/docs/specifications/validation-model/)
-- [OMI-SPEC-330 — Container Architecture](./container-architecture.md)
+- [OMI-SPEC-330 — Container Architecture](https://openmanuscript.org/docs/specifications/container-architecture/)
 
 ## 25. Informative references
 
