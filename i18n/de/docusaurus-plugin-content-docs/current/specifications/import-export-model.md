@@ -103,4 +103,6 @@ Ein separater eingeschränkter DOCX-/ODT-Notizrunner prüft Absatzdeklarationen 
 
 Ein separater eingeschränkter JATS-/HTML-Notizrunner prüft sieben Absatzdeklarationen, exakte Twip-/Punktwerte, Zeichenmarkierungen und Notizanker in beiden Richtungen. HTML verwendet Inline-CSS; JATS trägt experimentelle specific-use-Profilmetadaten, keine nativen Layoutanweisungen. Effektive CSS-Kaskade, Darstellung, automatische/minimale Zeilenabstände, native Validierung und Studio-Konformität bleiben ungeprüft.
 
+Ein separater eingeschränkter EPUB-/IDML-Notizrunner prüft sieben Absatzdeklarationen in vier gerichteten Routen für reine Fuß- und Endnotenfixtures. Exakte Twip-/Punktwerte, numerisches Leading und konsistente Deklarationen in den synthetischen Endnotenbereichen werden geprüft. 48 Kombinationsfälle sind vorgesehen. Effektive Darstellung, automatische/minimale Zeilenabstände, gemischte Notizen, native Validierung und Studio-Konformität bleiben ungeprüft.
+
 Ein normatives JSON-Schema für Mapping-Profile und Berichte, geprüfte formatbezogene Zuordnungen (z. B. DOCX, ODT, JATS, HTML, EPUB und IDML), Test-Fixtures und unabhängige Interoperabilitätsnachweise stehen noch aus. Der tatsächliche Implementierungsstand ist in der [OMI-Statusmatrix](https://openmanuscript.org/docs/governance/implementation-status-matrix/) getrennt dokumentiert.
