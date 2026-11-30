@@ -179,3 +179,15 @@ OMI-SPEC-320@0.3.0 retains its existing wire schema and approved fixture corpus.
 A bounded SPEC-180/SPEC-340 bridge checks target bytes, validation report digests, independently supplied manifest, raw subject freshness and reported validation outcomes. Validator execution and semantic conformance remain unverified.
 
 An executable restricted JATS/HTML reference round-trip runner compares ordered paragraph identity, kind, text and language on all three native artifacts. Canonical OMI, standard validation and Studio adapters remain unverified. A separate restricted DOCX/ODT runner executes actual package round trips with reversible paragraph identity mapping and independently observed text, kind, order and declared language. Effective language, standard validation and office application interoperability remain unverified. A separate EPUB/IDML synthetic text fixture runner executes both package routes, checking ordered story/paragraph identity and exact lexical text using independent native observers. Language, layout, native-standard validation, InDesign interoperability and Studio adapters remain unverified.
+
+The unified six-route synthetic corpus runner checks explicit expected source/target/returned observations, artifact digests and declared scope, with separate fixture pass/fail/error counts. Native-standard validation and actual Studio conformance remain unverified.
+
+A separate restricted office-note runner performs DOCX/ODT round trips with explicit footnote/endnote identity, lexical content, owner and Unicode code-point anchor checks using the existing native reference observer. Numbering, rendering, effective note language, native standard validity and actual Studio adapters remain unverified.
+
+A separate restricted JATS/HTML note runner checks both actual round-trip routes, explicit profile-specific JATS note class and HTML DPUB-ARIA role, note content, identity, ownership and Unicode anchor offsets. Native standard validity, accessibility, rendering and actual Studio adapters remain unverified.
+
+A restricted EPUB/IDML footnote fixture runner compares ordered record identity, lexical content, note text and Unicode anchor offsets in both directions. IDs are positional; native numbering, endnote mapping, language, layout and application interoperability remain unverified. Endnotes are explicitly rejected.
+
+A bounded IDML endnote observer checks reciprocal Endnote/EndnoteRange links, endnote story roles and frame threads, and selected lexical digests with separate ACE marker observations. Synthetic structural fixtures do not establish native endnote generation or EPUB/IDML endnote conversion; the latter remains explicitly rejected.
+
+A separate restricted EPUB/IDML endnote fixture runner exercises both directed synthetic routes, checking lexical anchors, explicit EPUB note targets, reciprocal IDML relationships and selected text digests. Native application-generated fixtures, numbering, layout, mixed notes and Studio conformance remain unverified. File-format CI path filters now include native exchange tests and scripts.

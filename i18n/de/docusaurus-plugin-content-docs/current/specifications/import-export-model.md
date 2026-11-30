@@ -75,4 +75,16 @@ Ein begrenzter DOCX-/ODT-Referenzrunner erzeugt tatsächliche Paket-Rundläufe m
 
 Ein begrenzter EPUB-/IDML-Textfixture-Runner führt beide tatsächlichen Paket-Rundläufe aus und prüft explizite Story-/Absatzidentität, Reihenfolge und exakten Unicode-Text mit unabhängigen nativen Beobachtern. Sprache, Layout, native Standardvalidierung, InDesign-Kompatibilität und Studio-Adapter bleiben ungeprüft. Sechs Formate verfügen damit über sechs experimentelle gerichtete Referenzrouten, nicht über sämtliche Formatpaarungen.
 
+Ein einheitlicher Referenztest-Runner führt alle sechs gerichteten Routen anhand eines eigenständigen synthetischen Testkorpus aus, prüft erwartete Beobachtungen und Artefaktdigests und zählt bestandene, fehlgeschlagene und nicht ausführbare Fälle getrennt. Native Standardvalidierung und Studio-Konformität bleiben ungeprüft.
+
+Ein begrenzter DOCX-/ODT-Notizrunner prüft Fuß- und Endnotenidentität, Typ, Text, Absatzzuordnung und Unicode-Codepunktposition in beiden tatsächlichen Paket-Rundläufen. Verwaiste Notizen, doppelte Verweise und nicht unterstützte Inhalte werden abgelehnt. Nummerierung, Layout, effektive Sprache, formatierte Notizen, native Standardvalidierung und Studio-Adapter bleiben ungeprüft.
+
+Ein begrenzter JATS-/HTML-Notizrunner prüft beide tatsächlichen Rundläufe mit expliziter profilbezogener JATS-Klassifikation (`specific-use`) und HTML-DPUB-ARIA-Rollen. Notizidentität, Typ, Text, Absatzzuordnung und Unicode-Codepunktposition werden verglichen. Die Marker sind keine normative JATS-Klassifikation. Native Validierung, Barrierefreiheit, Darstellung und Studio-Adapter bleiben ungeprüft.
+
+Ein begrenzter EPUB-/IDML-Fußnotenrunner prüft beide synthetischen Paket-Rundläufe anhand von Text, Reihenfolge, Notizinhalt und Unicode-Codepunktposition. Notizidentitäten sind positionsbezogen. Endnoten werden ausdrücklich abgelehnt; native Nummerierung, Layout, Sprache, Anwendungsinteroperabilität und Studio-Adapter bleiben ungeprüft.
+
+Ein begrenzter IDML-Endnotenbeobachter prüft reziproke Endnote-/EndnoteRange-Beziehungen, Endnotentextabschnitte und Rahmenverkettung. Ausgewählte Textbereiche werden durch SHA-256 und Codepunktlänge beschrieben; ACE-Marker werden separat beobachtet. Native Erzeugung, InDesign-Interoperabilität und EPUB-/IDML-Endnotenkonvertierung bleiben ungeprüft; letztere wird weiterhin ausdrücklich abgelehnt.
+
+Ein separater eingeschränkter EPUB-/IDML-Endnotenrunner führt beide synthetischen Rundläufe mit expliziten EPUB-Verweisen, reziproken IDML-Beziehungen und Textdigests aus. Native Nummerierung, Layout, gemischte Notizen, anwendungsgenerierte Testpakete und Studio-Konformität bleiben ungeprüft. Die Dateiformat-CI reagiert nun auch auf native Exchange-Skripte und Tests.
+
 Ein normatives JSON-Schema für Mapping-Profile und Berichte, geprüfte formatbezogene Zuordnungen (z. B. DOCX, ODT, JATS, HTML, EPUB und IDML), Test-Fixtures und unabhängige Interoperabilitätsnachweise stehen noch aus. Der tatsächliche Implementierungsstand ist in der [OMI-Statusmatrix](https://openmanuscript.org/docs/governance/implementation-status-matrix/) getrennt dokumentiert.
