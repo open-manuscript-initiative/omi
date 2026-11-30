@@ -1,0 +1,163 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openmanuscript.org/schemas/omi-exchange-semantic-snapshot-0.1.schema.json",
+  "title": "Bounded exchange semantic snapshot",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "profile": {
+      "const": "urn:omi:profile:exchange-semantic-snapshot:0.1.0"
+    },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "blocks": {
+          "type": "boolean"
+        },
+        "items": {
+          "type": "boolean"
+        },
+        "links": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "blocks",
+        "items",
+        "links"
+      ]
+    },
+    "blocks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "parentId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "kind": {
+            "enum": [
+              "heading",
+              "paragraph",
+              "quote",
+              "list-item",
+              "table-cell",
+              "caption"
+            ]
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 65536
+          },
+          "language": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          }
+        },
+        "required": [
+          "id",
+          "parentId",
+          "kind",
+          "text",
+          "language"
+        ]
+      },
+      "maxItems": 256
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "kind": {
+            "enum": [
+              "note",
+              "bibliography",
+              "asset",
+              "contributor"
+            ]
+          },
+          "value": {
+            "type": "string",
+            "maxLength": 65536
+          },
+          "language": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "value",
+          "language"
+        ]
+      },
+      "maxItems": 256
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "from": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "to": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "kind": {
+            "enum": [
+              "note",
+              "citation",
+              "cross-reference",
+              "asset"
+            ]
+          }
+        },
+        "required": [
+          "from",
+          "to",
+          "kind"
+        ]
+      },
+      "maxItems": 256
+    }
+  },
+  "required": [
+    "profile",
+    "coverage",
+    "blocks",
+    "items",
+    "links"
+  ]
+}

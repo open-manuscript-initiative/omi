@@ -19,18 +19,18 @@ keywords:
 |---|---|
 | Identifier | `OMI-SPEC-340` |
 | Title | Import and Export Model |
-| Version | `0.2.0` |
+| Version | `0.3.0` |
 | Status | Draft |
 | Document type | Normative draft with informative examples |
 | Normative language | English |
 | Editors | OMI maintainers |
 | Last updated | 2026-11-29 |
-| Replaces | `0.1.0` Draft |
+| Replaces | `0.2.0` Draft |
 | Replaced by | None |
 | Depends on | `OMI-SPEC-100`, `OMI-SPEC-140`, `OMI-SPEC-180`, `OMI-SPEC-220`, `OMI-SPEC-320` |
 | Related specifications | `OMI-SPEC-110`, `OMI-SPEC-130`, `OMI-SPEC-160`, `OMI-SPEC-170`, `OMI-SPEC-210`, `OMI-SPEC-225`, `OMI-SPEC-230`, `OMI-SPEC-240`, `OMI-SPEC-330`, `OMI-SPEC-350` |
 | Used by | `OMI-SPEC-350` |
-| Schemas | [Bounded exchange review schema](https://openmanuscript.org/schemas/omi-exchange-review-0.1.schema.json) (unapproved) |
+| Schemas | [Bounded exchange review schema](https://openmanuscript.org/schemas/omi-exchange-review-0.1.schema.json) (unapproved); [semantic snapshot schema](https://openmanuscript.org/schemas/omi-exchange-semantic-snapshot-0.1.schema.json) (unapproved) |
 | Profiles | Import Mapping; Export Mapping; Loss-Aware Exchange; Round-Trip Assessment; bounded exchange review (unapproved) |
 | Implementation status | [OMI Implementation Status Matrix](https://openmanuscript.org/docs/governance/implementation-status-matrix/) |
 | Issue tracker | [OMI specification issues](https://github.com/open-manuscript-initiative/omi/issues) |
@@ -43,7 +43,7 @@ A successful file conversion is not necessarily lossless, editable, reversible, 
 
 ## 2. Status of this document
 
-This is **OMI-SPEC-340 Draft 0.2.0**. Its data vocabulary, report serialization, profile registry and test corpus may change incompatibly before a stable edition. The canonical OMI specification registry determines the effective lifecycle state after this draft is merged. No conformant converter, certified format adapter, or approved conformance suite is implied by publishing this document.
+This is **OMI-SPEC-340 Draft 0.3.0**. Its data vocabulary, report serialization, profile registry and test corpus may change incompatibly before a stable edition. The canonical OMI specification registry determines the effective lifecycle state after this draft is merged. No conformant converter, certified format adapter, or approved conformance suite is implied by publishing this document.
 
 Implementations describing support MUST identify the exact specification revision and mapping-profile revision they implement.
 
@@ -200,6 +200,22 @@ Round-trip review binds the original fixture and returned artifact digests, dire
 
 The reference validator is deterministic and non-mutating and returns stable diagnostic codes without copying input text. It does **not** run converters, recompute hashes, verify evidence or authorization, inspect archives, enforce process resource limits, compare manuscript semantics or establish actual losslessness. A valid-within-scope result means internal consistency only. Synthetic tests exercise REQ-IO-001–006, 008–009, 013–016, 020–021, 024–025, 027 and 029–032 in limited report contexts; they do not establish full coverage of those requirements. All 34 requirements remain subject to independent interoperability and implementation evidence.
 
+### 13.2 Bounded semantic comparison and proposed format mappings (unapproved)
+
+The [mapping catalog](https://openmanuscript.org/examples/omi-exchange/0.1.0/mapping-catalog.json) identifies candidate constructs for DOCX, ODT, JATS, HTML, EPUB and IDML. It is informative: no adapter is certified, version ranges are not negotiated and unpinned standards must not be treated as exact compatibility claims.
+
+For round-trip assessment, independent extractors may produce the [bounded semantic snapshots](https://openmanuscript.org/schemas/omi-exchange-semantic-snapshot-0.1.schema.json) of original and returned artifacts. The [reference comparator](https://openmanuscript.org/tools/exchange-semantic-comparison-0.1.mjs) checks ordered block identities, text, parent/role hierarchy, language, typed items and reference links. Exact identity is required within this profile; split/merge identity and alternate identity mapping are not supported. Item and link inventory order is ignored but multiplicity is preserved. Exact text is the default; explicitly selected Unicode NFC normalization is the only alternative. Incomplete extraction yields indeterminate for affected invariants. Known mismatches yield fail; duplicate identities, cycles, unresolved links in complete projections and resource limits prevent a pass.
+
+The comparator assumes schema-validated, separately extracted inputs with truthful coverage declarations. It neither extracts binary/XML files nor proves that the supplied snapshots represent them. The profile does not assess inline spans, table geometry, note anchors within runs, asset bytes, layout, private review data, revision history or opaque extensions. Asset values are compared as strings, not independently verified hashes. Its outcome is not a full conversion or losslessness claim. The synthetic regression suite exercises limited portions of REQ-IO-005, 009–012, 029–030 and 034; independent format extraction, fixture digests and evidence binding remain required.
+
+### 13.3 Restricted native-body extraction evidence (informative)
+
+The [native-body extraction implementation and tests](https://github.com/open-manuscript-initiative/omi/tree/main/scripts) exercise a deliberately small offline subset of DOCX (WordprocessingML paragraphs and text runs), ODT (plain body paragraphs), and JATS (plain paragraphs and identified nested sections). The input SHA-256 is recomputed from actual artifact bytes, including ZIP bytes for office formats. The tool reads only selected package members in memory; it rejects unsafe archive names, duplicate entries, encryption, unsupported compression, malformed XML, DTD/entity declarations and oversized or deeply nested inputs. This is a bounded reader, not a comprehensive package validator or security certification.
+
+The output snapshot is scoped to body text and block hierarchy, not the entire manuscript. Missing native IDs and unsupported constructs make block coverage incomplete. The extracted text is lexical XML text, not a guarantee of the rendered whitespace or styling semantics of the format. Item and link coverage are always false in this prototype, so a full comparison cannot return pass. Synthetic native-byte fixtures demonstrate matching and changed text across formats; they are not outputs of an independently verified conversion pipeline, and no DTD/Office-format conformance is asserted.
+
+Run `python3 -B -m unittest discover -s tests -p exchange_native_body_test.py` after installing the repository's Node dependencies. The suite checks generated ZIP/XML inputs, byte digests, the published snapshot schema and the existing comparator. Fixture generation is deterministic for the selected stored ZIP entries. Full note, citation, table, asset and language-run extraction, real converter round trips and Studio integration are separate work.
+
 ## 14. Security, privacy and integrity considerations
 
 **REQ-IO-031:** Processors MUST bound resource consumption, reject unsafe archive paths and active payload execution, and MUST NOT fetch remote resources or dereference external entities without an explicit allowlist and authorization.
@@ -262,7 +278,7 @@ The example values are illustrative; `sha256:example` is not an actual digest. T
 
 ## 20. Implementation status
 
-Studio has DOCX import and several export paths; these do not by themselves demonstrate compliance with this draft. A bounded report review schema, consistency validator and synthetic tests are proposed in Draft 0.2.0. Canonical mapping/report schemas, approved format-specific mappings, actual conversion and validated round-trip suites, Studio integration and independent evidence remain open. Refer to the [implementation matrix](https://openmanuscript.org/docs/governance/implementation-status-matrix/) for the evidence boundary.
+Studio has DOCX import and several export paths; these do not by themselves demonstrate compliance with this draft. Draft 0.2.0 proposes a bounded report review schema and consistency validator; Draft 0.3.0 adds a six-format construct catalog, bounded semantic snapshot schema and comparator with synthetic tests. Canonical mapping/report schemas, approved format-specific mappings, actual conversion and validated round-trip suites, Studio integration and independent evidence remain open. Refer to the [implementation matrix](https://openmanuscript.org/docs/governance/implementation-status-matrix/) for the evidence boundary.
 
 ## 21. Unresolved issues
 
@@ -276,6 +292,7 @@ Studio has DOCX import and several export paths; these do not by themselves demo
 
 | Version | Date | Change |
 |---|---|---|
+| 0.3.0 | 2026-11-29 | Proposed six-format mapping catalog and bounded semantic snapshot comparison; no lifecycle promotion. |
 | 0.2.0 | 2026-11-29 | Bounded exchange review schema, report consistency rules and synthetic regression tests; all 34 requirement identifiers retained. |
 | 0.1.0 | 2026-10-31 | First canonical Draft: transformation semantics, mapping profiles, loss/provenance reporting and round-trip rules. |
 
