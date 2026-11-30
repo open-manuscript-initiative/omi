@@ -63,7 +63,7 @@ function assertCurrent(tableRows, label, withPath = false) {
       throw new Error('Current website version drift: ' + label + ' ' + id);
   }
 }
-for (const locale of ['bg','cs','da','de']) {
+for (const locale of ['bg','cs','da','de','hu']) {
   const label = 'i18n/' + locale + '/docusaurus-plugin-content-docs/current/governance/specification-registry.md';
   const localized = await readFile(join(root, label), 'utf8');
   const section = localized.slice(localized.search(/^## 6\./m), localized.search(/^## 7\./m));

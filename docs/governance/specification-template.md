@@ -36,7 +36,7 @@ The template converts the requirements of the following governance documents int
 - [Versioning Policy](./versioning-policy.md);
 - [Specification Style Guide](./style-guide.md);
 - [Terminology and Definitions](./terminology.md);
-- [Specification Registry](./specification-registry.md);
+- [Specification Registry](https://openmanuscript.org/docs/governance/specification-registry/);
 - [Documentation Architecture](./documentation-architecture.md).
 
 A new `OMI-SPEC-*` document MUST begin from this template unless its pull request records and justifies a limited exception.
