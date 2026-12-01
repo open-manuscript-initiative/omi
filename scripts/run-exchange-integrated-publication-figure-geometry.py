@@ -168,7 +168,7 @@ def validate(m):
         last=ident
         if any(not integer(g[k],1,MAX_UM) for k in ("frameWidthUm","frameHeightUm")):
             fail("INVALID_FRAME_SIZE")
-        if g["alignment"] not in ALIGN or type(g["rotation"]) is not int or g["rotation"] not in (0,180):
+        if not isinstance(g["alignment"],str) or g["alignment"] not in ALIGN or type(g["rotation"]) is not int or g["rotation"] not in (0,180):
             fail("UNSUPPORTED_ALIGNMENT_OR_ROTATION")
         c=g["cropPpm"]
         if not isinstance(c,dict) or set(c)!=set(EDGES) or any(not integer(v,0,PPM-1) for v in c.values()):
