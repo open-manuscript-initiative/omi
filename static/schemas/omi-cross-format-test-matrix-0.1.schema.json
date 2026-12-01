@@ -1,0 +1,248 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openmanuscript.org/schemas/omi-cross-format-test-matrix-0.1.schema.json",
+  "title": "OMI candidate cross-format capability and test planning matrix",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "profile": {
+      "const": "urn:omi:profile:cross-format-test-matrix:0.1.0"
+    },
+    "version": {
+      "const": "0.1.0"
+    },
+    "specVersion": {
+      "const": "0.7.0"
+    },
+    "status": {
+      "const": "draft"
+    },
+    "formats": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "docx",
+          "odt",
+          "jats",
+          "html",
+          "epub",
+          "idml"
+        ]
+      }
+    },
+    "canonicalFormat": {
+      "const": "omi"
+    },
+    "legs": {
+      "type": "array",
+      "minItems": 12,
+      "maxItems": 12,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9.-]{0,95}$"
+          },
+          "source": {
+            "enum": [
+              "docx",
+              "odt",
+              "jats",
+              "html",
+              "epub",
+              "idml",
+              "omi"
+            ]
+          },
+          "target": {
+            "enum": [
+              "docx",
+              "odt",
+              "jats",
+              "html",
+              "epub",
+              "idml",
+              "omi"
+            ]
+          },
+          "direction": {
+            "enum": [
+              "import",
+              "export"
+            ]
+          },
+          "status": {
+            "const": "unverified"
+          }
+        },
+        "required": [
+          "id",
+          "source",
+          "target",
+          "direction",
+          "status"
+        ]
+      }
+    },
+    "routes": {
+      "type": "array",
+      "minItems": 36,
+      "maxItems": 36,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9.-]{0,95}$"
+          },
+          "source": {
+            "enum": [
+              "docx",
+              "odt",
+              "jats",
+              "html",
+              "epub",
+              "idml"
+            ]
+          },
+          "target": {
+            "enum": [
+              "docx",
+              "odt",
+              "jats",
+              "html",
+              "epub",
+              "idml"
+            ]
+          },
+          "legs": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9.-]{0,95}$"
+            }
+          },
+          "classes": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "core-semantic-exchange",
+                "preservation-round-trip",
+                "publication-projection"
+              ]
+            }
+          },
+          "status": {
+            "const": "unverified"
+          },
+          "reference": {
+            "enum": [
+              "paired-reference-inventory",
+              "none"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "source",
+          "target",
+          "legs",
+          "classes",
+          "status",
+          "reference"
+        ]
+      }
+    },
+    "referenceRoutes": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "source": {
+            "enum": [
+              "docx",
+              "odt",
+              "jats",
+              "html",
+              "epub",
+              "idml"
+            ]
+          },
+          "target": {
+            "enum": [
+              "docx",
+              "odt",
+              "jats",
+              "html",
+              "epub",
+              "idml"
+            ]
+          },
+          "runner": {
+            "type": "string",
+            "pattern": "^scripts/run-exchange-[a-z0-9-]+\\.py$"
+          },
+          "test": {
+            "type": "string",
+            "pattern": "^tests/exchange_native_[a-z0-9_]+_test\\.py$"
+          },
+          "testMethod": {
+            "type": "string",
+            "pattern": "^test_[a-z0-9_]+$"
+          },
+          "profile": {
+            "type": "string",
+            "pattern": "^urn:omi:profile:[a-z0-9-]+:0\\.1\\.0$"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "status": {
+            "const": "fixture-defined"
+          }
+        },
+        "required": [
+          "source",
+          "target",
+          "runner",
+          "test",
+          "testMethod",
+          "profile",
+          "scope",
+          "status"
+        ]
+      }
+    }
+  },
+  "required": [
+    "profile",
+    "version",
+    "specVersion",
+    "status",
+    "formats",
+    "canonicalFormat",
+    "legs",
+    "routes",
+    "referenceRoutes"
+  ]
+}

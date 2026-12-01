@@ -230,3 +230,892 @@ test('SPEC-180 bridge checks schema and resource bounds',()=>{
  const g=validationBridgeFixture();g.targetBytes=Buffer.alloc(4*1024*1024+1);assert.deepEqual(bridge(g).diagnostics,['RESOURCE_OR_INPUT_LIMIT']);
  assert.deepEqual(reviewExchangeValidation({exchangeBytes:Buffer.from('{'),targetBytes:Buffer.alloc(0)}).diagnostics,['INVALID_JSON']);
 });
+
+
+import {validateMappingProfile,negotiateMappingProfile} from '../static/tools/mapping-profile-0.1.mjs';
+const mappingStructural=new Ajv2020({strict:true}).compile(JSON.parse(await readFile(new URL('../static/schemas/omi-mapping-profile-0.1.schema.json',import.meta.url),'utf8')));
+const mappingExample=JSON.parse(await readFile(new URL('../static/examples/omi-exchange/0.1.0/canonical-mapping-profile.json',import.meta.url),'utf8'));
+const mappingSample=()=>structuredClone(mappingExample);
+function mappingRequest(p=mappingExample){
+  return {specVersion:p.specVersion,operation:p.operation,mapping:{id:p.id,version:p.version},
+    source:{format:p.source.format,version:p.source.versions[0],versionDetection:'declared'},
+    target:{format:p.target.format,version:p.target.versions[0]},canonicalVersion:p.canonicalVersion,
+    requiredInvariants:[...p.invariants.required],satisfiedPreconditions:[...p.preconditions],
+    policy:{authorization:'granted',externalResources:'blocked',activeContent:'blocked',originalRetained:true}};
+}
+function mappingCheck(change,code){
+  const p=mappingSample();change(p);assert.equal(mappingStructural(p),true,JSON.stringify(mappingStructural.errors));
+  const before=JSON.stringify(p),actual=validateMappingProfile(p);
+  assert.equal(actual.outcome,'invalid');assert.ok(actual.diagnostics.some(d=>d.code===code),JSON.stringify(actual));
+  assert.equal(JSON.stringify(p),before);assert.deepEqual(validateMappingProfile(p),actual);
+}
+function negotiationCheck(change,code){
+  const p=mappingSample(),r=mappingRequest(p);change(r);
+  const before=JSON.stringify([p,r]),actual=negotiateMappingProfile(p,r);
+  assert.equal(actual.outcome,'incompatible');assert.ok(actual.diagnostics.some(d=>d.code===code),JSON.stringify(actual));
+  assert.equal(JSON.stringify([p,r]),before);assert.deepEqual(negotiateMappingProfile(p,r),actual);
+}
+test('candidate mapping profile and exact canonical import/export routes',()=>{
+  const p=mappingSample();assert.equal(mappingStructural(p),true,JSON.stringify(mappingStructural.errors));
+  assert.deepEqual(validateMappingProfile(p),{outcome:'valid-within-scope',diagnostics:[]});
+  assert.deepEqual(negotiateMappingProfile(p,mappingRequest(p)),{outcome:'compatible-within-scope',diagnostics:[]});
+  p.operation='export';[p.source,p.target]=[p.target,p.source];
+  for(const r of p.rules.filter(r=>r.targetConstructs.length))[r.sourceConstructs,r.targetConstructs]=[r.targetConstructs,r.sourceConstructs];
+  p.rules=p.rules.filter(r=>r.disposition!=='omitted');
+  assert.equal(mappingStructural(p),true,JSON.stringify(mappingStructural.errors));
+  assert.equal(negotiateMappingProfile(p,mappingRequest(p)).outcome,'compatible-within-scope');
+});
+test('mapping schema bounds, exact version syntax and closed fields',()=>{
+  for(const change of [p=>p.extra=true,p=>p.version='1.0',p=>p.source.versions=['*'],
+    p=>p.source.versions=Array.from({length:33},(_,i)=>'v'+i),
+    p=>p.rules[0].sourceConstructs=[],p=>p.rules[0].sourceConstructs=['x\nPRIVATE'],
+    p=>p.rules[0].identity='invent',p=>p.invariants.required=[]]){
+    const p=mappingSample();change(p);assert.equal(mappingStructural(p),false,JSON.stringify(p));
+  }
+});
+test('mapping route and canonical version consistency',()=>{
+  mappingCheck(p=>p.target.format='html','CANONICAL_ROUTE_REQUIRED');
+  mappingCheck(p=>p.target.versions=['0.4.0'],'CANONICAL_VERSION_MISMATCH');
+  mappingCheck(p=>p.target.versions.push('0.4.0'),'CANONICAL_VERSION_MISMATCH');
+});
+test('mapping rule identity and selector ambiguity',()=>{
+  mappingCheck(p=>p.rules[1].id=p.rules[0].id,'DUPLICATE_RULE_ID');
+  mappingCheck(p=>p.rules[1].sourceConstructs.push(p.rules[0].sourceConstructs[0]),'AMBIGUOUS_SOURCE_CONSTRUCT');
+});
+test('mapping required invariant coverage and loss rejection',()=>{
+  mappingCheck(p=>p.invariants.optional.push('text'),'INVALID_INVARIANT_INVENTORY');
+  mappingCheck(p=>p.rules[0].invariants=['missing'],'UNKNOWN_INVARIANT');
+  mappingCheck(p=>p.rules[0].invariants=[],'REQUIRED_INVARIANT_UNMAPPED');
+  mappingCheck(p=>{p.rules[0].disposition='degraded';p.rules[0].transformation='fallback';},'REQUIRED_INVARIANT_LOSS');
+});
+test('mapping declared fallback, identity and unsupported policy',()=>{
+  mappingCheck(p=>p.rules[1].transformation=null,'TRANSFORMATION_REQUIRED');
+  mappingCheck(p=>p.rules[0].transformation='other','UNDECLARED_NORMALIZATION');
+  mappingCheck(p=>p.rules[0].identity='generate','PRESERVATION_CONFLICT');
+  mappingCheck(p=>p.rules[3].targetConstructs=['bogus'],'INVALID_ABSENT_RULE');
+  mappingCheck(p=>p.rules[0].targetConstructs=[],'TARGET_CONSTRUCT_REQUIRED');
+  mappingCheck(p=>p.unsupportedPolicy='reject','REJECT_POLICY_MISMATCH');
+  mappingCheck(p=>{p.rules[3].disposition='opaque';p.rules[3].transformation='retain';p.rules[3].targetConstructs=['opaque'];p.rules[3].cardinality='one-to-one';},'OPAQUE_POLICY_MISMATCH');
+});
+test('mapping negotiation rejects unknown versions and silent revision substitution',()=>{
+  negotiationCheck(r=>r.mapping.version='0.2.0','MAPPING_IDENTITY_MISMATCH');
+  negotiationCheck(r=>r.mapping.id='urn:omi:mapping:other','MAPPING_IDENTITY_MISMATCH');
+  negotiationCheck(r=>r.specVersion='0.8.0','SPEC_REVISION_MISMATCH');
+  negotiationCheck(r=>r.source.versionDetection='unknown','SOURCE_VERSION_UNKNOWN');
+  negotiationCheck(r=>r.source.version='ECMA-376-6','SOURCE_VERSION_UNSUPPORTED');
+  negotiationCheck(r=>r.target.version='0.4.0','TARGET_VERSION_UNSUPPORTED');
+  negotiationCheck(r=>r.canonicalVersion='0.4.0','CANONICAL_VERSION_MISMATCH');
+  negotiationCheck(r=>r.operation='export','ROUTE_MISMATCH');
+});
+test('mapping negotiation requires preconditions, invariants and policy',()=>{
+  negotiationCheck(r=>r.satisfiedPreconditions.pop(),'PRECONDITION_UNSATISFIED');
+  negotiationCheck(r=>r.requiredInvariants.push('pagination'),'REQUIRED_INVARIANT_UNAVAILABLE');
+  for(const change of [r=>r.policy.authorization='unknown',r=>r.policy.externalResources='allowed',
+    r=>r.policy.activeContent='allowed',r=>r.policy.originalRetained=false])negotiationCheck(change,'POLICY_UNRESOLVED');
+});
+test('mapping reviewer does not mutate or disclose supplied private values',()=>{
+  const p=mappingSample();p.rules[0].identity='generate';p.rules[0].sourceConstructs=['PRIVATE'];
+  assert.equal(mappingStructural(p),true);
+  assert.ok(!JSON.stringify(validateMappingProfile(p)).includes('PRIVATE'));
+  assert.equal(validateMappingProfile(null).outcome,'invalid');
+  assert.equal(negotiateMappingProfile(mappingSample(),null).outcome,'invalid');
+});
+
+
+const mappingNegotiationStructural=new Ajv2020({strict:true}).compile(JSON.parse(await readFile(new URL('../static/schemas/omi-mapping-negotiation-0.1.schema.json',import.meta.url),'utf8')));
+test('mapping negotiation input schema accepts bounded declarations, not arbitrary fields',()=>{
+  const r=mappingRequest();assert.equal(mappingNegotiationStructural(r),true,JSON.stringify(mappingNegotiationStructural.errors));
+  r.source.versionDetection='unknown';delete r.source.version;
+  assert.equal(mappingNegotiationStructural(r),true);assert.equal(negotiateMappingProfile(mappingExample,r).outcome,'incompatible');
+  for(const change of [r=>r.extra=true,r=>r.mapping.version='*',r=>r.source.version='*',
+    r=>r.requiredInvariants=Array.from({length:129},(_,i)=>'i'+i),r=>r.policy.originalRetained='yes']){
+    const invalid=mappingRequest();change(invalid);assert.equal(mappingNegotiationStructural(invalid),false);
+  }
+});
+
+
+import {reviewTransformation} from '../scripts/review-transformation-contract.mjs';
+
+const transformationJSON=value=>Buffer.from(JSON.stringify(value),'utf8');
+const transformationDigest=value=>'sha256:'+createHash('sha256').update(value).digest('hex');
+function transformationFixture(){
+  const p=mappingSample(),profileBytes=transformationJSON(p);
+  const sourceBytes=Buffer.from('synthetic input'),optionsBytes=Buffer.from('{}'),outputBytes=Buffer.from('synthetic candidate');
+  const q={profile:'urn:omi:profile:transformation-request:0.1.0',requestId:'job-1',negotiation:mappingRequest(p),
+    mappingDigest:transformationDigest(profileBytes),sourceArtifact:{digest:transformationDigest(sourceBytes),bytes:sourceBytes.length},
+    optionsDigest:transformationDigest(optionsBytes),engine:{id:'reference-engine',version:'0.1.0'},
+    limits:{maxBytes:100000,maxDepth:32,maxTimeMs:1000},privateData:'excluded',purpose:'semantic-interchange',commitMode:'review-only'};
+  const r={profile:'urn:omi:profile:transformation-result:0.1.0',requestId:q.requestId,requestDigest:transformationDigest(transformationJSON(q)),
+    mappingDigest:q.mappingDigest,sourceDigest:q.sourceArtifact.digest,engine:{...q.engine},status:'completed',coverage:'complete',
+    candidate:{format:q.negotiation.target.format,version:q.negotiation.target.version,digest:transformationDigest(outputBytes),
+      bytes:outputBytes.length,acceptance:'review-required'},
+    validation:{outcome:'pass',subjectDigest:transformationDigest(outputBytes),evidenceDigest:transformationDigest(Buffer.from('reported validation'))},
+    invariants:[...p.invariants.required,...p.invariants.optional].map(id=>({id,outcome:'pass',evidenceDigest:transformationDigest(Buffer.from(id))})),
+    loss:{state:'none-known',reportDigest:null},recovery:{originalDigest:q.sourceArtifact.digest,retained:true},terminationCode:null};
+  return {p,q,r,profileBytes,sourceBytes,optionsBytes,outputBytes};
+}
+function transformationInput(f,bind=true){
+  const requestBytes=transformationJSON(f.q);
+  if(bind)f.r.requestDigest=transformationDigest(requestBytes);
+  return {profileBytes:f.profileBytes,requestBytes,resultBytes:transformationJSON(f.r),
+    sourceBytes:f.sourceBytes,optionsBytes:f.optionsBytes,outputBytes:f.outputBytes,lossReportBytes:f.lossReportBytes};
+}
+function transformationCheck(change,code,bind=true){
+  const f=transformationFixture();change(f);
+  const input=transformationInput(f,bind),before=JSON.stringify(input),actual=reviewTransformation(input);
+  assert.equal(actual.outcome,'invalid');assert.ok(actual.diagnostics.some(d=>d.code===code),JSON.stringify(actual));
+  assert.equal(JSON.stringify(input),before);assert.deepEqual(reviewTransformation(input),actual);
+}
+test('candidate transformation binds exact artifacts but does not certify evidence',()=>{
+  const f=transformationFixture(),input=transformationInput(f);
+  const actual=reviewTransformation(input);
+  assert.equal(actual.outcome,'consistent-within-scope');
+  assert.equal(actual.coverage,'incomplete');
+  assert.equal(actual.evidenceStatus,'unverified');
+  assert.ok(actual.diagnostics.some(d=>d.code==='NO_COMMIT_AUTHORIZATION'));
+  assert.deepEqual(reviewTransformation(input),actual);
+});
+test('transformation rejects stale request, mapping and engine bindings',()=>{
+  transformationCheck(f=>f.q.purpose='publication-projection','REQUEST_BINDING_MISMATCH',false);
+  transformationCheck(f=>f.profileBytes=Buffer.concat([f.profileBytes,Buffer.from(' ')]),'MAPPING_DIGEST_MISMATCH');
+  transformationCheck(f=>f.r.mappingDigest=transformationDigest(Buffer.from('other')),'MAPPING_DIGEST_MISMATCH');
+  transformationCheck(f=>f.r.engine.version='0.2.0','ENGINE_MISMATCH');
+  transformationCheck(f=>f.r.requestId='job-2','REQUEST_BINDING_MISMATCH');
+});
+test('transformation input, options and output raw bytes are independently hashed',()=>{
+  transformationCheck(f=>f.sourceBytes=Buffer.from('different'),'SOURCE_BINDING_MISMATCH');
+  transformationCheck(f=>f.optionsBytes=Buffer.from('{"changed":true}'),'OPTIONS_DIGEST_MISMATCH');
+  transformationCheck(f=>f.outputBytes=Buffer.from('different'),'OUTPUT_BINDING_MISMATCH');
+  transformationCheck(f=>f.r.candidate.bytes++,'OUTPUT_BINDING_MISMATCH');
+  transformationCheck(f=>delete f.outputBytes,'CANDIDATE_REQUIRED');
+  transformationCheck(f=>f.r.candidate.version='0.4.0','TARGET_ROUTE_MISMATCH');
+});
+test('transformation blocks unqualified completion and stale validation subjects',()=>{
+  transformationCheck(f=>f.r.validation.outcome='fail','COMPLETION_REQUIRES_VALIDATION');
+  transformationCheck(f=>f.r.validation.evidenceDigest=null,'COMPLETION_REQUIRES_VALIDATION');
+  transformationCheck(f=>f.r.validation.subjectDigest=f.q.sourceArtifact.digest,'VALIDATION_SUBJECT_MISMATCH');
+  transformationCheck(f=>f.r.coverage='incomplete','UNQUALIFIED_COMPLETION');
+  transformationCheck(f=>f.r.terminationCode='CANCELLED','COMPLETION_WITH_TERMINATION');
+});
+test('profile-required invariants cannot be dropped by request or result',()=>{
+  transformationCheck(f=>{f.q.negotiation.requiredInvariants=[];f.r.invariants.shift();},'MANDATORY_INVARIANT_UNPROVEN');
+  transformationCheck(f=>f.r.invariants[0].evidenceDigest=null,'INVARIANT_EVIDENCE_REQUIRED');
+  transformationCheck(f=>f.r.invariants[0].outcome='indeterminate','MANDATORY_INVARIANT_UNPROVEN');
+  transformationCheck(f=>f.r.invariants.push({...f.r.invariants[0]}),'DUPLICATE_INVARIANT');
+  transformationCheck(f=>f.r.invariants[0].id='unmapped','UNDECLARED_INVARIANT');
+  transformationCheck(f=>f.r.invariants.pop(),'INCOMPLETE_EVIDENCE_COVERAGE');
+});
+test('loss summary cannot imply complete lossless coverage without evidence',()=>{
+  const f=transformationFixture();f.r.status='completed-with-loss';f.r.loss.state='reported';
+  f.r.invariants.at(-1).outcome='fail';f.lossReportBytes=Buffer.from('opaque reported loss');
+  f.r.loss.reportDigest=transformationDigest(f.lossReportBytes);
+  assert.equal(reviewTransformation(transformationInput(f)).outcome,'consistent-within-scope');
+  transformationCheck(g=>{g.r.status='completed-with-loss';g.r.loss.state='reported';},'LOSS_REPORT_REQUIRED');
+  transformationCheck(g=>{g.r.status='completed-with-loss';g.r.loss.state='reported';g.r.loss.reportDigest=g.q.sourceArtifact.digest;g.lossReportBytes=Buffer.from('other');},'LOSS_REPORT_DIGEST_MISMATCH');
+  transformationCheck(g=>g.r.status='completed-with-loss','LOSS_OR_INCOMPLETE_COVERAGE_REQUIRED');
+  transformationCheck(g=>g.r.loss.state='unknown','INCOMPLETE_EVIDENCE_COVERAGE');
+  const h=transformationFixture();h.r.status='completed-with-loss';h.r.coverage='incomplete';h.r.loss.state='unknown';h.r.invariants.pop();
+  assert.equal(reviewTransformation(transformationInput(h)).outcome,'consistent-within-scope');
+});
+test('failed or cancelled transformations preserve original and cannot publish candidates',()=>{
+  for(const status of ['failed','cancelled']){
+    const f=transformationFixture();Object.assign(f.r,{status,coverage:'incomplete',candidate:null,
+      validation:{outcome:'not-run',subjectDigest:null,evidenceDigest:null},invariants:[],
+      loss:{state:'unknown',reportDigest:null},terminationCode:status.toUpperCase()});
+    delete f.outputBytes;
+    assert.equal(reviewTransformation(transformationInput(f)).outcome,'consistent-within-scope');
+    f.r.recovery.retained=false;
+    assert.ok(reviewTransformation(transformationInput(f)).diagnostics.some(d=>d.code==='RECOVERY_DECLARATION_INVALID'));
+  }
+  transformationCheck(f=>f.r.status='cancelled','TERMINATED_CANDIDATE_FORBIDDEN');
+});
+test('transformation preflight policy and byte limits are enforced within review scope',()=>{
+  transformationCheck(f=>f.q.negotiation.policy.authorization='denied','NEGOTIATION_INCOMPATIBLE');
+  transformationCheck(f=>f.q.negotiation.source.versionDetection='unknown','NEGOTIATION_INCOMPATIBLE');
+  transformationCheck(f=>f.q.limits.maxBytes=1,'DECLARED_BYTE_LIMIT_EXCEEDED');
+  transformationCheck(f=>f.sourceBytes=Buffer.alloc(4*1024*1024+1),'RESOURCE_OR_INPUT_LIMIT');
+  transformationCheck(f=>f.q.commitMode='overwrite','CONTRACT_SCHEMA_INVALID');
+  transformationCheck(f=>f.r.candidate.acceptance='accepted','CONTRACT_SCHEMA_INVALID');
+});
+test('transformation strict input rejects duplicate escaped JSON keys and malformed encoding',()=>{
+  const f=transformationFixture(),input=transformationInput(f);
+  for(const requestBytes of [Buffer.from('{"requestId":"x","request\\u0049d":"y"}'),Buffer.from([0xff]),Buffer.from('{')]){
+    assert.deepEqual(reviewTransformation({...input,requestBytes}).diagnostics,[{code:'INVALID_OR_AMBIGUOUS_JSON'}]);
+  }
+  const duplicate=Buffer.from(input.requestBytes.toString().replace('"requestId":"job-1"','"requestId":"job-1","request\\u0049d":"job-1"'));
+  assert.deepEqual(reviewTransformation({...input,requestBytes:duplicate}).diagnostics,[{code:'INVALID_OR_AMBIGUOUS_JSON'}]);
+});
+
+
+import {reviewStructuredTransformation} from '../scripts/review-structured-transformation-loss.mjs';
+function structuredLossFixture(){
+  const f=transformationFixture();
+  f.r.status='completed-with-loss';
+  f.r.invariants.find(i=>i.id==='pagination').outcome='fail';
+  f.r.loss.state='reported';
+  f.loss={profile:'urn:omi:profile:transformation-loss-report:0.1.0',
+    requestId:f.q.requestId,requestDigest:f.r.requestDigest,mappingDigest:f.q.mappingDigest,
+    sourceDigest:f.q.sourceArtifact.digest,targetDigest:f.r.candidate.digest,coverage:'complete',
+    unknownConstructCoverage:'complete',ruleCoverage:f.p.rules.map(r=>({ruleId:r.id,coverage:'complete'})),
+    events:[{id:'event-1',ruleId:'unsupported-layout',feature:'pagination',code:'LAYOUT_OMITTED',
+      severity:'warning',disposition:'omitted',sourceLocator:{kind:'object',id:'section-1'},
+      targetLocators:[],affectedInvariants:['pagination'],consequenceCode:'PAGINATION_NOT_RETAINED',
+      reversibility:'irreversible',evidenceDigest:transformationDigest(Buffer.from('reported source observation')),
+      policyDecisionDigest:null}],
+    summary:{materialEvents:1,uncertaintyEvents:0,policyExclusions:0,normalizedEvents:0,totalMaterialEvents:1}};
+  return f;
+}
+function structuredLossInput(f,bindSubject=true){
+  if(bindSubject)f.loss.requestDigest=transformationDigest(transformationJSON(f.q));
+  f.lossReportBytes=transformationJSON(f.loss);
+  f.r.loss.reportDigest=transformationDigest(f.lossReportBytes);
+  return transformationInput(f);
+}
+function structuredLossCheck(change,code){
+  const f=structuredLossFixture();change(f);
+  const input=structuredLossInput(f),before=JSON.stringify(input),actual=reviewStructuredTransformation(input);
+  assert.equal(actual.outcome,'invalid');assert.ok(actual.diagnostics.some(d=>d.code===code),JSON.stringify(actual));
+  assert.equal(JSON.stringify(input),before);assert.deepEqual(reviewStructuredTransformation(input),actual);
+}
+test('structured transformation loss binds reported events without verifying inventory truth',()=>{
+  const f=structuredLossFixture(),input=structuredLossInput(f);
+  const actual=reviewStructuredTransformation(input);
+  assert.equal(actual.outcome,'consistent-within-scope');assert.equal(actual.coverage,'incomplete');
+  assert.equal(actual.evidenceStatus,'unverified');assert.deepEqual(actual.reportedSummary,f.loss.summary);
+  assert.deepEqual(reviewStructuredTransformation(input),actual);
+  assert.equal(reviewStructuredTransformation(transformationInput(transformationFixture())).outcome,'indeterminate');
+});
+test('structured loss rejects report subject substitution and malformed content',()=>{
+  structuredLossCheck(f=>f.loss.sourceDigest=f.loss.targetDigest,'LOSS_REPORT_SUBJECT_MISMATCH');
+  structuredLossCheck(f=>f.loss.targetDigest=null,'LOSS_REPORT_SUBJECT_MISMATCH');
+  structuredLossCheck(f=>f.loss.mappingDigest=transformationDigest(Buffer.from('other')),'LOSS_REPORT_SUBJECT_MISMATCH');
+  structuredLossCheck(f=>f.loss.requestId='other-job','LOSS_REPORT_SUBJECT_MISMATCH');
+  structuredLossCheck(f=>f.loss.events[0].secret='PRIVATE','LOSS_REPORT_SCHEMA_INVALID');
+  const f=structuredLossFixture(),input=structuredLossInput(f);
+  f.lossReportBytes=Buffer.from(input.lossReportBytes.toString().replace('"requestId":"job-1"','"requestId":"job-1","request\\u0049d":"job-1"'));
+  f.r.loss.reportDigest=transformationDigest(f.lossReportBytes);
+  assert.deepEqual(reviewStructuredTransformation(transformationInput(f)).diagnostics,[{code:'INVALID_OR_AMBIGUOUS_LOSS_JSON'}]);
+});
+test('structured loss distinguishes incomplete coverage from exact reported totals',()=>{
+  structuredLossCheck(f=>f.loss.summary.materialEvents=2,'LOSS_SUMMARY_MISMATCH');
+  structuredLossCheck(f=>f.loss.ruleCoverage.pop(),'RULE_COVERAGE_MISSING');
+  structuredLossCheck(f=>f.loss.ruleCoverage[0].coverage='incomplete','FALSE_COMPLETE_LOSS_COVERAGE');
+  structuredLossCheck(f=>f.loss.unknownConstructCoverage='incomplete','FALSE_COMPLETE_LOSS_COVERAGE');
+  structuredLossCheck(f=>f.loss.coverage='incomplete','LOSS_COVERAGE_MISMATCH');
+  const f=structuredLossFixture();f.r.coverage=f.loss.coverage='incomplete';
+  f.loss.ruleCoverage.at(-1).coverage='incomplete';
+  f.loss.summary.totalMaterialEvents=null;
+  assert.equal(reviewStructuredTransformation(structuredLossInput(f)).outcome,'consistent-within-scope');
+  f.loss.summary.totalMaterialEvents=1;
+  assert.ok(reviewStructuredTransformation(structuredLossInput(f)).diagnostics.some(d=>d.code==='LOSS_SUMMARY_MISMATCH'));
+});
+test('structured loss rejects conflicting occurrence dispositions and invalid mapping scopes',()=>{
+  structuredLossCheck(f=>f.loss.events.push({...f.loss.events[0],sourceLocator:{kind:'object',id:'other'}}),'DUPLICATE_LOSS_EVENT');
+  structuredLossCheck(f=>f.loss.events.push({...f.loss.events[0],id:'event-2'}),'CONFLICTING_LOSS_DISPOSITION');
+  structuredLossCheck(f=>f.loss.ruleCoverage.push({...f.loss.ruleCoverage[0],coverage:'incomplete'}),'DUPLICATE_RULE_COVERAGE');
+  structuredLossCheck(f=>f.loss.events[0].feature='notes','LOSS_RULE_MISMATCH');
+  structuredLossCheck(f=>f.loss.events[0].affectedInvariants=[],'LOSS_RULE_IMPACT_INCOMPLETE');
+  structuredLossCheck(f=>f.loss.events[0].affectedInvariants=['text'],'LOSS_RULE_INVARIANT_MISMATCH');
+});
+test('structured loss cannot contradict mandatory invariant pass or omit failed invariant explanation',()=>{
+  structuredLossCheck(f=>Object.assign(f.loss.events[0],{ruleId:'body-text',feature:'text',affectedInvariants:['text']}),'MANDATORY_INVARIANT_IMPACT');
+  structuredLossCheck(f=>f.r.invariants.find(i=>i.id==='pagination').outcome='pass','PASS_CONTRADICTS_REPORTED_IMPACT');
+  structuredLossCheck(f=>f.loss.events=[],'FAILED_INVARIANT_WITHOUT_LOSS_EVENT');
+  structuredLossCheck(f=>f.loss.events[0].severity='error','ERROR_IN_COMPLETED_RESULT');
+  structuredLossCheck(f=>f.loss.events[0].severity='info','MATERIAL_IMPACT_SEVERITY');
+});
+test('structured loss enforces locator, evidence and policy distinctions',()=>{
+  structuredLossCheck(f=>f.loss.events[0].evidenceDigest=null,'LOSS_EVIDENCE_REFERENCE_REQUIRED');
+  structuredLossCheck(f=>f.loss.events[0].targetLocators=[{kind:'object',id:'target'}],'ABSENT_DISPOSITION_HAS_TARGET');
+  structuredLossCheck(f=>f.loss.events[0].sourceLocator={kind:'object',id:null},'INVALID_LOSS_LOCATOR');
+  structuredLossCheck(f=>f.loss.events[0].policyDecisionDigest=f.loss.sourceDigest,'UNEXPECTED_POLICY_DECISION');
+  structuredLossCheck(f=>Object.assign(f.loss.events[0],{disposition:'policy-excluded',policyDecisionDigest:null}),'POLICY_EXCLUSION_UNSUPPORTED');
+  structuredLossCheck(f=>Object.assign(f.loss.events[0],{disposition:'opaque',targetLocators:[{kind:'asset',id:'opaque-1'}]}),'OPAQUE_POLICY_MISMATCH');
+});
+test('structured loss counts normalization and authorized policy exclusion separately',()=>{
+  const f=structuredLossFixture();
+  f.loss.events.push({...f.loss.events[0],id:'event-2',ruleId:'language',feature:'language',code:'LANG_NORMALIZED',
+    severity:'info',disposition:'normalized',sourceLocator:{kind:'object',id:'lang-1'},targetLocators:[{kind:'object',id:'lang-2'}],
+    affectedInvariants:['language'],consequenceCode:'LANGUAGE_TAG_NORMALIZED',reversibility:'unknown'});
+  // Policy exclusion of an occurrence of the optional pagination rule is
+  // separate from accidental omission; both affect the same optional invariant.
+  f.loss.events.push({...f.loss.events[0],id:'event-3',sourceLocator:{kind:'object',id:'section-2'},
+    disposition:'policy-excluded',code:'PRIVATE_LAYOUT_EXCLUDED',policyDecisionDigest:f.loss.sourceDigest,
+    consequenceCode:'PRIVATE_DATA_EXCLUDED',reversibility:'not-applicable'});
+  f.loss.summary.normalizedEvents=1;f.loss.summary.policyExclusions=1;
+  assert.equal(reviewStructuredTransformation(structuredLossInput(f)).outcome,'consistent-within-scope');
+  f.q.privateData='included';
+  assert.ok(reviewStructuredTransformation(structuredLossInput(f)).diagnostics.some(d=>d.code==='POLICY_EXCLUSION_UNSUPPORTED'));
+});
+test('unknown content prevents complete coverage and complete no-loss assertion',()=>{
+  const f=structuredLossFixture();
+  f.loss.events.push({...f.loss.events[0],id:'event-2',ruleId:null,feature:'vendor-extension',
+    disposition:'unknown',sourceLocator:{kind:'unknown',id:null},affectedInvariants:[],
+    reversibility:'unknown',evidenceDigest:null,code:'UNKNOWN_CONSTRUCT',consequenceCode:'COVERAGE_UNKNOWN'});
+  f.loss.summary.uncertaintyEvents=1;
+  assert.ok(reviewStructuredTransformation(structuredLossInput(f)).diagnostics.some(d=>d.code==='UNCERTAINTY_WITH_COMPLETE_COVERAGE'));
+  f.loss.coverage=f.r.coverage=f.loss.unknownConstructCoverage='incomplete';f.loss.summary.totalMaterialEvents=null;
+  assert.equal(reviewStructuredTransformation(structuredLossInput(f)).outcome,'consistent-within-scope');
+});
+test('structured loss reviewer preserves privacy and refuses empty material report for complete lossy result',()=>{
+  structuredLossCheck(f=>{f.loss.events=[];f.loss.summary.materialEvents=0;f.loss.summary.totalMaterialEvents=0;
+    f.r.invariants.find(i=>i.id==='pagination').outcome='pass';},'MATERIAL_LOSS_REQUIRED');
+  const f=structuredLossFixture();f.loss.events[0].sourceLocator.id='PRIVATE';
+  f.loss.events[0].severity='info';
+  assert.ok(!JSON.stringify(reviewStructuredTransformation(structuredLossInput(f))).includes('PRIVATE'));
+});
+
+
+import {validateDiagnosticRegistry,localizeDiagnostic,negotiateContractBundle,expectedContractBundle,
+  reviewRegisteredLossCodes} from '../static/tools/diagnostic-registry-0.1.mjs';
+import {reviewRegisteredTransformation} from '../scripts/review-registered-transformation.mjs';
+const diagnosticRegistryBytes=await readFile(new URL('../static/examples/omi-exchange/0.1.0/diagnostic-registry.json',import.meta.url));
+const diagnosticRegistry=JSON.parse(diagnosticRegistryBytes);
+const registryStructural=new Ajv2020({strict:true}).compile(JSON.parse(await readFile(new URL('../static/schemas/omi-diagnostic-registry-0.1.schema.json',import.meta.url),'utf8')));
+const contractNegotiationStructural=new Ajv2020({strict:true}).compile(JSON.parse(await readFile(new URL('../static/schemas/omi-contract-negotiation-0.1.schema.json',import.meta.url),'utf8')));
+function contractNegotiation(){
+  return {profile:'urn:omi:profile:contract-negotiation:0.1.0',specVersion:diagnosticRegistry.specVersion,
+    registryVersion:diagnosticRegistry.version,registryDigest:transformationDigest(diagnosticRegistryBytes),contracts:expectedContractBundle()};
+}
+function registeredInput(f=structuredLossFixture(),q=contractNegotiation()){
+  return {...structuredLossInput(f),trustedRegistryBytes:diagnosticRegistryBytes,contractNegotiationBytes:transformationJSON(q)};
+}
+test('candidate diagnostic registry conforms and covers all current contract reviewer codes',async()=>{
+  assert.equal(registryStructural(diagnosticRegistry),true,JSON.stringify(registryStructural.errors));
+  assert.equal(validateDiagnosticRegistry(diagnosticRegistry).outcome,'valid-within-scope');
+  const reviewCodes=new Set(diagnosticRegistry.entries.filter(e=>e.kind==='review').map(e=>e.code));
+  for(const path of ['../static/tools/mapping-profile-0.1.mjs','../scripts/review-transformation-contract.mjs',
+    '../scripts/review-structured-transformation-loss.mjs','../static/tools/diagnostic-registry-0.1.mjs',
+    '../scripts/review-registered-transformation.mjs','../scripts/review-semantic-invariants.mjs','../static/tools/cross-format-test-matrix-0.1.mjs','../scripts/review-two-leg-execution.mjs','../scripts/review-execution-validation.mjs']){
+    const source=await readFile(new URL(path,import.meta.url),'utf8');
+    for(const [,code] of source.matchAll(/'([A-Z][A-Z0-9_]{2,63})'/g)){
+      if(['STRING','DEPTH','DUPLICATE'].includes(code))continue; // internal parser exceptions, not emitted diagnostics
+      assert.ok(reviewCodes.has(code),path+': '+code);
+    }
+  }
+  for(const c of expectedContractBundle()){
+    const schema=JSON.parse(await readFile(new URL('../static/schemas/'+c.schemaId.split('/').at(-1),import.meta.url),'utf8'));
+    assert.equal(schema.$id,c.schemaId);
+  }
+});
+test('diagnostic registry rejects duplicate IDs, missing translations and inconsistent severity',()=>{
+  for(const change of [r=>r.entries.push({...r.entries[0],severity:'warning'}),
+    r=>delete r.entries[0].messages.hu,r=>r.entries[0].messages.de=' ',
+    r=>r.entries[0].messages.en='invalid\ntext',r=>r.entries.find(e=>e.kind==='event'&&e.disposition==='normalized').severity='error',
+    r=>r.entries.find(e=>e.kind==='review').disposition='unknown',r=>r.contracts[0].version='0.2.0']){
+    const r=structuredClone(diagnosticRegistry);change(r);
+    assert.ok(!registryStructural(r)||validateDiagnosticRegistry(r).outcome==='invalid');
+  }
+});
+test('diagnostic localization retains code and severity, with deterministic English fallback',()=>{
+  const code='SOURCE_VERSION_UNKNOWN';
+  const localized=['en','hu','de'].map(l=>localizeDiagnostic(diagnosticRegistry,code,l));
+  assert.equal(new Set(localized.map(x=>x.message)).size,3);
+  assert.ok(localized.every(x=>x.code===code&&x.severity==='error'));
+  assert.deepEqual(localizeDiagnostic(diagnosticRegistry,code,'fr'),localized[0]);
+  const unknown=localizeDiagnostic(diagnosticRegistry,'PRIVATE_UNKNOWN_CODE','hu');
+  assert.equal(unknown.code,'DIAGNOSTIC_CODE_UNREGISTERED');
+  assert.ok(!JSON.stringify(unknown).includes('PRIVATE_UNKNOWN_CODE'));
+  assert.equal(localizeDiagnostic(diagnosticRegistry,'LAYOUT_OMITTED','de','event').kind,'event');
+  assert.equal(localizeDiagnostic(diagnosticRegistry,'LAYOUT_OMITTED','de','review').code,'DIAGNOSTIC_CODE_UNREGISTERED');
+});
+test('exact candidate bundle negotiation binds every schema and registry digest',()=>{
+  const q=contractNegotiation();
+  assert.equal(contractNegotiationStructural(q),true,JSON.stringify(contractNegotiationStructural.errors));
+  const digest=transformationDigest(diagnosticRegistryBytes);
+  assert.equal(negotiateContractBundle(diagnosticRegistry,q,digest).outcome,'compatible-within-scope');
+  q.contracts.reverse();
+  assert.equal(negotiateContractBundle(diagnosticRegistry,q,digest).outcome,'compatible-within-scope');
+  for(const [change,code] of [
+    [r=>r.registryVersion='0.2.0','REGISTRY_VERSION_MISMATCH'],
+    [r=>r.specVersion='0.8.0','SPEC_REVISION_MISMATCH'],
+    [r=>r.registryDigest='sha256:'+'f'.repeat(64),'REGISTRY_DIGEST_MISMATCH'],
+    [r=>r.contracts[0].version='0.2.0','CONTRACT_BUNDLE_MISMATCH'],
+    [r=>r.contracts[0].schemaId=r.contracts[1].schemaId,'CONTRACT_BUNDLE_MISMATCH'],
+    [r=>r.contracts.pop(),'CONTRACT_BUNDLE_MISMATCH'],
+    [r=>r.contracts[0]={...r.contracts[1]},'CONTRACT_BUNDLE_MISMATCH']]){
+    const r=contractNegotiation();change(r);const actual=negotiateContractBundle(diagnosticRegistry,r,digest);
+    assert.equal(actual.outcome,'incompatible');assert.ok(actual.diagnostics.some(d=>d.code===code));
+  }
+});
+test('registered loss codes enforce kind, disposition and declared severity',()=>{
+  const report=structuredLossFixture().loss;
+  assert.equal(reviewRegisteredLossCodes(diagnosticRegistry,report).outcome,'valid-within-scope');
+  for(const [change,code] of [
+    [e=>e.code='UNREGISTERED_PRIVATE','DIAGNOSTIC_CODE_UNREGISTERED'],
+    [e=>e.code='SOURCE_VERSION_UNKNOWN','DIAGNOSTIC_CODE_UNREGISTERED'],
+    [e=>e.consequenceCode='LAYOUT_OMITTED','DIAGNOSTIC_CODE_UNREGISTERED'],
+    [e=>e.code='FEATURE_DEGRADED','DIAGNOSTIC_DISPOSITION_MISMATCH'],
+    [e=>e.severity='error','DIAGNOSTIC_SEVERITY_MISMATCH']]){
+    const r=structuredClone(report);change(r.events[0]);
+    const actual=reviewRegisteredLossCodes(diagnosticRegistry,r);
+    assert.ok(actual.diagnostics.some(d=>d.code===code));assert.ok(!JSON.stringify(actual).includes('UNREGISTERED_PRIVATE'));
+  }
+  assert.equal(reviewRegisteredLossCodes(diagnosticRegistry,{events:[]},'CANCELLED').outcome,'valid-within-scope');
+  assert.equal(reviewRegisteredLossCodes(diagnosticRegistry,{events:[]},'LAYOUT_OMITTED').outcome,'invalid');
+});
+test('registered transformation composition checks actual registry bytes and prior report bindings',()=>{
+  const input=registeredInput(),before=JSON.stringify(input),actual=reviewRegisteredTransformation(input);
+  assert.equal(actual.outcome,'consistent-within-scope');assert.equal(actual.evidenceStatus,'unverified');
+  assert.deepEqual(reviewRegisteredTransformation(input),actual);assert.equal(JSON.stringify(input),before);
+  const tampered=Buffer.concat([diagnosticRegistryBytes,Buffer.from(' ')]);
+  assert.ok(reviewRegisteredTransformation({...input,trustedRegistryBytes:tampered}).diagnostics.some(d=>d.code==='REGISTRY_DIGEST_MISMATCH'));
+  const f=structuredLossFixture();f.loss.events[0].code='NEW_VENDOR_CODE';
+  assert.ok(reviewRegisteredTransformation(registeredInput(f)).diagnostics.some(d=>d.code==='DIAGNOSTIC_CODE_UNREGISTERED'));
+  const g=structuredLossFixture();g.loss.sourceDigest=g.loss.targetDigest;
+  assert.ok(reviewRegisteredTransformation(registeredInput(g)).diagnostics.some(d=>d.code==='LOSS_REPORT_SUBJECT_MISMATCH'));
+});
+test('registered transformation rejects ambiguous registry JSON and unknown contract fields',()=>{
+  const input=registeredInput();
+  const duplicate=Buffer.from(diagnosticRegistryBytes.toString().replace('"version": "0.1.0"','"version": "0.1.0", "version": "0.1.0"'));
+  assert.deepEqual(reviewRegisteredTransformation({...input,trustedRegistryBytes:duplicate}).diagnostics,[{code:'INVALID_OR_AMBIGUOUS_JSON'}]);
+  const q=contractNegotiation();q.unknown=true;
+  assert.equal(contractNegotiationStructural(q),false);
+  assert.deepEqual(reviewRegisteredTransformation({...input,contractNegotiationBytes:transformationJSON(q)}).diagnostics,[{code:'DIAGNOSTIC_CONTRACT_SCHEMA_INVALID'}]);
+});
+
+
+import {getInvariantCatalogDigest,validateInvariantPolicy,reviewSemanticInvariants} from '../scripts/review-semantic-invariants.mjs';
+const invariantCatalog=JSON.parse(await readFile(new URL('../static/examples/omi-exchange/0.1.0/semantic-invariant-catalog.json',import.meta.url),'utf8'));
+function invariantPolicy(classId='core-semantic-exchange',comparison='source-target',optionalIds=[]){
+  const required=invariantCatalog.classes.find(c=>c.id===classId).required;
+  return {profile:'urn:omi:profile:semantic-invariant-policy:0.1.0',version:'0.1.0',
+    catalogDigest:getInvariantCatalogDigest(),class:classId,comparison,
+    required:required.map(id=>({id,normalization:'exact'})),
+    optional:optionalIds.map(id=>({id,normalization:'exact'})),
+    excluded:invariantCatalog.invariants.filter(i=>!required.includes(i.id)&&!optionalIds.includes(i.id)).map(i=>({id:i.id,reason:'out-of-scope'}))};
+}
+function invariantFixture(policy=invariantPolicy()){
+  const sourceBytes=Buffer.from('source fixture'),returnedBytes=Buffer.from('returned fixture');
+  const source={profile:'urn:omi:profile:exchange-semantic-snapshot:0.1.0',
+    coverage:{blocks:true,items:true,links:true},
+    blocks:[{id:'p1',parentId:null,kind:'paragraph',text:'Árvíz 😀',language:'hu'}],
+    items:[],links:[]};
+  const returned=structuredClone(source);
+  return {policy,sourceBytes,returnedBytes,source,returned,sourceProducer:'observer-a',returnedProducer:'observer-b',
+    sourceFormat:policy.comparison==='canonical-returned'?'omi':'docx',
+    returnedFormat:policy.comparison==='source-target'?'omi':policy.comparison==='canonical-returned'?'omi':'docx'};
+}
+function invariantInput(f){
+  const policyBytes=transformationJSON(f.policy),sourceSnapshotBytes=transformationJSON(f.source),returnedSnapshotBytes=transformationJSON(f.returned);
+  const manifest={profile:'urn:omi:profile:semantic-invariant-evidence:0.1.0',version:'0.1.0',
+    catalogDigest:f.policy.catalogDigest,policyDigest:transformationDigest(policyBytes),
+    source:{format:f.sourceFormat,artifactDigest:transformationDigest(f.sourceBytes),snapshotDigest:transformationDigest(sourceSnapshotBytes),producerId:f.sourceProducer},
+    returned:{format:f.returnedFormat,artifactDigest:transformationDigest(f.returnedBytes),snapshotDigest:transformationDigest(returnedSnapshotBytes),producerId:f.returnedProducer}};
+  return {policyBytes,evidenceBytes:transformationJSON(manifest),sourceBytes:f.sourceBytes,returnedBytes:f.returnedBytes,sourceSnapshotBytes,returnedSnapshotBytes};
+}
+const invariantRow=(result,id)=>result.invariants.find(i=>i.id===id);
+test('semantic invariant catalog has three minimum classes and 24 distinct entries',()=>{
+  assert.equal(invariantCatalog.invariants.length,24);
+  assert.equal(new Set(invariantCatalog.invariants.map(i=>i.id)).size,24);
+  for(const c of invariantCatalog.classes){
+    const p=invariantPolicy(c.id,c.id==='preservation-round-trip'?'source-returned':'source-target');
+    assert.equal(validateInvariantPolicy(p).outcome,'valid-within-scope');
+    const removed=p.required.pop();p.excluded.push({id:removed.id,reason:'unsupported'});
+    assert.deepEqual(validateInvariantPolicy(p).diagnostics,[{code:'REQUIRED_INVARIANT_UNAVAILABLE'}]);
+  }
+});
+test('invariant policy requires complete disjoint classification and declared normalization',()=>{
+  const p=invariantPolicy();p.optional.push({...p.required[0]});
+  assert.equal(validateInvariantPolicy(p).outcome,'invalid');
+  const q=invariantPolicy();q.excluded.pop();
+  assert.equal(validateInvariantPolicy(q).outcome,'invalid');
+  const r=invariantPolicy();r.required.find(i=>i.id==='hierarchy').normalization='unicode-nfc';
+  assert.deepEqual(validateInvariantPolicy(r).diagnostics,[{code:'UNDECLARED_NORMALIZATION'}]);
+  assert.equal(validateInvariantPolicy(invariantPolicy('preservation-round-trip')).outcome,'invalid');
+  assert.equal(validateInvariantPolicy(invariantPolicy('core-semantic-exchange','source-target',['binary-equivalence'])).outcome,'invalid');
+});
+test('matching bound snapshots do not establish full semantic preservation',()=>{
+  const input=invariantInput(invariantFixture()),before=JSON.stringify(input),r=reviewSemanticInvariants(input);
+  assert.equal(r.outcome,'indeterminate');assert.equal(r.evidenceStatus,'unverified');
+  assert.equal(r.requiredObservationOutcome,'indeterminate');
+  for(const id of ['text','hierarchy','block-identity-order','language'])assert.equal(invariantRow(r,id).outcome,'pass');
+  for(const id of ['note-linkage','citation-linkage','contributors','metadata','table-structure'])assert.equal(invariantRow(r,id).outcome,'indeterminate');
+  assert.deepEqual(reviewSemanticInvariants(input),r);assert.equal(JSON.stringify(input),before);
+});
+test('bound semantic observations distinguish exact Unicode and explicitly permitted NFC',()=>{
+  const f=invariantFixture();f.returned.blocks[0].text=f.source.blocks[0].text.normalize('NFD');
+  let r=reviewSemanticInvariants(invariantInput(f));assert.equal(invariantRow(r,'text').outcome,'fail');assert.equal(r.outcome,'fail');
+  f.policy.required.find(i=>i.id==='text').normalization='unicode-nfc';
+  r=reviewSemanticInvariants(invariantInput(f));assert.equal(invariantRow(r,'text').outcome,'pass');assert.equal(r.outcome,'indeterminate');
+  f.returned.blocks[0].language='de';
+  r=reviewSemanticInvariants(invariantInput(f));assert.equal(invariantRow(r,'language').outcome,'fail');
+});
+test('incomplete snapshot coverage never implies preservation',()=>{
+  const f=invariantFixture();f.returned.coverage.blocks=false;
+  const r=reviewSemanticInvariants(invariantInput(f));
+  assert.equal(r.outcome,'indeterminate');assert.equal(invariantRow(r,'text').outcome,'indeterminate');
+  assert.equal(invariantRow(r,'hierarchy').outcome,'indeterminate');
+});
+test('optional binary comparison is confined to same-format return legs',()=>{
+  const f=invariantFixture(invariantPolicy('preservation-round-trip','source-returned',['binary-equivalence']));
+  let r=reviewSemanticInvariants(invariantInput(f));assert.equal(invariantRow(r,'binary-equivalence').outcome,'fail');
+  f.returnedBytes=Buffer.from(f.sourceBytes);r=reviewSemanticInvariants(invariantInput(f));
+  assert.equal(invariantRow(r,'binary-equivalence').outcome,'pass');assert.equal(invariantRow(r,'binary-equivalence').method,'raw-byte-comparison');
+  assert.equal(r.outcome,'indeterminate');
+  f.returnedFormat='odt';assert.deepEqual(reviewSemanticInvariants(invariantInput(f)).diagnostics,[{code:'ROUTE_MISMATCH'}]);
+});
+test('semantic invariant manifest rejects stale bytes and shared producer declarations',()=>{
+  const f=invariantFixture(),input=invariantInput(f);
+  assert.deepEqual(reviewSemanticInvariants({...input,returnedBytes:Buffer.from('tampered')}).diagnostics,[{code:'OUTPUT_BINDING_MISMATCH'}]);
+  assert.deepEqual(reviewSemanticInvariants({...input,sourceSnapshotBytes:input.returnedSnapshotBytes,sourceBytes:Buffer.from('tampered')}).diagnostics,[{code:'SOURCE_BINDING_MISMATCH'}]);
+  f.returnedProducer=f.sourceProducer;
+  assert.deepEqual(reviewSemanticInvariants(invariantInput(f)).diagnostics,[{code:'INCOMPLETE_EVIDENCE_COVERAGE'}]);
+});
+test('semantic invariant policy and evidence reject ambiguous JSON and invalid snapshot topology',()=>{
+  const f=invariantFixture(),input=invariantInput(f);
+  assert.deepEqual(reviewSemanticInvariants({...input,policyBytes:Buffer.from('{"version":"0.1.0","version":"0.1.0"}')}).diagnostics,[{code:'INVALID_OR_AMBIGUOUS_JSON'}]);
+  f.returned.blocks.push({...f.returned.blocks[0]});
+  assert.deepEqual(reviewSemanticInvariants(invariantInput(f)).diagnostics,[{code:'INCOMPLETE_EVIDENCE_COVERAGE'}]);
+  const privateFixture=invariantFixture();privateFixture.returned.blocks[0].text='PRIVATE';
+  assert.ok(!JSON.stringify(reviewSemanticInvariants(invariantInput(privateFixture))).includes('PRIVATE'));
+});
+
+
+import {validateCrossFormatMatrix,planCrossFormatTests} from '../static/tools/cross-format-test-matrix-0.1.mjs';
+const crossMatrix=JSON.parse(await readFile(new URL('../static/examples/omi-exchange/0.1.0/cross-format-test-matrix.json',import.meta.url),'utf8'));
+const crossStructural=new Ajv2020({strict:true}).compile(JSON.parse(await readFile(new URL('../static/schemas/omi-cross-format-test-matrix-0.1.schema.json',import.meta.url),'utf8')));
+test('cross-format matrix has exactly twelve canonical legs and thirty-six composed routes',()=>{
+  assert.equal(crossStructural(crossMatrix),true,JSON.stringify(crossStructural.errors));
+  assert.equal(validateCrossFormatMatrix(crossMatrix).outcome,'valid-within-scope');
+  assert.equal(crossMatrix.legs.length,12);
+  assert.equal(crossMatrix.routes.length,36);
+  assert.equal(crossMatrix.routes.filter(r=>r.source===r.target).length,6);
+  assert.equal(crossMatrix.routes.filter(r=>r.reference==='paired-reference-inventory').length,6);
+  assert.ok(crossMatrix.legs.every(l=>l.status==='unverified'));
+  assert.ok(crossMatrix.routes.every(r=>r.status==='unverified'));
+});
+test('all seventy-two class-specific cross-format plans retain unverified status',()=>{
+  let count=0;
+  for(const route of crossMatrix.routes){
+    for(const classId of route.classes){
+      const p=planCrossFormatTests(crossMatrix,invariantCatalog,{source:route.source,target:route.target,classId});
+      assert.equal(p.outcome,'indeterminate');
+      assert.equal(p.coverage,'incomplete');
+      assert.equal(p.canonicalStatus,'unverified');
+      assert.deepEqual(p.legs.map(l=>l.id),route.legs);
+      assert.equal(p.legs[0].target,'omi');assert.equal(p.legs[1].source,'omi');
+      const required=invariantCatalog.classes.find(c=>c.id===classId).required;
+      assert.deepEqual(p.required.map(i=>i.id),[...required].sort());
+      assert.ok(p.required.every(i=>i.outcome==='indeterminate'));
+      assert.ok(p.tests.every(t=>t.status==='not-run'));
+      assert.equal(p.tests.length,route.source===route.target?10:9);
+      assert.equal(Boolean(p.reference),route.reference==='paired-reference-inventory');
+      count++;
+    }
+  }
+  assert.equal(count,72);
+});
+test('matrix rejects omitted, duplicate, reordered-leg or incompatible route declarations',()=>{
+  for(const change of [m=>m.legs.pop(),m=>m.routes.pop(),m=>m.legs[1]={...m.legs[0]},
+    m=>m.routes[1]={...m.routes[0]},m=>m.routes[0].legs.reverse(),
+    m=>m.routes[0].classes[1]='publication-projection',
+    m=>m.legs[0].target='html',m=>m.routes[0].target='odt']){
+    const m=structuredClone(crossMatrix);change(m);
+    assert.ok(!crossStructural(m)||validateCrossFormatMatrix(m).outcome==='invalid');
+  }
+});
+test('paired reference declarations cannot be promoted or extrapolated transitively',()=>{
+  for(const change of [m=>m.routes[1].status='verified',m=>m.legs[0].status='verified',
+    m=>m.referenceRoutes[0].status='passed',m=>m.referenceRoutes[0].target='html',
+    m=>m.referenceRoutes[0].runner=m.referenceRoutes[2].runner,
+    m=>m.routes.find(r=>r.source==='docx'&&r.target==='html').reference='paired-reference-inventory']){
+    const m=structuredClone(crossMatrix);change(m);
+    assert.ok(!crossStructural(m)||validateCrossFormatMatrix(m).outcome==='invalid');
+  }
+  const p=planCrossFormatTests(crossMatrix,invariantCatalog,{source:'docx',target:'html',classId:'core-semantic-exchange'});
+  assert.equal(p.reference,null);assert.equal(p.outcome,'indeterminate');
+});
+test('paired reference inventory points to existing runner profiles and test methods',async()=>{
+  for(const row of crossMatrix.referenceRoutes){
+    const runner=await readFile(new URL('../'+row.runner,import.meta.url),'utf8');
+    const source=await readFile(new URL('../'+row.test,import.meta.url),'utf8');
+    assert.ok(runner.includes(row.profile),row.runner);
+    assert.ok(source.includes('def '+row.testMethod+'('),row.test);
+    assert.ok(source.includes('"'+row.source+'"')&&source.includes('"'+row.target+'"'),row.test);
+  }
+});
+test('route class planning rejects incompatible classes and catalog references',()=>{
+  for(const q of [{source:'pdf',target:'docx',classId:'core-semantic-exchange'},
+    {source:'docx',target:'odt',classId:'preservation-round-trip'},
+    {source:'docx',target:'docx',classId:'publication-projection'},
+    {source:'omi',target:'epub',classId:'core-semantic-exchange'}]){
+    assert.equal(planCrossFormatTests(crossMatrix,invariantCatalog,q).outcome,'invalid');
+  }
+  const c=structuredClone(invariantCatalog);c.classes.find(x=>x.id==='core-semantic-exchange').required.push('unknown');
+  assert.equal(planCrossFormatTests(crossMatrix,c,{source:'docx',target:'odt',classId:'core-semantic-exchange'}).outcome,'invalid');
+});
+test('cross-format planning is deterministic and does not mutate or disclose source data',()=>{
+  const q={source:'epub',target:'idml',classId:'publication-projection'};
+  const before=JSON.stringify([crossMatrix,invariantCatalog,q]);
+  assert.deepEqual(planCrossFormatTests(crossMatrix,invariantCatalog,q),planCrossFormatTests(crossMatrix,invariantCatalog,q));
+  assert.equal(JSON.stringify([crossMatrix,invariantCatalog,q]),before);
+  assert.equal(planCrossFormatTests(null,invariantCatalog,q).outcome,'invalid');
+});
+
+
+import {reviewTwoLegExecution,getCrossFormatMatrixDigest} from '../scripts/review-two-leg-execution.mjs';
+function twoLegFixture(source='docx',target='odt',classId='core-semantic-exchange'){
+  const policy=invariantPolicy(classId,source===target?'source-returned':'source-target');
+  const required=policy.required.map(i=>i.id);
+  const a=transformationFixture(),b=transformationFixture();
+  const configure=(f,direction,from,to,requestId)=>{
+    const externalVersion='synthetic-1';
+    f.p.id='urn:omi:mapping:'+requestId;
+    f.p.operation=direction;
+    f.p.source={format:from,versions:[from==='omi'?'0.3.0':externalVersion]};
+    f.p.target={format:to,versions:[to==='omi'?'0.3.0':externalVersion]};
+    f.p.invariants={required:[...required],optional:[]};
+    f.p.rules=required.map(id=>({id,feature:id,sourceConstructs:['source:'+id],targetConstructs:['target:'+id],
+      cardinality:'one-to-one',disposition:'preserved',identity:'none',order:'preserve',invariants:[id],transformation:null}));
+    f.profileBytes=transformationJSON(f.p);
+    f.q.requestId=requestId;f.q.negotiation=mappingRequest(f.p);f.q.mappingDigest=transformationDigest(f.profileBytes);
+    f.r.requestId=requestId;f.r.mappingDigest=f.q.mappingDigest;
+    f.r.invariants=required.map(id=>({id,outcome:'pass',evidenceDigest:transformationDigest(Buffer.from(id))}));
+  };
+  configure(a,'import',source,'omi','import-job');
+  configure(b,'export','omi',target,'export-job');
+  a.sourceBytes=Buffer.from('external source');a.outputBytes=Buffer.from('synthetic canonical candidate');
+  b.sourceBytes=Buffer.from(a.outputBytes);b.outputBytes=Buffer.from('external output');
+  const observations=invariantFixture(policy);
+  observations.sourceFormat=source;observations.returnedFormat=target;
+  return {a,b,policy,observations,statusOverride:null,omitEvidence:false};
+}
+function bindTwoLeg(f){
+  f.q.sourceArtifact={digest:transformationDigest(f.sourceBytes),bytes:f.sourceBytes.length};
+  f.r.sourceDigest=f.q.sourceArtifact.digest;f.r.recovery.originalDigest=f.q.sourceArtifact.digest;
+  if(f.outputBytes!==undefined){
+    const n=f.q.negotiation.target;
+    f.r.candidate={format:n.format,version:n.version,digest:transformationDigest(f.outputBytes),
+      bytes:f.outputBytes.length,acceptance:'review-required'};
+    f.r.validation.subjectDigest=f.r.candidate.digest;
+  }
+  return transformationInput(f);
+}
+function terminateTwoLeg(f,status='failed'){
+  delete f.outputBytes;
+  Object.assign(f.r,{status,coverage:'incomplete',candidate:null,
+    validation:{outcome:'not-run',subjectDigest:null,evidenceDigest:null},invariants:[],
+    loss:{state:'unknown',reportDigest:null},terminationCode:status.toUpperCase()});
+}
+function twoLegInput(f){
+  const importLeg=bindTwoLeg(f.a),exportLeg=f.b?bindTwoLeg(f.b):undefined;
+  const policyBytes=transformationJSON(f.policy),contractNegotiationBytes=transformationJSON(contractNegotiation());
+  const binding=leg=>({requestDigest:transformationDigest(leg.requestBytes),
+    resultDigest:transformationDigest(leg.resultBytes),profileDigest:transformationDigest(leg.profileBytes)});
+  const completed=f.b&&f.a.outputBytes!==undefined&&f.b.outputBytes!==undefined;
+  let semanticEvidence;
+  if(completed&&!f.omitEvidence){
+    f.observations.policy=f.policy;f.observations.sourceBytes=f.a.sourceBytes;
+    f.observations.returnedBytes=f.b.outputBytes;
+    const evidence=invariantInput(f.observations);
+    semanticEvidence={evidenceBytes:evidence.evidenceBytes,sourceSnapshotBytes:evidence.sourceSnapshotBytes,
+      returnedSnapshotBytes:evidence.returnedSnapshotBytes};
+  }
+  const status=f.statusOverride??(!f.a.outputBytes?f.a.r.status:!f.b?f.a.r.status:!f.b.outputBytes?f.b.r.status:
+    [f.a.r.status,f.b.r.status].includes('completed-with-loss')?'completed-with-loss':'completed');
+  const e={profile:'urn:omi:profile:two-leg-execution:0.1.0',version:'0.1.0',specVersion:'0.7.0',executionId:'execution-1',
+    matrixDigest:getCrossFormatMatrixDigest(),policyDigest:transformationDigest(policyBytes),
+    registryDigest:transformationDigest(diagnosticRegistryBytes),contractNegotiationDigest:transformationDigest(contractNegotiationBytes),
+    source:{format:f.a.q.negotiation.source.format,version:f.a.q.negotiation.source.version,digest:f.a.q.sourceArtifact.digest},
+    target:{format:f.observations.returnedFormat,version:'synthetic-1'},canonicalVersion:'0.3.0',classId:f.policy.class,
+    import:binding(importLeg),export:exportLeg?binding(exportLeg):null,canonicalDigest:f.a.r.candidate?.digest??null,
+    outputDigest:f.b?.r.candidate?.digest??null,semanticEvidenceDigest:semanticEvidence?transformationDigest(semanticEvidence.evidenceBytes):null,
+    status,acceptance:'review-only'};
+  return {executionBytes:transformationJSON(e),policyBytes,trustedRegistryBytes:diagnosticRegistryBytes,
+    contractNegotiationBytes,importLeg,exportLeg,semanticEvidence};
+}
+function alterExecution(input,change){
+  const e=JSON.parse(input.executionBytes);change(e);return {...input,executionBytes:transformationJSON(e)};
+}
+function twoLegInvalid(input,code){
+  const before=JSON.stringify(input),r=reviewTwoLegExecution(input);
+  assert.equal(r.outcome,'invalid');assert.ok(r.diagnostics.some(d=>d.code===code),JSON.stringify(r));
+  assert.deepEqual(reviewTwoLegExecution(input),r);assert.equal(JSON.stringify(input),before);
+}
+test('two-leg execution binds all 36 synthetic routes without certifying canonical semantics',()=>{
+  for(const route of crossMatrix.routes){
+    const f=twoLegFixture(route.source,route.target);
+    const input=twoLegInput(f),before=JSON.stringify(input),r=reviewTwoLegExecution(input);
+    assert.equal(r.outcome,'indeterminate',JSON.stringify(r));assert.equal(r.reportedStatus,'completed');
+    assert.equal(r.canonicalStatus,'unverified');assert.equal(r.steps.length,2);
+    assert.equal(r.steps[0].structuredReview,'indeterminate');assert.equal(r.semantic.requiredObservationOutcome,'indeterminate');
+    assert.deepEqual(reviewTwoLegExecution(input),r);assert.equal(JSON.stringify(input),before);
+  }
+});
+test('two-leg execution rejects replaced canonical bytes even with individually rebound legs',()=>{
+  const f=twoLegFixture();f.b.sourceBytes=Buffer.from('substituted canonical data');
+  twoLegInvalid(twoLegInput(f),'SOURCE_BINDING_MISMATCH');
+  const g=twoLegFixture();g.b.q.requestId=g.a.q.requestId;g.b.r.requestId=g.a.q.requestId;
+  twoLegInvalid(twoLegInput(g),'REQUEST_BINDING_MISMATCH');
+});
+test('two-leg execution pins matrix, policy, registry, exact requests and output digests',()=>{
+  const input=twoLegInput(twoLegFixture());
+  for(const key of ['matrixDigest','policyDigest','registryDigest','contractNegotiationDigest'])
+    twoLegInvalid(alterExecution(input,e=>e[key]='sha256:'+'f'.repeat(64)),'REQUEST_BINDING_MISMATCH');
+  twoLegInvalid(alterExecution(input,e=>e.import.resultDigest='sha256:'+'f'.repeat(64)),'REQUEST_BINDING_MISMATCH');
+  twoLegInvalid(alterExecution(input,e=>e.canonicalDigest='sha256:'+'f'.repeat(64)),'OUTPUT_BINDING_MISMATCH');
+  twoLegInvalid(alterExecution(input,e=>e.outputDigest='sha256:'+'f'.repeat(64)),'OUTPUT_BINDING_MISMATCH');
+  twoLegInvalid(alterExecution(input,e=>e.canonicalVersion='0.4.0'),'ROUTE_MISMATCH');
+});
+test('two-leg execution preserves the class minimum and privacy across both legs',()=>{
+  const f=twoLegFixture();f.b.q.privateData='included';
+  twoLegInvalid(twoLegInput(f),'POLICY_UNRESOLVED');
+  const g=twoLegFixture();g.a.q.privateData='redacted';g.b.q.privateData='excluded';
+  assert.equal(reviewTwoLegExecution(twoLegInput(g)).outcome,'indeterminate');
+  const h=twoLegFixture();const removed=h.b.p.invariants.required.pop();
+  h.b.p.rules=h.b.p.rules.filter(r=>r.id!==removed);h.b.q.negotiation.requiredInvariants=h.b.p.invariants.required;
+  h.b.r.invariants=h.b.r.invariants.filter(r=>r.id!==removed);
+  h.b.profileBytes=transformationJSON(h.b.p);h.b.q.mappingDigest=transformationDigest(h.b.profileBytes);h.b.r.mappingDigest=h.b.q.mappingDigest;
+  twoLegInvalid(twoLegInput(h),'REQUIRED_INVARIANT_UNAVAILABLE');
+});
+test('two-leg completion retains loss status and requires matching semantic evidence',()=>{
+  const f=twoLegFixture();f.a.r.status='completed-with-loss';f.a.r.coverage='incomplete';f.a.r.loss.state='unknown';
+  const r=reviewTwoLegExecution(twoLegInput(f));assert.equal(r.reportedStatus,'completed-with-loss');assert.equal(r.outcome,'indeterminate');
+  f.statusOverride='completed';twoLegInvalid(twoLegInput(f),'UNQUALIFIED_COMPLETION');
+  const g=twoLegFixture();g.omitEvidence=true;twoLegInvalid(twoLegInput(g),'INVARIANT_EVIDENCE_REQUIRED');
+  const h=twoLegFixture();h.observations.returned.blocks[0].text='changed';
+  const changed=reviewTwoLegExecution(twoLegInput(h));assert.equal(changed.outcome,'fail');assert.equal(changed.reportedStatus,'completed');
+  assert.equal(changed.semantic.invariants.find(i=>i.id==='text').outcome,'fail');
+});
+test('failed or cancelled import prevents export and candidate exposure',()=>{
+  for(const status of ['failed','cancelled']){
+    const f=twoLegFixture();terminateTwoLeg(f.a,status);f.b=null;
+    const r=reviewTwoLegExecution(twoLegInput(f));
+    assert.equal(r.outcome,'indeterminate',JSON.stringify(r));assert.equal(r.reportedStatus,status);assert.equal(r.steps.length,1);
+    twoLegInvalid(alterExecution(twoLegInput(f),e=>e.outputDigest='sha256:'+'a'.repeat(64)),'TERMINATED_CANDIDATE_FORBIDDEN');
+  }
+  const g=twoLegFixture();terminateTwoLeg(g.a);
+  twoLegInvalid(twoLegInput(g),'TERMINATED_CANDIDATE_FORBIDDEN');
+});
+test('failed export preserves the imported candidate but cannot expose a final candidate',()=>{
+  const f=twoLegFixture();terminateTwoLeg(f.b,'cancelled');
+  const input=twoLegInput(f),r=reviewTwoLegExecution(input);
+  assert.equal(r.outcome,'indeterminate',JSON.stringify(r));assert.equal(r.reportedStatus,'cancelled');assert.equal(r.steps.length,2);
+  assert.equal(r.semantic,null);
+  twoLegInvalid(alterExecution(input,e=>e.status='completed'),'UNQUALIFIED_COMPLETION');
+  twoLegInvalid(alterExecution(input,e=>e.outputDigest='sha256:'+'a'.repeat(64)),'TERMINATED_CANDIDATE_FORBIDDEN');
+});
+test('two-leg evidence rejects wrong route, malformed manifest and unbound snapshots',()=>{
+  const input=twoLegInput(twoLegFixture());
+  twoLegInvalid(alterExecution(input,e=>e.classId='preservation-round-trip'),'ROUTE_MISMATCH');
+  twoLegInvalid(alterExecution(input,e=>e.acceptance='accepted'),'CONTRACT_SCHEMA_INVALID');
+  twoLegInvalid({...input,executionBytes:Buffer.from('{"version":"0.1.0","version":"0.1.0"}')},'INVALID_OR_AMBIGUOUS_JSON');
+  const bad={...input,semanticEvidence:{...input.semanticEvidence,returnedSnapshotBytes:Buffer.from('{}')}};
+  twoLegInvalid(bad,'CONTRACT_SCHEMA_INVALID');
+});
+
+
+import {reviewExecutionValidation} from '../scripts/review-execution-validation.mjs';
+function executionValidationFixture(f=twoLegFixture()){
+  const sourceStages=[['source',f.a.q.negotiation.source.format,f.a.q.negotiation.source.version,f.a.sourceBytes,null]];
+  if(f.a.outputBytes!==undefined)sourceStages.push(['canonical','omi','0.3.0',f.a.outputBytes,f.a]);
+  if(f.b?.outputBytes!==undefined)sourceStages.push(['target',f.b.q.negotiation.target.format,f.b.q.negotiation.target.version,f.b.outputBytes,f.b]);
+  const stages=sourceStages.map(([role,format,formatVersion,artifact,leg])=>{
+    const config=Buffer.from('synthetic configuration '+role);
+    const validator={id:'independent-validator-'+role,version:'0.1.0',configurationDigest:transformationDigest(config)};
+    const manifest={id:'synthetic-'+format,version:'0.1.0',checks:[{id:'structure',version:'0.1.0'},{id:'references',version:'0.1.0'}]};
+    const representation=format+'-'+formatVersion;
+    const report={profile:'urn:omi:profile:validation-report-review:0.1.0',id:'report-'+role,
+      createdAt:'2026-12-01T00:00:00Z',manifest:structuredClone(manifest),
+      subject:{kind:'raw-file',representation,stateDigest:{algorithm:'sha256',value:transformationDigest(artifact).slice(7),canonicalization:'raw-file-bytes'}},
+      checks:manifest.checks.map(c=>({...c,status:'pass',complete:true,truncated:false,knownError:false,diagnosticIds:[]})),
+      diagnostics:[],exclusions:[]};
+    report.summary=summarizeValidation(report.checks,report.diagnostics);
+    return {role,format,formatVersion,artifact,leg,config,validator,manifest,representation,report};
+  });
+  return {f,stages};
+}
+function executionValidationInput(v){
+  const validationReports=new Map(),validatorConfigurations=new Map();
+  for(const s of v.stages){
+    const raw=transformationJSON(s.report);
+    validationReports.set(s.role,raw);validatorConfigurations.set(s.role,s.config);
+    if(s.leg)s.leg.r.validation.evidenceDigest=transformationDigest(raw);
+  }
+  const input=twoLegInput(v.f),executionDigest=transformationDigest(input.executionBytes);
+  const plan={profile:'urn:omi:profile:execution-validation-plan:0.1.0',version:'0.1.0',specVersion:'0.7.0',executionDigest,
+    stages:v.stages.map(({role,format,formatVersion,validator,manifest,representation})=>({role,format,formatVersion,validator,manifest,representation}))};
+  const trustedValidationPlanBytes=transformationJSON(plan);
+  const evidence={profile:'urn:omi:profile:execution-validation-evidence:0.1.0',version:'0.1.0',executionDigest,
+    planDigest:transformationDigest(trustedValidationPlanBytes),
+    stages:v.stages.map(s=>({role:s.role,artifactDigest:transformationDigest(s.artifact),validator:s.validator,
+      reportDigest:transformationDigest(validationReports.get(s.role))}))};
+  return {...input,trustedValidationPlanBytes,validationEvidenceBytes:transformationJSON(evidence),validationReports,validatorConfigurations};
+}
+function validationExecutionInvalid(input,code){
+  const r=reviewExecutionValidation(input);assert.equal(r.outcome,'invalid');
+  assert.ok(r.diagnostics.some(d=>d.code===code),JSON.stringify(r));
+  assert.deepEqual(reviewExecutionValidation(input),r);
+}
+function alterValidationEvidence(input,fn){
+  const e=JSON.parse(input.validationEvidenceBytes);fn(e);
+  return {...input,validationEvidenceBytes:transformationJSON(e)};
+}
+test('execution validation binds three stage reports but does not certify external execution',()=>{
+  const input=executionValidationInput(executionValidationFixture()),r=reviewExecutionValidation(input);
+  assert.equal(r.outcome,'indeterminate',JSON.stringify(r));assert.equal(r.validationOutcome,'reported-pass');
+  assert.equal(r.evidenceStatus,'unverified');assert.deepEqual(r.stages.map(s=>s.role),['source','canonical','target']);
+  assert.ok(r.stages.every(s=>s.validationOutcome==='reported-pass'));
+  assert.deepEqual(reviewExecutionValidation(input),r);
+});
+test('execution validation rejects altered plan, report and artifact bindings',()=>{
+  const input=executionValidationInput(executionValidationFixture());
+  validationExecutionInvalid(alterValidationEvidence(input,e=>e.planDigest='sha256:'+'f'.repeat(64)),'REQUEST_BINDING_MISMATCH');
+  validationExecutionInvalid(alterValidationEvidence(input,e=>e.stages[1].artifactDigest=e.stages[0].artifactDigest),'OUTPUT_BINDING_MISMATCH');
+  const reports=new Map(input.validationReports);reports.set('target',Buffer.from('{}'));
+  validationExecutionInvalid({...input,validationReports:reports},'OUTPUT_BINDING_MISMATCH');
+  const configs=new Map(input.validatorConfigurations);configs.set('canonical',Buffer.from('different'));
+  validationExecutionInvalid({...input,validatorConfigurations:configs},'ENGINE_MISMATCH');
+});
+test('execution validation cannot use the converter as its declared independent validator',()=>{
+  const v=executionValidationFixture();v.stages[1].validator.id=v.f.a.r.engine.id;
+  validationExecutionInvalid(executionValidationInput(v),'ENGINE_MISMATCH');
+  const w=executionValidationFixture();w.stages[1].format='html';
+  validationExecutionInvalid(executionValidationInput(w),'ROUTE_MISMATCH');
+});
+test('execution validation requires independently selected check inventory and raw subject',()=>{
+  const v=executionValidationFixture();v.stages[1].report.manifest.checks.pop();v.stages[1].report.checks.pop();
+  validationExecutionInvalid(executionValidationInput(v),'INCOMPLETE_EVIDENCE_COVERAGE');
+  for(const change of [r=>r.subject.stateDigest.value='f'.repeat(64),r=>r.subject.representation='other',
+    r=>r.subject.stateDigest.canonicalization='canonical-json',r=>r.subject.manuscriptId='m1']){
+    const w=executionValidationFixture();change(w.stages[2].report);
+    validationExecutionInvalid(executionValidationInput(w),'VALIDATION_SUBJECT_MISMATCH');
+  }
+});
+test('execution validation distinguishes failed, skipped and excluded checks from complete reported pass',()=>{
+  const v=executionValidationFixture(),r=v.stages[1].report,c=r.checks[0];
+  Object.assign(c,{status:'fail',knownError:true,diagnosticIds:['finding-1']});
+  r.diagnostics=[{id:'finding-1',checkId:c.id,checkVersion:c.version,code:'RAW_FINDING',severity:'error',path:''}];
+  r.summary=summarizeValidation(r.checks,r.diagnostics);
+  const failed=reviewExecutionValidation(executionValidationInput(v));
+  assert.equal(failed.outcome,'fail');assert.equal(failed.validationOutcome,'reported-fail');
+  const w=executionValidationFixture(),s=w.stages[2].report;
+  Object.assign(s.checks[0],{status:'skipped',complete:false});s.summary=summarizeValidation(s.checks,s.diagnostics);
+  assert.equal(reviewExecutionValidation(executionValidationInput(w)).validationOutcome,'indeterminate');
+  const z=executionValidationFixture();z.stages[0].report.exclusions=['unassessed scope'];
+  assert.equal(reviewExecutionValidation(executionValidationInput(z)).validationOutcome,'indeterminate');
+});
+test('execution validation requires exactly the stage inventory available after termination',()=>{
+  const f=twoLegFixture();terminateTwoLeg(f.a,'cancelled');f.b=null;
+  const i=executionValidationInput(executionValidationFixture(f)),r=reviewExecutionValidation(i);
+  assert.equal(r.outcome,'indeterminate',JSON.stringify(r));assert.deepEqual(r.stages.map(s=>s.role),['source']);
+  const g=twoLegFixture();terminateTwoLeg(g.b,'failed');
+  const j=executionValidationInput(executionValidationFixture(g)),s=reviewExecutionValidation(j);
+  assert.equal(s.outcome,'indeterminate',JSON.stringify(s));assert.deepEqual(s.stages.map(s=>s.role),['source','canonical']);
+  const h=executionValidationInput(executionValidationFixture());
+  validationExecutionInvalid(alterValidationEvidence(h,e=>e.stages.pop()),'INCOMPLETE_EVIDENCE_COVERAGE');
+  validationExecutionInvalid(alterValidationEvidence(h,e=>e.stages[2]={...e.stages[1]}),'INCOMPLETE_EVIDENCE_COVERAGE');
+});
+test('execution validation retains failed semantic observation despite passing stage reports',()=>{
+  const f=twoLegFixture();f.observations.returned.blocks[0].text='different';
+  const r=reviewExecutionValidation(executionValidationInput(executionValidationFixture(f)));
+  assert.equal(r.outcome,'fail');assert.equal(r.validationOutcome,'reported-pass');assert.equal(r.chain.outcome,'fail');
+});
+test('execution validation rejects malformed evidence and privacy-safe diagnostics',()=>{
+  const input=executionValidationInput(executionValidationFixture());
+  validationExecutionInvalid({...input,validationEvidenceBytes:Buffer.from('{"version":"0.1.0","version":"0.1.0"}')},'INVALID_OR_AMBIGUOUS_JSON');
+  const v=executionValidationFixture();v.stages[2].report.subject.representation='PRIVATE';
+  const r=reviewExecutionValidation(executionValidationInput(v));
+  assert.equal(r.outcome,'invalid');assert.ok(!JSON.stringify(r).includes('PRIVATE'));
+});

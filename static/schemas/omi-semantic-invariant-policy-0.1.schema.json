@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openmanuscript.org/schemas/omi-semantic-invariant-policy-0.1.schema.json",
+  "title": "OMI candidate semantic invariant policy",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "profile": {
+      "const": "urn:omi:profile:semantic-invariant-policy:0.1.0"
+    },
+    "version": {
+      "const": "0.1.0"
+    },
+    "catalogDigest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "class": {
+      "enum": [
+        "core-semantic-exchange",
+        "preservation-round-trip",
+        "publication-projection"
+      ]
+    },
+    "comparison": {
+      "enum": [
+        "source-target",
+        "source-returned",
+        "canonical-returned"
+      ]
+    },
+    "required": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9.-]{0,95}$"
+          },
+          "normalization": {
+            "enum": [
+              "exact",
+              "unicode-nfc"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "normalization"
+        ]
+      },
+      "maxItems": 128,
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "optional": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9.-]{0,95}$"
+          },
+          "normalization": {
+            "enum": [
+              "exact",
+              "unicode-nfc"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "normalization"
+        ]
+      },
+      "maxItems": 128,
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "excluded": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9.-]{0,95}$"
+          },
+          "reason": {
+            "enum": [
+              "out-of-scope",
+              "unsupported",
+              "policy-excluded",
+              "not-required"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "reason"
+        ]
+      },
+      "maxItems": 128,
+      "minItems": 0,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "profile",
+    "version",
+    "catalogDigest",
+    "class",
+    "comparison",
+    "required",
+    "optional",
+    "excluded"
+  ]
+}

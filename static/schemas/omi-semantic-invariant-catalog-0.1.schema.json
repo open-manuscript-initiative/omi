@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openmanuscript.org/schemas/omi-semantic-invariant-catalog-0.1.schema.json",
+  "title": "OMI candidate semantic invariant catalog",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "profile": {
+      "const": "urn:omi:profile:semantic-invariant-catalog:0.1.0"
+    },
+    "version": {
+      "const": "0.1.0"
+    },
+    "specVersion": {
+      "const": "0.7.0"
+    },
+    "status": {
+      "const": "draft"
+    },
+    "invariants": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9.-]{0,95}$"
+          },
+          "domain": {
+            "enum": [
+              "semantic",
+              "preservation",
+              "binary",
+              "accessibility",
+              "layout"
+            ]
+          },
+          "normalizations": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "exact",
+                "unicode-nfc"
+              ]
+            },
+            "maxItems": 2,
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "snapshotComparison": {
+            "enum": [
+              null,
+              "block-identity-order",
+              "text",
+              "hierarchy",
+              "language"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "domain",
+          "normalizations",
+          "scope",
+          "snapshotComparison"
+        ]
+      },
+      "maxItems": 128,
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "classes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "enum": [
+              "core-semantic-exchange",
+              "preservation-round-trip",
+              "publication-projection"
+            ]
+          },
+          "required": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9.-]{0,95}$"
+            },
+            "maxItems": 128,
+            "minItems": 1,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "id",
+          "required"
+        ]
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "profile",
+    "version",
+    "specVersion",
+    "status",
+    "invariants",
+    "classes"
+  ]
+}

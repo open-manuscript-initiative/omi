@@ -1,0 +1,705 @@
+{
+  "profile": "urn:omi:profile:cross-format-test-matrix:0.1.0",
+  "version": "0.1.0",
+  "specVersion": "0.7.0",
+  "status": "draft",
+  "formats": [
+    "docx",
+    "odt",
+    "jats",
+    "html",
+    "epub",
+    "idml"
+  ],
+  "canonicalFormat": "omi",
+  "legs": [
+    {
+      "id": "docx-import",
+      "source": "docx",
+      "target": "omi",
+      "direction": "import",
+      "status": "unverified"
+    },
+    {
+      "id": "docx-export",
+      "source": "omi",
+      "target": "docx",
+      "direction": "export",
+      "status": "unverified"
+    },
+    {
+      "id": "odt-import",
+      "source": "odt",
+      "target": "omi",
+      "direction": "import",
+      "status": "unverified"
+    },
+    {
+      "id": "odt-export",
+      "source": "omi",
+      "target": "odt",
+      "direction": "export",
+      "status": "unverified"
+    },
+    {
+      "id": "jats-import",
+      "source": "jats",
+      "target": "omi",
+      "direction": "import",
+      "status": "unverified"
+    },
+    {
+      "id": "jats-export",
+      "source": "omi",
+      "target": "jats",
+      "direction": "export",
+      "status": "unverified"
+    },
+    {
+      "id": "html-import",
+      "source": "html",
+      "target": "omi",
+      "direction": "import",
+      "status": "unverified"
+    },
+    {
+      "id": "html-export",
+      "source": "omi",
+      "target": "html",
+      "direction": "export",
+      "status": "unverified"
+    },
+    {
+      "id": "epub-import",
+      "source": "epub",
+      "target": "omi",
+      "direction": "import",
+      "status": "unverified"
+    },
+    {
+      "id": "epub-export",
+      "source": "omi",
+      "target": "epub",
+      "direction": "export",
+      "status": "unverified"
+    },
+    {
+      "id": "idml-import",
+      "source": "idml",
+      "target": "omi",
+      "direction": "import",
+      "status": "unverified"
+    },
+    {
+      "id": "idml-export",
+      "source": "omi",
+      "target": "idml",
+      "direction": "export",
+      "status": "unverified"
+    }
+  ],
+  "routes": [
+    {
+      "id": "docx-to-docx",
+      "source": "docx",
+      "target": "docx",
+      "legs": [
+        "docx-import",
+        "docx-export"
+      ],
+      "classes": [
+        "core-semantic-exchange",
+        "preservation-round-trip"
+      ],
+      "status": "unverified",
+      "reference": "none"
+    },
+    {
+      "id": "docx-to-odt",
+      "source": "docx",
+      "target": "odt",
+      "legs": [
+        "docx-import",
+        "odt-export"
+      ],
+      "classes": [
+        "core-semantic-exchange",
+        "publication-projection"
+      ],
+      "status": "unverified",
+      "reference": "paired-reference-inventory"
+    },
+    {
+      "id": "docx-to-jats",
+      "source": "docx",
+      "target": "jats",
+      "legs": [
+        "docx-import",
+        "jats-export"
+      ],
+      "classes": [
+        "core-semantic-exchange",
+        "publication-projection"
+      ],
+      "status": "unverified",
+      "reference": "none"
+    },
+    {
+      "id": "docx-to-html",
+      "source": "docx",
+      "target": "html",
+      "legs": [
+        "docx-import",
+        "html-export"
+      ],
+      "classes": [
+        "core-semantic-exchange",
+        "publication-projection"
+      ],
+      "status": "unverified",
+      "reference": "none"
+    },
+    {
+      "id": "docx-to-epub",
+      "source": "docx",
+      "target": "epub",
+      "legs": [
+        "docx-import",
+        "epub-export"
+      ],
+      "classes": [
+        "core-semantic-exchange",
+        "publication-projection"
+      ],
+      "status": "unverified",
+      "reference": "none"
+    },
+    {
+      "id": "docx-to-idml",
+      "source": "docx",
+      "target": "idml",
+      "legs": [
+        "docx-import",
+        "idml-export"
+      ],
+      "classes": [
+        "core-semantic-exchange",
+        "publication-projection"
+      ],
+      "status": "unverified",
+      "reference": "none"
+    },
+    {
+      "id": "odt-to-docx",
+      "source": "odt",
+      "target": "docx",
+      "legs": [
+        "odt-import",
+        "docx-export"
+      ],
+      "classes": [
+        "core-semantic-exchange",
+        "publication-projection"
+      ],
+      "status": "unverified",
+      "reference": "paired-reference-inventory"
+    },
+    {
+      "id": "odt-to-odt",
+      "source": "odt",
+      "target": "odt",
+      "legs": [
+        "odt-import",
+        "odt-export"
+      ],
+      "classes": [
+        "core-semantic-exchange",
+        "preservation-round-trip"
+      ],
+      "status": "unverified",
+      "reference": "none"
+    },
+    {
+      "id": "odt-to-jats",
+      "source": "odt",
+      "target": "jats",
+      "legs": [
+        "odt-import",
+        "jats-export"
+      ],
+      "classes": [
+        "core-semantic-exchange",
+        "publication-projection"
+      ],
+      "status": "unverified",
+      "reference": "none"
+    },
+    {
+      "id": "odt-to-html",
+      "source": "odt",
+      "target": "html",
+      "legs": [
+        "odt-import",
+        "html-export"
+      ],
+      "classes": [
+        "core-semantic-exchange",
+        "publication-projection"
+      ],
+      "status": "unverified",
+      "reference": "none"
+    },
+    {
+      "id": "odt-to-epub",
+      "source": "odt",
+      "target": "epub",
+      "legs": [
+        "odt-import",
+        "epub-export"
+      ],
+      "classes": [
+        "core-semantic-exchange",
+        "publication-projection"
+      ],
+      "status": "unverified",
+      "reference": "none"
+    },
+    {
+      "id": "odt-to-idml",
+      "source": "odt",
+      "target": "idml",
+      "legs": [
+        "odt-import",
+        "idml-export"
+      ],
+      "classes": [
+        "core-semantic-exchange",
+        "publication-projection"
+      ],
+      "status": "unverified",
+      "reference": "none"
+    },
+    {
+      "id": "jats-to-docx",
+      "source": "jats",
+      "target": "docx",
+      "legs": [
+        "jats-import",
+        "docx-export"
+      ],
+      "classes": [
+        "core-semantic-exchange",
+        "publication-projection"
+      ],
+      "status": "unverified",
+      "reference": "none"
+    },
+    {
+      "id": "jats-to-odt",
+      "source": "jats",
+      "target": "odt",
+      "legs": [
+        "jats-import",
+        "odt-export"
+      ],
+      "classes": [
+        "core-semantic-exchange",
+        "publication-projection"
+      ],
+      "status": "unverified",
+      "reference": "none"
+    },
+    {
+      "id": "jats-to-jats",
+      "source": "jats",
+      "target": "jats",
+      "legs": [
+        "jats-import",
+        "jats-export"
+      ],
+      "classes": [
+        "core-semantic-exchange",
+        "preservation-round-trip"
+      ],
+      "status": "unverified",
+      "reference": "none"
+    },
+    {
+      "id": "jats-to-html",
+      "source": "jats",
+      "target": "html",
+      "legs": [
+        "jats-import",
+        "html-export"
+      ],
+      "classes": [
+        "core-semantic-exchange",
+        "publication-projection"
+      ],
+      "status": "unverified",
+      "reference": "paired-reference-inventory"
+    },
+    {
+      "id": "jats-to-epub",
+      "source": "jats",
+      "target": "epub",
+      "legs": [
+        "jats-import",
+        "epub-export"
+      ],
+      "classes": [
+        "core-semantic-exchange",
+        "publication-projection"
+      ],
+      "status": "unverified",
+      "reference": "none"
+    },
+    {
+      "id": "jats-to-idml",
+      "source": "jats",
+      "target": "idml",
+      "legs": [
+        "jats-import",
+        "idml-export"
+      ],
+      "classes": [
+        "core-semantic-exchange",
+        "publication-projection"
+      ],
+      "status": "unverified",
+      "reference": "none"
+    },
+    {
+      "id": "html-to-docx",
+      "source": "html",
+      "target": "docx",
+      "legs": [
+        "html-import",
+        "docx-export"
+      ],
+      "classes": [
+        "core-semantic-exchange",
+        "publication-projection"
+      ],
+      "status": "unverified",
+      "reference": "none"
+    },
+    {
+      "id": "html-to-odt",
+      "source": "html",
+      "target": "odt",
+      "legs": [
+        "html-import",
+        "odt-export"
+      ],
+      "classes": [
+        "core-semantic-exchange",
+        "publication-projection"
+      ],
+      "status": "unverified",
+      "reference": "none"
+    },
+    {
+      "id": "html-to-jats",
+      "source": "html",
+      "target": "jats",
+      "legs": [
+        "html-import",
+        "jats-export"
+      ],
+      "classes": [
+        "core-semantic-exchange",
+        "publication-projection"
+      ],
+      "status": "unverified",
+      "reference": "paired-reference-inventory"
+    },
+    {
+      "id": "html-to-html",
+      "source": "html",
+      "target": "html",
+      "legs": [
+        "html-import",
+        "html-export"
+      ],
+      "classes": [
+        "core-semantic-exchange",
+        "preservation-round-trip"
+      ],
+      "status": "unverified",
+      "reference": "none"
+    },
+    {
+      "id": "html-to-epub",
+      "source": "html",
+      "target": "epub",
+      "legs": [
+        "html-import",
+        "epub-export"
+      ],
+      "classes": [
+        "core-semantic-exchange",
+        "publication-projection"
+      ],
+      "status": "unverified",
+      "reference": "none"
+    },
+    {
+      "id": "html-to-idml",
+      "source": "html",
+      "target": "idml",
+      "legs": [
+        "html-import",
+        "idml-export"
+      ],
+      "classes": [
+        "core-semantic-exchange",
+        "publication-projection"
+      ],
+      "status": "unverified",
+      "reference": "none"
+    },
+    {
+      "id": "epub-to-docx",
+      "source": "epub",
+      "target": "docx",
+      "legs": [
+        "epub-import",
+        "docx-export"
+      ],
+      "classes": [
+        "core-semantic-exchange",
+        "publication-projection"
+      ],
+      "status": "unverified",
+      "reference": "none"
+    },
+    {
+      "id": "epub-to-odt",
+      "source": "epub",
+      "target": "odt",
+      "legs": [
+        "epub-import",
+        "odt-export"
+      ],
+      "classes": [
+        "core-semantic-exchange",
+        "publication-projection"
+      ],
+      "status": "unverified",
+      "reference": "none"
+    },
+    {
+      "id": "epub-to-jats",
+      "source": "epub",
+      "target": "jats",
+      "legs": [
+        "epub-import",
+        "jats-export"
+      ],
+      "classes": [
+        "core-semantic-exchange",
+        "publication-projection"
+      ],
+      "status": "unverified",
+      "reference": "none"
+    },
+    {
+      "id": "epub-to-html",
+      "source": "epub",
+      "target": "html",
+      "legs": [
+        "epub-import",
+        "html-export"
+      ],
+      "classes": [
+        "core-semantic-exchange",
+        "publication-projection"
+      ],
+      "status": "unverified",
+      "reference": "none"
+    },
+    {
+      "id": "epub-to-epub",
+      "source": "epub",
+      "target": "epub",
+      "legs": [
+        "epub-import",
+        "epub-export"
+      ],
+      "classes": [
+        "core-semantic-exchange",
+        "preservation-round-trip"
+      ],
+      "status": "unverified",
+      "reference": "none"
+    },
+    {
+      "id": "epub-to-idml",
+      "source": "epub",
+      "target": "idml",
+      "legs": [
+        "epub-import",
+        "idml-export"
+      ],
+      "classes": [
+        "core-semantic-exchange",
+        "publication-projection"
+      ],
+      "status": "unverified",
+      "reference": "paired-reference-inventory"
+    },
+    {
+      "id": "idml-to-docx",
+      "source": "idml",
+      "target": "docx",
+      "legs": [
+        "idml-import",
+        "docx-export"
+      ],
+      "classes": [
+        "core-semantic-exchange",
+        "publication-projection"
+      ],
+      "status": "unverified",
+      "reference": "none"
+    },
+    {
+      "id": "idml-to-odt",
+      "source": "idml",
+      "target": "odt",
+      "legs": [
+        "idml-import",
+        "odt-export"
+      ],
+      "classes": [
+        "core-semantic-exchange",
+        "publication-projection"
+      ],
+      "status": "unverified",
+      "reference": "none"
+    },
+    {
+      "id": "idml-to-jats",
+      "source": "idml",
+      "target": "jats",
+      "legs": [
+        "idml-import",
+        "jats-export"
+      ],
+      "classes": [
+        "core-semantic-exchange",
+        "publication-projection"
+      ],
+      "status": "unverified",
+      "reference": "none"
+    },
+    {
+      "id": "idml-to-html",
+      "source": "idml",
+      "target": "html",
+      "legs": [
+        "idml-import",
+        "html-export"
+      ],
+      "classes": [
+        "core-semantic-exchange",
+        "publication-projection"
+      ],
+      "status": "unverified",
+      "reference": "none"
+    },
+    {
+      "id": "idml-to-epub",
+      "source": "idml",
+      "target": "epub",
+      "legs": [
+        "idml-import",
+        "epub-export"
+      ],
+      "classes": [
+        "core-semantic-exchange",
+        "publication-projection"
+      ],
+      "status": "unverified",
+      "reference": "paired-reference-inventory"
+    },
+    {
+      "id": "idml-to-idml",
+      "source": "idml",
+      "target": "idml",
+      "legs": [
+        "idml-import",
+        "idml-export"
+      ],
+      "classes": [
+        "core-semantic-exchange",
+        "preservation-round-trip"
+      ],
+      "status": "unverified",
+      "reference": "none"
+    }
+  ],
+  "referenceRoutes": [
+    {
+      "source": "docx",
+      "target": "odt",
+      "runner": "scripts/run-exchange-integrated-office-floating-figures.py",
+      "test": "tests/exchange_native_integrated_office_floating_figures_test.py",
+      "testMethod": "test_both_routes",
+      "profile": "urn:omi:profile:reference-integrated-office-floating-figure-roundtrip:0.1.0",
+      "scope": "Page-relative native floating image declarations; restricted Office reference model.",
+      "status": "fixture-defined"
+    },
+    {
+      "source": "odt",
+      "target": "docx",
+      "runner": "scripts/run-exchange-integrated-office-floating-figures.py",
+      "test": "tests/exchange_native_integrated_office_floating_figures_test.py",
+      "testMethod": "test_both_routes",
+      "profile": "urn:omi:profile:reference-integrated-office-floating-figure-roundtrip:0.1.0",
+      "scope": "Page-relative native floating image declarations; restricted Office reference model.",
+      "status": "fixture-defined"
+    },
+    {
+      "source": "jats",
+      "target": "html",
+      "runner": "scripts/run-exchange-integrated-web-figure-geometry.py",
+      "test": "tests/exchange_native_integrated_web_figure_geometry_test.py",
+      "testMethod": "test_native_both_routes",
+      "profile": "urn:omi:profile:reference-integrated-web-figure-geometry-roundtrip:0.1.0",
+      "scope": "Bounded native web bundles, profile-specific geometry declarations and raster-header evidence.",
+      "status": "fixture-defined"
+    },
+    {
+      "source": "html",
+      "target": "jats",
+      "runner": "scripts/run-exchange-integrated-web-figure-geometry.py",
+      "test": "tests/exchange_native_integrated_web_figure_geometry_test.py",
+      "testMethod": "test_native_both_routes",
+      "profile": "urn:omi:profile:reference-integrated-web-figure-geometry-roundtrip:0.1.0",
+      "scope": "Bounded native web bundles, profile-specific geometry declarations and raster-header evidence.",
+      "status": "fixture-defined"
+    },
+    {
+      "source": "epub",
+      "target": "idml",
+      "runner": "scripts/run-exchange-integrated-publication-floating-figures.py",
+      "test": "tests/exchange_native_integrated_publication_floating_figures_test.py",
+      "testMethod": "test_roundtrip",
+      "profile": "urn:omi:profile:reference-integrated-publication-floating-figure-roundtrip:0.1.0",
+      "scope": "Flow-relative floating figure declarations, restricted publication reference model.",
+      "status": "fixture-defined"
+    },
+    {
+      "source": "idml",
+      "target": "epub",
+      "runner": "scripts/run-exchange-integrated-publication-floating-figures.py",
+      "test": "tests/exchange_native_integrated_publication_floating_figures_test.py",
+      "testMethod": "test_roundtrip",
+      "profile": "urn:omi:profile:reference-integrated-publication-floating-figure-roundtrip:0.1.0",
+      "scope": "Flow-relative floating figure declarations, restricted publication reference model.",
+      "status": "fixture-defined"
+    }
+  ]
+}

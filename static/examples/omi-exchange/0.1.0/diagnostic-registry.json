@@ -1,0 +1,1407 @@
+{
+  "profile": "urn:omi:profile:diagnostic-registry:0.1.0",
+  "version": "0.1.0",
+  "specVersion": "0.7.0",
+  "status": "draft",
+  "defaultLocale": "en",
+  "contracts": [
+    {
+      "id": "contract-negotiation",
+      "version": "0.1.0",
+      "schemaId": "https://openmanuscript.org/schemas/omi-contract-negotiation-0.1.schema.json"
+    },
+    {
+      "id": "diagnostic-registry",
+      "version": "0.1.0",
+      "schemaId": "https://openmanuscript.org/schemas/omi-diagnostic-registry-0.1.schema.json"
+    },
+    {
+      "id": "mapping-negotiation",
+      "version": "0.1.0",
+      "schemaId": "https://openmanuscript.org/schemas/omi-mapping-negotiation-0.1.schema.json"
+    },
+    {
+      "id": "mapping-profile",
+      "version": "0.1.0",
+      "schemaId": "https://openmanuscript.org/schemas/omi-mapping-profile-0.1.schema.json"
+    },
+    {
+      "id": "transformation-loss-report",
+      "version": "0.1.0",
+      "schemaId": "https://openmanuscript.org/schemas/omi-transformation-loss-report-0.1.schema.json"
+    },
+    {
+      "id": "transformation-request",
+      "version": "0.1.0",
+      "schemaId": "https://openmanuscript.org/schemas/omi-transformation-request-0.1.schema.json"
+    },
+    {
+      "id": "transformation-result",
+      "version": "0.1.0",
+      "schemaId": "https://openmanuscript.org/schemas/omi-transformation-result-0.1.schema.json"
+    }
+  ],
+  "entries": [
+    {
+      "code": "ABSENT_DISPOSITION_HAS_TARGET",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "An absent disposition declares a target.",
+        "hu": "A hiányt jelölő esemény célobjektumot deklarál.",
+        "de": "Eine Abwesenheitsdisposition deklariert ein Ziel."
+      }
+    },
+    {
+      "code": "AMBIGUOUS_SOURCE_CONSTRUCT",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "A source construct is assigned to multiple rules.",
+        "hu": "Egy forrásstruktúrához több szabály tartozik.",
+        "de": "Ein Quellkonstrukt ist mehreren Regeln zugeordnet."
+      }
+    },
+    {
+      "code": "ARTIFACT_BINDINGS_CONSISTENT",
+      "kind": "review",
+      "severity": "info",
+      "messages": {
+        "en": "The supplied artifact bindings are consistent.",
+        "hu": "A megadott állománykapcsolatok konzisztensek.",
+        "de": "Die angegebenen Artefaktbindungen sind konsistent."
+      }
+    },
+    {
+      "code": "CANCELLED",
+      "kind": "termination",
+      "severity": "warning",
+      "messages": {
+        "en": "Transformation cancelled.",
+        "hu": "A konverzió megszakítva.",
+        "de": "Transformation abgebrochen."
+      }
+    },
+    {
+      "code": "CANDIDATE_REQUIRED",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "A candidate output is required.",
+        "hu": "Dokumentumjelölt szükséges.",
+        "de": "Ein Ausgabekandidat ist erforderlich."
+      }
+    },
+    {
+      "code": "CANONICAL_ROUTE_REQUIRED",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "Exactly one endpoint must be canonical OMI.",
+        "hu": "Pontosan az egyik végpontnak kanonikus OMI-nak kell lennie.",
+        "de": "Genau ein Endpunkt muss kanonisches OMI sein."
+      }
+    },
+    {
+      "code": "CANONICAL_VERSION_MISMATCH",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "The canonical format version does not match.",
+        "hu": "A kanonikus formátum verziója eltér.",
+        "de": "Die kanonische Formatversion stimmt nicht überein."
+      }
+    },
+    {
+      "code": "COMPLETION_REQUIRES_VALIDATION",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "Completion requires a reported passing validation.",
+        "hu": "A befejezéshez sikeresnek jelentett validáció szükséges.",
+        "de": "Der Abschluss erfordert eine als bestanden gemeldete Validierung."
+      }
+    },
+    {
+      "code": "COMPLETION_WITH_TERMINATION",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "A completed result contains a termination code.",
+        "hu": "A befejezett eredmény megszakítási kódot tartalmaz.",
+        "de": "Ein abgeschlossenes Ergebnis enthält einen Abbruchcode."
+      }
+    },
+    {
+      "code": "CONFLICTING_LOSS_DISPOSITION",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "A source occurrence has conflicting dispositions.",
+        "hu": "Egy forráselőforduláshoz ellentmondó események tartoznak.",
+        "de": "Ein Quellvorkommen hat widersprüchliche Dispositionen."
+      }
+    },
+    {
+      "code": "CONTRACT_BUNDLE_MISMATCH",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "The requested contract bundle differs from the supported bundle.",
+        "hu": "A kért szerződéscsomag eltér a támogatott csomagtól.",
+        "de": "Das angeforderte Vertragspaket weicht vom unterstützten Paket ab."
+      }
+    },
+    {
+      "code": "CONTRACT_SCHEMA_INVALID",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "A contract does not satisfy its schema.",
+        "hu": "Egy szerződés nem felel meg a sémájának.",
+        "de": "Ein Vertrag entspricht nicht seinem Schema."
+      }
+    },
+    {
+      "code": "CONVERSION_BLOCKED",
+      "kind": "consequence",
+      "severity": "info",
+      "messages": {
+        "en": "Conversion is blocked.",
+        "hu": "A konverzió blokkolva.",
+        "de": "Konvertierung blockiert."
+      }
+    },
+    {
+      "code": "COUNTS_ARE_REPORTED_EVENTS_NOT_VERIFIED_LOST_OBJECTS",
+      "kind": "review",
+      "severity": "warning",
+      "messages": {
+        "en": "Counts describe reported events, not verified lost objects.",
+        "hu": "A darabszámok jelentett eseményeket, nem igazoltan elveszett objektumokat jelölnek.",
+        "de": "Die Zahlen bezeichnen gemeldete Ereignisse, nicht nachgewiesene verlorene Objekte."
+      }
+    },
+    {
+      "code": "COVERAGE_UNKNOWN",
+      "kind": "consequence",
+      "severity": "info",
+      "messages": {
+        "en": "Inspection coverage is unknown.",
+        "hu": "A vizsgálat lefedettsége ismeretlen.",
+        "de": "Prüfabdeckung ist unbekannt."
+      }
+    },
+    {
+      "code": "DECLARATIONS_AND_EVIDENCE_NOT_INDEPENDENTLY_VERIFIED",
+      "kind": "review",
+      "severity": "warning",
+      "messages": {
+        "en": "Declarations and evidence have not been independently verified.",
+        "hu": "A deklarációk és bizonyítékok független ellenőrzése nem történt meg.",
+        "de": "Deklarationen und Nachweise wurden nicht unabhängig geprüft."
+      }
+    },
+    {
+      "code": "DECLARED_BYTE_LIMIT_EXCEEDED",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "The declared byte limit is exceeded.",
+        "hu": "A deklarált bájtkorlát túllépése.",
+        "de": "Das deklarierte Bytelimit wurde überschritten."
+      }
+    },
+    {
+      "code": "DIAGNOSTIC_CODE_UNREGISTERED",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "A diagnostic code is not registered for this use.",
+        "hu": "A diagnosztikai kód nincs regisztrálva erre a felhasználásra.",
+        "de": "Ein Diagnosecode ist für diese Verwendung nicht registriert."
+      }
+    },
+    {
+      "code": "DIAGNOSTIC_CONTRACT_COMPATIBLE",
+      "kind": "review",
+      "severity": "info",
+      "messages": {
+        "en": "The exact candidate contract bundle matches.",
+        "hu": "A jelölt szerződéscsomag pontosan egyezik.",
+        "de": "Das genaue Kandidaten-Vertragspaket stimmt überein."
+      }
+    },
+    {
+      "code": "DIAGNOSTIC_CONTRACT_SCHEMA_INVALID",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "The registry negotiation input is invalid.",
+        "hu": "A regiszteregyeztetési bemenet hibás.",
+        "de": "Die Eingabe zur Registeraushandlung ist ungültig."
+      }
+    },
+    {
+      "code": "DIAGNOSTIC_DISPOSITION_MISMATCH",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "The diagnostic code is incompatible with the event disposition.",
+        "hu": "A diagnosztikai kód nem illik az esemény típusához.",
+        "de": "Der Diagnosecode ist mit der Ereignisdisposition unvereinbar."
+      }
+    },
+    {
+      "code": "DIAGNOSTIC_SEVERITY_MISMATCH",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "The diagnostic severity is not permitted for this code.",
+        "hu": "A kódhoz nem megengedett a megadott súlyosság.",
+        "de": "Die Diagnosestufe ist für diesen Code nicht zulässig."
+      }
+    },
+    {
+      "code": "DUPLICATE_ENDPOINT_VERSION",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "An endpoint version is repeated.",
+        "hu": "Ismétlődő végpontverzió.",
+        "de": "Eine Endpunktversion ist doppelt vorhanden."
+      }
+    },
+    {
+      "code": "DUPLICATE_INVARIANT",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "An invariant outcome is repeated.",
+        "hu": "Ismétlődő invariánseredmény.",
+        "de": "Ein Invariantenergebnis ist doppelt vorhanden."
+      }
+    },
+    {
+      "code": "DUPLICATE_LOSS_EVENT",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "A loss event identifier is repeated.",
+        "hu": "Ismétlődő veszteségesemény-azonosító.",
+        "de": "Eine Verlustereigniskennung ist doppelt vorhanden."
+      }
+    },
+    {
+      "code": "DUPLICATE_RULE_COVERAGE",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "A rule coverage declaration is repeated.",
+        "hu": "Ismétlődő szabálylefedettségi deklaráció.",
+        "de": "Eine Regelabdeckungsdeklaration ist doppelt vorhanden."
+      }
+    },
+    {
+      "code": "DUPLICATE_RULE_ID",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "A mapping rule identifier is repeated.",
+        "hu": "Ismétlődő leképezési szabályazonosító.",
+        "de": "Eine Mapping-Regelkennung ist doppelt vorhanden."
+      }
+    },
+    {
+      "code": "EMPTY_RULE_INVENTORY",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "No mapping rules were declared.",
+        "hu": "Nincs deklarált leképezési szabály.",
+        "de": "Es wurden keine Mapping-Regeln deklariert."
+      }
+    },
+    {
+      "code": "ENGINE_MISMATCH",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "The conversion engine identity or version differs.",
+        "hu": "A konverziós motor azonosítója vagy verziója eltér.",
+        "de": "Kennung oder Version der Konvertierungsengine weicht ab."
+      }
+    },
+    {
+      "code": "ERROR_IN_COMPLETED_RESULT",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "A completed result contains an error event.",
+        "hu": "A befejezett eredmény hibaeseményt tartalmaz.",
+        "de": "Ein abgeschlossenes Ergebnis enthält ein Fehlerereignis."
+      }
+    },
+    {
+      "code": "FAILED",
+      "kind": "termination",
+      "severity": "error",
+      "messages": {
+        "en": "Transformation failed.",
+        "hu": "A konverzió sikertelen.",
+        "de": "Transformation fehlgeschlagen."
+      }
+    },
+    {
+      "code": "FAILED_INVARIANT_LOSS_UNREPORTED",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "A failed invariant has no reported loss.",
+        "hu": "Egy sikertelen invariánshoz nincs jelentett veszteség.",
+        "de": "Für eine fehlgeschlagene Invariante wurde kein Verlust gemeldet."
+      }
+    },
+    {
+      "code": "FAILED_INVARIANT_WITHOUT_LOSS_EVENT",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "A failed invariant has no material-impact event.",
+        "hu": "Egy sikertelen invariánshoz nincs lényeges hatású esemény.",
+        "de": "Für eine fehlgeschlagene Invariante fehlt ein wesentliches Auswirkungsereignis."
+      }
+    },
+    {
+      "code": "FALSE_COMPLETE_LOSS_COVERAGE",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "Complete loss coverage contradicts the declared scopes.",
+        "hu": "A teljes veszteséglefedettség ellentmond a deklarált hatóköröknek.",
+        "de": "Vollständige Verlustabdeckung widerspricht den deklarierten Bereichen."
+      }
+    },
+    {
+      "code": "FEATURE_DEGRADED",
+      "kind": "event",
+      "severity": "warning",
+      "disposition": "degraded",
+      "messages": {
+        "en": "Feature partially degraded.",
+        "hu": "A funkció részlegesen sérült.",
+        "de": "Merkmal teilweise beeinträchtigt."
+      }
+    },
+    {
+      "code": "FEATURE_NORMALIZED",
+      "kind": "event",
+      "severity": "info",
+      "disposition": "normalized",
+      "messages": {
+        "en": "Feature normalized.",
+        "hu": "A funkció normalizálva.",
+        "de": "Merkmal normalisiert."
+      }
+    },
+    {
+      "code": "FEATURE_NOT_RETAINED",
+      "kind": "consequence",
+      "severity": "info",
+      "messages": {
+        "en": "Feature is not retained.",
+        "hu": "A funkció nem marad meg.",
+        "de": "Merkmal bleibt nicht erhalten."
+      }
+    },
+    {
+      "code": "FEATURE_OMITTED",
+      "kind": "event",
+      "severity": "warning",
+      "disposition": "omitted",
+      "messages": {
+        "en": "Feature omitted.",
+        "hu": "A funkció elhagyva.",
+        "de": "Merkmal ausgelassen."
+      }
+    },
+    {
+      "code": "FEATURE_OPAQUE",
+      "kind": "event",
+      "severity": "warning",
+      "disposition": "opaque",
+      "messages": {
+        "en": "Feature retained as opaque data.",
+        "hu": "A funkció értelmezés nélkül megőrizve.",
+        "de": "Merkmal als opake Daten aufbewahrt."
+      }
+    },
+    {
+      "code": "FEATURE_REJECTED",
+      "kind": "event",
+      "severity": "error",
+      "disposition": "rejected",
+      "messages": {
+        "en": "Feature rejected by conversion policy.",
+        "hu": "A funkciót a konverziós szabályzat elutasította.",
+        "de": "Merkmal durch Konvertierungsrichtlinie abgelehnt."
+      }
+    },
+    {
+      "code": "FEATURE_UNVERIFIABLE",
+      "kind": "event",
+      "severity": "warning",
+      "disposition": "unverifiable",
+      "messages": {
+        "en": "Feature cannot be verified.",
+        "hu": "A funkció nem ellenőrizhető.",
+        "de": "Merkmal kann nicht geprüft werden."
+      }
+    },
+    {
+      "code": "INCOMPLETE_EVIDENCE_COVERAGE",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "The evidence coverage is incomplete.",
+        "hu": "A bizonyítékok lefedettsége hiányos.",
+        "de": "Die Nachweisabdeckung ist unvollständig."
+      }
+    },
+    {
+      "code": "INPUT_REQUIRED",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "Review input is required.",
+        "hu": "Ellenőrzési bemenet szükséges.",
+        "de": "Eine Prüfeingabe ist erforderlich."
+      }
+    },
+    {
+      "code": "INVALID_ABSENT_RULE",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "An omitted or rejected rule declares incompatible properties.",
+        "hu": "Az elhagyott vagy elutasított szabály tulajdonságai ellentmondásosak.",
+        "de": "Eine ausgelassene oder abgelehnte Regel enthält widersprüchliche Eigenschaften."
+      }
+    },
+    {
+      "code": "INVALID_INVARIANT_INVENTORY",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "The invariant inventory is inconsistent.",
+        "hu": "Az invariánsok jegyzéke ellentmondásos.",
+        "de": "Das Invarianteninventar ist inkonsistent."
+      }
+    },
+    {
+      "code": "INVALID_LOSS_LOCATOR",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "A loss event location is invalid.",
+        "hu": "A veszteségesemény helyazonosítója hibás.",
+        "de": "Eine Verlustereignisposition ist ungültig."
+      }
+    },
+    {
+      "code": "INVALID_OR_AMBIGUOUS_JSON",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "JSON is malformed or ambiguous.",
+        "hu": "A JSON hibás vagy kétértelmű.",
+        "de": "JSON ist fehlerhaft oder mehrdeutig."
+      }
+    },
+    {
+      "code": "INVALID_OR_AMBIGUOUS_LOSS_JSON",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "The loss report JSON is malformed or ambiguous.",
+        "hu": "A veszteségjelentés JSON-ja hibás vagy kétértelmű.",
+        "de": "Das JSON des Verlustberichts ist fehlerhaft oder mehrdeutig."
+      }
+    },
+    {
+      "code": "INVALID_PRECONDITIONS",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "Preconditions are missing or duplicated.",
+        "hu": "Az előfeltételek hiányoznak vagy ismétlődnek.",
+        "de": "Vorbedingungen fehlen oder sind doppelt."
+      }
+    },
+    {
+      "code": "INVALID_RULE_INVENTORY",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "The rule inventory is inconsistent.",
+        "hu": "A szabály jegyzéke ellentmondásos.",
+        "de": "Das Regelinventar ist inkonsistent."
+      }
+    },
+    {
+      "code": "INVARIANT_EVIDENCE_REQUIRED",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "An invariant outcome requires an evidence reference.",
+        "hu": "Az invariánseredményhez bizonyítékhivatkozás szükséges.",
+        "de": "Ein Invariantenergebnis erfordert einen Nachweisverweis."
+      }
+    },
+    {
+      "code": "INVENTORY_AND_EVIDENCE_NOT_INDEPENDENTLY_VERIFIED",
+      "kind": "review",
+      "severity": "warning",
+      "messages": {
+        "en": "Inventory completeness and evidence are not independently verified.",
+        "hu": "A jegyzék teljessége és a bizonyítékok nincsenek függetlenül ellenőrizve.",
+        "de": "Inventarvollständigkeit und Nachweise wurden nicht unabhängig geprüft."
+      }
+    },
+    {
+      "code": "LANG_NORMALIZED",
+      "kind": "event",
+      "severity": "info",
+      "disposition": "normalized",
+      "messages": {
+        "en": "Language tag normalized.",
+        "hu": "Nyelvi címke normalizálva.",
+        "de": "Sprachkennzeichnung normalisiert."
+      }
+    },
+    {
+      "code": "LANGUAGE_TAG_NORMALIZED",
+      "kind": "consequence",
+      "severity": "info",
+      "messages": {
+        "en": "Language tag representation changed.",
+        "hu": "A nyelvi címke ábrázolása megváltozott.",
+        "de": "Darstellung der Sprachkennzeichnung geändert."
+      }
+    },
+    {
+      "code": "LAYOUT_OMITTED",
+      "kind": "event",
+      "severity": "warning",
+      "disposition": "omitted",
+      "messages": {
+        "en": "Layout information omitted.",
+        "hu": "Tördelési információ elhagyva.",
+        "de": "Layoutinformationen ausgelassen."
+      }
+    },
+    {
+      "code": "LOSS_COVERAGE_MISMATCH",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "Loss report and result coverage differ.",
+        "hu": "A veszteségjelentés és az eredmény lefedettsége eltér.",
+        "de": "Verlustbericht und Ergebnis haben unterschiedliche Abdeckung."
+      }
+    },
+    {
+      "code": "LOSS_EVENT_BINDINGS_CONSISTENT",
+      "kind": "review",
+      "severity": "info",
+      "messages": {
+        "en": "The supplied loss event bindings are consistent.",
+        "hu": "A megadott veszteségesemény-kapcsolatok konzisztensek.",
+        "de": "Die angegebenen Verlustereignisbindungen sind konsistent."
+      }
+    },
+    {
+      "code": "LOSS_EVIDENCE_REFERENCE_REQUIRED",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "A known impact requires an evidence reference.",
+        "hu": "Az ismert hatáshoz bizonyítékhivatkozás szükséges.",
+        "de": "Eine bekannte Auswirkung erfordert einen Nachweisverweis."
+      }
+    },
+    {
+      "code": "LOSS_OR_INCOMPLETE_COVERAGE_REQUIRED",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "A lossy result requires reported loss or incomplete coverage.",
+        "hu": "A veszteséges eredményhez jelentett veszteség vagy hiányos lefedettség szükséges.",
+        "de": "Ein verlustbehaftetes Ergebnis erfordert gemeldeten Verlust oder unvollständige Abdeckung."
+      }
+    },
+    {
+      "code": "LOSS_REPORT_DIGEST_MISMATCH",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "The loss report digest does not match.",
+        "hu": "A veszteségjelentés lenyomata eltér.",
+        "de": "Die Prüfsumme des Verlustberichts stimmt nicht überein."
+      }
+    },
+    {
+      "code": "LOSS_REPORT_REQUIRED",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "The loss report is required.",
+        "hu": "Veszteségjelentés szükséges.",
+        "de": "Ein Verlustbericht ist erforderlich."
+      }
+    },
+    {
+      "code": "LOSS_REPORT_SCHEMA_INVALID",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "The loss report does not satisfy its schema.",
+        "hu": "A veszteségjelentés nem felel meg a sémájának.",
+        "de": "Der Verlustbericht entspricht nicht seinem Schema."
+      }
+    },
+    {
+      "code": "LOSS_REPORT_SUBJECT_MISMATCH",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "The loss report refers to a different request or artifact.",
+        "hu": "A veszteségjelentés eltérő kéréshez vagy állományhoz kapcsolódik.",
+        "de": "Der Verlustbericht bezieht sich auf eine andere Anfrage oder ein anderes Artefakt."
+      }
+    },
+    {
+      "code": "LOSS_RULE_IMPACT_INCOMPLETE",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "The rule's invariant impacts are not fully declared.",
+        "hu": "A szabály invariánsokra gyakorolt hatása hiányosan deklarált.",
+        "de": "Die Invariantenauswirkungen der Regel sind nicht vollständig deklariert."
+      }
+    },
+    {
+      "code": "LOSS_RULE_INVARIANT_MISMATCH",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "The event references an invariant outside its rule.",
+        "hu": "Az esemény a szabályon kívüli invariánsra hivatkozik.",
+        "de": "Das Ereignis verweist auf eine Invariante außerhalb seiner Regel."
+      }
+    },
+    {
+      "code": "LOSS_RULE_MISMATCH",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "The event rule or feature does not match the mapping.",
+        "hu": "Az eseményszabály vagy funkció eltér a leképezéstől.",
+        "de": "Ereignisregel oder Merkmal stimmt nicht mit dem Mapping überein."
+      }
+    },
+    {
+      "code": "LOSS_RULE_REQUIRED",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "This disposition requires a mapping rule.",
+        "hu": "Ehhez az eseménytípushoz leképezési szabály szükséges.",
+        "de": "Diese Disposition erfordert eine Mapping-Regel."
+      }
+    },
+    {
+      "code": "LOSS_SOURCE_LOCATOR_REQUIRED",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "A known impact requires a source location.",
+        "hu": "Az ismert hatáshoz forráshely szükséges.",
+        "de": "Eine bekannte Auswirkung erfordert eine Quellposition."
+      }
+    },
+    {
+      "code": "LOSS_SUMMARY_MISMATCH",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "The reported event counts are inconsistent.",
+        "hu": "A jelentett eseményszámok ellentmondásosak.",
+        "de": "Die gemeldeten Ereigniszahlen sind inkonsistent."
+      }
+    },
+    {
+      "code": "LOSS_TARGET_LOCATOR_REQUIRED",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "This impact requires a target location.",
+        "hu": "Ehhez a hatáshoz célhely szükséges.",
+        "de": "Diese Auswirkung erfordert eine Zielposition."
+      }
+    },
+    {
+      "code": "MANDATORY_INVARIANT_IMPACT",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "A completed result reports an impact on a mandatory invariant.",
+        "hu": "A befejezett eredmény kötelező invariánst érintő hatást jelent.",
+        "de": "Ein abgeschlossenes Ergebnis meldet eine Auswirkung auf eine Pflichtinvariante."
+      }
+    },
+    {
+      "code": "MANDATORY_INVARIANT_UNPROVEN",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "A mandatory invariant lacks a reported passing result and evidence.",
+        "hu": "Egy kötelező invariánshoz hiányzik a sikeresnek jelentett eredmény vagy bizonyíték.",
+        "de": "Für eine Pflichtinvariante fehlt ein als bestanden gemeldetes Ergebnis oder ein Nachweis."
+      }
+    },
+    {
+      "code": "MAPPING_DIGEST_MISMATCH",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "The mapping profile digest differs.",
+        "hu": "A leképezési profil lenyomata eltér.",
+        "de": "Die Prüfsumme des Mapping-Profils weicht ab."
+      }
+    },
+    {
+      "code": "MAPPING_IDENTITY_MISMATCH",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "The mapping identity or revision does not match.",
+        "hu": "A leképezés azonosítója vagy revíziója eltér.",
+        "de": "Die Mapping-Kennung oder Revision stimmt nicht überein."
+      }
+    },
+    {
+      "code": "MAPPING_PROFILE_INVALID",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "The mapping profile is inconsistent.",
+        "hu": "A leképezési profil ellentmondásos.",
+        "de": "Das Mapping-Profil ist inkonsistent."
+      }
+    },
+    {
+      "code": "MATERIAL_IMPACT_SEVERITY",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "A material impact requires warning or error severity.",
+        "hu": "A lényeges hatás figyelmeztetés vagy hiba súlyosságú.",
+        "de": "Eine wesentliche Auswirkung erfordert Warn- oder Fehlerstufe."
+      }
+    },
+    {
+      "code": "MATERIAL_LOSS_REQUIRED",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "A complete lossy report requires a material-impact event.",
+        "hu": "A teljes veszteséges jelentéshez lényeges hatású esemény szükséges.",
+        "de": "Ein vollständiger verlustbehafteter Bericht erfordert ein wesentliches Auswirkungsereignis."
+      }
+    },
+    {
+      "code": "NEGOTIATION_INCOMPATIBLE",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "The requested mapping is incompatible.",
+        "hu": "A kért leképezés nem kompatibilis.",
+        "de": "Das angeforderte Mapping ist inkompatibel."
+      }
+    },
+    {
+      "code": "NEGOTIATION_STRUCTURE_REQUIRED",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "The negotiation input structure is incomplete.",
+        "hu": "A verzióegyeztetési bemenet szerkezete hiányos.",
+        "de": "Die Aushandlungseingabe ist unvollständig."
+      }
+    },
+    {
+      "code": "NO_COMMIT_AUTHORIZATION",
+      "kind": "review",
+      "severity": "warning",
+      "messages": {
+        "en": "This review does not authorize committing the candidate.",
+        "hu": "Ez az ellenőrzés nem engedélyezi a dokumentumjelölt véglegesítését.",
+        "de": "Diese Prüfung erteilt keine Freigabe zur Übernahme des Kandidaten."
+      }
+    },
+    {
+      "code": "NO_ZERO_LOSS_CLAIM",
+      "kind": "review",
+      "severity": "warning",
+      "messages": {
+        "en": "Zero loss has not been established.",
+        "hu": "A veszteségmentesség nincs igazolva.",
+        "de": "Verlustfreiheit wurde nicht nachgewiesen."
+      }
+    },
+    {
+      "code": "NORMALIZATION_DECLARATION_MISMATCH",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "Normalization contradicts the rule or event declaration.",
+        "hu": "A normalizálás ellentmond a szabály vagy esemény deklarációjának.",
+        "de": "Die Normalisierung widerspricht der Regel- oder Ereignisdeklaration."
+      }
+    },
+    {
+      "code": "OPAQUE_POLICY_MISMATCH",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "Opaque retention is not permitted by the mapping policy.",
+        "hu": "A leképezési szabályzat nem engedi az értelmezés nélküli megőrzést.",
+        "de": "Die Mapping-Richtlinie erlaubt keine opake Aufbewahrung."
+      }
+    },
+    {
+      "code": "OPAQUE_RESTORE_REQUIRED",
+      "kind": "consequence",
+      "severity": "info",
+      "messages": {
+        "en": "Restoration requires opaque payload handling.",
+        "hu": "A visszaállításhoz az átlátszatlan adat kezelése szükséges.",
+        "de": "Wiederherstellung erfordert die Verarbeitung opaker Daten."
+      }
+    },
+    {
+      "code": "OPTIONS_DIGEST_MISMATCH",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "The options digest differs.",
+        "hu": "A beállítások lenyomata eltér.",
+        "de": "Die Prüfsumme der Optionen weicht ab."
+      }
+    },
+    {
+      "code": "OUTPUT_BINDING_MISMATCH",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "The candidate byte binding does not match.",
+        "hu": "A dokumentumjelölt bájtszintű kapcsolata eltér.",
+        "de": "Die Bytebindung des Ausgabekandidaten stimmt nicht überein."
+      }
+    },
+    {
+      "code": "PAGINATION_NOT_RETAINED",
+      "kind": "consequence",
+      "severity": "info",
+      "messages": {
+        "en": "Pagination is not retained.",
+        "hu": "Az oldaltördelés nem marad meg.",
+        "de": "Seiteneinteilung bleibt nicht erhalten."
+      }
+    },
+    {
+      "code": "PASS_CONTRADICTS_REPORTED_IMPACT",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "A passing invariant contradicts a reported impact.",
+        "hu": "A sikeres invariáns ellentmond a jelentett hatásnak.",
+        "de": "Eine bestandene Invariante widerspricht einer gemeldeten Auswirkung."
+      }
+    },
+    {
+      "code": "POLICY_EXCLUSION_UNSUPPORTED",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "The policy exclusion lacks required declarations.",
+        "hu": "A szabályzati kizáráshoz hiányoznak a szükséges deklarációk.",
+        "de": "Dem richtlinienbedingten Ausschluss fehlen erforderliche Deklarationen."
+      }
+    },
+    {
+      "code": "POLICY_UNRESOLVED",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "Required execution policy declarations are unresolved.",
+        "hu": "A szükséges végrehajtási szabályzat nincs tisztázva.",
+        "de": "Erforderliche Ausführungsrichtlinien sind ungeklärt."
+      }
+    },
+    {
+      "code": "PRECONDITION_UNSATISFIED",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "A required precondition is not declared satisfied.",
+        "hu": "Egy kötelező előfeltétel teljesülése nincs deklarálva.",
+        "de": "Eine erforderliche Vorbedingung ist nicht als erfüllt deklariert."
+      }
+    },
+    {
+      "code": "PRESERVATION_CONFLICT",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "A preservation rule declares incompatible identity or ordering changes.",
+        "hu": "A megőrzési szabály ellentmondásos azonosító- vagy sorrendváltozást deklarál.",
+        "de": "Eine Erhaltungsregel deklariert widersprüchliche Identitäts- oder Reihenfolgeänderungen."
+      }
+    },
+    {
+      "code": "PRIVATE_DATA_EXCLUDED",
+      "kind": "consequence",
+      "severity": "info",
+      "messages": {
+        "en": "Private data is excluded.",
+        "hu": "A privát adat kizárva.",
+        "de": "Private Daten ausgeschlossen."
+      }
+    },
+    {
+      "code": "PRIVATE_DATA_EXCLUDED_EVENT",
+      "kind": "event",
+      "severity": "info",
+      "disposition": "policy-excluded",
+      "messages": {
+        "en": "Private data excluded by policy.",
+        "hu": "Privát adat szabályzat szerint kizárva.",
+        "de": "Private Daten gemäß Richtlinie ausgeschlossen."
+      }
+    },
+    {
+      "code": "PRIVATE_LAYOUT_EXCLUDED",
+      "kind": "event",
+      "severity": "warning",
+      "disposition": "policy-excluded",
+      "messages": {
+        "en": "Private layout information excluded by policy.",
+        "hu": "Privát tördelési információ szabályzat szerint kizárva.",
+        "de": "Private Layoutinformationen gemäß Richtlinie ausgeschlossen."
+      }
+    },
+    {
+      "code": "PROFILE_STRUCTURE_REQUIRED",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "The mapping profile structure is invalid or incomplete.",
+        "hu": "A leképezési profil szerkezete hibás vagy hiányos.",
+        "de": "Die Mapping-Profilstruktur ist ungültig oder unvollständig."
+      }
+    },
+    {
+      "code": "RECOVERY_DECLARATION_INVALID",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "The original-retention declaration is inconsistent.",
+        "hu": "Az eredeti állomány megőrzési deklarációja ellentmondásos.",
+        "de": "Die Deklaration zur Aufbewahrung des Originals ist inkonsistent."
+      }
+    },
+    {
+      "code": "REGISTRY_DIGEST_MISMATCH",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "The supplied registry digest does not match.",
+        "hu": "A megadott regiszterlenyomat eltér.",
+        "de": "Die angegebene Registerprüfsumme stimmt nicht überein."
+      }
+    },
+    {
+      "code": "REGISTRY_INVALID",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "The diagnostic registry is invalid.",
+        "hu": "A diagnosztikai regiszter hibás.",
+        "de": "Das Diagnoseregister ist ungültig."
+      }
+    },
+    {
+      "code": "REGISTRY_VERSION_MISMATCH",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "The diagnostic registry revision does not match.",
+        "hu": "A diagnosztikai regiszter revíziója eltér.",
+        "de": "Die Revision des Diagnoseregisters stimmt nicht überein."
+      }
+    },
+    {
+      "code": "REJECT_POLICY_MISMATCH",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "Omission conflicts with the rejection policy.",
+        "hu": "Az elhagyás ellentétes az elutasítási szabályzattal.",
+        "de": "Die Auslassung widerspricht der Ablehnungsrichtlinie."
+      }
+    },
+    {
+      "code": "REJECTION_SEVERITY",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "A rejected event requires error severity.",
+        "hu": "Az elutasított esemény hiba súlyosságú.",
+        "de": "Ein abgelehntes Ereignis erfordert Fehlerstufe."
+      }
+    },
+    {
+      "code": "REQUEST_BINDING_MISMATCH",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "The result does not bind to the exact request.",
+        "hu": "Az eredmény nem a pontos kéréshez kapcsolódik.",
+        "de": "Das Ergebnis ist nicht an die exakte Anfrage gebunden."
+      }
+    },
+    {
+      "code": "REQUIRED_INVARIANT_LOSS",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "A rule declares loss of a required invariant.",
+        "hu": "Egy szabály kötelező invariáns elvesztését deklarálja.",
+        "de": "Eine Regel deklariert den Verlust einer erforderlichen Invariante."
+      }
+    },
+    {
+      "code": "REQUIRED_INVARIANT_UNAVAILABLE",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "A requested mandatory invariant is unavailable.",
+        "hu": "Egy kért kötelező invariáns nem érhető el.",
+        "de": "Eine angeforderte Pflichtinvariante ist nicht verfügbar."
+      }
+    },
+    {
+      "code": "REQUIRED_INVARIANT_UNMAPPED",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "A mandatory invariant has no preservation or normalization rule.",
+        "hu": "Egy kötelező invariánshoz nincs megőrzési vagy normalizálási szabály.",
+        "de": "Für eine Pflichtinvariante fehlt eine Erhaltungs- oder Normalisierungsregel."
+      }
+    },
+    {
+      "code": "RESOURCE_OR_INPUT_LIMIT",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "An input or resource limit was exceeded.",
+        "hu": "Bemeneti vagy erőforrás-korlát túllépése.",
+        "de": "Ein Eingabe- oder Ressourcenlimit wurde überschritten."
+      }
+    },
+    {
+      "code": "ROUTE_MISMATCH",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "The requested transformation route does not match.",
+        "hu": "A kért konverziós útvonal eltér.",
+        "de": "Die angeforderte Transformationsroute stimmt nicht überein."
+      }
+    },
+    {
+      "code": "RULE_COVERAGE_MISSING",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "Mapping rule coverage declarations are missing.",
+        "hu": "Leképezési szabálylefedettségi deklarációk hiányoznak.",
+        "de": "Deklarationen zur Mapping-Regelabdeckung fehlen."
+      }
+    },
+    {
+      "code": "SEMANTIC_CONTENT_CHANGED",
+      "kind": "consequence",
+      "severity": "info",
+      "messages": {
+        "en": "Semantic content changed.",
+        "hu": "A szemantikai tartalom megváltozott.",
+        "de": "Semantischer Inhalt geändert."
+      }
+    },
+    {
+      "code": "SOURCE_BINDING_MISMATCH",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "The source byte binding does not match.",
+        "hu": "A forrás bájtszintű kapcsolata eltér.",
+        "de": "Die Bytebindung der Quelle stimmt nicht überein."
+      }
+    },
+    {
+      "code": "SOURCE_VERSION_UNKNOWN",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "The source version is unknown.",
+        "hu": "A forrásverzió ismeretlen.",
+        "de": "Die Quellversion ist unbekannt."
+      }
+    },
+    {
+      "code": "SOURCE_VERSION_UNSUPPORTED",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "The source version is unsupported.",
+        "hu": "A forrásverzió nem támogatott.",
+        "de": "Die Quellversion wird nicht unterstützt."
+      }
+    },
+    {
+      "code": "SPEC_REVISION_MISMATCH",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "The specification revision does not match.",
+        "hu": "A specifikáció revíziója eltér.",
+        "de": "Die Spezifikationsrevision stimmt nicht überein."
+      }
+    },
+    {
+      "code": "STRUCTURED_LOSS_REPORT_NOT_BOUND",
+      "kind": "review",
+      "severity": "warning",
+      "messages": {
+        "en": "No structured loss report is bound to the result.",
+        "hu": "Az eredményhez nincs strukturált veszteségjelentés kötve.",
+        "de": "An das Ergebnis ist kein strukturierter Verlustbericht gebunden."
+      }
+    },
+    {
+      "code": "TARGET_CONSTRUCT_REQUIRED",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "A target construct is required.",
+        "hu": "Célstruktúra megadása szükséges.",
+        "de": "Ein Zielkonstrukt ist erforderlich."
+      }
+    },
+    {
+      "code": "TARGET_ROUTE_MISMATCH",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "The candidate target route differs.",
+        "hu": "A dokumentumjelölt célútvonala eltér.",
+        "de": "Die Zielroute des Kandidaten weicht ab."
+      }
+    },
+    {
+      "code": "TARGET_VERSION_UNSUPPORTED",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "The target version is unsupported.",
+        "hu": "A célverzió nem támogatott.",
+        "de": "Die Zielversion wird nicht unterstützt."
+      }
+    },
+    {
+      "code": "TERMINATED_CANDIDATE_FORBIDDEN",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "A terminated operation must not expose a candidate.",
+        "hu": "Megszakított művelet nem adhat ki dokumentumjelöltet.",
+        "de": "Ein abgebrochener Vorgang darf keinen Kandidaten ausgeben."
+      }
+    },
+    {
+      "code": "TERMINATED_COVERAGE_INVALID",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "A terminated operation requires incomplete coverage.",
+        "hu": "Megszakított műveletnél hiányos lefedettséget kell jelölni.",
+        "de": "Ein abgebrochener Vorgang erfordert unvollständige Abdeckung."
+      }
+    },
+    {
+      "code": "TERMINATED_VALIDATION_SCOPE",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "Validation declarations are incompatible with termination.",
+        "hu": "A validációs deklarációk ellentétesek a megszakított állapottal.",
+        "de": "Die Validierungsdeklarationen sind mit dem Abbruch unvereinbar."
+      }
+    },
+    {
+      "code": "TERMINATION_CODE_REQUIRED",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "A termination code is required.",
+        "hu": "Megszakítási kód szükséges.",
+        "de": "Ein Abbruchcode ist erforderlich."
+      }
+    },
+    {
+      "code": "TRANSFORMATION_REQUIRED",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "A named transformation is required.",
+        "hu": "Megnevezett átalakítás szükséges.",
+        "de": "Eine benannte Transformation ist erforderlich."
+      }
+    },
+    {
+      "code": "UNCERTAINTY_DECLARATION_INVALID",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "An uncertainty event has incompatible declarations.",
+        "hu": "A bizonytalansági esemény deklarációi ellentmondásosak.",
+        "de": "Ein Unsicherheitsereignis enthält unvereinbare Deklarationen."
+      }
+    },
+    {
+      "code": "UNCERTAINTY_WITH_COMPLETE_COVERAGE",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "An uncertainty event contradicts complete coverage.",
+        "hu": "A bizonytalansági esemény ellentmond a teljes lefedettségnek.",
+        "de": "Ein Unsicherheitsereignis widerspricht vollständiger Abdeckung."
+      }
+    },
+    {
+      "code": "UNDECLARED_INVARIANT",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "An invariant outcome was not declared by the profile.",
+        "hu": "Az invariánseredmény nem szerepel a profilban.",
+        "de": "Ein Invariantenergebnis wurde nicht vom Profil deklariert."
+      }
+    },
+    {
+      "code": "UNDECLARED_LOSS_INVARIANT",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "The loss event references an undeclared invariant.",
+        "hu": "A veszteségesemény nem deklarált invariánsra hivatkozik.",
+        "de": "Das Verlustereignis verweist auf eine nicht deklarierte Invariante."
+      }
+    },
+    {
+      "code": "UNDECLARED_NORMALIZATION",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "A preservation rule contains an undeclared normalization.",
+        "hu": "A megőrzési szabály nem deklarált normalizálást tartalmaz.",
+        "de": "Eine Erhaltungsregel enthält eine nicht deklarierte Normalisierung."
+      }
+    },
+    {
+      "code": "UNDECLARED_RULE_COVERAGE",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "Coverage is declared for an unknown rule.",
+        "hu": "Ismeretlen szabályhoz tartozik lefedettségi deklaráció.",
+        "de": "Abdeckung wurde für eine unbekannte Regel deklariert."
+      }
+    },
+    {
+      "code": "UNEXPECTED_LOSS_REPORT",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "An unexpected loss report is attached.",
+        "hu": "Nem várt veszteségjelentés van csatolva.",
+        "de": "Ein unerwarteter Verlustbericht wurde beigefügt."
+      }
+    },
+    {
+      "code": "UNEXPECTED_POLICY_DECISION",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "A policy decision reference is not expected here.",
+        "hu": "Itt nem várható szabályzati döntéshivatkozás.",
+        "de": "Ein Richtlinienentscheidungsverweis wird hier nicht erwartet."
+      }
+    },
+    {
+      "code": "UNKNOWN_CONSTRUCT",
+      "kind": "event",
+      "severity": "warning",
+      "disposition": "unknown",
+      "messages": {
+        "en": "Unknown source construct.",
+        "hu": "Ismeretlen forrásstruktúra.",
+        "de": "Unbekanntes Quellkonstrukt."
+      }
+    },
+    {
+      "code": "UNKNOWN_INVARIANT",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "A rule references an unknown invariant.",
+        "hu": "Egy szabály ismeretlen invariánsra hivatkozik.",
+        "de": "Eine Regel verweist auf eine unbekannte Invariante."
+      }
+    },
+    {
+      "code": "UNQUALIFIED_COMPLETION",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "The completion claim lacks required qualifications.",
+        "hu": "A sikeres befejezés állításának feltételei hiányoznak.",
+        "de": "Die Abschlussbehauptung erfüllt ihre Voraussetzungen nicht."
+      }
+    },
+    {
+      "code": "VALIDATION_SUBJECT_MISMATCH",
+      "kind": "review",
+      "severity": "error",
+      "messages": {
+        "en": "Validation refers to a different candidate.",
+        "hu": "A validáció másik dokumentumjelöltre vonatkozik.",
+        "de": "Die Validierung bezieht sich auf einen anderen Kandidaten."
+      }
+    }
+  ]
+}
