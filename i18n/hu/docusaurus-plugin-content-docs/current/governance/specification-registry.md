@@ -7,7 +7,7 @@ description: Az Open Manuscript Initiative specifikációinak azonosítóit, cí
 
 # Az Open Manuscript Initiative specifikációs regisztere
 
-**A fordítás alapja:** [az angol nyelvű kanonikus regiszter 0.9.0-s változata](https://openmanuscript.org/docs/governance/specification-registry/), 2026. december 1. Fordítási revízió: hu-1. A fordítás e forrásverzióhoz igazodik; eltérés esetén az angol normatív szöveg az irányadó.
+**A fordítás alapja:** [az angol nyelvű kanonikus regiszter 0.10.0-s változata](https://openmanuscript.org/docs/governance/specification-registry/), 2026. december 1. Fordítási revízió: hu-1. A fordítás e forrásverzióhoz igazodik; eltérés esetén az angol normatív szöveg az irányadó.
 
 ## A dokumentum metaadatai
 
@@ -15,11 +15,11 @@ description: Az Open Manuscript Initiative specifikációinak azonosítóit, cí
 |---|---|
 | Dokumentumtípus | Irányítási regiszter |
 | Állapot | Draft (tervezet) |
-| Verzió | 0.9.0 |
+| Verzió | 0.10.0 |
 | Normatív nyelv | Angol |
 | A regiszter névtere | `OMI-SPEC` |
 | Hatókör | Normatív OMI-specifikációk és fenntartott specifikációazonosítók |
-| Utolsó frissítés | 2026. december 1. (SPEC-340 Draft 0.7.0) |
+| Utolsó frissítés | 2026. december 1. (SPEC-340 Draft 0.8.0) |
 
 ## 1. Cél
 
@@ -161,7 +161,7 @@ A fejlesztés a stabil állapot elérése előtt befejeződött. Az azonosító 
 | `OMI-SPEC-310` | Platform API | Aktív | Draft | 0.2.0 | `docs/specifications/api.md` |
 | `OMI-SPEC-320` | Fájlformátum | Aktív | Draft | 0.3.0 | `docs/specifications/file-format.md` |
 | `OMI-SPEC-330` | Konténerarchitektúra | Aktív | Draft | 0.2.0 | `docs/specifications/container-architecture.md` |
-| `OMI-SPEC-340` | Import- és exportmodell | Aktív | Draft | 0.7.0 | `docs/specifications/import-export-model.md` |
+| `OMI-SPEC-340` | Import- és exportmodell | Aktív | Draft | 0.8.0 | `docs/specifications/import-export-model.md` |
 | `OMI-SPEC-350` | Képesség- és megfelelőségi modell | Aktív | Draft | 0.1.0 | `docs/specifications/capability-conformance-model.md` |
 | `OMI-SPEC-360` | Kutatási projektmodell | Aktív | Draft | 0.1.0 | `docs/specifications/research-project-model.md` |
 
@@ -574,6 +574,7 @@ Az elfogadás önmagában egyetlen specifikáció életciklusállapotát sem mó
 
 | Verzió | Dátum | Összefoglaló |
 |---|---|---|
+| 0.10.0 | 2026-12-01 | Az OMI-SPEC-340 Draft 0.8.0 rögzítése a kanonikus adatcsere-architektúra kísérleti szerződéseinek beépítése után (#331–#343). A meglévő szerződésrevíziók és a Draft állapot változatlanok. |
 | 0.9.0 | 2026-12-01 | Az OMI-SPEC-340 Draft 0.7.0 rögzítése az integrált dokumentum- és vizuális adatcsere-referenciaprofilok beépítése után (#297–#329). Nincs életciklus-előrelépés vagy séma- és profilazonosító-változás. |
 | 0.8.0 | 2026-12-01 | Az OMI-SPEC-340 Draft 0.6.0 rögzítése a beépített bibliográfiai és hivatkozási referenciabizonyítékok alapján (#273–#295). Nincs életciklus-előrelépés vagy séma- és profilazonosító-változás. |
 | 0.7.0 | 2026-11-30 | Az OMI-SPEC-340 Draft 0.5.0 rögzítése a beépített referencia-konverziós bizonyítékok alapján (#233–#271). Nincs életciklus-előrelépés vagy séma- és profilazonosító-változás. |
