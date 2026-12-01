@@ -445,3 +445,122 @@ test('transformation strict input rejects duplicate escaped JSON keys and malfor
   const duplicate=Buffer.from(input.requestBytes.toString().replace('"requestId":"job-1"','"requestId":"job-1","request\\u0049d":"job-1"'));
   assert.deepEqual(reviewTransformation({...input,requestBytes:duplicate}).diagnostics,[{code:'INVALID_OR_AMBIGUOUS_JSON'}]);
 });
+
+
+import {reviewStructuredTransformation} from '../scripts/review-structured-transformation-loss.mjs';
+function structuredLossFixture(){
+  const f=transformationFixture();
+  f.r.status='completed-with-loss';
+  f.r.invariants.find(i=>i.id==='pagination').outcome='fail';
+  f.r.loss.state='reported';
+  f.loss={profile:'urn:omi:profile:transformation-loss-report:0.1.0',
+    requestId:f.q.requestId,requestDigest:f.r.requestDigest,mappingDigest:f.q.mappingDigest,
+    sourceDigest:f.q.sourceArtifact.digest,targetDigest:f.r.candidate.digest,coverage:'complete',
+    unknownConstructCoverage:'complete',ruleCoverage:f.p.rules.map(r=>({ruleId:r.id,coverage:'complete'})),
+    events:[{id:'event-1',ruleId:'unsupported-layout',feature:'pagination',code:'LAYOUT_OMITTED',
+      severity:'warning',disposition:'omitted',sourceLocator:{kind:'object',id:'section-1'},
+      targetLocators:[],affectedInvariants:['pagination'],consequenceCode:'PAGINATION_NOT_RETAINED',
+      reversibility:'irreversible',evidenceDigest:transformationDigest(Buffer.from('reported source observation')),
+      policyDecisionDigest:null}],
+    summary:{materialEvents:1,uncertaintyEvents:0,policyExclusions:0,normalizedEvents:0,totalMaterialEvents:1}};
+  return f;
+}
+function structuredLossInput(f,bindSubject=true){
+  if(bindSubject)f.loss.requestDigest=transformationDigest(transformationJSON(f.q));
+  f.lossReportBytes=transformationJSON(f.loss);
+  f.r.loss.reportDigest=transformationDigest(f.lossReportBytes);
+  return transformationInput(f);
+}
+function structuredLossCheck(change,code){
+  const f=structuredLossFixture();change(f);
+  const input=structuredLossInput(f),before=JSON.stringify(input),actual=reviewStructuredTransformation(input);
+  assert.equal(actual.outcome,'invalid');assert.ok(actual.diagnostics.some(d=>d.code===code),JSON.stringify(actual));
+  assert.equal(JSON.stringify(input),before);assert.deepEqual(reviewStructuredTransformation(input),actual);
+}
+test('structured transformation loss binds reported events without verifying inventory truth',()=>{
+  const f=structuredLossFixture(),input=structuredLossInput(f);
+  const actual=reviewStructuredTransformation(input);
+  assert.equal(actual.outcome,'consistent-within-scope');assert.equal(actual.coverage,'incomplete');
+  assert.equal(actual.evidenceStatus,'unverified');assert.deepEqual(actual.reportedSummary,f.loss.summary);
+  assert.deepEqual(reviewStructuredTransformation(input),actual);
+  assert.equal(reviewStructuredTransformation(transformationInput(transformationFixture())).outcome,'indeterminate');
+});
+test('structured loss rejects report subject substitution and malformed content',()=>{
+  structuredLossCheck(f=>f.loss.sourceDigest=f.loss.targetDigest,'LOSS_REPORT_SUBJECT_MISMATCH');
+  structuredLossCheck(f=>f.loss.targetDigest=null,'LOSS_REPORT_SUBJECT_MISMATCH');
+  structuredLossCheck(f=>f.loss.mappingDigest=transformationDigest(Buffer.from('other')),'LOSS_REPORT_SUBJECT_MISMATCH');
+  structuredLossCheck(f=>f.loss.requestId='other-job','LOSS_REPORT_SUBJECT_MISMATCH');
+  structuredLossCheck(f=>f.loss.events[0].secret='PRIVATE','LOSS_REPORT_SCHEMA_INVALID');
+  const f=structuredLossFixture(),input=structuredLossInput(f);
+  f.lossReportBytes=Buffer.from(input.lossReportBytes.toString().replace('"requestId":"job-1"','"requestId":"job-1","request\\u0049d":"job-1"'));
+  f.r.loss.reportDigest=transformationDigest(f.lossReportBytes);
+  assert.deepEqual(reviewStructuredTransformation(transformationInput(f)).diagnostics,[{code:'INVALID_OR_AMBIGUOUS_LOSS_JSON'}]);
+});
+test('structured loss distinguishes incomplete coverage from exact reported totals',()=>{
+  structuredLossCheck(f=>f.loss.summary.materialEvents=2,'LOSS_SUMMARY_MISMATCH');
+  structuredLossCheck(f=>f.loss.ruleCoverage.pop(),'RULE_COVERAGE_MISSING');
+  structuredLossCheck(f=>f.loss.ruleCoverage[0].coverage='incomplete','FALSE_COMPLETE_LOSS_COVERAGE');
+  structuredLossCheck(f=>f.loss.unknownConstructCoverage='incomplete','FALSE_COMPLETE_LOSS_COVERAGE');
+  structuredLossCheck(f=>f.loss.coverage='incomplete','LOSS_COVERAGE_MISMATCH');
+  const f=structuredLossFixture();f.r.coverage=f.loss.coverage='incomplete';
+  f.loss.ruleCoverage.at(-1).coverage='incomplete';
+  f.loss.summary.totalMaterialEvents=null;
+  assert.equal(reviewStructuredTransformation(structuredLossInput(f)).outcome,'consistent-within-scope');
+  f.loss.summary.totalMaterialEvents=1;
+  assert.ok(reviewStructuredTransformation(structuredLossInput(f)).diagnostics.some(d=>d.code==='LOSS_SUMMARY_MISMATCH'));
+});
+test('structured loss rejects conflicting occurrence dispositions and invalid mapping scopes',()=>{
+  structuredLossCheck(f=>f.loss.events.push({...f.loss.events[0],sourceLocator:{kind:'object',id:'other'}}),'DUPLICATE_LOSS_EVENT');
+  structuredLossCheck(f=>f.loss.events.push({...f.loss.events[0],id:'event-2'}),'CONFLICTING_LOSS_DISPOSITION');
+  structuredLossCheck(f=>f.loss.ruleCoverage.push({...f.loss.ruleCoverage[0],coverage:'incomplete'}),'DUPLICATE_RULE_COVERAGE');
+  structuredLossCheck(f=>f.loss.events[0].feature='notes','LOSS_RULE_MISMATCH');
+  structuredLossCheck(f=>f.loss.events[0].affectedInvariants=[],'LOSS_RULE_IMPACT_INCOMPLETE');
+  structuredLossCheck(f=>f.loss.events[0].affectedInvariants=['text'],'LOSS_RULE_INVARIANT_MISMATCH');
+});
+test('structured loss cannot contradict mandatory invariant pass or omit failed invariant explanation',()=>{
+  structuredLossCheck(f=>Object.assign(f.loss.events[0],{ruleId:'body-text',feature:'text',affectedInvariants:['text']}),'MANDATORY_INVARIANT_IMPACT');
+  structuredLossCheck(f=>f.r.invariants.find(i=>i.id==='pagination').outcome='pass','PASS_CONTRADICTS_REPORTED_IMPACT');
+  structuredLossCheck(f=>f.loss.events=[],'FAILED_INVARIANT_WITHOUT_LOSS_EVENT');
+  structuredLossCheck(f=>f.loss.events[0].severity='error','ERROR_IN_COMPLETED_RESULT');
+  structuredLossCheck(f=>f.loss.events[0].severity='info','MATERIAL_IMPACT_SEVERITY');
+});
+test('structured loss enforces locator, evidence and policy distinctions',()=>{
+  structuredLossCheck(f=>f.loss.events[0].evidenceDigest=null,'LOSS_EVIDENCE_REFERENCE_REQUIRED');
+  structuredLossCheck(f=>f.loss.events[0].targetLocators=[{kind:'object',id:'target'}],'ABSENT_DISPOSITION_HAS_TARGET');
+  structuredLossCheck(f=>f.loss.events[0].sourceLocator={kind:'object',id:null},'INVALID_LOSS_LOCATOR');
+  structuredLossCheck(f=>f.loss.events[0].policyDecisionDigest=f.loss.sourceDigest,'UNEXPECTED_POLICY_DECISION');
+  structuredLossCheck(f=>Object.assign(f.loss.events[0],{disposition:'policy-excluded',policyDecisionDigest:null}),'POLICY_EXCLUSION_UNSUPPORTED');
+  structuredLossCheck(f=>Object.assign(f.loss.events[0],{disposition:'opaque',targetLocators:[{kind:'asset',id:'opaque-1'}]}),'OPAQUE_POLICY_MISMATCH');
+});
+test('structured loss counts normalization and authorized policy exclusion separately',()=>{
+  const f=structuredLossFixture();
+  f.loss.events.push({...f.loss.events[0],id:'event-2',ruleId:'language',feature:'language',code:'LANG_NORMALIZED',
+    severity:'info',disposition:'normalized',sourceLocator:{kind:'object',id:'lang-1'},targetLocators:[{kind:'object',id:'lang-2'}],
+    affectedInvariants:['language'],consequenceCode:'LANGUAGE_TAG_NORMALIZED',reversibility:'unknown'});
+  // Policy exclusion of an occurrence of the optional pagination rule is
+  // separate from accidental omission; both affect the same optional invariant.
+  f.loss.events.push({...f.loss.events[0],id:'event-3',sourceLocator:{kind:'object',id:'section-2'},
+    disposition:'policy-excluded',code:'PRIVATE_LAYOUT_EXCLUDED',policyDecisionDigest:f.loss.sourceDigest,
+    consequenceCode:'PRIVATE_DATA_EXCLUDED',reversibility:'not-applicable'});
+  f.loss.summary.normalizedEvents=1;f.loss.summary.policyExclusions=1;
+  assert.equal(reviewStructuredTransformation(structuredLossInput(f)).outcome,'consistent-within-scope');
+  f.q.privateData='included';
+  assert.ok(reviewStructuredTransformation(structuredLossInput(f)).diagnostics.some(d=>d.code==='POLICY_EXCLUSION_UNSUPPORTED'));
+});
+test('unknown content prevents complete coverage and complete no-loss assertion',()=>{
+  const f=structuredLossFixture();
+  f.loss.events.push({...f.loss.events[0],id:'event-2',ruleId:null,feature:'vendor-extension',
+    disposition:'unknown',sourceLocator:{kind:'unknown',id:null},affectedInvariants:[],
+    reversibility:'unknown',evidenceDigest:null,code:'UNKNOWN_CONSTRUCT',consequenceCode:'COVERAGE_UNKNOWN'});
+  f.loss.summary.uncertaintyEvents=1;
+  assert.ok(reviewStructuredTransformation(structuredLossInput(f)).diagnostics.some(d=>d.code==='UNCERTAINTY_WITH_COMPLETE_COVERAGE'));
+  f.loss.coverage=f.r.coverage=f.loss.unknownConstructCoverage='incomplete';f.loss.summary.totalMaterialEvents=null;
+  assert.equal(reviewStructuredTransformation(structuredLossInput(f)).outcome,'consistent-within-scope');
+});
+test('structured loss reviewer preserves privacy and refuses empty material report for complete lossy result',()=>{
+  structuredLossCheck(f=>{f.loss.events=[];f.loss.summary.materialEvents=0;f.loss.summary.totalMaterialEvents=0;
+    f.r.invariants.find(i=>i.id==='pagination').outcome='pass';},'MATERIAL_LOSS_REQUIRED');
+  const f=structuredLossFixture();f.loss.events[0].sourceLocator.id='PRIVATE';
+  f.loss.events[0].severity='info';
+  assert.ok(!JSON.stringify(reviewStructuredTransformation(structuredLossInput(f))).includes('PRIVATE'));
+});
