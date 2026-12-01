@@ -1376,3 +1376,20 @@ test('Studio adapter refuses substituted export state and ambiguous session JSON
   const p=studioAlterSession(input,s=>s.mode='overwrite');
   studioInvalid(p,'CONTRACT_SCHEMA_INVALID');
 });
+
+
+test('Studio adapter termination retains original and cannot record candidate approval',()=>{
+  const input=studioSessionFixture();
+  const decisionBytes=transformationJSON(studioDecision(input));
+  const r=JSON.parse(input.resultBytes);
+  for(const status of ['failed','cancelled']){
+    Object.assign(r,{status,coverage:'incomplete',candidate:null,
+      validation:{outcome:'not-run',subjectDigest:null,evidenceDigest:null},invariants:[],
+      loss:{state:'unknown',reportDigest:null},terminationCode:status.toUpperCase()});
+    const terminated={...input,resultBytes:transformationJSON(r),outputBytes:undefined};
+    const reviewed=reviewStudioAdapterSession(terminated);
+    assert.equal(reviewed.outcome,'terminated',JSON.stringify(reviewed));
+    assert.equal(reviewed.commitAuthorized,false);
+    studioInvalid({...terminated,decisionBytes},'TERMINATED_CANDIDATE_FORBIDDEN');
+  }
+});
