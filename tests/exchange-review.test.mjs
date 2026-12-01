@@ -332,3 +332,116 @@ test('mapping negotiation input schema accepts bounded declarations, not arbitra
     const invalid=mappingRequest();change(invalid);assert.equal(mappingNegotiationStructural(invalid),false);
   }
 });
+
+
+import {reviewTransformation} from '../scripts/review-transformation-contract.mjs';
+
+const transformationJSON=value=>Buffer.from(JSON.stringify(value),'utf8');
+const transformationDigest=value=>'sha256:'+createHash('sha256').update(value).digest('hex');
+function transformationFixture(){
+  const p=mappingSample(),profileBytes=transformationJSON(p);
+  const sourceBytes=Buffer.from('synthetic input'),optionsBytes=Buffer.from('{}'),outputBytes=Buffer.from('synthetic candidate');
+  const q={profile:'urn:omi:profile:transformation-request:0.1.0',requestId:'job-1',negotiation:mappingRequest(p),
+    mappingDigest:transformationDigest(profileBytes),sourceArtifact:{digest:transformationDigest(sourceBytes),bytes:sourceBytes.length},
+    optionsDigest:transformationDigest(optionsBytes),engine:{id:'reference-engine',version:'0.1.0'},
+    limits:{maxBytes:100000,maxDepth:32,maxTimeMs:1000},privateData:'excluded',purpose:'semantic-interchange',commitMode:'review-only'};
+  const r={profile:'urn:omi:profile:transformation-result:0.1.0',requestId:q.requestId,requestDigest:transformationDigest(transformationJSON(q)),
+    mappingDigest:q.mappingDigest,sourceDigest:q.sourceArtifact.digest,engine:{...q.engine},status:'completed',coverage:'complete',
+    candidate:{format:q.negotiation.target.format,version:q.negotiation.target.version,digest:transformationDigest(outputBytes),
+      bytes:outputBytes.length,acceptance:'review-required'},
+    validation:{outcome:'pass',subjectDigest:transformationDigest(outputBytes),evidenceDigest:transformationDigest(Buffer.from('reported validation'))},
+    invariants:[...p.invariants.required,...p.invariants.optional].map(id=>({id,outcome:'pass',evidenceDigest:transformationDigest(Buffer.from(id))})),
+    loss:{state:'none-known',reportDigest:null},recovery:{originalDigest:q.sourceArtifact.digest,retained:true},terminationCode:null};
+  return {p,q,r,profileBytes,sourceBytes,optionsBytes,outputBytes};
+}
+function transformationInput(f,bind=true){
+  const requestBytes=transformationJSON(f.q);
+  if(bind)f.r.requestDigest=transformationDigest(requestBytes);
+  return {profileBytes:f.profileBytes,requestBytes,resultBytes:transformationJSON(f.r),
+    sourceBytes:f.sourceBytes,optionsBytes:f.optionsBytes,outputBytes:f.outputBytes,lossReportBytes:f.lossReportBytes};
+}
+function transformationCheck(change,code,bind=true){
+  const f=transformationFixture();change(f);
+  const input=transformationInput(f,bind),before=JSON.stringify(input),actual=reviewTransformation(input);
+  assert.equal(actual.outcome,'invalid');assert.ok(actual.diagnostics.some(d=>d.code===code),JSON.stringify(actual));
+  assert.equal(JSON.stringify(input),before);assert.deepEqual(reviewTransformation(input),actual);
+}
+test('candidate transformation binds exact artifacts but does not certify evidence',()=>{
+  const f=transformationFixture(),input=transformationInput(f);
+  const actual=reviewTransformation(input);
+  assert.equal(actual.outcome,'consistent-within-scope');
+  assert.equal(actual.coverage,'incomplete');
+  assert.equal(actual.evidenceStatus,'unverified');
+  assert.ok(actual.diagnostics.some(d=>d.code==='NO_COMMIT_AUTHORIZATION'));
+  assert.deepEqual(reviewTransformation(input),actual);
+});
+test('transformation rejects stale request, mapping and engine bindings',()=>{
+  transformationCheck(f=>f.q.purpose='publication-projection','REQUEST_BINDING_MISMATCH',false);
+  transformationCheck(f=>f.profileBytes=Buffer.concat([f.profileBytes,Buffer.from(' ')]),'MAPPING_DIGEST_MISMATCH');
+  transformationCheck(f=>f.r.mappingDigest=transformationDigest(Buffer.from('other')),'MAPPING_DIGEST_MISMATCH');
+  transformationCheck(f=>f.r.engine.version='0.2.0','ENGINE_MISMATCH');
+  transformationCheck(f=>f.r.requestId='job-2','REQUEST_BINDING_MISMATCH');
+});
+test('transformation input, options and output raw bytes are independently hashed',()=>{
+  transformationCheck(f=>f.sourceBytes=Buffer.from('different'),'SOURCE_BINDING_MISMATCH');
+  transformationCheck(f=>f.optionsBytes=Buffer.from('{"changed":true}'),'OPTIONS_DIGEST_MISMATCH');
+  transformationCheck(f=>f.outputBytes=Buffer.from('different'),'OUTPUT_BINDING_MISMATCH');
+  transformationCheck(f=>f.r.candidate.bytes++,'OUTPUT_BINDING_MISMATCH');
+  transformationCheck(f=>delete f.outputBytes,'CANDIDATE_REQUIRED');
+  transformationCheck(f=>f.r.candidate.version='0.4.0','TARGET_ROUTE_MISMATCH');
+});
+test('transformation blocks unqualified completion and stale validation subjects',()=>{
+  transformationCheck(f=>f.r.validation.outcome='fail','COMPLETION_REQUIRES_VALIDATION');
+  transformationCheck(f=>f.r.validation.evidenceDigest=null,'COMPLETION_REQUIRES_VALIDATION');
+  transformationCheck(f=>f.r.validation.subjectDigest=f.q.sourceArtifact.digest,'VALIDATION_SUBJECT_MISMATCH');
+  transformationCheck(f=>f.r.coverage='incomplete','UNQUALIFIED_COMPLETION');
+  transformationCheck(f=>f.r.terminationCode='CANCELLED','COMPLETION_WITH_TERMINATION');
+});
+test('profile-required invariants cannot be dropped by request or result',()=>{
+  transformationCheck(f=>{f.q.negotiation.requiredInvariants=[];f.r.invariants.shift();},'MANDATORY_INVARIANT_UNPROVEN');
+  transformationCheck(f=>f.r.invariants[0].evidenceDigest=null,'INVARIANT_EVIDENCE_REQUIRED');
+  transformationCheck(f=>f.r.invariants[0].outcome='indeterminate','MANDATORY_INVARIANT_UNPROVEN');
+  transformationCheck(f=>f.r.invariants.push({...f.r.invariants[0]}),'DUPLICATE_INVARIANT');
+  transformationCheck(f=>f.r.invariants[0].id='unmapped','UNDECLARED_INVARIANT');
+  transformationCheck(f=>f.r.invariants.pop(),'INCOMPLETE_EVIDENCE_COVERAGE');
+});
+test('loss summary cannot imply complete lossless coverage without evidence',()=>{
+  const f=transformationFixture();f.r.status='completed-with-loss';f.r.loss.state='reported';
+  f.r.invariants.at(-1).outcome='fail';f.lossReportBytes=Buffer.from('opaque reported loss');
+  f.r.loss.reportDigest=transformationDigest(f.lossReportBytes);
+  assert.equal(reviewTransformation(transformationInput(f)).outcome,'consistent-within-scope');
+  transformationCheck(g=>{g.r.status='completed-with-loss';g.r.loss.state='reported';},'LOSS_REPORT_REQUIRED');
+  transformationCheck(g=>{g.r.status='completed-with-loss';g.r.loss.state='reported';g.r.loss.reportDigest=g.q.sourceArtifact.digest;g.lossReportBytes=Buffer.from('other');},'LOSS_REPORT_DIGEST_MISMATCH');
+  transformationCheck(g=>g.r.status='completed-with-loss','LOSS_OR_INCOMPLETE_COVERAGE_REQUIRED');
+  transformationCheck(g=>g.r.loss.state='unknown','INCOMPLETE_EVIDENCE_COVERAGE');
+  const h=transformationFixture();h.r.status='completed-with-loss';h.r.coverage='incomplete';h.r.loss.state='unknown';h.r.invariants.pop();
+  assert.equal(reviewTransformation(transformationInput(h)).outcome,'consistent-within-scope');
+});
+test('failed or cancelled transformations preserve original and cannot publish candidates',()=>{
+  for(const status of ['failed','cancelled']){
+    const f=transformationFixture();Object.assign(f.r,{status,coverage:'incomplete',candidate:null,
+      validation:{outcome:'not-run',subjectDigest:null,evidenceDigest:null},invariants:[],
+      loss:{state:'unknown',reportDigest:null},terminationCode:status.toUpperCase()});
+    delete f.outputBytes;
+    assert.equal(reviewTransformation(transformationInput(f)).outcome,'consistent-within-scope');
+    f.r.recovery.retained=false;
+    assert.ok(reviewTransformation(transformationInput(f)).diagnostics.some(d=>d.code==='RECOVERY_DECLARATION_INVALID'));
+  }
+  transformationCheck(f=>f.r.status='cancelled','TERMINATED_CANDIDATE_FORBIDDEN');
+});
+test('transformation preflight policy and byte limits are enforced within review scope',()=>{
+  transformationCheck(f=>f.q.negotiation.policy.authorization='denied','NEGOTIATION_INCOMPATIBLE');
+  transformationCheck(f=>f.q.negotiation.source.versionDetection='unknown','NEGOTIATION_INCOMPATIBLE');
+  transformationCheck(f=>f.q.limits.maxBytes=1,'DECLARED_BYTE_LIMIT_EXCEEDED');
+  transformationCheck(f=>f.sourceBytes=Buffer.alloc(4*1024*1024+1),'RESOURCE_OR_INPUT_LIMIT');
+  transformationCheck(f=>f.q.commitMode='overwrite','CONTRACT_SCHEMA_INVALID');
+  transformationCheck(f=>f.r.candidate.acceptance='accepted','CONTRACT_SCHEMA_INVALID');
+});
+test('transformation strict input rejects duplicate escaped JSON keys and malformed encoding',()=>{
+  const f=transformationFixture(),input=transformationInput(f);
+  for(const requestBytes of [Buffer.from('{"requestId":"x","request\\u0049d":"y"}'),Buffer.from([0xff]),Buffer.from('{')]){
+    assert.deepEqual(reviewTransformation({...input,requestBytes}).diagnostics,[{code:'INVALID_OR_AMBIGUOUS_JSON'}]);
+  }
+  const duplicate=Buffer.from(input.requestBytes.toString().replace('"requestId":"job-1"','"requestId":"job-1","request\\u0049d":"job-1"'));
+  assert.deepEqual(reviewTransformation({...input,requestBytes:duplicate}).diagnostics,[{code:'INVALID_OR_AMBIGUOUS_JSON'}]);
+});
