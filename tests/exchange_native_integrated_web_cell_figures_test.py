@@ -44,6 +44,17 @@ class CellFiguresTest(unittest.TestCase):
                     self.assertEqual(payloads,PAYLOADS)
                     self.assertEqual(manifest["assets"][1]["figureIds"],["figure1","cellFigure1"])
 
+    def test_independent_media_caption_includes_cached_call_labels(self):
+        x=copy.deepcopy(MODEL)
+        x["visualCalls"].append(dict(slot=["figure1","caption"],offset=3,
+                                     kind="citation",targets=["r1"],label="[extra]"))
+        doc=m.encode(x,"jats")
+        report=m.visual.grid.native.observe(doc,"jats")
+        caption=next(c["text"] for c in report["captions"] if c["nativeId"]=="figure1")
+        self.assertEqual(caption,"Kép2[extra] & forrás")
+        self.assertEqual(m.observe(doc,"jats"),x)
+        self.assertEqual(m.observe(m.encode(x,"html"),"html"),x)
+
     def test_projection_preserves_prior_calls(self):
         for doc,fmt in ((JATS,"jats"),(HTML,"html")):
             projected,rows=m.project(doc,fmt)

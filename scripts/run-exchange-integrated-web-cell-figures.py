@@ -217,7 +217,23 @@ def observe(data,fmt):
             observed=visual.grid.native.observe(data,fmt)
             figures={f["id"]:f for f in asset_figures(m)}
             expected=[dict(nativeId=f["id"],target=f["asset"],digest=None,alternativeText=f["alt"]) for f in figures.values()]
-            captions=[dict(nativeId=f["id"],text=f["caption"],association="figure") for f in figures.values()]
+            # The independent observer reads visible caption text, including
+            # cached call labels. The integrated model stores those labels
+            # separately at code-point offsets in the lexical caption.
+            calls={}
+            for c in m["visualCalls"]:
+                if c["slot"][1]=="caption" and c["slot"][0] in figures:
+                    calls.setdefault(c["slot"][0],[]).append(c)
+            captions=[]
+            for f in figures.values():
+                chunks=[]
+                cursor=0
+                for c in calls.get(f["id"],[]):
+                    offset=c["offset"]
+                    chunks.extend((f["caption"][cursor:offset],c["label"]))
+                    cursor=offset
+                chunks.append(f["caption"][cursor:])
+                captions.append(dict(nativeId=f["id"],text="".join(chunks),association="figure"))
             if sorted(observed["media"],key=lambda x:x["nativeId"])!=sorted(expected,key=lambda x:x["nativeId"]) or sorted(observed["captions"],key=lambda x:x["nativeId"])!=sorted(captions,key=lambda x:x["nativeId"]):
                 fail("CELL_FIGURE_MEDIA_OBSERVATION_MISMATCH")
     except ERRORS as exc:
