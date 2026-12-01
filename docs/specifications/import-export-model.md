@@ -1124,11 +1124,11 @@ Studio has DOCX import and several export paths; these do not by themselves demo
 
 ## 21. Unresolved issues
 
-1. Canonical mapping-profile and transformation-report JSON Schema, diagnostic code registry and schema-version negotiation.
-2. Minimum invariant sets for Core Semantic Exchange, Preservation Round Trip and Publication Projection.
-3. Format-specific mappings and corpus ownership (DOCX, ODT, JATS, HTML, EPUB, IDML, bibliography/metadata exchanges).
-4. Public privacy-safe fixture licenses, conformance runner and independent verifier.
-5. Normative minimum retention rules for original files, protected media and source provenance.
+1. Review and approve the candidate mapping, request/result, loss and diagnostic contracts; evolve the exact negotiation bundle to include the later experimental schemas without silently changing existing contract identifiers.
+2. Approve minimum invariant policies and implement independent observations for the currently unverified semantic, preservation, layout and accessibility invariants.
+3. Complete format-specific mappings, canonical adapter execution and corpus ownership (DOCX, ODT, JATS, HTML, EPUB, IDML, bibliography/metadata exchanges).
+4. Establish public privacy-safe fixture licenses, complete native validation, real application interoperability, an executable evidence-bundle interface and independently verified conformance evidence.
+5. Implement Studio host integration, authenticated authorization, atomic commit and rollback; establish normative minimum retention rules for original files, protected media and source provenance.
 
 ## 22. Change history
 
