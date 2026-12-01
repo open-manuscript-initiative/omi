@@ -1,0 +1,208 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openmanuscript.org/schemas/omi-conformance-review-result-0.1.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "profile": {
+      "const": "urn:omi:profile:conformance-review-result:0.1.0"
+    },
+    "version": {
+      "const": "0.1.0"
+    },
+    "specVersion": {
+      "const": "0.7.0"
+    },
+    "planDigest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "executionDigest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "validationEvidenceDigest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "outcome": {
+      "enum": [
+        "fail",
+        "indeterminate"
+      ]
+    },
+    "coverage": {
+      "const": "incomplete"
+    },
+    "evidenceStatus": {
+      "const": "unverified"
+    },
+    "certified": {
+      "const": false
+    },
+    "commitAuthorized": {
+      "const": false
+    },
+    "gates": {
+      "type": "array",
+      "minItems": 12,
+      "maxItems": 12,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "enum": [
+              "execution-binding",
+              "completion",
+              "source-validation",
+              "canonical-validation",
+              "target-validation",
+              "structured-loss",
+              "semantic-invariants",
+              "security",
+              "privacy",
+              "accessibility",
+              "application-observations",
+              "production-conformance"
+            ]
+          },
+          "outcome": {
+            "enum": [
+              "consistent-within-scope",
+              "reported-pass",
+              "fail",
+              "indeterminate",
+              "not-run"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "outcome"
+        ]
+      }
+    },
+    "invariants": {
+      "type": "array",
+      "maxItems": 128,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9.-]{0,95}$"
+          },
+          "scope": {
+            "enum": [
+              "required",
+              "optional"
+            ]
+          },
+          "outcome": {
+            "enum": [
+              "pass",
+              "fail",
+              "indeterminate"
+            ]
+          },
+          "method": {
+            "enum": [
+              "bound-snapshot-observation",
+              "raw-byte-comparison",
+              "unavailable"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "scope",
+          "outcome",
+          "method"
+        ]
+      }
+    },
+    "applications": {
+      "type": "array",
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9.-]{0,95}$"
+          },
+          "role": {
+            "enum": [
+              "source",
+              "target"
+            ]
+          },
+          "planDigest": {
+            "type": "string",
+            "pattern": "^sha256:[a-f0-9]{64}$"
+          },
+          "evidenceDigest": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^sha256:[a-f0-9]{64}$"
+          },
+          "outcome": {
+            "enum": [
+              "fail",
+              "indeterminate",
+              "not-run"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "role",
+          "planDigest",
+          "evidenceDigest",
+          "outcome"
+        ]
+      }
+    },
+    "diagnostics": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 32,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]{0,63}$"
+          }
+        },
+        "required": [
+          "code"
+        ]
+      }
+    }
+  },
+  "required": [
+    "profile",
+    "version",
+    "specVersion",
+    "planDigest",
+    "executionDigest",
+    "validationEvidenceDigest",
+    "outcome",
+    "coverage",
+    "evidenceStatus",
+    "certified",
+    "commitAuthorized",
+    "gates",
+    "invariants",
+    "applications",
+    "diagnostics"
+  ]
+}
