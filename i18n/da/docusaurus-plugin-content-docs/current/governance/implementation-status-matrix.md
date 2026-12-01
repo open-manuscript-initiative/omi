@@ -14,6 +14,8 @@ keywords:
 
 # Open Manuscript Initiative Statusoversigt over implementering
 
+**Opdatering pr. 01.12.2026:** OMI-SPEC-340 er et aktivt udkast 0.6.0; det kanoniske register er version 0.8.0. Tabellerne nedenfor er en historisk oversættelse fra 05.09.2026, ikke en aktuel vurdering. Se [den aktuelle engelske statusoversigt](https://openmanuscript.org/docs/governance/implementation-status-matrix/) og [det kanoniske register](https://openmanuscript.org/docs/governance/specification-registry/).
+
 ## Dokumentmetadata
 
 | Felt | Værdi |

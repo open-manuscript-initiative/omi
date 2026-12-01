@@ -35,11 +35,13 @@ Az alábbi 25 aktív tervezet a kanonikus regiszter aktuális verzióit mutatja,
 | `OMI-SPEC-310` | Platform API | 0.2.0 |
 | `OMI-SPEC-320` | Fájlformátum | 0.3.0 |
 | `OMI-SPEC-330` | Konténerarchitektúra | 0.2.0 |
-| `OMI-SPEC-340` | Import- és exportmodell | 0.5.0 |
+| `OMI-SPEC-340` | Import- és exportmodell | 0.6.0 |
 | `OMI-SPEC-350` | Képesség- és megfelelőségi modell | 0.1.0 |
 | `OMI-SPEC-360` | Kutatási projektmodell | 0.1.0 |
 
 {/* current-draft-versions:end */}
+
+**OMI-SPEC-340 Draft 0.6.0:** a #273–#295 PR-ekben beépített, 13.40–13.61. szakaszokhoz tartozó bibliográfiai és hivatkozási referenciavizsgálatokat összegzi: strukturált közreműködők és csoportos hivatkozások (JATS–HTML, DOCX–ODT, EPUB–IDML), CSL-híd, szövegközi és jegyzetes stílusfeldolgozás, tételenkénti hivatkozási opciók, korlátozott Zotero- és Mendeley-adatkinyerés és normalizálás, BibTeX-, BibLaTeX- és RIS-rekordcsere, tudományos azonosítók és kapcsolatok, többnyelvű változatok és fordítási kapcsolatok. A végső összevont #295 ágon 406 natív adatcsere-teszt és 17 CSL-referencia-renderelési teszt sikeres. Ez korlátozott referenciabizonyíték, nem kanonikus modellintegráció, teljes formátumvalidáció, natív alkalmazások közötti igazolt interoperabilitás vagy Studio-megfelelőség. A 34 normatív követelmény, a meglévő séma- és profilazonosítók, valamint a Draft állapot változatlan.
 
 **OMI-SPEC-340 Draft 0.5.0:** a 13.39. szakaszig beépített referencia-konverziós vizsgálatok (#233–#271), több bekezdéses és formázott jegyzetek, vegyes jegyzettípusok, tízes jegyzetkorpusz és strukturált JATS–HTML bibliográfia. A végső fejlesztési ágon 291 natív teszt sikeres; ez nem teljes szabványvalidáció vagy Studio-megfelelőség.
 

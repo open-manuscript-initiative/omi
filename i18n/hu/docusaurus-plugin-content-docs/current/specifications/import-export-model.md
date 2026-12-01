@@ -2,12 +2,12 @@
 id: import-export-model
 title: OMI-SPEC-340 — Import- és exportmodell
 sidebar_label: Import- és exportmodell
-description: Az OMI-SPEC-340 Draft 0.5.0 magyar nyelvű, tájékoztató áttekintése.
+description: Az OMI-SPEC-340 Draft 0.6.0 magyar nyelvű, tájékoztató áttekintése.
 ---
 
 # OMI-SPEC-340 — Import- és exportmodell
 
-**Állapot:** Draft 0.5.0 — 2026. november 30.
+**Állapot:** Draft 0.6.0 — 2026. december 1.
 
 **Ez a magyar oldal tájékoztató összefoglaló, nem a teljes normatív fordítás.** A kötelező követelményeket az [angol nyelvű OMI-SPEC-340](https://openmanuscript.org/docs/specifications/import-export-model/) rögzíti, `REQ-IO-001`–`REQ-IO-034` azonosítókkal. A tervezet még nem minősül stabil szabványnak, és nem igazolja automatikusan a Studio megfelelőségét.
 
@@ -120,3 +120,5 @@ A külön JATS–HTML bibliográfiai referenciaadapter mindkét irányban megőr
 A külön strukturált JATS–HTML bibliográfiai profil folyóiratcikkek és könyvek rendezett személynévadatait, címét, folyóiratát, évét, kiadóját, évfolyamát, füzetszámát, kezdő és záró oldalszámát, DOI-, ISBN- és ISSN-mezőit őrzi meg. A JATS elemeihez kísérleti HTML `data-omi-*` mezőjelölések tartoznak; a hiányzó opcionális mezőket nem egészíti ki. A mezőhatárokat és a szerzők sorrendjét az összefűzött szövegtől külön ellenőrzi. Az azonosítók érvényessége, feloldása, a publikációra kész bibliográfiai megjelenítés, egyéb kiadványtípusok, csoportos idézetek, teljes szabványvalidáció és a Studio-adapterek még nem igazoltak.
 
 A Draft 0.5.0 a #233–#271 PR-ekben beépített, 13.9–13.39. szakaszokhoz tartozó referencia-vizsgálatokat és konverziókat összegzi: hat formátum, formázott és vegyes jegyzetek, egységes jegyzetkorpusz, szöveges és strukturált JATS–HTML bibliográfia. A végső fejlesztési ágon 291 natív teszt sikeres volt. A 34 normatív követelmény, a meglévő séma- és profilazonosítók, valamint a Draft állapot változatlan. A teljes szabványvalidáció és a Studio-megfelelőség továbbra sem igazolt.
+
+A Draft 0.6.0 a #273–#295 PR-ekben beépített, 13.40–13.61. szakaszokhoz tartozó bibliográfiai és hivatkozási referenciavizsgálatokat összegzi: strukturált közreműködők és csoportos hivatkozások (JATS–HTML, DOCX–ODT, EPUB–IDML), CSL-híd, szövegközi és jegyzetes stílusfeldolgozás, tételenkénti hivatkozási opciók, korlátozott Zotero- és Mendeley-adatkinyerés és normalizálás, BibTeX-, BibLaTeX- és RIS-rekordcsere, tudományos azonosítók és kapcsolatok, többnyelvű változatok és fordítási kapcsolatok. A végső összevont #295 ágon 406 natív adatcsere-teszt és 17 CSL-referencia-renderelési teszt sikeres. Ez korlátozott referenciabizonyíték, nem kanonikus modellintegráció, teljes formátumvalidáció, natív alkalmazások közötti igazolt interoperabilitás vagy Studio-megfelelőség. A 34 normatív követelmény, a meglévő séma- és profilazonosítók, valamint a Draft állapot változatlan.
