@@ -230,3 +230,93 @@ test('SPEC-180 bridge checks schema and resource bounds',()=>{
  const g=validationBridgeFixture();g.targetBytes=Buffer.alloc(4*1024*1024+1);assert.deepEqual(bridge(g).diagnostics,['RESOURCE_OR_INPUT_LIMIT']);
  assert.deepEqual(reviewExchangeValidation({exchangeBytes:Buffer.from('{'),targetBytes:Buffer.alloc(0)}).diagnostics,['INVALID_JSON']);
 });
+
+
+import {validateMappingProfile,negotiateMappingProfile} from '../static/tools/mapping-profile-0.1.mjs';
+const mappingStructural=new Ajv2020({strict:true}).compile(JSON.parse(await readFile(new URL('../static/schemas/omi-mapping-profile-0.1.schema.json',import.meta.url),'utf8')));
+const mappingExample=JSON.parse(await readFile(new URL('../static/examples/omi-exchange/0.1.0/canonical-mapping-profile.json',import.meta.url),'utf8'));
+const mappingSample=()=>structuredClone(mappingExample);
+function mappingRequest(p=mappingExample){
+  return {specVersion:p.specVersion,operation:p.operation,mapping:{id:p.id,version:p.version},
+    source:{format:p.source.format,version:p.source.versions[0],versionDetection:'declared'},
+    target:{format:p.target.format,version:p.target.versions[0]},canonicalVersion:p.canonicalVersion,
+    requiredInvariants:[...p.invariants.required],satisfiedPreconditions:[...p.preconditions],
+    policy:{authorization:'granted',externalResources:'blocked',activeContent:'blocked',originalRetained:true}};
+}
+function mappingCheck(change,code){
+  const p=mappingSample();change(p);assert.equal(mappingStructural(p),true,JSON.stringify(mappingStructural.errors));
+  const before=JSON.stringify(p),actual=validateMappingProfile(p);
+  assert.equal(actual.outcome,'invalid');assert.ok(actual.diagnostics.some(d=>d.code===code),JSON.stringify(actual));
+  assert.equal(JSON.stringify(p),before);assert.deepEqual(validateMappingProfile(p),actual);
+}
+function negotiationCheck(change,code){
+  const p=mappingSample(),r=mappingRequest(p);change(r);
+  const before=JSON.stringify([p,r]),actual=negotiateMappingProfile(p,r);
+  assert.equal(actual.outcome,'incompatible');assert.ok(actual.diagnostics.some(d=>d.code===code),JSON.stringify(actual));
+  assert.equal(JSON.stringify([p,r]),before);assert.deepEqual(negotiateMappingProfile(p,r),actual);
+}
+test('candidate mapping profile and exact canonical import/export routes',()=>{
+  const p=mappingSample();assert.equal(mappingStructural(p),true,JSON.stringify(mappingStructural.errors));
+  assert.deepEqual(validateMappingProfile(p),{outcome:'valid-within-scope',diagnostics:[]});
+  assert.deepEqual(negotiateMappingProfile(p,mappingRequest(p)),{outcome:'compatible-within-scope',diagnostics:[]});
+  p.operation='export';[p.source,p.target]=[p.target,p.source];
+  for(const r of p.rules.filter(r=>r.targetConstructs.length))[r.sourceConstructs,r.targetConstructs]=[r.targetConstructs,r.sourceConstructs];
+  p.rules=p.rules.filter(r=>r.disposition!=='omitted');
+  assert.equal(mappingStructural(p),true,JSON.stringify(mappingStructural.errors));
+  assert.equal(negotiateMappingProfile(p,mappingRequest(p)).outcome,'compatible-within-scope');
+});
+test('mapping schema bounds, exact version syntax and closed fields',()=>{
+  for(const change of [p=>p.extra=true,p=>p.version='1.0',p=>p.source.versions=['*'],
+    p=>p.source.versions=Array.from({length:33},(_,i)=>'v'+i),
+    p=>p.rules[0].sourceConstructs=[],p=>p.rules[0].sourceConstructs=['x\nPRIVATE'],
+    p=>p.rules[0].identity='invent',p=>p.invariants.required=[]]){
+    const p=mappingSample();change(p);assert.equal(mappingStructural(p),false,JSON.stringify(p));
+  }
+});
+test('mapping route and canonical version consistency',()=>{
+  mappingCheck(p=>p.target.format='html','CANONICAL_ROUTE_REQUIRED');
+  mappingCheck(p=>p.target.versions=['0.4.0'],'CANONICAL_VERSION_MISMATCH');
+  mappingCheck(p=>p.target.versions.push('0.4.0'),'CANONICAL_VERSION_MISMATCH');
+});
+test('mapping rule identity and selector ambiguity',()=>{
+  mappingCheck(p=>p.rules[1].id=p.rules[0].id,'DUPLICATE_RULE_ID');
+  mappingCheck(p=>p.rules[1].sourceConstructs.push(p.rules[0].sourceConstructs[0]),'AMBIGUOUS_SOURCE_CONSTRUCT');
+});
+test('mapping required invariant coverage and loss rejection',()=>{
+  mappingCheck(p=>p.invariants.optional.push('text'),'INVALID_INVARIANT_INVENTORY');
+  mappingCheck(p=>p.rules[0].invariants=['missing'],'UNKNOWN_INVARIANT');
+  mappingCheck(p=>p.rules[0].invariants=[],'REQUIRED_INVARIANT_UNMAPPED');
+  mappingCheck(p=>{p.rules[0].disposition='degraded';p.rules[0].transformation='fallback';},'REQUIRED_INVARIANT_LOSS');
+});
+test('mapping declared fallback, identity and unsupported policy',()=>{
+  mappingCheck(p=>p.rules[1].transformation=null,'TRANSFORMATION_REQUIRED');
+  mappingCheck(p=>p.rules[0].transformation='other','UNDECLARED_NORMALIZATION');
+  mappingCheck(p=>p.rules[0].identity='generate','PRESERVATION_CONFLICT');
+  mappingCheck(p=>p.rules[3].targetConstructs=['bogus'],'INVALID_ABSENT_RULE');
+  mappingCheck(p=>p.rules[0].targetConstructs=[],'TARGET_CONSTRUCT_REQUIRED');
+  mappingCheck(p=>p.unsupportedPolicy='reject','REJECT_POLICY_MISMATCH');
+  mappingCheck(p=>{p.rules[3].disposition='opaque';p.rules[3].transformation='retain';p.rules[3].targetConstructs=['opaque'];p.rules[3].cardinality='one-to-one';},'OPAQUE_POLICY_MISMATCH');
+});
+test('mapping negotiation rejects unknown versions and silent revision substitution',()=>{
+  negotiationCheck(r=>r.mapping.version='0.2.0','MAPPING_IDENTITY_MISMATCH');
+  negotiationCheck(r=>r.mapping.id='urn:omi:mapping:other','MAPPING_IDENTITY_MISMATCH');
+  negotiationCheck(r=>r.specVersion='0.8.0','SPEC_REVISION_MISMATCH');
+  negotiationCheck(r=>r.source.versionDetection='unknown','SOURCE_VERSION_UNKNOWN');
+  negotiationCheck(r=>r.source.version='ECMA-376-6','SOURCE_VERSION_UNSUPPORTED');
+  negotiationCheck(r=>r.target.version='0.4.0','TARGET_VERSION_UNSUPPORTED');
+  negotiationCheck(r=>r.canonicalVersion='0.4.0','CANONICAL_VERSION_MISMATCH');
+  negotiationCheck(r=>r.operation='export','ROUTE_MISMATCH');
+});
+test('mapping negotiation requires preconditions, invariants and policy',()=>{
+  negotiationCheck(r=>r.satisfiedPreconditions.pop(),'PRECONDITION_UNSATISFIED');
+  negotiationCheck(r=>r.requiredInvariants.push('pagination'),'REQUIRED_INVARIANT_UNAVAILABLE');
+  for(const change of [r=>r.policy.authorization='unknown',r=>r.policy.externalResources='allowed',
+    r=>r.policy.activeContent='allowed',r=>r.policy.originalRetained=false])negotiationCheck(change,'POLICY_UNRESOLVED');
+});
+test('mapping reviewer does not mutate or disclose supplied private values',()=>{
+  const p=mappingSample();p.rules[0].identity='generate';p.rules[0].sourceConstructs=['PRIVATE'];
+  assert.equal(mappingStructural(p),true);
+  assert.ok(!JSON.stringify(validateMappingProfile(p)).includes('PRIVATE'));
+  assert.equal(validateMappingProfile(null).outcome,'invalid');
+  assert.equal(negotiateMappingProfile(mappingSample(),null).outcome,'invalid');
+});
