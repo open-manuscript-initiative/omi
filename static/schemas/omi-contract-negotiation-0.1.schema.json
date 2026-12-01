@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openmanuscript.org/schemas/omi-contract-negotiation-0.1.schema.json",
+  "title": "OMI candidate exact contract bundle negotiation",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "profile": {
+      "const": "urn:omi:profile:contract-negotiation:0.1.0"
+    },
+    "specVersion": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]{0,8})\\.(0|[1-9][0-9]{0,8})\\.(0|[1-9][0-9]{0,8})$"
+    },
+    "registryVersion": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]{0,8})\\.(0|[1-9][0-9]{0,8})\\.(0|[1-9][0-9]{0,8})$"
+    },
+    "registryDigest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "contracts": {
+      "type": "array",
+      "minItems": 7,
+      "maxItems": 7,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "enum": [
+              "mapping-profile",
+              "mapping-negotiation",
+              "transformation-request",
+              "transformation-result",
+              "transformation-loss-report",
+              "diagnostic-registry",
+              "contract-negotiation"
+            ]
+          },
+          "version": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]{0,8})\\.(0|[1-9][0-9]{0,8})\\.(0|[1-9][0-9]{0,8})$"
+          },
+          "schemaId": {
+            "type": "string",
+            "pattern": "^https://openmanuscript\\.org/schemas/omi-[a-z-]+-[0-9]+\\.[0-9]+\\.schema\\.json$"
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "schemaId"
+        ]
+      }
+    }
+  },
+  "required": [
+    "profile",
+    "specVersion",
+    "registryVersion",
+    "registryDigest",
+    "contracts"
+  ]
+}
