@@ -2,12 +2,12 @@
 id: import-export-model
 title: OMI-SPEC-340 — Import- és exportmodell
 sidebar_label: Import- és exportmodell
-description: Az OMI-SPEC-340 Draft 0.6.0 magyar nyelvű, tájékoztató áttekintése.
+description: Az OMI-SPEC-340 Draft 0.7.0 magyar nyelvű, tájékoztató áttekintése.
 ---
 
 # OMI-SPEC-340 — Import- és exportmodell
 
-**Állapot:** Draft 0.6.0 — 2026. december 1.
+**Állapot:** Draft 0.7.0 — 2026. december 1.
 
 **Ez a magyar oldal tájékoztató összefoglaló, nem a teljes normatív fordítás.** A kötelező követelményeket az [angol nyelvű OMI-SPEC-340](https://openmanuscript.org/docs/specifications/import-export-model/) rögzíti, `REQ-IO-001`–`REQ-IO-034` azonosítókkal. A tervezet még nem minősül stabil szabványnak, és nem igazolja automatikusan a Studio megfelelőségét.
 
@@ -122,3 +122,5 @@ A külön strukturált JATS–HTML bibliográfiai profil folyóiratcikkek és k�
 A Draft 0.5.0 a #233–#271 PR-ekben beépített, 13.9–13.39. szakaszokhoz tartozó referencia-vizsgálatokat és konverziókat összegzi: hat formátum, formázott és vegyes jegyzetek, egységes jegyzetkorpusz, szöveges és strukturált JATS–HTML bibliográfia. A végső fejlesztési ágon 291 natív teszt sikeres volt. A 34 normatív követelmény, a meglévő séma- és profilazonosítók, valamint a Draft állapot változatlan. A teljes szabványvalidáció és a Studio-megfelelőség továbbra sem igazolt.
 
 A Draft 0.6.0 a #273–#295 PR-ekben beépített, 13.40–13.61. szakaszokhoz tartozó bibliográfiai és hivatkozási referenciavizsgálatokat összegzi: strukturált közreműködők és csoportos hivatkozások (JATS–HTML, DOCX–ODT, EPUB–IDML), CSL-híd, szövegközi és jegyzetes stílusfeldolgozás, tételenkénti hivatkozási opciók, korlátozott Zotero- és Mendeley-adatkinyerés és normalizálás, BibTeX-, BibLaTeX- és RIS-rekordcsere, tudományos azonosítók és kapcsolatok, többnyelvű változatok és fordítási kapcsolatok. A végső összevont #295 ágon 406 natív adatcsere-teszt és 17 CSL-referencia-renderelési teszt sikeres. Ez korlátozott referenciabizonyíték, nem kanonikus modellintegráció, teljes formátumvalidáció, natív alkalmazások közötti igazolt interoperabilitás vagy Studio-megfelelőség. A 34 normatív követelmény, a meglévő séma- és profilazonosítók, valamint a Draft állapot változatlan.
+
+A 0.7.0-s tervezet a #297–#329 PR-ekben beépített integrált dokumentum- és vizuális adatcsere-referenciaprofilokat (13.62–13.64.8.10. szakasz) összegzi: szöveg, jegyzetek és csoportos bibliográfia, jegyzeten belüli hivatkozások, összevont és beágyazott táblázatok, formázott cellák és képaláírások, beágyazott raszterképek, vizuális hivatkozások, pontos képkivágás és keretgeometria, elméleti effektív PPI és korlátozott lebegőkép-kezelés JATS/HTML, DOCX/ODT és EPUB/IDML formátumokban. A konszolidált #329 ágon mind a négy CI-munkafolyamat sikeres. Ez korlátozott referenciabizonyíték, nem teljes natív alkalmazás-interoperabilitás, megjelenítési azonosság, kanonikus modellintegráció vagy Studio-megfelelőség. A 34 normatív követelmény, a meglévő séma- és profilazonosítók, valamint a Draft állapot változatlan.

@@ -123,7 +123,7 @@ Udviklingen blev afsluttet, før specifikationen blev »Stable«. Identifikatore
 
 ## 6. Register over kanoniske specifikationer
 
-Aktuelle data fra det kanoniske register pr. 01.12.2026 (0.8.0). Resten af oversættelsen kan afspejle en ældre revision; den engelske tekst er autoritativ. [English registry](https://openmanuscript.org/docs/governance/specification-registry/).
+Aktuelle data fra det kanoniske register pr. 01.12.2026 (0.9.0). Resten af oversættelsen kan afspejle en ældre revision; den engelske tekst er autoritativ. [English registry](https://openmanuscript.org/docs/governance/specification-registry/).
 
 ### 6.1 Grundlag og centrale semantiske modeller
 
@@ -161,7 +161,7 @@ Aktuelle data fra det kanoniske register pr. 01.12.2026 (0.8.0). Resten af overs
 | `OMI-SPEC-310` | Platform API | Aktiv | Udkast | 0.2.0 | `docs/specifications/api.md` |
 | `OMI-SPEC-320` | Filformat | Aktiv | Udkast | 0.3.0 | `docs/specifications/file-format.md` |
 | `OMI-SPEC-330` | Containerarkitektur | Aktiv | Udkast | 0.2.0 | `docs/specifications/container-architecture.md` |
-| `OMI-SPEC-340` | Import- og eksportmodel | Aktiv | Udkast | 0.6.0 | `docs/specifications/import-export-model.md` |
+| `OMI-SPEC-340` | Import- og eksportmodel | Aktiv | Udkast | 0.7.0 | `docs/specifications/import-export-model.md` |
 | `OMI-SPEC-350` | Kapacitets- og konformitetsmodel | Aktiv | Udkast | 0.1.0 | `docs/specifications/capability-conformance-model.md` |
 | `OMI-SPEC-360` | Forskningsprojektmodel | Aktiv | Udkast | 0.1.0 | `docs/specifications/research-project-model.md` |
 

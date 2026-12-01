@@ -19,13 +19,13 @@ keywords:
 |---|---|
 | Identifier | `OMI-SPEC-340` |
 | Title | Import and Export Model |
-| Version | `0.6.0` |
+| Version | `0.7.0` |
 | Status | Draft |
 | Document type | Normative draft with informative examples |
 | Normative language | English |
 | Editors | OMI maintainers |
 | Last updated | 2026-12-01 |
-| Replaces | `0.5.0` Draft |
+| Replaces | `0.6.0` Draft |
 | Replaced by | None |
 | Depends on | `OMI-SPEC-100`, `OMI-SPEC-140`, `OMI-SPEC-180`, `OMI-SPEC-220`, `OMI-SPEC-320` |
 | Related specifications | `OMI-SPEC-110`, `OMI-SPEC-130`, `OMI-SPEC-160`, `OMI-SPEC-170`, `OMI-SPEC-210`, `OMI-SPEC-225`, `OMI-SPEC-230`, `OMI-SPEC-240`, `OMI-SPEC-330`, `OMI-SPEC-350` |
@@ -43,7 +43,7 @@ A successful file conversion is not necessarily lossless, editable, reversible, 
 
 ## 2. Status of this document
 
-This is **OMI-SPEC-340 Draft 0.6.0**. Its data vocabulary, report serialization, profile registry and test corpus may change incompatibly before a stable edition. The canonical OMI specification registry determines the effective lifecycle state after this draft is merged. No conformant converter, certified format adapter, or approved conformance suite is implied by publishing this document.
+This is **OMI-SPEC-340 Draft 0.7.0**. Its data vocabulary, report serialization, profile registry and test corpus may change incompatibly before a stable edition. The canonical OMI specification registry determines the effective lifecycle state after this draft is merged. No conformant converter, certified format adapter, or approved conformance suite is implied by publishing this document.
 
 Implementations describing support MUST identify the exact specification revision and mapping-profile revision they implement.
 
@@ -984,7 +984,7 @@ The example values are illustrative; `sha256:example` is not an actual digest. T
 
 ## 20. Implementation status
 
-Studio has DOCX import and several export paths; these do not by themselves demonstrate compliance with this draft. Draft 0.2.0 proposes a bounded report review schema and consistency validator; Draft 0.3.0 adds a six-format construct catalog, bounded semantic snapshot schema and comparator with synthetic tests. Draft 0.4.0 consolidates the merged informative native DOCX/ODT/JATS body, reference, table/media, grid, nested hierarchy and style-declaration review tools (sections 13.3–13.8). Draft 0.5.0 incorporates the merged informative evidence in sections 13.9–13.39 (PRs #233–#271): six-format native observations and projections, bounded loss and validation checks, restricted bidirectional conversions, multi-paragraph and formatted notes, mixed note classes, the ten-case note corpus, and plain and structured JATS/HTML bibliographies. The final stacked head passed 291 native exchange tests. Draft 0.6.0 incorporates the merged informative bibliography and citation evidence in sections 13.40–13.61 (PRs #273–#295): structured contributors and grouped citations across JATS/HTML, DOCX/ODT and EPUB/IDML; CSL bridge, in-text and note-style rendering and per-item options; restricted Zotero and Mendeley document inventory/normalization; BibTeX, BibLaTeX and RIS record exchange; scoped scholarly identifier and relation evidence; and explicit multilingual variants and translation links. The final consolidated #295 head passed 406 native exchange tests and 17 CSL reference rendering tests. These are bounded reference profiles and evidence, not canonical model integration, complete format validation, native application interoperability or Studio conformance. The earlier evidence remains historical. The existing schema and profile identifiers and all 34 normative requirement identifiers remain unchanged. Canonical mapping/report schemas, approved format-specific mappings and conformance suites, production conversion, complete native validation, Studio integration and independent evidence remain open. Refer to the [implementation matrix](https://openmanuscript.org/docs/governance/implementation-status-matrix/) for the evidence boundary.
+Studio has DOCX import and several export paths; these do not by themselves demonstrate compliance with this draft. Draft 0.2.0 proposes a bounded report review schema and consistency validator; Draft 0.3.0 adds a six-format construct catalog, bounded semantic snapshot schema and comparator with synthetic tests. Draft 0.4.0 consolidates the merged informative native DOCX/ODT/JATS body, reference, table/media, grid, nested hierarchy and style-declaration review tools (sections 13.3–13.8). Draft 0.5.0 incorporates the merged informative evidence in sections 13.9–13.39 (PRs #233–#271): six-format native observations and projections, bounded loss and validation checks, restricted bidirectional conversions, multi-paragraph and formatted notes, mixed note classes, the ten-case note corpus, and plain and structured JATS/HTML bibliographies. The final stacked head passed 291 native exchange tests. Draft 0.6.0 incorporates the merged informative bibliography and citation evidence in sections 13.40–13.61 (PRs #273–#295): structured contributors and grouped citations across JATS/HTML, DOCX/ODT and EPUB/IDML; CSL bridge, in-text and note-style rendering and per-item options; restricted Zotero and Mendeley document inventory/normalization; BibTeX, BibLaTeX and RIS record exchange; scoped scholarly identifier and relation evidence; and explicit multilingual variants and translation links. The final consolidated #295 head passed 406 native exchange tests and 17 CSL reference rendering tests. These are bounded reference profiles and evidence, not canonical model integration, complete format validation, native application interoperability or Studio conformance. Draft 0.7.0 consolidates the integrated document and visual exchange reference profiles in sections 13.62–13.64.8.10 (PRs #297–#329): combined body, notes and grouped bibliography, note-local references, merged and nested tables, rich cell and caption text, embedded raster assets, visual references, exact crop and frame geometry, theoretical effective PPI and restricted floating figures across JATS/HTML, DOCX/ODT and EPUB/IDML. All four PR-triggered workflows succeeded on consolidated #329. These are bounded fixture-level observations, not evidence of full native application interoperability, rendering equivalence, canonical integration or Studio conformance. The earlier evidence remains historical. The existing schema and profile identifiers and all 34 normative requirement identifiers remain unchanged. Canonical mapping/report schemas, approved format-specific mappings and conformance suites, production conversion, complete native validation, Studio integration and independent evidence remain open. Refer to the [implementation matrix](https://openmanuscript.org/docs/governance/implementation-status-matrix/) for the evidence boundary.
 
 ## 21. Unresolved issues
 
@@ -998,6 +998,7 @@ Studio has DOCX import and several export paths; these do not by themselves demo
 
 | Version | Date | Change |
 |---|---|---|
+| 0.7.0 | 2026-12-01 | Consolidated integrated document and visual exchange reference evidence (PRs #297–#329; sections 13.62–13.64.8.10). No normative requirement, existing schema/profile identifier or lifecycle change. |
 | 0.6.0 | 2026-12-01 | Consolidated informative bibliography and citation reference profiles, CSL processing, citation-manager inventory and normalization, BibTeX/BibLaTeX/RIS, identifiers and multilingual evidence (PRs #273–#295; sections 13.40–13.61). No normative requirement, existing schema/profile identifier or lifecycle change. |
 | 0.5.0 | 2026-11-30 | Consolidated informative six-format reference exchange, loss/validation evidence, formatted and mixed notes, unified note corpus and structured bibliography (PRs #233–#271; sections 13.9–13.39). No normative requirement, existing schema/profile identifier or lifecycle change. |
 | 0.4.0 | 2026-11-30 | Consolidated merged native-format observation and bounded topology/style review evidence (PRs #227–#232); no change to the normative requirement set, existing schema identifiers or lifecycle. |

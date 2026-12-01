@@ -14,7 +14,7 @@ keywords:
 
 # Open Manuscript Initiative Матрица за състоянието на внедряването
 
-**Актуална информация към 01.12.2026 г.:** OMI-SPEC-340 е активна чернова 0.6.0; каноничният регистър е версия 0.8.0. Таблиците по-долу са исторически превод от 05.09.2026 г., а не актуална оценка. Вижте [актуалната английска матрица](https://openmanuscript.org/docs/governance/implementation-status-matrix/) и [каноничния регистър](https://openmanuscript.org/docs/governance/specification-registry/).
+**Актуална информация към 01.12.2026 г.:** OMI-SPEC-340 е активна чернова 0.7.0; каноничният регистър е версия 0.9.0. Таблиците по-долу са исторически превод от 05.09.2026 г., а не актуална оценка. Вижте [актуалната английска матрица](https://openmanuscript.org/docs/governance/implementation-status-matrix/) и [каноничния регистър](https://openmanuscript.org/docs/governance/specification-registry/).
 
 ## Метаданни на документа
 

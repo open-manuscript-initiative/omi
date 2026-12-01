@@ -35,11 +35,13 @@ Az alábbi 25 aktív tervezet a kanonikus regiszter aktuális verzióit mutatja,
 | `OMI-SPEC-310` | Platform API | 0.2.0 |
 | `OMI-SPEC-320` | Fájlformátum | 0.3.0 |
 | `OMI-SPEC-330` | Konténerarchitektúra | 0.2.0 |
-| `OMI-SPEC-340` | Import- és exportmodell | 0.6.0 |
+| `OMI-SPEC-340` | Import- és exportmodell | 0.7.0 |
 | `OMI-SPEC-350` | Képesség- és megfelelőségi modell | 0.1.0 |
 | `OMI-SPEC-360` | Kutatási projektmodell | 0.1.0 |
 
 {/* current-draft-versions:end */}
+
+**OMI-SPEC-340 Draft 0.7.0:** A 0.7.0-s tervezet a #297–#329 PR-ekben beépített integrált dokumentum- és vizuális adatcsere-referenciaprofilokat (13.62–13.64.8.10. szakasz) összegzi: szöveg, jegyzetek és csoportos bibliográfia, jegyzeten belüli hivatkozások, összevont és beágyazott táblázatok, formázott cellák és képaláírások, beágyazott raszterképek, vizuális hivatkozások, pontos képkivágás és keretgeometria, elméleti effektív PPI és korlátozott lebegőkép-kezelés JATS/HTML, DOCX/ODT és EPUB/IDML formátumokban. A konszolidált #329 ágon mind a négy CI-munkafolyamat sikeres. Ez korlátozott referenciabizonyíték, nem teljes natív alkalmazás-interoperabilitás, megjelenítési azonosság, kanonikus modellintegráció vagy Studio-megfelelőség. A 34 normatív követelmény, a meglévő séma- és profilazonosítók, valamint a Draft állapot változatlan.
 
 **OMI-SPEC-340 Draft 0.6.0:** a #273–#295 PR-ekben beépített, 13.40–13.61. szakaszokhoz tartozó bibliográfiai és hivatkozási referenciavizsgálatokat összegzi: strukturált közreműködők és csoportos hivatkozások (JATS–HTML, DOCX–ODT, EPUB–IDML), CSL-híd, szövegközi és jegyzetes stílusfeldolgozás, tételenkénti hivatkozási opciók, korlátozott Zotero- és Mendeley-adatkinyerés és normalizálás, BibTeX-, BibLaTeX- és RIS-rekordcsere, tudományos azonosítók és kapcsolatok, többnyelvű változatok és fordítási kapcsolatok. A végső összevont #295 ágon 406 natív adatcsere-teszt és 17 CSL-referencia-renderelési teszt sikeres. Ez korlátozott referenciabizonyíték, nem kanonikus modellintegráció, teljes formátumvalidáció, natív alkalmazások közötti igazolt interoperabilitás vagy Studio-megfelelőség. A 34 normatív követelmény, a meglévő séma- és profilazonosítók, valamint a Draft állapot változatlan.
 
