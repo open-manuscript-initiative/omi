@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openmanuscript.org/schemas/omi-execution-validation-plan-0.1.schema.json",
+  "title": "OMI candidate independently selected validation plan",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "profile": {
+      "const": "urn:omi:profile:execution-validation-plan:0.1.0"
+    },
+    "version": {
+      "const": "0.1.0"
+    },
+    "specVersion": {
+      "const": "0.7.0"
+    },
+    "executionDigest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "stages": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "role": {
+            "enum": [
+              "source",
+              "canonical",
+              "target"
+            ]
+          },
+          "format": {
+            "enum": [
+              "omi",
+              "docx",
+              "odt",
+              "jats",
+              "html",
+              "epub",
+              "idml"
+            ]
+          },
+          "formatVersion": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._+:-]{0,127}$"
+          },
+          "validator": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._+:-]{0,127}$"
+              },
+              "version": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._+:-]{0,127}$"
+              },
+              "configurationDigest": {
+                "type": "string",
+                "pattern": "^sha256:[a-f0-9]{64}$"
+              }
+            },
+            "required": [
+              "id",
+              "version",
+              "configurationDigest"
+            ]
+          },
+          "manifest": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "\\S"
+              },
+              "version": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "\\S"
+              },
+              "checks": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 512,
+                      "pattern": "\\S"
+                    },
+                    "version": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 512,
+                      "pattern": "\\S"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "version"
+                  ],
+                  "additionalProperties": false
+                },
+                "maxItems": 64,
+                "minItems": 1
+              }
+            },
+            "required": [
+              "id",
+              "version",
+              "checks"
+            ],
+            "additionalProperties": false
+          },
+          "representation": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._+:-]{0,127}$"
+          }
+        },
+        "required": [
+          "role",
+          "format",
+          "formatVersion",
+          "validator",
+          "manifest",
+          "representation"
+        ]
+      }
+    }
+  },
+  "required": [
+    "profile",
+    "version",
+    "specVersion",
+    "executionDigest",
+    "stages"
+  ]
+}
