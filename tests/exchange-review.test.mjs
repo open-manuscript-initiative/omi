@@ -564,3 +564,112 @@ test('structured loss reviewer preserves privacy and refuses empty material repo
   f.loss.events[0].severity='info';
   assert.ok(!JSON.stringify(reviewStructuredTransformation(structuredLossInput(f))).includes('PRIVATE'));
 });
+
+
+import {validateDiagnosticRegistry,localizeDiagnostic,negotiateContractBundle,expectedContractBundle,
+  reviewRegisteredLossCodes} from '../static/tools/diagnostic-registry-0.1.mjs';
+import {reviewRegisteredTransformation} from '../scripts/review-registered-transformation.mjs';
+const diagnosticRegistryBytes=await readFile(new URL('../static/examples/omi-exchange/0.1.0/diagnostic-registry.json',import.meta.url));
+const diagnosticRegistry=JSON.parse(diagnosticRegistryBytes);
+const registryStructural=new Ajv2020({strict:true}).compile(JSON.parse(await readFile(new URL('../static/schemas/omi-diagnostic-registry-0.1.schema.json',import.meta.url),'utf8')));
+const contractNegotiationStructural=new Ajv2020({strict:true}).compile(JSON.parse(await readFile(new URL('../static/schemas/omi-contract-negotiation-0.1.schema.json',import.meta.url),'utf8')));
+function contractNegotiation(){
+  return {profile:'urn:omi:profile:contract-negotiation:0.1.0',specVersion:diagnosticRegistry.specVersion,
+    registryVersion:diagnosticRegistry.version,registryDigest:transformationDigest(diagnosticRegistryBytes),contracts:expectedContractBundle()};
+}
+function registeredInput(f=structuredLossFixture(),q=contractNegotiation()){
+  return {...structuredLossInput(f),trustedRegistryBytes:diagnosticRegistryBytes,contractNegotiationBytes:transformationJSON(q)};
+}
+test('candidate diagnostic registry conforms and covers all current contract reviewer codes',async()=>{
+  assert.equal(registryStructural(diagnosticRegistry),true,JSON.stringify(registryStructural.errors));
+  assert.equal(validateDiagnosticRegistry(diagnosticRegistry).outcome,'valid-within-scope');
+  const reviewCodes=new Set(diagnosticRegistry.entries.filter(e=>e.kind==='review').map(e=>e.code));
+  for(const path of ['../static/tools/mapping-profile-0.1.mjs','../scripts/review-transformation-contract.mjs',
+    '../scripts/review-structured-transformation-loss.mjs','../static/tools/diagnostic-registry-0.1.mjs',
+    '../scripts/review-registered-transformation.mjs']){
+    const source=await readFile(new URL(path,import.meta.url),'utf8');
+    for(const [,code] of source.matchAll(/'([A-Z][A-Z0-9_]{2,63})'/g)){
+      if(['STRING','DEPTH','DUPLICATE'].includes(code))continue; // internal parser exceptions, not emitted diagnostics
+      assert.ok(reviewCodes.has(code),path+': '+code);
+    }
+  }
+  for(const c of expectedContractBundle()){
+    const schema=JSON.parse(await readFile(new URL('../static/schemas/'+c.schemaId.split('/').at(-1),import.meta.url),'utf8'));
+    assert.equal(schema.$id,c.schemaId);
+  }
+});
+test('diagnostic registry rejects duplicate IDs, missing translations and inconsistent severity',()=>{
+  for(const change of [r=>r.entries.push({...r.entries[0],severity:'warning'}),
+    r=>delete r.entries[0].messages.hu,r=>r.entries[0].messages.de=' ',
+    r=>r.entries[0].messages.en='invalid\ntext',r=>r.entries.find(e=>e.kind==='event'&&e.disposition==='normalized').severity='error',
+    r=>r.entries.find(e=>e.kind==='review').disposition='unknown',r=>r.contracts[0].version='0.2.0']){
+    const r=structuredClone(diagnosticRegistry);change(r);
+    assert.ok(!registryStructural(r)||validateDiagnosticRegistry(r).outcome==='invalid');
+  }
+});
+test('diagnostic localization retains code and severity, with deterministic English fallback',()=>{
+  const code='SOURCE_VERSION_UNKNOWN';
+  const localized=['en','hu','de'].map(l=>localizeDiagnostic(diagnosticRegistry,code,l));
+  assert.equal(new Set(localized.map(x=>x.message)).size,3);
+  assert.ok(localized.every(x=>x.code===code&&x.severity==='error'));
+  assert.deepEqual(localizeDiagnostic(diagnosticRegistry,code,'fr'),localized[0]);
+  const unknown=localizeDiagnostic(diagnosticRegistry,'PRIVATE_UNKNOWN_CODE','hu');
+  assert.equal(unknown.code,'DIAGNOSTIC_CODE_UNREGISTERED');
+  assert.ok(!JSON.stringify(unknown).includes('PRIVATE_UNKNOWN_CODE'));
+  assert.equal(localizeDiagnostic(diagnosticRegistry,'LAYOUT_OMITTED','de','event').kind,'event');
+  assert.equal(localizeDiagnostic(diagnosticRegistry,'LAYOUT_OMITTED','de','review').code,'DIAGNOSTIC_CODE_UNREGISTERED');
+});
+test('exact candidate bundle negotiation binds every schema and registry digest',()=>{
+  const q=contractNegotiation();
+  assert.equal(contractNegotiationStructural(q),true,JSON.stringify(contractNegotiationStructural.errors));
+  const digest=transformationDigest(diagnosticRegistryBytes);
+  assert.equal(negotiateContractBundle(diagnosticRegistry,q,digest).outcome,'compatible-within-scope');
+  q.contracts.reverse();
+  assert.equal(negotiateContractBundle(diagnosticRegistry,q,digest).outcome,'compatible-within-scope');
+  for(const [change,code] of [
+    [r=>r.registryVersion='0.2.0','REGISTRY_VERSION_MISMATCH'],
+    [r=>r.specVersion='0.8.0','SPEC_REVISION_MISMATCH'],
+    [r=>r.registryDigest='sha256:'+'f'.repeat(64),'REGISTRY_DIGEST_MISMATCH'],
+    [r=>r.contracts[0].version='0.2.0','CONTRACT_BUNDLE_MISMATCH'],
+    [r=>r.contracts[0].schemaId=r.contracts[1].schemaId,'CONTRACT_BUNDLE_MISMATCH'],
+    [r=>r.contracts.pop(),'CONTRACT_BUNDLE_MISMATCH'],
+    [r=>r.contracts[0]={...r.contracts[1]},'CONTRACT_BUNDLE_MISMATCH']]){
+    const r=contractNegotiation();change(r);const actual=negotiateContractBundle(diagnosticRegistry,r,digest);
+    assert.equal(actual.outcome,'incompatible');assert.ok(actual.diagnostics.some(d=>d.code===code));
+  }
+});
+test('registered loss codes enforce kind, disposition and declared severity',()=>{
+  const report=structuredLossFixture().loss;
+  assert.equal(reviewRegisteredLossCodes(diagnosticRegistry,report).outcome,'valid-within-scope');
+  for(const [change,code] of [
+    [e=>e.code='UNREGISTERED_PRIVATE','DIAGNOSTIC_CODE_UNREGISTERED'],
+    [e=>e.code='SOURCE_VERSION_UNKNOWN','DIAGNOSTIC_CODE_UNREGISTERED'],
+    [e=>e.consequenceCode='LAYOUT_OMITTED','DIAGNOSTIC_CODE_UNREGISTERED'],
+    [e=>e.code='FEATURE_DEGRADED','DIAGNOSTIC_DISPOSITION_MISMATCH'],
+    [e=>e.severity='error','DIAGNOSTIC_SEVERITY_MISMATCH']]){
+    const r=structuredClone(report);change(r.events[0]);
+    const actual=reviewRegisteredLossCodes(diagnosticRegistry,r);
+    assert.ok(actual.diagnostics.some(d=>d.code===code));assert.ok(!JSON.stringify(actual).includes('UNREGISTERED_PRIVATE'));
+  }
+  assert.equal(reviewRegisteredLossCodes(diagnosticRegistry,{events:[]},'CANCELLED').outcome,'valid-within-scope');
+  assert.equal(reviewRegisteredLossCodes(diagnosticRegistry,{events:[]},'LAYOUT_OMITTED').outcome,'invalid');
+});
+test('registered transformation composition checks actual registry bytes and prior report bindings',()=>{
+  const input=registeredInput(),before=JSON.stringify(input),actual=reviewRegisteredTransformation(input);
+  assert.equal(actual.outcome,'consistent-within-scope');assert.equal(actual.evidenceStatus,'unverified');
+  assert.deepEqual(reviewRegisteredTransformation(input),actual);assert.equal(JSON.stringify(input),before);
+  const tampered=Buffer.concat([diagnosticRegistryBytes,Buffer.from(' ')]);
+  assert.ok(reviewRegisteredTransformation({...input,trustedRegistryBytes:tampered}).diagnostics.some(d=>d.code==='REGISTRY_DIGEST_MISMATCH'));
+  const f=structuredLossFixture();f.loss.events[0].code='NEW_VENDOR_CODE';
+  assert.ok(reviewRegisteredTransformation(registeredInput(f)).diagnostics.some(d=>d.code==='DIAGNOSTIC_CODE_UNREGISTERED'));
+  const g=structuredLossFixture();g.loss.sourceDigest=g.loss.targetDigest;
+  assert.ok(reviewRegisteredTransformation(registeredInput(g)).diagnostics.some(d=>d.code==='LOSS_REPORT_SUBJECT_MISMATCH'));
+});
+test('registered transformation rejects ambiguous registry JSON and unknown contract fields',()=>{
+  const input=registeredInput();
+  const duplicate=Buffer.from(diagnosticRegistryBytes.toString().replace('"version": "0.1.0"','"version": "0.1.0", "version": "0.1.0"'));
+  assert.deepEqual(reviewRegisteredTransformation({...input,trustedRegistryBytes:duplicate}).diagnostics,[{code:'INVALID_OR_AMBIGUOUS_JSON'}]);
+  const q=contractNegotiation();q.unknown=true;
+  assert.equal(contractNegotiationStructural(q),false);
+  assert.deepEqual(reviewRegisteredTransformation({...input,contractNegotiationBytes:transformationJSON(q)}).diagnostics,[{code:'DIAGNOSTIC_CONTRACT_SCHEMA_INVALID'}]);
+});
