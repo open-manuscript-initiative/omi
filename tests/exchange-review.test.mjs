@@ -586,7 +586,7 @@ test('candidate diagnostic registry conforms and covers all current contract rev
   const reviewCodes=new Set(diagnosticRegistry.entries.filter(e=>e.kind==='review').map(e=>e.code));
   for(const path of ['../static/tools/mapping-profile-0.1.mjs','../scripts/review-transformation-contract.mjs',
     '../scripts/review-structured-transformation-loss.mjs','../static/tools/diagnostic-registry-0.1.mjs',
-    '../scripts/review-registered-transformation.mjs','../scripts/review-semantic-invariants.mjs','../static/tools/cross-format-test-matrix-0.1.mjs']){
+    '../scripts/review-registered-transformation.mjs','../scripts/review-semantic-invariants.mjs','../static/tools/cross-format-test-matrix-0.1.mjs','../scripts/review-two-leg-execution.mjs']){
     const source=await readFile(new URL(path,import.meta.url),'utf8');
     for(const [,code] of source.matchAll(/'([A-Z][A-Z0-9_]{2,63})'/g)){
       if(['STRING','DEPTH','DUPLICATE'].includes(code))continue; // internal parser exceptions, not emitted diagnostics
@@ -851,4 +851,156 @@ test('cross-format planning is deterministic and does not mutate or disclose sou
   assert.deepEqual(planCrossFormatTests(crossMatrix,invariantCatalog,q),planCrossFormatTests(crossMatrix,invariantCatalog,q));
   assert.equal(JSON.stringify([crossMatrix,invariantCatalog,q]),before);
   assert.equal(planCrossFormatTests(null,invariantCatalog,q).outcome,'invalid');
+});
+
+
+import {reviewTwoLegExecution,getCrossFormatMatrixDigest} from '../scripts/review-two-leg-execution.mjs';
+function twoLegFixture(source='docx',target='odt',classId='core-semantic-exchange'){
+  const policy=invariantPolicy(classId,source===target?'source-returned':'source-target');
+  const required=policy.required.map(i=>i.id);
+  const a=transformationFixture(),b=transformationFixture();
+  const configure=(f,direction,from,to,requestId)=>{
+    const externalVersion='synthetic-1';
+    f.p.id='urn:omi:mapping:'+requestId;
+    f.p.operation=direction;
+    f.p.source={format:from,versions:[from==='omi'?'0.3.0':externalVersion]};
+    f.p.target={format:to,versions:[to==='omi'?'0.3.0':externalVersion]};
+    f.p.invariants={required:[...required],optional:[]};
+    f.p.rules=required.map(id=>({id,feature:id,sourceConstructs:['source:'+id],targetConstructs:['target:'+id],
+      cardinality:'one-to-one',disposition:'preserved',identity:'none',order:'preserve',invariants:[id],transformation:null}));
+    f.profileBytes=transformationJSON(f.p);
+    f.q.requestId=requestId;f.q.negotiation=mappingRequest(f.p);f.q.mappingDigest=transformationDigest(f.profileBytes);
+    f.r.requestId=requestId;f.r.mappingDigest=f.q.mappingDigest;
+    f.r.invariants=required.map(id=>({id,outcome:'pass',evidenceDigest:transformationDigest(Buffer.from(id))}));
+  };
+  configure(a,'import',source,'omi','import-job');
+  configure(b,'export','omi',target,'export-job');
+  a.sourceBytes=Buffer.from('external source');a.outputBytes=Buffer.from('synthetic canonical candidate');
+  b.sourceBytes=Buffer.from(a.outputBytes);b.outputBytes=Buffer.from('external output');
+  const observations=invariantFixture(policy);
+  observations.sourceFormat=source;observations.returnedFormat=target;
+  return {a,b,policy,observations,statusOverride:null,omitEvidence:false};
+}
+function bindTwoLeg(f){
+  f.q.sourceArtifact={digest:transformationDigest(f.sourceBytes),bytes:f.sourceBytes.length};
+  f.r.sourceDigest=f.q.sourceArtifact.digest;f.r.recovery.originalDigest=f.q.sourceArtifact.digest;
+  if(f.outputBytes!==undefined){
+    const n=f.q.negotiation.target;
+    f.r.candidate={format:n.format,version:n.version,digest:transformationDigest(f.outputBytes),
+      bytes:f.outputBytes.length,acceptance:'review-required'};
+    f.r.validation.subjectDigest=f.r.candidate.digest;
+  }
+  return transformationInput(f);
+}
+function terminateTwoLeg(f,status='failed'){
+  delete f.outputBytes;
+  Object.assign(f.r,{status,coverage:'incomplete',candidate:null,
+    validation:{outcome:'not-run',subjectDigest:null,evidenceDigest:null},invariants:[],
+    loss:{state:'unknown',reportDigest:null},terminationCode:status.toUpperCase()});
+}
+function twoLegInput(f){
+  const importLeg=bindTwoLeg(f.a),exportLeg=f.b?bindTwoLeg(f.b):undefined;
+  const policyBytes=transformationJSON(f.policy),contractNegotiationBytes=transformationJSON(contractNegotiation());
+  const binding=leg=>({requestDigest:transformationDigest(leg.requestBytes),
+    resultDigest:transformationDigest(leg.resultBytes),profileDigest:transformationDigest(leg.profileBytes)});
+  const completed=f.b&&f.a.outputBytes!==undefined&&f.b.outputBytes!==undefined;
+  let semanticEvidence;
+  if(completed&&!f.omitEvidence){
+    f.observations.policy=f.policy;f.observations.sourceBytes=f.a.sourceBytes;
+    f.observations.returnedBytes=f.b.outputBytes;
+    const evidence=invariantInput(f.observations);
+    semanticEvidence={evidenceBytes:evidence.evidenceBytes,sourceSnapshotBytes:evidence.sourceSnapshotBytes,
+      returnedSnapshotBytes:evidence.returnedSnapshotBytes};
+  }
+  const status=f.statusOverride??(!f.a.outputBytes?f.a.r.status:!f.b?f.a.r.status:!f.b.outputBytes?f.b.r.status:
+    [f.a.r.status,f.b.r.status].includes('completed-with-loss')?'completed-with-loss':'completed');
+  const e={profile:'urn:omi:profile:two-leg-execution:0.1.0',version:'0.1.0',specVersion:'0.7.0',executionId:'execution-1',
+    matrixDigest:getCrossFormatMatrixDigest(),policyDigest:transformationDigest(policyBytes),
+    registryDigest:transformationDigest(diagnosticRegistryBytes),contractNegotiationDigest:transformationDigest(contractNegotiationBytes),
+    source:{format:f.a.q.negotiation.source.format,version:f.a.q.negotiation.source.version,digest:f.a.q.sourceArtifact.digest},
+    target:{format:f.observations.returnedFormat,version:'synthetic-1'},canonicalVersion:'0.3.0',classId:f.policy.class,
+    import:binding(importLeg),export:exportLeg?binding(exportLeg):null,canonicalDigest:f.a.r.candidate?.digest??null,
+    outputDigest:f.b?.r.candidate?.digest??null,semanticEvidenceDigest:semanticEvidence?transformationDigest(semanticEvidence.evidenceBytes):null,
+    status,acceptance:'review-only'};
+  return {executionBytes:transformationJSON(e),policyBytes,trustedRegistryBytes:diagnosticRegistryBytes,
+    contractNegotiationBytes,importLeg,exportLeg,semanticEvidence};
+}
+function alterExecution(input,change){
+  const e=JSON.parse(input.executionBytes);change(e);return {...input,executionBytes:transformationJSON(e)};
+}
+function twoLegInvalid(input,code){
+  const before=JSON.stringify(input),r=reviewTwoLegExecution(input);
+  assert.equal(r.outcome,'invalid');assert.ok(r.diagnostics.some(d=>d.code===code),JSON.stringify(r));
+  assert.deepEqual(reviewTwoLegExecution(input),r);assert.equal(JSON.stringify(input),before);
+}
+test('two-leg execution binds all 36 synthetic routes without certifying canonical semantics',()=>{
+  for(const route of crossMatrix.routes){
+    const f=twoLegFixture(route.source,route.target);
+    const input=twoLegInput(f),before=JSON.stringify(input),r=reviewTwoLegExecution(input);
+    assert.equal(r.outcome,'indeterminate',JSON.stringify(r));assert.equal(r.reportedStatus,'completed');
+    assert.equal(r.canonicalStatus,'unverified');assert.equal(r.steps.length,2);
+    assert.equal(r.steps[0].structuredReview,'indeterminate');assert.equal(r.semantic.requiredObservationOutcome,'indeterminate');
+    assert.deepEqual(reviewTwoLegExecution(input),r);assert.equal(JSON.stringify(input),before);
+  }
+});
+test('two-leg execution rejects replaced canonical bytes even with individually rebound legs',()=>{
+  const f=twoLegFixture();f.b.sourceBytes=Buffer.from('substituted canonical data');
+  twoLegInvalid(twoLegInput(f),'SOURCE_BINDING_MISMATCH');
+  const g=twoLegFixture();g.b.q.requestId=g.a.q.requestId;g.b.r.requestId=g.a.q.requestId;
+  twoLegInvalid(twoLegInput(g),'REQUEST_BINDING_MISMATCH');
+});
+test('two-leg execution pins matrix, policy, registry, exact requests and output digests',()=>{
+  const input=twoLegInput(twoLegFixture());
+  for(const key of ['matrixDigest','policyDigest','registryDigest','contractNegotiationDigest'])
+    twoLegInvalid(alterExecution(input,e=>e[key]='sha256:'+'f'.repeat(64)),'REQUEST_BINDING_MISMATCH');
+  twoLegInvalid(alterExecution(input,e=>e.import.resultDigest='sha256:'+'f'.repeat(64)),'REQUEST_BINDING_MISMATCH');
+  twoLegInvalid(alterExecution(input,e=>e.canonicalDigest='sha256:'+'f'.repeat(64)),'OUTPUT_BINDING_MISMATCH');
+  twoLegInvalid(alterExecution(input,e=>e.outputDigest='sha256:'+'f'.repeat(64)),'OUTPUT_BINDING_MISMATCH');
+  twoLegInvalid(alterExecution(input,e=>e.canonicalVersion='0.4.0'),'ROUTE_MISMATCH');
+});
+test('two-leg execution preserves the class minimum and privacy across both legs',()=>{
+  const f=twoLegFixture();f.b.q.privateData='included';
+  twoLegInvalid(twoLegInput(f),'POLICY_UNRESOLVED');
+  const g=twoLegFixture();g.a.q.privateData='redacted';g.b.q.privateData='excluded';
+  assert.equal(reviewTwoLegExecution(twoLegInput(g)).outcome,'indeterminate');
+  const h=twoLegFixture();const removed=h.b.p.invariants.required.pop();
+  h.b.p.rules=h.b.p.rules.filter(r=>r.id!==removed);h.b.q.negotiation.requiredInvariants=h.b.p.invariants.required;
+  h.b.r.invariants=h.b.r.invariants.filter(r=>r.id!==removed);
+  h.b.profileBytes=transformationJSON(h.b.p);h.b.q.mappingDigest=transformationDigest(h.b.profileBytes);h.b.r.mappingDigest=h.b.q.mappingDigest;
+  twoLegInvalid(twoLegInput(h),'REQUIRED_INVARIANT_UNAVAILABLE');
+});
+test('two-leg completion retains loss status and requires matching semantic evidence',()=>{
+  const f=twoLegFixture();f.a.r.status='completed-with-loss';f.a.r.coverage='incomplete';f.a.r.loss.state='unknown';
+  const r=reviewTwoLegExecution(twoLegInput(f));assert.equal(r.reportedStatus,'completed-with-loss');assert.equal(r.outcome,'indeterminate');
+  f.statusOverride='completed';twoLegInvalid(twoLegInput(f),'UNQUALIFIED_COMPLETION');
+  const g=twoLegFixture();g.omitEvidence=true;twoLegInvalid(twoLegInput(g),'INVARIANT_EVIDENCE_REQUIRED');
+  const h=twoLegFixture();h.observations.returned.blocks[0].text='changed';
+  const changed=reviewTwoLegExecution(twoLegInput(h));assert.equal(changed.outcome,'fail');assert.equal(changed.reportedStatus,'completed');
+  assert.equal(changed.semantic.invariants.find(i=>i.id==='text').outcome,'fail');
+});
+test('failed or cancelled import prevents export and candidate exposure',()=>{
+  for(const status of ['failed','cancelled']){
+    const f=twoLegFixture();terminateTwoLeg(f.a,status);f.b=null;
+    const r=reviewTwoLegExecution(twoLegInput(f));
+    assert.equal(r.outcome,'indeterminate',JSON.stringify(r));assert.equal(r.reportedStatus,status);assert.equal(r.steps.length,1);
+    twoLegInvalid(alterExecution(twoLegInput(f),e=>e.outputDigest='sha256:'+'a'.repeat(64)),'TERMINATED_CANDIDATE_FORBIDDEN');
+  }
+  const g=twoLegFixture();terminateTwoLeg(g.a);
+  twoLegInvalid(twoLegInput(g),'TERMINATED_CANDIDATE_FORBIDDEN');
+});
+test('failed export preserves the imported candidate but cannot expose a final candidate',()=>{
+  const f=twoLegFixture();terminateTwoLeg(f.b,'cancelled');
+  const input=twoLegInput(f),r=reviewTwoLegExecution(input);
+  assert.equal(r.outcome,'indeterminate',JSON.stringify(r));assert.equal(r.reportedStatus,'cancelled');assert.equal(r.steps.length,2);
+  assert.equal(r.semantic,null);
+  twoLegInvalid(alterExecution(input,e=>e.status='completed'),'UNQUALIFIED_COMPLETION');
+  twoLegInvalid(alterExecution(input,e=>e.outputDigest='sha256:'+'a'.repeat(64)),'TERMINATED_CANDIDATE_FORBIDDEN');
+});
+test('two-leg evidence rejects wrong route, malformed manifest and unbound snapshots',()=>{
+  const input=twoLegInput(twoLegFixture());
+  twoLegInvalid(alterExecution(input,e=>e.classId='preservation-round-trip'),'ROUTE_MISMATCH');
+  twoLegInvalid(alterExecution(input,e=>e.acceptance='accepted'),'CONTRACT_SCHEMA_INVALID');
+  twoLegInvalid({...input,executionBytes:Buffer.from('{"version":"0.1.0","version":"0.1.0"}')},'INVALID_OR_AMBIGUOUS_JSON');
+  const bad={...input,semanticEvidence:{...input.semanticEvidence,returnedSnapshotBytes:Buffer.from('{}')}};
+  twoLegInvalid(bad,'CONTRACT_SCHEMA_INVALID');
 });
