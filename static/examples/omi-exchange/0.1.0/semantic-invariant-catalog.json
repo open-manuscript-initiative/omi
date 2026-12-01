@@ -1,0 +1,278 @@
+{
+  "profile": "urn:omi:profile:semantic-invariant-catalog:0.1.0",
+  "version": "0.1.0",
+  "specVersion": "0.7.0",
+  "status": "draft",
+  "invariants": [
+    {
+      "id": "alt-text",
+      "domain": "accessibility",
+      "normalizations": [
+        "exact"
+      ],
+      "scope": "Alternative text and associated image identity.",
+      "snapshotComparison": null
+    },
+    {
+      "id": "asset-bytes",
+      "domain": "preservation",
+      "normalizations": [
+        "exact"
+      ],
+      "scope": "Byte identity of corresponding embedded assets.",
+      "snapshotComparison": null
+    },
+    {
+      "id": "asset-linkage",
+      "domain": "semantic",
+      "normalizations": [
+        "exact"
+      ],
+      "scope": "Asset identities and references, including placement semantics.",
+      "snapshotComparison": null
+    },
+    {
+      "id": "binary-equivalence",
+      "domain": "binary",
+      "normalizations": [
+        "exact"
+      ],
+      "scope": "Exact equality of the whole artifact on a same-format return leg.",
+      "snapshotComparison": null
+    },
+    {
+      "id": "block-identity-order",
+      "domain": "semantic",
+      "normalizations": [
+        "exact"
+      ],
+      "scope": "Ordered stable block identifiers; no remapping in this observer.",
+      "snapshotComparison": "block-identity-order"
+    },
+    {
+      "id": "citation-linkage",
+      "domain": "semantic",
+      "normalizations": [
+        "exact"
+      ],
+      "scope": "Citation occurrences, grouped targets and bibliographic identity.",
+      "snapshotComparison": null
+    },
+    {
+      "id": "contributors",
+      "domain": "semantic",
+      "normalizations": [
+        "exact"
+      ],
+      "scope": "Contributor attribution, roles and linked identities.",
+      "snapshotComparison": null
+    },
+    {
+      "id": "cross-reference-linkage",
+      "domain": "semantic",
+      "normalizations": [
+        "exact"
+      ],
+      "scope": "Typed cross-reference anchors and resolved target identities.",
+      "snapshotComparison": null
+    },
+    {
+      "id": "document-identity",
+      "domain": "semantic",
+      "normalizations": [
+        "exact"
+      ],
+      "scope": "Document identity where declared preservable.",
+      "snapshotComparison": null
+    },
+    {
+      "id": "extension-survival",
+      "domain": "preservation",
+      "normalizations": [
+        "exact"
+      ],
+      "scope": "Retention and restoration of unknown or namespaced extension data.",
+      "snapshotComparison": null
+    },
+    {
+      "id": "hierarchy",
+      "domain": "semantic",
+      "normalizations": [
+        "exact"
+      ],
+      "scope": "Block parent links and semantic roles.",
+      "snapshotComparison": "hierarchy"
+    },
+    {
+      "id": "language",
+      "domain": "semantic",
+      "normalizations": [
+        "exact"
+      ],
+      "scope": "Block and item language declarations; not span-level language.",
+      "snapshotComparison": "language"
+    },
+    {
+      "id": "layout-geometry",
+      "domain": "layout",
+      "normalizations": [
+        "exact"
+      ],
+      "scope": "Declared or rendered physical geometry under a pinned rendering policy.",
+      "snapshotComparison": null
+    },
+    {
+      "id": "metadata",
+      "domain": "semantic",
+      "normalizations": [
+        "exact"
+      ],
+      "scope": "Document metadata values and meaning.",
+      "snapshotComparison": null
+    },
+    {
+      "id": "note-linkage",
+      "domain": "semantic",
+      "normalizations": [
+        "exact"
+      ],
+      "scope": "Note identities, call anchors, classes and target linkage.",
+      "snapshotComparison": null
+    },
+    {
+      "id": "note-navigation",
+      "domain": "accessibility",
+      "normalizations": [
+        "exact"
+      ],
+      "scope": "Note navigation and back-reference relationships.",
+      "snapshotComparison": null
+    },
+    {
+      "id": "pagination",
+      "domain": "layout",
+      "normalizations": [
+        "exact"
+      ],
+      "scope": "Physical page boundaries and page assignments.",
+      "snapshotComparison": null
+    },
+    {
+      "id": "reading-order",
+      "domain": "accessibility",
+      "normalizations": [
+        "exact"
+      ],
+      "scope": "Logical reading order, independent of physical pagination.",
+      "snapshotComparison": null
+    },
+    {
+      "id": "revision-history",
+      "domain": "preservation",
+      "normalizations": [
+        "exact"
+      ],
+      "scope": "Revision graph and attributed changes.",
+      "snapshotComparison": null
+    },
+    {
+      "id": "source-provenance",
+      "domain": "preservation",
+      "normalizations": [
+        "exact"
+      ],
+      "scope": "Recoverable source and transformation provenance.",
+      "snapshotComparison": null
+    },
+    {
+      "id": "span-formatting",
+      "domain": "semantic",
+      "normalizations": [
+        "exact"
+      ],
+      "scope": "Meaningful inline formatting and language spans.",
+      "snapshotComparison": null
+    },
+    {
+      "id": "table-headers",
+      "domain": "accessibility",
+      "normalizations": [
+        "exact"
+      ],
+      "scope": "Header roles and cell associations.",
+      "snapshotComparison": null
+    },
+    {
+      "id": "table-structure",
+      "domain": "semantic",
+      "normalizations": [
+        "exact"
+      ],
+      "scope": "Cell topology, ordering, spans and headers.",
+      "snapshotComparison": null
+    },
+    {
+      "id": "text",
+      "domain": "semantic",
+      "normalizations": [
+        "exact",
+        "unicode-nfc"
+      ],
+      "scope": "Lexical block text with exact block identity and order; optional NFC only.",
+      "snapshotComparison": "text"
+    }
+  ],
+  "classes": [
+    {
+      "id": "core-semantic-exchange",
+      "required": [
+        "asset-linkage",
+        "block-identity-order",
+        "citation-linkage",
+        "contributors",
+        "cross-reference-linkage",
+        "hierarchy",
+        "language",
+        "metadata",
+        "note-linkage",
+        "span-formatting",
+        "table-structure",
+        "text"
+      ]
+    },
+    {
+      "id": "preservation-round-trip",
+      "required": [
+        "asset-bytes",
+        "asset-linkage",
+        "block-identity-order",
+        "citation-linkage",
+        "contributors",
+        "cross-reference-linkage",
+        "extension-survival",
+        "hierarchy",
+        "language",
+        "metadata",
+        "note-linkage",
+        "source-provenance",
+        "span-formatting",
+        "table-structure",
+        "text"
+      ]
+    },
+    {
+      "id": "publication-projection",
+      "required": [
+        "alt-text",
+        "asset-linkage",
+        "citation-linkage",
+        "hierarchy",
+        "language",
+        "note-navigation",
+        "reading-order",
+        "table-headers",
+        "text"
+      ]
+    }
+  ]
+}
