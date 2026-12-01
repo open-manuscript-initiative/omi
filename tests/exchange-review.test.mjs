@@ -586,7 +586,7 @@ test('candidate diagnostic registry conforms and covers all current contract rev
   const reviewCodes=new Set(diagnosticRegistry.entries.filter(e=>e.kind==='review').map(e=>e.code));
   for(const path of ['../static/tools/mapping-profile-0.1.mjs','../scripts/review-transformation-contract.mjs',
     '../scripts/review-structured-transformation-loss.mjs','../static/tools/diagnostic-registry-0.1.mjs',
-    '../scripts/review-registered-transformation.mjs','../scripts/review-semantic-invariants.mjs']){
+    '../scripts/review-registered-transformation.mjs','../scripts/review-semantic-invariants.mjs','../static/tools/cross-format-test-matrix-0.1.mjs']){
     const source=await readFile(new URL(path,import.meta.url),'utf8');
     for(const [,code] of source.matchAll(/'([A-Z][A-Z0-9_]{2,63})'/g)){
       if(['STRING','DEPTH','DUPLICATE'].includes(code))continue; // internal parser exceptions, not emitted diagnostics
@@ -769,4 +769,86 @@ test('semantic invariant policy and evidence reject ambiguous JSON and invalid s
   assert.deepEqual(reviewSemanticInvariants(invariantInput(f)).diagnostics,[{code:'INCOMPLETE_EVIDENCE_COVERAGE'}]);
   const privateFixture=invariantFixture();privateFixture.returned.blocks[0].text='PRIVATE';
   assert.ok(!JSON.stringify(reviewSemanticInvariants(invariantInput(privateFixture))).includes('PRIVATE'));
+});
+
+
+import {validateCrossFormatMatrix,planCrossFormatTests} from '../static/tools/cross-format-test-matrix-0.1.mjs';
+const crossMatrix=JSON.parse(await readFile(new URL('../static/examples/omi-exchange/0.1.0/cross-format-test-matrix.json',import.meta.url),'utf8'));
+const crossStructural=new Ajv2020({strict:true}).compile(JSON.parse(await readFile(new URL('../static/schemas/omi-cross-format-test-matrix-0.1.schema.json',import.meta.url),'utf8')));
+test('cross-format matrix has exactly twelve canonical legs and thirty-six composed routes',()=>{
+  assert.equal(crossStructural(crossMatrix),true,JSON.stringify(crossStructural.errors));
+  assert.equal(validateCrossFormatMatrix(crossMatrix).outcome,'valid-within-scope');
+  assert.equal(crossMatrix.legs.length,12);
+  assert.equal(crossMatrix.routes.length,36);
+  assert.equal(crossMatrix.routes.filter(r=>r.source===r.target).length,6);
+  assert.equal(crossMatrix.routes.filter(r=>r.reference==='paired-reference-inventory').length,6);
+  assert.ok(crossMatrix.legs.every(l=>l.status==='unverified'));
+  assert.ok(crossMatrix.routes.every(r=>r.status==='unverified'));
+});
+test('all seventy-two class-specific cross-format plans retain unverified status',()=>{
+  let count=0;
+  for(const route of crossMatrix.routes){
+    for(const classId of route.classes){
+      const p=planCrossFormatTests(crossMatrix,invariantCatalog,{source:route.source,target:route.target,classId});
+      assert.equal(p.outcome,'indeterminate');
+      assert.equal(p.coverage,'incomplete');
+      assert.equal(p.canonicalStatus,'unverified');
+      assert.deepEqual(p.legs.map(l=>l.id),route.legs);
+      assert.equal(p.legs[0].target,'omi');assert.equal(p.legs[1].source,'omi');
+      const required=invariantCatalog.classes.find(c=>c.id===classId).required;
+      assert.deepEqual(p.required.map(i=>i.id),[...required].sort());
+      assert.ok(p.required.every(i=>i.outcome==='indeterminate'));
+      assert.ok(p.tests.every(t=>t.status==='not-run'));
+      assert.equal(p.tests.length,route.source===route.target?10:9);
+      assert.equal(Boolean(p.reference),route.reference==='paired-reference-inventory');
+      count++;
+    }
+  }
+  assert.equal(count,72);
+});
+test('matrix rejects omitted, duplicate, reordered-leg or incompatible route declarations',()=>{
+  for(const change of [m=>m.legs.pop(),m=>m.routes.pop(),m=>m.legs[1]={...m.legs[0]},
+    m=>m.routes[1]={...m.routes[0]},m=>m.routes[0].legs.reverse(),
+    m=>m.routes[0].classes[1]='publication-projection',
+    m=>m.legs[0].target='html',m=>m.routes[0].target='odt']){
+    const m=structuredClone(crossMatrix);change(m);
+    assert.ok(!crossStructural(m)||validateCrossFormatMatrix(m).outcome==='invalid');
+  }
+});
+test('paired reference declarations cannot be promoted or extrapolated transitively',()=>{
+  for(const change of [m=>m.routes[1].status='verified',m=>m.legs[0].status='verified',
+    m=>m.referenceRoutes[0].status='passed',m=>m.referenceRoutes[0].target='html',
+    m=>m.referenceRoutes[0].runner=m.referenceRoutes[2].runner,
+    m=>m.routes.find(r=>r.source==='docx'&&r.target==='html').reference='paired-reference-inventory']){
+    const m=structuredClone(crossMatrix);change(m);
+    assert.ok(!crossStructural(m)||validateCrossFormatMatrix(m).outcome==='invalid');
+  }
+  const p=planCrossFormatTests(crossMatrix,invariantCatalog,{source:'docx',target:'html',classId:'core-semantic-exchange'});
+  assert.equal(p.reference,null);assert.equal(p.outcome,'indeterminate');
+});
+test('paired reference inventory points to existing runner profiles and test methods',async()=>{
+  for(const row of crossMatrix.referenceRoutes){
+    const runner=await readFile(new URL('../'+row.runner,import.meta.url),'utf8');
+    const source=await readFile(new URL('../'+row.test,import.meta.url),'utf8');
+    assert.ok(runner.includes(row.profile),row.runner);
+    assert.ok(source.includes('def '+row.testMethod+'('),row.test);
+    assert.ok(source.includes('"'+row.source+'"')&&source.includes('"'+row.target+'"'),row.test);
+  }
+});
+test('route class planning rejects incompatible classes and catalog references',()=>{
+  for(const q of [{source:'pdf',target:'docx',classId:'core-semantic-exchange'},
+    {source:'docx',target:'odt',classId:'preservation-round-trip'},
+    {source:'docx',target:'docx',classId:'publication-projection'},
+    {source:'omi',target:'epub',classId:'core-semantic-exchange'}]){
+    assert.equal(planCrossFormatTests(crossMatrix,invariantCatalog,q).outcome,'invalid');
+  }
+  const c=structuredClone(invariantCatalog);c.classes.find(x=>x.id==='core-semantic-exchange').required.push('unknown');
+  assert.equal(planCrossFormatTests(crossMatrix,c,{source:'docx',target:'odt',classId:'core-semantic-exchange'}).outcome,'invalid');
+});
+test('cross-format planning is deterministic and does not mutate or disclose source data',()=>{
+  const q={source:'epub',target:'idml',classId:'publication-projection'};
+  const before=JSON.stringify([crossMatrix,invariantCatalog,q]);
+  assert.deepEqual(planCrossFormatTests(crossMatrix,invariantCatalog,q),planCrossFormatTests(crossMatrix,invariantCatalog,q));
+  assert.equal(JSON.stringify([crossMatrix,invariantCatalog,q]),before);
+  assert.equal(planCrossFormatTests(null,invariantCatalog,q).outcome,'invalid');
 });
