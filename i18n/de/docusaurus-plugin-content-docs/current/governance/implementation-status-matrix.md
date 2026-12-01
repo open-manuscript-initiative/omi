@@ -35,11 +35,13 @@ Die 25 aktiven Entwürfe entsprechen dem aktuellen kanonischen Register, nicht d
 | `OMI-SPEC-310` | Plattform-API | 0.2.0 |
 | `OMI-SPEC-320` | Dateiformat | 0.3.0 |
 | `OMI-SPEC-330` | Containerarchitektur | 0.2.0 |
-| `OMI-SPEC-340` | Import- und Exportmodell | 0.7.0 |
+| `OMI-SPEC-340` | Import- und Exportmodell | 0.8.0 |
 | `OMI-SPEC-350` | Fähigkeits- und Konformitätsmodell | 0.1.0 |
 | `OMI-SPEC-360` | Forschungsprojektmodell | 0.1.0 |
 
 {/* current-draft-versions:end */}
+
+**OMI-SPEC-340 Draft 0.8.0:** Draft 0.8.0 konsolidiert die experimentellen Verträge und Referenzprüfer der kanonischen Austauscharchitektur (PRs #331–#343; Abschnitte 13.65–13.73). Neben Mapping-, Aushandlungs-, Transformations- und Verlustberichtmodellen umfasst der Entwurf 135 Diagnosecodes mit englischen, ungarischen und deutschen Meldungen, 24 Invarianten, drei Konformitätsklassen, zwölf kanonische Import-/Exportpfade, 36 zusammengesetzte Routen und 72 Testpläne. Hinzu kommen zweistufige Nachweisbindung, lokale und externe Validatoren, Sicherheits-, Datenschutz- und Barrierefreiheitsbeobachtungen, Studio-Adapterverträge und die Konformitätsprüfung mit zwölf Prüfschritten. Alle PR-bezogenen CI-Workflows der konsolidierten Stände #338 und #343 waren erfolgreich. Dies belegt weder produktive Konvertierung noch vollständige native Interoperabilität oder tatsächliche Studio-Integration. Die 34 normativen Anforderungen, vorhandene Schema- und Profilkennungen, festgelegte Vertragsrevisionen und der Draft-Status bleiben unverändert.
 
 **OMI-SPEC-340 Draft 0.7.0:** Draft 0.7.0 konsolidiert die integrierten Dokument- und visuellen Austauschreferenzprofile der Abschnitte 13.62–13.64.8.10 (PRs #297–#329): Text, Noten und gruppierte Bibliografie, Zitationen in Noten, verbundene und verschachtelte Tabellen, formatierte Zellen und Bildunterschriften, eingebettete Rasterbilder, visuelle Verweise, exakte Bildausschnitte und Rahmengeometrie, theoretische effektive PPI sowie eingeschränkte schwebende Bilder in JATS/HTML, DOCX/ODT und EPUB/IDML. Alle vier CI-Workflows auf dem konsolidierten Stand #329 waren erfolgreich. Diese begrenzten Referenznachweise belegen weder vollständige native Anwendungsinteroperabilität noch Layoutgleichheit, kanonische Modellintegration oder Studio-Konformität. Alle 34 normativen Anforderungen, vorhandene Schema- und Profilkennungen und der Draft-Status bleiben unverändert.
 
