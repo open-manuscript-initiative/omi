@@ -14,6 +14,10 @@ on:
       - 'scripts/validate-core-implementation-evidence.mjs'
       - 'scripts/validate-readiness-inventory.mjs'
       - 'tests/core-review.test.mjs'
+      - 'tests/exchange-review.test.mjs'
+      - 'scripts/execute-external-xml-validation.mjs'
+      - 'scripts/review-application-observation.mjs'
+      - 'static/schemas/omi-application-observation-*.schema.json'
       - 'tests/core-implementation-evidence.test.mjs'
       - 'package.json'
       - '.github/workflows/core-model-review.yml'
@@ -32,7 +36,11 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Install external XML validator
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libxml2-utils
       - run: npm run test:core-models
+        env:
+          OMI_REQUIRE_XMLLINT: '1'
       - run: node scripts/validate-core-review.mjs --report test-results/core-review.json
       - run: node scripts/validate-core-implementation-evidence.mjs --report test-results/core-implementation-evidence.json
       - uses: actions/upload-artifact@v4
