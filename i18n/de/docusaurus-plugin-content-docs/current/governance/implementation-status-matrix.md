@@ -35,11 +35,13 @@ Die 25 aktiven Entwürfe entsprechen dem aktuellen kanonischen Register, nicht d
 | `OMI-SPEC-310` | Plattform-API | 0.2.0 |
 | `OMI-SPEC-320` | Dateiformat | 0.3.0 |
 | `OMI-SPEC-330` | Containerarchitektur | 0.2.0 |
-| `OMI-SPEC-340` | Import- und Exportmodell | 0.5.0 |
+| `OMI-SPEC-340` | Import- und Exportmodell | 0.6.0 |
 | `OMI-SPEC-350` | Fähigkeits- und Konformitätsmodell | 0.1.0 |
 | `OMI-SPEC-360` | Forschungsprojektmodell | 0.1.0 |
 
 {/* current-draft-versions:end */}
+
+**OMI-SPEC-340 Draft 0.6.0:** fasst die integrierten informativen Bibliografie- und Zitationsnachweise der Abschnitte 13.40–13.61 (#273–#295) zusammen: strukturierte Mitwirkende und gruppierte Zitationen in JATS/HTML, DOCX/ODT und EPUB/IDML, CSL-Brücke, Text- und Notenstile sowie zitationsbezogene Optionen, eingeschränkte Zotero- und Mendeley-Inventarisierung und Normalisierung, BibTeX-, BibLaTeX- und RIS-Datenaustausch, wissenschaftliche Kennungen und Beziehungen sowie mehrsprachige Varianten und Übersetzungsbeziehungen. Auf dem konsolidierten Entwicklungsstand #295 bestanden 406 native Austauschtests und 17 CSL-Referenztests. Diese begrenzten Referenznachweise belegen weder kanonische Modellintegration noch vollständige Formatvalidierung, native Anwendungsinteroperabilität oder Studio-Konformität. Alle 34 normativen Anforderungen, vorhandene Schema- und Profilkennungen und der Draft-Status bleiben unverändert.
 
 **OMI-SPEC-340 Draft 0.5.0:** integrierte Referenztests bis Abschnitt 13.39 (#233–#271), formatierte mehrabsätzige und gemischte Notizen, zehn Notizfälle und strukturierte JATS-/HTML-Bibliografie. 291 native Tests auf dem letzten Entwicklungsstand bestanden; keine vollständige native Validierung oder Studio-Konformität.
 

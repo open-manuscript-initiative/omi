@@ -9,7 +9,7 @@ import EvidenceLink from '@site/src/components/EvidenceLink';
 
 # OMI Implementation Status Matrix
 
-## Current specification versions — 2026-11-30
+## Current specification versions — 2026-12-01
 
 The 25 active Drafts below reflect the current canonical registry, not the historical evidence baseline. No lifecycle promotion or independent conformance is implied. [Canonical registry](https://openmanuscript.org/docs/governance/specification-registry/).
 
@@ -39,13 +39,15 @@ The 25 active Drafts below reflect the current canonical registry, not the histo
 | `OMI-SPEC-310` | Platform API | 0.2.0 |
 | `OMI-SPEC-320` | File Format | 0.3.0 |
 | `OMI-SPEC-330` | Container Architecture | 0.2.0 |
-| `OMI-SPEC-340` | Import and Export Model | 0.5.0 |
+| `OMI-SPEC-340` | Import and Export Model | 0.6.0 |
 | `OMI-SPEC-350` | Capability and Conformance Model | 0.1.0 |
 | `OMI-SPEC-360` | Research Project Model | 0.1.0 |
 
 {/* current-draft-versions:end */}
 
-## Current Draft development — 2026-11-30
+## Current Draft development — 2026-12-01
+
+**OMI-SPEC-340 Draft 0.6.0:** incorporates the merged informative bibliography and citation evidence in sections 13.40–13.61 (PRs #273–#295): structured contributors and grouped citations across JATS/HTML, DOCX/ODT and EPUB/IDML; CSL bridge, in-text and note-style rendering and per-item options; restricted Zotero and Mendeley document inventory/normalization; BibTeX, BibLaTeX and RIS record exchange; scoped scholarly identifier and relation evidence; and explicit multilingual variants and translation links. The final consolidated #295 head passed 406 native exchange tests and 17 CSL reference rendering tests. These are bounded reference profiles and evidence, not canonical model integration, complete format validation, native application interoperability or Studio conformance. Existing requirement and profile identifiers and the historical evidence baseline remain unchanged.
 
 **OMI-SPEC-340 Draft 0.5.0:** merged restricted reference exchange evidence through section 13.39 (PRs #233–#271), including six-format observations/projections, loss and validation evidence checks, bidirectional fixture conversions, formatted multi-paragraph and mixed notes, a ten-case note corpus, and plain/structured JATS/HTML bibliography. The final stacked head passed 291 native exchange tests; this is reference fixture evidence, not actual Studio conformance or complete native-standard validation. Existing requirement and profile identifiers and the historical evidence baseline remain unchanged.
 
