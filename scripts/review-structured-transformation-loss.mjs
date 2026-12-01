@@ -54,7 +54,7 @@ export function reviewStructuredTransformation(input={}){
     if(ids.has(e.id))add('DUPLICATE_LOSS_EVENT');
     ids.add(e.id);
     // One disposition for each declared source occurrence and feature.
-    const occurrence=JSON.stringify([e.ruleId,e.feature,locatorKey(e.sourceLocator)]);
+    const occurrence=JSON.stringify([e.feature,locatorKey(e.sourceLocator)]);
     if(occurrences.has(occurrence))add('CONFLICTING_LOSS_DISPOSITION');
     occurrences.add(occurrence);
     const rule=e.ruleId===null?null:rules.get(e.ruleId);
@@ -63,6 +63,10 @@ export function reviewStructuredTransformation(input={}){
       add('LOSS_RULE_REQUIRED');
     if(rule&&e.affectedInvariants.some(id=>!rule.invariants.includes(id)))add('LOSS_RULE_INVARIANT_MISMATCH');
     if(e.affectedInvariants.some(id=>!invariantIds.has(id)))add('UNDECLARED_LOSS_INVARIANT');
+    // Conservative rule-level attribution: no partial invariant-impact claim
+    // for a mapped occurrence until independent finer-grained evidence exists.
+    if(rule&&(material.has(e.disposition)||uncertain.has(e.disposition)||e.disposition==='policy-excluded')&&
+       rule.invariants.some(id=>!e.affectedInvariants.includes(id)))add('LOSS_RULE_IMPACT_INCOMPLETE');
     if(!validLocator(e.sourceLocator)||e.targetLocators.some(l=>!validLocator(l)||l.kind==='unknown')||
        !unique(e.targetLocators.map(locatorKey)))add('INVALID_LOSS_LOCATOR');
     if(e.sourceLocator.kind==='unknown'&&!uncertain.has(e.disposition))add('LOSS_SOURCE_LOCATOR_REQUIRED');
