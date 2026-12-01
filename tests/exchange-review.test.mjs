@@ -586,7 +586,7 @@ test('candidate diagnostic registry conforms and covers all current contract rev
   const reviewCodes=new Set(diagnosticRegistry.entries.filter(e=>e.kind==='review').map(e=>e.code));
   for(const path of ['../static/tools/mapping-profile-0.1.mjs','../scripts/review-transformation-contract.mjs',
     '../scripts/review-structured-transformation-loss.mjs','../static/tools/diagnostic-registry-0.1.mjs',
-    '../scripts/review-registered-transformation.mjs','../scripts/review-semantic-invariants.mjs','../static/tools/cross-format-test-matrix-0.1.mjs','../scripts/review-two-leg-execution.mjs']){
+    '../scripts/review-registered-transformation.mjs','../scripts/review-semantic-invariants.mjs','../static/tools/cross-format-test-matrix-0.1.mjs','../scripts/review-two-leg-execution.mjs','../scripts/review-execution-validation.mjs']){
     const source=await readFile(new URL(path,import.meta.url),'utf8');
     for(const [,code] of source.matchAll(/'([A-Z][A-Z0-9_]{2,63})'/g)){
       if(['STRING','DEPTH','DUPLICATE'].includes(code))continue; // internal parser exceptions, not emitted diagnostics
@@ -1003,4 +1003,119 @@ test('two-leg evidence rejects wrong route, malformed manifest and unbound snaps
   twoLegInvalid({...input,executionBytes:Buffer.from('{"version":"0.1.0","version":"0.1.0"}')},'INVALID_OR_AMBIGUOUS_JSON');
   const bad={...input,semanticEvidence:{...input.semanticEvidence,returnedSnapshotBytes:Buffer.from('{}')}};
   twoLegInvalid(bad,'CONTRACT_SCHEMA_INVALID');
+});
+
+
+import {reviewExecutionValidation} from '../scripts/review-execution-validation.mjs';
+function executionValidationFixture(f=twoLegFixture()){
+  const sourceStages=[['source',f.a.q.negotiation.source.format,f.a.q.negotiation.source.version,f.a.sourceBytes,null]];
+  if(f.a.outputBytes!==undefined)sourceStages.push(['canonical','omi','0.3.0',f.a.outputBytes,f.a]);
+  if(f.b?.outputBytes!==undefined)sourceStages.push(['target',f.b.q.negotiation.target.format,f.b.q.negotiation.target.version,f.b.outputBytes,f.b]);
+  const stages=sourceStages.map(([role,format,formatVersion,artifact,leg])=>{
+    const config=Buffer.from('synthetic configuration '+role);
+    const validator={id:'independent-validator-'+role,version:'0.1.0',configurationDigest:transformationDigest(config)};
+    const manifest={id:'synthetic-'+format,version:'0.1.0',checks:[{id:'structure',version:'0.1.0'},{id:'references',version:'0.1.0'}]};
+    const representation=format+'-'+formatVersion;
+    const report={profile:'urn:omi:profile:validation-report-review:0.1.0',id:'report-'+role,
+      createdAt:'2026-12-01T00:00:00Z',manifest:structuredClone(manifest),
+      subject:{kind:'raw-file',representation,stateDigest:{algorithm:'sha256',value:transformationDigest(artifact).slice(7),canonicalization:'raw-file-bytes'}},
+      checks:manifest.checks.map(c=>({...c,status:'pass',complete:true,truncated:false,knownError:false,diagnosticIds:[]})),
+      diagnostics:[],exclusions:[]};
+    report.summary=summarizeValidation(report.checks,report.diagnostics);
+    return {role,format,formatVersion,artifact,leg,config,validator,manifest,representation,report};
+  });
+  return {f,stages};
+}
+function executionValidationInput(v){
+  const validationReports=new Map(),validatorConfigurations=new Map();
+  for(const s of v.stages){
+    const raw=transformationJSON(s.report);
+    validationReports.set(s.role,raw);validatorConfigurations.set(s.role,s.config);
+    if(s.leg)s.leg.r.validation.evidenceDigest=transformationDigest(raw);
+  }
+  const input=twoLegInput(v.f),executionDigest=transformationDigest(input.executionBytes);
+  const plan={profile:'urn:omi:profile:execution-validation-plan:0.1.0',version:'0.1.0',specVersion:'0.7.0',executionDigest,
+    stages:v.stages.map(({role,format,formatVersion,validator,manifest,representation})=>({role,format,formatVersion,validator,manifest,representation}))};
+  const trustedValidationPlanBytes=transformationJSON(plan);
+  const evidence={profile:'urn:omi:profile:execution-validation-evidence:0.1.0',version:'0.1.0',executionDigest,
+    planDigest:transformationDigest(trustedValidationPlanBytes),
+    stages:v.stages.map(s=>({role:s.role,artifactDigest:transformationDigest(s.artifact),validator:s.validator,
+      reportDigest:transformationDigest(validationReports.get(s.role))}))};
+  return {...input,trustedValidationPlanBytes,validationEvidenceBytes:transformationJSON(evidence),validationReports,validatorConfigurations};
+}
+function validationExecutionInvalid(input,code){
+  const r=reviewExecutionValidation(input);assert.equal(r.outcome,'invalid');
+  assert.ok(r.diagnostics.some(d=>d.code===code),JSON.stringify(r));
+  assert.deepEqual(reviewExecutionValidation(input),r);
+}
+function alterValidationEvidence(input,fn){
+  const e=JSON.parse(input.validationEvidenceBytes);fn(e);
+  return {...input,validationEvidenceBytes:transformationJSON(e)};
+}
+test('execution validation binds three stage reports but does not certify external execution',()=>{
+  const input=executionValidationInput(executionValidationFixture()),r=reviewExecutionValidation(input);
+  assert.equal(r.outcome,'indeterminate',JSON.stringify(r));assert.equal(r.validationOutcome,'reported-pass');
+  assert.equal(r.evidenceStatus,'unverified');assert.deepEqual(r.stages.map(s=>s.role),['source','canonical','target']);
+  assert.ok(r.stages.every(s=>s.validationOutcome==='reported-pass'));
+  assert.deepEqual(reviewExecutionValidation(input),r);
+});
+test('execution validation rejects altered plan, report and artifact bindings',()=>{
+  const input=executionValidationInput(executionValidationFixture());
+  validationExecutionInvalid(alterValidationEvidence(input,e=>e.planDigest='sha256:'+'f'.repeat(64)),'REQUEST_BINDING_MISMATCH');
+  validationExecutionInvalid(alterValidationEvidence(input,e=>e.stages[1].artifactDigest=e.stages[0].artifactDigest),'OUTPUT_BINDING_MISMATCH');
+  const reports=new Map(input.validationReports);reports.set('target',Buffer.from('{}'));
+  validationExecutionInvalid({...input,validationReports:reports},'OUTPUT_BINDING_MISMATCH');
+  const configs=new Map(input.validatorConfigurations);configs.set('canonical',Buffer.from('different'));
+  validationExecutionInvalid({...input,validatorConfigurations:configs},'ENGINE_MISMATCH');
+});
+test('execution validation cannot use the converter as its declared independent validator',()=>{
+  const v=executionValidationFixture();v.stages[1].validator.id=v.f.a.r.engine.id;
+  validationExecutionInvalid(executionValidationInput(v),'ENGINE_MISMATCH');
+  const w=executionValidationFixture();w.stages[1].format='html';
+  validationExecutionInvalid(executionValidationInput(w),'ROUTE_MISMATCH');
+});
+test('execution validation requires independently selected check inventory and raw subject',()=>{
+  const v=executionValidationFixture();v.stages[1].report.manifest.checks.pop();v.stages[1].report.checks.pop();
+  validationExecutionInvalid(executionValidationInput(v),'INCOMPLETE_EVIDENCE_COVERAGE');
+  for(const change of [r=>r.subject.stateDigest.value='f'.repeat(64),r=>r.subject.representation='other',
+    r=>r.subject.stateDigest.canonicalization='canonical-json',r=>r.subject.manuscriptId='m1']){
+    const w=executionValidationFixture();change(w.stages[2].report);
+    validationExecutionInvalid(executionValidationInput(w),'VALIDATION_SUBJECT_MISMATCH');
+  }
+});
+test('execution validation distinguishes failed, skipped and excluded checks from complete reported pass',()=>{
+  const v=executionValidationFixture(),r=v.stages[1].report,c=r.checks[0];
+  Object.assign(c,{status:'fail',knownError:true,diagnosticIds:['finding-1']});
+  r.diagnostics=[{id:'finding-1',checkId:c.id,checkVersion:c.version,code:'RAW_FINDING',severity:'error',path:''}];
+  r.summary=summarizeValidation(r.checks,r.diagnostics);
+  const failed=reviewExecutionValidation(executionValidationInput(v));
+  assert.equal(failed.outcome,'fail');assert.equal(failed.validationOutcome,'reported-fail');
+  const w=executionValidationFixture(),s=w.stages[2].report;
+  Object.assign(s.checks[0],{status:'skipped',complete:false});s.summary=summarizeValidation(s.checks,s.diagnostics);
+  assert.equal(reviewExecutionValidation(executionValidationInput(w)).validationOutcome,'indeterminate');
+  const z=executionValidationFixture();z.stages[0].report.exclusions=['unassessed scope'];
+  assert.equal(reviewExecutionValidation(executionValidationInput(z)).validationOutcome,'indeterminate');
+});
+test('execution validation requires exactly the stage inventory available after termination',()=>{
+  const f=twoLegFixture();terminateTwoLeg(f.a,'cancelled');f.b=null;
+  const i=executionValidationInput(executionValidationFixture(f)),r=reviewExecutionValidation(i);
+  assert.equal(r.outcome,'indeterminate',JSON.stringify(r));assert.deepEqual(r.stages.map(s=>s.role),['source']);
+  const g=twoLegFixture();terminateTwoLeg(g.b,'failed');
+  const j=executionValidationInput(executionValidationFixture(g)),s=reviewExecutionValidation(j);
+  assert.equal(s.outcome,'indeterminate',JSON.stringify(s));assert.deepEqual(s.stages.map(s=>s.role),['source','canonical']);
+  const h=executionValidationInput(executionValidationFixture());
+  validationExecutionInvalid(alterValidationEvidence(h,e=>e.stages.pop()),'INCOMPLETE_EVIDENCE_COVERAGE');
+  validationExecutionInvalid(alterValidationEvidence(h,e=>e.stages[2]={...e.stages[1]}),'INCOMPLETE_EVIDENCE_COVERAGE');
+});
+test('execution validation retains failed semantic observation despite passing stage reports',()=>{
+  const f=twoLegFixture();f.observations.returned.blocks[0].text='different';
+  const r=reviewExecutionValidation(executionValidationInput(executionValidationFixture(f)));
+  assert.equal(r.outcome,'fail');assert.equal(r.validationOutcome,'reported-pass');assert.equal(r.chain.outcome,'fail');
+});
+test('execution validation rejects malformed evidence and privacy-safe diagnostics',()=>{
+  const input=executionValidationInput(executionValidationFixture());
+  validationExecutionInvalid({...input,validationEvidenceBytes:Buffer.from('{"version":"0.1.0","version":"0.1.0"}')},'INVALID_OR_AMBIGUOUS_JSON');
+  const v=executionValidationFixture();v.stages[2].report.subject.representation='PRIVATE';
+  const r=reviewExecutionValidation(executionValidationInput(v));
+  assert.equal(r.outcome,'invalid');assert.ok(!JSON.stringify(r).includes('PRIVATE'));
 });
