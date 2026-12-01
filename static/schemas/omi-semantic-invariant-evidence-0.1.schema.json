@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openmanuscript.org/schemas/omi-semantic-invariant-evidence-0.1.schema.json",
+  "title": "OMI candidate snapshot comparison evidence manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "profile": {
+      "const": "urn:omi:profile:semantic-invariant-evidence:0.1.0"
+    },
+    "version": {
+      "const": "0.1.0"
+    },
+    "catalogDigest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "policyDigest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "format": {
+          "enum": [
+            "omi",
+            "docx",
+            "odt",
+            "jats",
+            "html",
+            "epub",
+            "idml"
+          ]
+        },
+        "artifactDigest": {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        },
+        "snapshotDigest": {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        },
+        "producerId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9.-]{0,95}$"
+        }
+      },
+      "required": [
+        "format",
+        "artifactDigest",
+        "snapshotDigest",
+        "producerId"
+      ]
+    },
+    "returned": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "format": {
+          "enum": [
+            "omi",
+            "docx",
+            "odt",
+            "jats",
+            "html",
+            "epub",
+            "idml"
+          ]
+        },
+        "artifactDigest": {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        },
+        "snapshotDigest": {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        },
+        "producerId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9.-]{0,95}$"
+        }
+      },
+      "required": [
+        "format",
+        "artifactDigest",
+        "snapshotDigest",
+        "producerId"
+      ]
+    }
+  },
+  "required": [
+    "profile",
+    "version",
+    "catalogDigest",
+    "policyDigest",
+    "source",
+    "returned"
+  ]
+}
