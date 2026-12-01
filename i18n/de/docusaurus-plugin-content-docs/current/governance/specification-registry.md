@@ -123,7 +123,7 @@ Die Entwicklung wurde beendet, bevor die Spezifikation den Status „Stable“ e
 
 ## 6. Register für kanonische Spezifikationen
 
-Aktuelle Daten aus dem kanonischen Register zum 01.12.2026 (0.9.0). Der übrige übersetzte Text kann eine ältere Revision wiedergeben; maßgeblich ist die englische Fassung. [English registry](https://openmanuscript.org/docs/governance/specification-registry/).
+Aktuelle Daten aus dem kanonischen Register zum 01.12.2026 (0.10.0). Der übrige übersetzte Text kann eine ältere Revision wiedergeben; maßgeblich ist die englische Fassung. [English registry](https://openmanuscript.org/docs/governance/specification-registry/).
 
 ### 6.1 Grundlagen und zentrale semantische Modelle
 
@@ -161,7 +161,7 @@ Aktuelle Daten aus dem kanonischen Register zum 01.12.2026 (0.9.0). Der übrige 
 | `OMI-SPEC-310` | Plattform API | Aktiv | Entwurf | 0.2.0 | `docs/specifications/api.md` |
 | `OMI-SPEC-320` | Dateiformat | Aktiv | Entwurf | 0.3.0 | `docs/specifications/file-format.md` |
 | `OMI-SPEC-330` | Container-Architektur | Aktiv | Entwurf | 0.2.0 | `docs/specifications/container-architecture.md` |
-| `OMI-SPEC-340` | Import- und Exportmodell | Aktiv | Entwurf | 0.7.0 | `docs/specifications/import-export-model.md` |
+| `OMI-SPEC-340` | Import- und Exportmodell | Aktiv | Entwurf | 0.8.0 | `docs/specifications/import-export-model.md` |
 | `OMI-SPEC-350` | Funktions- und Konformitätsmodell | Aktiv | Entwurf | 0.1.0 | `docs/specifications/capability-conformance-model.md` |
 | `OMI-SPEC-360` | Forschungsprojektmodell | Aktiv | Entwurf | 0.1.0 | `docs/specifications/research-project-model.md` |
 
