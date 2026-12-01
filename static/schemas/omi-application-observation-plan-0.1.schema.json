@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openmanuscript.org/schemas/omi-application-observation-plan-0.1.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "profile": {
+      "const": "urn:omi:profile:application-observation-plan:0.1.0"
+    },
+    "version": {
+      "const": "0.1.0"
+    },
+    "artifactDigest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "format": {
+      "enum": [
+        "docx",
+        "odt",
+        "jats",
+        "html",
+        "epub",
+        "idml"
+      ]
+    },
+    "formatVersion": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._+:-]{0,127}$"
+    },
+    "application": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._+:-]{0,127}$"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._+:-]{0,127}$"
+        },
+        "configurationDigest": {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "configurationDigest"
+      ]
+    },
+    "operation": {
+      "enum": [
+        "open",
+        "render",
+        "reexport"
+      ]
+    }
+  },
+  "required": [
+    "profile",
+    "version",
+    "artifactDigest",
+    "format",
+    "formatVersion",
+    "application",
+    "operation"
+  ]
+}
