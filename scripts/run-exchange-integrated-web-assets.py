@@ -70,6 +70,8 @@ def inventory(model,assets,*,codec=visual):
             fail("ASSET_RESOURCE_LIMIT")
         rows.append(dict(path=p,mediaType=media_type(p,raw),byteLength=len(raw),digest=ref.digest(raw),
                          figureIds=[f["id"] for f in figure_inventory(model,codec) if f["asset"]==p]))
+    if hasattr(codec,"verify_asset_metadata"):
+        codec.verify_asset_metadata(model,assets)
     return rows
 
 def manifest(document,fmt,model,assets,*,codec=visual):
