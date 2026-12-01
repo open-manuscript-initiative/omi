@@ -1168,3 +1168,73 @@ test('local validation profile binds its actual configuration and refuses unsupp
   assert.throws(()=>localCheck('omi','0.3.0',Buffer.alloc(4*1024*1024+1)),/RESOURCE_OR_INPUT_LIMIT/);
   assert.throws(()=>executeLocalValidation({format:'omi',formatVersion:'0.3.0',artifactBytes:Buffer.from('{}'),createdAt:'not-a-date'}),/INVALID_VALIDATION_TIMESTAMP/);
 });
+
+
+import {probeXmlValidator,executeExternalXmlValidation} from '../scripts/execute-external-xml-validation.mjs';
+import {reviewApplicationObservation} from '../scripts/review-application-observation.mjs';
+const externalCheck=(raw,format='jats')=>executeExternalXmlValidation({format,formatVersion:'synthetic-1',artifactBytes:Buffer.from(raw),createdAt:localTime});
+test('external XML adapter never treats missing tool or unsafe markup as a pass',()=>{
+  const probe=probeXmlValidator();
+  if(process.env.OMI_REQUIRE_XMLLINT==='1')assert.equal(probe.status,'available',JSON.stringify(probe));
+  const result=externalCheck('<article><body/></article>');
+  assert.equal(result.availability,probe.status);
+  assert.equal(result.report.summary.outcome,probe.status==='available'?'valid':'indeterminate');
+  assert.equal(validateReviewReport(result.report,result.profile.manifest).outcome,'valid-within-scope');
+  assert.equal(result.profile.validator.configurationDigest,transformationDigest(result.profile.configurationBytes));
+  assert.ok(result.report.exclusions.length);
+  for(const raw of ['<!DOCTYPE article [<!ENTITY x SYSTEM "file:///PRIVATE">]><article>&x;</article>',
+    '<?xml version="1.0" encoding="ISO-8859-1"?><article/>']){
+    const r=externalCheck(raw);
+    assert.equal(r.report.summary.outcome,'indeterminate');assert.ok(!JSON.stringify(r.report).includes('PRIVATE'));
+  }
+});
+test('installed external XML checker executes positive and negative XML probes',()=>{
+  const a=externalCheck('<article/>'),b=externalCheck('<article><PRIVATE></article>');
+  if(a.availability==='available'){
+    assert.equal(a.report.summary.outcome,'valid');
+    assert.equal(b.report.summary.outcome,'invalid');
+  }else{
+    assert.equal(a.report.summary.outcome,'indeterminate');
+    assert.equal(b.report.summary.outcome,'indeterminate');
+  }
+  assert.equal(validateReviewReport(b.report,b.profile.manifest).outcome,'valid-within-scope');
+  assert.ok(!JSON.stringify(b.report).includes('PRIVATE'));
+  assert.throws(()=>externalCheck('<root/>','docx'),/UNSUPPORTED_FORMAT/);
+});
+function applicationFixture(operation='open',status='observed-success'){
+  const artifactBytes=Buffer.from('synthetic native artifact'),configurationBytes=Buffer.from('synthetic application configuration');
+  const logBytes=status==='not-run'?undefined:Buffer.from('PRIVATE application log');
+  const outputBytes=status==='observed-success'&&operation!=='open'?Buffer.from('synthetic output'):undefined;
+  const application={id:'reference-application',version:'1.0',configurationDigest:transformationDigest(configurationBytes)};
+  const p={profile:'urn:omi:profile:application-observation-plan:0.1.0',version:'0.1.0',
+    artifactDigest:transformationDigest(artifactBytes),format:'docx',formatVersion:'synthetic-1',application,operation};
+  const trustedPlanBytes=transformationJSON(p);
+  const e={profile:'urn:omi:profile:application-observation-evidence:0.1.0',version:'0.1.0',planDigest:transformationDigest(trustedPlanBytes),
+    artifactDigest:p.artifactDigest,application,operation,status,logDigest:logBytes?transformationDigest(logBytes):null,
+    outputDigest:outputBytes?transformationDigest(outputBytes):null};
+  return {trustedPlanBytes,evidenceBytes:transformationJSON(e),artifactBytes,configurationBytes,logBytes,outputBytes};
+}
+test('application evidence binds all three observation operations without certifying interoperability',()=>{
+  for(const operation of ['open','render','reexport']){
+    const input=applicationFixture(operation),r=reviewApplicationObservation(input);
+    assert.equal(r.outcome,'indeterminate');assert.equal(r.reportedStatus,'observed-success');
+    assert.equal(r.evidenceStatus,'unverified');assert.ok(!JSON.stringify(r).includes('PRIVATE'));
+    assert.deepEqual(reviewApplicationObservation(input),r);
+  }
+  assert.equal(reviewApplicationObservation(applicationFixture('open','observed-failure')).outcome,'fail');
+  assert.equal(reviewApplicationObservation(applicationFixture('render','not-run')).outcome,'indeterminate');
+});
+test('application evidence rejects stale bytes, missing output and forged execution records',()=>{
+  const input=applicationFixture('reexport');
+  for(const [key,value,code] of [
+    ['artifactBytes',Buffer.from('changed'),'SOURCE_BINDING_MISMATCH'],
+    ['configurationBytes',Buffer.from('changed'),'ENGINE_MISMATCH'],
+    ['logBytes',undefined,'INCOMPLETE_EVIDENCE_COVERAGE'],
+    ['outputBytes',undefined,'OUTPUT_BINDING_MISMATCH']]){
+    assert.deepEqual(reviewApplicationObservation({...input,[key]:value}).diagnostics,[{code}]);
+  }
+  const changed=JSON.parse(input.evidenceBytes);changed.application.version='2.0';
+  assert.deepEqual(reviewApplicationObservation({...input,evidenceBytes:transformationJSON(changed)}).diagnostics,[{code:'ENGINE_MISMATCH'}]);
+  const notRun=applicationFixture('open','not-run');
+  assert.deepEqual(reviewApplicationObservation({...notRun,logBytes:Buffer.from('log')}).diagnostics,[{code:'TERMINATED_CANDIDATE_FORBIDDEN'}]);
+});
