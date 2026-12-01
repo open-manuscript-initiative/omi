@@ -16,7 +16,7 @@ const decoder=new TextDecoder('utf-8',{fatal:true,ignoreBOM:true});
 
 // Reject duplicate object members, including escaped equivalent names.
 // Only bounded JSON is accepted. The standard parser still validates syntax.
-function parse(v){
+export function parseBoundedContractJSON(v){
   const text=decoder.decode(v);
   const value=JSON.parse(text);
   let i=0;
@@ -65,7 +65,7 @@ export function reviewTransformation(input={}){
      (lossReportBytes!==undefined&&!bytes(lossReportBytes,MAX_JSON)))
     return review('invalid',['RESOURCE_OR_INPUT_LIMIT']);
   let p,q,r;
-  try{p=parse(profileBytes);q=parse(requestBytes);r=parse(resultBytes);}
+  try{p=parseBoundedContractJSON(profileBytes);q=parseBoundedContractJSON(requestBytes);r=parseBoundedContractJSON(resultBytes);}
   catch{return review('invalid',['INVALID_OR_AMBIGUOUS_JSON']);}
   if(!profileSchema(p)||!requestSchema(q)||!resultSchema(r))
     return review('invalid',['CONTRACT_SCHEMA_INVALID']);
