@@ -1119,3 +1119,52 @@ test('execution validation rejects malformed evidence and privacy-safe diagnosti
   const r=reviewExecutionValidation(executionValidationInput(v));
   assert.equal(r.outcome,'invalid');assert.ok(!JSON.stringify(r).includes('PRIVATE'));
 });
+
+
+import {executeLocalValidation,localValidationProfile} from '../scripts/execute-local-validation.mjs';
+import {validateReviewReport,reviewReportFreshness} from '../static/tools/validation-report-review-0.1.mjs';
+const localTime='2026-12-01T00:00:00.000Z';
+const localCheck=(format,formatVersion,artifactBytes)=>executeLocalValidation({format,formatVersion,artifactBytes,createdAt:localTime});
+test('local canonical checker executes actual SPEC-320 validation on existing positive and negative fixtures',async()=>{
+  for(const [name,expected] of [['valid-minimal.omi.json','valid'],['invalid-unresolved-reference.omi.json','invalid']]){
+    const raw=await readFile(new URL('../static/examples/omi-spec-320/0.3.0/'+name,import.meta.url));
+    const {report,profile}=localCheck('omi','0.3.0',raw);
+    assert.equal(report.summary.outcome,expected,JSON.stringify(report));
+    assert.equal(report.subject.stateDigest.value,transformationDigest(raw).slice(7));
+    assert.equal(validateReviewReport(report,profile.manifest).outcome,'valid-within-scope');
+    assert.equal(reviewReportFreshness(report,profile.manifest,report.subject,profile.manifest),'current');
+    assert.ok(report.exclusions.length);
+    assert.deepEqual(localCheck('omi','0.3.0',raw),{report,profile});
+  }
+});
+test('local canonical checker rejects ambiguous JSON, skips unknown versions and omits source content',()=>{
+  const raw=Buffer.from('{"PRIVATE":"a","PRIVATE":"b"}');
+  const {report,profile}=localCheck('omi','0.3.0',raw);
+  assert.equal(report.summary.outcome,'invalid');
+  assert.ok(report.diagnostics.some(d=>d.code==='FMT-DUPLICATE-JSON-MEMBER'));
+  assert.ok(!JSON.stringify(report).includes('PRIVATE'));
+  assert.equal(validateReviewReport(report,profile.manifest).outcome,'valid-within-scope');
+  assert.equal(localCheck('omi','0.2.0',raw).report.summary.outcome,'indeterminate');
+});
+test('local native checker actually invokes the bounded Python checker',()=>{
+  for(const [format,raw,expected] of [
+    ['jats','<article><body><p>Text</p></body></article>','valid'],
+    ['html','<html xmlns="http://www.w3.org/1999/xhtml"><body><p>Text</p></body></html>','valid'],
+    ['jats','<wrong/>','invalid'],
+    ['jats','<!DOCTYPE article [<!ENTITY x SYSTEM "file:///PRIVATE">]><article><body>&x;</body></article>','indeterminate'],
+    ['docx','not a zip','invalid']]){
+    const {report,profile}=localCheck(format,'synthetic-1',Buffer.from(raw));
+    assert.equal(report.summary.outcome,expected,JSON.stringify(report));
+    assert.equal(validateReviewReport(report,profile.manifest).outcome,'valid-within-scope');
+    assert.ok(report.exclusions.length);
+    assert.ok(!JSON.stringify(report).includes('PRIVATE'));
+  }
+});
+test('local validation profile binds its actual configuration and refuses unsupported input',()=>{
+  const p=localValidationProfile('omi','0.3.0');
+  assert.equal(p.validator.configurationDigest,transformationDigest(p.configurationBytes));
+  assert.deepEqual(localValidationProfile('omi','0.3.0'),p);
+  assert.throws(()=>localCheck('pdf','1.0',Buffer.from('x')),/UNSUPPORTED_FORMAT/);
+  assert.throws(()=>localCheck('omi','0.3.0',Buffer.alloc(4*1024*1024+1)),/RESOURCE_OR_INPUT_LIMIT/);
+  assert.throws(()=>executeLocalValidation({format:'omi',formatVersion:'0.3.0',artifactBytes:Buffer.from('{}'),createdAt:'not-a-date'}),/INVALID_VALIDATION_TIMESTAMP/);
+});
