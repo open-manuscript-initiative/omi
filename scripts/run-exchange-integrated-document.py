@@ -114,6 +114,16 @@ def reconstruct(files):
         fail("NONCANONICAL_COMPONENT_ARTIFACT")
     return model
 
+def observe_notes(data,fmt):
+    """Check the observed block kind before projecting to shared rows."""
+    observed=notes.observe(data,fmt)
+    paragraphs=[]
+    for row in observed["paragraphs"]:
+        if set(row)!={"id","kind","language","text"} or row["kind"]!="paragraph":
+            fail("UNEXPECTED_NOTE_COMPONENT_BLOCK_KIND")
+        paragraphs.append({k:row[k] for k in ("id","language","text")})
+    return dict(paragraphs=paragraphs,notes=observed["notes"])
+
 def run(raw):
     model=validate(read(raw))
     components=prepare(model)
@@ -126,7 +136,7 @@ def run(raw):
             try:
                 native=adapter.encode(value,fmt)
                 decoded=adapter.decode(native,fmt)
-                observed=adapter.observe(native,fmt)
+                observed=observe_notes(native,fmt) if name=="notes" else adapter.observe(native,fmt)
             except (adapter.body.ReviewError,ValueError,TypeError,KeyError,IndexError,AttributeError):
                 fail("COMPONENT_NATIVE_PROBE_FAILED")
             # These native documents are deliberately separate. Their
