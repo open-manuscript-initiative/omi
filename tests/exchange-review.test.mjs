@@ -586,7 +586,7 @@ test('candidate diagnostic registry conforms and covers all current contract rev
   const reviewCodes=new Set(diagnosticRegistry.entries.filter(e=>e.kind==='review').map(e=>e.code));
   for(const path of ['../static/tools/mapping-profile-0.1.mjs','../scripts/review-transformation-contract.mjs',
     '../scripts/review-structured-transformation-loss.mjs','../static/tools/diagnostic-registry-0.1.mjs',
-    '../scripts/review-registered-transformation.mjs','../scripts/review-semantic-invariants.mjs','../static/tools/cross-format-test-matrix-0.1.mjs','../scripts/review-two-leg-execution.mjs','../scripts/review-execution-validation.mjs']){
+    '../scripts/review-registered-transformation.mjs','../scripts/review-semantic-invariants.mjs','../static/tools/cross-format-test-matrix-0.1.mjs','../scripts/review-two-leg-execution.mjs','../scripts/review-execution-validation.mjs','../scripts/review-studio-adapter-session.mjs']){
     const source=await readFile(new URL(path,import.meta.url),'utf8');
     for(const [,code] of source.matchAll(/'([A-Z][A-Z0-9_]{2,63})'/g)){
       if(['STRING','DEPTH','DUPLICATE'].includes(code))continue; // internal parser exceptions, not emitted diagnostics
@@ -1118,4 +1118,375 @@ test('execution validation rejects malformed evidence and privacy-safe diagnosti
   const v=executionValidationFixture();v.stages[2].report.subject.representation='PRIVATE';
   const r=reviewExecutionValidation(executionValidationInput(v));
   assert.equal(r.outcome,'invalid');assert.ok(!JSON.stringify(r).includes('PRIVATE'));
+});
+
+
+import {executeLocalValidation,localValidationProfile} from '../scripts/execute-local-validation.mjs';
+import {validateReviewReport,reviewReportFreshness} from '../static/tools/validation-report-review-0.1.mjs';
+const localTime='2026-12-01T00:00:00.000Z';
+const localCheck=(format,formatVersion,artifactBytes)=>executeLocalValidation({format,formatVersion,artifactBytes,createdAt:localTime});
+test('local canonical checker executes actual SPEC-320 validation on existing positive and negative fixtures',async()=>{
+  for(const [name,expected] of [['valid-minimal.omi.json','valid'],['invalid-unresolved-reference.omi.json','invalid']]){
+    const raw=await readFile(new URL('../static/examples/omi-spec-320/0.3.0/'+name,import.meta.url));
+    const {report,profile}=localCheck('omi','0.3.0',raw);
+    assert.equal(report.summary.outcome,expected,JSON.stringify(report));
+    assert.equal(report.subject.stateDigest.value,transformationDigest(raw).slice(7));
+    assert.equal(validateReviewReport(report,profile.manifest).outcome,'valid-within-scope');
+    assert.equal(reviewReportFreshness(report,profile.manifest,report.subject,profile.manifest),'current');
+    assert.ok(report.exclusions.length);
+    assert.deepEqual(localCheck('omi','0.3.0',raw),{report,profile});
+  }
+});
+test('local canonical checker rejects ambiguous JSON, skips unknown versions and omits source content',()=>{
+  const raw=Buffer.from('{"PRIVATE":"a","PRIVATE":"b"}');
+  const {report,profile}=localCheck('omi','0.3.0',raw);
+  assert.equal(report.summary.outcome,'invalid');
+  assert.ok(report.diagnostics.some(d=>d.code==='FMT-DUPLICATE-JSON-MEMBER'));
+  assert.ok(!JSON.stringify(report).includes('PRIVATE'));
+  assert.equal(validateReviewReport(report,profile.manifest).outcome,'valid-within-scope');
+  assert.equal(localCheck('omi','0.2.0',raw).report.summary.outcome,'indeterminate');
+});
+test('local native checker actually invokes the bounded Python checker',()=>{
+  for(const [format,raw,expected] of [
+    ['jats','<article><body><p>Text</p></body></article>','valid'],
+    ['html','<html xmlns="http://www.w3.org/1999/xhtml"><body><p>Text</p></body></html>','valid'],
+    ['jats','<wrong/>','invalid'],
+    ['jats','<!DOCTYPE article [<!ENTITY x SYSTEM "file:///PRIVATE">]><article><body>&x;</body></article>','indeterminate'],
+    ['docx','not a zip','invalid']]){
+    const {report,profile}=localCheck(format,'synthetic-1',Buffer.from(raw));
+    assert.equal(report.summary.outcome,expected,JSON.stringify(report));
+    assert.equal(validateReviewReport(report,profile.manifest).outcome,'valid-within-scope');
+    assert.ok(report.exclusions.length);
+    assert.ok(!JSON.stringify(report).includes('PRIVATE'));
+  }
+});
+test('local validation profile binds its actual configuration and refuses unsupported input',()=>{
+  const p=localValidationProfile('omi','0.3.0');
+  assert.equal(p.validator.configurationDigest,transformationDigest(p.configurationBytes));
+  assert.deepEqual(localValidationProfile('omi','0.3.0'),p);
+  assert.throws(()=>localCheck('pdf','1.0',Buffer.from('x')),/UNSUPPORTED_FORMAT/);
+  assert.throws(()=>localCheck('omi','0.3.0',Buffer.alloc(4*1024*1024+1)),/RESOURCE_OR_INPUT_LIMIT/);
+  assert.throws(()=>executeLocalValidation({format:'omi',formatVersion:'0.3.0',artifactBytes:Buffer.from('{}'),createdAt:'not-a-date'}),/INVALID_VALIDATION_TIMESTAMP/);
+});
+
+
+import {probeXmlValidator,executeExternalXmlValidation} from '../scripts/execute-external-xml-validation.mjs';
+import {reviewApplicationObservation} from '../scripts/review-application-observation.mjs';
+const externalCheck=(raw,format='jats')=>executeExternalXmlValidation({format,formatVersion:'synthetic-1',artifactBytes:Buffer.from(raw),createdAt:localTime});
+test('external XML adapter never treats missing tool or unsafe markup as a pass',()=>{
+  const probe=probeXmlValidator();
+  if(process.env.OMI_REQUIRE_XMLLINT==='1')assert.equal(probe.status,'available',JSON.stringify(probe));
+  const result=externalCheck('<article><body/></article>');
+  assert.equal(result.availability,probe.status);
+  assert.equal(result.report.summary.outcome,probe.status==='available'?'valid':'indeterminate');
+  assert.equal(validateReviewReport(result.report,result.profile.manifest).outcome,'valid-within-scope');
+  assert.equal(result.profile.validator.configurationDigest,transformationDigest(result.profile.configurationBytes));
+  assert.ok(result.report.exclusions.length);
+  for(const raw of ['<!DOCTYPE article [<!ENTITY x SYSTEM "file:///PRIVATE">]><article>&x;</article>',
+    '<?xml version="1.0" encoding="ISO-8859-1"?><article/>']){
+    const r=externalCheck(raw);
+    assert.equal(r.report.summary.outcome,'indeterminate');assert.ok(!JSON.stringify(r.report).includes('PRIVATE'));
+  }
+});
+test('installed external XML checker executes positive and negative XML probes',()=>{
+  const a=externalCheck('<article/>'),b=externalCheck('<article><PRIVATE></article>');
+  if(a.availability==='available'){
+    assert.equal(a.report.summary.outcome,'valid');
+    assert.equal(b.report.summary.outcome,'invalid');
+  }else{
+    assert.equal(a.report.summary.outcome,'indeterminate');
+    assert.equal(b.report.summary.outcome,'indeterminate');
+  }
+  assert.equal(validateReviewReport(b.report,b.profile.manifest).outcome,'valid-within-scope');
+  assert.ok(!JSON.stringify(b.report).includes('PRIVATE'));
+  assert.throws(()=>externalCheck('<root/>','docx'),/UNSUPPORTED_FORMAT/);
+});
+function applicationFixture(operation='open',status='observed-success'){
+  const artifactBytes=Buffer.from('synthetic native artifact'),configurationBytes=Buffer.from('synthetic application configuration');
+  const logBytes=status==='not-run'?undefined:Buffer.from('PRIVATE application log');
+  const outputBytes=status==='observed-success'&&operation!=='open'?Buffer.from('synthetic output'):undefined;
+  const application={id:'reference-application',version:'1.0',configurationDigest:transformationDigest(configurationBytes)};
+  const p={profile:'urn:omi:profile:application-observation-plan:0.1.0',version:'0.1.0',
+    artifactDigest:transformationDigest(artifactBytes),format:'docx',formatVersion:'synthetic-1',application,operation};
+  const trustedPlanBytes=transformationJSON(p);
+  const e={profile:'urn:omi:profile:application-observation-evidence:0.1.0',version:'0.1.0',planDigest:transformationDigest(trustedPlanBytes),
+    artifactDigest:p.artifactDigest,application,operation,status,logDigest:logBytes?transformationDigest(logBytes):null,
+    outputDigest:outputBytes?transformationDigest(outputBytes):null};
+  return {trustedPlanBytes,evidenceBytes:transformationJSON(e),artifactBytes,configurationBytes,logBytes,outputBytes};
+}
+test('application evidence binds all three observation operations without certifying interoperability',()=>{
+  for(const operation of ['open','render','reexport']){
+    const input=applicationFixture(operation),r=reviewApplicationObservation(input);
+    assert.equal(r.outcome,'indeterminate');assert.equal(r.reportedStatus,'observed-success');
+    assert.equal(r.evidenceStatus,'unverified');assert.ok(!JSON.stringify(r).includes('PRIVATE'));
+    assert.deepEqual(reviewApplicationObservation(input),r);
+  }
+  assert.equal(reviewApplicationObservation(applicationFixture('open','observed-failure')).outcome,'fail');
+  assert.equal(reviewApplicationObservation(applicationFixture('render','not-run')).outcome,'indeterminate');
+});
+test('application evidence rejects stale bytes, missing output and forged execution records',()=>{
+  const input=applicationFixture('reexport');
+  for(const [key,value,code] of [
+    ['artifactBytes',Buffer.from('changed'),'SOURCE_BINDING_MISMATCH'],
+    ['configurationBytes',Buffer.from('changed'),'ENGINE_MISMATCH'],
+    ['logBytes',undefined,'INCOMPLETE_EVIDENCE_COVERAGE'],
+    ['outputBytes',undefined,'OUTPUT_BINDING_MISMATCH']]){
+    assert.deepEqual(reviewApplicationObservation({...input,[key]:value}).diagnostics,[{code}]);
+  }
+  const changed=JSON.parse(input.evidenceBytes);changed.application.version='2.0';
+  assert.deepEqual(reviewApplicationObservation({...input,evidenceBytes:transformationJSON(changed)}).diagnostics,[{code:'ENGINE_MISMATCH'}]);
+  const notRun=applicationFixture('open','not-run');
+  assert.deepEqual(reviewApplicationObservation({...notRun,logBytes:Buffer.from('log')}).diagnostics,[{code:'TERMINATED_CANDIDATE_FORBIDDEN'}]);
+});
+
+
+import {spawnSync as spawnPolicyObserver} from 'node:child_process';
+import {fileURLToPath as policyObserverPath} from 'node:url';
+const policyObserverFile=policyObserverPath(new URL('../scripts/check-exchange-policy-markers.py',import.meta.url));
+test('executed policy observations produce raw-file-bound SPEC-180 reports',()=>{
+  const artifact=Buffer.from('<html lang="hu"><body><img src="local.png"/></body></html>');
+  const run=spawnPolicyObserver('python3',['-I','-B',policyObserverFile,'html','xhtml-1','excluded'],{
+    input:artifact,encoding:'utf8',timeout:5000,maxBuffer:16384});
+  assert.equal(run.status,1,run.stderr);
+  const {profile,report}=JSON.parse(run.stdout);
+  assert.equal(validateReviewReport(report,profile.manifest).outcome,'valid-within-scope');
+  assert.equal(report.subject.stateDigest.value,transformationDigest(artifact).slice(7));
+  assert.equal(report.summary.outcome,'invalid');
+  assert.ok(report.diagnostics.some(d=>d.code==='IMAGE_ALT_ATTRIBUTE_MISSING'));
+  assert.ok(report.exclusions.length);
+});
+
+
+import {reviewStudioAdapterSession} from '../scripts/review-studio-adapter-session.mjs';
+function studioSessionFixture(action='create-copy',loss=false){
+  const f=loss?structuredLossFixture():transformationFixture();
+  if(action==='export-copy'){
+    f.p.operation='export';[f.p.source,f.p.target]=[f.p.target,f.p.source];
+    f.p.rules=f.p.rules.filter(r=>r.targetConstructs.length);
+    for(const r of f.p.rules)[r.sourceConstructs,r.targetConstructs]=[r.targetConstructs,r.sourceConstructs];
+    f.profileBytes=transformationJSON(f.p);
+    f.q.negotiation=mappingRequest(f.p);f.q.mappingDigest=transformationDigest(f.profileBytes);
+    f.r.mappingDigest=f.q.mappingDigest;
+    f.r.candidate.format=f.p.target.format;f.r.candidate.version=f.p.target.versions[0];
+  }
+  const leg=loss?structuredLossInput(f):transformationInput(f);
+  const contractNegotiationBytes=transformationJSON(contractNegotiation());
+  const n=f.q.negotiation;
+  const capability={profile:'urn:omi:profile:studio-adapter-capability:0.1.0',version:'0.1.0',specVersion:'0.7.0',
+    adapter:f.q.engine,mode:'review-only',routes:[{id:'route-1',operation:n.operation,
+      source:{format:n.source.format,version:n.source.version},target:{...n.target},mappingDigest:f.q.mappingDigest,
+      actions:n.operation==='import'?['create-copy','replace-document']:['export-copy']}]};
+  const trustedCapabilityBytes=transformationJSON(capability);
+  const currentStateBytes=action==='create-copy'?null:action==='export-copy'?f.sourceBytes:Buffer.from('existing document revision');
+  const session={profile:'urn:omi:profile:studio-adapter-session:0.1.0',version:'0.1.0',sessionId:'session-1',
+    capabilityDigest:transformationDigest(trustedCapabilityBytes),routeId:'route-1',requestDigest:transformationDigest(leg.requestBytes),
+    registryDigest:transformationDigest(diagnosticRegistryBytes),negotiationDigest:transformationDigest(contractNegotiationBytes),
+    principalId:'actor-1',destinationId:'document-1',action,expectedStateDigest:currentStateBytes?transformationDigest(currentStateBytes):null,
+    allowLoss:true,mode:'review-only'};
+  return {...leg,trustedCapabilityBytes,trustedSessionBytes:transformationJSON(session),trustedRegistryBytes:diagnosticRegistryBytes,
+    contractNegotiationBytes,currentStateBytes,trustedPrincipalId:'actor-1',trustedDestinationId:'document-1'};
+}
+function studioDecision(input,decision='approve-for-review',acknowledgments=['unverified-evidence','incomplete-coverage']){
+  const s=JSON.parse(input.trustedSessionBytes),r=JSON.parse(input.resultBytes);
+  return {profile:'urn:omi:profile:studio-adapter-decision:0.1.0',version:'0.1.0',
+    sessionDigest:transformationDigest(input.trustedSessionBytes),resultDigest:transformationDigest(input.resultBytes),
+    candidateDigest:r.candidate.digest,lossReportDigest:r.loss.reportDigest,expectedStateDigest:s.expectedStateDigest,
+    principalId:s.principalId,destinationId:s.destinationId,decision,acknowledgments};
+}
+function studioAlterSession(input,change){
+  const s=JSON.parse(input.trustedSessionBytes);change(s);
+  return {...input,trustedSessionBytes:transformationJSON(s)};
+}
+function studioInvalid(input,code){
+  const actual=reviewStudioAdapterSession(input);
+  assert.equal(actual.outcome,'invalid',JSON.stringify(actual));
+  assert.ok(actual.diagnostics.some(d=>d.code===code),JSON.stringify(actual));
+  assert.equal(actual.commitAuthorized,false);
+}
+test('Studio adapter session selects exact import or export route and never commits',()=>{
+  for(const action of ['create-copy','export-copy']){
+    const input=studioSessionFixture(action),before=JSON.stringify(input),r=reviewStudioAdapterSession(input);
+    assert.equal(r.outcome,'review-required',JSON.stringify(r));
+    assert.deepEqual(r.requiredAcknowledgments,['incomplete-coverage','unverified-evidence']);
+    assert.equal(r.commitAuthorized,false);
+    const approved=reviewStudioAdapterSession({...input,decisionBytes:transformationJSON(studioDecision(input))});
+    assert.equal(approved.outcome,'approval-recorded-within-scope',JSON.stringify(approved));
+    assert.equal(approved.commitAuthorized,false);
+    assert.equal(JSON.stringify(input),before);assert.deepEqual(reviewStudioAdapterSession(input),r);
+  }
+});
+test('Studio adapter blocks replacement despite review acknowledgment and rejects stale revision',()=>{
+  const input=studioSessionFixture('replace-document');
+  assert.equal(reviewStudioAdapterSession(input).outcome,'blocked');
+  assert.equal(reviewStudioAdapterSession({...input,decisionBytes:transformationJSON(studioDecision(input))}).outcome,'blocked');
+  studioInvalid({...input,currentStateBytes:Buffer.from('concurrent edit')},'SOURCE_BINDING_MISMATCH');
+  const copy=studioSessionFixture();
+  studioInvalid({...copy,currentStateBytes:Buffer.from('existing target')},'SOURCE_BINDING_MISMATCH');
+});
+test('Studio adapter binds trusted capability, actor, destination and registry negotiation',()=>{
+  const input=studioSessionFixture();
+  studioInvalid({...input,trustedPrincipalId:'actor-2'},'POLICY_UNRESOLVED');
+  studioInvalid({...input,trustedDestinationId:'document-2'},'POLICY_UNRESOLVED');
+  for(const key of ['capabilityDigest','requestDigest','registryDigest','negotiationDigest'])
+    studioInvalid(studioAlterSession(input,s=>s[key]='sha256:'+'f'.repeat(64)),'REQUEST_BINDING_MISMATCH');
+  studioInvalid(studioAlterSession(input,s=>s.routeId='unknown'),'ROUTE_MISMATCH');
+});
+test('Studio adapter rejects duplicate routes and disallowed actions in capability',()=>{
+  const input=studioSessionFixture();
+  for(const change of [c=>c.routes.push({...c.routes[0],id:'route-2'}),
+    c=>c.routes[0].actions=['export-copy'],c=>c.routes[0].target.format='odt']){
+    const c=JSON.parse(input.trustedCapabilityBytes);change(c);
+    const trustedCapabilityBytes=transformationJSON(c);
+    const altered=studioAlterSession({...input,trustedCapabilityBytes},s=>s.capabilityDigest=transformationDigest(trustedCapabilityBytes));
+    studioInvalid(altered,'ROUTE_MISMATCH');
+  }
+});
+test('Studio review decision is bound to the exact candidate, loss report, state and actor',()=>{
+  const input=studioSessionFixture();
+  for(const key of ['sessionDigest','resultDigest','candidateDigest','lossReportDigest','expectedStateDigest']){
+    const d=studioDecision(input);d[key]='sha256:'+'f'.repeat(64);
+    studioInvalid({...input,decisionBytes:transformationJSON(d)},'REQUEST_BINDING_MISMATCH');
+  }
+  for(const key of ['principalId','destinationId']){
+    const d=studioDecision(input);d[key]='other';
+    studioInvalid({...input,decisionBytes:transformationJSON(d)},'REQUEST_BINDING_MISMATCH');
+  }
+  const d=studioDecision(input,'reject',[]);
+  assert.equal(reviewStudioAdapterSession({...input,decisionBytes:transformationJSON(d)}).outcome,'rejected');
+  studioInvalid({...input,decisionBytes:transformationJSON(studioDecision(input,'approve-for-review',[]))},'INCOMPLETE_EVIDENCE_COVERAGE');
+});
+test('Studio review preserves known loss and requires explicit acknowledgment',()=>{
+  const input=studioSessionFixture('create-copy',true);
+  const r=reviewStudioAdapterSession(input);
+  assert.equal(r.outcome,'review-required',JSON.stringify(r));
+  assert.deepEqual(r.requiredAcknowledgments,['reported-loss','unverified-evidence']);
+  assert.equal(r.lossSummary.materialEvents,1);
+  const d=studioDecision(input,'approve-for-review',['unverified-evidence']);
+  studioInvalid({...input,decisionBytes:transformationJSON(d)},'INCOMPLETE_EVIDENCE_COVERAGE');
+  const blocked=studioAlterSession(input,s=>s.allowLoss=false);
+  assert.equal(reviewStudioAdapterSession(blocked).outcome,'blocked');
+  const accepted=studioDecision(input,'approve-for-review',['reported-loss','unverified-evidence']);
+  assert.equal(reviewStudioAdapterSession({...input,decisionBytes:transformationJSON(accepted)}).outcome,'approval-recorded-within-scope');
+});
+test('Studio adapter refuses substituted export state and ambiguous session JSON',()=>{
+  const input=studioSessionFixture('export-copy'),currentStateBytes=Buffer.from('another source revision');
+  const altered=studioAlterSession({...input,currentStateBytes},s=>s.expectedStateDigest=transformationDigest(currentStateBytes));
+  studioInvalid(altered,'SOURCE_BINDING_MISMATCH');
+  studioInvalid({...input,trustedSessionBytes:Buffer.from('{"version":"0.1.0","version":"0.1.0"}')},'INVALID_OR_AMBIGUOUS_JSON');
+  const p=studioAlterSession(input,s=>s.mode='overwrite');
+  studioInvalid(p,'CONTRACT_SCHEMA_INVALID');
+});
+
+
+test('Studio adapter termination retains original and cannot record candidate approval',()=>{
+  const input=studioSessionFixture();
+  const decisionBytes=transformationJSON(studioDecision(input));
+  const r=JSON.parse(input.resultBytes);
+  for(const status of ['failed','cancelled']){
+    Object.assign(r,{status,coverage:'incomplete',candidate:null,
+      validation:{outcome:'not-run',subjectDigest:null,evidenceDigest:null},invariants:[],
+      loss:{state:'unknown',reportDigest:null},terminationCode:status.toUpperCase()});
+    const terminated={...input,resultBytes:transformationJSON(r),outputBytes:undefined};
+    const reviewed=reviewStudioAdapterSession(terminated);
+    assert.equal(reviewed.outcome,'terminated',JSON.stringify(reviewed));
+    assert.equal(reviewed.commitAuthorized,false);
+    studioInvalid({...terminated,decisionBytes},'TERMINATED_CANDIDATE_FORBIDDEN');
+  }
+});
+
+
+import {reviewConformance} from '../scripts/review-exchange-conformance.mjs';
+const conformanceResultSchema=new Ajv2020({strict:true}).compile(JSON.parse(await readFile(new URL('../static/schemas/omi-conformance-review-result-0.1.schema.json',import.meta.url),'utf8')));
+function conformanceInput(v=executionValidationFixture(),policyObservation='not-run'){
+  const input=executionValidationInput(v);
+  const plan={profile:'urn:omi:profile:conformance-review-plan:0.1.0',version:'0.1.0',specVersion:'0.7.0',
+    executionDigest:transformationDigest(input.executionBytes),validationPlanDigest:transformationDigest(input.trustedValidationPlanBytes),
+    mode:'review-only',policyObservation,applicationPlans:[]};
+  return {...input,trustedConformancePlanBytes:transformationJSON(plan),applicationObservations:new Map()};
+}
+function alterConformancePlan(input,change){
+  const p=JSON.parse(input.trustedConformancePlanBytes);change(p);
+  return {...input,trustedConformancePlanBytes:transformationJSON(p)};
+}
+const conformanceGate=(r,id)=>r.gates.find(g=>g.id===id).outcome;
+function withApplication(input,status='observed-success',role='target'){
+  const a=applicationFixture('open',status),p=JSON.parse(a.trustedPlanBytes),e=JSON.parse(a.evidenceBytes);
+  const execution=JSON.parse(input.executionBytes);
+  const artifact=role==='source'?input.importLeg.sourceBytes:input.exportLeg.outputBytes;
+  p.format=execution[role].format;p.formatVersion=execution[role].version;p.artifactDigest=transformationDigest(artifact);
+  a.trustedPlanBytes=transformationJSON(p);
+  e.artifactDigest=p.artifactDigest;e.planDigest=transformationDigest(a.trustedPlanBytes);
+  a.evidenceBytes=transformationJSON(e);
+  const planned=alterConformancePlan(input,q=>q.applicationPlans.push({id:'app-1',role,planDigest:e.planDigest}));
+  return {...planned,applicationObservations:new Map([['app-1',a]])};
+}
+test('conformance review produces schema-valid twelve-gate report without certification',()=>{
+  const input=conformanceInput(),r=reviewConformance(input);
+  assert.equal(r.outcome,'indeterminate',JSON.stringify(r));assert.equal(r.certified,false);
+  assert.equal(r.commitAuthorized,false);assert.equal(r.coverage,'incomplete');
+  assert.equal(conformanceResultSchema(r),true,JSON.stringify(conformanceResultSchema.errors));
+  assert.equal(new Set(r.gates.map(g=>g.id)).size,12);
+  assert.equal(conformanceGate(r,'execution-binding'),'consistent-within-scope');
+  assert.equal(conformanceGate(r,'canonical-validation'),'reported-pass');
+  assert.equal(conformanceGate(r,'structured-loss'),'indeterminate');
+  assert.equal(conformanceGate(r,'production-conformance'),'indeterminate');
+  assert.equal(conformanceGate(r,'security'),'not-run');
+  assert.deepEqual(reviewConformance(input),r);
+});
+test('conformance review keeps actual semantic mismatch and stage failure visible',()=>{
+  const f=twoLegFixture();f.observations.returned.blocks[0].text='changed';
+  const r=reviewConformance(conformanceInput(executionValidationFixture(f)));
+  assert.equal(r.outcome,'fail');assert.equal(conformanceGate(r,'semantic-invariants'),'fail');
+  const v=executionValidationFixture(),report=v.stages[1].report,c=report.checks[0];
+  Object.assign(c,{status:'fail',knownError:true,diagnosticIds:['finding-1']});
+  report.diagnostics=[{id:'finding-1',checkId:c.id,checkVersion:c.version,code:'RAW_FINDING',severity:'error',path:''}];
+  report.summary=summarizeValidation(report.checks,report.diagnostics);
+  const failed=reviewConformance(conformanceInput(v));
+  assert.equal(failed.outcome,'fail');assert.equal(conformanceGate(failed,'canonical-validation'),'fail');
+});
+test('conformance review pins trusted plan and rejects malformed or substituted evidence',()=>{
+  const input=conformanceInput();
+  for(const key of ['executionDigest','validationPlanDigest']){
+    assert.deepEqual(reviewConformance(alterConformancePlan(input,p=>p[key]='sha256:'+'f'.repeat(64))).diagnostics,[{code:'REQUEST_BINDING_MISMATCH'}]);
+  }
+  assert.equal(reviewConformance({...input,trustedConformancePlanBytes:Buffer.from('{"version":"0.1.0","version":"0.1.0"}')}).outcome,'invalid');
+  assert.equal(reviewConformance(alterConformancePlan(input,p=>p.mode='certify')).outcome,'invalid');
+});
+test('application observations cannot be used transitively or from an unrelated artifact',()=>{
+  const input=withApplication(conformanceInput());
+  const r=reviewConformance(input);
+  assert.equal(r.outcome,'indeterminate');assert.equal(conformanceGate(r,'application-observations'),'indeterminate');
+  assert.equal(r.applications[0].outcome,'indeterminate');
+  const failed=reviewConformance(withApplication(conformanceInput(),'observed-failure'));
+  assert.equal(failed.outcome,'fail');assert.equal(conformanceGate(failed,'application-observations'),'fail');
+  assert.ok(!JSON.stringify(r).includes('PRIVATE'));
+  const missing=reviewConformance({...input,applicationObservations:new Map()});
+  assert.equal(missing.applications[0].outcome,'not-run');
+  const a=input.applicationObservations.get('app-1'),p=JSON.parse(a.trustedPlanBytes),e=JSON.parse(a.evidenceBytes);
+  p.artifactDigest='sha256:'+'f'.repeat(64);const trustedPlanBytes=transformationJSON(p);
+  e.planDigest=transformationDigest(trustedPlanBytes);e.artifactDigest=p.artifactDigest;
+  const altered=alterConformancePlan(input,q=>q.applicationPlans[0].planDigest=e.planDigest);
+  const bad={...altered,applicationObservations:new Map([['app-1',{...a,trustedPlanBytes,evidenceBytes:transformationJSON(e)}]])};
+  assert.deepEqual(reviewConformance(bad).diagnostics,[{code:'SOURCE_BINDING_MISMATCH'}]);
+});
+test('conformance review handles missing final artifact after cancellation',()=>{
+  const f=twoLegFixture();terminateTwoLeg(f.b,'cancelled');
+  const r=reviewConformance(conformanceInput(executionValidationFixture(f)));
+  assert.equal(r.outcome,'fail');assert.equal(conformanceGate(r,'completion'),'fail');
+  assert.equal(conformanceGate(r,'target-validation'),'not-run');
+  assert.ok(r.invariants.every(i=>i.outcome==='indeterminate'));
+});
+test('opt-in policy checks operate on actual native bytes but never clear all risks',()=>{
+  const f=twoLegFixture('html','html');
+  f.a.sourceBytes=Buffer.from('<html lang="hu"><body><script>PRIVATE</script><img src="local.png"/></body></html>');
+  f.b.outputBytes=Buffer.from('<html lang="hu"><body><p>Text</p></body></html>');
+  const r=reviewConformance(conformanceInput(executionValidationFixture(f),'execute-bounded'));
+  assert.equal(r.outcome,'fail',JSON.stringify(r));
+  assert.equal(conformanceGate(r,'security'),'fail');assert.equal(conformanceGate(r,'accessibility'),'fail');
+  assert.equal(conformanceGate(r,'privacy'),'indeterminate');assert.ok(!JSON.stringify(r).includes('PRIVATE'));
+  const g=twoLegFixture('html','html');
+  g.a.sourceBytes=g.b.outputBytes=Buffer.from('<html lang="hu"><body><p>Text</p></body></html>');
+  const clean=reviewConformance(conformanceInput(executionValidationFixture(g),'execute-bounded'));
+  assert.equal(clean.outcome,'indeterminate');assert.equal(conformanceGate(clean,'security'),'indeterminate');
+  assert.equal(conformanceGate(clean,'accessibility'),'indeterminate');
 });

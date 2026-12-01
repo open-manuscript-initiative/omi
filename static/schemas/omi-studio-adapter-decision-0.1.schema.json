@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openmanuscript.org/schemas/omi-studio-adapter-decision-0.1.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "profile": {
+      "const": "urn:omi:profile:studio-adapter-decision:0.1.0"
+    },
+    "version": {
+      "const": "0.1.0"
+    },
+    "sessionDigest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "resultDigest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "candidateDigest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "lossReportDigest": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "expectedStateDigest": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "principalId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9.-]{0,95}$"
+    },
+    "destinationId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9.-]{0,95}$"
+    },
+    "decision": {
+      "enum": [
+        "approve-for-review",
+        "reject"
+      ]
+    },
+    "acknowledgments": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "reported-loss",
+          "incomplete-coverage",
+          "unverified-evidence"
+        ]
+      },
+      "minItems": 0,
+      "maxItems": 3,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "profile",
+    "version",
+    "sessionDigest",
+    "resultDigest",
+    "candidateDigest",
+    "lossReportDigest",
+    "expectedStateDigest",
+    "principalId",
+    "destinationId",
+    "decision",
+    "acknowledgments"
+  ]
+}

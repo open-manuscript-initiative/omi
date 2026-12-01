@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openmanuscript.org/schemas/omi-studio-adapter-capability-0.1.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "profile": {
+      "const": "urn:omi:profile:studio-adapter-capability:0.1.0"
+    },
+    "version": {
+      "const": "0.1.0"
+    },
+    "specVersion": {
+      "const": "0.7.0"
+    },
+    "adapter": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._+:-]{0,127}$"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._+:-]{0,127}$"
+        }
+      },
+      "required": [
+        "id",
+        "version"
+      ]
+    },
+    "mode": {
+      "const": "review-only"
+    },
+    "routes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9.-]{0,95}$"
+          },
+          "operation": {
+            "enum": [
+              "import",
+              "export"
+            ]
+          },
+          "source": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "format": {
+                "enum": [
+                  "omi",
+                  "docx",
+                  "odt",
+                  "jats",
+                  "html",
+                  "epub",
+                  "idml"
+                ]
+              },
+              "version": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._+:-]{0,127}$"
+              }
+            },
+            "required": [
+              "format",
+              "version"
+            ]
+          },
+          "target": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "format": {
+                "enum": [
+                  "omi",
+                  "docx",
+                  "odt",
+                  "jats",
+                  "html",
+                  "epub",
+                  "idml"
+                ]
+              },
+              "version": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._+:-]{0,127}$"
+              }
+            },
+            "required": [
+              "format",
+              "version"
+            ]
+          },
+          "mappingDigest": {
+            "type": "string",
+            "pattern": "^sha256:[a-f0-9]{64}$"
+          },
+          "actions": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "create-copy",
+                "replace-document",
+                "export-copy"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 2,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "id",
+          "operation",
+          "source",
+          "target",
+          "mappingDigest",
+          "actions"
+        ]
+      },
+      "minItems": 1,
+      "maxItems": 128,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "profile",
+    "version",
+    "specVersion",
+    "adapter",
+    "mode",
+    "routes"
+  ]
+}

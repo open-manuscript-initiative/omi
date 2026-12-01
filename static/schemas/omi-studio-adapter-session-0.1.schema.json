@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openmanuscript.org/schemas/omi-studio-adapter-session-0.1.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "profile": {
+      "const": "urn:omi:profile:studio-adapter-session:0.1.0"
+    },
+    "version": {
+      "const": "0.1.0"
+    },
+    "sessionId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9.-]{0,95}$"
+    },
+    "capabilityDigest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "routeId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9.-]{0,95}$"
+    },
+    "requestDigest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "registryDigest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "negotiationDigest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "principalId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9.-]{0,95}$"
+    },
+    "destinationId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9.-]{0,95}$"
+    },
+    "action": {
+      "enum": [
+        "create-copy",
+        "replace-document",
+        "export-copy"
+      ]
+    },
+    "expectedStateDigest": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "allowLoss": {
+      "type": "boolean"
+    },
+    "mode": {
+      "const": "review-only"
+    }
+  },
+  "required": [
+    "profile",
+    "version",
+    "sessionId",
+    "capabilityDigest",
+    "routeId",
+    "requestDigest",
+    "registryDigest",
+    "negotiationDigest",
+    "principalId",
+    "destinationId",
+    "action",
+    "expectedStateDigest",
+    "allowLoss",
+    "mode"
+  ]
+}
