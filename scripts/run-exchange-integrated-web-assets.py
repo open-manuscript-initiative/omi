@@ -87,14 +87,14 @@ def archive(entries):
         fail("BUNDLE_RESOURCE_LIMIT")
     return raw
 
-def pack(document,fmt,assets):
-    model=visual.decode(document,fmt)
+def pack(document,fmt,assets,*,codec=visual):
+    model=codec.decode(document,fmt)
     context=manifest(document,fmt,model,assets)
     entries={MANIFEST:dump(context),document_path(fmt):document}
     entries.update((p,assets[p]) for p in asset_paths(model))
     return archive(entries)
 
-def unpack(raw,fmt):
+def unpack(raw,fmt,*,codec=visual):
     path=document_path(fmt)
     if not isinstance(raw,bytes) or len(raw)>MAX_BUNDLE_BYTES:
         fail("BUNDLE_RESOURCE_LIMIT")
@@ -109,7 +109,7 @@ def unpack(raw,fmt):
         document=fixed[path]
         if dump(declared["document"])!=dump(dict(path=path,byteLength=len(document),digest=ref.digest(document))):
             fail("DOCUMENT_DIGEST_OR_LENGTH_MISMATCH")
-        model=visual.decode(document,fmt)
+        model=codec.decode(document,fmt)
         paths=asset_paths(model)
         with zipfile.ZipFile(io.BytesIO(raw)) as z:
             if set(z.namelist())!={MANIFEST,path,*paths}:
@@ -129,43 +129,43 @@ def unpack(raw,fmt):
 def intermediate(model,assets):
     return dict(profile=MODEL,document=model,assets=inventory(model,assets))
 
-def restore(raw,assets):
+def restore(raw,assets,*,codec=visual):
     m=load(raw)
     if not isinstance(m,dict) or set(m)!={"profile","document","assets"} or m["profile"]!=MODEL:
         fail("INVALID_ASSET_MODEL")
-    model=visual.validate(m["document"])
+    model=codec.validate(m["document"])
     if dump(intermediate(model,assets))!=raw:
         fail("INTERMEDIATE_ASSET_MISMATCH")
     return model
 
-def observe(raw,fmt):
-    document,model,assets,context=unpack(raw,fmt)
-    if visual.observe(document,fmt)!=model:
+def observe(raw,fmt,*,codec=visual):
+    document,model,assets,context=unpack(raw,fmt,codec=codec)
+    if codec.observe(document,fmt)!=model:
         fail("DOCUMENT_OBSERVATION_MISMATCH")
     return model,assets,context
 
-def compare(a,b):
+def compare(a,b,*,codec=visual):
     am,ab,_=a
     bm,bb,_=b
-    checks=visual.compare(am,bm)["checks"]
+    checks=codec.compare(am,bm)["checks"]
     for key,equal in (
         ("asset-inventory",inventory(am,ab)==inventory(bm,bb)),
         ("asset-bytes",ab==bb)):
         checks.append(dict(id=key,outcome="pass" if equal else "fail"))
     return dict(outcome="pass" if all(c["outcome"]=="pass" for c in checks) else "fail",checks=checks)
 
-def run(source,sf,tf):
+def run(source,sf,tf,*,codec=visual):
     if sf not in base.FORMATS or tf not in base.FORMATS or sf==tf:
         fail("UNSUPPORTED_ROUTE")
-    _,model,assets,_=unpack(source,sf)
+    _,model,assets,_=unpack(source,sf,codec=codec)
     raw=dump(intermediate(model,assets))
-    target=pack(visual.encode(restore(raw,assets),tf),tf,assets)
+    target=pack(codec.encode(restore(raw,assets,codec=codec),tf),tf,assets,codec=codec)
     # The return leg reads the converted bundle afresh. It must not
     # recover missing assets from the original source or a shared cache.
-    _,target_model,target_assets,_=unpack(target,tf)
-    returned=pack(visual.encode(target_model,sf),sf,target_assets)
-    a,b,c=observe(source,sf),observe(target,tf),observe(returned,sf)
-    forward,backward,roundtrip=compare(a,b),compare(b,c),compare(a,c)
+    _,target_model,target_assets,_=unpack(target,tf,codec=codec)
+    returned=pack(codec.encode(target_model,sf),sf,target_assets,codec=codec)
+    a,b,c=observe(source,sf,codec=codec),observe(target,tf,codec=codec),observe(returned,sf,codec=codec)
+    forward,backward,roundtrip=compare(a,b,codec=codec),compare(b,c,codec=codec),compare(a,c,codec=codec)
     files={"intermediate.json":raw,"target.zip":target,"returned.zip":returned}
     report=dict(profile=PROFILE,outcome="indeterminate",coverage="incomplete",
                 fixtureOutcome="pass" if all(x["outcome"]=="pass" for x in (forward,backward,roundtrip)) else "fail",
