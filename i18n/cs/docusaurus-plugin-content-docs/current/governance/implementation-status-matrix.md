@@ -14,7 +14,7 @@ keywords:
 
 # Open Manuscript Initiative Matice stavu implementace
 
-**Aktualizace k 1. 12. 2026:** OMI-SPEC-340 je aktivní návrh 0.7.0; kanonický registr má verzi 0.9.0. Níže uvedené tabulky jsou historickým překladem z 5. září 2026, nikoli aktuálním hodnocením. Viz [aktuální anglická matice](https://openmanuscript.org/docs/governance/implementation-status-matrix/) a [kanonický registr](https://openmanuscript.org/docs/governance/specification-registry/).
+**Aktualizace k 1. 12. 2026:** OMI-SPEC-340 je aktivní návrh 0.8.0; kanonický registr má verzi 0.10.0. Níže uvedené tabulky jsou historickým překladem z 5. září 2026, nikoli aktuálním hodnocením. Viz [aktuální anglická matice](https://openmanuscript.org/docs/governance/implementation-status-matrix/) a [kanonický registr](https://openmanuscript.org/docs/governance/specification-registry/).
 
 ## Metadata dokumentu
 

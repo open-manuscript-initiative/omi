@@ -39,7 +39,7 @@ The 25 active Drafts below reflect the current canonical registry, not the histo
 | `OMI-SPEC-310` | Platform API | 0.2.0 |
 | `OMI-SPEC-320` | File Format | 0.3.0 |
 | `OMI-SPEC-330` | Container Architecture | 0.2.0 |
-| `OMI-SPEC-340` | Import and Export Model | 0.7.0 |
+| `OMI-SPEC-340` | Import and Export Model | 0.8.0 |
 | `OMI-SPEC-350` | Capability and Conformance Model | 0.1.0 |
 | `OMI-SPEC-360` | Research Project Model | 0.1.0 |
 
@@ -47,7 +47,9 @@ The 25 active Drafts below reflect the current canonical registry, not the histo
 
 ## Current Draft development — 2026-12-01
 
-**OMI-SPEC-340 Draft 0.7.0:** consolidates the integrated document and visual exchange reference profiles in sections 13.62–13.64.8.10 (PRs #297–#329): combined body, notes and grouped bibliography, note-local references, merged and nested tables, rich cell and caption text, embedded raster assets, visual references, exact crop and frame geometry, theoretical effective PPI and restricted floating figures across JATS/HTML, DOCX/ODT and EPUB/IDML. All four PR-triggered workflows succeeded on consolidated #329. These are bounded fixture-level observations, not evidence of full native application interoperability, rendering equivalence, canonical integration or Studio conformance. Existing 34 normative requirements, schema/profile identifiers and historical evidence baseline remain unchanged.
+**OMI-SPEC-340 Draft 0.8.0:** consolidates the candidate canonical exchange architecture (sections 13.65–13.73; PRs #331–#343): mapping and transformation contracts, loss reporting, diagnostic registry, invariant policies, 36 composed routes and 72 test plans, stage validation, bounded executable checks, Studio adapter review and conformance orchestration. The consolidated #338 and #343 heads passed all their PR-triggered workflows. The references remain experimental and do not certify native interoperability or actual Studio integration. Existing schema/profile identifiers and their pinned contract revisions, all 34 normative requirements and Draft status remain unchanged.
+
+**Historical OMI-SPEC-340 Draft 0.7.0:** consolidates the integrated document and visual exchange reference profiles in sections 13.62–13.64.8.10 (PRs #297–#329): combined body, notes and grouped bibliography, note-local references, merged and nested tables, rich cell and caption text, embedded raster assets, visual references, exact crop and frame geometry, theoretical effective PPI and restricted floating figures across JATS/HTML, DOCX/ODT and EPUB/IDML. All four PR-triggered workflows succeeded on consolidated #329. These are bounded fixture-level observations, not evidence of full native application interoperability, rendering equivalence, canonical integration or Studio conformance. Existing 34 normative requirements, schema/profile identifiers and historical evidence baseline remain unchanged.
 
 **OMI-SPEC-340 Draft 0.6.0:** incorporates the merged informative bibliography and citation evidence in sections 13.40–13.61 (PRs #273–#295): structured contributors and grouped citations across JATS/HTML, DOCX/ODT and EPUB/IDML; CSL bridge, in-text and note-style rendering and per-item options; restricted Zotero and Mendeley document inventory/normalization; BibTeX, BibLaTeX and RIS record exchange; scoped scholarly identifier and relation evidence; and explicit multilingual variants and translation links. The final consolidated #295 head passed 406 native exchange tests and 17 CSL reference rendering tests. These are bounded reference profiles and evidence, not canonical model integration, complete format validation, native application interoperability or Studio conformance. Existing requirement and profile identifiers and the historical evidence baseline remain unchanged.
 
