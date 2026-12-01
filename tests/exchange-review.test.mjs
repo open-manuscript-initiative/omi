@@ -1238,3 +1238,20 @@ test('application evidence rejects stale bytes, missing output and forged execut
   const notRun=applicationFixture('open','not-run');
   assert.deepEqual(reviewApplicationObservation({...notRun,logBytes:Buffer.from('log')}).diagnostics,[{code:'TERMINATED_CANDIDATE_FORBIDDEN'}]);
 });
+
+
+import {spawnSync as spawnPolicyObserver} from 'node:child_process';
+import {fileURLToPath as policyObserverPath} from 'node:url';
+const policyObserverFile=policyObserverPath(new URL('../scripts/check-exchange-policy-markers.py',import.meta.url));
+test('executed policy observations produce raw-file-bound SPEC-180 reports',()=>{
+  const artifact=Buffer.from('<html lang="hu"><body><img src="local.png"/></body></html>');
+  const run=spawnPolicyObserver('python3',['-I','-B',policyObserverFile,'html','xhtml-1','excluded'],{
+    input:artifact,encoding:'utf8',timeout:5000,maxBuffer:16384});
+  assert.equal(run.status,1,run.stderr);
+  const {profile,report}=JSON.parse(run.stdout);
+  assert.equal(validateReviewReport(report,profile.manifest).outcome,'valid-within-scope');
+  assert.equal(report.subject.stateDigest.value,transformationDigest(artifact).slice(7));
+  assert.equal(report.summary.outcome,'invalid');
+  assert.ok(report.diagnostics.some(d=>d.code==='IMAGE_ALT_ATTRIBUTE_MISSING'));
+  assert.ok(report.exclusions.length);
+});
