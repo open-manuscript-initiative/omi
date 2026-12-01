@@ -586,7 +586,7 @@ test('candidate diagnostic registry conforms and covers all current contract rev
   const reviewCodes=new Set(diagnosticRegistry.entries.filter(e=>e.kind==='review').map(e=>e.code));
   for(const path of ['../static/tools/mapping-profile-0.1.mjs','../scripts/review-transformation-contract.mjs',
     '../scripts/review-structured-transformation-loss.mjs','../static/tools/diagnostic-registry-0.1.mjs',
-    '../scripts/review-registered-transformation.mjs','../scripts/review-semantic-invariants.mjs','../static/tools/cross-format-test-matrix-0.1.mjs','../scripts/review-two-leg-execution.mjs','../scripts/review-execution-validation.mjs']){
+    '../scripts/review-registered-transformation.mjs','../scripts/review-semantic-invariants.mjs','../static/tools/cross-format-test-matrix-0.1.mjs','../scripts/review-two-leg-execution.mjs','../scripts/review-execution-validation.mjs','../scripts/review-studio-adapter-session.mjs']){
     const source=await readFile(new URL(path,import.meta.url),'utf8');
     for(const [,code] of source.matchAll(/'([A-Z][A-Z0-9_]{2,63})'/g)){
       if(['STRING','DEPTH','DUPLICATE'].includes(code))continue; // internal parser exceptions, not emitted diagnostics
@@ -1254,4 +1254,125 @@ test('executed policy observations produce raw-file-bound SPEC-180 reports',()=>
   assert.equal(report.summary.outcome,'invalid');
   assert.ok(report.diagnostics.some(d=>d.code==='IMAGE_ALT_ATTRIBUTE_MISSING'));
   assert.ok(report.exclusions.length);
+});
+
+
+import {reviewStudioAdapterSession} from '../scripts/review-studio-adapter-session.mjs';
+function studioSessionFixture(action='create-copy',loss=false){
+  const f=loss?structuredLossFixture():transformationFixture();
+  if(action==='export-copy'){
+    f.p.operation='export';[f.p.source,f.p.target]=[f.p.target,f.p.source];
+    f.p.rules=f.p.rules.filter(r=>r.targetConstructs.length);
+    for(const r of f.p.rules)[r.sourceConstructs,r.targetConstructs]=[r.targetConstructs,r.sourceConstructs];
+    f.profileBytes=transformationJSON(f.p);
+    f.q.negotiation=mappingRequest(f.p);f.q.mappingDigest=transformationDigest(f.profileBytes);
+    f.r.mappingDigest=f.q.mappingDigest;
+    f.r.candidate.format=f.p.target.format;f.r.candidate.version=f.p.target.versions[0];
+  }
+  const leg=loss?structuredLossInput(f):transformationInput(f);
+  const contractNegotiationBytes=transformationJSON(contractNegotiation());
+  const n=f.q.negotiation;
+  const capability={profile:'urn:omi:profile:studio-adapter-capability:0.1.0',version:'0.1.0',specVersion:'0.7.0',
+    adapter:f.q.engine,mode:'review-only',routes:[{id:'route-1',operation:n.operation,
+      source:{format:n.source.format,version:n.source.version},target:{...n.target},mappingDigest:f.q.mappingDigest,
+      actions:n.operation==='import'?['create-copy','replace-document']:['export-copy']}]};
+  const trustedCapabilityBytes=transformationJSON(capability);
+  const currentStateBytes=action==='create-copy'?null:action==='export-copy'?f.sourceBytes:Buffer.from('existing document revision');
+  const session={profile:'urn:omi:profile:studio-adapter-session:0.1.0',version:'0.1.0',sessionId:'session-1',
+    capabilityDigest:transformationDigest(trustedCapabilityBytes),routeId:'route-1',requestDigest:transformationDigest(leg.requestBytes),
+    registryDigest:transformationDigest(diagnosticRegistryBytes),negotiationDigest:transformationDigest(contractNegotiationBytes),
+    principalId:'actor-1',destinationId:'document-1',action,expectedStateDigest:currentStateBytes?transformationDigest(currentStateBytes):null,
+    allowLoss:true,mode:'review-only'};
+  return {...leg,trustedCapabilityBytes,trustedSessionBytes:transformationJSON(session),trustedRegistryBytes:diagnosticRegistryBytes,
+    contractNegotiationBytes,currentStateBytes,trustedPrincipalId:'actor-1',trustedDestinationId:'document-1'};
+}
+function studioDecision(input,decision='approve-for-review',acknowledgments=['unverified-evidence','incomplete-coverage']){
+  const s=JSON.parse(input.trustedSessionBytes),r=JSON.parse(input.resultBytes);
+  return {profile:'urn:omi:profile:studio-adapter-decision:0.1.0',version:'0.1.0',
+    sessionDigest:transformationDigest(input.trustedSessionBytes),resultDigest:transformationDigest(input.resultBytes),
+    candidateDigest:r.candidate.digest,lossReportDigest:r.loss.reportDigest,expectedStateDigest:s.expectedStateDigest,
+    principalId:s.principalId,destinationId:s.destinationId,decision,acknowledgments};
+}
+function studioAlterSession(input,change){
+  const s=JSON.parse(input.trustedSessionBytes);change(s);
+  return {...input,trustedSessionBytes:transformationJSON(s)};
+}
+function studioInvalid(input,code){
+  const actual=reviewStudioAdapterSession(input);
+  assert.equal(actual.outcome,'invalid',JSON.stringify(actual));
+  assert.ok(actual.diagnostics.some(d=>d.code===code),JSON.stringify(actual));
+  assert.equal(actual.commitAuthorized,false);
+}
+test('Studio adapter session selects exact import or export route and never commits',()=>{
+  for(const action of ['create-copy','export-copy']){
+    const input=studioSessionFixture(action),before=JSON.stringify(input),r=reviewStudioAdapterSession(input);
+    assert.equal(r.outcome,'review-required',JSON.stringify(r));
+    assert.deepEqual(r.requiredAcknowledgments,['incomplete-coverage','unverified-evidence']);
+    assert.equal(r.commitAuthorized,false);
+    const approved=reviewStudioAdapterSession({...input,decisionBytes:transformationJSON(studioDecision(input))});
+    assert.equal(approved.outcome,'approval-recorded-within-scope',JSON.stringify(approved));
+    assert.equal(approved.commitAuthorized,false);
+    assert.equal(JSON.stringify(input),before);assert.deepEqual(reviewStudioAdapterSession(input),r);
+  }
+});
+test('Studio adapter blocks replacement despite review acknowledgment and rejects stale revision',()=>{
+  const input=studioSessionFixture('replace-document');
+  assert.equal(reviewStudioAdapterSession(input).outcome,'blocked');
+  assert.equal(reviewStudioAdapterSession({...input,decisionBytes:transformationJSON(studioDecision(input))}).outcome,'blocked');
+  studioInvalid({...input,currentStateBytes:Buffer.from('concurrent edit')},'SOURCE_BINDING_MISMATCH');
+  const copy=studioSessionFixture();
+  studioInvalid({...copy,currentStateBytes:Buffer.from('existing target')},'SOURCE_BINDING_MISMATCH');
+});
+test('Studio adapter binds trusted capability, actor, destination and registry negotiation',()=>{
+  const input=studioSessionFixture();
+  studioInvalid({...input,trustedPrincipalId:'actor-2'},'POLICY_UNRESOLVED');
+  studioInvalid({...input,trustedDestinationId:'document-2'},'POLICY_UNRESOLVED');
+  for(const key of ['capabilityDigest','requestDigest','registryDigest','negotiationDigest'])
+    studioInvalid(studioAlterSession(input,s=>s[key]='sha256:'+'f'.repeat(64)),'REQUEST_BINDING_MISMATCH');
+  studioInvalid(studioAlterSession(input,s=>s.routeId='unknown'),'ROUTE_MISMATCH');
+});
+test('Studio adapter rejects duplicate routes and disallowed actions in capability',()=>{
+  const input=studioSessionFixture();
+  for(const change of [c=>c.routes.push({...c.routes[0],id:'route-2'}),
+    c=>c.routes[0].actions=['export-copy'],c=>c.routes[0].target.format='odt']){
+    const c=JSON.parse(input.trustedCapabilityBytes);change(c);
+    const trustedCapabilityBytes=transformationJSON(c);
+    const altered=studioAlterSession({...input,trustedCapabilityBytes},s=>s.capabilityDigest=transformationDigest(trustedCapabilityBytes));
+    studioInvalid(altered,'ROUTE_MISMATCH');
+  }
+});
+test('Studio review decision is bound to the exact candidate, loss report, state and actor',()=>{
+  const input=studioSessionFixture();
+  for(const key of ['sessionDigest','resultDigest','candidateDigest','lossReportDigest','expectedStateDigest']){
+    const d=studioDecision(input);d[key]='sha256:'+'f'.repeat(64);
+    studioInvalid({...input,decisionBytes:transformationJSON(d)},'REQUEST_BINDING_MISMATCH');
+  }
+  for(const key of ['principalId','destinationId']){
+    const d=studioDecision(input);d[key]='other';
+    studioInvalid({...input,decisionBytes:transformationJSON(d)},'REQUEST_BINDING_MISMATCH');
+  }
+  const d=studioDecision(input,'reject',[]);
+  assert.equal(reviewStudioAdapterSession({...input,decisionBytes:transformationJSON(d)}).outcome,'rejected');
+  studioInvalid({...input,decisionBytes:transformationJSON(studioDecision(input,'approve-for-review',[]))},'INCOMPLETE_EVIDENCE_COVERAGE');
+});
+test('Studio review preserves known loss and requires explicit acknowledgment',()=>{
+  const input=studioSessionFixture('create-copy',true);
+  const r=reviewStudioAdapterSession(input);
+  assert.equal(r.outcome,'review-required',JSON.stringify(r));
+  assert.deepEqual(r.requiredAcknowledgments,['reported-loss','unverified-evidence']);
+  assert.equal(r.lossSummary.materialEvents,1);
+  const d=studioDecision(input,'approve-for-review',['unverified-evidence']);
+  studioInvalid({...input,decisionBytes:transformationJSON(d)},'INCOMPLETE_EVIDENCE_COVERAGE');
+  const blocked=studioAlterSession(input,s=>s.allowLoss=false);
+  assert.equal(reviewStudioAdapterSession(blocked).outcome,'blocked');
+  const accepted=studioDecision(input,'approve-for-review',['reported-loss','unverified-evidence']);
+  assert.equal(reviewStudioAdapterSession({...input,decisionBytes:transformationJSON(accepted)}).outcome,'approval-recorded-within-scope');
+});
+test('Studio adapter refuses substituted export state and ambiguous session JSON',()=>{
+  const input=studioSessionFixture('export-copy'),currentStateBytes=Buffer.from('another source revision');
+  const altered=studioAlterSession({...input,currentStateBytes},s=>s.expectedStateDigest=transformationDigest(currentStateBytes));
+  studioInvalid(altered,'SOURCE_BINDING_MISMATCH');
+  studioInvalid({...input,trustedSessionBytes:Buffer.from('{"version":"0.1.0","version":"0.1.0"}')},'INVALID_OR_AMBIGUOUS_JSON');
+  const p=studioAlterSession(input,s=>s.mode='overwrite');
+  studioInvalid(p,'CONTRACT_SCHEMA_INVALID');
 });
