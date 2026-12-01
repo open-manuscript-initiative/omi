@@ -1393,3 +1393,100 @@ test('Studio adapter termination retains original and cannot record candidate ap
     studioInvalid({...terminated,decisionBytes},'TERMINATED_CANDIDATE_FORBIDDEN');
   }
 });
+
+
+import {reviewConformance} from '../scripts/review-exchange-conformance.mjs';
+const conformanceResultSchema=new Ajv2020({strict:true}).compile(JSON.parse(await readFile(new URL('../static/schemas/omi-conformance-review-result-0.1.schema.json',import.meta.url),'utf8')));
+function conformanceInput(v=executionValidationFixture(),policyObservation='not-run'){
+  const input=executionValidationInput(v);
+  const plan={profile:'urn:omi:profile:conformance-review-plan:0.1.0',version:'0.1.0',specVersion:'0.7.0',
+    executionDigest:transformationDigest(input.executionBytes),validationPlanDigest:transformationDigest(input.trustedValidationPlanBytes),
+    mode:'review-only',policyObservation,applicationPlans:[]};
+  return {...input,trustedConformancePlanBytes:transformationJSON(plan),applicationObservations:new Map()};
+}
+function alterConformancePlan(input,change){
+  const p=JSON.parse(input.trustedConformancePlanBytes);change(p);
+  return {...input,trustedConformancePlanBytes:transformationJSON(p)};
+}
+const conformanceGate=(r,id)=>r.gates.find(g=>g.id===id).outcome;
+function withApplication(input,status='observed-success',role='target'){
+  const a=applicationFixture('open',status),p=JSON.parse(a.trustedPlanBytes),e=JSON.parse(a.evidenceBytes);
+  const execution=JSON.parse(input.executionBytes);
+  const artifact=role==='source'?input.importLeg.sourceBytes:input.exportLeg.outputBytes;
+  p.format=execution[role].format;p.formatVersion=execution[role].version;p.artifactDigest=transformationDigest(artifact);
+  a.trustedPlanBytes=transformationJSON(p);
+  e.artifactDigest=p.artifactDigest;e.planDigest=transformationDigest(a.trustedPlanBytes);
+  a.evidenceBytes=transformationJSON(e);
+  const planned=alterConformancePlan(input,q=>q.applicationPlans.push({id:'app-1',role,planDigest:e.planDigest}));
+  return {...planned,applicationObservations:new Map([['app-1',a]])};
+}
+test('conformance review produces schema-valid twelve-gate report without certification',()=>{
+  const input=conformanceInput(),r=reviewConformance(input);
+  assert.equal(r.outcome,'indeterminate',JSON.stringify(r));assert.equal(r.certified,false);
+  assert.equal(r.commitAuthorized,false);assert.equal(r.coverage,'incomplete');
+  assert.equal(conformanceResultSchema(r),true,JSON.stringify(conformanceResultSchema.errors));
+  assert.equal(new Set(r.gates.map(g=>g.id)).size,12);
+  assert.equal(conformanceGate(r,'execution-binding'),'consistent-within-scope');
+  assert.equal(conformanceGate(r,'canonical-validation'),'reported-pass');
+  assert.equal(conformanceGate(r,'structured-loss'),'indeterminate');
+  assert.equal(conformanceGate(r,'production-conformance'),'indeterminate');
+  assert.equal(conformanceGate(r,'security'),'not-run');
+  assert.deepEqual(reviewConformance(input),r);
+});
+test('conformance review keeps actual semantic mismatch and stage failure visible',()=>{
+  const f=twoLegFixture();f.observations.returned.blocks[0].text='changed';
+  const r=reviewConformance(conformanceInput(executionValidationFixture(f)));
+  assert.equal(r.outcome,'fail');assert.equal(conformanceGate(r,'semantic-invariants'),'fail');
+  const v=executionValidationFixture(),report=v.stages[1].report,c=report.checks[0];
+  Object.assign(c,{status:'fail',knownError:true,diagnosticIds:['finding-1']});
+  report.diagnostics=[{id:'finding-1',checkId:c.id,checkVersion:c.version,code:'RAW_FINDING',severity:'error',path:''}];
+  report.summary=summarizeValidation(report.checks,report.diagnostics);
+  const failed=reviewConformance(conformanceInput(v));
+  assert.equal(failed.outcome,'fail');assert.equal(conformanceGate(failed,'canonical-validation'),'fail');
+});
+test('conformance review pins trusted plan and rejects malformed or substituted evidence',()=>{
+  const input=conformanceInput();
+  for(const key of ['executionDigest','validationPlanDigest']){
+    assert.deepEqual(reviewConformance(alterConformancePlan(input,p=>p[key]='sha256:'+'f'.repeat(64))).diagnostics,[{code:'REQUEST_BINDING_MISMATCH'}]);
+  }
+  assert.equal(reviewConformance({...input,trustedConformancePlanBytes:Buffer.from('{"version":"0.1.0","version":"0.1.0"}')}).outcome,'invalid');
+  assert.equal(reviewConformance(alterConformancePlan(input,p=>p.mode='certify')).outcome,'invalid');
+});
+test('application observations cannot be used transitively or from an unrelated artifact',()=>{
+  const input=withApplication(conformanceInput());
+  const r=reviewConformance(input);
+  assert.equal(r.outcome,'indeterminate');assert.equal(conformanceGate(r,'application-observations'),'indeterminate');
+  assert.equal(r.applications[0].outcome,'indeterminate');
+  const failed=reviewConformance(withApplication(conformanceInput(),'observed-failure'));
+  assert.equal(failed.outcome,'fail');assert.equal(conformanceGate(failed,'application-observations'),'fail');
+  assert.ok(!JSON.stringify(r).includes('PRIVATE'));
+  const missing=reviewConformance({...input,applicationObservations:new Map()});
+  assert.equal(missing.applications[0].outcome,'not-run');
+  const a=input.applicationObservations.get('app-1'),p=JSON.parse(a.trustedPlanBytes),e=JSON.parse(a.evidenceBytes);
+  p.artifactDigest='sha256:'+'f'.repeat(64);const trustedPlanBytes=transformationJSON(p);
+  e.planDigest=transformationDigest(trustedPlanBytes);e.artifactDigest=p.artifactDigest;
+  const altered=alterConformancePlan(input,q=>q.applicationPlans[0].planDigest=e.planDigest);
+  const bad={...altered,applicationObservations:new Map([['app-1',{...a,trustedPlanBytes,evidenceBytes:transformationJSON(e)}]])};
+  assert.deepEqual(reviewConformance(bad).diagnostics,[{code:'SOURCE_BINDING_MISMATCH'}]);
+});
+test('conformance review handles missing final artifact after cancellation',()=>{
+  const f=twoLegFixture();terminateTwoLeg(f.b,'cancelled');
+  const r=reviewConformance(conformanceInput(executionValidationFixture(f)));
+  assert.equal(r.outcome,'fail');assert.equal(conformanceGate(r,'completion'),'fail');
+  assert.equal(conformanceGate(r,'target-validation'),'not-run');
+  assert.ok(r.invariants.every(i=>i.outcome==='indeterminate'));
+});
+test('opt-in policy checks operate on actual native bytes but never clear all risks',()=>{
+  const f=twoLegFixture('html','html');
+  f.a.sourceBytes=Buffer.from('<html lang="hu"><body><script>PRIVATE</script><img src="local.png"/></body></html>');
+  f.b.outputBytes=Buffer.from('<html lang="hu"><body><p>Text</p></body></html>');
+  const r=reviewConformance(conformanceInput(executionValidationFixture(f),'execute-bounded'));
+  assert.equal(r.outcome,'fail',JSON.stringify(r));
+  assert.equal(conformanceGate(r,'security'),'fail');assert.equal(conformanceGate(r,'accessibility'),'fail');
+  assert.equal(conformanceGate(r,'privacy'),'indeterminate');assert.ok(!JSON.stringify(r).includes('PRIVATE'));
+  const g=twoLegFixture('html','html');
+  g.a.sourceBytes=g.b.outputBytes=Buffer.from('<html lang="hu"><body><p>Text</p></body></html>');
+  const clean=reviewConformance(conformanceInput(executionValidationFixture(g),'execute-bounded'));
+  assert.equal(clean.outcome,'indeterminate');assert.equal(conformanceGate(clean,'security'),'indeterminate');
+  assert.equal(conformanceGate(clean,'accessibility'),'indeterminate');
+});
