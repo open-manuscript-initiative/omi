@@ -123,7 +123,7 @@ Vývoj byl ukončen ještě předtím, než se specifikace stala stabilní. Iden
 
 ## 6. Registr kanonických specifikací
 
-Aktuální údaje z kanonického registru k 1. 12. 2026 (0.9.0). Zbytek překladu může odpovídat starší revizi; rozhodující je anglické znění. [English registry](https://openmanuscript.org/docs/governance/specification-registry/).
+Aktuální údaje z kanonického registru k 1. 12. 2026 (0.10.0). Zbytek překladu může odpovídat starší revizi; rozhodující je anglické znění. [English registry](https://openmanuscript.org/docs/governance/specification-registry/).
 
 ### 6.1 Základy a základní sémantické modely
 
@@ -161,7 +161,7 @@ Aktuální údaje z kanonického registru k 1. 12. 2026 (0.9.0). Zbytek překlad
 | `OMI-SPEC-310` | Platforma API | Aktivní | Návrh | 0.2.0 | `docs/specifications/api.md` |
 | `OMI-SPEC-320` | Formát souboru | Aktivní | Návrh | 0.3.0 | `docs/specifications/file-format.md` |
 | `OMI-SPEC-330` | Architektura kontejnerů | Aktivní | Návrh | 0.2.0 | `docs/specifications/container-architecture.md` |
-| `OMI-SPEC-340` | Model importu a exportu | Aktivní | Návrh | 0.7.0 | `docs/specifications/import-export-model.md` |
+| `OMI-SPEC-340` | Model importu a exportu | Aktivní | Návrh | 0.8.0 | `docs/specifications/import-export-model.md` |
 | `OMI-SPEC-350` | Model schopností a shody | Aktivní | Návrh | 0.1.0 | `docs/specifications/capability-conformance-model.md` |
 | `OMI-SPEC-360` | Model výzkumného projektu | Aktivní | Návrh | 0.1.0 | `docs/specifications/research-project-model.md` |
 
