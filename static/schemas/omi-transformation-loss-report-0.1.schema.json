@@ -1,0 +1,283 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openmanuscript.org/schemas/omi-transformation-loss-report-0.1.schema.json",
+  "title": "OMI candidate structured transformation loss report",
+  "description": "Unapproved bounded event inventory. Counts refer to reported events, not independently established lost objects.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "profile": {
+      "const": "urn:omi:profile:transformation-loss-report:0.1.0"
+    },
+    "requestId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9.-]{0,95}$"
+    },
+    "requestDigest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "mappingDigest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "sourceDigest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "targetDigest": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "coverage": {
+      "enum": [
+        "complete",
+        "incomplete"
+      ]
+    },
+    "unknownConstructCoverage": {
+      "enum": [
+        "complete",
+        "incomplete"
+      ]
+    },
+    "ruleCoverage": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "ruleId": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9.-]{0,95}$"
+          },
+          "coverage": {
+            "enum": [
+              "complete",
+              "incomplete"
+            ]
+          }
+        },
+        "required": [
+          "ruleId",
+          "coverage"
+        ]
+      },
+      "maxItems": 256,
+      "uniqueItems": true
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9.-]{0,95}$"
+          },
+          "ruleId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[a-z][a-z0-9.-]{0,95}$"
+          },
+          "feature": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9.-]{0,95}$"
+          },
+          "code": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]{0,63}$"
+          },
+          "severity": {
+            "enum": [
+              "info",
+              "warning",
+              "error"
+            ]
+          },
+          "disposition": {
+            "enum": [
+              "normalized",
+              "degraded",
+              "omitted",
+              "opaque",
+              "rejected",
+              "unknown",
+              "unverifiable",
+              "policy-excluded"
+            ]
+          },
+          "sourceLocator": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "enum": [
+                  "document",
+                  "object",
+                  "block",
+                  "asset",
+                  "unknown"
+                ]
+              },
+              "id": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._+:-]{0,127}$"
+              }
+            },
+            "required": [
+              "kind",
+              "id"
+            ]
+          },
+          "targetLocators": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "document",
+                    "object",
+                    "block",
+                    "asset",
+                    "unknown"
+                  ]
+                },
+                "id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._+:-]{0,127}$"
+                }
+              },
+              "required": [
+                "kind",
+                "id"
+              ]
+            },
+            "maxItems": 32,
+            "uniqueItems": true
+          },
+          "affectedInvariants": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9.-]{0,95}$"
+            },
+            "maxItems": 128,
+            "uniqueItems": true
+          },
+          "consequenceCode": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]{0,63}$"
+          },
+          "reversibility": {
+            "enum": [
+              "reversible",
+              "irreversible",
+              "unknown",
+              "not-applicable"
+            ]
+          },
+          "evidenceDigest": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^sha256:[a-f0-9]{64}$"
+          },
+          "policyDecisionDigest": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^sha256:[a-f0-9]{64}$"
+          }
+        },
+        "required": [
+          "id",
+          "ruleId",
+          "feature",
+          "code",
+          "severity",
+          "disposition",
+          "sourceLocator",
+          "targetLocators",
+          "affectedInvariants",
+          "consequenceCode",
+          "reversibility",
+          "evidenceDigest",
+          "policyDecisionDigest"
+        ]
+      },
+      "maxItems": 1024,
+      "uniqueItems": true
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "materialEvents": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1024
+        },
+        "uncertaintyEvents": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1024
+        },
+        "policyExclusions": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1024
+        },
+        "normalizedEvents": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1024
+        },
+        "totalMaterialEvents": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1024
+        }
+      },
+      "required": [
+        "materialEvents",
+        "uncertaintyEvents",
+        "policyExclusions",
+        "normalizedEvents",
+        "totalMaterialEvents"
+      ]
+    }
+  },
+  "required": [
+    "profile",
+    "requestId",
+    "requestDigest",
+    "mappingDigest",
+    "sourceDigest",
+    "targetDigest",
+    "coverage",
+    "unknownConstructCoverage",
+    "ruleCoverage",
+    "events",
+    "summary"
+  ]
+}
