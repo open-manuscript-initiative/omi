@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openmanuscript.org/schemas/omi-conformance-review-plan-0.1.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "profile": {
+      "const": "urn:omi:profile:conformance-review-plan:0.1.0"
+    },
+    "version": {
+      "const": "0.1.0"
+    },
+    "specVersion": {
+      "const": "0.7.0"
+    },
+    "executionDigest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "validationPlanDigest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "mode": {
+      "const": "review-only"
+    },
+    "applicationPlans": {
+      "type": "array",
+      "maxItems": 12,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9.-]{0,95}$"
+          },
+          "role": {
+            "enum": [
+              "source",
+              "target"
+            ]
+          },
+          "planDigest": {
+            "type": "string",
+            "pattern": "^sha256:[a-f0-9]{64}$"
+          }
+        },
+        "required": [
+          "id",
+          "role",
+          "planDigest"
+        ]
+      }
+    }
+  },
+  "required": [
+    "profile",
+    "version",
+    "specVersion",
+    "executionDigest",
+    "validationPlanDigest",
+    "mode",
+    "applicationPlans"
+  ]
+}
