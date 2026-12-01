@@ -586,7 +586,7 @@ test('candidate diagnostic registry conforms and covers all current contract rev
   const reviewCodes=new Set(diagnosticRegistry.entries.filter(e=>e.kind==='review').map(e=>e.code));
   for(const path of ['../static/tools/mapping-profile-0.1.mjs','../scripts/review-transformation-contract.mjs',
     '../scripts/review-structured-transformation-loss.mjs','../static/tools/diagnostic-registry-0.1.mjs',
-    '../scripts/review-registered-transformation.mjs']){
+    '../scripts/review-registered-transformation.mjs','../scripts/review-semantic-invariants.mjs']){
     const source=await readFile(new URL(path,import.meta.url),'utf8');
     for(const [,code] of source.matchAll(/'([A-Z][A-Z0-9_]{2,63})'/g)){
       if(['STRING','DEPTH','DUPLICATE'].includes(code))continue; // internal parser exceptions, not emitted diagnostics
@@ -672,4 +672,101 @@ test('registered transformation rejects ambiguous registry JSON and unknown cont
   const q=contractNegotiation();q.unknown=true;
   assert.equal(contractNegotiationStructural(q),false);
   assert.deepEqual(reviewRegisteredTransformation({...input,contractNegotiationBytes:transformationJSON(q)}).diagnostics,[{code:'DIAGNOSTIC_CONTRACT_SCHEMA_INVALID'}]);
+});
+
+
+import {getInvariantCatalogDigest,validateInvariantPolicy,reviewSemanticInvariants} from '../scripts/review-semantic-invariants.mjs';
+const invariantCatalog=JSON.parse(await readFile(new URL('../static/examples/omi-exchange/0.1.0/semantic-invariant-catalog.json',import.meta.url),'utf8'));
+function invariantPolicy(classId='core-semantic-exchange',comparison='source-target',optionalIds=[]){
+  const required=invariantCatalog.classes.find(c=>c.id===classId).required;
+  return {profile:'urn:omi:profile:semantic-invariant-policy:0.1.0',version:'0.1.0',
+    catalogDigest:getInvariantCatalogDigest(),class:classId,comparison,
+    required:required.map(id=>({id,normalization:'exact'})),
+    optional:optionalIds.map(id=>({id,normalization:'exact'})),
+    excluded:invariantCatalog.invariants.filter(i=>!required.includes(i.id)&&!optionalIds.includes(i.id)).map(i=>({id:i.id,reason:'out-of-scope'}))};
+}
+function invariantFixture(policy=invariantPolicy()){
+  const sourceBytes=Buffer.from('source fixture'),returnedBytes=Buffer.from('returned fixture');
+  const source={profile:'urn:omi:profile:exchange-semantic-snapshot:0.1.0',
+    coverage:{blocks:true,items:true,links:true},
+    blocks:[{id:'p1',parentId:null,kind:'paragraph',text:'Árvíz 😀',language:'hu'}],
+    items:[],links:[]};
+  const returned=structuredClone(source);
+  return {policy,sourceBytes,returnedBytes,source,returned,sourceProducer:'observer-a',returnedProducer:'observer-b',
+    sourceFormat:policy.comparison==='canonical-returned'?'omi':'docx',
+    returnedFormat:policy.comparison==='source-target'?'omi':policy.comparison==='canonical-returned'?'omi':'docx'};
+}
+function invariantInput(f){
+  const policyBytes=transformationJSON(f.policy),sourceSnapshotBytes=transformationJSON(f.source),returnedSnapshotBytes=transformationJSON(f.returned);
+  const manifest={profile:'urn:omi:profile:semantic-invariant-evidence:0.1.0',version:'0.1.0',
+    catalogDigest:f.policy.catalogDigest,policyDigest:transformationDigest(policyBytes),
+    source:{format:f.sourceFormat,artifactDigest:transformationDigest(f.sourceBytes),snapshotDigest:transformationDigest(sourceSnapshotBytes),producerId:f.sourceProducer},
+    returned:{format:f.returnedFormat,artifactDigest:transformationDigest(f.returnedBytes),snapshotDigest:transformationDigest(returnedSnapshotBytes),producerId:f.returnedProducer}};
+  return {policyBytes,evidenceBytes:transformationJSON(manifest),sourceBytes:f.sourceBytes,returnedBytes:f.returnedBytes,sourceSnapshotBytes,returnedSnapshotBytes};
+}
+const invariantRow=(result,id)=>result.invariants.find(i=>i.id===id);
+test('semantic invariant catalog has three minimum classes and 24 distinct entries',()=>{
+  assert.equal(invariantCatalog.invariants.length,24);
+  assert.equal(new Set(invariantCatalog.invariants.map(i=>i.id)).size,24);
+  for(const c of invariantCatalog.classes){
+    const p=invariantPolicy(c.id,c.id==='preservation-round-trip'?'source-returned':'source-target');
+    assert.equal(validateInvariantPolicy(p).outcome,'valid-within-scope');
+    const removed=p.required.pop();p.excluded.push({id:removed.id,reason:'unsupported'});
+    assert.deepEqual(validateInvariantPolicy(p).diagnostics,[{code:'REQUIRED_INVARIANT_UNAVAILABLE'}]);
+  }
+});
+test('invariant policy requires complete disjoint classification and declared normalization',()=>{
+  const p=invariantPolicy();p.optional.push({...p.required[0]});
+  assert.equal(validateInvariantPolicy(p).outcome,'invalid');
+  const q=invariantPolicy();q.excluded.pop();
+  assert.equal(validateInvariantPolicy(q).outcome,'invalid');
+  const r=invariantPolicy();r.required.find(i=>i.id==='hierarchy').normalization='unicode-nfc';
+  assert.deepEqual(validateInvariantPolicy(r).diagnostics,[{code:'UNDECLARED_NORMALIZATION'}]);
+  assert.equal(validateInvariantPolicy(invariantPolicy('preservation-round-trip')).outcome,'invalid');
+  assert.equal(validateInvariantPolicy(invariantPolicy('core-semantic-exchange','source-target',['binary-equivalence'])).outcome,'invalid');
+});
+test('matching bound snapshots do not establish full semantic preservation',()=>{
+  const input=invariantInput(invariantFixture()),before=JSON.stringify(input),r=reviewSemanticInvariants(input);
+  assert.equal(r.outcome,'indeterminate');assert.equal(r.evidenceStatus,'unverified');
+  assert.equal(r.requiredObservationOutcome,'indeterminate');
+  for(const id of ['text','hierarchy','block-identity-order','language'])assert.equal(invariantRow(r,id).outcome,'pass');
+  for(const id of ['note-linkage','citation-linkage','contributors','metadata','table-structure'])assert.equal(invariantRow(r,id).outcome,'indeterminate');
+  assert.deepEqual(reviewSemanticInvariants(input),r);assert.equal(JSON.stringify(input),before);
+});
+test('bound semantic observations distinguish exact Unicode and explicitly permitted NFC',()=>{
+  const f=invariantFixture();f.returned.blocks[0].text=f.source.blocks[0].text.normalize('NFD');
+  let r=reviewSemanticInvariants(invariantInput(f));assert.equal(invariantRow(r,'text').outcome,'fail');assert.equal(r.outcome,'fail');
+  f.policy.required.find(i=>i.id==='text').normalization='unicode-nfc';
+  r=reviewSemanticInvariants(invariantInput(f));assert.equal(invariantRow(r,'text').outcome,'pass');assert.equal(r.outcome,'indeterminate');
+  f.returned.blocks[0].language='de';
+  r=reviewSemanticInvariants(invariantInput(f));assert.equal(invariantRow(r,'language').outcome,'fail');
+});
+test('incomplete snapshot coverage never implies preservation',()=>{
+  const f=invariantFixture();f.returned.coverage.blocks=false;
+  const r=reviewSemanticInvariants(invariantInput(f));
+  assert.equal(r.outcome,'indeterminate');assert.equal(invariantRow(r,'text').outcome,'indeterminate');
+  assert.equal(invariantRow(r,'hierarchy').outcome,'indeterminate');
+});
+test('optional binary comparison is confined to same-format return legs',()=>{
+  const f=invariantFixture(invariantPolicy('preservation-round-trip','source-returned',['binary-equivalence']));
+  let r=reviewSemanticInvariants(invariantInput(f));assert.equal(invariantRow(r,'binary-equivalence').outcome,'fail');
+  f.returnedBytes=Buffer.from(f.sourceBytes);r=reviewSemanticInvariants(invariantInput(f));
+  assert.equal(invariantRow(r,'binary-equivalence').outcome,'pass');assert.equal(invariantRow(r,'binary-equivalence').method,'raw-byte-comparison');
+  assert.equal(r.outcome,'indeterminate');
+  f.returnedFormat='odt';assert.deepEqual(reviewSemanticInvariants(invariantInput(f)).diagnostics,[{code:'ROUTE_MISMATCH'}]);
+});
+test('semantic invariant manifest rejects stale bytes and shared producer declarations',()=>{
+  const f=invariantFixture(),input=invariantInput(f);
+  assert.deepEqual(reviewSemanticInvariants({...input,returnedBytes:Buffer.from('tampered')}).diagnostics,[{code:'OUTPUT_BINDING_MISMATCH'}]);
+  assert.deepEqual(reviewSemanticInvariants({...input,sourceSnapshotBytes:input.returnedSnapshotBytes,sourceBytes:Buffer.from('tampered')}).diagnostics,[{code:'SOURCE_BINDING_MISMATCH'}]);
+  f.returnedProducer=f.sourceProducer;
+  assert.deepEqual(reviewSemanticInvariants(invariantInput(f)).diagnostics,[{code:'INCOMPLETE_EVIDENCE_COVERAGE'}]);
+});
+test('semantic invariant policy and evidence reject ambiguous JSON and invalid snapshot topology',()=>{
+  const f=invariantFixture(),input=invariantInput(f);
+  assert.deepEqual(reviewSemanticInvariants({...input,policyBytes:Buffer.from('{"version":"0.1.0","version":"0.1.0"}')}).diagnostics,[{code:'INVALID_OR_AMBIGUOUS_JSON'}]);
+  f.returned.blocks.push({...f.returned.blocks[0]});
+  assert.deepEqual(reviewSemanticInvariants(invariantInput(f)).diagnostics,[{code:'INCOMPLETE_EVIDENCE_COVERAGE'}]);
+  const privateFixture=invariantFixture();privateFixture.returned.blocks[0].text='PRIVATE';
+  assert.ok(!JSON.stringify(reviewSemanticInvariants(invariantInput(privateFixture))).includes('PRIVATE'));
 });
