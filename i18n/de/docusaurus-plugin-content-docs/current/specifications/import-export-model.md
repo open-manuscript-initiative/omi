@@ -2,12 +2,12 @@
 id: import-export-model
 title: OMI-SPEC-340 — Import- und Exportmodell
 sidebar_label: Import- und Exportmodell
-description: Nichtnormativer deutschsprachiger Überblick über den Entwurf OMI-SPEC-340 0.6.0.
+description: Nichtnormativer deutschsprachiger Überblick über den Entwurf OMI-SPEC-340 0.7.0.
 ---
 
 # OMI-SPEC-340 — Import- und Exportmodell
 
-**Stand:** Draft 0.6.0 — 1. Dezember 2026.
+**Stand:** Draft 0.7.0 — 1. Dezember 2026.
 
 **Diese Seite ist eine informative Zusammenfassung, keine vollständige normative Übersetzung.** Der verbindliche Text ist der [englische OMI-SPEC-340-Entwurf](https://openmanuscript.org/docs/specifications/import-export-model/) mit den Anforderungen `REQ-IO-001` bis `REQ-IO-034`. Ein Entwurf ist keine stabile Spezifikation und bestätigt keine Studio-Konformität.
 
@@ -118,3 +118,5 @@ Ein normatives JSON-Schema für Mapping-Profile und Berichte, geprüfte formatbe
 Draft 0.5.0 fasst die integrierten Referenzprüfungen und Konvertierungen der Abschnitte 13.9–13.39 (#233–#271) zusammen: sechs Formate, formatierte und gemischte Notizen, einheitlicher Notizkorpus sowie textuelle und strukturierte JATS-/HTML-Bibliografie. 291 native Tests auf dem letzten Entwicklungsstand bestanden. Alle 34 normativen Anforderungen, vorhandene Schema- und Profilkennungen und der Draft-Status bleiben unverändert. Vollständige native Validierung und Studio-Konformität sind nicht nachgewiesen.
 
 Draft 0.6.0 fasst die integrierten informativen Bibliografie- und Zitationsnachweise der Abschnitte 13.40–13.61 (#273–#295) zusammen: strukturierte Mitwirkende und gruppierte Zitationen in JATS/HTML, DOCX/ODT und EPUB/IDML, CSL-Brücke, Text- und Notenstile sowie zitationsbezogene Optionen, eingeschränkte Zotero- und Mendeley-Inventarisierung und Normalisierung, BibTeX-, BibLaTeX- und RIS-Datenaustausch, wissenschaftliche Kennungen und Beziehungen sowie mehrsprachige Varianten und Übersetzungsbeziehungen. Auf dem konsolidierten Entwicklungsstand #295 bestanden 406 native Austauschtests und 17 CSL-Referenztests. Diese begrenzten Referenznachweise belegen weder kanonische Modellintegration noch vollständige Formatvalidierung, native Anwendungsinteroperabilität oder Studio-Konformität. Alle 34 normativen Anforderungen, vorhandene Schema- und Profilkennungen und der Draft-Status bleiben unverändert.
+
+Draft 0.7.0 konsolidiert die integrierten Dokument- und visuellen Austauschreferenzprofile der Abschnitte 13.62–13.64.8.10 (PRs #297–#329): Text, Noten und gruppierte Bibliografie, Zitationen in Noten, verbundene und verschachtelte Tabellen, formatierte Zellen und Bildunterschriften, eingebettete Rasterbilder, visuelle Verweise, exakte Bildausschnitte und Rahmengeometrie, theoretische effektive PPI sowie eingeschränkte schwebende Bilder in JATS/HTML, DOCX/ODT und EPUB/IDML. Alle vier CI-Workflows auf dem konsolidierten Stand #329 waren erfolgreich. Diese begrenzten Referenznachweise belegen weder vollständige native Anwendungsinteroperabilität noch Layoutgleichheit, kanonische Modellintegration oder Studio-Konformität. Alle 34 normativen Anforderungen, vorhandene Schema- und Profilkennungen und der Draft-Status bleiben unverändert.
