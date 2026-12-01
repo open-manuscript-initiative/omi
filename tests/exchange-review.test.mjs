@@ -320,3 +320,15 @@ test('mapping reviewer does not mutate or disclose supplied private values',()=>
   assert.equal(validateMappingProfile(null).outcome,'invalid');
   assert.equal(negotiateMappingProfile(mappingSample(),null).outcome,'invalid');
 });
+
+
+const mappingNegotiationStructural=new Ajv2020({strict:true}).compile(JSON.parse(await readFile(new URL('../static/schemas/omi-mapping-negotiation-0.1.schema.json',import.meta.url),'utf8')));
+test('mapping negotiation input schema accepts bounded declarations, not arbitrary fields',()=>{
+  const r=mappingRequest();assert.equal(mappingNegotiationStructural(r),true,JSON.stringify(mappingNegotiationStructural.errors));
+  r.source.versionDetection='unknown';delete r.source.version;
+  assert.equal(mappingNegotiationStructural(r),true);assert.equal(negotiateMappingProfile(mappingExample,r).outcome,'incompatible');
+  for(const change of [r=>r.extra=true,r=>r.mapping.version='*',r=>r.source.version='*',
+    r=>r.requiredInvariants=Array.from({length:129},(_,i)=>'i'+i),r=>r.policy.originalRetained='yes']){
+    const invalid=mappingRequest();change(invalid);assert.equal(mappingNegotiationStructural(invalid),false);
+  }
+});
