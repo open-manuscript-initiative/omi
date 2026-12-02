@@ -6,6 +6,14 @@ description: Az Open Manuscript Studio 1.0 javasolt célarchitektúrája a műk�
 
 # OMI Studio 1.0 Target Architecture
 
+## RC7 architektúra-állapot — 2026-12-02
+
+A natív JSON-mentés sorosítja az azonos útvonalra írást, SHA-256 alapján ellenőrzi a külső változást, és visszaolvassa az írt UTF-8 bájtokat. Saját eszközön a felülíráshoz visszaigazolt IndexedDB-helyreállítási pont kell. A külön új példány támogatott asztali fájlrendszereken atomi; a felülírásra és a mobilos szolgáltatói írásra ez a garancia nem vonatkozik.
+
+Az OMI-SPEC-340 Draft 0.8.0 új csere-, független validálási és megfelelőségi felülvizsgálati szerződéseket ad. A Studio-lefedettséget és a független bizonyítékot profilonként kell követni. A Draft nem Stable képesség és nem új RC-kapu. Az RC7 dokumentumformátuma továbbra is OMI-SPEC-320@0.3.0.
+
+[#1148](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/24b1dfd1c537343e8479b30b0edc5a9781b0ee04), [#1141](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/89a57c2a443e865ed955193cd51dab3f4fd981e9), [#1144](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/9ed1fa7cc03372954cc9c06baca7938d308df19a), [#1146](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/a50dd82d0a22a25b23312b235b0b6ad5e312270c), [OMI #344](https://github.com/open-manuscript-initiative/omi/commit/14501118cbba4e4dd12bc85f26944037b58fc686).
+
 ## Élő kiadványszerkesztő → OJS — 2026-11-18
 
 Az élő kiadványrenderelés explicit, rögzített stílus/kiadói állapotot kap. A meglévő profile publicationStyle digest és artifact/renderer-input lenyomat az elkészült HTML/PDF-et a rögzített kézirathoz köti. Az application facade minden kijelölt fájlt elkészít a távoli írás előtt; a szakasz-, szerep- és közzétételi authority az OJS-ben marad.

@@ -6,6 +6,14 @@ description: Dependency-aware plan of small, testable, reversible pull requests 
 
 # OMI Studio 1.0 Refactoring and PR Plan
 
+## RC7 architecture checkpoint — 2026-12-02
+
+Keep the no-retry Office recovery transaction/process-termination CI step. Before native promotion, test saves, collisions, external modifications, interruption and restart on supported desktop filesystems and mobile providers. Measure memory on representative manuscripts, then record evidence against the exact release SHA without waiving existing gates.
+
+OMI-SPEC-340 Draft 0.8.0 adds exchange, independent validation and conformance-review contracts. Track Studio coverage and independent evidence per profile; the Draft is neither a Stable capability nor a new RC gate. RC7 retains OMI-SPEC-320@0.3.0.
+
+[#1148](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/24b1dfd1c537343e8479b30b0edc5a9781b0ee04), [#1141](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/89a57c2a443e865ed955193cd51dab3f4fd981e9), [#1144](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/9ed1fa7cc03372954cc9c06baca7938d308df19a), [#1146](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/a50dd82d0a22a25b23312b235b0b6ad5e312270c), [OMI #344](https://github.com/open-manuscript-initiative/omi/commit/14501118cbba4e4dd12bc85f26944037b58fc686).
+
 ## Live publication editor → OJS — 2026-11-18
 
 Extend C03–C06 using the existing renderers and OJS artifact adapter. Characterize exact style/output binding and stale source/style/server denial; preserve partial receipts with no automatic replay. Run existing publication-artifact unit and desktop/mobile browser gates, then E02/E03 real-provider acceptance. No new receipt version or gate waiver.

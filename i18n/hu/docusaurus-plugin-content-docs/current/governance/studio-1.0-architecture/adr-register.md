@@ -6,6 +6,14 @@ description: A Studio 1.0 architektúra döntési nyilvántartása és a Phase A
 
 # OMI Studio 1.0 ADR Register
 
+## RC7 architektúra-állapot — 2026-12-02
+
+Az ADR-006/013 elkülöníti a visszaigazolt helyreállítási mentést, az ellenőrzött felülírást és az atomi új példányt. A megszakadt mentés köztes példánya csak kifejezett választással és validálás után nyitható meg, és nem válik felülírási céllá. Az ADR-008/019 külön kezeli a böngészős, natív és kiadási bizonyítékokat; az ADR-001/004 séma- és codec-határa megmarad.
+
+Az OMI-SPEC-340 Draft 0.8.0 új csere-, független validálási és megfelelőségi felülvizsgálati szerződéseket ad. A Studio-lefedettséget és a független bizonyítékot profilonként kell követni. A Draft nem Stable képesség és nem új RC-kapu. Az RC7 dokumentumformátuma továbbra is OMI-SPEC-320@0.3.0.
+
+[#1148](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/24b1dfd1c537343e8479b30b0edc5a9781b0ee04), [#1141](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/89a57c2a443e865ed955193cd51dab3f4fd981e9), [#1144](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/9ed1fa7cc03372954cc9c06baca7938d308df19a), [#1146](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/a50dd82d0a22a25b23312b235b0b6ad5e312270c), [OMI #344](https://github.com/open-manuscript-initiative/omi/commit/14501118cbba4e4dd12bc85f26944037b58fc686).
+
 ## Élő kiadványszerkesztő → OJS — 2026-11-18
 
 Az ADR-038 pontosítja az ADR-009/010/014/017/019/032/037 döntéseket: választható HTML/PDF, rögzített élő stílusbemenet, pontos fájlonkénti receipt és részleges eredmény explicit egyeztetése. Nem ad natív OJS-jóváhagyást vagy külső lektorált pecsétet. Keretváltozat-export, OMP-támogatás, tartós receipt vagy batch-outbox/atomicitás esetén felülvizsgálandó.
