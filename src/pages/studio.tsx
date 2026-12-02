@@ -36,7 +36,7 @@ const CAPABILITY_DOC_TARGETS: Record<number, string> = {
 const CURRENT_UPDATE = {
   en: {
     title: "Open Manuscript Studio — Web and Android RC",
-    lead: "Web Studio RC6 is deployed (PR #1121); RC6 source also includes merged #1122, whose production rollout and long-document acceptance are not yet verified. The last verified direct Android APK is RC2; desktop and Store channels remain separate.",
+    lead: "Studio RC7 source preparation includes merged #1148/#1149: verified native saves, recovery checkpoints, safe new copies and bounded UTF-8 verification. Last verified web RC6 and direct Android APK RC2 remain separate from public desktop and Store channels. RC7 deployment and publication acceptance are pending.",
     items: [
       ['Native dependency security updates', 'Packages rustls-webpki 0.103.16 and Tokio 1.53.3 with regression gates for the affected versions. The wasm32-only root-certificate dependency is also updated.'],
       ['Reliable macOS DMG packaging', 'Transient hdiutil resource contention retries only installer packaging, without repeating application compilation.'],
@@ -85,7 +85,7 @@ const CURRENT_UPDATE = {
     windowsStoreHint: 'Opens a Store search, not a verified product-specific URL.',
     directWindowsTitle: 'Direct EXE/MSI installers',
     directWindowsNotice: 'Separate 0.3.0-beta.13 installers; not Microsoft Store signed.',
-    nativeAppsDescription: "Web Studio RC6 is deployed (PR #1121); RC6 source also includes merged #1122, whose production rollout and long-document acceptance are not yet verified. The last verified direct Android APK is RC2; desktop and Store channels remain separate.",
+    nativeAppsDescription: "Studio RC7 source preparation includes merged #1148/#1149: verified native saves, recovery checkpoints, safe new copies and bounded UTF-8 verification. Last verified web RC6 and direct Android APK RC2 remain separate from public desktop and Store channels. RC7 deployment and publication acceptance are pending.",
     androidPlayDescription: "The Android RC is distributed directly as an APK package. The Google Play testing channel is separate; its installation link does not identify an RC build.",
     androidPlayAction: "Join the Android closed test",
     iosTitle: 'iOS / iPadOS',
@@ -102,13 +102,13 @@ const CURRENT_UPDATE = {
     releaseNotes: 'Release notes',
     androidRcAction: "Download Android RC (ZIP)",
     betaTitle: "Desktop packages",
-    buildTitle: "Web and Android RC", buildDescription: "Web Studio RC6 is deployed (PR #1121); RC6 source also includes merged #1122, whose production rollout and long-document acceptance are not yet verified. The last verified direct Android APK is RC2; desktop and Store channels remain separate.", buildNotes: "RC6 changes, evidence and support scope",
-    betaText: "Web Studio RC6 is deployed (PR #1121); RC6 source also includes merged #1122, whose production rollout and long-document acceptance are not yet verified. The last verified direct Android APK is RC2; desktop and Store channels remain separate.",
+    buildTitle: "Web and Android RC", buildDescription: "Studio RC7 source preparation includes merged #1148/#1149: verified native saves, recovery checkpoints, safe new copies and bounded UTF-8 verification. Last verified web RC6 and direct Android APK RC2 remain separate from public desktop and Store channels. RC7 deployment and publication acceptance are pending.", buildNotes: "RC7 changes, evidence and support scope",
+    betaText: "Studio RC7 source preparation includes merged #1148/#1149: verified native saves, recovery checkpoints, safe new copies and bounded UTF-8 verification. Last verified web RC6 and direct Android APK RC2 remain separate from public desktop and Store channels. RC7 deployment and publication acceptance are pending.",
     maturity: "Web and Android APK are RC. Linux native and macOS remain Preview; iOS/iPadOS is Experimental. Specification maturity is unchanged.",
   },
   hu: {
     title: "Open Manuscript Studio – webes és Android RC",
-    lead: "A webes Stúdió RC6-os telepítése (#1121) sikeres. A forrásba a #1122 is beolvadt; éles telepítése és a hosszú dokumentumok elfogadása még nem igazolt. Az utoljára igazolt közvetlen Android APK RC2; az asztali és áruházi csatornák külön kezelendők.",
+    lead: "Az RC7 forrásverzió előkészítése a beolvadt #1148/#1149 fejlesztéseket tartalmazza: ellenőrzött mentés, helyreállítási ellenőrzőpont, biztonságos új példány és takarékos UTF-8-ellenőrzés. Az utoljára igazolt webes RC6 és közvetlen Android RC2 külön csatorna az asztali és áruházi kiadásoktól. Az RC7 telepítése és kiadási elfogadása még hátravan.",
     items: [
       ['Natív függőségek biztonsági frissítése', 'A rustls-webpki 0.103.16 és a Tokio 1.53.3 javításait a sérülékeny verziók visszakerülését tiltó tesztek kísérik. A csak wasm32-célon használt gyökértanúsítvány-csomag is frissül.'],
       ['Megbízhatóbb macOS DMG-csomagolás', 'Átmeneti hdiutil-erőforrásfoglaltságnál csak a telepítőcsomag készítése ismétlődik, az alkalmazás újrafordítása nélkül.'],
@@ -157,7 +157,7 @@ const CURRENT_UPDATE = {
     windowsStoreHint: 'A Store keresője nyílik meg, nem közvetlen, ellenőrzött terméklink.',
     directWindowsTitle: 'Közvetlen EXE/MSI-telepítők',
     directWindowsNotice: 'Különálló 0.3.0-beta.13 verziójú, nem Microsoft Store-aláírású telepítők.',
-    nativeAppsDescription: "A webes Stúdió RC6-os telepítése (#1121) sikeres. A forrásba a #1122 is beolvadt; éles telepítése és a hosszú dokumentumok elfogadása még nem igazolt. Az utoljára igazolt közvetlen Android APK RC2; az asztali és áruházi csatornák külön kezelendők.",
+    nativeAppsDescription: "Az RC7 forrásverzió előkészítése a beolvadt #1148/#1149 fejlesztéseket tartalmazza: ellenőrzött mentés, helyreállítási ellenőrzőpont, biztonságos új példány és takarékos UTF-8-ellenőrzés. Az utoljára igazolt webes RC6 és közvetlen Android RC2 külön csatorna az asztali és áruházi kiadásoktól. Az RC7 telepítése és kiadási elfogadása még hátravan.",
     androidPlayDescription: "Az Android RC közvetlen APK-csomagból telepíthető. A Google Play tesztelési csatornája külön útvonal; az ottani telepítési link önmagában nem azonosít RC-buildet.",
     androidPlayAction: "Feliratkozás az Android zárt tesztelésére",
     iosTitle: 'iOS / iPadOS',
@@ -174,13 +174,13 @@ const CURRENT_UPDATE = {
     releaseNotes: 'Kiadási megjegyzések',
     androidRcAction: "Android RC letöltése (ZIP)",
     betaTitle: "Asztali csomagok",
-    buildTitle: "Webes és Android RC", buildDescription: "A webes Stúdió RC6-os telepítése (#1121) sikeres. A forrásba a #1122 is beolvadt; éles telepítése és a hosszú dokumentumok elfogadása még nem igazolt. Az utoljára igazolt közvetlen Android APK RC2; az asztali és áruházi csatornák külön kezelendők.", buildNotes: "RC6-változások, bizonyítékok és támogatási kör",
-    betaText: "A webes Stúdió RC6-os telepítése (#1121) sikeres. A forrásba a #1122 is beolvadt; éles telepítése és a hosszú dokumentumok elfogadása még nem igazolt. Az utoljára igazolt közvetlen Android APK RC2; az asztali és áruházi csatornák külön kezelendők.",
+    buildTitle: "Webes és Android RC", buildDescription: "Az RC7 forrásverzió előkészítése a beolvadt #1148/#1149 fejlesztéseket tartalmazza: ellenőrzött mentés, helyreállítási ellenőrzőpont, biztonságos új példány és takarékos UTF-8-ellenőrzés. Az utoljára igazolt webes RC6 és közvetlen Android RC2 külön csatorna az asztali és áruházi kiadásoktól. Az RC7 telepítése és kiadási elfogadása még hátravan.", buildNotes: "RC7-változások, bizonyítékok és támogatási kör",
+    betaText: "Az RC7 forrásverzió előkészítése a beolvadt #1148/#1149 fejlesztéseket tartalmazza: ellenőrzött mentés, helyreállítási ellenőrzőpont, biztonságos új példány és takarékos UTF-8-ellenőrzés. Az utoljára igazolt webes RC6 és közvetlen Android RC2 külön csatorna az asztali és áruházi kiadásoktól. Az RC7 telepítése és kiadási elfogadása még hátravan.",
     maturity: "A webes és az Android APK-változat RC. A natív Linux és a macOS Preview, az iOS/iPadOS kísérleti. A specifikációk érettsége változatlan.",
   },
   de: {
     title: "Open Manuscript Studio — Web- und Android-RC",
-    lead: "Web Studio RC6 ist bereitgestellt (PR #1121); der Quellstand enthält auch #1122, dessen Bereitstellung und Langdokument-Abnahme noch nicht bestätigt sind. Das zuletzt bestätigte direkte Android-APK ist RC2; Desktop- und Store-Kanäle bleiben getrennt.",
+    lead: "Die RC7-Quellvorbereitung enthält #1148/#1149: geprüfte native Speicherung, Wiederherstellungspunkte, sichere neue Kopien und speichersparende UTF-8-Prüfung. Zuletzt bestätigt: Web RC6 und direktes Android-APK RC2; Desktop- und Store-Kanäle bleiben getrennt. RC7-Bereitstellung und Freigabe stehen aus.",
     items: [
       ['Sicherheitsupdates nativer Abhängigkeiten', 'Enthält rustls-webpki 0.103.16 und Tokio 1.53.3 mit Regressionstests gegen betroffene Versionen. Auch die nur für wasm32 verwendete Stammzertifikat-Abhängigkeit wird aktualisiert.'],
       ['Zuverlässigere macOS-DMG-Paketierung', 'Bei vorübergehender hdiutil-Ressourcenbelegung wird nur die Installer-Paketierung wiederholt, ohne die Anwendung erneut zu kompilieren.'],
@@ -224,7 +224,7 @@ const CURRENT_UPDATE = {
     windowsStoreHint: 'Öffnet die Store-Suche, keinen verifizierten direkten Produktlink.',
     directWindowsTitle: 'Direkte EXE/MSI-Installer',
     directWindowsNotice: 'Separate 0.3.0-beta.13-Installer ohne Microsoft-Store-Signierung.',
-    nativeAppsDescription: "Web Studio RC6 ist bereitgestellt (PR #1121); der Quellstand enthält auch #1122, dessen Bereitstellung und Langdokument-Abnahme noch nicht bestätigt sind. Das zuletzt bestätigte direkte Android-APK ist RC2; Desktop- und Store-Kanäle bleiben getrennt.",
+    nativeAppsDescription: "Die RC7-Quellvorbereitung enthält #1148/#1149: geprüfte native Speicherung, Wiederherstellungspunkte, sichere neue Kopien und speichersparende UTF-8-Prüfung. Zuletzt bestätigt: Web RC6 und direktes Android-APK RC2; Desktop- und Store-Kanäle bleiben getrennt. RC7-Bereitstellung und Freigabe stehen aus.",
     androidPlayDescription: "Der Android-RC wird direkt als APK-Paket bereitgestellt. Der Google-Play-Testkanal ist getrennt; sein Installationslink identifiziert keinen RC-Build.",
     androidPlayAction: "Für den Android-Test anmelden",
     iosTitle: 'iOS / iPadOS',
@@ -241,8 +241,8 @@ const CURRENT_UPDATE = {
     releaseNotes: 'Versionshinweise',
     androidRcAction: "Android-RC herunterladen (ZIP)",
     betaTitle: "Desktop-Pakete",
-    buildTitle: "Web- und Android-RC", buildDescription: "Web Studio RC6 ist bereitgestellt (PR #1121); der Quellstand enthält auch #1122, dessen Bereitstellung und Langdokument-Abnahme noch nicht bestätigt sind. Das zuletzt bestätigte direkte Android-APK ist RC2; Desktop- und Store-Kanäle bleiben getrennt.", buildNotes: "RC6-Änderungen, Nachweise und Supportumfang",
-    betaText: "Web Studio RC6 ist bereitgestellt (PR #1121); der Quellstand enthält auch #1122, dessen Bereitstellung und Langdokument-Abnahme noch nicht bestätigt sind. Das zuletzt bestätigte direkte Android-APK ist RC2; Desktop- und Store-Kanäle bleiben getrennt.",
+    buildTitle: "Web- und Android-RC", buildDescription: "Die RC7-Quellvorbereitung enthält #1148/#1149: geprüfte native Speicherung, Wiederherstellungspunkte, sichere neue Kopien und speichersparende UTF-8-Prüfung. Zuletzt bestätigt: Web RC6 und direktes Android-APK RC2; Desktop- und Store-Kanäle bleiben getrennt. RC7-Bereitstellung und Freigabe stehen aus.", buildNotes: "RC7-Änderungen, Nachweise und Supportumfang",
+    betaText: "Die RC7-Quellvorbereitung enthält #1148/#1149: geprüfte native Speicherung, Wiederherstellungspunkte, sichere neue Kopien und speichersparende UTF-8-Prüfung. Zuletzt bestätigt: Web RC6 und direktes Android-APK RC2; Desktop- und Store-Kanäle bleiben getrennt. RC7-Bereitstellung und Freigabe stehen aus.",
     maturity: "Web und Android-APK sind RC. Linux nativ und macOS bleiben Preview; iOS/iPadOS ist experimentell. Der Reifegrad der Spezifikationen bleibt unverändert.",
   },
 } as const;
@@ -312,7 +312,7 @@ export default function StudioDownloads() {
             </div>
             <p className={styles.sectionLead}>{update.maturity}</p>
             <p className={styles.sectionLead}>
-              <Link to="/docs/studio/updates/2026-11-29">{developmentUpdateLabel(i18n.currentLocale)}</Link>
+              <Link to="/docs/studio/updates/2026-12-02">{developmentUpdateLabel(i18n.currentLocale)}</Link>
             </p>
           </div>
         </section>

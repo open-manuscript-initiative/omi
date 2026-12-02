@@ -4,9 +4,10 @@ import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 
 const copy = {
   "en": [
-    "Studio development update — 29 November 2026",
-    "Web Studio RC6 is deployed (PR #1121); RC6 source also includes merged #1122, whose production rollout and long-document acceptance are not yet verified. The last verified direct Android APK is RC2; desktop and Store channels remain separate.",
+    "Studio development update — 2 December 2026",
+    "Studio RC7 source preparation includes merged #1148/#1149: verified native saves, recovery checkpoints, safe new copies and bounded UTF-8 verification. Last verified web RC6 and direct Android APK RC2 remain separate from public desktop and Store channels. RC7 deployment and publication acceptance are pending.",
     [
+      ["Native save integrity","SHA-256 external-edit detection, pre-overwrite recovery checkpoint, verified safe desktop copies and mobile provider copies. Existing-file atomic replacement is not yet implemented.","updates/2026-12-02"],
       ["Press production and proof review","ICC-managed PDF/X-4 and PDF/X-1a targets, configurable inks, crop/registration/bleed marks, CMYK and gray control strips, fold marks and job tickets for AM/FM/hybrid RIP screening. An eight-page PDF/X-4 proof and marks were observed in production; long documents and independent PDF/X validation remain open.","updates/2026-11-29"],
       ["Editorial workflows","OJS/OMP role-specific return, review closure, translation-language isolation, localized metadata and work statements; batch author metadata updates and protected OMP volume identity. Plugin source versions: OJS 1.13.0.0; OMP 1.8.0.0 (Preview).","updates/2026-11-29"],
       ["Responsive workspaces","Unified menu with account and language selection, compact toolbar, read-only mobile publication presentation, reduced repeated layout measurements and prewarmed editor caches. Long-document and device performance acceptance continues.","updates/2026-11-29"],
@@ -63,9 +64,10 @@ const copy = {
     ]
   ],
   "hu": [
-    "Stúdió-fejlesztések — 2026. november 29.",
-    "A webes Stúdió RC6-os telepítése (#1121) sikeres. A forrásba a #1122 is beolvadt; éles telepítése és a hosszú dokumentumok elfogadása még nem igazolt. Az utoljára igazolt közvetlen Android APK RC2; az asztali és áruházi csatornák külön kezelendők.",
+    "Stúdió-fejlesztések — 2026. december 2.",
+    "Az RC7 forrásverzió előkészítése a beolvadt #1148/#1149 fejlesztéseket tartalmazza: ellenőrzött mentés, helyreállítási ellenőrzőpont, biztonságos új példány és takarékos UTF-8-ellenőrzés. Az utoljára igazolt webes RC6 és közvetlen Android RC2 külön csatorna az asztali és áruházi kiadásoktól. Az RC7 telepítése és kiadási elfogadása még hátravan.",
     [
+      ["Natív mentési adatbiztonság","SHA-256-alapú külső módosítás-felismerés, mentés előtti helyreállítási ellenőrzőpont, biztonságos új asztali példány és ellenőrzött mobilos példány. A meglévő fájl atomi cseréje még nincs megoldva.","updates/2026-12-02"],
       ["Szerkesztőségi szerepek és nyomdai előállítás","ICC-alapú PDF/X-4 és PDF/X-1a célformátum, festékek, vágó-, passzer- és kifutójelek, CMYK- és szürkeminták, hajtásjelek, AM/FM/hibrid RIP-munkalap. Nyolcoldalas PDF/X-4 és jelei élesben igazoltak; a hosszú dokumentumok és a független PDF/X-validálás még nyitottak.","updates/2026-11-29"],
       ["Szerkesztőségi munkafolyamat","OJS/OMP szerepkörhöz kötött visszaadás, lezárt lektorálás, fordítási nyelvek elkülönítése, lokalizált metaadatok és munkakimutatások, kötegelt szerzőiadat-mentés és védett OMP-kötetazonosság. Forrásverzió: OJS 1.13.0.0, OMP 1.8.0.0 (Preview).","updates/2026-11-29"],
       ["Reszponzív munkaterek","Egységes menü a profillal és nyelvválasztóval, kompakt eszköztár, mobilon könnyített, csak olvasható kiadványnézet, kevesebb ismételt tördelési mérés és előmelegített gyorsítótárak. A hosszú dokumentumok és eszközök teljesítményvizsgálata folytatódik.","updates/2026-11-29"],
@@ -122,9 +124,10 @@ const copy = {
     ]
   ],
   "de": [
-    "Studio-Entwicklungsupdate — 29. November 2026",
-    "Web Studio RC6 ist bereitgestellt (PR #1121); der Quellstand enthält auch #1122, dessen Bereitstellung und Langdokument-Abnahme noch nicht bestätigt sind. Das zuletzt bestätigte direkte Android-APK ist RC2; Desktop- und Store-Kanäle bleiben getrennt.",
+    "Studio-Entwicklungsupdate — 2. Dezember 2026",
+    "Die RC7-Quellvorbereitung enthält #1148/#1149: geprüfte native Speicherung, Wiederherstellungspunkte, sichere neue Kopien und speichersparende UTF-8-Prüfung. Zuletzt bestätigt: Web RC6 und direktes Android-APK RC2; Desktop- und Store-Kanäle bleiben getrennt. RC7-Bereitstellung und Freigabe stehen aus.",
     [
+      ["Native Speichersicherheit","SHA-256-Erkennung externer Änderungen, Wiederherstellungspunkt vor dem Überschreiben, sichere Desktop-Kopien und geprüfte mobile Kopien. Atomarer Ersatz vorhandener Dateien steht noch aus.","updates/2026-12-02"],
       ["Druckvorstufe und Vorschau","ICC-gestützte PDF/X-4- und PDF/X-1a-Ziele, Druckfarben, Schnitt-/Passer-/Beschnittmarken, CMYK- und Graukeile, Falzmarken und AM/FM/Hybrid-RIP-Auftrag. Achtseitige PDF/X-4-Vorschau im Betrieb beobachtet; Langdokumente und unabhängige PDF/X-Prüfung bleiben offen.","updates/2026-11-29"],
       ["Redaktionelle Workflows","Rollenbezogene Rückgabe, Abschluss der Begutachtung, getrennte Übersetzungssprachen, lokalisierte Metadaten und Arbeitsnachweise, gebündelte Autorenmetadaten und geschützte OMP-Bandidentität. Plugin-Quellstand: OJS 1.13.0.0, OMP 1.8.0.0 (Preview).","updates/2026-11-29"],
       ["Reaktionsfähige Arbeitsbereiche","Einheitliches Menü mit Profil und Sprache, kompakte Werkzeugleiste, mobile schreibgeschützte Publikationsansicht, weniger Layoutmessungen und vorgewärmte Caches. Langdokument- und Geräteabnahme läuft weiter.","updates/2026-11-29"],
@@ -193,6 +196,6 @@ export default function RecentStudioDevelopments() {
         <h3><Link to={'/docs/studio/' + slug}>{heading}</Link></h3>
         <p>{description}</p>
       </article>)}</div>
-    <Link to="/docs/studio/updates/2026-11-29">{title}</Link>
+    <Link to="/docs/studio/updates/2026-12-02">{title}</Link>
   </section>;
 }

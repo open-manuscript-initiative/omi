@@ -6,6 +6,12 @@ description: Current programme, completed foundations, reference-implementation 
 
 # Roadmap to OMI 1.0
 
+**2 December 2026 — RC7:** Studio RC7 source preparation (#1150) includes merged #1148/#1149. All eight workflows for #1149 passed; RC7 exact-build, deployment and publication acceptance remain pending. Last verified web RC6; last verified direct Android APK RC2; public desktop beta.13 and Store channels remain separate.
+
+Normal native Save verifies the last observed file digest and reads back exact UTF-8 content. Own-device working-file overwrite waits for the existing IndexedDB recovery checkpoint. A separate safe new copy uses no-replace publication on supported Linux filesystems, Windows NTFS and macOS APFS/HFS+. Android and iOS offer verified new provider copies, not atomic publication. Existing-file atomic replacement, complete ACL preservation, cloud provider durability, long-document measurements and power-loss validation remain open. No stable release or specification promotion is implied. OMI-SPEC-320@0.3.0 remains unchanged. Exact-SHA evidence, 14 manual receipts and owner Go/No-Go are required before public release.
+
+[RC7](/docs/studio/releases/1.0.0-rc.7) · [#1150](https://github.com/open-manuscript-initiative/open-manuscript-studio/pull/1150) · [#1148](https://github.com/open-manuscript-initiative/open-manuscript-studio/pull/1148) · [#1149](https://github.com/open-manuscript-initiative/open-manuscript-studio/pull/1149) · [CI](https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/46802873221)
+
 **Updated 29 November 2026.** Web Studio RC6 is deployed (PR #1121); RC6 source also includes merged #1122, whose production rollout and long-document acceptance are not yet verified. The last verified direct Android APK is RC2; desktop and Store channels remain separate. [Development update](/docs/studio/updates/2026-11-29) · [RC6](/docs/studio/releases/1.0.0-rc.6) · [Studio #1121](https://github.com/open-manuscript-initiative/open-manuscript-studio/pull/1121) · [Studio #1122](https://github.com/open-manuscript-initiative/open-manuscript-studio/pull/1122) · [Deployment evidence](https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/46286851711)
 
 ### Reference-implementation priorities before 1.0
@@ -14,7 +20,7 @@ description: Current programme, completed foundations, reference-implementation 
 - OJS/OMP role-specific return, review closure, translation-language isolation, localized metadata and work statements; batch author metadata updates and protected OMP volume identity. Plugin source versions: OJS 1.13.0.0; OMP 1.8.0.0 (Preview).
 - Unified menu with account and language selection, compact toolbar, read-only mobile publication presentation, reduced repeated layout measurements and prewarmed editor caches. Long-document and device performance acceptance continues.
 - Complete long-issue and monograph press acceptance, bounded asynchronous job processing, cancellation, progress and artifact retention; independent PDF/X validation and printer preflight (TAC, resolution, trapping and bleed coverage) remain required for stronger print-readiness claims.
-- Complete exact-version PKP acceptance, independent interoperability, canonical schemas and public review. Studio RC6 does not promote any specification lifecycle state.
+- Complete exact-version PKP acceptance, independent interoperability, canonical schemas and public review. Studio RC7 does not promote any specification lifecycle state.
 
 **Historical update — 20 November 2026:** [RC2 versions and build evidence](/docs/studio/releases/1.0.0-rc.2). See the new guides for [publication templates, cover sheets and OJS Production](/docs/studio/publication-editor), [editable notes](/docs/studio/notes-and-formatting) and [family trees/research projects](/docs/studio/research-projects).
 
@@ -30,7 +36,7 @@ description: Current programme, completed foundations, reference-implementation 
 | Status | Draft |
 | Version | 0.5.1 |
 | Normative language | English |
-| Last updated | 2026-11-29 (RC6 implementation evidence and production priorities) |
+| Last updated | 2026-12-02 (RC7 preparation; exact-build acceptance pending) |
 | Planning horizon | OMI 1.0 |
 | Authoritative identifier source | [OMI Specification Registry](./specification-registry.md) |
 | Product implementation baseline | [Studio Implementation Status](/docs/governance/studio-implementation-status) |

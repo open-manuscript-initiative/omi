@@ -6,6 +6,12 @@ description: "Az OMI 1.0 programja, a referencia-megvalósítás készültsége 
 
 # Útiterv az OMI 1.0-hoz
 
+**2026. december 2. — RC7:** Az RC7 forrásverzió előkészítése (#1150) tartalmazza a beolvadt #1148/#1149 fejlesztéseket. A #1149 mind a nyolc workflow-ja sikeres; az RC7 pontos buildjének ellenőrzése, telepítése és kiadási elfogadása még hátravan. Utoljára igazolt webes RC6, közvetlen Android APK RC2; a nyilvános asztali beta.13 és az áruházi csatornák külön kezelendők.
+
+A normál natív mentés ellenőrzi a korábban megfigyelt fájl SHA-256 kivonatát és a visszaolvasott UTF-8 tartalmat. Saját eszközön a munkafájl felülírása előtt megvárja a meglévő IndexedDB helyreállítási ellenőrzőpontját. A külön biztonságos új példány támogatott Linux-fájlrendszereken, Windows NTFS-en és macOS APFS/HFS+ köteteken felülírás nélkül jön létre. Androidon és iOS-en ellenőrzött dokumentumszolgáltatói példány készül, nem atomi mentés. A meglévő fájl atomi cseréje, a teljes ACL-megőrzés, a felhőszolgáltatók tartós szinkronizálása, a hosszú dokumentumok mérése és az áramszünet elleni védelem még nem igazolt. Nem stabil kiadás és nem változik a specifikációk státusza. OMI-SPEC-320@0.3.0 változatlan. A nyilvános kiadás előtt pontos SHA-hoz kötött bizonyíték, 14 manuális elfogadási bizonylat és tulajdonosi Go/No-Go szükséges.
+
+[RC7](/docs/studio/releases/1.0.0-rc.7) · [#1150](https://github.com/open-manuscript-initiative/open-manuscript-studio/pull/1150) · [#1148](https://github.com/open-manuscript-initiative/open-manuscript-studio/pull/1148) · [#1149](https://github.com/open-manuscript-initiative/open-manuscript-studio/pull/1149) · [CI](https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/46802873221)
+
 **Frissítve: 2026. november 29. · Tájékoztató magyar összefoglaló.** A [teljes, irányadó angol útiterv](https://openmanuscript.org/docs/governance/roadmap-to-omi-1.0/) tartalmazza az összes normatív hivatkozást, modellt és kilépési kritériumot. A tervezési dokumentum státusza Draft (0.5.1); nem stabil szabvány.
 
 ## 1. Cél és stratégiai irány

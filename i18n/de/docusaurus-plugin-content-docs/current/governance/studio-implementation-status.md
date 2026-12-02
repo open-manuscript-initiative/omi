@@ -25,6 +25,12 @@ keywords:
 
 # Open Manuscript Studio — Aktueller Stand der Umsetzung
 
+**2. Dezember 2026 — RC7:** Die RC7-Quellvorbereitung (#1150) enthält die integrierten Änderungen #1148/#1149. Alle acht Workflows für #1149 waren erfolgreich; der exakte RC7-Build, die Bereitstellung und die Freigabe stehen noch aus. Zuletzt bestätigt: Web RC6, direktes Android-APK RC2; öffentliche Desktop-Version beta.13 und Store-Kanäle bleiben getrennt.
+
+Normales natives Speichern prüft den zuletzt beobachteten SHA-256-Dateiwert und den exakt zurückgelesenen UTF-8-Inhalt. Auf eigenen Geräten wird vor dem Überschreiben der bestehende IndexedDB-Wiederherstellungspunkt bestätigt. Eine sichere neue Kopie wird ohne Überschreiben auf unterstützten Linux-Dateisystemen, Windows NTFS und macOS APFS/HFS+ veröffentlicht. Android und iOS bieten geprüfte neue Anbieterkopien, keine atomare Veröffentlichung. Atomarer Ersatz vorhandener Dateien, vollständige ACL-Erhaltung, dauerhafte Cloud-Synchronisierung, Langdokumentmessungen und Stromausfallvalidierung bleiben offen. Keine stabile Freigabe oder Spezifikationspromotion. OMI-SPEC-320@0.3.0 bleibt unverändert. Exakte SHA-Nachweise, 14 manuelle Abnahmebelege und Go/No-Go des Verantwortlichen sind erforderlich.
+
+[RC7](/docs/studio/releases/1.0.0-rc.7) · [#1150](https://github.com/open-manuscript-initiative/open-manuscript-studio/pull/1150) · [#1148](https://github.com/open-manuscript-initiative/open-manuscript-studio/pull/1148) · [#1149](https://github.com/open-manuscript-initiative/open-manuscript-studio/pull/1149) · [CI](https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/46802873221)
+
 **Aktualisiert am 25. November 2026:** Integrierte Formatierungs-, Word-Interoperabilitäts-, Anmerkungs- und Speicherverbesserungen sind im [Update vom 25. November](/docs/studio/updates/2026-11-25) beschrieben. Die [RC4-Vorbereitung](/docs/studio/releases/1.0.0-rc.4) ist von der bestätigten Bereitstellung zu unterscheiden.
 
 **Aktualisiert am 20. November 2026:** [RC2-Versionen und Nachweise](/docs/studio/releases/1.0.0-rc.2). Neue Anleitungen: [Vorlagen, Umschlagbogen und OJS Production](/docs/studio/publication-editor), [Anmerkungen](/docs/studio/notes-and-formatting), [Stammbäume/Forschungsprojekte](/docs/studio/research-projects).
@@ -36,9 +42,9 @@ keywords:
 | Feld | Wert |
 |---|---|
 | Status | **Web and Android RC; desktop beta/Preview** |
-| Erfassungsdatum | **04.11.2026** |
+| Erfassungsdatum | **02.12.2026** |
 | Dokumentierte öffentliche Beta | `0.3.0-beta.13` |
-| Vorbereiteter Entwicklungsstand | `1.0.0-rc.2` (Web bereitgestellt; native Abnahme separat) |
+| Vorbereiteter Entwicklungsstand | `1.0.0-rc.7` (Quellvorbereitung; Bereitstellung ausstehend) |
 | Referenzimplementierung | Open Manuscript Studio |
 | Quell-Repository | `open-manuscript-initiative/open-manuscript-studio` |
 | Web-Ziel | Moderne Browser |
