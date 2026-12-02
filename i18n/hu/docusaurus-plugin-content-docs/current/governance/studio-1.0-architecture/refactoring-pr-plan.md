@@ -6,6 +6,14 @@ description: Függőségtudatos, kis és visszagörgethető pull requestekre bon
 
 # OMI Studio 1.0 Refactoring and PR Plan
 
+## RC7 architektúra-állapot — 2026-12-02
+
+Maradjon az újrapróbálkozás nélküli Office-helyreállítási CI-teszt. A natív támogatás előléptetése előtt ellenőrizd a mentést, ütközést, külső módosítást, megszakítást és újraindítást a támogatott asztali fájlrendszereken és mobilos szolgáltatóknál. Mérd a memóriahasználatot reprezentatív kéziratokkal, és a bizonyítékot a pontos kiadási SHA-hoz rögzítsd a meglévő kapuk megtartásával.
+
+Az OMI-SPEC-340 Draft 0.8.0 új csere-, független validálási és megfelelőségi felülvizsgálati szerződéseket ad. A Studio-lefedettséget és a független bizonyítékot profilonként kell követni. A Draft nem Stable képesség és nem új RC-kapu. Az RC7 dokumentumformátuma továbbra is OMI-SPEC-320@0.3.0.
+
+[#1148](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/24b1dfd1c537343e8479b30b0edc5a9781b0ee04), [#1141](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/89a57c2a443e865ed955193cd51dab3f4fd981e9), [#1144](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/9ed1fa7cc03372954cc9c06baca7938d308df19a), [#1146](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/a50dd82d0a22a25b23312b235b0b6ad5e312270c), [OMI #344](https://github.com/open-manuscript-initiative/omi/commit/14501118cbba4e4dd12bc85f26944037b58fc686).
+
 ## Élő kiadványszerkesztő → OJS — 2026-11-18
 
 A C03–C06 munka a meglévő renderelőkkel és OJS artifact-adapterrel bővül. Igazolni kell a stílus/kimenet kötést és az elavult kézirat/stílus/szerver elutasítását; részleges receipt megmarad, automatikus újraküldés nincs. Meglévő publication-artifact és asztali/mobil böngészős kapuk, majd E02/E03 valós szolgáltatói elfogadás következik. Nincs új receipt-verzió vagy kapufelmentés.

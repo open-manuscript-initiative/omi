@@ -6,6 +6,14 @@ description: Evidence-based gap analysis between the audited Open Manuscript Stu
 
 # Current → 1.0 Gap Analysis
 
+## RC7 architecture checkpoint — 2026-12-02
+
+Open gaps: existing-file atomic replacement, full ACL preservation, physical-device and provider behavior, and peak memory on representative manuscripts. Cross-context Office recovery and corrupt-data discard have source coverage; browser process termination does not establish native or power-loss durability.
+
+OMI-SPEC-340 Draft 0.8.0 adds exchange, independent validation and conformance-review contracts. Track Studio coverage and independent evidence per profile; the Draft is neither a Stable capability nor a new RC gate. RC7 retains OMI-SPEC-320@0.3.0.
+
+[#1148](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/24b1dfd1c537343e8479b30b0edc5a9781b0ee04), [#1141](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/89a57c2a443e865ed955193cd51dab3f4fd981e9), [#1144](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/9ed1fa7cc03372954cc9c06baca7938d308df19a), [#1146](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/a50dd82d0a22a25b23312b235b0b6ad5e312270c), [OMI #344](https://github.com/open-manuscript-initiative/omi/commit/14501118cbba4e4dd12bc85f26944037b58fc686).
+
 ## Live publication editor → OJS — 2026-11-18
 
 This closes the missing live-editor-to-artifact link for the continuous scholarly editor. Remaining acceptance: real OJS Production permissions/stale state, actual PDF fonts/pages, partial second-file outcome, HTML reader and native final publication. No complete frame-story mapping, OMP parity or external review assurance is claimed.

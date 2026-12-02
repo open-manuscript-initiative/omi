@@ -6,6 +6,14 @@ description: Proposed architecture decision record register for the Studio 1.0 s
 
 # OMI Studio 1.0 ADR Register
 
+## RC7 architecture checkpoint — 2026-12-02
+
+ADR-006/013 distinguish acknowledged recovery, verified overwrite and atomic new-copy creation. Interrupted staging copies are opened explicitly after validation and never become overwrite targets. ADR-008/019 retain separate browser, native and release evidence; ADR-001/004 retain schema and codec ownership.
+
+OMI-SPEC-340 Draft 0.8.0 adds exchange, independent validation and conformance-review contracts. Track Studio coverage and independent evidence per profile; the Draft is neither a Stable capability nor a new RC gate. RC7 retains OMI-SPEC-320@0.3.0.
+
+[#1148](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/24b1dfd1c537343e8479b30b0edc5a9781b0ee04), [#1141](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/89a57c2a443e865ed955193cd51dab3f4fd981e9), [#1144](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/9ed1fa7cc03372954cc9c06baca7938d308df19a), [#1146](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/a50dd82d0a22a25b23312b235b0b6ad5e312270c), [OMI #344](https://github.com/open-manuscript-initiative/omi/commit/14501118cbba4e4dd12bc85f26944037b58fc686).
+
 ## Live publication editor → OJS — 2026-11-18
 
 ADR-038 refines ADR-009/010/014/017/019/032/037: optional HTML/PDF selection, immutable live style input, exact per-file receipts and explicit partial-result reconciliation. It grants neither native OJS approval nor an external peer-review seal. Revisit for frame-rendition export, OMP support, persistent receipts or batch outbox/atomicity.

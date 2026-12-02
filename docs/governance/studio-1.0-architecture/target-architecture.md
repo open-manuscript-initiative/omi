@@ -6,6 +6,14 @@ description: Proposed target architecture for stabilizing the working Open Manus
 
 # Open Manuscript Studio 1.0 Target Architecture
 
+## RC7 architecture checkpoint — 2026-12-02
+
+Native JSON saves serialize writes to the same path, check for external edits by SHA-256 and verify written UTF-8 bytes. Own-device overwrite requires an acknowledged IndexedDB recovery checkpoint. A separate new copy is atomic on supported desktop filesystems; existing-file replacement and mobile provider writes do not carry that guarantee.
+
+OMI-SPEC-340 Draft 0.8.0 adds exchange, independent validation and conformance-review contracts. Track Studio coverage and independent evidence per profile; the Draft is neither a Stable capability nor a new RC gate. RC7 retains OMI-SPEC-320@0.3.0.
+
+[#1148](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/24b1dfd1c537343e8479b30b0edc5a9781b0ee04), [#1141](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/89a57c2a443e865ed955193cd51dab3f4fd981e9), [#1144](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/9ed1fa7cc03372954cc9c06baca7938d308df19a), [#1146](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/a50dd82d0a22a25b23312b235b0b6ad5e312270c), [OMI #344](https://github.com/open-manuscript-initiative/omi/commit/14501118cbba4e4dd12bc85f26944037b58fc686).
+
 ## Live publication editor → OJS — 2026-11-18
 
 Live publication rendering accepts an explicit immutable style/publisher snapshot. The existing profile publicationStyle digest and artifact/renderer-input hashes bind the chosen HTML/PDF outputs to the committed manuscript. The application facade prepares the selected files before any remote write; OJS retains stage/role/publication authority.
