@@ -97,3 +97,9 @@ Supported Word picture geometry/cropping, native equations (OMML), semantic REF 
 ### Study and page fields in running headers
 
 In **Page styles and section headers**, use `[omi:article-doi]`, `[omi:article-title]`, `[omi:short-article-title]`, `[omi:article-authors]` and `[omi:page-number]`. These fields refer to the current study and printed body-page counter, not the issue DOI or old imported pagination. Use a new page for each study to avoid ambiguous shared-page headers. Continuous HTML has no running page furniture. Review the final paginated PDF; these fields are not cover fields or a new footer editor.
+
+## Monitor ICC soft proof (optional server feature)
+
+Open the reviewed print PDF preview and expand **Monitor ICC proof**. Import a display-class ICC/ICM profile; the local structural check does not establish physical calibration. Optionally remember the profile on this device. Choose the current PDF page, explicitly generate the monitor proof, select relative or absolute colorimetric rendering, and use the profile-embedded PNG download link. Automatic generation requires administrator-enabled API and isolated-worker flags and a matching installed helper. The normal PDF and local proof import remain available if generation fails. On 3 December 2026, an operator confirmed the relative preview on Android Chrome; complete color accuracy and independent PDF/X certification remain separate.
+
+[Studio — monitor ICC proof in production](/docs/studio/updates/2026-12-03) · [Print production](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/main/docs/print-production.md)

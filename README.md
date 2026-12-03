@@ -19,6 +19,10 @@ Project state: **Web/Android RC; desktop stabilization and interoperability deve
 
 The shared codebase targets Web, Windows, Linux, macOS, Android and iOS/iPadOS. Studio 0.3.0-beta.13 packages native TLS and Tokio security updates, native plugin fixes and more reliable macOS DMG creation. The portable manuscript format remains `OMI-SPEC-320@0.3.0`. Published releases remain immutable and bound to their exact build commit; Google Play requires a separate signed release run. See the [release notes](docs/studio/releases/0.3.0-beta.13.md) for packaging identities and deployment steps. iOS public distribution still depends on signing, provisioning and device/TestFlight validation.
 
+### 3 December development update
+
+Automatic monitor ICC proof was confirmed by the operator on Android Chrome after installing the missing proof helper and synchronizing the isolated worker. The relative preview of page 1 of an eight-page press PDF and a PNG download link were visible. This is functional acceptance, not calibrated display measurement or independent PDF/X certification. [Monitor ICC proof update](docs/studio/updates/2026-12-03.md).
+
 ### 2 December development update
 
 Studio RC7 source preparation (#1150) includes merged #1148/#1149. All eight workflows for #1149 passed; RC7 exact-build, deployment and publication acceptance remain pending. Normal native Save verifies the last observed file digest and reads back exact UTF-8 content. Own-device working-file overwrite waits for the existing IndexedDB recovery checkpoint. A separate safe new copy uses no-replace publication on supported Linux filesystems, Windows NTFS and macOS APFS/HFS+. Android and iOS offer verified new provider copies, not atomic publication. [RC7 development update](docs/studio/updates/2026-12-02.md).
