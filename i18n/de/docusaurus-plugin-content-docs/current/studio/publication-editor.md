@@ -97,3 +97,9 @@ Die Regressionstests für unterstützte Word-Bildgeometrie und Zuschnitt, native
 ### Beitrags- und seitenabhängige Kolumnentitel
 
 Unter **Seitenstile und Abschnittskolumnentitel** stehen `[omi:article-doi]`, `[omi:article-title]`, `[omi:short-article-title]`, `[omi:article-authors]` und `[omi:page-number]` zur Verfügung. Die Felder beziehen sich auf den aktuellen Beitrag und die gedruckte Seitenzahl des Inhalts, nicht auf die Heft-DOI oder alte importierte Seitenbereiche. Für eindeutige Kolumnentitel Beiträge auf neuen Seiten beginnen. Fortlaufendes HTML enthält keine physischen Kolumnentitel. Das endgültige PDF prüfen; dies sind keine Umschlagfelder oder neuen Fußzeilenfunktionen.
+
+## Monitor-ICC-Softproof (optionale Serverfunktion)
+
+Öffnen Sie die geprüfte Druck-PDF-Vorschau und den Bereich **Monitor-ICC-Proof**. Importieren Sie ein ICC/ICM-Monitorprofil; die Strukturprüfung bestätigt keine physische Kalibrierung. Das Profil kann optional lokal gespeichert werden. Wählen Sie die Seite, starten Sie ausdrücklich die Proof-Erstellung, wählen Sie relativ oder absolut farbmetrisches Rendering und nutzen Sie den PNG-Download mit eingebettetem Profil. Die automatische Erstellung erfordert die Aktivierung in API und isoliertem Worker sowie den passenden installierten Helfer. Bei Fehlern bleiben normale PDF-Vorschau und lokaler Proof-Import verfügbar. Am 3. Dezember bestätigte der Betreiber die relative Vorschau in Android Chrome; Farbgenauigkeit und vollständige unabhängige PDF/X-Zertifizierung bleiben separate Aufgaben.
+
+[Studio — Monitor-ICC-Proof im Produktivbetrieb](/docs/studio/updates/2026-12-03) · [Print production](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/main/docs/print-production.md)

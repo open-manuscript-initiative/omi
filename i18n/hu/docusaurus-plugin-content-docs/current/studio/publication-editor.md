@@ -97,3 +97,9 @@ A támogatott Word-képgeometria és képkivágás, a natív OMML-képletek, sze
 ### Tanulmány- és oldalfüggő élőfejek
 
 Az **Oldalstílusok és szakaszfejlécek** mezőiben használható a `[omi:article-doi]` (tanulmány DOI-ja), `[omi:article-title]` (címe), `[omi:short-article-title]` (rövid címe), `[omi:article-authors]` (szerzői) és `[omi:page-number]` (nyomtatott oldalszám). A mezők a tanulmányhoz és a belív aktuális oldalszámához kötődnek, nem a lapszám DOI-jához vagy az importált régi oldaltartományhoz. Egyértelmű élőfejhez kezdje a tanulmányokat új oldalon. A folyamatos HTML-ben nincs fizikai élőfej. A végleges PDF ellenőrzendő; ezek nem borítómezők és nem új láblécszerkesztő-funkciók.
+
+## Monitor-ICC-próbanézet (opcionális szerverfunkció)
+
+Nyisd meg az ellenőrzött nyomdai PDF előnézetét, majd a **Monitor-ICC-próbanézet** panelt. Importálj monitorosztályú ICC/ICM-profilt; a szerkezeti ellenőrzés nem igazolja a fizikai kalibrációt. A profil opcionálisan megjegyezhető az eszközön. Válaszd ki az oldalt, indítsd el kifejezetten a monitoros próbanézet készítését, válassz relatív vagy abszolút kolorimetrikus módot, és használd a profilbeágyazásos PNG letöltési hivatkozását. Az automatikus készítéshez rendszergazdai engedélyezés kell az API-ban és az izolált workerben, valamint egyező telepített segédprogram. Hiba esetén a normál PDF-nézet és a helyi próbaimport elérhető marad. December 3-án az üzemeltető Android Chrome-ban igazolta a relatív próbanézetet; a teljes színhelyesség és a független PDF/X-tanúsítás külön feladat.
+
+[Stúdió — monitor-ICC-próbanézet éles környezetben](/docs/studio/updates/2026-12-03) · [Print production](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/main/docs/print-production.md)

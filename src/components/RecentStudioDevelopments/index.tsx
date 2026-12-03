@@ -4,11 +4,11 @@ import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 
 const copy = {
   "en": [
-    "Studio development update — 2 December 2026",
-    "Studio RC7 source preparation includes merged #1148/#1149: verified native saves, recovery checkpoints, safe new copies and bounded UTF-8 verification. Last verified web RC6 and direct Android APK RC2 remain separate from public desktop and Store channels. RC7 deployment and publication acceptance are pending.",
+    "Studio development update — 3 December 2026",
+    "Automatic monitor ICC proof was confirmed in the hosted Studio on 3 December using Android Chrome. The RC7 source candidate also includes verified native-save and recovery work; complete release acceptance and separately published desktop and Store builds remain distinct.",
     [
       ["Native save integrity","SHA-256 external-edit detection, pre-overwrite recovery checkpoint, verified safe desktop copies and mobile provider copies. Existing-file atomic replacement is not yet implemented.","updates/2026-12-02"],
-      ["Press production and proof review","ICC-managed PDF/X-4 and PDF/X-1a targets, configurable inks, crop/registration/bleed marks, CMYK and gray control strips, fold marks and job tickets for AM/FM/hybrid RIP screening. An eight-page PDF/X-4 proof and marks were observed in production; long documents and independent PDF/X validation remain open.","updates/2026-11-29"],
+      ["Monitor ICC proof and press production","ICC-managed PDF/X-4 and PDF/X-1a targets, ink and print marks, plus optional monitor-profile soft proofing. Page 1 of an eight-page press PDF was rendered in Android Chrome after worker deployment remediation. Full independent PDF/X validation and physical calibration remain open.","updates/2026-12-03"],
       ["Editorial workflows","OJS/OMP role-specific return, review closure, translation-language isolation, localized metadata and work statements; batch author metadata updates and protected OMP volume identity. Plugin source versions: OJS 1.13.0.0; OMP 1.8.0.0 (Preview).","updates/2026-11-29"],
       ["Responsive workspaces","Unified menu with account and language selection, compact toolbar, read-only mobile publication presentation, reduced repeated layout measurements and prewarmed editor caches. Long-document and device performance acceptance continues.","updates/2026-11-29"],
       [
@@ -64,11 +64,11 @@ const copy = {
     ]
   ],
   "hu": [
-    "Stúdió-fejlesztések — 2026. december 2.",
-    "Az RC7 forrásverzió előkészítése a beolvadt #1148/#1149 fejlesztéseket tartalmazza: ellenőrzött mentés, helyreállítási ellenőrzőpont, biztonságos új példány és takarékos UTF-8-ellenőrzés. Az utoljára igazolt webes RC6 és közvetlen Android RC2 külön csatorna az asztali és áruházi kiadásoktól. Az RC7 telepítése és kiadási elfogadása még hátravan.",
+    "Stúdió-fejlesztések — 2026. december 3.",
+    "December 3-án Android Chrome böngészőből igazolták az automatikus monitor-ICC-próbanézet működését az éles Stúdióban. Az RC7 forrásváltozat natív mentési és helyreállítási fejlesztéseket is tartalmaz; a teljes kiadási elfogadás, az asztali és az áruházi csatornák külön kezelendők.",
     [
       ["Natív mentési adatbiztonság","SHA-256-alapú külső módosítás-felismerés, mentés előtti helyreállítási ellenőrzőpont, biztonságos új asztali példány és ellenőrzött mobilos példány. A meglévő fájl atomi cseréje még nincs megoldva.","updates/2026-12-02"],
-      ["Szerkesztőségi szerepek és nyomdai előállítás","ICC-alapú PDF/X-4 és PDF/X-1a célformátum, festékek, vágó-, passzer- és kifutójelek, CMYK- és szürkeminták, hajtásjelek, AM/FM/hibrid RIP-munkalap. Nyolcoldalas PDF/X-4 és jelei élesben igazoltak; a hosszú dokumentumok és a független PDF/X-validálás még nyitottak.","updates/2026-11-29"],
+      ["Monitor-ICC-próbanézet és nyomdai előállítás","ICC-alapú PDF/X-4 és PDF/X-1a célformátum, festékek és nyomdai jelek, valamint opcionális monitorprofilos színpróba. A worker telepítési hibáinak javítása után egy nyolcoldalas PDF első oldalának próbanézete működött Android Chrome-ban. A teljes független PDF/X-validálás és a fizikai kalibráció még nyitott.","updates/2026-12-03"],
       ["Szerkesztőségi munkafolyamat","OJS/OMP szerepkörhöz kötött visszaadás, lezárt lektorálás, fordítási nyelvek elkülönítése, lokalizált metaadatok és munkakimutatások, kötegelt szerzőiadat-mentés és védett OMP-kötetazonosság. Forrásverzió: OJS 1.13.0.0, OMP 1.8.0.0 (Preview).","updates/2026-11-29"],
       ["Reszponzív munkaterek","Egységes menü a profillal és nyelvválasztóval, kompakt eszköztár, mobilon könnyített, csak olvasható kiadványnézet, kevesebb ismételt tördelési mérés és előmelegített gyorsítótárak. A hosszú dokumentumok és eszközök teljesítményvizsgálata folytatódik.","updates/2026-11-29"],
       [
@@ -124,11 +124,11 @@ const copy = {
     ]
   ],
   "de": [
-    "Studio-Entwicklungsupdate — 2. Dezember 2026",
-    "Die RC7-Quellvorbereitung enthält #1148/#1149: geprüfte native Speicherung, Wiederherstellungspunkte, sichere neue Kopien und speichersparende UTF-8-Prüfung. Zuletzt bestätigt: Web RC6 und direktes Android-APK RC2; Desktop- und Store-Kanäle bleiben getrennt. RC7-Bereitstellung und Freigabe stehen aus.",
+    "Studio-Entwicklungsupdate — 3. Dezember 2026",
+    "Am 3. Dezember wurde der automatische Monitor-ICC-Proof im betriebenen Studio mit Chrome unter Android bestätigt. Der RC7-Quellstand enthält auch native Speicher- und Wiederherstellungsfunktionen; die vollständige Freigabe und separate Desktop- und Store-Kanäle bleiben davon getrennt.",
     [
       ["Native Speichersicherheit","SHA-256-Erkennung externer Änderungen, Wiederherstellungspunkt vor dem Überschreiben, sichere Desktop-Kopien und geprüfte mobile Kopien. Atomarer Ersatz vorhandener Dateien steht noch aus.","updates/2026-12-02"],
-      ["Druckvorstufe und Vorschau","ICC-gestützte PDF/X-4- und PDF/X-1a-Ziele, Druckfarben, Schnitt-/Passer-/Beschnittmarken, CMYK- und Graukeile, Falzmarken und AM/FM/Hybrid-RIP-Auftrag. Achtseitige PDF/X-4-Vorschau im Betrieb beobachtet; Langdokumente und unabhängige PDF/X-Prüfung bleiben offen.","updates/2026-11-29"],
+      ["Monitor-ICC-Proof und Druckvorstufe","ICC-gestützte PDF/X-4- und PDF/X-1a-Ziele, Druckfarben und Druckmarken sowie optionaler Monitorprofil-Softproof. Nach der Worker-Aktualisierung wurde Seite 1 eines achtseitigen Druck-PDFs in Android Chrome angezeigt. Vollständige unabhängige PDF/X-Prüfung und physische Kalibrierung bleiben offen.","updates/2026-12-03"],
       ["Redaktionelle Workflows","Rollenbezogene Rückgabe, Abschluss der Begutachtung, getrennte Übersetzungssprachen, lokalisierte Metadaten und Arbeitsnachweise, gebündelte Autorenmetadaten und geschützte OMP-Bandidentität. Plugin-Quellstand: OJS 1.13.0.0, OMP 1.8.0.0 (Preview).","updates/2026-11-29"],
       ["Reaktionsfähige Arbeitsbereiche","Einheitliches Menü mit Profil und Sprache, kompakte Werkzeugleiste, mobile schreibgeschützte Publikationsansicht, weniger Layoutmessungen und vorgewärmte Caches. Langdokument- und Geräteabnahme läuft weiter.","updates/2026-11-29"],
       [
@@ -196,6 +196,6 @@ export default function RecentStudioDevelopments() {
         <h3><Link to={'/docs/studio/' + slug}>{heading}</Link></h3>
         <p>{description}</p>
       </article>)}</div>
-    <Link to="/docs/studio/updates/2026-12-02">{title}</Link>
+    <Link to="/docs/studio/updates/2026-12-03">{title}</Link>
   </section>;
 }

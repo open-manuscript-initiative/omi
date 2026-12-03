@@ -129,6 +129,16 @@ for (const [path, content] of contents) {
   }
 }
 
+for (const locale of ['en', 'hu', 'de']) {
+  const root = locale === 'en' ? 'docs' : `i18n/${locale}/docusaurus-plugin-content-docs/current`;
+  const update = await readFile(`${root}/studio/updates/2026-12-03.md`, 'utf8');
+  const guide = await readFile(`${root}/studio/publication-editor.md`, 'utf8');
+  for (const marker of ['2026-12-03', '#1183', 'ICC', 'PDF/X']) {
+    if (!update.includes(marker)) failures.push(`${locale}: missing monitor proof update marker ${marker}`);
+  }
+  if (!guide.includes('/docs/studio/updates/2026-12-03')) failures.push(`${locale}: missing monitor proof guidance link`);
+}
+
 const required = [
   ['README.md', expected.studio],
   ['README.md', expected.stagedStudio],
@@ -137,7 +147,7 @@ const required = [
   ['src/studioReleaseVersions.ts', "STUDIO_SNAPSHOT_DATE = '2026-12-02'"],
   ['src/studioReleaseVersions.ts', 'STUDIO_OFFICE_SEPARATION_PR_URL'],
   ['src/components/StudioReleaseStatus/index.tsx', 'STUDIO_OFFICE_SEPARATION_PR_URL'],
-  ['src/components/RecentStudioDevelopments/index.tsx', '/docs/studio/updates/2026-12-02'],
+  ['src/components/RecentStudioDevelopments/index.tsx', '/docs/studio/updates/2026-12-03'],
   ['src/pages/index.tsx', '/docs/studio/updates/2026-12-02'],
   ['src/pages/studio.tsx', '/docs/studio/updates/2026-12-02'],
   ['src/studioReleaseVersions.ts', `STUDIO_WINDOWS_STORE_VERSION = '${expected.windowsStore}'`],
