@@ -56,3 +56,10 @@ test('archive combines category filters with search and falls back to English ti
     selectArchiveEntries(entries, {locale: 'fr', query: 'recovery'}).length > 0,
   );
 });
+
+test('isolated locale builds retain the public language URL prefixes', async () => {
+  const {default: config} = await import('../docusaurus.config.js');
+  for (const locale of config.i18n.locales) {
+    assert.equal(config.i18n.localeConfigs[locale].baseUrl, locale === config.i18n.defaultLocale ? '/' : `/${locale}/`);
+  }
+});
