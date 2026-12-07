@@ -12,7 +12,7 @@ OMI treats the scholarly manuscript — structure, metadata, contributors, citat
 
 **Open Manuscript Studio** is the OMI reference implementation.
 
-Checked **7 December 2026**: Studio source **1.0.0-rc.7**; hosted web **1.0.0-rc.7**, build **4813**, commit `443573e`; signed Android candidate **1.0.0-rc.7**. Permanent desktop downloads remain **0.3.0-beta.13**. Stable 1.0 is not released.
+Checked **7 December 2026**: Studio source **1.0.0-rc.7**; hosted web **1.0.0-rc.7**, build **4817**, commit `b512104`; signed Android candidate **1.0.0-rc.7**. Permanent desktop downloads remain **0.3.0-beta.13**. Stable 1.0 is not released.
 
 Use the [current status](https://openmanuscript.org/status) and [downloads](https://openmanuscript.org/studio) for channel-specific availability. Dated announcements and superseded plans are in the [archive](https://openmanuscript.org/archive). Android build artifacts require GitHub sign-in and expire; Google Play and Microsoft Store are independently verified channels.
 

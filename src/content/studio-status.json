@@ -7,9 +7,9 @@
   },
   "web": {
     "version": "1.0.0-rc.7",
-    "sha": "443573e",
-    "build": "4813",
-    "builtAt": "2026-12-06T22:42:00Z",
+    "sha": "b512104",
+    "build": "4817",
+    "builtAt": "2026-12-07T05:02:00Z",
     "url": "https://studio.openmanuscript.org"
   },
   "android": {
