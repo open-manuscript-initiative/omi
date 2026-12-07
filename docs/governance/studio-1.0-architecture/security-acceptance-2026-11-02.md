@@ -1,6 +1,8 @@
 ---
 title: Studio outbound security and acceptance checkpoint — 2026-11-02
 sidebar_label: Security acceptance checkpoint
+archived: true
+archived_date: "2026-11-02"
 ---
 
 # Outbound security and acceptance — 2026-11-02

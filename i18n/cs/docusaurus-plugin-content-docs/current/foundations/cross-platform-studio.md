@@ -18,7 +18,7 @@ Projekt neudržuje pro každý operační systém samostatné aplikace. Studio v
 | Web | **Provozní** | Hostované studio |
 | Windows | **Funkční** | Tauri 2 EXE/MSI |
 | macOS | **Cíl automatizované kompilace** | DMG pro Intel a Apple Silicon; zabezpečení podepisování a notářského ověřování zůstává zachováno |
-| Linux | **Preview for RC2** | AppImage/DEB; inherited Rust `glib 0.18.5` advisory #271 remains open |
+| Linux | **Preview** | AppImage/DEB; current source locks glib 0.22.11; native acceptance remains separate |
 | Android | **Funkční veřejná beta verze** | Univerzální soubor APK vytvořený v rámci sdíleného procesu vydávání; balení určené pro obchody bude následovat |
 | iOS / iPadOS | **Ověřený cíl sestavení nativní aplikace** | Sestavení pro simulátor iPhone/iPad proběhlo úspěšně; distribuce prostřednictvím TestFlightu a App Store vyžaduje podepsání vývojářským certifikátem Apple a finální přiřazení univerzálního odkazu |
 

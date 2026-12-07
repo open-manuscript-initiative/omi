@@ -18,7 +18,7 @@ Das Projekt unterhält keine separaten Anwendungen für jedes Betriebssystem. St
 | Web | **In Betrieb** | Hosted Studio |
 | Windows | **Betriebsbereit** | Tauri 2 EXE/MSI |
 | macOS | **Automatisiertes Build-Ziel** | DMG für Intel und Apple Silicon; die Absicherung der Signierung/Notarisierung bleibt bestehen |
-| Linux | **Preview for RC2** | AppImage/DEB; inherited Rust `glib 0.18.5` advisory #271 remains open |
+| Linux | **Preview** | AppImage/DEB; aktueller Quellcode mit glib 0.22.11; native Abnahme bleibt getrennt |
 | Android | **Öffentliche Beta-Version im Einsatz** | Universelle APK aus dem gemeinsamen Release-Workflow; store-orientierte Paketierung folgt später |
 | iOS / iPadOS | **Validiertes natives Build-Ziel** | Der Build für den iPhone-/iPad-Simulator ist erfolgreich; für die Verteilung über TestFlight und den App Store sind eine Apple-Entwickler-Signatur sowie die endgültige Zuordnung des Universal Links erforderlich |
 

@@ -2,6 +2,8 @@
 title: Publikációs változat és forráskövetés — 2026. november 4.
 sidebar_label: Publikációs változat határa
 description: Szerkeszthető publikációs állapot, forráskézirat, szerzőjelölés és a keretexport fennmaradó feladatai.
+archived: true
+archived_date: "2026-11-04"
 ---
 
 # Publikációs változat és forráskövetés — 2026. november 4.

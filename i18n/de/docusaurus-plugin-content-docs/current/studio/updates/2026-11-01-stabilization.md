@@ -2,6 +2,8 @@
 title: Studio-Entwicklungsstand – 1. November 2026
 sidebar_label: Studio-Update (1. November)
 description: Mehrere mobile Manuskripte, geprüfte Cloud-Sicherungen, Medienwiederherstellung, PDF-Export und Sicherheitsnachverfolgung.
+archived: true
+archived_date: "2026-11-01"
 ---
 
 # Open Manuscript Studio – Entwicklungsupdate (1. November 2026)

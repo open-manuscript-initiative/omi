@@ -1,6 +1,8 @@
 ---
 title: Text-box profile and research-diagram provenance — 2026-11-13
 sidebar_label: Text-box and research provenance
+archived: true
+archived_date: "2026-11-13"
 ---
 
 # Text-box profile and research-diagram provenance

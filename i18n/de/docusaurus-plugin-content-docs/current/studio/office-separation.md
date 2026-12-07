@@ -23,14 +23,7 @@ Es gibt **keinen eingebetteten Office-Editor und keine automatische Zwei-Wege-Sy
 
 ## Getrennte Versionsstände
 
-| Kanal | Bestätigt am 23. November 2026 |
-| --- | --- |
-| Studio-Quellcodekandidat | `1.0.0-rc.2` |
-| Letzter öffentlicher GitHub-Download | `0.3.0-beta.13` |
-| Microsoft Store – zuletzt bestätigt | `1.0.0.0` |
-| OJS-Plugin | `v1.8.7` |
-| OMP-Plugin | `v1.5.1` |
-| Portables OMI-Manuskriptformat | `OMI-SPEC-320@0.3.0` |
+[Aktuelle Versionen und Verfügbarkeit](/status).
 
 Siehe [RC2-Kanäle](/docs/studio/releases/1.0.0-rc.2) und das [Update vom 23. November](/docs/studio/updates/2026-11-23). Eine neue Studio-Quellcodefassung ist nicht automatisch ein neuer Android-, Store- oder Desktop-Download.
 

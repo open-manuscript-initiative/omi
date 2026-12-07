@@ -1,0 +1,333 @@
+[
+  {
+    "id": "studio/updates/2026-12-03",
+    "url": "/docs/studio/updates/2026-12-03",
+    "kind": "updates",
+    "date": "2026-12-03",
+    "title": {
+      "en": "Studio — monitor ICC proof in production",
+      "hu": "Stúdió — monitor-ICC-próbanézet éles környezetben",
+      "de": "Studio — Monitor-ICC-Proof im Produktivbetrieb"
+    },
+    "bodySha256": "1f3d849eb57055e63b515e64775d844c6160de1f98713a8d2d84b7ea640a1ea2"
+  },
+  {
+    "id": "studio/updates/2026-12-02",
+    "url": "/docs/studio/updates/2026-12-02",
+    "kind": "updates",
+    "date": "2026-12-02",
+    "title": {
+      "en": "Studio RC7 — native save integrity and recovery",
+      "hu": "Studio RC7 — natív mentési adatbiztonság és helyreállítás",
+      "de": "Studio RC7 — native Speichersicherheit und Wiederherstellung"
+    },
+    "bodySha256": "2891996056f156a2c14389c351fa88a88e2ce197aecd317f3f1f2eb63df00a85"
+  },
+  {
+    "id": "studio/releases/1.0.0-rc.7",
+    "url": "/docs/studio/releases/1.0.0-rc.7",
+    "kind": "releases",
+    "date": "2026-12-02",
+    "title": {
+      "en": "Studio RC7 — native save integrity and recovery",
+      "hu": "Studio RC7 — natív mentési adatbiztonság és helyreállítás",
+      "de": "Studio RC7 — native Speichersicherheit und Wiederherstellung"
+    },
+    "bodySha256": "778cc2798a167c98d82a97d70d3f37870259e1966a07b6b40fdae6fc2718f9bb"
+  },
+  {
+    "id": "archive/studio-implementation-status-2026-12-02",
+    "url": "/docs/archive/studio-implementation-status-2026-12-02",
+    "kind": "snapshots",
+    "date": "2026-12-02",
+    "title": {
+      "en": "Open Manuscript Studio — Current Implementation Status",
+      "hu": "Open Manuscript Studio — aktuális megvalósítási állapot",
+      "de": "Open Manuscript Studio — Aktueller Stand der Umsetzung"
+    },
+    "bodySha256": "8b50b286402a319a8ac6932f40da7c0489e9221ed6e3b656667aebad419aa704"
+  },
+  {
+    "id": "archive/roadmap-to-omi-1.0-2026-12-02",
+    "url": "/docs/archive/roadmap-to-omi-1.0-2026-12-02",
+    "kind": "snapshots",
+    "date": "2026-12-02",
+    "title": {
+      "en": "Roadmap to OMI 1.0",
+      "hu": "Útiterv az OMI 1.0-hoz",
+      "de": "Roadmap für „OMI“ 1.0"
+    },
+    "bodySha256": "876a1288fdf9d3c8656974563824b9c6b29a5a2f570a40c454527cb41b8f07a6"
+  },
+  {
+    "id": "studio/updates/2026-11-29",
+    "url": "/docs/studio/updates/2026-11-29",
+    "kind": "updates",
+    "date": "2026-11-29",
+    "title": {
+      "en": "Studio RC6 — press production and editorial workflow",
+      "hu": "Stúdió RC6 — nyomdai előállítás és szerkesztőség",
+      "de": "Studio RC6 — Druckvorstufe und Redaktion"
+    },
+    "bodySha256": "db4ae3a3eb7131cb2161ce70edc8931db4ff2612589670030f661f91dd045221"
+  },
+  {
+    "id": "studio/releases/1.0.0-rc.6",
+    "url": "/docs/studio/releases/1.0.0-rc.6",
+    "kind": "releases",
+    "date": "2026-11-29",
+    "title": {
+      "en": "Studio RC6 — press production and editorial workflow",
+      "hu": "Stúdió RC6 — nyomdai előállítás és szerkesztőség",
+      "de": "Studio RC6 — Druckvorstufe und Redaktion"
+    },
+    "bodySha256": "9d84daa14ae0bbf1cf202131ef1f23d0ff792444467eeed36d4c9a41e0d139e0"
+  },
+  {
+    "id": "studio/updates/2026-11-27",
+    "url": "/docs/studio/updates/2026-11-27",
+    "kind": "updates",
+    "date": "2026-11-27",
+    "title": {
+      "en": "Studio development update — 27 November 2026",
+      "hu": "Stúdió-fejlesztések — 2026. november 27.",
+      "de": "Studio-Entwicklungsupdate — 27. November 2026"
+    },
+    "bodySha256": "130a4220f4a045fa8944e5805ffc3d6251a8db8eb6789c6bd3a249e04248ac4e"
+  },
+  {
+    "id": "studio/releases/1.0.0-rc.5",
+    "url": "/docs/studio/releases/1.0.0-rc.5",
+    "kind": "releases",
+    "date": "2026-11-26",
+    "title": {
+      "en": "Studio RC5 — planned OJS issues",
+      "hu": "Stúdió RC5 — tervezett OJS-lapszámok",
+      "de": "Studio RC5 — geplante OJS-Ausgaben"
+    },
+    "bodySha256": "bfcf3c1452ed22a493436e23734131511100f3c90ccd7d0060999bba2be2c5b0"
+  },
+  {
+    "id": "studio/updates/2026-11-25",
+    "url": "/docs/studio/updates/2026-11-25",
+    "kind": "updates",
+    "date": "2026-11-25",
+    "title": {
+      "en": "Studio development update — 25 November 2026",
+      "hu": "Stúdió-fejlesztések — 2026. november 25.",
+      "de": "Studio-Entwicklungsupdate — 25. November 2026"
+    },
+    "bodySha256": "9a0b4d0ce31569555be10bf0e4eb19770cc972667e743f382488bd7e558dc504"
+  },
+  {
+    "id": "studio/releases/1.0.0-rc.4",
+    "url": "/docs/studio/releases/1.0.0-rc.4",
+    "kind": "releases",
+    "date": "2026-11-25",
+    "title": {
+      "en": "Studio RC4 — release preparation",
+      "hu": "Stúdió RC4 — kiadás előkészítése",
+      "de": "Studio RC4 — Release-Vorbereitung"
+    },
+    "bodySha256": "9c0e2df8a30997cb8a1478f05f1fb1c58a710ca4f290b1a6c561f8fc079d2e6f"
+  },
+  {
+    "id": "studio/updates/2026-11-23",
+    "url": "/docs/studio/updates/2026-11-23",
+    "kind": "updates",
+    "date": "2026-11-23",
+    "title": {
+      "en": "Studio development update — 23 November 2026",
+      "hu": "Stúdió-fejlesztések — 2026. november 23.",
+      "de": "Studio-Entwicklungsupdate — 23. November 2026"
+    },
+    "bodySha256": "f717597a9b22dbe4985352718c61ea5b9d8e7f559de61bc5c09587f57a8c84a4"
+  },
+  {
+    "id": "studio/releases/1.0.0-rc.3",
+    "url": "/docs/studio/releases/1.0.0-rc.3",
+    "kind": "releases",
+    "date": "2026-11-23",
+    "title": {
+      "en": "Open Manuscript Studio 1.0.0-rc.3 — source candidate",
+      "hu": "Open Manuscript Studio 1.0.0-rc.3 – forráskódjelölt",
+      "de": "Open Manuscript Studio 1.0.0-rc.3 — Quellcodekandidat"
+    },
+    "bodySha256": "48843d1eebec150fee1169aac68f0313d4471a34fc893b0ab9d4324d933607c4"
+  },
+  {
+    "id": "studio/updates/2026-11-20",
+    "url": "/docs/studio/updates/2026-11-20",
+    "kind": "updates",
+    "date": "2026-11-20",
+    "title": {
+      "en": "Studio development update — 20 November 2026",
+      "hu": "Stúdió-fejlesztések — 2026. november 20.",
+      "de": "Studio-Entwicklungsupdate — 20. November 2026"
+    },
+    "bodySha256": "6a8477987ae5661e71e9b8f2d4418f88eaaeb254bc63a5c0e38f6d79b1a9589d"
+  },
+  {
+    "id": "studio/releases/1.0.0-rc.2",
+    "url": "/docs/studio/releases/1.0.0-rc.2",
+    "kind": "releases",
+    "date": "2026-11-20",
+    "title": {
+      "en": "Open Manuscript Studio 1.0.0-rc.2 — current channels",
+      "hu": "Open Manuscript Studio 1.0.0-rc.2 — aktuális verziók",
+      "de": "Open Manuscript Studio 1.0.0-rc.2 — aktuelle Kanäle"
+    },
+    "bodySha256": "e6db1abf1872e2ca792a52056d4d5068cc03e5584f8402da41c8d7d430bc8ac2"
+  },
+  {
+    "id": "governance/studio-1.0-architecture/text-box-and-research-provenance-2026-11-13",
+    "url": "/docs/governance/studio-1.0-architecture/text-box-and-research-provenance-2026-11-13",
+    "kind": "snapshots",
+    "date": "2026-11-13",
+    "title": {
+      "en": "Text-box profile and research-diagram provenance — 2026-11-13"
+    },
+    "bodySha256": "75be38e48fc735ba413d3695ed3d16367dcabf7304eb08909d9da620a69d90d3"
+  },
+  {
+    "id": "studio/releases/1.0.0-rc.1",
+    "url": "/docs/studio/releases/1.0.0-rc.1",
+    "kind": "releases",
+    "date": "2026-11-08",
+    "title": {
+      "en": "Studio 1.0.0-rc.1 — Web and Android RC",
+      "hu": "Studio 1.0.0-rc.1 — webes és Android RC",
+      "de": "Studio 1.0.0-rc.1 — Web- und Android-RC"
+    },
+    "bodySha256": "0b7d9b3d7f9ff155869ab11f62a88e3915be4f56f0ad5b5abaf6ca42b6a64923"
+  },
+  {
+    "id": "governance/studio-1.0-architecture/publication-renditions-2026-11-04",
+    "url": "/docs/governance/studio-1.0-architecture/publication-renditions-2026-11-04",
+    "kind": "snapshots",
+    "date": "2026-11-04",
+    "title": {
+      "en": "Publication renditions and source lineage — 4 November 2026",
+      "hu": "Publikációs változat és forráskövetés — 2026. november 4."
+    },
+    "bodySha256": "23ff76f62e222c0115b464d52b178c41f801ec4cbdc6fb93f20abd9dbe84d0d2"
+  },
+  {
+    "id": "governance/studio-1.0-architecture/security-acceptance-2026-11-02",
+    "url": "/docs/governance/studio-1.0-architecture/security-acceptance-2026-11-02",
+    "kind": "snapshots",
+    "date": "2026-11-02",
+    "title": {
+      "en": "Studio outbound security and acceptance checkpoint — 2026-11-02",
+      "hu": "Studio outbound védelem és elfogadási checkpoint — 2026-11-02"
+    },
+    "bodySha256": "7bf6ceea66efec4222d1a04f45a70bfc35b04f7be021701b810925bdf14a6201"
+  },
+  {
+    "id": "studio/updates/2026-11-01-stabilization",
+    "url": "/docs/studio/updates/2026-11-01-stabilization",
+    "kind": "updates",
+    "date": "2026-11-01",
+    "title": {
+      "en": "Studio development update — 1 November 2026",
+      "hu": "Studio-fejlesztési helyzetkép – 2026. november 1.",
+      "de": "Studio-Entwicklungsstand – 1. November 2026"
+    },
+    "bodySha256": "524d560d3a20a5b213333f6317f5fb322cd8726cca4e75e16a106c349a152d38"
+  },
+  {
+    "id": "governance/studio-1.0-architecture/implementation-review-2026-11-01",
+    "url": "/docs/governance/studio-1.0-architecture/implementation-review-2026-11-01",
+    "kind": "snapshots",
+    "date": "2026-11-01",
+    "title": {
+      "en": "Studio 1.0 implementation review — 1 November 2026",
+      "hu": "Studio 1.0 – a megvalósítás felülvizsgálata (2026. november 1.)"
+    },
+    "bodySha256": "b30443db4722c65c240a5ebeeb1b3915d8f82a34d16a424e589e170abfe9d763"
+  },
+  {
+    "id": "studio/releases/0.3.0-beta.13",
+    "url": "/docs/studio/releases/0.3.0-beta.13",
+    "kind": "releases",
+    "date": "2026-10-31",
+    "title": {
+      "en": "Studio 0.3.0-beta.13 — release notes",
+      "hu": "A Studio 0.3.0-beta.13 kiadási megjegyzések",
+      "de": "Studio 0.3.0-beta.13 – Versionshinweise"
+    },
+    "bodySha256": "113017167e4f05c4697836be4ddb88672de2756e698a3959c897ef3bfbb76614"
+  },
+  {
+    "id": "studio/releases/0.3.0-beta.12",
+    "url": "/docs/studio/releases/0.3.0-beta.12",
+    "kind": "releases",
+    "date": "2026-10-30",
+    "title": {
+      "en": "Studio 0.3.0-beta.12 release notes",
+      "hu": "A Studio 0.3.0-beta.12 kiadási megjegyzései",
+      "de": "Versionshinweise zu Studio 0.3.0-beta.12"
+    },
+    "bodySha256": "2bb51db1439486abaf73a3f08f0403d6d3bfa3fc4d355e581739003904917ce0"
+  },
+  {
+    "id": "studio/releases/0.3.0-beta.11",
+    "url": "/docs/studio/releases/0.3.0-beta.11",
+    "kind": "releases",
+    "date": "2026-10-25",
+    "title": {
+      "en": "Studio 0.3.0-beta.11 release notes",
+      "hu": "A Studio 0.3.0-beta.11 kiadási megjegyzései",
+      "de": "Versionshinweise zu Studio 0.3.0-beta.11"
+    },
+    "bodySha256": "fda785aa0a1544d975f2bfeb498cbee38cf6034eca36ca95ea221239712eeaeb"
+  },
+  {
+    "id": "studio/releases/0.3.0-beta.9",
+    "url": "/docs/studio/releases/0.3.0-beta.9",
+    "kind": "releases",
+    "date": "2026-10-24",
+    "title": {
+      "en": "Studio 0.3.0-beta.9 release notes",
+      "hu": "A Studio 0.3.0-beta.9 kiadási megjegyzései",
+      "de": "Versionshinweise zu Studio 0.3.0-beta.9"
+    },
+    "bodySha256": "656f1bccc3060037019a6591d889d08a6f258f1b256a7f8a61e50bd74346befa"
+  },
+  {
+    "id": "studio/releases/0.3.0-beta.10",
+    "url": "/docs/studio/releases/0.3.0-beta.10",
+    "kind": "releases",
+    "date": "2026-10-24",
+    "title": {
+      "en": "Studio 0.3.0-beta.10 release notes",
+      "hu": "A Studio 0.3.0-beta.10 kiadási megjegyzései",
+      "de": "Versionshinweise zu Studio 0.3.0-beta.10"
+    },
+    "bodySha256": "8e08eae974a05127e588f0ed1964442312d41ec1c09e54eaf2d92e16a14990de"
+  },
+  {
+    "id": "studio/releases/0.3.0-beta.8",
+    "url": "/docs/studio/releases/0.3.0-beta.8",
+    "kind": "releases",
+    "date": "2026-10-20",
+    "title": {
+      "en": "Studio 0.3.0-beta.8 release notes",
+      "hu": "A Studio 0.3.0-beta.8 kiadási megjegyzései",
+      "de": "Versionshinweise zu Studio 0.3.0-beta.8"
+    },
+    "bodySha256": "24f65f2185d65ef28b49d57056c6cb30d5bed214d073e6895a0128c482f38e30"
+  },
+  {
+    "id": "studio/releases/0.3.0-beta.7",
+    "url": "/docs/studio/releases/0.3.0-beta.7",
+    "kind": "releases",
+    "date": "2026-10-20",
+    "title": {
+      "en": "Studio 0.3.0-beta.7 release notes",
+      "hu": "A Studio 0.3.0-beta.7 kiadási megjegyzései",
+      "de": "Versionshinweise zu Studio 0.3.0-beta.7"
+    },
+    "bodySha256": "a02745be5f6380d27e7d66f4ecf79a686c8339714ed7692943a93252a60dcdc1"
+  }
+]

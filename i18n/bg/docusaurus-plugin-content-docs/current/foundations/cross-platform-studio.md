@@ -18,7 +18,7 @@ Open Manuscript Studio е проектирана като единна науч�
 | Уеб | **Оперативно** | Хоствано студио |
 | Windows | **Работеща** | Tauri 2 EXE/MSI |
 | macOS | **Автоматизирана цел за компилиране** | DMG за Intel и Apple Silicon; мерките за сигурност при подписване/нотариализиране остават в сила |
-| Linux | **Preview for RC2** | AppImage/DEB; inherited Rust `glib 0.18.5` advisory #271 remains open |
+| Linux | **Preview** | AppImage/DEB; current source locks glib 0.22.11; native acceptance remains separate |
 | Android | **Работеща публична бета версия** | Универсален APK файл от работния процес за споделяне на версии; опаковане, съобразено с магазините, ще бъде добавено по-късно |
 | iOS / iPadOS | **Потвърдена цел за създаване на нативна версия** | Създаването на версия за симулатора на iPhone/iPad е успешно; разпространението чрез TestFlight/App Store изисква подписване от Apple Developer и окончателно свързване с Universal Link |
 

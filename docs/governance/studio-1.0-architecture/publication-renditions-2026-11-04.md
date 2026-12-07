@@ -2,6 +2,8 @@
 title: Publication renditions and source lineage — 4 November 2026
 sidebar_label: Publication rendition boundary
 description: Editable publication state, manuscript lineage, author credit and remaining frame-export fidelity work.
+archived: true
+archived_date: "2026-11-04"
 ---
 
 # Publication renditions and source lineage — 4 November 2026

@@ -14,5 +14,14 @@
   "item.label.Servers": {
     "message": "Server",
     "description": "Navbar item with label Servers"
+  },
+  "item.label.Current status": {
+    "message": "Aktueller Stand"
+  },
+  "item.label.Archive": {
+    "message": "Archiv"
+  },
+  "item.label.Android Test": {
+    "message": "Android-Test"
   }
 }

@@ -78,7 +78,7 @@ Die Datenfeldsprache ist unabhängig von der Oberflächensprache. Verwenden Sie 
 
 ## Satzdateien an OJS übertragen
 
-Erforderlich sind eine vorhandene unveröffentlichte Einreichung in **OJS Production**, persönliche redaktionelle Zugangsdaten und ein aktuelles OJS-Plugin; zuletzt dokumentiert ist **1.8.7**. Ziel prüfen, HTML und/oder eine PDF-Variante wählen, alle Ausgaben vorbereiten und ansehen. Anschließend genaue Dateien und Ziel bestätigen.
+Erforderlich sind eine vorhandene unveröffentlichte Einreichung in **OJS Production**, persönliche redaktionelle Zugangsdaten und ein aktuelles OJS-Plugin; zuletzt dokumentiert ist **1.13.0**. Ziel prüfen, HTML und/oder eine PDF-Variante wählen, alle Ausgaben vorbereiten und ansehen. Anschließend genaue Dateien und Ziel bestätigen.
 
 Änderungen an Text, Stil oder gewähltem Server verwerfen die Vorbereitung. OJS prüft eigene Rechte und Workflow-Zustand. Jede Übertragung hat einen eigenen Beleg. Bei Teilerfolg OJS prüfen und nur die fehlende Datei erneut vorbereiten. Die Übertragung veröffentlicht den Artikel nicht. OJS behält die Workflow-Hoheit; eine entsprechende OMP-Produktionsfunktion wird hierdurch nicht hinzugefügt.
 

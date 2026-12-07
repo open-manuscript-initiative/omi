@@ -12,26 +12,13 @@ OMI treats the scholarly manuscript — structure, metadata, contributors, citat
 
 **Open Manuscript Studio** is the OMI reference implementation.
 
-Prepared source: **`1.0.0-rc.7`** ([RC7](docs/studio/releases/1.0.0-rc.7.md)). Last verified web: **`1.0.0-rc.6`**; direct Android APK: **`1.0.0-rc.2`**. Desktop public downloads: **`0.3.0-beta.13`**.
+Checked **7 December 2026**: Studio source **1.0.0-rc.7**; hosted web **1.0.0-rc.7**, build **4813**, commit `443573e`; signed Android candidate **1.0.0-rc.7**. Permanent desktop downloads remain **0.3.0-beta.13**. Stable 1.0 is not released.
 
-The last verified signed direct-install Android APK is RC2; RC7 exact-build and deployment acceptance remain pending. [RC2 availability, download and changes](docs/studio/releases/1.0.0-rc.2.md). Linux native and macOS remain Preview; iOS/iPadOS Experimental. Google Play is a separate distribution channel.
-Project state: **Web/Android RC; desktop stabilization and interoperability development**.
+Use the [current status](https://openmanuscript.org/status) and [downloads](https://openmanuscript.org/studio) for channel-specific availability. Dated announcements and superseded plans are in the [archive](https://openmanuscript.org/archive). Android build artifacts require GitHub sign-in and expire; Google Play and Microsoft Store are independently verified channels.
 
 The shared codebase targets Web, Windows, Linux, macOS, Android and iOS/iPadOS. Studio 0.3.0-beta.13 packages native TLS and Tokio security updates, native plugin fixes and more reliable macOS DMG creation. The portable manuscript format remains `OMI-SPEC-320@0.3.0`. Published releases remain immutable and bound to their exact build commit; Google Play requires a separate signed release run. See the [release notes](docs/studio/releases/0.3.0-beta.13.md) for packaging identities and deployment steps. iOS public distribution still depends on signing, provisioning and device/TestFlight validation.
 
-### 3 December development update
-
-Automatic monitor ICC proof was confirmed by the operator on Android Chrome after installing the missing proof helper and synchronizing the isolated worker. The relative preview of page 1 of an eight-page press PDF and a PNG download link were visible. This is functional acceptance, not calibrated display measurement or independent PDF/X certification. [Monitor ICC proof update](docs/studio/updates/2026-12-03.md).
-
-### 2 December development update
-
-Studio RC7 source preparation (#1150) includes merged #1148/#1149. All eight workflows for #1149 passed; RC7 exact-build, deployment and publication acceptance remain pending. Normal native Save verifies the last observed file digest and reads back exact UTF-8 content. Own-device working-file overwrite waits for the existing IndexedDB recovery checkpoint. A separate safe new copy uses no-replace publication on supported Linux filesystems, Windows NTFS and macOS APFS/HFS+. Android and iOS offer verified new provider copies, not atomic publication. [RC7 development update](docs/studio/updates/2026-12-02.md).
-
-### 27 November development update
-
-RC5 is merged in the Studio source. Complete planned OJS issue import, per-study author editing, multilingual title-matter fields and study-aware running headers are integrated. OJS plugin source 1.9.2.0 includes the compact OMI launcher and subsequent native imprint/masthead changes. Public distribution and live acceptance remain separate. See [the update](docs/studio/updates/2026-11-27.md), [RC5](docs/studio/releases/1.0.0-rc.5.md) and [memory guide](docs/studio/performance-and-memory.md).
-
-### November 2026 capabilities
+### Studio capabilities
 
 - Publication editor with reusable volume/journal templates, complete cover sheets, title matter, rich text/graphic frames and automatic paper-based spine calculation.
 - Combined ISBN/eISBN, print ISSN/eISSN, DOI and other publication identifiers.
@@ -41,9 +28,9 @@ RC5 is merged in the Studio source. Complete planned OJS issue import, per-study
 
 See the [20 November update](docs/studio/updates/2026-11-20.md), [publication guide](docs/studio/publication-editor.md), [notes guide](docs/studio/notes-and-formatting.md) and [research-project guide](docs/studio/research-projects.md). These are implemented source capabilities with the documented deployment and workflow prerequisites.
 
-### Latest development line
+### Authoring workflows
 
-The November 2026 development line makes editing and publication substantially more direct without flattening OMI structure:
+The shared editing and publication tools make work more direct without flattening OMI structure:
 
 - manuscript-wide editing order across section boundaries;
 - paragraph split with Enter and compatible paragraph merge with Backspace/Delete;

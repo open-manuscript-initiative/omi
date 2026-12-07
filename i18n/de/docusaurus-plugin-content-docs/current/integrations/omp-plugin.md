@@ -6,6 +6,8 @@ slug: /integrations/omp-plugin
 
 # OMI OMP Integrations-Plugin
 
+[Current status / Aktuális állapot / Aktueller Stand — 2026-12-07](/status).
+
 Das **OMI-OMP-Integrations-Plugin** verbindet Open Monograph Press (OMP) 3.5.x mit Open Manuscript Studio über die OMI-Integration API. OMP bleibt die maßgebliche Instanz für den Verlags-Workflow, die Einreichung von Monografien, Begutachtungsrunden, die Zuweisung von Gutachtern und die private Dateispeicherung; Studio kommuniziert ausschließlich über signierte Integrations-Endpunkte auf Anwendungsebene.
 
 ## Kompatibilität mit PKP 3.5.0-6
@@ -16,15 +18,15 @@ Die OMP-Unterstützung in Studio bleibt Preview. Das -6-Update verbessert API-An
 
 ## Aktuelle Version
 
-**Stabile Version:** `v1.5.1`  
-**Zielplattform:** OMP 3.5.x  
+**Veröffentlichtes Plugin (Studio-Integration: Preview):** `v1.8.0`<br />
+**Zielplattform:** OMP 3.5.x
 **Lizenz:** GNU GPL v3.0
 
 ### Herunterladen
 
-- **[Download OMP plugin v1.5.1 — ZIP](https://github.com/open-manuscript-initiative/omi-omp-plugin/releases/download/v1.5.1/studioIntegration-omp-3.5-v1.5.1.zip)**
-- **[Download OMP plugin v1.5.1 — TAR.GZ](https://github.com/open-manuscript-initiative/omi-omp-plugin/releases/download/v1.5.1/studioIntegration-omp-3.5-v1.5.1.tar.gz)**
-- [SHA-256 checksums](https://github.com/open-manuscript-initiative/omi-omp-plugin/releases/download/v1.5.1/SHA256SUMS.txt)
+- **[Download OMP plugin v1.8.0 — ZIP](https://github.com/open-manuscript-initiative/omi-omp-plugin/releases/download/v1.8.0/studioIntegration-omp-3.5-v1.8.0.zip)**
+- **[Download OMP plugin v1.8.0 — TAR.GZ](https://github.com/open-manuscript-initiative/omi-omp-plugin/releases/download/v1.8.0/studioIntegration-omp-3.5-v1.8.0.tar.gz)**
+- [SHA-256 checksums](https://github.com/open-manuscript-initiative/omi-omp-plugin/releases/download/v1.8.0/SHA256SUMS.txt)
 - [Latest GitHub release](https://github.com/open-manuscript-initiative/omi-omp-plugin/releases/latest)
 
 Das Release-Archiv verwendet `studioIntegration/` als Paketstammverzeichnis für eine PKP-kompatible Installation.

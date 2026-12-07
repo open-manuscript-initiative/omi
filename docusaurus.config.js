@@ -73,10 +73,9 @@ const config = {
         items: [
           {type: 'docSidebar', sidebarId: 'tutorialSidebar', position: 'left', label: 'Project'},
           {to: '/studio', label: 'Studio', position: 'left'},
-          {to: '/android-test', label: 'Android Test', position: 'left'},
+          {to: '/status', label: 'Current status', position: 'left'},
+          {to: '/archive', label: 'Archive', position: 'left'},
           {to: '/servers', label: 'Servers', position: 'left'},
-          {to: '/docs/contribute', label: 'Contribute', position: 'left'},
-          {to: '/docs/governance/funding-and-partnerships', label: 'Funding & Partnerships', position: 'left'},
           {to: '/support', label: 'Support', position: 'left'},
           {href: 'https://github.com/open-manuscript-initiative/omi', label: 'GitHub', position: 'right'},
           {type: 'localeDropdown', position: 'right', className: 'omi-navbar-locale'},
@@ -90,6 +89,9 @@ const config = {
             {label: 'Documentation', to: '/docs/vision'},
             {label: 'Roadmap', to: '/docs/governance/roadmap-to-omi-1.0'},
             {label: 'Studio', to: '/studio'},
+            {label: 'Current status', to: '/status'},
+            {label: 'Archive', to: '/archive'},
+            {label: 'Android Test', to: '/android-test'},
           ]},
           {title: 'Community', items: [
             {label: 'Contribute', to: '/docs/contribute'},

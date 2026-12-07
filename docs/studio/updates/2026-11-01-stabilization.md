@@ -2,6 +2,8 @@
 title: Studio development update — 1 November 2026
 sidebar_label: Studio update (1 Nov 2026)
 description: Mobile multi-document workspaces, verified cloud packages, media recovery, PDF export checks and security follow-up.
+archived: true
+archived_date: "2026-11-01"
 ---
 
 # Open Manuscript Studio — development update (1 November 2026)

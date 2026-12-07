@@ -119,8 +119,8 @@
 }
 
 /*
- * The mobile navbar uses the internal documentation navigation as its only
- * panel. It is scrollable on every route, including the homepage.
+ * The mobile navbar keeps current-page links and documentation in one
+ * scrollable panel on every route, including the homepage.
  */
 .omi-navbar-sidebar__content {
   flex: 1 1 auto;

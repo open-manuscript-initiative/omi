@@ -2,6 +2,8 @@
 title: Studio-fejlesztési helyzetkép – 2026. november 1.
 sidebar_label: Studio-fejlesztések (november 1.)
 description: Mobil többdokumentumos munkatér, ellenőrzött felhőmentés, képek helyreállítása, PDF-export és biztonsági ellenőrzések.
+archived: true
+archived_date: "2026-11-01"
 ---
 
 # Open Manuscript Studio – fejlesztési helyzetkép (2026. november 1.)

@@ -145,5 +145,17 @@
   },
   "sidebar.tutorialSidebar.doc.Research Modules": {
     "message": "Forschungsmodule"
+  },
+  "sidebar.archiveSidebar.category.Development announcements": {
+    "message": "Entwicklungsankündigungen"
+  },
+  "sidebar.archiveSidebar.category.Earlier release notes": {
+    "message": "Frühere Release-Notizen"
+  },
+  "sidebar.archiveSidebar.category.Historical status and plans": {
+    "message": "Frühere Statusberichte und Pläne"
+  },
+  "sidebar.tutorialSidebar.doc.Current Information and Archive": {
+    "message": "Aktuelle Informationen und Archiv"
   }
 }
