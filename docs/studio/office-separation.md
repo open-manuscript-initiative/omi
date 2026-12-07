@@ -23,14 +23,7 @@ There is **no bundled Office editor or automatic two-way document synchronizatio
 
 ## Release versions are independent
 
-| Channel | Confirmed identity on 23 November 2026 |
-| --- | --- |
-| Studio application source candidate | `1.0.0-rc.2` |
-| Last public direct GitHub release/installers | `0.3.0-beta.13` |
-| Windows Store, last operator-confirmed | `1.0.0.0` |
-| OJS integration plugin | `v1.8.7` |
-| OMP integration plugin | `v1.5.1` |
-| Portable OMI manuscript format | `OMI-SPEC-320@0.3.0` |
+[Current versions and availability](/status).
 
 See [RC2 channel evidence](/docs/studio/releases/1.0.0-rc.2) and [23 November changes](/docs/studio/updates/2026-11-23). A version change in Studio source does not automatically publish an Android APK, Windows Store update or standalone desktop installer.
 

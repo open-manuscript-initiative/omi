@@ -18,7 +18,7 @@ Projektet vedligeholder ikke separate applikationer til hvert operativsystem. St
 | Web | **Driftsklar** | Hostet studie |
 | Windows | **I drift** | Tauri 2 EXE/MSI |
 | macOS | **Automatiseret build-mål** | DMG til Intel og Apple Silicon; sikkerhedsforanstaltningerne vedrørende signering/notarisering forbliver uændrede |
-| Linux | **Preview for RC2** | AppImage/DEB; inherited Rust `glib 0.18.5` advisory #271 remains open |
+| Linux | **Preview** | AppImage/DEB; current source locks glib 0.22.11; native acceptance remains separate |
 | Android | **Offentlig beta-version i drift** | Universel APK fra den fælles udgivelsesproces; pakning til app-butikkerne følger senere |
 | iOS / iPadOS | **Valideret native build-mål** | Kompilering til iPhone/iPad-simulatoren lykkes; distribution via TestFlight/App Store kræver signering via Apple Developer og endelig tilknytning til Universal Link |
 

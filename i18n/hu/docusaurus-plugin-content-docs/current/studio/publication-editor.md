@@ -78,7 +78,7 @@ Az adatmező nyelve a kezelőfelület nyelvétől függetlenül választható. U
 
 ## Tördelt fájlok átadása az OJS-nek
 
-Meglévő, még nem publikált, **OJS Production** szakaszban lévő beküldéshez személyes szerkesztői hozzáférés és megfelelő OJS-bővítmény szükséges; a legutóbbi dokumentált kiadás **1.8.7**. Ellenőrizd a célt, válassz HTML-t és/vagy egy PDF-változatot, készítsd elő a kiválasztott kimeneteket és nézd át őket. Ezután erősítsd meg a pontos fájlokat és célt.
+Meglévő, még nem publikált, **OJS Production** szakaszban lévő beküldéshez személyes szerkesztői hozzáférés és megfelelő OJS-bővítmény szükséges; a legutóbbi dokumentált kiadás **1.13.0**. Ellenőrizd a célt, válassz HTML-t és/vagy egy PDF-változatot, készítsd elő a kiválasztott kimeneteket és nézd át őket. Ezután erősítsd meg a pontos fájlokat és célt.
 
 A szöveg, stílus vagy kiválasztott szerver módosítása érvényteleníti az előkészítést. Az OJS saját jogosultságait és munkafolyamat-állapotát ellenőrzi. Minden fájl külön visszaigazolást kap: részleges siker esetén ellenőrizd az OJS-t, és csak a hiányzó fájlt készítsd elő újra. Az átadás nem publikálja a cikket. A munkafolyamat irányítása az OJS-nél marad; ez a funkció nem jelent azonos OMP-támogatást.
 

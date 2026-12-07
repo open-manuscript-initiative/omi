@@ -1,50 +1,59 @@
 {
-  "title.Open Manuscript Initiative": {
+  "link.title.Open Manuscript Initiative": {
     "message": "Open Manuscript Initiative",
     "description": "The title of the footer links column with title=Open Manuscript Initiative"
   },
-  "title.Community": {
+  "link.title.Community": {
     "message": "Közösség",
     "description": "The title of the footer links column with title=Community"
   },
-  "title.Project": {
+  "link.title.Project": {
     "message": "Projekt",
     "description": "The title of the footer links column with title=Project"
   },
-  "item.label.Vision": {
+  "link.item.label.Vision": {
     "message": "Jövőkép",
     "description": "The label of footer link with label=Vision"
   },
-  "item.label.Documentation": {
+  "link.item.label.Documentation": {
     "message": "Dokumentáció",
     "description": "The label of footer link with label=Documentation"
   },
-  "item.label.Roadmap": {
+  "link.item.label.Roadmap": {
     "message": "Ütemterv",
     "description": "The label of footer link with label=Roadmap"
   },
-  "item.label.Studio": {
+  "link.item.label.Studio": {
     "message": "Stúdió",
     "description": "The label of footer link with label=Studio"
   },
-  "item.label.GitHub": {
+  "link.item.label.GitHub": {
     "message": "GitHub",
     "description": "The label of footer link with label=GitHub"
   },
-  "item.label.Wiki": {
+  "link.item.label.Wiki": {
     "message": "Wiki",
     "description": "The label of footer link with label=Wiki"
   },
-  "item.label.Facebook": {
+  "link.item.label.Facebook": {
     "message": "Facebook",
     "description": "The label of footer link with label=Facebook"
   },
-  "item.label.MIT License": {
+  "link.item.label.MIT License": {
     "message": "MIT-licenc",
     "description": "The label of footer link with label=MIT License"
   },
-  "item.label.External References": {
+  "link.item.label.External References": {
     "message": "Külső hivatkozások",
     "description": "The label of footer link with label=External References"
+  },
+  "link.item.label.Current status": {
+    "message": "Aktuális állapot"
+  },
+  "link.item.label.Archive": {
+    "message": "Archívum"
+  },
+  "link.item.label.Android Test": {
+    "message": "Android-teszt"
   }
 }

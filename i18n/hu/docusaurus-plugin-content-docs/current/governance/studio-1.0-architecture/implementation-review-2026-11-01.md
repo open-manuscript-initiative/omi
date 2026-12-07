@@ -2,6 +2,8 @@
 title: Studio 1.0 – a megvalósítás felülvizsgálata (2026. november 1.)
 sidebar_label: Megvalósítási felülvizsgálat
 description: Az OMI Studio 1.0 architekturális tervének, a szabványosítási ütemtervnek és a tényleges kiadási akadályoknak a bizonyítékokra épülő áttekintése.
+archived: true
+archived_date: "2026-11-01"
 ---
 
 # OMI Studio 1.0 – megvalósítási felülvizsgálat

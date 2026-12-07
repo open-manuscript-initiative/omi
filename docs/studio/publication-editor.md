@@ -78,7 +78,7 @@ Choose the metadata field language separately from the interface language, or ty
 
 ## Transfer typeset files to OJS
 
-Use an existing, unpublished submission in **OJS Production**, a personal editorial credential and a current OJS Integration plugin (latest documented release: **1.8.7**). Inspect the target, select HTML and/or one PDF mode, prepare all selected outputs and review them. Confirm the exact files and destination before transfer.
+Use an existing, unpublished submission in **OJS Production**, a personal editorial credential and a current OJS Integration plugin (latest documented release: **1.13.0**). Inspect the target, select HTML and/or one PDF mode, prepare all selected outputs and review them. Confirm the exact files and destination before transfer.
 
 Content, style or selected-server changes invalidate prepared outputs. OJS checks permissions and its inspected workflow state. Each upload has a separate receipt: if one succeeds and another fails, inspect OJS and explicitly prepare only the remaining file. Transfer does not publish the article. OJS keeps workflow authority; this feature does not add an equivalent OMP production workflow.
 

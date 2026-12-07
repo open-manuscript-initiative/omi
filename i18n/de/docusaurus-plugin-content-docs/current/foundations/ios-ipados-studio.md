@@ -45,8 +45,8 @@ Die aktuelle öffentliche Studio-Release-Reihe lautet „`0.3.0-beta.13`“. Die
 | Bundle-ID | `org.openmanuscript.studio` |
 | Mindestanforderungen an die Plattform | iOS/iPadOS 14.0 |
 | Kurzbeschreibung im App Store | `1.0.0` |
-| App Store-Build-Nummer | `27` |
-| Studio-Entwicklungsreihe | `1.0.0-rc.2` |
+| App Store-Build-Nummer | `32` |
+| Studio-Entwicklungsreihe | `1.0.0-rc.7` |
 
 Die Apple-Kurzbezeichnung bzw. die Build-Nummerierung ist eine Metadatenangabe zur Paketierung. Sie ändert weder die Schemaversion von „OMI“ noch führt sie zu einer separaten Kompatibilitätsreihe für iOS-Dokumente.
 

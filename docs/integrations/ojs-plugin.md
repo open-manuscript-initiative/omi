@@ -6,6 +6,8 @@ slug: /integrations/ojs-plugin
 
 # OMI OJS Integration Plugin
 
+[Current status / Aktuális állapot / Aktueller Stand — 2026-12-07](/status).
+
 **Updated 20 November 2026:** [RC2 versions and build evidence](/docs/studio/releases/1.0.0-rc.2). See the new guides for [publication templates, cover sheets and OJS Production](/docs/studio/publication-editor), [editable notes](/docs/studio/notes-and-formatting) and [family trees/research projects](/docs/studio/research-projects).
 
 The **OMI OJS Integration Plugin** connects Open Journal Systems (OJS) 3.5.x with Open Manuscript Studio through the OMI Integration API. OJS remains the authority for journal workflow, submission identity, review assignments and protected files; Studio does not read the OJS database or private file storage directly.
@@ -14,7 +16,7 @@ The **OMI OJS Integration Plugin** connects Open Journal Systems (OJS) 3.5.x wit
 
 - Read the native workflow stage and compare selected title, subtitle, abstract and keyword fields by language. Import license/copyright explicitly; contributor identity, DOI and publication assignment remain controlled by OJS.
 - Prepare publisher-styled HTML and/or one PDF mode in Studio, preview the exact files and transfer them to an existing unpublished OJS Production publication with native permissions and verified receipts. This does not publish the article.
-- Version 1.8.7 repairs portable OJS class loading and verifies native HTTP behavior before release. The package is not tied to one installation domain; each installation still needs its own valid configuration and credentials.
+- Version 1.13.0 repairs portable OJS class loading and verifies native HTTP behavior before release. The package is not tied to one installation domain; each installation still needs its own valid configuration and credentials.
 
 See [the publication-editor workflow](/docs/studio/publication-editor). Update the Studio frontend/API and the OJS plugin together as required by each capability; OMP's separately versioned plugin does not inherit OJS features.
 
@@ -26,15 +28,15 @@ OJS retains its Stable acceptance requirements. The -6 update includes API anony
 
 ## Last verified release reference
 
-**Previously verified release:** `v1.8.7`
-**Target platform:** OJS 3.5.x  
+**Previously verified release:** `v1.13.0`
+**Target platform:** OJS 3.5.x
 **License:** GNU GPL v3.0
 
 ### Download
 
-- **[Download OJS plugin v1.8.7 — ZIP](https://github.com/open-manuscript-initiative/omi-ojs-plugin/releases/download/v1.8.7/studioIntegration-ojs-3.5-v1.8.7.zip)**
-- **[Download OJS plugin v1.8.7 — TAR.GZ](https://github.com/open-manuscript-initiative/omi-ojs-plugin/releases/download/v1.8.7/studioIntegration-ojs-3.5-v1.8.7.tar.gz)**
-- [SHA-256 checksums](https://github.com/open-manuscript-initiative/omi-ojs-plugin/releases/download/v1.8.7/SHA256SUMS.txt)
+- **[Download OJS plugin v1.13.0 — ZIP](https://github.com/open-manuscript-initiative/omi-ojs-plugin/releases/download/v1.13.0/studioIntegration-ojs-3.5-v1.13.0.zip)**
+- **[Download OJS plugin v1.13.0 — TAR.GZ](https://github.com/open-manuscript-initiative/omi-ojs-plugin/releases/download/v1.13.0/studioIntegration-ojs-3.5-v1.13.0.tar.gz)**
+- [SHA-256 checksums](https://github.com/open-manuscript-initiative/omi-ojs-plugin/releases/download/v1.13.0/SHA256SUMS.txt)
 - [Latest GitHub release](https://github.com/open-manuscript-initiative/omi-ojs-plugin/releases/latest)
 
 The release archive contains the plugin under the `studioIntegration/` package root expected by PKP plugin installation workflows.
@@ -133,6 +135,6 @@ Merged source supports manager-scoped complete planned issue import, exact-targe
 
 RC5 is merged, including complete planned OJS issue import, study-specific author editing, multilingual title-matter shortcodes and study-aware running headers. Studio #1090 and #1091, OJS #52 and #53 are merged. OJS main declares 1.9.2.0; an earlier package at the same version may predate #53. Check archive provenance and live editorial acceptance.
 
-Last verified references: web/Android 1.0.0-rc.2, desktop 0.3.0-beta.13, Store 1.0.0.0; historical OJS v1.8.7 and OMP v1.5.1. Not newly verified live versions.
+Last verified references: web/Android 1.0.0-rc.2, desktop 0.3.0-beta.13, Store 1.0.0.0; historical OJS v1.13.0 and OMP v1.5.1. Not newly verified live versions.
 
 [Studio #1091](https://github.com/open-manuscript-initiative/open-manuscript-studio/pull/1091) · [OJS #53](https://github.com/open-manuscript-initiative/omi-ojs-plugin/pull/53) · [RC5 #1089](https://github.com/open-manuscript-initiative/open-manuscript-studio/pull/1089) · [Update](/docs/studio/updates/2026-11-27)

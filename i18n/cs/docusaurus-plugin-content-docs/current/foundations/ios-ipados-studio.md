@@ -45,8 +45,8 @@ Současná veřejná řada verzí ve Studiu je `0.3.0-beta.13`. Metadata balíč
 | Identifikátor balíčku | `org.openmanuscript.studio` |
 | Minimální požadavky na platformu | iOS/iPadOS 14.0 |
 | Zkrácená verze v App Store | `1.0.0` |
-| Číslo sestavení v App Store | `27` |
-| Řada produktů Studio | `1.0.0-rc.2` |
+| Číslo sestavení v App Store | `32` |
+| Řada produktů Studio | `1.0.0-rc.7` |
 
 Zkrácené označení verzí/číslování sestavení společnosti Apple představuje metadata balíčku. Nemění verzi schématu OMI ani nevytváří samostatnou řadu dokumentů o kompatibilitě s iOS.
 

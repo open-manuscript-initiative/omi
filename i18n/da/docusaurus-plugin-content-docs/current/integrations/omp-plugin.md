@@ -6,19 +6,21 @@ slug: /integrations/omp-plugin
 
 # OMI OMP Integrationsplugin
 
+[Current status / Aktuális állapot / Aktueller Stand — 2026-12-07](/status).
+
 **OMIOMP-integrationspluginet** forbinder Open Monograph Press (OMP) 3.5.x med Open Manuscript Studio via OMI-integrationen API. OMP er fortsat den autoritative kilde til forlagets arbejdsgang, indsendelse af monografier, bedømmelsesrunder, tildeling af bedømmere og privat filopbevaring; Studio kommunikerer udelukkende via signerede integrationsendepunkter på applikationsniveau.
 
 ## Aktuel udgave
 
-**Stabil udgave:** `v1.5.1`  
-**Målplatform:** OMP 3.5.x  
+**Udgivet version (Studio: Preview):** `v1.8.0`<br />
+**Målplatform:** OMP 3.5.x
 **Licens:** GNU GPL v3.0
 
 ### Download
 
-- **[Download OMP plugin v1.5.1 — ZIP](https://github.com/open-manuscript-initiative/omi-omp-plugin/releases/download/v1.5.1/studioIntegration-omp-3.5-v1.5.1.zip)**
-- **[Download OMP plugin v1.5.1 — TAR.GZ](https://github.com/open-manuscript-initiative/omi-omp-plugin/releases/download/v1.5.1/studioIntegration-omp-3.5-v1.5.1.tar.gz)**
-- [SHA-256 checksums](https://github.com/open-manuscript-initiative/omi-omp-plugin/releases/download/v1.5.1/SHA256SUMS.txt)
+- **[Download OMP plugin v1.8.0 — ZIP](https://github.com/open-manuscript-initiative/omi-omp-plugin/releases/download/v1.8.0/studioIntegration-omp-3.5-v1.8.0.zip)**
+- **[Download OMP plugin v1.8.0 — TAR.GZ](https://github.com/open-manuscript-initiative/omi-omp-plugin/releases/download/v1.8.0/studioIntegration-omp-3.5-v1.8.0.tar.gz)**
+- [SHA-256 checksums](https://github.com/open-manuscript-initiative/omi-omp-plugin/releases/download/v1.8.0/SHA256SUMS.txt)
 - [Latest GitHub release](https://github.com/open-manuscript-initiative/omi-omp-plugin/releases/latest)
 
 Udgivelsesarkivet bruger `studioIntegration/` som pakkeroot til PKP-kompatibel installation.

@@ -14,5 +14,14 @@
   "item.label.Servers": {
     "message": "Szerverek",
     "description": "Navbar item with label Servers"
+  },
+  "item.label.Current status": {
+    "message": "Aktuális állapot"
+  },
+  "item.label.Archive": {
+    "message": "Archívum"
+  },
+  "item.label.Android Test": {
+    "message": "Android-teszt"
   }
 }

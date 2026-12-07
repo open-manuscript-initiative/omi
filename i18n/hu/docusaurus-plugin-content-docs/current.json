@@ -172,5 +172,17 @@
   },
   "sidebar.tutorialSidebar.doc.Research Modules": {
     "message": "Kutatási modulok"
+  },
+  "sidebar.archiveSidebar.category.Development announcements": {
+    "message": "Fejlesztési bejelentések"
+  },
+  "sidebar.archiveSidebar.category.Earlier release notes": {
+    "message": "Korábbi kiadási jegyzetek"
+  },
+  "sidebar.archiveSidebar.category.Historical status and plans": {
+    "message": "Korábbi állapotképek és tervek"
+  },
+  "sidebar.tutorialSidebar.doc.Current Information and Archive": {
+    "message": "Aktuális információk és archívum"
   }
 }

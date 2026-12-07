@@ -1,6 +1,8 @@
 ---
 title: Studio outbound védelem és elfogadási checkpoint — 2026-11-02
 sidebar_label: Biztonsági elfogadási checkpoint
+archived: true
+archived_date: "2026-11-02"
 ---
 
 # Outbound védelem és elfogadás — 2026-11-02

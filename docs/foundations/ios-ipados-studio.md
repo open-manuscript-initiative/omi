@@ -18,7 +18,7 @@ keywords:
 
 # Open Manuscript Studio on iOS and iPadOS
 
-**20 November 2026 — Web and Android RC2 available.** Web Studio and the direct-install Android APK use `1.0.0-rc.2`. [Open Web Studio](https://studio.openmanuscript.org) or [download the Android RC package](https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/44704656922/artifacts/14615141484). Desktop downloads remain `0.3.0-beta.13`; Linux native and macOS are Preview, iOS/iPadOS Experimental. See [RC2 availability and changes](/docs/studio/releases/1.0.0-rc.2).
+[Current versions and availability](/status).
 
 Open Manuscript Studio uses the same React/TypeScript application core, OMI manuscript model and Tauri 2 native shell architecture on iPhone and iPad as on the other supported platforms. The iOS/iPadOS target is therefore not a separate product fork and does not introduce an Apple-specific manuscript format.
 
@@ -45,8 +45,8 @@ The current public Studio release line is `0.3.0-beta.13`. The iOS App Store bun
 | Bundle identifier | `org.openmanuscript.studio` |
 | Minimum platform | iOS/iPadOS 14.0 |
 | App Store short version | `1.0.0` |
-| App Store build number | `27` |
-| Studio development line | `1.0.0-rc.2` |
+| App Store build number | `32` |
+| Studio development line | `1.0.0-rc.7` |
 
 The Apple short version/build numbering is packaging metadata. It does not change the OMI schema version or create a separate iOS document compatibility line.
 

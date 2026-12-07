@@ -1,0 +1,42 @@
+{
+  "checkedAt": "2026-12-07",
+  "source": {
+    "version": "1.0.0-rc.7",
+    "sha": "b5121042",
+    "url": "https://github.com/open-manuscript-initiative/open-manuscript-studio/tree/b5121042"
+  },
+  "web": {
+    "version": "1.0.0-rc.7",
+    "sha": "b512104",
+    "build": "4817",
+    "builtAt": "2026-12-07T05:02:00Z",
+    "url": "https://studio.openmanuscript.org"
+  },
+  "android": {
+    "version": "1.0.0-rc.7",
+    "builtAt": "2026-12-06",
+    "buildUrl": "https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/47691432144",
+    "artifactUrl": "https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/47691432144/artifacts/16005694776",
+    "expiresAt": "2027-01-05",
+    "sha": "c4f088e85fb8af8be6e03fdce265e697d28cd4d4"
+  },
+  "desktop": {
+    "version": "0.3.0-beta.13",
+    "releaseUrl": "https://github.com/open-manuscript-initiative/open-manuscript-studio/releases/tag/v0.3.0-beta.13"
+  },
+  "windowsStore": {
+    "url": "https://apps.microsoft.com/search?query=Open%20Manuscript%20Studio",
+    "lastConfirmedVersion": "1.0.0.0",
+    "lastConfirmedAt": "2026-11-10"
+  },
+  "plugins": {
+    "ojs": {
+      "version": "1.13.0",
+      "url": "https://github.com/open-manuscript-initiative/omi-ojs-plugin/releases/tag/v1.13.0"
+    },
+    "omp": {
+      "version": "1.8.0",
+      "url": "https://github.com/open-manuscript-initiative/omi-omp-plugin/releases/tag/v1.8.0"
+    }
+  }
+}

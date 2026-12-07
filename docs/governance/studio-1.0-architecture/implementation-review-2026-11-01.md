@@ -2,6 +2,8 @@
 title: Studio 1.0 implementation review — 1 November 2026
 sidebar_label: Implementation review (Nov 2026)
 description: Evidence-bounded gap audit of the Studio 1.0 PR plan, the separate OMI standard roadmap, and executable work versus host/external approval.
+archived: true
+archived_date: "2026-11-01"
 ---
 
 # Open Manuscript Studio 1.0 — implementation plan review
