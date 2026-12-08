@@ -22,3 +22,17 @@ Az ellenőrző nem renderel PDF-et, nem végzi el a tördelést vagy színkonver
 A referenciaellenőrző a nyomdai profil és a kész PDF alapján minden oldalon megméri a vágott szélességet és magasságot, a négyoldali kifutót és a kifutón túli helyet. Figyelembe veszi az oldal elforgatását és a PDF koordinátaegységét. Az eltérést az oldalszámmal, az elvárt és a mért értékkel adja meg. A tűrés méretenként 0,05 mm.
 
 A [kétoldalas A5-ös próbanyomat](https://openmanuscript.org/examples/omi-spec-240/page-box-review/a5-proof.pdf) a [hozzá tartozó profillal](https://openmanuscript.org/examples/omi-spec-240/page-box-review/a5-profile.json) ellenőrizhető. Mindkét oldal vágott mérete 148 × 210 mm, minden élen 3 mm a kifutó és további 5 mm a papír széléig mért távolság. A jelentés mindkét fájl SHA-256-ellenőrzőösszegét tartalmazza. Hiányzó oldalhatárnál az eredmény bizonytalan. A nyomtatott jelek, a szövegtükör és a PDF/X-megfelelőség külön vizsgálatot igényelnek.
+
+## Látható vágójelek a próbanyomaton
+
+A vágójel-ellenőrző minden saroknál két vonalat keres. Ellenőrzi, hogy a vágott él folytatásában állnak-e, a kifutón kívül kezdődnek-e, és a beállított hosszon láthatók-e. A jelentés oldalszám, sarok és irány szerint megnevezi a hibás vonalat. Ha egy sötét folt eltakarja a jelet, a mérés eredménye bizonytalan.
+
+A [kétoldalas A5-ös mintát](https://openmanuscript.org/examples/omi-spec-240/crop-mark-review/a5-crop-proof.pdf) a Stúdió RC8 nyomdai előkészítője állította elő. A 3 mm-es kifutótól 1,1 mm távolságra kezdődnek a 4,2 mm hosszú vágójelek. A [mérési profil](https://openmanuscript.org/examples/omi-spec-240/crop-mark-review/a5-crop-profile.json) és a PDF együtt ellenőrizhető. A parancs utolsó két argumentuma a hézag és a vonalhossz mikrométerben.
+
+```sh
+node scripts/review-pdf-crop-marks.mjs \
+  static/examples/omi-spec-240/crop-mark-review/a5-crop-profile.json \
+  static/examples/omi-spec-240/crop-mark-review/a5-crop-proof.pdf 1100 4200
+```
+
+A méréshez a Poppler `pdftoppm` programja szükséges. A jelentés mindkét bemenet ellenőrzőösszegét és a raszterizáló verzióját is rögzíti. A mintán mind a 16 vonal egyezett. A színkivonatok, az illesztőjelek és a PDF/X-megfelelőség vizsgálata külön feladat.

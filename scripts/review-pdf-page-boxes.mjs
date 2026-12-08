@@ -10,8 +10,8 @@ import { parseUniqueJson } from './parse-unique-json.mjs';
 const schema = JSON.parse(readFileSync(new URL('../static/schemas/omi-rendering-profile-0.1.schema.json', import.meta.url)));
 const validate = new Ajv2020({ strict: true }).compile(schema);
 const parser = fileURLToPath(new URL('./read-pdf-page-boxes.mjs', import.meta.url));
-const profileLimit = 2 * 1024 * 1024;
-const pdfLimit = 32 * 1024 * 1024;
+export const profileLimit = 2 * 1024 * 1024;
+export const pdfLimit = 32 * 1024 * 1024;
 const toleranceUm = 50;
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
 
@@ -91,7 +91,7 @@ export function reviewPdfPageBoxes(profileBytes, pdfBytes) {
   return { ...binding, outcome, pages };
 }
 
-async function limitedFile(path, limit) {
+export async function limitedFile(path, limit) {
   const chunks = [];
   let size = 0;
   for await (const chunk of createReadStream(path)) {

@@ -1040,6 +1040,24 @@ Matched measurements return `matched` (exit 0). An observed difference returns `
 
 The sample was generated with ReportLab. It has 148 × 210 mm trim, 3 mm bleed on every side and a further 5 mm to the media edge. The reference parses page dictionaries in a separate process with a 10-second timeout and a 128 MiB JavaScript heap setting. Input limits are 2 MiB for the profile, 32 MiB for the PDF and 512 pages. These observations describe the supplied artifact only.
 
+## 21.4 Visible crop marks on a print proof (informative)
+
+The `urn:omi:profile:pdf-crop-mark-review:0.1.0` reference procedure exercises REQ-RPP-241 and REQ-RPP-248–250. Use it for a uniform print proof with eight straight, dark crop-mark strokes per page. Each corner has a horizontal and a vertical stroke aligned with the trim edge and extending outward from the bleed. Supply the intended gap from the bleed and the stroke length in micrometres. These two measurements come from the production settings. The existing `marksExtentUm` gives the available extent and cannot supply either measurement by itself.
+
+Install the repository dependencies and Poppler's `pdftoppm` executable. From the repository root, run:
+
+```sh
+node scripts/review-pdf-crop-marks.mjs \
+  static/examples/omi-spec-240/crop-mark-review/a5-crop-profile.json \
+  static/examples/omi-spec-240/crop-mark-review/a5-crop-proof.pdf 1100 4200
+```
+
+The [A5 proof](https://openmanuscript.org/examples/omi-spec-240/crop-mark-review/a5-crop-proof.pdf) was produced by the [Studio RC8 preparation worker](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/fce4885d861db1473b76d5cbc065e9949ad3842c/server/src/services/pressPdfPython.ts) from the two-page proof in §21.3. It uses 3 mm bleed, a 1.1 mm gap, 4.2 mm strokes and a 0.25 pt line width. Its [example profile](https://openmanuscript.org/examples/omi-spec-240/crop-mark-review/a5-crop-profile.json) declares the intended press condition. The example captures the preparation stage before final press conversion.
+
+After the page-box comparison succeeds, the reviewer rasterizes each media page in grayscale at nominal 360 dpi with annotations hidden. The report binds the exact input bytes, gap, length and rasterizer version. For each of the eight expected strokes it inspects the interior and a short clear interval beyond both ends. The narrow dark run must stay centred within 1.5 pixels of the trim line. Antialiasing and raster resolution limit the measurement. The test observes printed appearance and cannot identify the operator or colour separation that produced a line.
+
+A missing, displaced or shortened stroke yields `mismatched` with its page, corner and direction. A solid dark patch or overlapping artwork that obscures a measurement yields `indeterminate`. Known mismatches take precedence over inconclusive strokes. CLI exit codes are 0, 1 and 2, respectively for `matched`, `mismatched` and `indeterminate`. The reference accepts gaps of at least 0.4 mm and lengths of at least 1 mm. The sum must fit the declared extent. Raster budgets are 24 megapixels per page, 160 megapixels per review, 6,000 pixels on the longest edge, 5 seconds per page and 30 seconds for the raster stage. An exhausted budget leaves affected pages indeterminate. Registration targets, colour bars, artwork margins and independent PDF/X verification remain separate observations.
+
 ## 22. Change history
 
 - **0.3.0 — 2026-12-08:** Added three requirements and a reference review of the final PDF's physical page boxes. The configuration profile remains at 0.1.0.
