@@ -8,6 +8,10 @@ description: Executive summary of the Open Manuscript Studio 1.0 target architec
 
 The [current 1.0 roadmap](../../roadmap-to-omi-1.0/) lists the evidence for the current candidate and the remaining acceptance work. The dated checkpoints below record the findings at the time of each review.
 
+## RC8 architecture checkpoint — 2026-12-08
+
+RC8 adds shared layout export tied to an explicit source revision and OJS article EPUB transfer in Preview. Editable research figures are a distinct sharing choice from SVG snapshots because they can contain notes and raw sources. The new specification drafts expand the evidence to collect; they do not upgrade either feature to Stable or change the OMI-SPEC-320 container baseline.
+
 ## RC7 architecture checkpoint — 2026-12-02
 
 RC7 strengthens native save and Office recovery without changing the manuscript format. Desktop safe-copy guarantees are filesystem-specific. Physical-provider acceptance and exact-candidate evidence remain separate from repository tests.

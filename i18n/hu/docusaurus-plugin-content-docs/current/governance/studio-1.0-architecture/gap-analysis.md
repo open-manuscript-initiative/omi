@@ -8,6 +8,10 @@ description: A jelenlegi Open Manuscript Studio implementáció és az 1.0 céla
 
 A jelenlegi kiadásjelöltben igazolt fejlesztéseket és a még szükséges átvételt az [aktuális 1.0-s ütemterv](../../roadmap-to-omi-1.0/) ismerteti. Az alábbi dátumozott szakaszok az adott felülvizsgálat eredményeit rögzítik.
 
+## RC8 architekturális állapot — 2026. december 8.
+
+Az RC8-ban a közös tördelés menthető, és a forráscsomag exportálható. A verziózott útvonal egyezése, az export közbeni visszavonás és az alaprevízió-váltás utáni helyreállítás külön elfogadási eset. A szerkeszthető ábra választható Studio-mezőben hordozhatja a teljes gráfot, jegyzeteket és eredeti importfájlokat; az alapértelmezett SVG ezeket a munkatérben hagyja. A megosztás hatókörét külön jóvá kell hagyni, a más olvasók általi megőrzést pedig vizsgálni kell. A SPEC-360 0.2.0 és a SPEC-240 0.3.0 tervezetekhez profilonkénti bizonyíték szükséges.
+
 ## RC7 architektúra-állapot — 2026-12-02
 
 Nyitott hiányok: meglévő fájl atomi cseréje, teljes ACL-megőrzés, fizikai eszközök és fájlszolgáltatók viselkedése, valamint reprezentatív kéziratok csúcsmemóriája. A több munkamenetes Office-helyreállítást és a sérült adatok elvetését forrástesztek fedik; a böngészőfolyamat leállítása nem igazol natív vagy áramkimaradás utáni tartósságot.

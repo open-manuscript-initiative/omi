@@ -8,6 +8,10 @@ description: A Studio 1.0 architektúra döntési nyilvántartása és a Phase A
 
 A jelenlegi kiadásjelöltben igazolt fejlesztéseket és a még szükséges átvételt az [aktuális 1.0-s ütemterv](../../roadmap-to-omi-1.0/) ismerteti. Az alábbi dátumozott szakaszok az adott felülvizsgálat eredményeit rögzítik.
 
+## RC8 architekturális állapot — 2026. december 8.
+
+ADR-005/006/007/015/017: a revízióhoz kötött tördelési állapot különül el a szerzői állapottól; a kiadványvégpontokra a meglévő additív API-döntés vonatkozik. ADR-008/023/035: a látható SVG és a szerkeszthető kutatási adatok tudatos beágyazása külön mód; a Studio-mező nem normatív OMI-szerződés. ADR-009/010/014/019/038: az EPUB képességvizsgálathoz, natív engedélyhez és pontos fájlellenőrzéshez kötött Preview kimenet, automatikus publikálás nélkül. A 360 és a 240 tervezetek támogatását profilonként kell felülvizsgálni.
+
 ## RC7 architektúra-állapot — 2026-12-02
 
 Az ADR-006/013 elkülöníti a visszaigazolt helyreállítási mentést, az ellenőrzött felülírást és az atomi új példányt. A megszakadt mentés köztes példánya csak kifejezett választással és validálás után nyitható meg, és nem válik felülírási céllá. Az ADR-008/019 külön kezeli a böngészős, natív és kiadási bizonyítékokat; az ADR-001/004 séma- és codec-határa megmarad.

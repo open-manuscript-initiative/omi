@@ -8,6 +8,12 @@ description: Az Open Manuscript Studio 1.0 javasolt célarchitektúrája a műk�
 
 A jelenlegi kiadásjelöltben igazolt fejlesztéseket és a még szükséges átvételt az [aktuális 1.0-s ütemterv](../../roadmap-to-omi-1.0/) ismerteti. Az alábbi dátumozott szakaszok az adott felülvizsgálat eredményeit rögzítik.
 
+## RC8 architekturális állapot — 2026. december 8.
+
+A közös tördelés külön, verziózott állapotként kapcsolódik egy rögzített kéziratrevízióhoz. Az export ehhez a forráscsomaghoz, előzményekhez és eszközökhöz kötődik; a későbbi szövegeditek nem kerülnek bele automatikusan. A hozzáférést az aktuális kollaborációs tagság szabályozza; a tördelési jogosultság nem ad publikálási vagy lektorálási jogot. A kiadványvégpontok tervezett kanonikus útvonala a `/api/v1/collaboration`; az RC8 útvonalai kompatibilitási címek maradnak. Az OJS cikkenkénti EPUB 3 átadása Preview, a teljes lapszám letöltése külön művelet.
+
+[Studio #1362](https://github.com/open-manuscript-initiative/open-manuscript-studio/pull/1362), [Studio #1363](https://github.com/open-manuscript-initiative/open-manuscript-studio/pull/1363), [Studio #1365](https://github.com/open-manuscript-initiative/open-manuscript-studio/pull/1365), [OJS #62](https://github.com/open-manuscript-initiative/omi-ojs-plugin/pull/62).
+
 ## RC7 architektúra-állapot — 2026-12-02
 
 A natív JSON-mentés sorosítja az azonos útvonalra írást, SHA-256 alapján ellenőrzi a külső változást, és visszaolvassa az írt UTF-8 bájtokat. Saját eszközön a felülíráshoz visszaigazolt IndexedDB-helyreállítási pont kell. A külön új példány támogatott asztali fájlrendszereken atomi; a felülírásra és a mobilos szolgáltatói írásra ez a garancia nem vonatkozik.

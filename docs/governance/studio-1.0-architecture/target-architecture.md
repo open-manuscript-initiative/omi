@@ -8,6 +8,12 @@ description: Proposed target architecture for stabilizing the working Open Manus
 
 The [current 1.0 roadmap](../../roadmap-to-omi-1.0/) lists the evidence for the current candidate and the remaining acceptance work. The dated checkpoints below record the findings at the time of each review.
 
+## RC8 architecture checkpoint — 2026-12-08
+
+Shared publication layout persists a versioned projection against one committed manuscript revision. The source OMI package, history and assets are retained for export. Later manuscript edits are not silently included. Current active collaboration membership governs access; owner provisioning and owner/editor layout changes do not authorize delivery or peer review. The canonical publication-only surface is planned under `/api/v1/collaboration`, with RC8 paths retained as compatibility facades. OJS keeps control of native publication. Article EPUB 3 transfer is Preview and separate from whole-issue EPUB download.
+
+[Studio #1362](https://github.com/open-manuscript-initiative/open-manuscript-studio/pull/1362), [Studio #1363](https://github.com/open-manuscript-initiative/open-manuscript-studio/pull/1363), [Studio #1365](https://github.com/open-manuscript-initiative/open-manuscript-studio/pull/1365), [OJS #62](https://github.com/open-manuscript-initiative/omi-ojs-plugin/pull/62).
+
 ## RC7 architecture checkpoint — 2026-12-02
 
 Native JSON saves serialize writes to the same path, check for external edits by SHA-256 and verify written UTF-8 bytes. Own-device overwrite requires an acknowledged IndexedDB recovery checkpoint. A separate new copy is atomic on supported desktop filesystems; existing-file replacement and mobile provider writes do not carry that guarantee.

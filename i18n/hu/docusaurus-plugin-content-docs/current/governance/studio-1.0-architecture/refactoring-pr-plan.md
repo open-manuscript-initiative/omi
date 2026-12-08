@@ -8,6 +8,10 @@ description: Függőségtudatos, kis és visszagörgethető pull requestekre bon
 
 A jelenlegi kiadásjelöltben igazolt fejlesztéseket és a még szükséges átvételt az [aktuális 1.0-s ütemterv](../../roadmap-to-omi-1.0/) ismerteti. Az alábbi dátumozott szakaszok az adott felülvizsgálat eredményeit rögzítik.
 
+## RC8 architekturális állapot — 2026. december 8.
+
+A kollaboráció elfogadásánál vizsgálandó mindkét útvonal, az aktuális szerep, az elavult módosítás és a pontos forrásrevízió exportja a mentett tördeléssel. A kutatási csomag tesztje fedje le az SVG-be nem kerülő adatokat, a kifejezett beágyazást és a más olvasókkal való megnyitást. Az OJS EPUB bizonyítékot pontos Studio-, plugin- és PKP-verzióhoz kell kötni. A SPEC-360 0.2.0 és a SPEC-240 0.3.0 tervezetek ellenőrzése külön követendő; nem új E02-kapu.
+
 ## RC7 architektúra-állapot — 2026-12-02
 
 Maradjon az újrapróbálkozás nélküli Office-helyreállítási CI-teszt. A natív támogatás előléptetése előtt ellenőrizd a mentést, ütközést, külső módosítást, megszakítást és újraindítást a támogatott asztali fájlrendszereken és mobilos szolgáltatóknál. Mérd a memóriahasználatot reprezentatív kéziratokkal, és a bizonyítékot a pontos kiadási SHA-hoz rögzítsd a meglévő kapuk megtartásával.
