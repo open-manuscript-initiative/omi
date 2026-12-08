@@ -33,6 +33,13 @@ on:
       - 'scripts/read-pdf-page-boxes.mjs'
       - 'scripts/review-pdf-page-boxes.mjs'
       - 'tests/pdf-page-box-review.test.mjs'
+      - 'scripts/review-pdf-mark-pages.mjs'
+      - 'scripts/review-pdf-facing-margins.mjs'
+      - 'tests/pdf-facing-margin-review.test.mjs'
+      - 'scripts/review-pdf-registration-marks.mjs'
+      - 'tests/pdf-registration-mark-review.test.mjs'
+      - 'scripts/review-pdf-crop-marks.mjs'
+      - 'tests/pdf-crop-mark-review.test.mjs'
       - 'package-lock.json'
       - 'package.json'
       - '.github/workflows/core-model-review.yml'
@@ -51,8 +58,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - name: Install external XML validator
-        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libxml2-utils
+      - name: Install XML validator and PDF rasterizer
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libxml2-utils poppler-utils
       - run: npm run test:core-models
         env:
           OMI_REQUIRE_XMLLINT: '1'
@@ -66,6 +73,26 @@ jobs:
           static/examples/omi-spec-240/page-box-review/a5-profile.json
           static/examples/omi-spec-240/page-box-review/a5-proof.pdf
           > test-results/core-print-page-boxes.json
+      - run: node --test tests/pdf-crop-mark-review.test.mjs tests/pdf-registration-mark-review.test.mjs
+      - name: Record visible crop marks on the two-page Studio preparation proof
+        run: >
+          node scripts/review-pdf-crop-marks.mjs
+          static/examples/omi-spec-240/crop-mark-review/a5-crop-profile.json
+          static/examples/omi-spec-240/crop-mark-review/a5-crop-proof.pdf 1100 4200
+          > test-results/core-print-crop-marks.json
+      - name: Record visible registration targets on the two-page Studio preparation proof
+        run: >
+          node scripts/review-pdf-registration-marks.mjs
+          static/examples/omi-spec-240/registration-mark-review/a5-registration-profile.json
+          static/examples/omi-spec-240/registration-mark-review/a5-registration-proof.pdf 1100
+          > test-results/core-print-registration-marks.json
+      - run: node --test tests/pdf-facing-margin-review.test.mjs
+      - name: Record the physical margins of the three-page facing proof
+        run: >
+          node scripts/review-pdf-facing-margins.mjs
+          static/examples/omi-spec-240/facing-margin-review/a5-facing-profile.json
+          static/examples/omi-spec-240/facing-margin-review/a5-facing-proof.pdf
+          > test-results/core-print-facing-margins.json
       - uses: actions/upload-artifact@v4
         with:
           name: core-review-evidence
