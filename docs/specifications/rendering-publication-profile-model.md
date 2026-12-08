@@ -24,13 +24,13 @@ keywords:
 |---|---|
 | Identifier | `OMI-SPEC-240` |
 | Title | Rendering and Publication Profile Model |
-| Version | `0.2.0` |
+| Version | `0.3.0` |
 | Status | Draft |
 | Document type | Normative with informative examples |
 | Normative language | English |
 | Editors | Open Manuscript Initiative maintainers |
-| Last updated | 2026-11-29 |
-| Replaces | 0.1.0 Draft |
+| Last updated | 2026-12-08 |
+| Replaces | 0.2.0 Draft |
 | Replaced by | None |
 | Depends on | `OMI-SPEC-100`, `OMI-SPEC-140`, `OMI-SPEC-210` |
 | Used by | `OMI-SPEC-230` |
@@ -1016,7 +1016,33 @@ The print PDF target may declare a press configuration. It distinguishes process
 
 Bounds: 64 styles, 64 available style references, 256 resources, 256 rules per layer, 16 variants per style and 256 UTF-16 units per string. Diagnostics contain codes and structural paths only. The result distinguishes graph validity from configuration readiness; resolved rules contain only the supplied bounded values. This is not a publication approval, proof of rendering success, actual PDF compliance, or byte-identical reproducibility. The existing Studio rendering implementation and OMI-SPEC-230 release profile are unchanged. The unresolved issues above remain open for the full model.
 
+## 21.3 Review of the produced PDF page boxes
+
+**REQ-RPP-248:** An artifact geometry report MUST bind its observations to the exact PDF and print configuration bytes, identify the inspected pages, physical units and comparison tolerance, and distinguish observed geometry from configured values.
+
+**REQ-RPP-249:** A reviewer claiming agreement for a complete document MUST compare each inspected page with the applicable page settings, accounting for page rotation, user units and each physical edge separately. A measured disagreement MUST remain visible when other measurements are unavailable.
+
+**REQ-RPP-250:** A geometry reviewer MUST expose missing evidence, unsupported coordinates and inspection limits. A page-box match alone MUST NOT be presented as evidence of actual ink, mark placement, facing margins, rendering fidelity or PDF/X conformance.
+
+### Reference procedure
+
+The reference accepts the existing rendering-review JSON with target `pdf-print` and one page configuration for the whole document. Run it on the configuration and the final PDF. From the repository root, the following command checks the [sample profile](https://openmanuscript.org/examples/omi-spec-240/page-box-review/a5-profile.json) and a [two-page A5 proof](https://openmanuscript.org/examples/omi-spec-240/page-box-review/a5-proof.pdf).
+
+```sh
+node scripts/review-pdf-page-boxes.mjs \
+  static/examples/omi-spec-240/page-box-review/a5-profile.json \
+  static/examples/omi-spec-240/page-box-review/a5-proof.pdf
+```
+
+The report includes raw SHA-256 digests and one-based page numbers. The trim width and height come from the explicit TrimBox. The four trim-to-bleed distances come from the explicit BleedBox. The four bleed-to-media distances use the MediaBox, including one inherited from the page tree. Coordinates are transformed for clockwise quarter-turn rotation and positive PDF UserUnit before comparison. Page origins may be nonzero. The profile uses ordered box coordinates. Measurements are reported in integer micrometres. Comparisons use unrounded distances and a 50 µm tolerance per measurement. A negative edge distance identifies incorrect nesting even within that tolerance.
+
+Matched measurements return `matched` (exit 0). An observed difference returns `mismatched` (exit 1). Missing explicit boxes, unreadable or encrypted PDFs, profile errors and inspection limits return `indeterminate` (exit 2) unless another measurement establishes a mismatch. A document requiring distinct settings on individual pages is outside this uniform-page procedure. Cropping for display, artwork and printer marks require separate inspection.
+
+The sample was generated with ReportLab. It has 148 × 210 mm trim, 3 mm bleed on every side and a further 5 mm to the media edge. The reference parses page dictionaries in a separate process with a 10-second timeout and a 128 MiB JavaScript heap setting. Input limits are 2 MiB for the profile, 32 MiB for the PDF and 512 pages. These observations describe the supplied artifact only.
+
 ## 22. Change history
+
+- **0.3.0 — 2026-12-08:** Added three requirements and a reference review of the final PDF's physical page boxes. The configuration profile remains at 0.1.0.
 
 - **0.2.0 — 2026-11-29:** Added 16 permanent requirements and bounded cascade, geometry, press and capability review profile; Draft retained.
 - **0.1.0 — 2026-09-09:** Initial Draft created from reserved `OMI-SPEC-240`; defines publication profiles, reusable publication styles, output targets, deterministic cascade, rendering provenance, validation, interoperability, security, accessibility and internationalisation requirements.

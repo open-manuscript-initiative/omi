@@ -151,7 +151,7 @@ Aktuální údaje z kanonického registru k 1. 12. 2026 (0.10.0). Zbytek překla
 | `OMI-SPEC-221` | Architektura referenční knihovny a registru | Aktivní | Návrh | 0.2.0 | `docs/specifications/reference-library-registry.md` |
 | `OMI-SPEC-225` | Model zdrojů a odvození | Aktivní | Návrh | 0.3.0 | `docs/specifications/source-attribution-model.md` |
 | `OMI-SPEC-230` | Model publikování | Aktivní | Návrh | 0.2.0 | `docs/specifications/publishing-model.md` |
-| `OMI-SPEC-240` | Model profilu vykreslování a publikace | Aktivní | Návrh | 0.2.0 | `docs/specifications/rendering-publication-profile-model.md` |
+| `OMI-SPEC-240` | Model profilu vykreslování a publikace | Aktivní | Návrh | 0.3.0 | `docs/specifications/rendering-publication-profile-model.md` |
 
 ### 6.3 Platforma, výměna a shoda
 

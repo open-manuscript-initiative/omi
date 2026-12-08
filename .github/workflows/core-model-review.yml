@@ -27,6 +27,13 @@ on:
       - 'scripts/review-application-observation.mjs'
       - 'static/schemas/omi-application-observation-*.schema.json'
       - 'tests/core-implementation-evidence.test.mjs'
+      - 'static/examples/omi-spec-240/**'
+      - 'static/tools/rendering-profile-review-0.1.mjs'
+      - 'static/schemas/omi-rendering-profile-0.1.schema.json'
+      - 'scripts/read-pdf-page-boxes.mjs'
+      - 'scripts/review-pdf-page-boxes.mjs'
+      - 'tests/pdf-page-box-review.test.mjs'
+      - 'package-lock.json'
       - 'package.json'
       - '.github/workflows/core-model-review.yml'
   push:
@@ -53,6 +60,12 @@ jobs:
       - run: node scripts/validate-core-implementation-evidence.mjs --report test-results/core-implementation-evidence.json
       - run: node scripts/spec-requirement-inventory.mjs > test-results/core-requirement-inventory.json
       - run: node scripts/run-research-project-coverage.mjs "$GITHUB_SHA" > test-results/core-research-project-coverage.json
+      - name: Record PDF geometry of the two-page reference proof
+        run: >
+          node scripts/review-pdf-page-boxes.mjs
+          static/examples/omi-spec-240/page-box-review/a5-profile.json
+          static/examples/omi-spec-240/page-box-review/a5-proof.pdf
+          > test-results/core-print-page-boxes.json
       - uses: actions/upload-artifact@v4
         with:
           name: core-review-evidence
