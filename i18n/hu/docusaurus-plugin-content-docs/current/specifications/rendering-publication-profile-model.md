@@ -35,4 +35,16 @@ node scripts/review-pdf-crop-marks.mjs \
   static/examples/omi-spec-240/crop-mark-review/a5-crop-proof.pdf 1100 4200
 ```
 
-A méréshez a Poppler `pdftoppm` programja szükséges. A jelentés mindkét bemenet ellenőrzőösszegét és a raszterizáló verzióját is rögzíti. A mintán mind a 16 vonal egyezett. A színkivonatok, az illesztőjelek és a PDF/X-megfelelőség vizsgálata külön feladat.
+A méréshez a Poppler `pdftoppm` programja szükséges. A jelentés mindkét bemenet ellenőrzőösszegét és a raszterizáló verzióját is rögzíti. A mintán mind a 16 vonal egyezett. A színkivonatok és a PDF/X-megfelelőség vizsgálata külön feladat.
+
+## Illesztőjelek a próbanyomat négy oldalélén
+
+Az ellenőrző oldalanként négy illesztőjelet keres, a vágott élek felezővonalában, a kifutón kívül. Minden jelnél megvizsgálja a 6 mm átmérőjű kört és a két egymásra merőleges átmérőt. A jelentés oldalszám és él szerint azonosítja az eltérést. Ha tömör festékfolt takarja a vizsgált területet, az eredmény bizonytalan. A mérés az összetett nyomatképre vonatkozik. Az egyes színkivonatok festékfedettsége külön vizsgálatot igényel.
+
+A Stúdió RC8-cal készült [kétoldalas A5-ös mintán](https://openmanuscript.org/examples/omi-spec-240/registration-mark-review/a5-registration-proof.pdf) a kör széle 1,1 mm-re van a kifutótól. A [mérési profil](https://openmanuscript.org/examples/omi-spec-240/registration-mark-review/a5-registration-profile.json) mindkét oldalra illesztőjeleket ír elő. Az utolsó argumentum a hézag mikrométerben.
+
+```sh
+node scripts/review-pdf-registration-marks.mjs \
+  static/examples/omi-spec-240/registration-mark-review/a5-registration-profile.json \
+  static/examples/omi-spec-240/registration-mark-review/a5-registration-proof.pdf 1100
+```

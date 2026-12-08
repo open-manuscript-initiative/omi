@@ -1,0 +1,76 @@
+{
+  "profile": "urn:omi:profile:rendering-profile-review:0.1.0",
+  "publicationProfile": {
+    "id": "A5-registration-proof",
+    "version": "1",
+    "styles": [
+      {
+        "id": "body",
+        "version": "1"
+      }
+    ],
+    "defaultStyle": {
+      "id": "body",
+      "version": "1"
+    },
+    "baselineRules": []
+  },
+  "styles": [
+    {
+      "id": "body",
+      "version": "1",
+      "rules": [],
+      "variants": []
+    }
+  ],
+  "target": "pdf-print",
+  "renderer": {
+    "id": "reference",
+    "version": "1"
+  },
+  "resources": [
+    {
+      "id": "FOGRA51",
+      "kind": "icc",
+      "sha256": "c30ad2c01e8f93135ec7682c535e0a81bc2d177c301e196376c5f5838b5c8e86"
+    }
+  ],
+  "rendererBaseline": [],
+  "overrides": [],
+  "page": {
+    "trimWidthUm": 148000,
+    "trimHeightUm": 210000,
+    "margins": {
+      "mode": "single",
+      "top": 20000,
+      "bottom": 20000,
+      "left": 20000,
+      "right": 20000
+    },
+    "bleedUm": {
+      "top": 3000,
+      "bottom": 3000,
+      "left": 3000,
+      "right": 3000
+    },
+    "mediaAllowanceUm": {
+      "left": 8144,
+      "bottom": 8144,
+      "right": 8144,
+      "top": 8144
+    },
+    "noteOverflow": "continue",
+    "runningHeads": false,
+    "pageNumbers": false
+  },
+  "press": {
+    "outputIntentResourceId": "FOGRA51",
+    "process": "cmyk",
+    "spotInks": [],
+    "spotPolicy": "preserve",
+    "marks": [
+      "registration"
+    ],
+    "marksExtentUm": 7200
+  }
+}
