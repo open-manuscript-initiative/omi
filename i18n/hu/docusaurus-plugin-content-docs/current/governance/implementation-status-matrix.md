@@ -64,7 +64,7 @@ A 25 aktív tervezetben 740 követelményazonosító szerepel. A táblázat mode
 | 221 | 20 | Offline kiválasztás és frissítési javaslatok | Megszakított frissítés újrapróbálásakor ellenőrizni a jóváhagyott helyi válogatást. |
 | 225 | 18 | Forrásjóváhagyás a helyi tartalomhoz kötve | Szövegrész szerkesztése és visszaimportálása után összevetni az eredetre és jogokra vonatkozó állításokat. |
 | 230 | 22 | Tervezett lapszám, jóváhagyás és kimeneti fájlok | Ismételt átadáskor összevetni a kiadványt az OJS vagy az OMP átvételi igazolásával. |
-| 240 | 56 | Nyomdai profil, PDF-oldalhatárok és oldalanként nyolc látható vágójelvonal | Az oldalpárok szövegtükrét és az illesztőjelek helyét összevetni a beállításokkal. |
+| 240 | 56 | Nyomdai profil, PDF-oldalhatárok és nyomdai jelek, valamint tükrözött margók mérése keretezett próbanyomaton | Az illesztőjelek vizsgálata az egyes színkivonatokon. |
 | 300 | 22 | Bővítmények előfeltételei és függőségi sorrendje | Megszakított aktiválás után újraindítani a rendszert és ellenőrizni a függőségek állapotát. |
 | 310 | 23 | Revíziós előfeltételek és műveleti ellenőrzés | Két klienssel megismételni egy írást, és ellenőrizni, hogy csak egyszer módosult az adat. |
 | 320 | 72 | Verziózott sémák, érvényes és hibás fájlok, migráció | Két olvasóval ellenőrizni az előzmények és az ismeretlen bővítmények megőrzését migrációkor. |

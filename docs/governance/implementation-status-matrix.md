@@ -68,7 +68,7 @@ The canonical sources define 740 requirement IDs across 25 active Drafts. The ta
 | 221 | 20 | Offline selection and refresh proposals | Interrupt a library refresh and verify that the accepted local selection survives a retry. |
 | 225 | 18 | Source confirmation bound to local content | Compare derivation and rights assertions after passage-level edits and reimport. |
 | 230 | 22 | Planned issues, approvals and artifact bindings | Reconcile a repeated delivery with an actual OJS or OMP publication receipt. |
-| 240 | 56 | Style cascade, PDF page boxes and eight visible crop-mark strokes per page | Compare facing-page artwork margins and registration targets with the configured layout. |
+| 240 | 56 | Style cascade, PDF page boxes, crop strokes, registration targets and mirrored margins on a framed proof | Verify registration ink on individual separations. |
 | 300 | 22 | Plugin activation prerequisites and dependency order | Simulate an interrupted activation and inspect persisted dependency state after restart. |
 | 310 | 23 | Revision preconditions and operation preflight | Send a retried write through two clients and verify that it has one durable effect. |
 | 320 | 72 | Versioned schemas, valid/invalid files and migration review | Compare two readers on retained history and unknown extensions during migration. |

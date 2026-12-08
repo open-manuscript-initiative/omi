@@ -35,4 +35,30 @@ node scripts/review-pdf-crop-marks.mjs \
   static/examples/omi-spec-240/crop-mark-review/a5-crop-proof.pdf 1100 4200
 ```
 
-A méréshez a Poppler `pdftoppm` programja szükséges. A jelentés mindkét bemenet ellenőrzőösszegét és a raszterizáló verzióját is rögzíti. A mintán mind a 16 vonal egyezett. A színkivonatok, az illesztőjelek és a PDF/X-megfelelőség vizsgálata külön feladat.
+A méréshez a Poppler `pdftoppm` programja szükséges. A jelentés mindkét bemenet ellenőrzőösszegét és a raszterizáló verzióját is rögzíti. A mintán mind a 16 vonal egyezett. A színkivonatok és a PDF/X-megfelelőség vizsgálata külön feladat.
+
+## Illesztőjelek a próbanyomat négy oldalélén
+
+Az ellenőrző oldalanként négy illesztőjelet keres, a vágott élek felezővonalában, a kifutón kívül. Minden jelnél megvizsgálja a 6 mm átmérőjű kört és a két egymásra merőleges átmérőt. A jelentés oldalszám és él szerint azonosítja az eltérést. Ha tömör festékfolt takarja a vizsgált területet, az eredmény bizonytalan. A mérés az összetett nyomatképre vonatkozik. Az egyes színkivonatok festékfedettsége külön vizsgálatot igényel.
+
+A Stúdió RC8-cal készült [kétoldalas A5-ös mintán](https://openmanuscript.org/examples/omi-spec-240/registration-mark-review/a5-registration-proof.pdf) a kör széle 1,1 mm-re van a kifutótól. A [mérési profil](https://openmanuscript.org/examples/omi-spec-240/registration-mark-review/a5-registration-profile.json) mindkét oldalra illesztőjeleket ír elő. Az utolsó argumentum a hézag mikrométerben.
+
+```sh
+node scripts/review-pdf-registration-marks.mjs \
+  static/examples/omi-spec-240/registration-mark-review/a5-registration-profile.json \
+  static/examples/omi-spec-240/registration-mark-review/a5-registration-proof.pdf 1100
+```
+
+## Az oldalpárok tükrözött margóinak mérése
+
+A próbanyomaton vékony keret jelöli a szövegtükör határát. Az ellenőrző megméri a keret külső széle és a négy vágott él közötti távolságot. Figyelembe veszi a kötés irányát és a kezdőoldal paritását. A jelentés oldalszám és él szerint megadja az előírt és a mért margót. A tűrés 0,20 mm.
+
+A [szerkeszthető Writer-minta](https://openmanuscript.org/examples/omi-spec-240/facing-margin-review/a5-facing-proof.fodt) három A5-ös oldalán a bal margó 26, 16, majd ismét 26 mm. A [próbanyomat PDF-je](https://openmanuscript.org/examples/omi-spec-240/facing-margin-review/a5-facing-proof.pdf) és a [nyomdai profil](https://openmanuscript.org/examples/omi-spec-240/facing-margin-review/a5-facing-profile.json) együtt ellenőrizhető. A profil bal kötést és páratlan kezdőoldalt ír elő. A belső margó 26 mm, a külső 16 mm, a felső 20 mm, az alsó 24 mm.
+
+```sh
+node scripts/review-pdf-facing-margins.mjs \
+  static/examples/omi-spec-240/facing-margin-review/a5-facing-profile.json \
+  static/examples/omi-spec-240/facing-margin-review/a5-facing-proof.pdf
+```
+
+A méréshez legalább két oldal kell, a belső és a külső margó különbségének pedig meg kell haladnia a 0,40 mm-t. Üres oldalon vagy megszakadt keretnél az adott oldal eredménye bizonytalan. A módszer a keretezett próbanyomat ellenőrzésére szolgál. Egy tetszőleges folyóiratoldal szövegsoraiból önmagukban nem határozhatók meg a beállított margók.
