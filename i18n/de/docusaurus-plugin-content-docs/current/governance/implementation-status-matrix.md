@@ -13,7 +13,7 @@ Die 25 aktiven Entwürfe entsprechen dem aktuellen kanonischen Register, nicht d
 
 | Kennung | Modell | Aktueller Draft |
 |---|---|---|
-| `OMI-SPEC-000` | Grundprinzipien | 0.2.0 |
+| `OMI-SPEC-000` | Grundprinzipien | 0.3.0 |
 | `OMI-SPEC-100` | Dokumentmodell | 0.2.0 |
 | `OMI-SPEC-110` | Ankermodell | 0.2.0 |
 | `OMI-SPEC-120` | Wissenschaftliches Objektmodell | 0.3.0 |

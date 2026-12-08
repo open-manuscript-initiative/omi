@@ -7,7 +7,7 @@ description: Az Open Manuscript Initiative specifikációinak azonosítóit, cí
 
 # Az Open Manuscript Initiative specifikációs regisztere
 
-**A fordítás alapja:** [az angol nyelvű kanonikus regiszter 0.12.0-s változata](https://openmanuscript.org/docs/governance/specification-registry/), 2026. december 8. Fordítási revízió: hu-1. A fordítás e forrásverzióhoz igazodik; eltérés esetén az angol normatív szöveg az irányadó.
+**A fordítás alapja:** [az angol nyelvű kanonikus regiszter 0.13.0-s változata](https://openmanuscript.org/docs/governance/specification-registry/), 2026. december 8. Fordítási revízió: hu-1. A fordítás e forrásverzióhoz igazodik; eltérés esetén az angol normatív szöveg az irányadó.
 
 ## A dokumentum metaadatai
 
@@ -15,11 +15,11 @@ description: Az Open Manuscript Initiative specifikációinak azonosítóit, cí
 |---|---|
 | Dokumentumtípus | Irányítási regiszter |
 | Állapot | Draft (tervezet) |
-| Verzió | 0.12.0 |
+| Verzió | 0.13.0 |
 | Normatív nyelv | Angol |
 | A regiszter névtere | `OMI-SPEC` |
 | Hatókör | Normatív OMI-specifikációk és fenntartott specifikációazonosítók |
-| Utolsó frissítés | 2026. december 8. (SPEC-240, Draft 0.3.0) |
+| Utolsó frissítés | 2026. december 8. (SPEC-000, Draft 0.3.0) |
 
 ## 1. Cél
 
@@ -133,7 +133,7 @@ A [hivatkozások és a bibliográfia közös adatcserepróbája](../specificatio
 
 | Azonosító | Hivatalos cím magyarul | Kiosztás | Életciklus | Verzió | Kanonikus útvonal |
 |---|---|---|---|---|---|
-| `OMI-SPEC-000` | [Alapelvek](/docs/foundations/core-principles/) | Aktív | Draft | 0.2.0 | `docs/foundations/core-principles.md` |
+| `OMI-SPEC-000` | [Alapelvek](/docs/foundations/core-principles/) | Aktív | Draft | 0.3.0 | `docs/foundations/core-principles.md` |
 | `OMI-SPEC-100` | [Dokumentummodell](/docs/specifications/document-model/) | Aktív | Draft | 0.2.0 | `docs/specifications/document-model.md` |
 | `OMI-SPEC-110` | [Horgonymodell](/docs/specifications/anchor-model/) | Aktív | Draft | 0.2.0 | `docs/specifications/anchor-model.md` |
 | `OMI-SPEC-120` | [Tudományos objektummodell](/docs/specifications/core/scholarly-object-model/) | Aktív | Draft | 0.3.0 | `docs/specifications/core/scholarly-object-model.md` |
@@ -578,6 +578,7 @@ Az elfogadás önmagában egyetlen specifikáció életciklusállapotát sem mó
 
 | Verzió | Dátum | Összefoglaló |
 |---|---|---|
+| 0.13.0 | 2026-12-08 | Az Alapelvek 0.3.0 tervezete két követelménnyel pontosítja a szerkesztői döntések alkalmazását. |
 | 0.12.0 | 2026-12-08 | A SPEC-240 0.3.0-s tervezete rögzíti a kész PDF oldalhatárainak vizsgálatát. |
 | 0.11.0 | 2026-12-08 | A SPEC-350 és SPEC-360 0.2.0 tervezete rögzíti a tesztlefedettség és a kutatási projektfájlok sértetlenségének ellenőrzését. |
 | 0.10.0 | 2026-12-01 | Az OMI-SPEC-340 Draft 0.8.0 rögzítése a kanonikus adatcsere-architektúra kísérleti szerződéseinek beépítése után (#331–#343). A meglévő szerződésrevíziók és a Draft állapot változatlanok. |

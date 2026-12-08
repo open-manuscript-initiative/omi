@@ -17,7 +17,7 @@ The 25 active Drafts below reflect the current canonical registry, not the histo
 
 | Identifier | Model | Current Draft |
 |---|---|---|
-| `OMI-SPEC-000` | Core Principles | 0.2.0 |
+| `OMI-SPEC-000` | Core Principles | 0.3.0 |
 | `OMI-SPEC-100` | Document Model | 0.2.0 |
 | `OMI-SPEC-110` | Anchor Model | 0.2.0 |
 | `OMI-SPEC-120` | Scholarly Object Model | 0.3.0 |
