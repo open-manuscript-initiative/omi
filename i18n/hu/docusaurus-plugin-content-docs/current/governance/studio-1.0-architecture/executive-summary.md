@@ -8,6 +8,10 @@ description: Az Open Manuscript Studio 1.0 célarchitektúrájának, fő kockáz
 
 A jelenlegi kiadásjelöltben igazolt fejlesztéseket és a még szükséges átvételt az [aktuális 1.0-s ütemterv](../../roadmap-to-omi-1.0/) ismerteti. Az alábbi dátumozott szakaszok az adott felülvizsgálat eredményeit rögzítik.
 
+## RC8 architekturális állapot — 2026. december 8.
+
+Az RC8-ban a közös tördelés exportja rögzített forrásrevízióhoz kötődik, az OJS cikkenkénti EPUB-átadás Preview. A szerkeszthető kutatási ábra külön megosztási döntés az SVG-hez képest, mert jegyzeteket és nyers forrásokat is tartalmazhat. Az új specifikációs tervezetek további bizonyítékokat kérnek; ettől nem változik a Stable besorolás vagy az OMI-SPEC-320 konténer alapja.
+
 ## RC7 architektúra-állapot — 2026-12-02
 
 Az RC7 megerősíti a natív mentést és az Office-helyreállítást a kéziratformátum módosítása nélkül. A biztonságos asztali új példány garanciája fájlrendszerfüggő. A fizikai eszközök és fájlszolgáltatók elfogadása, valamint a pontos kiadásjelölt bizonyítékai külön állnak a repozitorium tesztjeitől.

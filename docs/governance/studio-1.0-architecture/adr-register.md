@@ -8,6 +8,10 @@ description: Proposed architecture decision record register for the Studio 1.0 s
 
 The [current 1.0 roadmap](../../roadmap-to-omi-1.0/) lists the evidence for the current candidate and the remaining acceptance work. The dated checkpoints below record the findings at the time of each review.
 
+## RC8 architecture checkpoint — 2026-12-08
+
+ADR-005/006/007/015/017: separate revision-bound layout persistence from authoring and apply the existing additive API policy to the publication endpoints. ADR-008/023/035: distinguish a visible SVG snapshot from explicit inclusion of editable research data; do not promote the Studio field to a normative OMI contract. ADR-009/010/014/019/038: journal EPUB is a capability-negotiated Preview output, with native permission, exact artifact validation and no implicit publishing. Review Draft 360 and 240 coverage by profile before any promotion.
+
 ## RC7 architecture checkpoint — 2026-12-02
 
 ADR-006/013 distinguish acknowledged recovery, verified overwrite and atomic new-copy creation. Interrupted staging copies are opened explicitly after validation and never become overwrite targets. ADR-008/019 retain separate browser, native and release evidence; ADR-001/004 retain schema and codec ownership.

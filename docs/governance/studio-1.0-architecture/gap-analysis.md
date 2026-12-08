@@ -8,6 +8,10 @@ description: Evidence-based gap analysis between the audited Open Manuscript Stu
 
 The [current 1.0 roadmap](../../roadmap-to-omi-1.0/) lists the evidence for the current candidate and the remaining acceptance work. The dated checkpoints below record the findings at the time of each review.
 
+## RC8 architecture checkpoint — 2026-12-08
+
+RC8 has shared layout persistence and a source-package export. Versioned route parity, revocation during export and recovery across a baseline change are separate acceptance cases. Editable research figures can carry the full graph, notes and original import files in an optional Studio image field; the default SVG snapshot leaves those data in the workspace. Require explicit sharing acknowledgement and test cross-reader retention before claiming interoperability. SPEC-360 Draft 0.2.0 and SPEC-240 Draft 0.3.0 require per-profile evidence; the older implementation and partial PDF geometry checks do not establish coverage.
+
 ## RC7 architecture checkpoint — 2026-12-02
 
 Open gaps: existing-file atomic replacement, full ACL preservation, physical-device and provider behavior, and peak memory on representative manuscripts. Cross-context Office recovery and corrupt-data discard have source coverage; browser process termination does not establish native or power-loss durability.
