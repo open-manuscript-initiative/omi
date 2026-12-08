@@ -8,7 +8,19 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const cli = fileURLToPath(new URL('../node_modules/@docusaurus/core/bin/docusaurus.mjs', import.meta.url));
 const available = [config.i18n.defaultLocale, ...config.i18n.locales.filter(locale => locale !== config.i18n.defaultLocale)];
 const requested = process.argv.slice(2);
-const locales = requested.length ? requested : available;
+// Interleave the configured list so that adding a locale automatically puts it
+// in exactly one runner. The default locale is always first within its shard.
+function selectLocales(args) {
+  if (args[0] !== '--shard') return args.length ? args : available;
+  const match = /^(\d+)\/(\d+)$/.exec(args[1] ?? '');
+  if (!match || args.length !== 2) throw new Error('Expected --shard NUMBER/TOTAL');
+  const index = Number(match[1]);
+  const total = Number(match[2]);
+  if (index < 1 || index > total || total > available.length)
+    throw new Error('Locale shard is out of range');
+  return available.filter((_, position) => position % total === index - 1);
+}
+const locales = selectLocales(requested);
 for (const locale of locales) {
   if (!available.includes(locale)) throw new Error(`Unknown website locale: ${locale}`);
 }

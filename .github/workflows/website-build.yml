@@ -18,8 +18,8 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  build:
-    name: Website build
+  checks:
+    name: Site, metadata and model checks
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -36,18 +36,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - run: npm run check:website
       - name: Verify page metadata generation
         run: python3 -B -m unittest discover -s tests -p page_keywords_test.py
-
-      - name: Build all locales
-        run: npm run build
-
-      - name: Verify all public sitemap URLs and locale index
-        run: node scripts/build-sitemap-index.mjs --verify
-
-      - name: Verify canonical evidence downloads in rendered locales
-        run: node scripts/validate-evidence-downloads.mjs
-
       - name: Verify daily server directory
         run: npm run test:server-directory
 
@@ -55,6 +46,81 @@ jobs:
         run: |
           bash -n scripts/deploy-website-artifact.sh
           node --test tests/site-production-deploy.test.mjs
+
+  file_format:
+    name: Website file-format checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run test:file-format
+
+  locales:
+    name: Build website locales (group ${{ matrix.group }})
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        group: [1, 2, 3, 4]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0 # Preserve source history for route lastmod metadata.
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build this group of locales
+        env:
+          SHARD: ${{ matrix.group }}/${{ strategy.job-total }}
+        run: node scripts/build-locales.mjs --shard "$SHARD"
+      - name: Upload this group's site tree
+        uses: actions/upload-artifact@v4
+        with:
+          name: website-locales-${{ matrix.group }}
+          path: build/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 7
+          overwrite: true
+
+  build:
+    name: Website build
+    needs: [checks, file_format, locales]
+    # Keep the existing required check red if any prerequisite fails or skips.
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require all checks and locale groups
+        if: needs.checks.result != 'success' || needs.file_format.result != 'success' || needs.locales.result != 'success'
+        run: exit 1
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Combine the locale trees from this run
+        uses: actions/download-artifact@v4
+        with:
+          pattern: website-locales-*
+          path: build
+          merge-multiple: true
+      - name: Build and verify the combined sitemap
+        # Generation verifies every emitted child sitemap against the rendered HTML.
+        run: node scripts/build-sitemap-index.mjs
+      - name: Verify canonical evidence downloads in rendered locales
+        run: node scripts/validate-evidence-downloads.mjs
       - name: Stamp the exact published commit for origin/CDN verification
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         shell: bash

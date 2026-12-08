@@ -3,9 +3,10 @@
   "version": "0.0.0",
   "private": true,
   "scripts": {
+    "check:website": "npm run test:dependency-security && npm run test:i18n && npm run test:release-metadata && npm run test:react-runtime && npm run test:core-models && npm run test:roadmap && npm run test:pkp-support && npm run test:sustainability && npm run test:sitemap",
     "docusaurus": "docusaurus",
     "start": "docusaurus start",
-    "build": "npm run test:dependency-security && npm run test:i18n && npm run test:release-metadata && npm run test:react-runtime && npm run test:file-format && npm run test:core-models && npm run test:roadmap && npm run test:pkp-support && npm run test:sustainability && npm run test:sitemap && node scripts/build-locales.mjs && node scripts/build-sitemap-index.mjs",
+    "build": "npm run check:website && npm run test:file-format && node scripts/build-locales.mjs && node scripts/build-sitemap-index.mjs",
     "swizzle": "docusaurus swizzle",
     "deploy": "docusaurus deploy",
     "clear": "docusaurus clear",
