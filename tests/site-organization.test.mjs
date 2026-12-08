@@ -63,3 +63,18 @@ test('isolated locale builds retain the public language URL prefixes', async () 
     assert.equal(config.i18n.localeConfigs[locale].baseUrl, locale === config.i18n.defaultLocale ? '/' : `/${locale}/`);
   }
 });
+
+test('English and Hungarian Studio profiles cover the current SPEC-240 draft', () => {
+  const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
+  const spec = read('docs/specifications/rendering-publication-profile-model.md');
+  const version = spec.match(/^\| Version \| `([^`]+)` \|$/m)[1];
+  const required = Array.from(spec.matchAll(/^\*\*(REQ-RPP-\d+):\*\*/gm), m => m[1]).sort();
+  assert.ok(required.length > 0);
+  for (const dir of ['docs', 'i18n/hu/docusaurus-plugin-content-docs/current']) {
+    const profile = read(dir + '/governance/studio-omi-spec-240-implementation-profile.md');
+    const target = profile.match(/^\| (?:Target specification|Vizsgált specifikáció) \| `OMI-SPEC-240@([^`]+)`/m);
+    assert.equal(target?.[1], version, dir);
+    const mapped = Array.from(profile.matchAll(/^\| `(REQ-RPP-\d+)` \|/gm), m => m[1]).sort();
+    assert.deepEqual(mapped, required, dir);
+  }
+});
