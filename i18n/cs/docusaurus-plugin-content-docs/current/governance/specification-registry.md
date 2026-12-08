@@ -162,8 +162,8 @@ Aktuální údaje z kanonického registru k 1. 12. 2026 (0.10.0). Zbytek překla
 | `OMI-SPEC-320` | Formát souboru | Aktivní | Návrh | 0.3.0 | `docs/specifications/file-format.md` |
 | `OMI-SPEC-330` | Architektura kontejnerů | Aktivní | Návrh | 0.2.0 | `docs/specifications/container-architecture.md` |
 | `OMI-SPEC-340` | Model importu a exportu | Aktivní | Návrh | 0.8.0 | `docs/specifications/import-export-model.md` |
-| `OMI-SPEC-350` | Model schopností a shody | Aktivní | Návrh | 0.1.0 | `docs/specifications/capability-conformance-model.md` |
-| `OMI-SPEC-360` | Model výzkumného projektu | Aktivní | Návrh | 0.1.0 | `docs/specifications/research-project-model.md` |
+| `OMI-SPEC-350` | Model schopností a shody | Aktivní | Návrh | 0.2.0 | `docs/specifications/capability-conformance-model.md` |
+| `OMI-SPEC-360` | Model výzkumného projektu | Aktivní | Návrh | 0.2.0 | `docs/specifications/research-project-model.md` |
 
 ## 7. Registr závislostí
 

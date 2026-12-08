@@ -19,12 +19,12 @@ keywords:
 |---|---|
 | Identifier | `OMI-SPEC-350` |
 | Title | Capability and Conformance Model |
-| Version | `0.1.0` |
+| Version | `0.2.0` |
 | Status | Draft |
 | Document type | Normative draft with informative examples |
 | Normative language | English |
 | Editors | OMI maintainers |
-| Last updated | 2026-10-31 |
+| Last updated | 2026-12-08 |
 | Replaces | None |
 | Replaced by | None |
 | Depends on | `OMI-SPEC-000`, `OMI-SPEC-320`, `OMI-SPEC-340` |
@@ -43,7 +43,7 @@ It provides a common language for comparing editors, converters, servers, APIs, 
 
 ## 2. Status of this document
 
-This is **OMI-SPEC-350 Draft 0.1.0** for community review. Its claim schema, capability taxonomy, assertion levels, suite manifests and conformance-runner protocol are not yet canonical. No formal OMI 1.0 certificate or independently verified conformance claim can be issued solely by following the prose in this Draft.
+This is **OMI-SPEC-350 Draft 0.2.0** for community review. Its claim schema, capability taxonomy, assertion levels, suite manifests and conformance-runner protocol are not yet canonical. No formal OMI 1.0 certificate or independently verified conformance claim can be issued solely by following the prose in this Draft.
 
 The [Specification Registry](https://openmanuscript.org/docs/governance/specification-registry/) governs the effective lifecycle and version. Any claim MUST identify its exact versioned basis; a 'latest' or unqualified 'OMI-compatible' label is not a substitute.
 
@@ -248,6 +248,59 @@ Conceptual claim summary, **not** a published canonical schema or independently 
 
 The `sha256:example` value is deliberately not a digest. No suite with this identity has been approved.
 
+### 17.1 Reproduce a case-coverage review
+
+Generate the current inventory with `node scripts/spec-requirement-inventory.mjs`.
+It lists the source path, exact Draft version, raw-file SHA-256 and ordered
+requirement IDs for each active specification. Counts describe declarations,
+including grouped obligations. They do not measure executed tests.
+
+The experimental `urn:omi:profile:case-coverage-review:0.1.0` accounts for
+reported cases under REQ-CON-012, 015–018, 022–025 and 030. Supply a trusted
+plan for one model and role. A plan uses the following JSON structure. Replace
+the example digest with `sourceSha256` from the inventory for that model.
+
+```json
+{
+  "profile": "urn:omi:profile:case-coverage-review:0.1.0",
+  "specification": "OMI-SPEC-360", "version": "0.2.0", "role": "project-consumer",
+  "sourceSha256": "<source SHA-256>",
+  "cases": [{"id": "duplicate-resource", "requirement": "REQ-PRJ-006"}]
+}
+```
+
+A run uses the same profile, the raw plan file's SHA-256, the exact build
+identifier and the observed status for each executed case.
+
+```json
+{
+  "profile": "urn:omi:profile:case-coverage-review:0.1.0",
+  "planSha256": "<plan SHA-256>", "build": "example-build-42",
+  "results": [{"caseId": "duplicate-resource", "status": "pass"}]
+}
+```
+
+Run `node scripts/review-case-coverage.mjs plan.json run.json example-build-42`.
+Every canonical requirement appears in the output, including unmapped ones.
+A missing case is reported as `not-run`. A reported failure takes precedence
+over missing or skipped cases. A runner error is retained as `error` and leaves
+coverage incomplete. Duplicate or foreign cases, ambiguous JSON and mismatched
+source, plan or build bindings are rejected. Each input record is limited to
+1 MiB and 4,096 cases or results.
+
+Each case maps to one requirement. All planned cases are required for this
+accounting profile. It has no waiver or role-applicability rules. Even
+`all-mapped-cases-passed` reports only the submitted observations. Test quality,
+suite approval, build authenticity and independent verification require separate
+evidence.
+
+For a working example, run `node scripts/run-research-project-coverage.mjs BUILD`
+on the identified checkout. The command exercises the shared project fixture,
+duplicate resource IDs and supplied, changed or missing member bytes. Its JSON
+output contains the exact plan text, the observations and the requirement-level
+report. Five passing cases exercise parts of three research-project requirements.
+The other 21 remain unmapped in this suite.
+
 ## 18. Normative references
 
 - [OMI-SPEC-000 — Core Principles](https://openmanuscript.org/docs/foundations/core-principles/)
@@ -282,6 +335,7 @@ The reference repository has an OMI-SPEC-320 schema, fixtures and a validator wi
 
 | Version | Date | Change |
 |---|---|---|
+| 0.2.0 | 2026-12-08 | Added a source-bound requirement inventory and experimental case-coverage review profile. |
 | 0.1.0 | 2026-10-31 | First canonical Draft: capability statements, requirements/suites, evidence, claim levels, verification and lifecycle rules. |
 
 ## 23. Acknowledgements

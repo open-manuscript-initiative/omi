@@ -19,12 +19,12 @@ keywords:
 |---|---|
 | Identifier | `OMI-SPEC-360` |
 | Title | Research Project Model |
-| Version | `0.1.0` |
+| Version | `0.2.0` |
 | Status | Draft |
 | Document type | Normative draft; examples and implementation notes informative |
 | Normative language | English |
 | Editors | OMI maintainers |
-| Last updated | 2026-11-15 |
+| Last updated | 2026-12-08 |
 | Replaces | None |
 | Replaced by | None |
 | Depends on | OMI-SPEC-120, OMI-SPEC-140, OMI-SPEC-160, OMI-SPEC-180, OMI-SPEC-320, OMI-SPEC-330 |
@@ -55,8 +55,10 @@ specifications.
 
 ## 2. Status of this document
 
-This is a proposed **Draft 0.1.0**. Its data model and requirements may change
-incompatibly. Implementations claiming support MUST identify the exact version
+This is a proposed **Draft 0.2.0**. Its data model and requirements may change
+incompatibly.
+
+**REQ-PRJ-001:** Implementations claiming support MUST identify the exact version
 or immutable repository revision. Draft publication does not establish Stable
 status, complete conformance, or production readiness.
 
@@ -71,7 +73,7 @@ This Draft identifies the following implementation roles:
 - **Publication projector** produces a deliberate audience-specific output from
   selected project resources.
 
-Roles MAY be combined. A conformance claim MUST identify the exact specification
+**REQ-PRJ-002:** Roles MAY be combined. A conformance claim MUST identify the exact specification
 version, supported resource types, import/export and migration behavior, package
 limits, integrity checks, and known loss conditions. Studio feature parity alone
 does not establish conformance.
@@ -129,7 +131,7 @@ identifier/version, a media type, a relative package path or inline JSON value,
 and integrity metadata. Resources MAY include module data, source files,
 derived indexes, or publication snapshots.
 
-The package is the portable semantic unit. A selected cloud service, removable
+**REQ-PRJ-003:** The package is the portable semantic unit. A selected cloud service, removable
 drive, local folder, or institutional repository is a storage location for that
 package. A Studio-specific location binding MAY remember how to find the
 package, but MUST NOT be required to interpret it.
@@ -138,7 +140,7 @@ package, but MUST NOT be required to interpret it.
 
 ### 8.1 Project envelope
 
-A project envelope MUST identify:
+**REQ-PRJ-004:** A project envelope MUST identify:
 
 - `format`: the fixed value `omi-research-project`;
 - `version`: the project envelope version;
@@ -153,14 +155,14 @@ version history, and namespaced extensions.
 
 ### 8.2 Resource descriptor
 
-Each resource descriptor MUST identify a unique `resourceId`, a namespaced
+**REQ-PRJ-005:** Each resource descriptor MUST identify a unique `resourceId`, a namespaced
 `resourceType`, a resource `schemaVersion`, a media type, and exactly one of an
 `inline` JSON value or a safe relative `path`. A path MUST NOT be absolute,
 contain a parent-directory segment, or resolve outside the package root.
 
-Resource IDs MUST be unique within the project. The Draft envelope schema bounds a single package to 1,000 resource descriptors; consumers MUST publish any narrower supported subset.
+**REQ-PRJ-006:** Resource IDs MUST be unique within the project. The Draft envelope schema bounds a single package to 1,000 resource descriptors; consumers MUST publish any narrower supported subset.
 
-Each external package member MUST declare its byte size and SHA-256 digest.
+**REQ-PRJ-007:** Each external package member MUST declare its byte size and SHA-256 digest.
 Importers MUST verify the digest and size before exposing the resource as
 validated project data. Unknown resource types MUST be preserved as opaque data
 or reported as unsupported; they MUST NOT be deleted or reinterpreted during an
@@ -168,12 +170,12 @@ unrelated edit.
 
 ### 8.3 Module resources
 
-A module resource is identified by a stable namespaced module ID and its own
+**REQ-PRJ-008:** A module resource is identified by a stable namespaced module ID and its own
 schema version. The module name shown in a user interface is descriptive and
 MUST NOT be used as the stable identifier. One project MAY contain resources
 from multiple modules and multiple instances of one resource type.
 
-Module resource versions are independent of the project envelope, OMI manuscript
+**REQ-PRJ-009:** Module resource versions are independent of the project envelope, OMI manuscript
 format version, container version, and application release version. A consumer
 that cannot interpret a resource MUST preserve it losslessly unless the user
 explicitly removes it.
@@ -182,32 +184,32 @@ explicitly removes it.
 
 ### 9.1 Opening and saving
 
-A consumer MUST validate the project envelope before presenting its resources as
+**REQ-PRJ-010:** A consumer MUST validate the project envelope before presenting its resources as
 editable. A successful save to a configured durable location MUST be confirmed
 by the storage adapter, including the written byte size and digest or equivalent
 provider revision evidence. Local cache writes MUST NOT be reported as remote
 provider saves.
 
-An application MAY cache resources for responsiveness or offline recovery. The
+**REQ-PRJ-011:** An application MAY cache resources for responsiveness or offline recovery. The
 cache MUST be scoped to the project ID and MUST be rebuildable from the portable
 project package. A cache MUST NOT silently become a competing project authority.
 
 ### 9.2 Storage adapters and data transfer
 
-Storage adapters operate on package bytes and opaque location bindings. They
+**REQ-PRJ-012:** Storage adapters operate on package bytes and opaque location bindings. They
 MUST NOT place project payloads in a mandatory central OMI service. An
 implementation that claims direct-transfer behavior MUST send project payload
 bytes between the client and selected storage provider without relaying them
 through the application server. A control service MAY authorize access or
 negotiate a short-lived transfer operation without receiving the payload.
 
-When a storage provider or platform cannot support the declared direct transfer
+**REQ-PRJ-013:** When a storage provider or platform cannot support the declared direct transfer
 path, the application MUST disclose the limitation and preserve the existing
 project. It MUST NOT silently substitute a server-side payload relay.
 
 ### 9.3 Conflicting updates
 
-A writer SHOULD bind an update to the last observed provider revision, ETag,
+**REQ-PRJ-014:** A writer SHOULD bind an update to the last observed provider revision, ETag,
 version token, or content digest. If the provider reports that the stored object
 changed since it was read, the writer MUST surface a conflict and preserve both
 the local and remote candidates. Last-write-wins replacement MUST NOT be the
@@ -215,20 +217,39 @@ implicit conflict policy.
 
 ## 10. Validation and error handling
 
-Validators SHOULD distinguish malformed envelopes, unsupported project
+**REQ-PRJ-015:** Validators SHOULD distinguish malformed envelopes, unsupported project
 versions, unknown resource types, unsafe paths, invalid resource schemas,
 checksum mismatches, oversized resources, and stale writes. Validation failure
 MUST NOT cause an importer to silently discard the original project or an
 unknown resource.
 
-Implementations SHOULD publish finite configurable limits for total package
+**REQ-PRJ-016:** Implementations SHOULD publish finite configurable limits for total package
 size, member size, resource count, nesting depth, and compression ratio. Archive
 extractors MUST reject traversal, duplicate or ambiguous paths, symbolic links,
 and resource declarations that escape the package manifest.
 
+### 10.1 Reference integrity review
+
+The Node.js reference function `reviewResearchProject(envelopeBytes, members)` in
+`scripts/review-research-project.mjs` accepts UTF-8 envelope bytes and a map from
+exact package paths to already isolated byte arrays. It applies the 0.1.0 envelope
+schema, checks resource IDs and compares the declared byte size and SHA-256 of
+each supplied referenced member (REQ-PRJ-004 through REQ-PRJ-007). Different
+resources may reference the same bytes. Inline values and unknown module payloads
+remain opaque. The inputs are read only.
+
+Missing member bytes and unsupported versions yield `indeterminate`. A duplicate
+ID, ambiguous path, or observed integrity mismatch yields `invalid`, including
+when other members are unavailable. The review accepts up to 8 MiB of envelope
+JSON, 64 levels of nesting, 1,000 supplied members and 64 MiB of member bytes
+hashed. It uses the repository's bounded unique-member JSON parser. The result
+`valid-within-scope` describes envelope and supplied-member integrity only.
+Archive extraction, module semantics, storage receipts and project publication
+need separate evidence.
+
 ## 11. Extensibility
 
-Project and resource extensions MUST use stable namespace identifiers. A
+**REQ-PRJ-017:** Project and resource extensions MUST use stable namespace identifiers. A
 consumer MUST preserve unknown extensions during an unrelated edit, consistent
 with the applicable file-format and container specifications. Extensions MUST
 NOT redefine core project identity, resource ownership, integrity, or version
@@ -236,19 +257,19 @@ fields.
 
 ## 12. Versioning and compatibility
 
-Project-envelope versioning, resource-schema versioning, container versioning,
+**REQ-PRJ-018:** Project-envelope versioning, resource-schema versioning, container versioning,
 manuscript format versioning, and application releases are independent. A
 producer MUST emit the project and each resource version it actually writes.
 An importer MUST reject an unsupported major version for editing while retaining
 the original bytes for recovery or read-only inspection.
 
-Migration MUST be explicit, versioned, and preserve the source package until the
+**REQ-PRJ-019:** Migration MUST be explicit, versioned, and preserve the source package until the
 converted project has been written and integrity-checked. A migration MUST
 report resource-level conversions, omissions, and warnings.
 
 ## 13. Interoperability
 
-Implementations SHOULD provide an editable project package independent of
+**REQ-PRJ-020:** Implementations SHOULD provide an editable project package independent of
 provider APIs. A project MAY reference standalone OMI manuscripts and other
 portable formats without changing their contents. A user MAY copy the package
 to another supported provider or local device without changing its project ID or
@@ -256,26 +277,26 @@ resource IDs.
 
 ## 14. Security, privacy, and integrity considerations
 
-Provider OAuth tokens, passwords, API keys, device paths, and temporary transfer
+**REQ-PRJ-021:** Provider OAuth tokens, passwords, API keys, device paths, and temporary transfer
 URLs MUST NOT be stored in portable project resources. Access to a project
 resource MUST follow the authority of its selected storage location. Public
 publication MUST require an explicit projection and review of included fields.
 
-Raw imports, private notes, participant data, credentials, and unpublished
+**REQ-PRJ-022:** Raw imports, private notes, participant data, credentials, and unpublished
 manuscript text SHOULD be excluded from public projections by default. A public
 projection MUST be an independently materialized output; it MUST NOT expose the
 private project package or a credential-bearing provider URL.
 
 ## 15. Accessibility considerations
 
-User interfaces SHOULD communicate project identity, current storage location,
+**REQ-PRJ-023:** User interfaces SHOULD communicate project identity, current storage location,
 save status, offline state, conflict state, and publication visibility through
 accessible text and non-color cues. Searchable project views SHOULD provide
 keyboard operation and semantic labels.
 
 ## 16. Internationalisation considerations
 
-Stable project and resource identifiers MUST be language-neutral. Human-readable
+**REQ-PRJ-024:** Stable project and resource identifiers MUST be language-neutral. Human-readable
 metadata MAY carry language tags. Implementations SHOULD preserve original
 language and text rather than replacing it with a translated label.
 
@@ -384,6 +405,7 @@ location and the required adapter evidence have been configured.
 
 | Version | Date | Change |
 |---|---|---|
+| 0.2.0 | 2026-12-08 | Assigned permanent IDs to 24 existing requirement groups and added a reference envelope and member-integrity review. The exchange envelope remains 0.1.0. |
 | 0.1.0 | 2026-11-14 | Initial Draft covering portable project identity, versioned module resources, provider-neutral storage, direct payload transfer, conflict visibility, and explicit publication projection. |
 
 ## 23. Acknowledgements

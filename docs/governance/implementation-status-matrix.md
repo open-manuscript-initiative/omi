@@ -9,7 +9,7 @@ import EvidenceLink from '@site/src/components/EvidenceLink';
 
 # OMI Implementation Status Matrix
 
-## Current specification versions — 2026-12-01
+## Current specification versions — 2026-12-08
 
 The 25 active Drafts below reflect the current canonical registry, not the historical evidence baseline. No lifecycle promotion or independent conformance is implied. [Canonical registry](https://openmanuscript.org/docs/governance/specification-registry/).
 
@@ -40,10 +40,42 @@ The 25 active Drafts below reflect the current canonical registry, not the histo
 | `OMI-SPEC-320` | File Format | 0.3.0 |
 | `OMI-SPEC-330` | Container Architecture | 0.2.0 |
 | `OMI-SPEC-340` | Import and Export Model | 0.8.0 |
-| `OMI-SPEC-350` | Capability and Conformance Model | 0.1.0 |
-| `OMI-SPEC-360` | Research Project Model | 0.1.0 |
+| `OMI-SPEC-350` | Capability and Conformance Model | 0.2.0 |
+| `OMI-SPEC-360` | Research Project Model | 0.2.0 |
 
 {/* current-draft-versions:end */}
+
+## Model review — 2026-12-08
+
+The canonical sources define 737 requirement IDs across 25 active Drafts. The table pairs the reference evidence inspected with a concrete next test for each model. The SPEC-350 and SPEC-360 reviews are implemented in this revision. CI exports the source-bound inventory as `core-requirement-inventory.json`.
+
+| SPEC | Requirement IDs | Reference evidence | Next test |
+|---|---:|---|---|
+| 000 | 14 | Core snapshot and Studio export/privacy fixtures | Compare private-data exclusion in two independent exporters. |
+| 100 | 16 | Document tree and local authoring fixtures | Compare hierarchy and order after editing and reopening the same manuscript in two editors. |
+| 110 | 12 | Unicode range and point resolution | Track the same anchor through a split paragraph and a later merge. |
+| 120 | 18 | Object identities and relationship fixtures | Reconcile identities when separately edited object collections are joined. |
+| 130 | 18 | Annotation threads and audience projections | Compare private thread visibility before and after editorial handoff. |
+| 140 | 18 | Metadata assertion and localized conversion fixtures | Check conflicting localized assertions across an OJS metadata round trip. |
+| 150 | 62 | Agent attribution and identifier checks | Test a provider verification receipt through expiry and identity correction. |
+| 160 | 28 | Revision DAG, merge and tombstone review | Replay a branched history and compare the resulting manuscript with its stored head. |
+| 170 | 43 | Source freshness and metadata/full-text coverage | Repeat translation review after splitting a source passage between two targets. |
+| 180 | 46 | Validation reports and freshness checks | Compare two validators' diagnostic paths and completeness on identical inputs. |
+| 190 | 54 | Scoped grants, denial and policy epochs | Exercise a mid-session revocation against the actual persistence boundary. |
+| 200 | 20 | Round, revision and audience checks | Compare reviewer and author exports of the same double-blind round. |
+| 210 | 20 | Citation groups, exact locators and target review | Verify grouped references in edited notes after a native application save. |
+| 220 | 22 | Identifiers, provenance and conflicting records | Replay two disagreeing provider responses against one local record. |
+| 221 | 20 | Offline selection and refresh proposals | Interrupt a library refresh and verify that the accepted local selection survives a retry. |
+| 225 | 18 | Source confirmation bound to local content | Compare derivation and rights assertions after passage-level edits and reimport. |
+| 230 | 22 | Planned issues, approvals and artifact bindings | Reconcile a repeated delivery with an actual OJS or OMP publication receipt. |
+| 240 | 53 | Style cascade, page geometry and press options | Compare configured facing margins, bleed and marks with measured PDF page boxes and marks. |
+| 300 | 22 | Plugin activation prerequisites and dependency order | Simulate an interrupted activation and inspect persisted dependency state after restart. |
+| 310 | 23 | Revision preconditions and operation preflight | Send a retried write through two clients and verify that it has one durable effect. |
+| 320 | 72 | Versioned schemas, valid/invalid files and migration review | Compare two readers on retained history and unknown extensions during migration. |
+| 330 | 20 | Archive bytes and a shared Studio container fixture | Test a second writer against the same manifest, media and historical digest expectations. |
+| 340 | 34 | Six-format route fixtures and scoped loss review | Open, save and re-observe the same note-rich fixture in a named native application build. |
+| 350 | 38 | Source-bound case accounting added in this revision | Use the report with a second implementation's independently produced run. |
+| 360 | 24 | Inline envelope and supplied-member integrity review added to the existing golden fixture | Exercise an archive reader and durable storage receipts with the same project and resource IDs. |
 
 ## Current Draft development — 2026-12-01
 

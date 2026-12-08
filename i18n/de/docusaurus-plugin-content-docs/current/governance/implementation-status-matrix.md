@@ -5,7 +5,7 @@ title: Implementierungsstatus
 
 import EvidenceLink from '@site/src/components/EvidenceLink';
 
-## Aktuelle Spezifikationsversionen – 30.11.2026
+## Aktuelle Spezifikationsversionen – 08.12.2026
 
 Die 25 aktiven Entwürfe entsprechen dem aktuellen kanonischen Register, nicht dem historischen Nachweisbestand. Keine Lebenszyklus-Hochstufung oder unabhängige Konformitätsbestätigung. [Canonical registry](https://openmanuscript.org/docs/governance/specification-registry/).
 
@@ -36,8 +36,8 @@ Die 25 aktiven Entwürfe entsprechen dem aktuellen kanonischen Register, nicht d
 | `OMI-SPEC-320` | Dateiformat | 0.3.0 |
 | `OMI-SPEC-330` | Containerarchitektur | 0.2.0 |
 | `OMI-SPEC-340` | Import- und Exportmodell | 0.8.0 |
-| `OMI-SPEC-350` | Fähigkeits- und Konformitätsmodell | 0.1.0 |
-| `OMI-SPEC-360` | Forschungsprojektmodell | 0.1.0 |
+| `OMI-SPEC-350` | Fähigkeits- und Konformitätsmodell | 0.2.0 |
+| `OMI-SPEC-360` | Forschungsprojektmodell | 0.2.0 |
 
 {/* current-draft-versions:end */}
 
