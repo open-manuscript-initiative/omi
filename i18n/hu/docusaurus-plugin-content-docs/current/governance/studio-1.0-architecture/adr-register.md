@@ -6,6 +6,8 @@ description: A Studio 1.0 architektúra döntési nyilvántartása és a Phase A
 
 # OMI Studio 1.0 ADR Register
 
+A jelenlegi kiadásjelöltben igazolt fejlesztéseket és a még szükséges átvételt az [aktuális 1.0-s ütemterv](../../roadmap-to-omi-1.0/) ismerteti. Az alábbi dátumozott szakaszok az adott felülvizsgálat eredményeit rögzítik.
+
 ## RC7 architektúra-állapot — 2026-12-02
 
 Az ADR-006/013 elkülöníti a visszaigazolt helyreállítási mentést, az ellenőrzött felülírást és az atomi új példányt. A megszakadt mentés köztes példánya csak kifejezett választással és validálás után nyitható meg, és nem válik felülírási céllá. Az ADR-008/019 külön kezeli a böngészős, natív és kiadási bizonyítékokat; az ADR-001/004 séma- és codec-határa megmarad.

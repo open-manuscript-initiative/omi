@@ -6,6 +6,8 @@ description: Executive summary of the Open Manuscript Studio 1.0 target architec
 
 # Open Manuscript Studio 1.0 — Executive Summary
 
+The [current 1.0 roadmap](../../roadmap-to-omi-1.0/) lists the evidence for the current candidate and the remaining acceptance work. The dated checkpoints below record the findings at the time of each review.
+
 ## RC7 architecture checkpoint — 2026-12-02
 
 RC7 strengthens native save and Office recovery without changing the manuscript format. Desktop safe-copy guarantees are filesystem-specific. Physical-provider acceptance and exact-candidate evidence remain separate from repository tests.

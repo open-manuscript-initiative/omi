@@ -1,4 +1,5 @@
 import React from 'react';
+import StudioCandidateReview from '../StudioCandidateReview';
 import Link from '@docusaurus/Link';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import status from '../../content/studio-status.json';
@@ -83,6 +84,7 @@ export default function CurrentStudioStatus() {
           </tbody>
         </table>
       </div>
+      <StudioCandidateReview />
       <h2 id="support">{c.scope}</h2>
       <ul>
         {c.limits.map((x) => (

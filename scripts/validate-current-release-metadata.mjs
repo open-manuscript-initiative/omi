@@ -13,6 +13,15 @@ for (const channel of ['source', 'web', 'android', 'desktop'])
   assert.match(status[channel].version, semver, channel);
 assert.match(status.source.sha, /^[a-f0-9]{7,40}$/);
 assert.ok(status.source.url.endsWith(`/tree/${status.source.sha}`));
+assert.equal(
+  status.candidateReview.sha, status.source.sha,
+  'Recheck the roadmap evidence when the Studio source revision changes',
+);
+for (const key of ['readiness', 'native', 'pkp']) {
+  assert.match(status.candidateReview[key],
+    /^https:\/\/github\.com\/open-manuscript-initiative\/open-manuscript-studio\/actions\/runs\/\d+$/,
+    'Expected a Studio workflow run for ' + key);
+}
 assert.match(status.web.sha, /^[a-f0-9]{7,40}$/);
 assert.match(status.web.build, /^\d+$/);
 assert.ok(
