@@ -15,11 +15,11 @@ The project does not maintain unrelated applications for each operating system. 
 
 | Platform | Current status | Delivery direction |
 |---|---|---|
-| Web | **RC `1.0.0-rc.7`** | Hosted Studio |
+| Web | [Current version](/status) | Hosted Studio |
 | Windows | **Operational** | Tauri 2 EXE/MSI |
 | macOS | **Automated build target** | Intel and Apple Silicon DMG; signing/notarization hardening remains |
 | Linux | **Preview** | AppImage/DEB; current source locks glib 0.22.11; native acceptance remains separate |
-| Android | **RC `1.0.0-rc.7`** | Signed direct-install APK package; Google Play is a separate channel |
+| Android | [Current version](/status) | Signed direct-install APK package; Google Play is a separate channel |
 | iOS / iPadOS | **Validated native build target** | iPhone/iPad simulator build succeeds; TestFlight/App Store distribution requires Apple Developer signing and final Universal Link association |
 
 Android is no longer only an architectural or development target. A public universal APK is generated from the shared Tauri 2 code line and uses the same account, document, review, integration and export logic as the other clients, with mobile-specific responsive presentation and Android-native Documents/Storage Access Framework file handling.

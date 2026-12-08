@@ -20,7 +20,7 @@ export const siteOrganization = {
       'Version and build identity observed in the public application bundle.',
     android: 'Signed Android candidate',
     androidDetail:
-      'APK and AAB build succeeded on 6 December. This does not confirm a Google Play rollout. GitHub sign-in is required for build artifacts; the current archive expires on 5 January 2027.',
+      'The signed APK is available with a GitHub account. Google Play manages store updates separately.',
     desktop: 'Direct desktop downloads',
     desktopDetail:
       'Latest permanent GitHub release. Linux and macOS remain Preview; direct Windows installers are unsigned.',
@@ -88,6 +88,7 @@ export const siteOrganization = {
     buildArchive: 'Signed Android build archive (ZIP)',
     storeButton: 'Find Studio in Microsoft Store',
     desktopTitle: 'Permanent desktop downloads',
+    candidateBuilds: 'Desktop candidate builds on GitHub',
     androidTitle: 'Android release candidate',
     docsIntro:
       'Use the guides for current workflows and the status page for release information.',
@@ -116,7 +117,7 @@ export const siteOrganization = {
       'A nyilvános alkalmazáscsomagban ellenőrzött verzió és buildazonosító.',
     android: 'Aláírt Android-jelölt',
     androidDetail:
-      'Az APK és az AAB december 6-án sikeresen elkészült. Ez nem igazolja a Google Play közzétételét. A buildcsomaghoz GitHub-bejelentkezés szükséges; a jelenlegi archívum 2027. január 5-én lejár.',
+      'Az aláírt APK GitHub-bejelentkezéssel tölthető le. Az áruházi frissítéseket a Google Play kezeli.',
     desktop: 'Közvetlen asztali letöltések',
     desktopDetail:
       'A legutóbbi állandó GitHub-kiadás. A Linux és a macOS Preview; a közvetlen Windows-telepítők nincsenek kódaláírva.',
@@ -184,6 +185,7 @@ export const siteOrganization = {
     buildArchive: 'Aláírt Android-buildcsomag (ZIP)',
     storeButton: 'Stúdió keresése a Microsoft Store-ban',
     desktopTitle: 'Állandó asztali letöltések',
+    candidateBuilds: 'A kiadásjelölt asztali telepítői a GitHubon',
     androidTitle: 'Android kiadásjelölt',
     docsIntro:
       'Az útmutatókban az aktuális munkafolyamatok, az állapotoldalon a kiadási információk találhatók.',
@@ -212,7 +214,7 @@ export const siteOrganization = {
       'Version und Build-Identität wurden im öffentlich ausgelieferten Anwendungspaket geprüft.',
     android: 'Signierter Android-Kandidat',
     androidDetail:
-      'APK und AAB wurden am 6. Dezember erfolgreich gebaut. Das bestätigt keine Google-Play-Veröffentlichung. Build-Artefakte erfordern eine GitHub-Anmeldung; das aktuelle Archiv läuft am 5. Januar 2027 ab.',
+      'Die signierte APK steht nach Anmeldung bei GitHub zum Download bereit. Google Play verwaltet die Store-Updates separat.',
     desktop: 'Direkte Desktop-Downloads',
     desktopDetail:
       'Letztes dauerhaftes GitHub-Release. Linux und macOS bleiben Preview; direkte Windows-Installer sind nicht codesigniert.',
@@ -280,6 +282,7 @@ export const siteOrganization = {
     buildArchive: 'Signiertes Android-Buildarchiv (ZIP)',
     storeButton: 'Studio im Microsoft Store suchen',
     desktopTitle: 'Dauerhafte Desktop-Downloads',
+    candidateBuilds: 'Desktop-Builds des Release Candidate auf GitHub',
     androidTitle: 'Android-Release-Candidate',
     docsIntro:
       'Aktuelle Arbeitsabläufe stehen in den Anleitungen, Release-Informationen auf der Statusseite.',
