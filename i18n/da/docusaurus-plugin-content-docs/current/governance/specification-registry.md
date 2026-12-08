@@ -151,7 +151,7 @@ Aktuelle data fra det kanoniske register pr. 01.12.2026 (0.10.0). Resten af over
 | `OMI-SPEC-221` | Arkitektur for referencebibliotek og register | Aktiv | Udkast | 0.2.0 | `docs/specifications/reference-library-registry.md` |
 | `OMI-SPEC-225` | Kilde- og afledningsmodel | Aktiv | Udkast | 0.3.0 | `docs/specifications/source-attribution-model.md` |
 | `OMI-SPEC-230` | Udgivelsesmodel | Aktiv | Udkast | 0.2.0 | `docs/specifications/publishing-model.md` |
-| `OMI-SPEC-240` | Model for gengivelse og publikationsprofil | Aktiv | Udkast | 0.2.0 | `docs/specifications/rendering-publication-profile-model.md` |
+| `OMI-SPEC-240` | Model for gengivelse og publikationsprofil | Aktiv | Udkast | 0.3.0 | `docs/specifications/rendering-publication-profile-model.md` |
 
 ### 6.3 Platform, udveksling og overensstemmelse
 

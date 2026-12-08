@@ -34,7 +34,7 @@ The 25 active Drafts below reflect the current canonical registry, not the histo
 | `OMI-SPEC-221` | Reference Library and Registry Architecture | 0.2.0 |
 | `OMI-SPEC-225` | Source and Derivation Model | 0.3.0 |
 | `OMI-SPEC-230` | Publishing Model | 0.2.0 |
-| `OMI-SPEC-240` | Rendering and Publication Profile Model | 0.2.0 |
+| `OMI-SPEC-240` | Rendering and Publication Profile Model | 0.3.0 |
 | `OMI-SPEC-300` | Plugin Architecture | 0.2.0 |
 | `OMI-SPEC-310` | Platform API | 0.2.0 |
 | `OMI-SPEC-320` | File Format | 0.3.0 |
@@ -47,7 +47,7 @@ The 25 active Drafts below reflect the current canonical registry, not the histo
 
 ## Model review — 2026-12-08
 
-The canonical sources define 737 requirement IDs across 25 active Drafts. The table pairs the reference evidence inspected with a concrete next test for each model. The SPEC-350 and SPEC-360 reviews are implemented in this revision. CI exports the source-bound inventory as `core-requirement-inventory.json`.
+The canonical sources define 740 requirement IDs across 25 active Drafts. The table pairs the reference evidence inspected with a concrete next test for each model. SPEC-240, SPEC-350 and SPEC-360 have executable artifact, coverage and project checks. CI exports the source-bound inventory as `core-requirement-inventory.json`.
 
 | SPEC | Requirement IDs | Reference evidence | Next test |
 |---|---:|---|---|
@@ -68,7 +68,7 @@ The canonical sources define 737 requirement IDs across 25 active Drafts. The ta
 | 221 | 20 | Offline selection and refresh proposals | Interrupt a library refresh and verify that the accepted local selection survives a retry. |
 | 225 | 18 | Source confirmation bound to local content | Compare derivation and rights assertions after passage-level edits and reimport. |
 | 230 | 22 | Planned issues, approvals and artifact bindings | Reconcile a repeated delivery with an actual OJS or OMP publication receipt. |
-| 240 | 53 | Style cascade, page geometry and press options | Compare configured facing margins, bleed and marks with measured PDF page boxes and marks. |
+| 240 | 56 | Style cascade, PDF page boxes, crop strokes, registration targets and mirrored margins on a framed proof | Verify registration ink on individual separations. |
 | 300 | 22 | Plugin activation prerequisites and dependency order | Simulate an interrupted activation and inspect persisted dependency state after restart. |
 | 310 | 23 | Revision preconditions and operation preflight | Send a retried write through two clients and verify that it has one durable effect. |
 | 320 | 72 | Versioned schemas, valid/invalid files and migration review | Compare two readers on retained history and unknown extensions during migration. |

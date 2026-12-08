@@ -24,13 +24,13 @@ keywords:
 |---|---|
 | Identifier | `OMI-SPEC-240` |
 | Title | Rendering and Publication Profile Model |
-| Version | `0.2.0` |
+| Version | `0.3.0` |
 | Status | Draft |
 | Document type | Normative with informative examples |
 | Normative language | English |
 | Editors | Open Manuscript Initiative maintainers |
-| Last updated | 2026-11-29 |
-| Replaces | 0.1.0 Draft |
+| Last updated | 2026-12-08 |
+| Replaces | 0.2.0 Draft |
 | Replaced by | None |
 | Depends on | `OMI-SPEC-100`, `OMI-SPEC-140`, `OMI-SPEC-210` |
 | Used by | `OMI-SPEC-230` |
@@ -1016,7 +1016,81 @@ The print PDF target may declare a press configuration. It distinguishes process
 
 Bounds: 64 styles, 64 available style references, 256 resources, 256 rules per layer, 16 variants per style and 256 UTF-16 units per string. Diagnostics contain codes and structural paths only. The result distinguishes graph validity from configuration readiness; resolved rules contain only the supplied bounded values. This is not a publication approval, proof of rendering success, actual PDF compliance, or byte-identical reproducibility. The existing Studio rendering implementation and OMI-SPEC-230 release profile are unchanged. The unresolved issues above remain open for the full model.
 
+## 21.3 Review of the produced PDF page boxes
+
+**REQ-RPP-248:** An artifact geometry report MUST bind its observations to the exact PDF and print configuration bytes, identify the inspected pages, physical units and comparison tolerance, and distinguish observed geometry from configured values.
+
+**REQ-RPP-249:** A reviewer claiming agreement for a complete document MUST compare each inspected page with the applicable page settings, accounting for page rotation, user units and each physical edge separately. A measured disagreement MUST remain visible when other measurements are unavailable.
+
+**REQ-RPP-250:** A geometry reviewer MUST expose missing evidence, unsupported coordinates and inspection limits. A page-box match alone MUST NOT be presented as evidence of actual ink, mark placement, facing margins, rendering fidelity or PDF/X conformance.
+
+### Reference procedure
+
+The reference accepts the existing rendering-review JSON with target `pdf-print` and one page configuration for the whole document. Run it on the configuration and the final PDF. From the repository root, the following command checks the [sample profile](https://openmanuscript.org/examples/omi-spec-240/page-box-review/a5-profile.json) and a [two-page A5 proof](https://openmanuscript.org/examples/omi-spec-240/page-box-review/a5-proof.pdf).
+
+```sh
+node scripts/review-pdf-page-boxes.mjs \
+  static/examples/omi-spec-240/page-box-review/a5-profile.json \
+  static/examples/omi-spec-240/page-box-review/a5-proof.pdf
+```
+
+The report includes raw SHA-256 digests and one-based page numbers. The trim width and height come from the explicit TrimBox. The four trim-to-bleed distances come from the explicit BleedBox. The four bleed-to-media distances use the MediaBox, including one inherited from the page tree. Coordinates are transformed for clockwise quarter-turn rotation and positive PDF UserUnit before comparison. Page origins may be nonzero. The profile uses ordered box coordinates. Measurements are reported in integer micrometres. Comparisons use unrounded distances and a 50 µm tolerance per measurement. A negative edge distance identifies incorrect nesting even within that tolerance.
+
+Matched measurements return `matched` (exit 0). An observed difference returns `mismatched` (exit 1). Missing explicit boxes, unreadable or encrypted PDFs, profile errors and inspection limits return `indeterminate` (exit 2) unless another measurement establishes a mismatch. A document requiring distinct settings on individual pages is outside this uniform-page procedure. Cropping for display, artwork and printer marks require separate inspection.
+
+The sample was generated with ReportLab. It has 148 × 210 mm trim, 3 mm bleed on every side and a further 5 mm to the media edge. The reference parses page dictionaries in a separate process with a 10-second timeout and a 128 MiB JavaScript heap setting. Input limits are 2 MiB for the profile, 32 MiB for the PDF and 512 pages. These observations describe the supplied artifact only.
+
+## 21.4 Visible crop marks on a print proof (informative)
+
+The `urn:omi:profile:pdf-crop-mark-review:0.1.0` reference procedure exercises REQ-RPP-241 and REQ-RPP-248–250. Use it for a uniform print proof with eight straight, dark crop-mark strokes per page. Each corner has a horizontal and a vertical stroke aligned with the trim edge and extending outward from the bleed. Supply the intended gap from the bleed and the stroke length in micrometres. These two measurements come from the production settings. The existing `marksExtentUm` gives the available extent and cannot supply either measurement by itself.
+
+Install the repository dependencies and Poppler's `pdftoppm` executable. From the repository root, run:
+
+```sh
+node scripts/review-pdf-crop-marks.mjs \
+  static/examples/omi-spec-240/crop-mark-review/a5-crop-profile.json \
+  static/examples/omi-spec-240/crop-mark-review/a5-crop-proof.pdf 1100 4200
+```
+
+The [A5 proof](https://openmanuscript.org/examples/omi-spec-240/crop-mark-review/a5-crop-proof.pdf) was produced by the [Studio RC8 preparation worker](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/fce4885d861db1473b76d5cbc065e9949ad3842c/server/src/services/pressPdfPython.ts) from the two-page proof in §21.3. It uses 3 mm bleed, a 1.1 mm gap, 4.2 mm strokes and a 0.25 pt line width. Its [example profile](https://openmanuscript.org/examples/omi-spec-240/crop-mark-review/a5-crop-profile.json) declares the intended press condition. The example captures the preparation stage before final press conversion.
+
+After the page-box comparison succeeds, the reviewer rasterizes each media page in grayscale at nominal 360 dpi with annotations hidden. The report binds the exact input bytes, gap, length and rasterizer version. For each of the eight expected strokes it inspects the interior and a short clear interval beyond both ends. The narrow dark run must stay centred within 1.5 pixels of the trim line. Antialiasing and raster resolution limit the measurement. The test observes printed appearance and cannot identify the operator or colour separation that produced a line.
+
+A missing, displaced or shortened stroke yields `mismatched` with its page, corner and direction. A solid dark patch or overlapping artwork that obscures a measurement yields `indeterminate`. Known mismatches take precedence over inconclusive strokes. CLI exit codes are 0, 1 and 2, respectively for `matched`, `mismatched` and `indeterminate`. The reference accepts gaps of at least 0.4 mm and lengths of at least 1 mm. The sum must fit the declared extent. Raster budgets are 24 megapixels per page, 160 megapixels per review, 6,000 pixels on the longest edge, 5 seconds per page and 30 seconds for the raster stage. An exhausted budget leaves affected pages indeterminate. Registration targets, colour bars, artwork margins and independent PDF/X verification remain separate observations.
+
+## 21.5 Visible registration targets on a print proof (informative)
+
+The `urn:omi:profile:pdf-registration-mark-review:0.1.0` procedure exercises REQ-RPP-241 and REQ-RPP-248–250 for proofs with four circular registration targets per page. Each target has a 3 mm radius and two perpendicular diameters. Its centre aligns with the midpoint of the corresponding trim edge. Supply the intended gap from the bleed edge to the nearest point of the ring in micrometres. The minimum gap is 400 µm and the gap plus the 6 mm diameter must fit the declared marks extent.
+
+```sh
+node scripts/review-pdf-registration-marks.mjs \
+  static/examples/omi-spec-240/registration-mark-review/a5-registration-profile.json \
+  static/examples/omi-spec-240/registration-mark-review/a5-registration-proof.pdf 1100
+```
+
+The [two-page A5 proof](https://openmanuscript.org/examples/omi-spec-240/registration-mark-review/a5-registration-proof.pdf) was generated by the Studio preparation worker identified in §21.4 with 3 mm bleed, a 1.1 mm gap and 0.25 pt lines. Its [print profile](https://openmanuscript.org/examples/omi-spec-240/registration-mark-review/a5-registration-profile.json) requests registration targets independently of crop marks.
+
+The reviewer uses the same page-box prerequisite, grayscale rasterizer, budgets and exit codes as §21.4. At nominal 360 dpi it samples the entire ring and both diameters at intervals of at most one pixel. Each sample needs a dark pixel within 1.6 pixels. A missing component or misplaced target yields `mismatched`. A solid 7 × 7 pixel patch in the target window, or extra ink farther than 2.5 pixels from an otherwise complete target, yields `indeterminate`. The report identifies the displayed page edge for each target. This checks the composite appearance. Ink coverage on individual separation plates requires separate evidence.
+
+## 21.6 Measuring mirrored margins on a facing-page proof (informative)
+
+The `urn:omi:profile:pdf-facing-margin-review:0.1.0` procedure exercises REQ-RPP-234, REQ-RPP-235 and REQ-RPP-250. Give the layout engine a calibration document with a thin, dark rectangular frame marking the **outer boundary of the content area** on each page. Keep all other artwork inside the frame and leave a clear strip immediately inside the border. The method measures the frame relative to the displayed TrimBox. It is intended for controlled proofs. A paragraph, a running head or an illustration in a finished publication cannot establish the location of its layout frame.
+
+The [editable Writer source](https://openmanuscript.org/examples/omi-spec-240/facing-margin-review/a5-facing-proof.fodt) uses a mirrored A5 page style with a 0.25 mm border. The [three-page proof](https://openmanuscript.org/examples/omi-spec-240/facing-margin-review/a5-facing-proof.pdf) was exported with LibreOffice Writer. Its explicit TrimBox and BleedBox were set to its MediaBox after export for this zero-bleed example. The [print profile](https://openmanuscript.org/examples/omi-spec-240/facing-margin-review/a5-facing-profile.json) requests left binding, an odd first page, 26 mm inner, 16 mm outer, 20 mm top and 24 mm bottom margins.
+
+```sh
+node scripts/review-pdf-facing-margins.mjs \
+  static/examples/omi-spec-240/facing-margin-review/a5-facing-profile.json \
+  static/examples/omi-spec-240/facing-margin-review/a5-facing-proof.pdf
+```
+
+After page-box verification, the reviewer rasterizes each media page as in §21.4. Within the displayed trim it finds the outermost dark pixels, checks for four continuous narrow sides, then measures each distance to the outer edge of the frame. The report records physical page number, declared parity, expected and measured margins in micrometres, and each edge differing by more than **0.20 mm**. In the example the measured left margin alternates between approximately 26, 16 and 26 mm. Right binding reverses the expected side, as does changing the starting parity.
+
+At least two physical pages and a difference greater than 0.40 mm between inner and outer margins are needed to distinguish mirroring at this tolerance. A blank page, a broken frame or unrelated marginal ink that prevents frame detection yields `indeterminate`. A measurable error on another page still yields an overall `mismatched`. Raster budgets and CLI exit codes are those of §21.4.
+
 ## 22. Change history
+
+- **0.3.0 — 2026-12-08:** Added three requirements and a reference review of the final PDF's physical page boxes. The configuration profile remains at 0.1.0.
 
 - **0.2.0 — 2026-11-29:** Added 16 permanent requirements and bounded cascade, geometry, press and capability review profile; Draft retained.
 - **0.1.0 — 2026-09-09:** Initial Draft created from reserved `OMI-SPEC-240`; defines publication profiles, reusable publication styles, output targets, deterministic cascade, rendering provenance, validation, interoperability, security, accessibility and internationalisation requirements.
