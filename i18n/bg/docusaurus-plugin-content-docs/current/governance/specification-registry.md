@@ -162,8 +162,8 @@ OMI използва диапазони от числа, базирани на �
 | `OMI-SPEC-320` | Формат на файла | Активен | Чернова | 0.3.0 | `docs/specifications/file-format.md` |
 | `OMI-SPEC-330` | Контейнерна архитектура | Активен | Чернова | 0.2.0 | `docs/specifications/container-architecture.md` |
 | `OMI-SPEC-340` | Модел за импорт и експорт | Активен | Чернова | 0.8.0 | `docs/specifications/import-export-model.md` |
-| `OMI-SPEC-350` | Модел за възможности и съответствие | Активен | Чернова | 0.1.0 | `docs/specifications/capability-conformance-model.md` |
-| `OMI-SPEC-360` | Модел на научноизследователски проект | Активен | Чернова | 0.1.0 | `docs/specifications/research-project-model.md` |
+| `OMI-SPEC-350` | Модел за възможности и съответствие | Активен | Чернова | 0.2.0 | `docs/specifications/capability-conformance-model.md` |
+| `OMI-SPEC-360` | Модел на научноизследователски проект | Активен | Чернова | 0.2.0 | `docs/specifications/research-project-model.md` |
 
 ## 7. Регистър на зависимостите
 

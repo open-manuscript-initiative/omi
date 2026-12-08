@@ -5,7 +5,7 @@ title: Megvalósítási állapotmátrix
 
 import EvidenceLink from '@site/src/components/EvidenceLink';
 
-## Aktuális specifikációverziók – 2026. november 30.
+## Aktuális specifikációverziók – 2026. december 8.
 
 Az alábbi 25 aktív tervezet a kanonikus regiszter aktuális verzióit mutatja, nem a történeti bizonyítékleltárt. Ez nem életciklus-előrelépés vagy független megfelelőségi igazolás. [Canonical registry](https://openmanuscript.org/docs/governance/specification-registry/).
 
@@ -36,10 +36,42 @@ Az alábbi 25 aktív tervezet a kanonikus regiszter aktuális verzióit mutatja,
 | `OMI-SPEC-320` | Fájlformátum | 0.3.0 |
 | `OMI-SPEC-330` | Konténerarchitektúra | 0.2.0 |
 | `OMI-SPEC-340` | Import- és exportmodell | 0.8.0 |
-| `OMI-SPEC-350` | Képesség- és megfelelőségi modell | 0.1.0 |
-| `OMI-SPEC-360` | Kutatási projektmodell | 0.1.0 |
+| `OMI-SPEC-350` | Képesség- és megfelelőségi modell | 0.2.0 |
+| `OMI-SPEC-360` | Kutatási projektmodell | 0.2.0 |
 
 {/* current-draft-versions:end */}
+
+## A 25 modell felülvizsgálata – 2026. december 8.
+
+A 25 aktív tervezetben 737 követelményazonosító szerepel. A táblázat modellenként mutatja a megvizsgált példákat és a következő ellenőrizhető lépést. A 350-es és a 360-as modellhez ebben a változatban elkészült az új referenciaellenőrző. A CI a forrásváltozathoz kötött követelményjegyzéket `core-requirement-inventory.json` néven teszi elérhetővé.
+
+| SPEC | Követelményazonosítók | Vizsgált terület | Következő vizsgálat |
+|---|---:|---|---|
+| 000 | 14 | Szemantikai pillanatkép és exportálási adatvédelmi példák | Két független exportáló eredményén ellenőrizni a privát adatok kizárását. |
+| 100 | 16 | Dokumentumfa és helyi szerkesztési példák | Két szerkesztőben megnyitni és menteni ugyanazt a kéziratot, majd összevetni a hierarchiát és a sorrendet. |
+| 110 | 12 | Unicode-tartományok és pontszerű horgonyok feloldása | Követni ugyanazt a horgonyt egy bekezdés szétválasztása, majd egyesítése után. |
+| 120 | 18 | Objektumazonosítók és kapcsolati példák | Külön szerkesztett gyűjtemények egyesítésekor ellenőrizni az objektumok azonosságát. |
+| 130 | 18 | Megjegyzésszálak és olvasói nézetek | Szerkesztőváltás előtt és után összevetni a privát megjegyzések láthatóságát. |
+| 140 | 18 | Metaadat-állítások és nyelvi változatok | OJS-export és visszaimportálás után ellenőrizni az egymásnak ellentmondó nyelvi változatokat. |
+| 150 | 62 | Közreműködői hozzárendelés és azonosítók | Lejárt szolgáltatói igazolással és javított személlyel megismételni az azonosítást. |
+| 160 | 28 | Elágazások, egyesítések és törlési rekordok | Visszajátszani egy elágazó előzményt, és az eredményt összevetni a mentett kézirattal. |
+| 170 | 43 | Forrásfrissesség, metaadatok és teljes szöveg fordítása | Egy forrásszakasz két célszakaszra bontása után megismételni a fordítás ellenőrzését. |
+| 180 | 46 | Validálási jelentések és frissesség | Két validátor hibajelzéseinek helyét és teljességét azonos bemeneteken összevetni. |
+| 190 | 54 | Jogosultságok, tiltások és szabályzatverziók | Futó munkamenetben visszavonni a jogosultságot, majd ellenőrizni a következő mentést. |
+| 200 | 20 | Bírálati fordulók, revíziók és láthatóság | Ugyanazon kettős vak bírálat szerzői és lektori exportját összevetni. |
+| 210 | 20 | Hivatkozáscsoportok, pontos helyek és célrekordok | Natív alkalmazásban mentett, szerkesztett jegyzetek csoportos hivatkozásait ellenőrizni. |
+| 220 | 22 | Azonosítók, eredet és eltérő bibliográfiai rekordok | Két eltérő szolgáltatói válasz hatását ellenőrizni ugyanazon a helyi rekordon. |
+| 221 | 20 | Offline kiválasztás és frissítési javaslatok | Megszakított frissítés újrapróbálásakor ellenőrizni a jóváhagyott helyi válogatást. |
+| 225 | 18 | Forrásjóváhagyás a helyi tartalomhoz kötve | Szövegrész szerkesztése és visszaimportálása után összevetni az eredetre és jogokra vonatkozó állításokat. |
+| 230 | 22 | Tervezett lapszám, jóváhagyás és kimeneti fájlok | Ismételt átadáskor összevetni a kiadványt az OJS vagy az OMP átvételi igazolásával. |
+| 240 | 53 | Stílusöröklés, oldalgeometria és nyomdai beállítások | A tükörmargót, kifutót és jeleket összevetni a létrejött PDF mért oldalhatáraival és jeleivel. |
+| 300 | 22 | Bővítmények előfeltételei és függőségi sorrendje | Megszakított aktiválás után újraindítani a rendszert és ellenőrizni a függőségek állapotát. |
+| 310 | 23 | Revíziós előfeltételek és műveleti ellenőrzés | Két klienssel megismételni egy írást, és ellenőrizni, hogy csak egyszer módosult az adat. |
+| 320 | 72 | Verziózott sémák, érvényes és hibás fájlok, migráció | Két olvasóval ellenőrizni az előzmények és az ismeretlen bővítmények megőrzését migrációkor. |
+| 330 | 20 | Archívumbájtok és közös Studio-mintacsomag | Második csomagíróval ellenőrizni a jegyzéket, a médiafájlokat és az előzmények ellenőrzőösszegeit. |
+| 340 | 34 | Hat formátum útvonaltesztjei és adatvesztési jelentései | Jegyzetes mintát megnyitni és menteni egy pontosan azonosított natív alkalmazásban, majd újra megvizsgálni. |
+| 350 | 38 | Forráshoz kötött tesztlefedettség ebben a módosításban | Másik megvalósítás önálló tesztfutásával is előállítani a jelentést. |
+| 360 | 24 | A meglévő mintára épülő projekt- és csatolmányellenőrzés ebben a módosításban | Archívumolvasóval és tartós mentési igazolással is ellenőrizni ugyanazokat a projekt- és erőforrás-azonosítókat. |
 
 **OMI-SPEC-340 Draft 0.8.0:** A 0.8.0-s tervezet a kanonikus adatcsere-architektúra kísérleti szerződéseit és referenciaellenőrzőit konszolidálja (#331–#343; 13.65–13.73. szakasz). A leképezési, verzióegyeztetési, konverziós és veszteségjelentési modellek mellett 135 diagnosztikai kód (angol, magyar és német üzenetekkel), 24 invariáns, három megfelelőségi osztály, 12 kanonikus import/export ág, 36 útvonal és 72 tesztterv készült. A kétlépcsős bizonyítékkezelés, a helyi és külső validátorok, a biztonsági, adatvédelmi és akadálymentességi vizsgálatok, a Studio-adapterszerződések és a 12 kapuból álló megfelelőségi ellenőrző is bekerültek. A konszolidált #338 és #343 valamennyi PR-hez indított CI-munkafolyamata sikeres. Ez nem igazolja az éles konverziót, a teljes natív interoperabilitást vagy a Studio tényleges integrációját. A 34 normatív követelmény, a meglévő séma- és profilazonosítók, a szerződések rögzített verziókötése és a Draft állapot változatlan.
 
