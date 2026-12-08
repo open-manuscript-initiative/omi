@@ -2,12 +2,12 @@
 id: capability-conformance-model
 title: OMI-SPEC-350 — Képesség- és megfelelőségi modell
 sidebar_label: Képesség és megfelelőség
-description: Az OMI-SPEC-350 Draft 0.1.0 magyar nyelvű, tájékoztató áttekintése.
+description: Az OMI-SPEC-350 Draft 0.2.0 magyar nyelvű, tájékoztató áttekintése.
 ---
 
 # OMI-SPEC-350 — Képesség- és megfelelőségi modell
 
-**Állapot:** Draft 0.1.0 — 2026. október 31.
+**Állapot:** Draft 0.2.0 — 2026. december 8.
 
 **Ez magyar nyelvű, tájékoztató összefoglaló, nem teljes normatív fordítás.** A hiteles [angol OMI-SPEC-350](https://openmanuscript.org/docs/specifications/capability-conformance-model/) `REQ-CON-001`–`REQ-CON-038` követelményeket tartalmaz. A tervezet közzététele nem jelent tanúsítást.
 
@@ -24,6 +24,8 @@ Elválasztja egymástól az alkalmazásban **elérhető funkciót**, a **dokumen
 5. **Lefedettség és minősítés:** az eredmény lehet megfelelő, nem megfelelő vagy nem eldönthető. Ismert, kötelező követelmény megsértése nem megfelelő eredményt jelent; bizonyítékhiány esetén az eredmény nem eldönthető.
 6. **Önértékelés és független vizsgálat:** a fejlesztő saját tesztje és az elkülönült ellenőrző vizsgálat külön szint. Egy saját CI-futás önmagában nem független tanúsítás.
 7. **Érvényesség:** az állítás a konkrét buildhez, szabványverzióhoz, tesztkészlethez, függőségekhez és környezethez kötődik; változásuk után új bizonyíték válhat szükségessé.
+
+A 0.2.0-s tervezethez készült ellenőrző a kanonikus követelményjegyzékhez, a tesztterv fájljához és a megadott buildhez köti a futást. A jelentésből követelményenként kiolvasható, hogy mely esetek futottak le, milyen eredménnyel, és hol hiányzik még teszt.
 
 ## Kapcsolat a többi szabvánnyal
 

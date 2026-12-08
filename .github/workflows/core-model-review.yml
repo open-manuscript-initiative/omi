@@ -9,6 +9,14 @@ on:
       - 'static/schemas/omi-core-snapshot-0.1.schema.json'
       - 'static/tools/core-snapshot-validator-0.1.mjs'
       - 'static/evidence/**'
+      - 'scripts/spec-requirement-inventory.mjs'
+      - 'scripts/review-case-coverage.mjs'
+      - 'scripts/run-research-project-coverage.mjs'
+      - 'scripts/review-research-project.mjs'
+      - 'static/examples/research-project/**'
+      - 'static/schemas/research-project-0.1.schema.json'
+      - 'tests/case-coverage-review.test.mjs'
+      - 'scripts/parse-unique-json.mjs'
       - 'scripts/validate-core-review.mjs'
       - 'scripts/core-validation-behaviors.mjs'
       - 'scripts/validate-core-implementation-evidence.mjs'
@@ -43,6 +51,8 @@ jobs:
           OMI_REQUIRE_XMLLINT: '1'
       - run: node scripts/validate-core-review.mjs --report test-results/core-review.json
       - run: node scripts/validate-core-implementation-evidence.mjs --report test-results/core-implementation-evidence.json
+      - run: node scripts/spec-requirement-inventory.mjs > test-results/core-requirement-inventory.json
+      - run: node scripts/run-research-project-coverage.mjs "$GITHUB_SHA" > test-results/core-research-project-coverage.json
       - uses: actions/upload-artifact@v4
         with:
           name: core-review-evidence
