@@ -2,27 +2,31 @@
   "checkedAt": "2026-12-08",
   "source": {
     "version": "1.0.0-rc.8",
-    "sha": "e567d69111fc36caf24a86dc42a82f1ce1d61a69",
-    "url": "https://github.com/open-manuscript-initiative/open-manuscript-studio/tree/e567d69111fc36caf24a86dc42a82f1ce1d61a69"
+    "sha": "fce4885d861d",
+    "url": "https://github.com/open-manuscript-initiative/open-manuscript-studio/tree/fce4885d861d"
   },
   "web": {
-    "version": "1.0.0-rc.7",
-    "sha": "4d4212c",
-    "build": "4883",
-    "builtAt": "2026-12-08T00:15:00Z",
+    "version": "1.0.0-rc.8",
+    "sha": "fce4885",
+    "build": "4888",
+    "builtAt": "2026-12-08T03:56:00Z",
     "url": "https://studio.openmanuscript.org"
   },
   "android": {
-    "version": "1.0.0-rc.7",
-    "builtAt": "2026-12-06",
-    "buildUrl": "https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/47691432144",
-    "artifactUrl": "https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/47691432144/artifacts/16005694776",
-    "expiresAt": "2027-01-05",
-    "sha": "c4f088e85fb8af8be6e03fdce265e697d28cd4d4"
+    "version": "1.0.0-rc.8",
+    "builtAt": "2026-12-08",
+    "buildUrl": "https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/47981184294",
+    "artifactUrl": "https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/47981184294/artifacts/16133511997",
+    "expiresAt": "2027-03-08",
+    "sha": "fce4885d861db1473b76d5cbc065e9949ad3842c"
   },
   "desktop": {
     "version": "0.3.0-beta.13",
-    "releaseUrl": "https://github.com/open-manuscript-initiative/open-manuscript-studio/releases/tag/v0.3.0-beta.13"
+    "releaseUrl": "https://github.com/open-manuscript-initiative/open-manuscript-studio/releases/tag/v0.3.0-beta.13",
+    "candidate": {
+      "version": "1.0.0-rc.8",
+      "buildUrl": "https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/47981184294"
+    }
   },
   "windowsStore": {
     "url": "https://apps.microsoft.com/search?query=Open%20Manuscript%20Studio",
