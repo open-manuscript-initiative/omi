@@ -1,0 +1,62 @@
+{
+  "profile": "urn:omi:profile:rendering-profile-review:0.1.0",
+  "publicationProfile": {
+    "id": "A5-facing-proof",
+    "version": "1",
+    "styles": [
+      {
+        "id": "body",
+        "version": "1"
+      }
+    ],
+    "defaultStyle": {
+      "id": "body",
+      "version": "1"
+    },
+    "baselineRules": []
+  },
+  "styles": [
+    {
+      "id": "body",
+      "version": "1",
+      "rules": [],
+      "variants": []
+    }
+  ],
+  "target": "pdf-print",
+  "renderer": {
+    "id": "reference",
+    "version": "1"
+  },
+  "resources": [],
+  "rendererBaseline": [],
+  "overrides": [],
+  "page": {
+    "trimWidthUm": 148000,
+    "trimHeightUm": 210000,
+    "margins": {
+      "mode": "facing",
+      "startParity": "odd",
+      "binding": "left",
+      "inner": 26000,
+      "outer": 16000,
+      "top": 20000,
+      "bottom": 24000
+    },
+    "bleedUm": {
+      "left": 0,
+      "right": 0,
+      "top": 0,
+      "bottom": 0
+    },
+    "mediaAllowanceUm": {
+      "left": 0,
+      "right": 0,
+      "top": 0,
+      "bottom": 0
+    },
+    "noteOverflow": "continue",
+    "runningHeads": false,
+    "pageNumbers": false
+  }
+}
