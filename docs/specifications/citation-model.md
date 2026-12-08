@@ -18,7 +18,7 @@ sidebar_position: 14
 | Document type | Normative Draft; earlier conceptual sections informative |
 | Normative language | English |
 | Editors | OMI maintainers |
-| Last updated | 2026-11-29 |
+| Last updated | 2026-12-08 |
 | Replaces | 0.2.0 Draft |
 | Depends on | OMI-SPEC-110@0.2.0, OMI-SPEC-120@0.3.0, OMI-SPEC-220@0.1.0, OMI-SPEC-221@0.1.0 |
 | Schema | [Bounded citation snapshot schema](https://openmanuscript.org/schemas/omi-citation-snapshot-0.1.schema.json) |
@@ -80,6 +80,8 @@ Each occurrence has a stable ID, target ID, anchor ID, ordered locators, mode, o
 The reference validator distinguishes missing/invalid graph references from non-resolved target status. Missing targets or anchors, duplicate identities, invalid scope, unsupported numeric range semantics or incompatible group membership invalidate the projection. Non-resolved target stubs retain their occurrences and produce a separate readiness finding. A valid-within-scope result is local structural/reference validity only. The separate readiness field is ready-within-scope only if every cited target stub is resolved and the graph is valid; otherwise not-ready or indeterminate. Uncited stubs do not create occurrences or readiness findings. This is not bibliography completeness, source verification, style/rendering validity or publication authorization. Actual bibliography-only selections and OMI-SPEC-225 derivations belong to their own models and are not included.
 
 Bounds: 256 targets, 256 occurrences, 256 groups; 16 locators per occurrence and 64 members per group; 256 UTF-16 units per local identifier/locator/affix; anchor profile limits apply independently. Resource exhaustion yields indeterminate. Outputs contain stable codes and structural paths only. No manuscript text, identifiers, or locator strings are copied into diagnostics. No source or target data are mutated. Unknown extensions and richer locators must be retained or explicitly reported unsupported, not discarded by a migration filter.
+
+The [citation library exchange check](./reference-library-registry.md#citation-library-comparison) compares ordered locators, occurrence targets and group membership across two checked manuscript snapshots. Its folio example detects a change from recto to verso even though both occurrences are individually valid.
 
 ## Compatibility and review gates
 

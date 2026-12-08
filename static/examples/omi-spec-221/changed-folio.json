@@ -1,0 +1,177 @@
+{
+  "profile": "urn:omi:profile:reference-library-review:0.1.0",
+  "documentId": "sample",
+  "revisionId": "r1",
+  "bibliography": {
+    "profile": "urn:omi:profile:bibliographic-snapshot-review:0.1.0",
+    "records": [
+      {
+        "id": "b1",
+        "level": "manifestation",
+        "type": "book",
+        "status": "resolved",
+        "titles": [
+          {
+            "id": "t1",
+            "value": "Városi jegyzőkönyv",
+            "language": "hu",
+            "role": "original",
+            "selected": true,
+            "source": {
+              "kind": "user",
+              "reference": "local"
+            }
+          }
+        ],
+        "identifiers": [],
+        "contributors": []
+      },
+      {
+        "id": "b2",
+        "level": "manifestation",
+        "type": "book",
+        "status": "resolved",
+        "titles": [
+          {
+            "id": "t2",
+            "value": "Levéltári mutató",
+            "language": "hu",
+            "role": "original",
+            "selected": true,
+            "source": {
+              "kind": "user",
+              "reference": "local"
+            }
+          }
+        ],
+        "identifiers": [],
+        "contributors": []
+      },
+      {
+        "id": "b3",
+        "level": "manifestation",
+        "type": "book",
+        "status": "resolved",
+        "titles": [
+          {
+            "id": "t3",
+            "value": "Forrásjegyzék",
+            "language": "hu",
+            "role": "original",
+            "selected": true,
+            "source": {
+              "kind": "user",
+              "reference": "local"
+            }
+          }
+        ],
+        "identifiers": [],
+        "contributors": []
+      }
+    ],
+    "agents": [],
+    "relations": []
+  },
+  "citations": {
+    "profile": "urn:omi:profile:citation-snapshot-review:0.1.0",
+    "documentId": "sample",
+    "revisionId": "r1",
+    "anchorSnapshot": {
+      "profile": "urn:omi:profile:anchor-snapshot-review:0.1.0",
+      "documentId": "sample",
+      "revisionId": "r1",
+      "objects": [
+        {
+          "id": "text",
+          "text": "Források"
+        }
+      ],
+      "anchors": [
+        {
+          "id": "a",
+          "targets": [
+            {
+              "objectId": "text",
+              "revisionId": "r1",
+              "selector": {
+                "kind": "object"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "targets": [
+      {
+        "id": "b1",
+        "status": "resolved",
+        "recordRevisionId": "v1"
+      },
+      {
+        "id": "b2",
+        "status": "resolved",
+        "recordRevisionId": "v1"
+      }
+    ],
+    "occurrences": [
+      {
+        "id": "c1",
+        "targetId": "b1",
+        "anchorId": "a",
+        "mode": "note-citation",
+        "locators": [
+          {
+            "type": "folio",
+            "interpretation": "lexical",
+            "value": "12v"
+          }
+        ]
+      },
+      {
+        "id": "c2",
+        "targetId": "b2",
+        "anchorId": "a",
+        "mode": "note-citation",
+        "locators": [
+          {
+            "type": "page",
+            "interpretation": "positive-decimal",
+            "value": "8"
+          }
+        ]
+      }
+    ],
+    "groups": [
+      {
+        "id": "g",
+        "anchorId": "a",
+        "members": [
+          "c1",
+          "c2"
+        ]
+      }
+    ]
+  },
+  "entries": [
+    {
+      "recordId": "b1",
+      "revisionId": "v1",
+      "selection": "automatic",
+      "protectedTitleIds": []
+    },
+    {
+      "recordId": "b2",
+      "revisionId": "v1",
+      "selection": "automatic",
+      "protectedTitleIds": []
+    },
+    {
+      "recordId": "b3",
+      "revisionId": "v1",
+      "selection": "include",
+      "protectedTitleIds": []
+    }
+  ],
+  "candidates": [],
+  "proposals": []
+}

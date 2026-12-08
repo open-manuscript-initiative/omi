@@ -18,7 +18,7 @@ sidebar_position: 13
 | Document type | Normative Draft; earlier conceptual sections informative |
 | Normative language | English |
 | Editors | OMI maintainers |
-| Last updated | 2026-11-29 |
+| Last updated | 2026-12-08 |
 | Replaces | 0.1.0 Draft |
 | Depends on | OMI-SPEC-120@0.3.0, OMI-SPEC-140@0.2.0, OMI-SPEC-150@0.2.0 |
 | Schema | [Bounded bibliographic snapshot schema](https://openmanuscript.org/schemas/omi-bibliographic-snapshot-0.1.schema.json) |
@@ -88,6 +88,8 @@ Identifiers of type archival-code require a repository agent stub of kind organi
 Contributors reference included agent stubs; role and optional position are separate from authorship verification. Positions, where supplied, are unique per record and role. Relations use typed directed edges between local records: expression-of, manifestation-of, item-of, part-of, version-of, translation-of, corrects, retracts and supplements. The first three require their declared adjacent levels; containment and level hierarchy combined must be acyclic. Other relations do not imply equivalence. Self-relations and duplicate edges are rejected. This does not validate historical claims about the relationships.
 
 Bounds: 256 records, 256 agents, 512 relationships; 32 title, identifier and contribution assertions per record; 256 UTF-16 units per string. Diagnostics use structural paths and codes, never manuscript excerpts, identifier values or titles. A valid-within-scope result means local consistency only. A separate readiness result concerns record status and identifier conflicts, not external access, source truth, publication authorization or citation completeness. No records are mutated, fetched or merged.
+
+The [citation library exchange check](./reference-library-registry.md#citation-library-comparison) compares complete local records, agent declarations and typed relations across two checked snapshots. Changes in titles, assertion provenance and contributor order are reported separately from changes in occurrence-specific locators.
 
 ## Compatibility and review gates
 

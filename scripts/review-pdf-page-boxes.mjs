@@ -1,10 +1,12 @@
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { createReadStream, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import Ajv2020 from 'ajv/dist/2020.js';
 import { evaluateRenderingProfile } from '../static/tools/rendering-profile-review-0.1.mjs';
+import { limitedFile } from './read-limited-file.mjs';
+export { limitedFile };
 import { parseUniqueJson } from './parse-unique-json.mjs';
 
 const schema = JSON.parse(readFileSync(new URL('../static/schemas/omi-rendering-profile-0.1.schema.json', import.meta.url)));
@@ -89,17 +91,6 @@ export function reviewPdfPageBoxes(profileBytes, pdfBytes) {
   if (pages.some(p => p.differences.length)) outcome = 'mismatched';
   else if (pages.some(p => p.unavailable.length)) outcome = 'indeterminate';
   return { ...binding, outcome, pages };
-}
-
-export async function limitedFile(path, limit) {
-  const chunks = [];
-  let size = 0;
-  for await (const chunk of createReadStream(path)) {
-    size += chunk.length;
-    if (size > limit) throw new Error('INPUT_LIMIT');
-    chunks.push(chunk);
-  }
-  return Buffer.concat(chunks, size);
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

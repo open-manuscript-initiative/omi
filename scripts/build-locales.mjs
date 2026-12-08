@@ -1,3 +1,6 @@
+import {mkdir, writeFile} from 'node:fs/promises';
+import {join} from 'node:path';
+import {collectRequirementInventory} from './spec-requirement-inventory.mjs';
 import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import config from '../docusaurus.config.js';
@@ -29,4 +32,12 @@ for (const locale of locales) {
   const result = spawnSync(process.execPath, [cli, 'build', '--locale', locale], {cwd: root, stdio: 'inherit'});
   if (result.error) throw result.error;
   if (result.status !== 0) process.exit(result.status ?? 1);
+}
+
+// The root language owns shared downloads when CI builds language groups separately.
+if (locales.includes(config.i18n.defaultLocale)) {
+  const directory = join(root, 'build/evidence');
+  await mkdir(directory, {recursive: true});
+  await writeFile(join(directory, 'current-spec-requirements.json'),
+    JSON.stringify(await collectRequirementInventory(), null, 2) + '\n');
 }

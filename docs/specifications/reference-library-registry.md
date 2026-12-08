@@ -18,7 +18,7 @@ sidebar_position: 15
 | Document type | Normative Draft; earlier conceptual sections informative |
 | Normative language | English |
 | Editors | OMI maintainers |
-| Last updated | 2026-11-29 |
+| Last updated | 2026-12-08 |
 | Replaces | 0.1.0 Draft |
 | Depends on | OMI-SPEC-140, OMI-SPEC-210@0.3.0, OMI-SPEC-220@0.2.0 |
 | Schema | [Bounded reference library schema](https://openmanuscript.org/schemas/omi-reference-library-0.1.schema.json) |
@@ -82,6 +82,20 @@ Candidates describe a provider outcome using provider ID, retrieval instant, can
 The validator returns validity of the supplied relationships and a separate readiness result. The bibliographic and citation validators' incomplete inspections are propagated. Local unresolved records or conflicts block readiness only when selected or when a subordinate finding cannot safely be scoped; the implementation conservatively propagates all subordinate bibliographic readiness findings for this first profile. Pending refreshes alone do not erase a valid local record. The separate bibliography-selection function returns only local selected record IDs after structural consistency validation; it is not a public export or access decision. It never returns candidate metadata, personal-library IDs or private query content. No network access, automatic merging or mutation is performed.
 
 Limits: 256 entries, 256 provider candidates, 256 proposals, 32 changes per proposal, 32 protected assertion references per entry, and 256 UTF-16 units per local string. Subordinate profile limits apply. Diagnostics contain structural paths and codes only. No actual provider lookup, credentials, external URLs, permissions, full metadata refresh, source-derivation mapping, identity merge, historical replay, CSL/JATS export or independent conformance is established.
+
+## Citation library exchange check {/* #citation-library-comparison */}
+
+This local procedure checks preservation across two library snapshots of the same manuscript revision. It exercises REQ-CIT-016, REQ-BIB-022 and REQ-LIB-018 together. The [source example](https://openmanuscript.org/examples/omi-spec-221/manuscript.json) cites two works in a group and explicitly includes a third, uncited work. The [returned example](https://openmanuscript.org/examples/omi-spec-221/changed-folio.json) changes the first locator from `12r` to `12v`. Both inputs pass the individual model validators. Run from the OMI repository after installing the dependencies with `npm ci`.
+
+```sh
+node scripts/compare-citation-libraries.mjs static/examples/omi-spec-221/manuscript.json static/examples/omi-spec-221/changed-folio.json
+```
+
+The example returns `mismatched` with `changed: ["occurrences"]`. The report binds each accepted-size input to its raw SHA-256 digest and records its editorial readiness separately. An unchanged unresolved reference can therefore match while remaining unready.
+
+The check compares anchor objects and selectors, targets, occurrences, groups, records, agents, relations and manuscript library entries by local ID. It preserves locator and group-member order, exact strings, record revisions, contributor and title arrays, supplied source attribution, bibliography selection flags and protected-title membership. Reordering ID-keyed declarations or JSON object keys alone preserves the comparison. The check excludes registry searches, candidates, refresh proposals, display order of the bibliography and rendered citation text.
+
+The CLI accepts UTF-8 JSON files up to 2 MiB each, rejects duplicate keys, and checks both schemas and local references before comparing. Exit codes are 0 for agreement, 1 for an observed change and 2 for an inconclusive comparison, including invalid input or different manuscript revisions. Reports return changed categories without copying private field values. This procedure compares supplied snapshots. End-to-end evidence for an exporter requires an independently captured returned snapshot from that exporter.
 
 ## Compatibility and review gates
 
