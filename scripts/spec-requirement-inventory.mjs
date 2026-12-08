@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
-import { resolve } from 'node:path';
+import { posix, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = new URL('../', import.meta.url);
@@ -13,13 +13,19 @@ export async function collectRequirementInventory() {
   const modelIds = new Set();
   const owners = new Map();
   for (const line of section.split('\n').filter(line => line.startsWith('| `OMI-SPEC-'))) {
-    const [identifier, title, allocation, status, version, path] =
+    const [identifier, titleCell, allocation, status, version, path] =
       line.slice(1, -1).split('|').map(cell => cell.trim().replace(/^`(.*)`$/, '$1'));
     if (modelIds.has(identifier)) throw new Error('Duplicate registry entry: ' + identifier);
     modelIds.add(identifier);
     if (allocation !== 'Active') continue;
+    const link = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(titleCell);
+    const title = link?.[1] ?? titleCell;
     const source = await readFile(new URL(path, root));
     const text = source.toString('utf8');
+    const frontMatter = text.split('---', 3)[1] ?? '';
+    const docId = /^id: ([\w-]+)$/m.exec(frontMatter)?.[1] ?? posix.basename(path, '.md');
+    const url = '/' + posix.join(posix.dirname(path), docId) + '/';
+    if (link && link[2] !== url) throw new Error('Registry link disagrees with document route: ' + identifier);
     const lines = text.split('\n');
     for (const [field, expected] of [['Identifier', identifier], ['Version', version], ['Status', status]]) {
       const row = lines.find(line => line.startsWith('| ' + field + ' |'));
@@ -44,7 +50,7 @@ export async function collectRequirementInventory() {
       requirements.push(id);
     }
     if (!requirements.length) throw new Error('No requirement declarations for ' + identifier);
-    models.push({ identifier, title, status, version, path, sourceSha256: createHash('sha256').update(source).digest('hex'), requirements });
+    models.push({ identifier, title, status, version, path, url, sourceSha256: createHash('sha256').update(source).digest('hex'), requirements });
   }
   if (!models.length) throw new Error('Empty active registry');
   return models;

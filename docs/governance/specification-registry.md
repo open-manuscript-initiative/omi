@@ -123,45 +123,49 @@ Development ended before the specification became Stable. The identifier remains
 
 ## 6. Canonical specification registry
 
+The [current machine-readable requirement inventory](https://openmanuscript.org/evidence/current-spec-requirements.json) lists the normative requirement IDs, version, canonical path and SHA-256 source digest of every active specification. The website rebuilds it from the English sources with each release.
+
+The [citation and bibliography exchange check](../specifications/reference-library-registry.md#citation-library-comparison) exercises OMI-SPEC-210, 220 and 221 together. Its two sample manuscripts differ in a single cited folio.
+
 ### 6.1 Foundations and core semantic models
 
 | Identifier | Official title | Allocation | Lifecycle | Version | Canonical path |
 |---|---|---|---|---|---|
-| `OMI-SPEC-000` | Core Principles | Active | Draft | 0.2.0 | `docs/foundations/core-principles.md` |
-| `OMI-SPEC-100` | Document Model | Active | Draft | 0.2.0 | `docs/specifications/document-model.md` |
-| `OMI-SPEC-110` | Anchor Model | Active | Draft | 0.2.0 | `docs/specifications/anchor-model.md` |
-| `OMI-SPEC-120` | Scholarly Object Model | Active | Draft | 0.3.0 | `docs/specifications/core/scholarly-object-model.md` |
-| `OMI-SPEC-130` | Annotation Model | Active | Draft | 0.3.0 | `docs/specifications/annotation-model.md` |
-| `OMI-SPEC-140` | Metadata Model | Active | Draft | 0.2.0 | `docs/specifications/metadata-model.md` |
-| `OMI-SPEC-150` | Identity and Contributor Model | Active | Draft | 0.2.0 | `docs/specifications/identity-contributor-model.md` |
-| `OMI-SPEC-160` | Versioning and Change Model | Active | Draft | 0.2.0 | `docs/specifications/versioning-change-model.md` |
-| `OMI-SPEC-170` | Translation Model | Active | Draft | 0.2.0 | `docs/specifications/translation-model.md` |
-| `OMI-SPEC-180` | Validation Model | Active | Draft | 0.2.0 | `docs/specifications/validation-model.md` |
-| `OMI-SPEC-190` | Collaboration and Permission Model | Active | Draft | 0.2.0 | `docs/specifications/collaboration-permission-model.md` |
+| `OMI-SPEC-000` | [Core Principles](/docs/foundations/core-principles/) | Active | Draft | 0.2.0 | `docs/foundations/core-principles.md` |
+| `OMI-SPEC-100` | [Document Model](/docs/specifications/document-model/) | Active | Draft | 0.2.0 | `docs/specifications/document-model.md` |
+| `OMI-SPEC-110` | [Anchor Model](/docs/specifications/anchor-model/) | Active | Draft | 0.2.0 | `docs/specifications/anchor-model.md` |
+| `OMI-SPEC-120` | [Scholarly Object Model](/docs/specifications/core/scholarly-object-model/) | Active | Draft | 0.3.0 | `docs/specifications/core/scholarly-object-model.md` |
+| `OMI-SPEC-130` | [Annotation Model](/docs/specifications/annotation-model/) | Active | Draft | 0.3.0 | `docs/specifications/annotation-model.md` |
+| `OMI-SPEC-140` | [Metadata Model](/docs/specifications/metadata-model/) | Active | Draft | 0.2.0 | `docs/specifications/metadata-model.md` |
+| `OMI-SPEC-150` | [Identity and Contributor Model](/docs/specifications/identity-contributor-model/) | Active | Draft | 0.2.0 | `docs/specifications/identity-contributor-model.md` |
+| `OMI-SPEC-160` | [Versioning and Change Model](/docs/specifications/versioning-change-model/) | Active | Draft | 0.2.0 | `docs/specifications/versioning-change-model.md` |
+| `OMI-SPEC-170` | [Translation Model](/docs/specifications/translation-model/) | Active | Draft | 0.2.0 | `docs/specifications/translation-model.md` |
+| `OMI-SPEC-180` | [Validation Model](/docs/specifications/validation-model/) | Active | Draft | 0.2.0 | `docs/specifications/validation-model.md` |
+| `OMI-SPEC-190` | [Collaboration and Permission Model](/docs/specifications/collaboration-permission-model/) | Active | Draft | 0.2.0 | `docs/specifications/collaboration-permission-model.md` |
 
 ### 6.2 Scholarly workflow, references, and publishing
 
 | Identifier | Official title | Allocation | Lifecycle | Version | Canonical path |
 |---|---|---|---|---|---|
-| `OMI-SPEC-200` | Review Model | Active | Draft | 0.2.0 | `docs/specifications/review-model.md` |
-| `OMI-SPEC-210` | Citation Model | Active | Draft | 0.3.0 | `docs/specifications/citation-model.md` |
-| `OMI-SPEC-220` | Bibliographic Record Model | Active | Draft | 0.2.0 | `docs/specifications/bibliographic-record-model.md` |
-| `OMI-SPEC-221` | Reference Library and Registry Architecture | Active | Draft | 0.2.0 | `docs/specifications/reference-library-registry.md` |
-| `OMI-SPEC-225` | Source and Derivation Model | Active | Draft | 0.3.0 | `docs/specifications/source-attribution-model.md` |
-| `OMI-SPEC-230` | Publishing Model | Active | Draft | 0.2.0 | `docs/specifications/publishing-model.md` |
-| `OMI-SPEC-240` | Rendering and Publication Profile Model | Active | Draft | 0.3.0 | `docs/specifications/rendering-publication-profile-model.md` |
+| `OMI-SPEC-200` | [Review Model](/docs/specifications/review-model/) | Active | Draft | 0.2.0 | `docs/specifications/review-model.md` |
+| `OMI-SPEC-210` | [Citation Model](/docs/specifications/citation-model/) | Active | Draft | 0.3.0 | `docs/specifications/citation-model.md` |
+| `OMI-SPEC-220` | [Bibliographic Record Model](/docs/specifications/bibliographic-record-model/) | Active | Draft | 0.2.0 | `docs/specifications/bibliographic-record-model.md` |
+| `OMI-SPEC-221` | [Reference Library and Registry Architecture](/docs/specifications/reference-library-registry/) | Active | Draft | 0.2.0 | `docs/specifications/reference-library-registry.md` |
+| `OMI-SPEC-225` | [Source and Derivation Model](/docs/specifications/source-attribution-model/) | Active | Draft | 0.3.0 | `docs/specifications/source-attribution-model.md` |
+| `OMI-SPEC-230` | [Publishing Model](/docs/specifications/publishing-model/) | Active | Draft | 0.2.0 | `docs/specifications/publishing-model.md` |
+| `OMI-SPEC-240` | [Rendering and Publication Profile Model](/docs/specifications/rendering-publication-profile-model/) | Active | Draft | 0.3.0 | `docs/specifications/rendering-publication-profile-model.md` |
 
 ### 6.3 Platform, exchange, and conformance
 
 | Identifier | Official title | Allocation | Lifecycle | Version | Canonical path |
 |---|---|---|---|---|---|
-| `OMI-SPEC-300` | Plugin Architecture | Active | Draft | 0.2.0 | `docs/specifications/plugin-architecture.md` |
-| `OMI-SPEC-310` | Platform API | Active | Draft | 0.2.0 | `docs/specifications/api.md` |
-| `OMI-SPEC-320` | File Format | Active | Draft | 0.3.0 | `docs/specifications/file-format.md` |
-| `OMI-SPEC-330` | Container Architecture | Active | Draft | 0.2.0 | `docs/specifications/container-architecture.md` |
-| `OMI-SPEC-340` | Import and Export Model | Active | Draft | 0.8.0 | `docs/specifications/import-export-model.md` |
-| `OMI-SPEC-350` | Capability and Conformance Model | Active | Draft | 0.2.0 | `docs/specifications/capability-conformance-model.md` |
-| `OMI-SPEC-360` | Research Project Model | Active | Draft | 0.2.0 | `docs/specifications/research-project-model.md` |
+| `OMI-SPEC-300` | [Plugin Architecture](/docs/specifications/plugin-architecture/) | Active | Draft | 0.2.0 | `docs/specifications/plugin-architecture.md` |
+| `OMI-SPEC-310` | [Platform API](/docs/specifications/platform-api/) | Active | Draft | 0.2.0 | `docs/specifications/api.md` |
+| `OMI-SPEC-320` | [File Format](/docs/specifications/file-format/) | Active | Draft | 0.3.0 | `docs/specifications/file-format.md` |
+| `OMI-SPEC-330` | [Container Architecture](/docs/specifications/container-architecture/) | Active | Draft | 0.2.0 | `docs/specifications/container-architecture.md` |
+| `OMI-SPEC-340` | [Import and Export Model](/docs/specifications/import-export-model/) | Active | Draft | 0.8.0 | `docs/specifications/import-export-model.md` |
+| `OMI-SPEC-350` | [Capability and Conformance Model](/docs/specifications/capability-conformance-model/) | Active | Draft | 0.2.0 | `docs/specifications/capability-conformance-model.md` |
+| `OMI-SPEC-360` | [Research Project Model](/docs/specifications/research-project-model/) | Active | Draft | 0.2.0 | `docs/specifications/research-project-model.md` |
 
 ## 7. Dependency registry
 

@@ -125,45 +125,49 @@ A fejlesztés a stabil állapot elérése előtt befejeződött. Az azonosító 
 
 ## 6. Kanonikus specifikációs regiszter
 
+Az [aktuális követelményjegyzék JSON-formátumban](https://openmanuscript.org/evidence/current-spec-requirements.json) minden aktív modellhez felsorolja a normatív követelmények azonosítóit, a verziót, a forrásfájl útvonalát és SHA-256-ellenőrzőösszegét. A jegyzék az angol forrásokból készül a webhely minden kiadásakor.
+
+A [hivatkozások és a bibliográfia közös adatcserepróbája](../specifications/reference-library-registry.md#citation-library-comparison) az OMI-SPEC-210, 220 és 221 modellt együtt vizsgálja. A két mintakézirat egyetlen idézett fólióban tér el.
+
 ### 6.1 Alapok és alapvető szemantikai modellek
 
 | Azonosító | Hivatalos cím magyarul | Kiosztás | Életciklus | Verzió | Kanonikus útvonal |
 |---|---|---|---|---|---|
-| `OMI-SPEC-000` | Alapelvek | Aktív | Draft | 0.2.0 | `docs/foundations/core-principles.md` |
-| `OMI-SPEC-100` | Dokumentummodell | Aktív | Draft | 0.2.0 | `docs/specifications/document-model.md` |
-| `OMI-SPEC-110` | Horgonymodell | Aktív | Draft | 0.2.0 | `docs/specifications/anchor-model.md` |
-| `OMI-SPEC-120` | Tudományos objektummodell | Aktív | Draft | 0.3.0 | `docs/specifications/core/scholarly-object-model.md` |
-| `OMI-SPEC-130` | Annotációs modell | Aktív | Draft | 0.3.0 | `docs/specifications/annotation-model.md` |
-| `OMI-SPEC-140` | Metaadatmodell | Aktív | Draft | 0.2.0 | `docs/specifications/metadata-model.md` |
-| `OMI-SPEC-150` | Azonosítási és közreműködői modell | Aktív | Draft | 0.2.0 | `docs/specifications/identity-contributor-model.md` |
-| `OMI-SPEC-160` | Verzió- és változásmodell | Aktív | Draft | 0.2.0 | `docs/specifications/versioning-change-model.md` |
-| `OMI-SPEC-170` | Fordítási modell | Aktív | Draft | 0.2.0 | `docs/specifications/translation-model.md` |
-| `OMI-SPEC-180` | Validációs modell | Aktív | Draft | 0.2.0 | `docs/specifications/validation-model.md` |
-| `OMI-SPEC-190` | Együttműködési és jogosultsági modell | Aktív | Draft | 0.2.0 | `docs/specifications/collaboration-permission-model.md` |
+| `OMI-SPEC-000` | [Alapelvek](/docs/foundations/core-principles/) | Aktív | Draft | 0.2.0 | `docs/foundations/core-principles.md` |
+| `OMI-SPEC-100` | [Dokumentummodell](/docs/specifications/document-model/) | Aktív | Draft | 0.2.0 | `docs/specifications/document-model.md` |
+| `OMI-SPEC-110` | [Horgonymodell](/docs/specifications/anchor-model/) | Aktív | Draft | 0.2.0 | `docs/specifications/anchor-model.md` |
+| `OMI-SPEC-120` | [Tudományos objektummodell](/docs/specifications/core/scholarly-object-model/) | Aktív | Draft | 0.3.0 | `docs/specifications/core/scholarly-object-model.md` |
+| `OMI-SPEC-130` | [Annotációs modell](/docs/specifications/annotation-model/) | Aktív | Draft | 0.3.0 | `docs/specifications/annotation-model.md` |
+| `OMI-SPEC-140` | [Metaadatmodell](/docs/specifications/metadata-model/) | Aktív | Draft | 0.2.0 | `docs/specifications/metadata-model.md` |
+| `OMI-SPEC-150` | [Azonosítási és közreműködői modell](/docs/specifications/identity-contributor-model/) | Aktív | Draft | 0.2.0 | `docs/specifications/identity-contributor-model.md` |
+| `OMI-SPEC-160` | [Verzió- és változásmodell](/docs/specifications/versioning-change-model/) | Aktív | Draft | 0.2.0 | `docs/specifications/versioning-change-model.md` |
+| `OMI-SPEC-170` | [Fordítási modell](/docs/specifications/translation-model/) | Aktív | Draft | 0.2.0 | `docs/specifications/translation-model.md` |
+| `OMI-SPEC-180` | [Validációs modell](/docs/specifications/validation-model/) | Aktív | Draft | 0.2.0 | `docs/specifications/validation-model.md` |
+| `OMI-SPEC-190` | [Együttműködési és jogosultsági modell](/docs/specifications/collaboration-permission-model/) | Aktív | Draft | 0.2.0 | `docs/specifications/collaboration-permission-model.md` |
 
 ### 6.2 Tudományos munkafolyamatok, hivatkozások és publikálás
 
 | Azonosító | Hivatalos cím magyarul | Kiosztás | Életciklus | Verzió | Kanonikus útvonal |
 |---|---|---|---|---|---|
-| `OMI-SPEC-200` | Lektorálási modell | Aktív | Draft | 0.2.0 | `docs/specifications/review-model.md` |
-| `OMI-SPEC-210` | Idézési modell | Aktív | Draft | 0.3.0 | `docs/specifications/citation-model.md` |
-| `OMI-SPEC-220` | Bibliográfiai rekordmodell | Aktív | Draft | 0.2.0 | `docs/specifications/bibliographic-record-model.md` |
-| `OMI-SPEC-221` | Hivatkozási könyvtár és regiszter architektúrája | Aktív | Draft | 0.2.0 | `docs/specifications/reference-library-registry.md` |
-| `OMI-SPEC-225` | Forrás- és származási modell | Aktív | Draft | 0.3.0 | `docs/specifications/source-attribution-model.md` |
-| `OMI-SPEC-230` | Publikálási modell | Aktív | Draft | 0.2.0 | `docs/specifications/publishing-model.md` |
-| `OMI-SPEC-240` | Megjelenítési és publikációs profilmodell | Aktív | Draft | 0.3.0 | `docs/specifications/rendering-publication-profile-model.md` |
+| `OMI-SPEC-200` | [Lektorálási modell](/docs/specifications/review-model/) | Aktív | Draft | 0.2.0 | `docs/specifications/review-model.md` |
+| `OMI-SPEC-210` | [Idézési modell](/docs/specifications/citation-model/) | Aktív | Draft | 0.3.0 | `docs/specifications/citation-model.md` |
+| `OMI-SPEC-220` | [Bibliográfiai rekordmodell](/docs/specifications/bibliographic-record-model/) | Aktív | Draft | 0.2.0 | `docs/specifications/bibliographic-record-model.md` |
+| `OMI-SPEC-221` | [Hivatkozási könyvtár és regiszter architektúrája](/docs/specifications/reference-library-registry/) | Aktív | Draft | 0.2.0 | `docs/specifications/reference-library-registry.md` |
+| `OMI-SPEC-225` | [Forrás- és származási modell](/docs/specifications/source-attribution-model/) | Aktív | Draft | 0.3.0 | `docs/specifications/source-attribution-model.md` |
+| `OMI-SPEC-230` | [Publikálási modell](/docs/specifications/publishing-model/) | Aktív | Draft | 0.2.0 | `docs/specifications/publishing-model.md` |
+| `OMI-SPEC-240` | [Megjelenítési és publikációs profilmodell](/docs/specifications/rendering-publication-profile-model/) | Aktív | Draft | 0.3.0 | `docs/specifications/rendering-publication-profile-model.md` |
 
 ### 6.3 Platform, adatcsere és megfelelőség
 
 | Azonosító | Hivatalos cím magyarul | Kiosztás | Életciklus | Verzió | Kanonikus útvonal |
 |---|---|---|---|---|---|
-| `OMI-SPEC-300` | Bővítményarchitektúra | Aktív | Draft | 0.2.0 | `docs/specifications/plugin-architecture.md` |
-| `OMI-SPEC-310` | Platform API | Aktív | Draft | 0.2.0 | `docs/specifications/api.md` |
-| `OMI-SPEC-320` | Fájlformátum | Aktív | Draft | 0.3.0 | `docs/specifications/file-format.md` |
-| `OMI-SPEC-330` | Konténerarchitektúra | Aktív | Draft | 0.2.0 | `docs/specifications/container-architecture.md` |
-| `OMI-SPEC-340` | Import- és exportmodell | Aktív | Draft | 0.8.0 | `docs/specifications/import-export-model.md` |
-| `OMI-SPEC-350` | Képesség- és megfelelőségi modell | Aktív | Draft | 0.2.0 | `docs/specifications/capability-conformance-model.md` |
-| `OMI-SPEC-360` | Kutatási projektmodell | Aktív | Draft | 0.2.0 | `docs/specifications/research-project-model.md` |
+| `OMI-SPEC-300` | [Bővítményarchitektúra](/docs/specifications/plugin-architecture/) | Aktív | Draft | 0.2.0 | `docs/specifications/plugin-architecture.md` |
+| `OMI-SPEC-310` | [Platform API](/docs/specifications/platform-api/) | Aktív | Draft | 0.2.0 | `docs/specifications/api.md` |
+| `OMI-SPEC-320` | [Fájlformátum](/docs/specifications/file-format/) | Aktív | Draft | 0.3.0 | `docs/specifications/file-format.md` |
+| `OMI-SPEC-330` | [Konténerarchitektúra](/docs/specifications/container-architecture/) | Aktív | Draft | 0.2.0 | `docs/specifications/container-architecture.md` |
+| `OMI-SPEC-340` | [Import- és exportmodell](/docs/specifications/import-export-model/) | Aktív | Draft | 0.8.0 | `docs/specifications/import-export-model.md` |
+| `OMI-SPEC-350` | [Képesség- és megfelelőségi modell](/docs/specifications/capability-conformance-model/) | Aktív | Draft | 0.2.0 | `docs/specifications/capability-conformance-model.md` |
+| `OMI-SPEC-360` | [Kutatási projektmodell](/docs/specifications/research-project-model/) | Aktív | Draft | 0.2.0 | `docs/specifications/research-project-model.md` |
 
 ## 7. Függőségi regiszter
 

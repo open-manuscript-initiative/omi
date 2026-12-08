@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import {collectRequirementInventory} from './spec-requirement-inventory.mjs';
 import path from 'node:path';
 
 // The optimized HTML serializer can omit attribute quotes. Compare the
@@ -33,3 +34,19 @@ for (const locale of ['', 'hu', 'de']) {
   }
 }
 console.log('Canonical evidence files and links verified for English, Hungarian and German.');
+
+const inventoryName = 'current-spec-requirements.json';
+const inventory = JSON.parse(await readFile(path.join('build', 'evidence', inventoryName), 'utf8'));
+assert.deepEqual(inventory, await collectRequirementInventory(), 'Published requirement inventory differs from the active registry');
+for (const locale of ['', 'hu']) {
+  const html = await readFile(path.join('build', locale, 'docs/governance/specification-registry/index.html'), 'utf8');
+  const article = html.match(/<article\b[^>]*>([\s\S]*?)<\/article>/i)?.[1];
+  assert.ok(article, 'Missing registry article for ' + locale);
+  const links = new Set(anchorHrefs(article));
+  assert.ok(links.has('https://openmanuscript.org/evidence/' + inventoryName));
+  for (const model of inventory) {
+    const route = (locale ? '/' + locale : '') + model.url;
+    assert.ok(links.has(route), 'Missing registry link to ' + route);
+    await readFile(path.join('build', route, 'index.html'));
+  }
+}
