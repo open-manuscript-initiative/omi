@@ -1,5 +1,17 @@
 [
   {
+    "id": "studio/releases/1.0.0-rc.8",
+    "url": "/docs/studio/releases/1.0.0-rc.8",
+    "kind": "releases",
+    "date": "2026-12-08",
+    "title": {
+      "en": "Studio RC8 — reusable OJS and OMP publication templates",
+      "hu": "Stúdió RC8 – újrafelhasználható OJS- és OMP-kiadványsablonok",
+      "de": "Studio RC8 – wiederverwendbare Publikationsvorlagen für OJS und OMP"
+    },
+    "bodySha256": "006e2409f92f93c4d688a2149056acd40f5337190ebc7efc70e76dbf76855374"
+  },
+  {
     "id": "studio/updates/2026-12-03",
     "url": "/docs/studio/updates/2026-12-03",
     "kind": "updates",

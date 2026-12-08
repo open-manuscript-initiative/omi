@@ -45,8 +45,8 @@ The current public Studio release line is `0.3.0-beta.13`. The iOS App Store bun
 | Bundle identifier | `org.openmanuscript.studio` |
 | Minimum platform | iOS/iPadOS 14.0 |
 | App Store short version | `1.0.0` |
-| App Store build number | `32` |
-| Studio development line | `1.0.0-rc.7` |
+| App Store build number | `33` |
+| Studio development line | `1.0.0-rc.8` |
 
 The Apple short version/build numbering is packaging metadata. It does not change the OMI schema version or create a separate iOS document compatibility line.
 

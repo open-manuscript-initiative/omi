@@ -6,7 +6,9 @@ description: "Publication editor: volumes, journal issues and templates — 2026
 
 # Publication editor: volumes, journal issues and templates
 
-Open **Publishing → Publication editor** for typesetting. The author workspace retains title metadata, contributors and manuscript structure. Publication tools are grouped into profiles/publisher, styles/templates, checks, files/export and submission/publishing; switching groups retains unfinished forms.
+Open **Editor workspace switcher → Publication layout** for typesetting. The author workspace retains title metadata, contributors and manuscript structure. Publication tools are grouped into profiles/publisher, styles/templates, checks, files/export and submission/publishing; switching groups retains unfinished forms.
+
+In the desktop editor, open Publication layout from the workspace switcher. Select a journal or book template, edit the cover, title pages or running headers, then preview the fields against the open publication. Save a copy of a built-in template or update a custom template. Apply the saved template to use it for the issue or volume.
 
 ## Create and identify a publication
 
@@ -37,7 +39,7 @@ Both PRs are merged. Use compatible deployed Studio and connector builds; live a
 [Studio #1091](https://github.com/open-manuscript-initiative/open-manuscript-studio/pull/1091) · [OJS #53](https://github.com/open-manuscript-initiative/omi-ojs-plugin/pull/53) · [RC5 #1089](https://github.com/open-manuscript-initiative/open-manuscript-studio/pull/1089) · [Update](/docs/studio/updates/2026-11-27)
 
 
-Open **Publishing → Publication editor → Covers and title pages**. Select a page or text frame, position the cursor, and choose **Insert metadata field**. You may also type a shortcode directly. Keep each token in one text run with uniform formatting. Enable **Preview metadata fields** to display values and disable it to edit the source tokens.
+Open **Editor workspace switcher → Publication layout → Covers and title pages**. Select a page or text frame, position the cursor, and choose **Insert metadata field**. You may also type a shortcode directly. Keep each token in one text run with uniform formatting. Enable **Preview metadata fields** to display values and disable it to edit the source tokens.
 
 | Shortcode | Value |
 | --- | --- |

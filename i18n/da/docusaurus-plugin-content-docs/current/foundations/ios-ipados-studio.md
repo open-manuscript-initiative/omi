@@ -45,8 +45,8 @@ Den nuværende offentlige Studio-udgivelsesserie er `0.3.0-beta.13`. Metadataene
 | Bundle-identifikator | `org.openmanuscript.studio` |
 | Minimumskrav til platform | iOS/iPadOS 14.0 |
 | Kort version i App Store | `1.0.0` |
-| App Store-buildnummer | `32` |
-| Studio-udviklingsserie | `1.0.0-rc.7` |
+| App Store-buildnummer | `33` |
+| Studio-udviklingsserie | `1.0.0-rc.8` |
 
 Apples korte version/build-nummerering er metadata om pakken. Det ændrer ikke versionen af skemaet »OMI« og opretter heller ikke en separat linje for iOS-dokumentkompatibilitet.
 

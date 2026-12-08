@@ -6,7 +6,9 @@ description: "Publikationseditor: Bände, Zeitschriftenhefte und Vorlagen — 20
 
 # Publikationseditor: Bände, Zeitschriftenhefte und Vorlagen
 
-Öffnen Sie **Publizieren → Publikationseditor** für den Satz. Im Autorenbereich bleiben Titelmetadaten, Mitwirkende und Manuskriptstruktur. Die Publikationswerkzeuge sind nach Profilen/Verlag, Stilen/Vorlagen, Prüfungen, Dateien/Export und Einreichung/Publikation gegliedert. Ein Gruppenwechsel erhält begonnene Formulare.
+Öffnen Sie **Arbeitsbereichswechsler im Editor → Publikationslayout** für den Satz. Im Autorenbereich bleiben Titelmetadaten, Mitwirkende und Manuskriptstruktur. Die Publikationswerkzeuge sind nach Profilen/Verlag, Stilen/Vorlagen, Prüfungen, Dateien/Export und Einreichung/Publikation gegliedert. Ein Gruppenwechsel erhält begonnene Formulare.
+
+Öffnen Sie im Desktop-Editor über den Arbeitsbereichswechsler das Publikationslayout. Wählen Sie eine Zeitschriften- oder Buchvorlage, bearbeiten Sie Umschlag, Titelei oder Kolumnentitel und prüfen Sie die Vorschau mit den Daten der geöffneten Publikation. Speichern Sie eine integrierte Vorlage als eigene Kopie oder aktualisieren Sie Ihre eigene Vorlage. Wenden Sie die gespeicherte Vorlage auf das Heft oder den Band an.
 
 ## Publikation anlegen und identifizieren
 
@@ -37,7 +39,7 @@ Beide PRs sind integriert. Kompatible bereitgestellte Studio- und Plugin-Version
 [Studio #1091](https://github.com/open-manuscript-initiative/open-manuscript-studio/pull/1091) · [OJS #53](https://github.com/open-manuscript-initiative/omi-ojs-plugin/pull/53) · [RC5 #1089](https://github.com/open-manuscript-initiative/open-manuscript-studio/pull/1089) · [Update](/docs/studio/updates/2026-11-27)
 
 
-Öffnen Sie **Publizieren → Publikationseditor → Umschlag und Titelei**. Wählen Sie eine Seite oder einen Textrahmen, setzen Sie den Cursor und wählen Sie **Datenfeld einfügen**. Codes können auch direkt eingegeben werden; die Formatierung innerhalb eines Codes muss einheitlich bleiben. Aktivieren Sie die **Datenfeldvorschau**, deaktivieren Sie sie zum Bearbeiten der Codes.
+Öffnen Sie **Arbeitsbereichswechsler im Editor → Publikationslayout → Umschlag und Titelei**. Wählen Sie eine Seite oder einen Textrahmen, setzen Sie den Cursor und wählen Sie **Datenfeld einfügen**. Codes können auch direkt eingegeben werden; die Formatierung innerhalb eines Codes muss einheitlich bleiben. Aktivieren Sie die **Datenfeldvorschau**, deaktivieren Sie sie zum Bearbeiten der Codes.
 
 | Shortcode | Inhalt |
 | --- | --- |
