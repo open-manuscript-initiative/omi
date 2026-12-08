@@ -12,15 +12,15 @@ slug: /integrations/ojs-plugin
 
 ## Aktuel udgave
 
-**Stabil udgave:** `v1.13.0`
+**Stabil udgave:** `v1.13.1`
 **Målplatform:** OJS 3.5.x
 **Licens:** GNU GPL v3.0
 
 ### Download
 
-- **[Download OJS plugin v1.13.0 — ZIP](https://github.com/open-manuscript-initiative/omi-ojs-plugin/releases/download/v1.13.0/studioIntegration-ojs-3.5-v1.13.0.zip)**
-- **[Download OJS plugin v1.13.0 — TAR.GZ](https://github.com/open-manuscript-initiative/omi-ojs-plugin/releases/download/v1.13.0/studioIntegration-ojs-3.5-v1.13.0.tar.gz)**
-- [SHA-256 checksums](https://github.com/open-manuscript-initiative/omi-ojs-plugin/releases/download/v1.13.0/SHA256SUMS.txt)
+- **[Download OJS plugin v1.13.1 — ZIP](https://github.com/open-manuscript-initiative/omi-ojs-plugin/releases/download/v1.13.1/studioIntegration-ojs-3.5-v1.13.1.zip)**
+- **[Download OJS plugin v1.13.1 — TAR.GZ](https://github.com/open-manuscript-initiative/omi-ojs-plugin/releases/download/v1.13.1/studioIntegration-ojs-3.5-v1.13.1.tar.gz)**
+- [SHA-256 checksums](https://github.com/open-manuscript-initiative/omi-ojs-plugin/releases/download/v1.13.1/SHA256SUMS.txt)
 - [Latest GitHub release](https://github.com/open-manuscript-initiative/omi-ojs-plugin/releases/latest)
 
 Udgivelsesarkivet indeholder plugin’et i mappen »`studioIntegration/`«, som er den rodmappe, der forventes i PKP-plugin-installationsprocesserne.

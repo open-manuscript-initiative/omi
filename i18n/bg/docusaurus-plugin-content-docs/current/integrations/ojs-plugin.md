@@ -12,15 +12,15 @@ slug: /integrations/ojs-plugin
 
 ## Текуща версия
 
-**Стабилна версия:** `v1.13.0`
+**Стабилна версия:** `v1.13.1`
 **Целева платформа:** OJS 3.5.x
 **Лиценз:** GNU GPL v3.0
 
 ### Изтегли
 
-- **[Download OJS plugin v1.13.0 — ZIP](https://github.com/open-manuscript-initiative/omi-ojs-plugin/releases/download/v1.13.0/studioIntegration-ojs-3.5-v1.13.0.zip)**
-- **[Download OJS plugin v1.13.0 — TAR.GZ](https://github.com/open-manuscript-initiative/omi-ojs-plugin/releases/download/v1.13.0/studioIntegration-ojs-3.5-v1.13.0.tar.gz)**
-- [SHA-256 checksums](https://github.com/open-manuscript-initiative/omi-ojs-plugin/releases/download/v1.13.0/SHA256SUMS.txt)
+- **[Download OJS plugin v1.13.1 — ZIP](https://github.com/open-manuscript-initiative/omi-ojs-plugin/releases/download/v1.13.1/studioIntegration-ojs-3.5-v1.13.1.zip)**
+- **[Download OJS plugin v1.13.1 — TAR.GZ](https://github.com/open-manuscript-initiative/omi-ojs-plugin/releases/download/v1.13.1/studioIntegration-ojs-3.5-v1.13.1.tar.gz)**
+- [SHA-256 checksums](https://github.com/open-manuscript-initiative/omi-ojs-plugin/releases/download/v1.13.1/SHA256SUMS.txt)
 - [Latest GitHub release](https://github.com/open-manuscript-initiative/omi-ojs-plugin/releases/latest)
 
 Архивът с версията съдържа плъгина в кореновата директория на пакета „`studioIntegration/`“, както се изисква от процедурите за инсталиране на плъгини на PKP.

@@ -2,6 +2,7 @@ import React from 'react';
 import Link from '@docusaurus/Link';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import status from '../../content/studio-status.json';
+import {STUDIO_SOURCE_RELEASE_NOTES} from '../../studioReleaseVersions';
 import {getSiteOrganization} from '../../i18n/siteOrganization';
 export default function StudioReleaseStatus() {
   const {i18n} = useDocusaurusContext();
@@ -9,7 +10,7 @@ export default function StudioReleaseStatus() {
   return (
     <aside className="alert alert--info margin-vert--lg">
       <strong>
-        {c.status} · {status.source.version}
+        {c.status} · <Link to={STUDIO_SOURCE_RELEASE_NOTES}>{status.source.version}</Link>
       </strong>
       <p>{c.summary}</p>
       <small>

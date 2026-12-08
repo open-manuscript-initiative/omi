@@ -6,7 +6,9 @@ description: "Kiadványszerkesztő: kötetek, folyóiratszámok és sablonok —
 
 # Kiadványszerkesztő: kötetek, folyóiratszámok és sablonok
 
-A tördelés helye: **Publikálás → Kiadványszerkesztő**. A szerzői munkatérben a címadatok, közreműködők és a kézirat szerkezete maradnak. A publikálási eszközök öt feladatcsoportban érhetők el: profilok és kiadó, stílusok és sablonok, ellenőrzések, fájlok és export, beküldés és publikálás. A csoportváltás megőrzi a megkezdett űrlapokat.
+A tördelés helye: **Szerkesztő → Munkaterület-váltó → Kiadványszerkesztés**. A szerzői munkatérben a címadatok, közreműködők és a kézirat szerkezete maradnak. A publikálási eszközök öt feladatcsoportban érhetők el: profilok és kiadó, stílusok és sablonok, ellenőrzések, fájlok és export, beküldés és publikálás. A csoportváltás megőrzi a megkezdett űrlapokat.
+
+Asztali nézetben a szerkesztő munkaterület-váltójából nyisd meg a kiadványszerkesztést. Válassz folyóirat- vagy könyvsablont, szerkeszd a borítót, a címnegyedet vagy az élőfejeket, majd nézd meg az előnézetet a megnyitott kiadvány adataival. A beépített sablonból saját másolatot menthetsz, a saját sablonodat frissítheted. A mentett sablont ezután alkalmazhatod a lapszámra vagy kötetre.
 
 ## Kiadvány létrehozása és azonosítói
 
@@ -37,7 +39,7 @@ Mindkét PR beolvadt. Kompatibilis Stúdió- és plugin-build telepítése szük
 [Studio #1091](https://github.com/open-manuscript-initiative/open-manuscript-studio/pull/1091) · [OJS #53](https://github.com/open-manuscript-initiative/omi-ojs-plugin/pull/53) · [RC5 #1089](https://github.com/open-manuscript-initiative/open-manuscript-studio/pull/1089) · [Update](/docs/studio/updates/2026-11-27)
 
 
-Nyissa meg: **Publikálás → Kiadványszerkesztő → Borítók és címnegyed**. Válasszon oldalt vagy szövegkeretet, helyezze el a kurzort, majd válassza az **Adatmező beszúrása** menüt. A kód kézzel is beírható; egy kódon belül ne váltson formázást. Az **Adatmezők előnézete** a behelyettesített adatokat mutatja; kikapcsolásával a kódok szerkeszthetők.
+Nyissa meg: **Szerkesztő → Munkaterület-váltó → Kiadványszerkesztés → Borítók és címnegyed**. Válasszon oldalt vagy szövegkeretet, helyezze el a kurzort, majd válassza az **Adatmező beszúrása** menüt. A kód kézzel is beírható; egy kódon belül ne váltson formázást. Az **Adatmezők előnézete** a behelyettesített adatokat mutatja; kikapcsolásával a kódok szerkeszthetők.
 
 | Shortcode | Tartalom |
 | --- | --- |

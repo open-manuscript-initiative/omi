@@ -41,7 +41,6 @@ export default function StudioDownloads() {
           api: 'API-konténer',
           web: 'Webkonténer',
           guide: 'Telepítési útmutató',
-          beta: 'Korábbi béta; az RC7 új fejlesztéseit nem tartalmazza.',
           unsigned: 'A közvetlen Windows-telepítők nincsenek kódaláírva.',
           test: 'Android-tesztelés',
         }
@@ -56,7 +55,6 @@ export default function StudioDownloads() {
             api: 'API-Container',
             web: 'Web-Container',
             guide: 'Installationsanleitung',
-            beta: 'Frühere Beta; die neuen RC7-Änderungen sind nicht enthalten.',
             unsigned: 'Direkte Windows-Installer sind nicht codesigniert.',
             test: 'Android-Test',
           }
@@ -70,7 +68,6 @@ export default function StudioDownloads() {
             api: 'API container',
             web: 'Web container',
             guide: 'Deployment guide',
-            beta: 'Earlier beta; it does not include the new RC7 changes.',
             unsigned:
               'Direct Windows installers are not codesignature verified.',
             test: 'Android testing',
@@ -130,7 +127,7 @@ export default function StudioDownloads() {
               {c.desktopTitle} · {status.desktop.version}
             </h2>
             <p>
-              {c.desktopDetail} {extra.beta}
+              {c.desktopDetail}
             </p>
             <div className={styles.grid}>
               <DownloadCard
