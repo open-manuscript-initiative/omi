@@ -127,7 +127,8 @@ export default function StudioDownloads() {
               {c.desktopTitle} · {status.desktop.version}
             </h2>
             <p>
-              {c.desktopDetail}
+              {c.desktopDetail}{' '}
+              <Link to={status.desktop.candidate.buildUrl}>{c.candidateBuilds} · {status.desktop.candidate.version}</Link>
             </p>
             <div className={styles.grid}>
               <DownloadCard
