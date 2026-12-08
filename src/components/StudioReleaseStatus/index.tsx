@@ -18,6 +18,7 @@ export default function StudioReleaseStatus() {
       </small>
       <p className="margin-bottom--none">
         <Link to="/status">{c.status}</Link> ·{' '}
+        <Link to="/docs/governance/roadmap-to-omi-1.0">{c.currentRoadmap}</Link> ·{' '}
         <Link to="/archive">{c.archive}</Link>
       </p>
     </aside>

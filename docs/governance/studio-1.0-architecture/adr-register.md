@@ -6,6 +6,8 @@ description: Proposed architecture decision record register for the Studio 1.0 s
 
 # OMI Studio 1.0 ADR Register
 
+The [current 1.0 roadmap](../../roadmap-to-omi-1.0/) lists the evidence for the current candidate and the remaining acceptance work. The dated checkpoints below record the findings at the time of each review.
+
 ## RC7 architecture checkpoint — 2026-12-02
 
 ADR-006/013 distinguish acknowledged recovery, verified overwrite and atomic new-copy creation. Interrupted staging copies are opened explicitly after validation and never become overwrite targets. ADR-008/019 retain separate browser, native and release evidence; ADR-001/004 retain schema and codec ownership.

@@ -1,4 +1,5 @@
 import React from 'react';
+import StudioCandidateReview from '../StudioCandidateReview';
 import Link from '@docusaurus/Link';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import {getSiteOrganization} from '../../i18n/siteOrganization';
@@ -14,30 +15,32 @@ export default function CurrentStudioRoadmap() {
       <p>
         {c.checked}: {status.checkedAt}
       </p>
+      <StudioCandidateReview />
       <h2>{c.next}</h2>
       <ol>
         {c.priorities.map((x) => (
           <li key={x}>{x}</li>
         ))}
       </ol>
-      <h2>OMI</h2>
-      <p>{c.limits[4]}</p>
+      <h2>{c.standards}</h2>
+      <p>{c.standardsState}</p>
       <p>
+        <Link to="/docs/governance/implementation-status-matrix">{c.matrix}</Link> ·{' '}
         <Link to="/docs/governance/specification-lifecycle">
-          Specification lifecycle
+          {c.lifecycle}
         </Link>{' '}
         ·{' '}
         <Link to="/docs/governance/specification-registry">
-          Specification registry
+          {c.registry}
         </Link>
       </p>
       <p>
         <Link to="/docs/governance/studio-1.0-architecture/refactoring-pr-plan">
-          Studio 1.0 — implementation plan
+          {c.implementationPlan}
         </Link>{' '}
         ·{' '}
         <Link to="/docs/governance/studio-1.0-architecture/pkp-support-2026-11-07">
-          OJS/OMP — acceptance
+          {c.pkpAcceptance}
         </Link>
       </p>
       <p>

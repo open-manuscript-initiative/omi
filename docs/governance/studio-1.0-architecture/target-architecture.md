@@ -6,6 +6,8 @@ description: Proposed target architecture for stabilizing the working Open Manus
 
 # Open Manuscript Studio 1.0 Target Architecture
 
+The [current 1.0 roadmap](../../roadmap-to-omi-1.0/) lists the evidence for the current candidate and the remaining acceptance work. The dated checkpoints below record the findings at the time of each review.
+
 ## RC7 architecture checkpoint — 2026-12-02
 
 Native JSON saves serialize writes to the same path, check for external edits by SHA-256 and verify written UTF-8 bytes. Own-device overwrite requires an acknowledged IndexedDB recovery checkpoint. A separate new copy is atomic on supported desktop filesystems; existing-file replacement and mobile provider writes do not carry that guarantee.

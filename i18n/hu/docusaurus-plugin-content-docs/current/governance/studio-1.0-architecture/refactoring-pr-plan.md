@@ -6,6 +6,8 @@ description: Függőségtudatos, kis és visszagörgethető pull requestekre bon
 
 # OMI Studio 1.0 Refactoring and PR Plan
 
+A jelenlegi kiadásjelöltben igazolt fejlesztéseket és a még szükséges átvételt az [aktuális 1.0-s ütemterv](../../roadmap-to-omi-1.0/) ismerteti. Az alábbi dátumozott szakaszok az adott felülvizsgálat eredményeit rögzítik.
+
 ## RC7 architektúra-állapot — 2026-12-02
 
 Maradjon az újrapróbálkozás nélküli Office-helyreállítási CI-teszt. A natív támogatás előléptetése előtt ellenőrizd a mentést, ütközést, külső módosítást, megszakítást és újraindítást a támogatott asztali fájlrendszereken és mobilos szolgáltatóknál. Mérd a memóriahasználatot reprezentatív kéziratokkal, és a bizonyítékot a pontos kiadási SHA-hoz rögzítsd a meglévő kapuk megtartásával.

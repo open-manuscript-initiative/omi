@@ -2,14 +2,14 @@
   "checkedAt": "2026-12-08",
   "source": {
     "version": "1.0.0-rc.8",
-    "sha": "e567d69111fc36caf24a86dc42a82f1ce1d61a69",
-    "url": "https://github.com/open-manuscript-initiative/open-manuscript-studio/tree/e567d69111fc36caf24a86dc42a82f1ce1d61a69"
+    "sha": "fce4885d861db1473b76d5cbc065e9949ad3842c",
+    "url": "https://github.com/open-manuscript-initiative/open-manuscript-studio/tree/fce4885d861db1473b76d5cbc065e9949ad3842c"
   },
   "web": {
-    "version": "1.0.0-rc.7",
-    "sha": "4d4212c",
-    "build": "4883",
-    "builtAt": "2026-12-08T00:15:00Z",
+    "version": "1.0.0-rc.8",
+    "sha": "fce4885",
+    "build": "4888",
+    "builtAt": "2026-12-08T03:56:00Z",
     "url": "https://studio.openmanuscript.org"
   },
   "android": {
@@ -38,5 +38,11 @@
       "version": "1.8.0",
       "url": "https://github.com/open-manuscript-initiative/omi-omp-plugin/releases/tag/v1.8.0"
     }
+  },
+  "candidateReview": {
+    "sha": "fce4885d861db1473b76d5cbc065e9949ad3842c",
+    "readiness": "https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/47981184498",
+    "native": "https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/47981184294",
+    "pkp": "https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/47981184349"
   }
 }
