@@ -6,6 +6,8 @@ description: Dependency-aware plan of small, testable, reversible pull requests 
 
 # OMI Studio 1.0 Refactoring and PR Plan
 
+The [current 1.0 roadmap](../../roadmap-to-omi-1.0/) lists the evidence for the current candidate and the remaining acceptance work. The dated checkpoints below record the findings at the time of each review.
+
 ## RC7 architecture checkpoint — 2026-12-02
 
 Keep the no-retry Office recovery transaction/process-termination CI step. Before native promotion, test saves, collisions, external modifications, interruption and restart on supported desktop filesystems and mobile providers. Measure memory on representative manuscripts, then record evidence against the exact release SHA without waiving existing gates.

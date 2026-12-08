@@ -6,6 +6,8 @@ description: Az Open Manuscript Studio 1.0 javasolt célarchitektúrája a műk�
 
 # OMI Studio 1.0 Target Architecture
 
+A jelenlegi kiadásjelöltben igazolt fejlesztéseket és a még szükséges átvételt az [aktuális 1.0-s ütemterv](../../roadmap-to-omi-1.0/) ismerteti. Az alábbi dátumozott szakaszok az adott felülvizsgálat eredményeit rögzítik.
+
 ## RC7 architektúra-állapot — 2026-12-02
 
 A natív JSON-mentés sorosítja az azonos útvonalra írást, SHA-256 alapján ellenőrzi a külső változást, és visszaolvassa az írt UTF-8 bájtokat. Saját eszközön a felülíráshoz visszaigazolt IndexedDB-helyreállítási pont kell. A külön új példány támogatott asztali fájlrendszereken atomi; a felülírásra és a mobilos szolgáltatói írásra ez a garancia nem vonatkozik.

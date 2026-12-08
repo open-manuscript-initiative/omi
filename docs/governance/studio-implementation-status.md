@@ -1,7 +1,7 @@
 ---
 id: studio-implementation-status
 title: Current Studio status
-description: "Current Studio status — 2026-12-07"
+description: "Current Studio status"
 ---
 
 import CurrentStudioStatus from '@site/src/components/CurrentStudioStatus';
