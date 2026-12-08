@@ -34,6 +34,8 @@ on:
       - 'scripts/review-pdf-page-boxes.mjs'
       - 'tests/pdf-page-box-review.test.mjs'
       - 'scripts/review-pdf-mark-pages.mjs'
+      - 'scripts/review-pdf-facing-margins.mjs'
+      - 'tests/pdf-facing-margin-review.test.mjs'
       - 'scripts/review-pdf-registration-marks.mjs'
       - 'tests/pdf-registration-mark-review.test.mjs'
       - 'scripts/review-pdf-crop-marks.mjs'
@@ -84,6 +86,13 @@ jobs:
           static/examples/omi-spec-240/registration-mark-review/a5-registration-profile.json
           static/examples/omi-spec-240/registration-mark-review/a5-registration-proof.pdf 1100
           > test-results/core-print-registration-marks.json
+      - run: node --test tests/pdf-facing-margin-review.test.mjs
+      - name: Record the physical margins of the three-page facing proof
+        run: >
+          node scripts/review-pdf-facing-margins.mjs
+          static/examples/omi-spec-240/facing-margin-review/a5-facing-profile.json
+          static/examples/omi-spec-240/facing-margin-review/a5-facing-proof.pdf
+          > test-results/core-print-facing-margins.json
       - uses: actions/upload-artifact@v4
         with:
           name: core-review-evidence

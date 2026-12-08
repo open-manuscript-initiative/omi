@@ -50,7 +50,7 @@ export function reviewMarkPages(boxes, pdfBytes, inspectPage) {
       pages.push({ pageNumber: page.pageNumber, outcome: 'indeterminate', code: 'RASTER_UNAVAILABLE_OR_LIMIT' });
       continue;
     }
-    pages.push({ pageNumber: page.pageNumber, ...inspectPage(image, g, page.measuredUm) });
+    pages.push({ pageNumber: page.pageNumber, ...inspectPage(image, g, page.measuredUm, page.pageNumber) });
   }
   return { rasterizer: { name: 'pdftoppm', version: rasterizerVersion }, outcome: summarize(pages), pages };
 }

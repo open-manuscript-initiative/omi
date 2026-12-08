@@ -48,3 +48,17 @@ node scripts/review-pdf-registration-marks.mjs \
   static/examples/omi-spec-240/registration-mark-review/a5-registration-profile.json \
   static/examples/omi-spec-240/registration-mark-review/a5-registration-proof.pdf 1100
 ```
+
+## Az oldalpárok tükrözött margóinak mérése
+
+A próbanyomaton vékony keret jelöli a szövegtükör határát. Az ellenőrző megméri a keret külső széle és a négy vágott él közötti távolságot. Figyelembe veszi a kötés irányát és a kezdőoldal paritását. A jelentés oldalszám és él szerint megadja az előírt és a mért margót. A tűrés 0,20 mm.
+
+A [szerkeszthető Writer-minta](https://openmanuscript.org/examples/omi-spec-240/facing-margin-review/a5-facing-proof.fodt) három A5-ös oldalán a bal margó 26, 16, majd ismét 26 mm. A [próbanyomat PDF-je](https://openmanuscript.org/examples/omi-spec-240/facing-margin-review/a5-facing-proof.pdf) és a [nyomdai profil](https://openmanuscript.org/examples/omi-spec-240/facing-margin-review/a5-facing-profile.json) együtt ellenőrizhető. A profil bal kötést és páratlan kezdőoldalt ír elő. A belső margó 26 mm, a külső 16 mm, a felső 20 mm, az alsó 24 mm.
+
+```sh
+node scripts/review-pdf-facing-margins.mjs \
+  static/examples/omi-spec-240/facing-margin-review/a5-facing-profile.json \
+  static/examples/omi-spec-240/facing-margin-review/a5-facing-proof.pdf
+```
+
+A méréshez legalább két oldal kell, a belső és a külső margó különbségének pedig meg kell haladnia a 0,40 mm-t. Üres oldalon vagy megszakadt keretnél az adott oldal eredménye bizonytalan. A módszer a keretezett próbanyomat ellenőrzésére szolgál. Egy tetszőleges folyóiratoldal szövegsoraiból önmagukban nem határozhatók meg a beállított margók.
