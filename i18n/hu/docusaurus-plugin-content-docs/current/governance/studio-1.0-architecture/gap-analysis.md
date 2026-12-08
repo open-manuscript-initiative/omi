@@ -6,6 +6,8 @@ description: A jelenlegi Open Manuscript Studio implementáció és az 1.0 céla
 
 # Current → 1.0 Gap Analysis
 
+A jelenlegi kiadásjelöltben igazolt fejlesztéseket és a még szükséges átvételt az [aktuális 1.0-s ütemterv](../../roadmap-to-omi-1.0/) ismerteti. Az alábbi dátumozott szakaszok az adott felülvizsgálat eredményeit rögzítik.
+
 ## RC7 architektúra-állapot — 2026-12-02
 
 Nyitott hiányok: meglévő fájl atomi cseréje, teljes ACL-megőrzés, fizikai eszközök és fájlszolgáltatók viselkedése, valamint reprezentatív kéziratok csúcsmemóriája. A több munkamenetes Office-helyreállítást és a sérült adatok elvetését forrástesztek fedik; a böngészőfolyamat leállítása nem igazol natív vagy áramkimaradás utáni tartósságot.

@@ -6,6 +6,8 @@ description: Evidence-based gap analysis between the audited Open Manuscript Stu
 
 # Current → 1.0 Gap Analysis
 
+The [current 1.0 roadmap](../../roadmap-to-omi-1.0/) lists the evidence for the current candidate and the remaining acceptance work. The dated checkpoints below record the findings at the time of each review.
+
 ## RC7 architecture checkpoint — 2026-12-02
 
 Open gaps: existing-file atomic replacement, full ACL preservation, physical-device and provider behavior, and peak memory on representative manuscripts. Cross-context Office recovery and corrupt-data discard have source coverage; browser process termination does not establish native or power-loss durability.

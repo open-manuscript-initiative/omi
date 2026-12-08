@@ -6,6 +6,8 @@ description: Az Open Manuscript Studio 1.0 célarchitektúrájának, fő kockáz
 
 # Open Manuscript Studio 1.0 — Executive Summary
 
+A jelenlegi kiadásjelöltben igazolt fejlesztéseket és a még szükséges átvételt az [aktuális 1.0-s ütemterv](../../roadmap-to-omi-1.0/) ismerteti. Az alábbi dátumozott szakaszok az adott felülvizsgálat eredményeit rögzítik.
+
 ## RC7 architektúra-állapot — 2026-12-02
 
 Az RC7 megerősíti a natív mentést és az Office-helyreállítást a kéziratformátum módosítása nélkül. A biztonságos asztali új példány garanciája fájlrendszerfüggő. A fizikai eszközök és fájlszolgáltatók elfogadása, valamint a pontos kiadásjelölt bizonyítékai külön állnak a repozitorium tesztjeitől.
