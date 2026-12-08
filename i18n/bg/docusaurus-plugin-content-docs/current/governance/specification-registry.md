@@ -151,7 +151,7 @@ OMI използва диапазони от числа, базирани на �
 | `OMI-SPEC-221` | Архитектура на справочната библиотека и регистъра | Активен | Чернова | 0.2.0 | `docs/specifications/reference-library-registry.md` |
 | `OMI-SPEC-225` | Модел на източниците и произхода | Активен | Чернова | 0.3.0 | `docs/specifications/source-attribution-model.md` |
 | `OMI-SPEC-230` | Модел на публикуване | Активен | Чернова | 0.2.0 | `docs/specifications/publishing-model.md` |
-| `OMI-SPEC-240` | Модел на профила за визуализация и публикуване | Активен | Чернова | 0.2.0 | `docs/specifications/rendering-publication-profile-model.md` |
+| `OMI-SPEC-240` | Модел на профила за визуализация и публикуване | Активен | Чернова | 0.3.0 | `docs/specifications/rendering-publication-profile-model.md` |
 
 ### 6.3 Платформа, обмен и съответствие
 

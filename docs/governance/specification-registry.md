@@ -13,11 +13,11 @@ description: Authoritative registry of Open Manuscript Initiative specification 
 |---|---|
 | Document type | Governance registry |
 | Status | Draft |
-| Version | 0.11.0 |
+| Version | 0.12.0 |
 | Normative language | English |
 | Registry namespace | `OMI-SPEC` |
 | Applies to | Normative OMI specifications and reserved specification identifiers |
-| Last updated | 2026-12-08 (SPEC-350 and SPEC-360 Draft 0.2.0) |
+| Last updated | 2026-12-08 (SPEC-240 Draft 0.3.0) |
 
 ## 1. Purpose
 
@@ -149,7 +149,7 @@ Development ended before the specification became Stable. The identifier remains
 | `OMI-SPEC-221` | Reference Library and Registry Architecture | Active | Draft | 0.2.0 | `docs/specifications/reference-library-registry.md` |
 | `OMI-SPEC-225` | Source and Derivation Model | Active | Draft | 0.3.0 | `docs/specifications/source-attribution-model.md` |
 | `OMI-SPEC-230` | Publishing Model | Active | Draft | 0.2.0 | `docs/specifications/publishing-model.md` |
-| `OMI-SPEC-240` | Rendering and Publication Profile Model | Active | Draft | 0.2.0 | `docs/specifications/rendering-publication-profile-model.md` |
+| `OMI-SPEC-240` | Rendering and Publication Profile Model | Active | Draft | 0.3.0 | `docs/specifications/rendering-publication-profile-model.md` |
 
 ### 6.3 Platform, exchange, and conformance
 
@@ -572,6 +572,7 @@ The adoption does not by itself change the lifecycle status of any specification
 
 | Version | Date | Summary |
 |---|---|---|
+| 0.12.0 | 2026-12-08 | Records SPEC-240 Draft 0.3.0 and the artifact page-box review. |
 | 0.11.0 | 2026-12-08 | Recorded Draft 0.2.0 for SPEC-350 and SPEC-360, with case-coverage and research-project integrity review. |
 | 0.10.0 | 2026-12-01 | Records OMI-SPEC-340 Draft 0.8.0 after merged candidate canonical exchange architecture (PRs #331–#343). Existing experimental contracts remain pinned to their original revisions. No lifecycle promotion or schema/profile identifier changes. |
 | 0.9.0 | 2026-12-01 | Records OMI-SPEC-340 Draft 0.7.0 after merged integrated document and visual exchange evidence (PRs #297–#329). No lifecycle promotion or schema/profile identifier changes. |

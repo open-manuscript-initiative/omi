@@ -30,7 +30,7 @@ Die 25 aktiven Entwürfe entsprechen dem aktuellen kanonischen Register, nicht d
 | `OMI-SPEC-221` | Referenzbibliothek und Register | 0.2.0 |
 | `OMI-SPEC-225` | Quellen- und Ableitungsmodell | 0.3.0 |
 | `OMI-SPEC-230` | Veröffentlichungsmodell | 0.2.0 |
-| `OMI-SPEC-240` | Darstellungs- und Publikationsprofilmodell | 0.2.0 |
+| `OMI-SPEC-240` | Darstellungs- und Publikationsprofilmodell | 0.3.0 |
 | `OMI-SPEC-300` | Plugin-Architektur | 0.2.0 |
 | `OMI-SPEC-310` | Plattform-API | 0.2.0 |
 | `OMI-SPEC-320` | Dateiformat | 0.3.0 |
