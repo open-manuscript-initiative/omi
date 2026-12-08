@@ -13,7 +13,7 @@ Az alábbi 25 aktív tervezet a kanonikus regiszter aktuális verzióit mutatja,
 
 | Azonosító | Modell | Aktuális Draft |
 |---|---|---|
-| `OMI-SPEC-000` | Alapelvek | 0.2.0 |
+| `OMI-SPEC-000` | Alapelvek | 0.3.0 |
 | `OMI-SPEC-100` | Dokumentummodell | 0.2.0 |
 | `OMI-SPEC-110` | Horgonymodell | 0.2.0 |
 | `OMI-SPEC-120` | Tudományos objektummodell | 0.3.0 |

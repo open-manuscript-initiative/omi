@@ -7,6 +7,8 @@ description: Základní principy organizace „Open Manuscript Initiative“.
 
 # OMI-SPEC-000 — Základní zásady
 
+Aktuální anglický návrh má verzi **0.3.0**. Požadavky REQ-PRI-015 a REQ-PRI-016 vážou redakční rozhodnutí na konkrétní návrh, jeho původ, rukopis, dotčené objekty, výchozí stav a navržený výsledek. Při zápisu změny musí editor ověřit, že rozhodnutí stále platí. Níže je zachován starší překlad. [OMI-SPEC-000 0.3.0](https://openmanuscript.org/docs/foundations/core-principles/)
+
 **Stav:** Návrh  
 **Verze:** 0.1
 

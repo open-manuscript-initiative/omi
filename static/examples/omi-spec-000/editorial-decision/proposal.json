@@ -1,0 +1,7 @@
+{
+  "profile": "urn:omi:profile:editorial-decision-review:0.1.0",
+  "proposalId": "suggestion-1",
+  "generatorRef": "example-assistant",
+  "baseSha256": "87331f503eb426c401eb5730d7b8a6ef0cf6c4487b67872d54fb76cab2167b04",
+  "proposedSha256": "6f9bd4a47368b50d6696b7fd27e29fab1d871f223f1216c388a7c8c86a9b7da2"
+}

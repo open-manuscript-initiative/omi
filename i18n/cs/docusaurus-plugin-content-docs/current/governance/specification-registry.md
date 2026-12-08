@@ -129,7 +129,7 @@ Aktuální údaje z kanonického registru k 1. 12. 2026 (0.10.0). Zbytek překla
 
 | Identifikátor | Oficiální název | Přiřazení | Životní cyklus | Verze | Kanonická cesta |
 |---|---|---|---|---|---|
-| `OMI-SPEC-000` | Základní zásady | Aktivní | Návrh | 0.2.0 | `docs/foundations/core-principles.md` |
+| `OMI-SPEC-000` | Základní zásady | Aktivní | Návrh | 0.3.0 | `docs/foundations/core-principles.md` |
 | `OMI-SPEC-100` | Model dokumentu | Aktivní | Návrh | 0.2.0 | `docs/specifications/document-model.md` |
 | `OMI-SPEC-110` | Model Anchor | Aktivní | Návrh | 0.2.0 | `docs/specifications/anchor-model.md` |
 | `OMI-SPEC-120` | Scholarly Object Model | Aktivní | Návrh | 0.3.0 | `docs/specifications/core/scholarly-object-model.md` |

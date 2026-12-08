@@ -129,7 +129,7 @@ Aktuelle Daten aus dem kanonischen Register zum 01.12.2026 (0.10.0). Der übrige
 
 | Kennung | Offizieller Titel | Zuweisung | Lebenszyklus | Version | Kanonischer Pfad |
 |---|---|---|---|---|---|
-| `OMI-SPEC-000` | Grundprinzipien | Aktiv | Entwurf | 0.2.0 | `docs/foundations/core-principles.md` |
+| `OMI-SPEC-000` | Grundprinzipien | Aktiv | Entwurf | 0.3.0 | `docs/foundations/core-principles.md` |
 | `OMI-SPEC-100` | Dokumentmodell | Aktiv | Entwurf | 0.2.0 | `docs/specifications/document-model.md` |
 | `OMI-SPEC-110` | Anchor-Modell | Aktiv | Entwurf | 0.2.0 | `docs/specifications/anchor-model.md` |
 | `OMI-SPEC-120` | Scholarly Object Model | Aktiv | Entwurf | 0.3.0 | `docs/specifications/core/scholarly-object-model.md` |

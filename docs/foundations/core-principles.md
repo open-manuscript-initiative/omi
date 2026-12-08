@@ -13,18 +13,18 @@ description: Reviewed-structure Draft for core principles, explicit requirements
 |---|---|
 | Identifier | `OMI-SPEC-000` |
 | Title | Core Principles |
-| Version | `0.2.0` |
+| Version | `0.3.0` |
 | Status | Draft |
 | Document type | Normative Draft with informative examples |
 | Normative language | English |
 | Editors | OMI maintainers |
-| Last updated | 2026-10-31 |
-| Replaces | Earlier pre-stable text in the same specification lineage |
+| Last updated | 2026-12-08 |
+| Replaces | Draft 0.2.0 |
 | Replaced by | None |
 | Depends on | None |
 | Used by | See the Specification Registry; exact released dependency versions govern |
 | Schemas | [Core snapshot review projection](/schemas/omi-core-snapshot-0.1.schema.json), not a complete manuscript schema |
-| Profiles | `urn:omi:profile:core-snapshot-review:0.1.0` (unapproved Draft review profile) |
+| Profiles | `urn:omi:profile:core-snapshot-review:0.1.0` (unapproved Draft review profile), `urn:omi:profile:editorial-decision-review:0.1.0` (local evidence comparison) |
 | Implementation status | [Fresh core evidence review](https://openmanuscript.org/docs/governance/core-model-readiness/) |
 | Issue tracker | [Specification issues](https://github.com/open-manuscript-initiative/omi/issues) |
 
@@ -34,7 +34,7 @@ This specification defines implementer-facing architectural principles: semantic
 
 ## 2. Status of this document
 
-This remains **Draft 0.2.0**. This rewrite introduces stable requirement IDs and an explicitly bounded executable review profile. It is not a promotion to Review Candidate, Implementation Candidate or Stable. Existing producers declaring an older revision do not automatically implement this revision. Earlier text remains available in version control; no prior release is relabelled.
+**Draft 0.3.0** adds two requirements for editors that apply generated changes to canonical scholarly content. Requirements 001–014 retain their existing meaning. The snapshot suite continues to target its original 0.2.0 baseline. The new editorial-decision example provides separate, partial evidence for requirements 010, 015 and 016.
 
 ## 3. Conformance
 
@@ -86,6 +86,10 @@ An author edits canonical scholarly content; identified models describe its obje
 
 **REQ-PRI-014:** Breaking semantic changes MUST be versioned and accompanied by compatibility and migration guidance.
 
+**REQ-PRI-015:** When applying a generated scholarly change under REQ-PRI-010, the editor MUST bind the editorial decision to the particular proposal and its provenance, the intended manuscript and affected object or objects, the exact base state, and the proposed result. A decision about one proposal MUST NOT authorize a different change.
+
+**REQ-PRI-016:** At the point of committing a generated change, the editor MUST verify that the decision still applies to the current base and proposed result under the responsible authority’s acceptance policy. A rejected, deferred, missing or stale decision MUST NOT be used as approval. A changed base or result requires renewed evaluation under that policy before application.
+
 ## 9. Processing model
 
 Identify the input/version/profile; preserve source; inspect structure under bounded policy; report diagnostics and coverage; allow explicit author correction; produce a separately identified output if requested. Validation is observational and never implicit repair. The published review projection checks one current snapshot; revision ledgers and historical identities are outside its live-object uniqueness scope.
@@ -100,7 +104,11 @@ Declared extension namespaces and type vocabularies may add semantics. Unknown d
 
 ## 12. Versioning and compatibility
 
-Specification, serialization, schema, profile, validator and implementation versions are distinct. This pre-stable rewrite may change requirements incompatibly; old declared versions remain historical contracts. No producer envelope is silently rewritten. New profile adoption needs explicit version negotiation, migration tests and recorded loss/identity effects. Normative dependencies are pinned above; a later release must re-evaluate them.
+Specification, serialization, schema, profile, validator and implementation versions are distinct. Previously declared editions remain the contracts for earlier evidence and claims. No producer envelope is silently rewritten. New profile adoption needs explicit version negotiation, migration tests and recorded loss/identity effects. Normative dependencies are pinned above; a later release must re-evaluate them.
+
+### Migration from 0.2.0
+
+Producers and consumers can continue exchanging existing manuscripts. An editor adopting 0.3.0 must retain enough information about new generated proposals and decisions to check requirements 015–016. A legacy acceptance flag lacking this context cannot be reused for a new application. Already committed text stays in its existing revision. The requirements apply to generated changes to scholarly content. Ordinary manual edits and presentation-only operations retain their existing rules.
 
 ## 13. Interoperability
 
@@ -128,6 +136,22 @@ A minimal review projection, **not a complete OMI-SPEC-320 manuscript**:
 
 [Fixture manifest](/examples/omi-core/0.1.0/manifest.json) lists exact expected diagnostic codes and partial requirement mappings.
 
+### Checking an editorial decision
+
+A proposed revision clarifies “folio 12” to “folio 12 recto”. The editor records acceptance. If the author subsequently changes the source to “folio 13”, applying that earlier decision could reverse the author's correction. This example checks the evidence before an editor would apply the change.
+
+The local reference command reads four UTF-8 JSON files, each at most 256 KiB. The [current snapshot](https://openmanuscript.org/examples/omi-spec-000/editorial-decision/current.json) and [proposed snapshot](https://openmanuscript.org/examples/omi-spec-000/editorial-decision/proposed.json) each contain one text object with document, object and revision IDs. The [proposal](https://openmanuscript.org/examples/omi-spec-000/editorial-decision/proposal.json) identifies the generator and binds the exact bytes of both files with SHA-256. The separately supplied [decision](https://openmanuscript.org/examples/omi-spec-000/editorial-decision/decision.json) identifies the actor, the digest of the proposal file and the disposition (`accept`, `reject` or `defer`). Even whitespace changes affect these byte bindings. Run from the repository root:
+
+```sh
+d=static/examples/omi-spec-000/editorial-decision
+node scripts/review-editorial-decision.mjs "$d/current.json" "$d/proposed.json" "$d/proposal.json" "$d/decision.json"
+node scripts/review-editorial-decision.mjs "$d/edited-current.json" "$d/proposed.json" "$d/proposal.json" "$d/decision.json"
+```
+
+The first invocation returns `matched` and `accept` (exit 0). The [later author edit](https://openmanuscript.org/examples/omi-spec-000/editorial-decision/edited-current.json) returns `mismatched` with `BASE_CHANGED` (exit 1). Missing or unusable evidence yields `indeterminate` (exit 2). A matching rejection or deferral also has exit code 0: the code measures agreement of the evidence. Read the disposition separately.
+
+The comparison operates offline and makes no edit. Digests bind supplied bytes. The integrating editor must establish the origin of the decision, authorize its actor under the applicable policy, and check the base within the same commit operation as the edit (for example by a revision precondition). The local comparison alone cannot establish those properties. Multi-object proposals, replay after commit and concurrency need separate implementation evidence.
+
 ## 18. Normative references
 
 - [Core Principles](https://openmanuscript.org/docs/foundations/core-principles/)
@@ -142,7 +166,7 @@ A minimal review projection, **not a complete OMI-SPEC-320 manuscript**:
 
 ## 20. Implementation status
 
-The profile schema, pure validator and versioned fixtures provide partial executable evidence. The readiness inventory maps all requirements to partial or untested evidence and names exclusions. Existing Studio behavior is assessed against a pinned commit; no complete implementation or conformance claim is implied. No independent evaluator has approved the profile or this Draft promotion.
+The [archived 0.2.0 text](https://openmanuscript.org/examples/omi-core/0.1.0/sources/core-principles-0.2.0.md), snapshot suite and dated readiness inventory preserve the earlier evidence. For 0.3.0 the editorial-decision reviewer provides partial evidence for requirements 010, 015 and 016 on single-object changes. Verifying actor authority and enforcing a revision precondition at commit time remain implementation tests. Studio adoption of the two new requirements and independent interoperability remain unverified.
 
 ## 21. Unresolved issues
 
@@ -152,6 +176,7 @@ Full requirement coverage; independently developed interoperability evidence; pu
 
 | Version | Date | Change |
 |---|---|---|
+| 0.3.0 | 2026-12-08 | Added REQ-PRI-015–016, migration guidance and a runnable check of proposal, base and decision bindings. |
 | 0.2.0 | 2026-10-31 | Canonical-template rewrite, 14 stable requirement IDs, bounded core snapshot schema/fixtures/validator, explicit scope and evidence gaps. Remains Draft. |
 
 ## 23. Acknowledgements

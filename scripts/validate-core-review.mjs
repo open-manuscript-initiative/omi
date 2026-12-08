@@ -16,7 +16,7 @@ export async function verifyCoreReview() {
   const structural = ajv.compile(schema);
   if (manifest.approved !== false || schema.$id !== manifest.schema) throw new Error('Unexpected profile approval or schema identity.');
   const paths = {
-    'OMI-SPEC-000': 'docs/foundations/core-principles.md',
+    'OMI-SPEC-000': 'static/examples/omi-core/0.1.0/sources/core-principles-0.2.0.md',
     'OMI-SPEC-100': 'docs/specifications/document-model.md',
     'OMI-SPEC-120': 'docs/specifications/core/scholarly-object-model.md',
     'OMI-SPEC-140': 'docs/specifications/metadata-model.md',
@@ -24,6 +24,9 @@ export async function verifyCoreReview() {
   const requirements = [];
   for (const [id, path] of Object.entries(paths)) {
     const text = await readFile(join(root, path), 'utf8');
+    // Keep this suite tied to the specification edition named by its manifest.
+    if (id === 'OMI-SPEC-000' && createHash('sha256').update(text).digest('hex') !== 'c95e7f88c6a7e434bbb2677a412256ab56226ce26e6c68b40585a3a7152a1b1e')
+      throw new Error('Archived Core Principles 0.2.0 source changed');
     if (!text.includes(`| Version | \`${manifest.specifications[id]}\` |`)) throw new Error(`Wrong version for ${id}`);
     requirements.push(...[...text.matchAll(/\*\*(REQ-(?:PRI|DOC|OBJ|MET)-\d{3}):\*\*/g)].map(match => match[1]));
     for (let section = 1; section <= 23; section++) if (!text.includes(`## ${section}. `)) throw new Error(`Missing template section ${section} in ${id}`);

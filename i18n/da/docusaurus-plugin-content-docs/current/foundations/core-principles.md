@@ -7,6 +7,8 @@ description: Open Manuscript Initiative’ grundlæggende principper.
 
 # OMI-SPEC-000 — Grundlæggende principper
 
+Det aktuelle engelske udkast er **0.3.0**. REQ-PRI-015 og REQ-PRI-016 knytter den redaktionelle beslutning til det konkrete forslag, dets oprindelse, manuskriptet, de berørte objekter, udgangsversionen og det foreslåede resultat. Ved anvendelse skal editoren kontrollere, at beslutningen stadig gælder. Den tidligere oversættelse følger nedenfor. [OMI-SPEC-000 0.3.0](https://openmanuscript.org/docs/foundations/core-principles/)
+
 **Status:** Udkast  
 **Version:** 0.1
 

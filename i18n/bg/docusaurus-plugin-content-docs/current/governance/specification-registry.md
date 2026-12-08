@@ -129,7 +129,7 @@ OMI използва диапазони от числа, базирани на �
 
 | Идентификатор | Официално наименование | Разпределение | Живот | Версия | Каноничен път |
 |---|---|---|---|---|---|
-| `OMI-SPEC-000` | Основни принципи | Активен | Чернова | 0.2.0 | `docs/foundations/core-principles.md` |
+| `OMI-SPEC-000` | Основни принципи | Активен | Чернова | 0.3.0 | `docs/foundations/core-principles.md` |
 | `OMI-SPEC-100` | Модел на документа | Активен | Чернова | 0.2.0 | `docs/specifications/document-model.md` |
 | `OMI-SPEC-110` | Модел „Anchor“ | Активен | Чернова | 0.2.0 | `docs/specifications/anchor-model.md` |
 | `OMI-SPEC-120` | Модел на научни обекти | Активен | Чернова | 0.3.0 | `docs/specifications/core/scholarly-object-model.md` |

@@ -129,7 +129,7 @@ Aktuelle data fra det kanoniske register pr. 01.12.2026 (0.10.0). Resten af over
 
 | Identifikator | Officiel titel | Tildeling | Livscyklus | Version | Kanonisk sti |
 |---|---|---|---|---|---|
-| `OMI-SPEC-000` | Grundlæggende principper | Aktiv | Udkast | 0.2.0 | `docs/foundations/core-principles.md` |
+| `OMI-SPEC-000` | Grundlæggende principper | Aktiv | Udkast | 0.3.0 | `docs/foundations/core-principles.md` |
 | `OMI-SPEC-100` | Dokumentmodel | Aktiv | Udkast | 0.2.0 | `docs/specifications/document-model.md` |
 | `OMI-SPEC-110` | Anchor-model | Aktiv | Udkast | 0.2.0 | `docs/specifications/anchor-model.md` |
 | `OMI-SPEC-120` | Scholarly Object Model | Aktiv | Udkast | 0.3.0 | `docs/specifications/core/scholarly-object-model.md` |
