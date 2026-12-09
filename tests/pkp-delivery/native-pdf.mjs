@@ -39,12 +39,17 @@ try {
   await page.locator('input[name="password"]').fill(fixture.users.editor.password);
   await Promise.all([page.waitForNavigation(), page.locator('button[type="submit"], input[type="submit"]').first().click()]);
   await page.goto(context + '/submissions');
-  const post = body => page.evaluate(async ({url, body}) => {
+  const post = (body, expectedStatus = 200) => page.evaluate(async ({url, body, expectedStatus}) => {
     const response = await fetch(url, {method: 'POST', headers: {'Content-Type':'application/json',
       Accept:'application/json', 'X-Csrf-Token': window.pkp.currentUser.csrfToken}, body: JSON.stringify(body)});
-    if (!response.ok) throw new Error('Local PKP fixture returned HTTP ' + response.status + ' on ' + body.action);
+    if (response.status !== expectedStatus) {
+      const problem = await response.json().catch(() => null);
+      const code = problem?.error?.code;
+      throw new Error('Local PKP fixture returned HTTP ' + response.status + ' on ' + body.action +
+        (typeof code === 'string' && /^[a-z_]{1,80}$/i.test(code) ? ' (' + code + ')' : ''));
+    }
     return response.json();
-  }, {url: context + '/api/v1/omi-integration/publication-artifact', body});
+  }, {url: context + '/api/v1/omi-integration/publication-artifact', body, expectedStatus});
 
   const bound = {...destination, manuscriptId: manuscript.id, expectedInstallationId: fixture.installationId};
   const inspect = () => post({...bound, action: 'inspect'});
@@ -58,6 +63,14 @@ try {
     submissionId:bound.submissionId, publicationId:bound.publicationId, issueId:bound.expectedIssueId ?? null, locale, genreId,
     operationId:'test-transfer', releaseId:'test-release', releaseRevisionId:build.manuscript.revisionId,
     artifactId:'print', format:output.format, fileName:output.fileName, buildId:build.id, sha256:build.output.digest.value};
+  if (platform === 'omp') {
+    const {confirmed, ...unconfirmed} = {...proof, expectedWorkflowToken: target.workflowToken};
+    const rejected = await post(unconfirmed, 422);
+    assert.deepEqual(rejected.error.fields, ['confirmed']);
+    const preflight = await post({...unconfirmed, action: 'validate'});
+    assert.equal(preflight.validated, true);
+    assert.equal(preflight.published, false);
+  }
   const first = await post({...proof, expectedWorkflowToken:target.workflowToken});
   assert.equal(first.unchanged, false);
   // Keep the first receipt only in the observer. The simulated sender lost it.

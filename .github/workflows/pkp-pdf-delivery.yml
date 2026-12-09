@@ -50,7 +50,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: open-manuscript-initiative/omi-omp-plugin
-          ref: 246efe2a3700c700bf7742cfd7a5c364297b2b4b
+          ref: b32a39c3b392fb07050c383a6c096ebbb037b565
           path: studio/tests/pkp-integration/runtime/plugin
           persist-credentials: false
       - run: npm ci && npx playwright install --with-deps --only-shell chromium
