@@ -41,7 +41,7 @@ Die 25 aktiven Entwürfe entsprechen dem aktuellen kanonischen Register, nicht d
 
 {/* current-draft-versions:end */}
 
-**SPEC-230 Draft 0.3.0.** Der Prüfer unterscheidet einen unbekannten Übertragungsstatus, eine vom Empfänger gemeldete Wiederverwendung, übereinstimmende native Beleg-IDs und widersprüchliche Übertragungen. Die Integrationstests prüfen die erneute Übertragung einer Druck-PDF für einen OJS-Artikel und eine vollständige OMP-Monografie mit Version 3.5.0-6 beider Systeme.
+**SPEC-230 Draft 0.3.0.** Der Prüfer unterscheidet einen unbekannten Übertragungsstatus, eine vom Empfänger gemeldete Wiederverwendung, übereinstimmende native Beleg-IDs und widersprüchliche Übertragungen. Die Integrationstests prüfen die erneute Übertragung von Druck- und interaktiven PDF-Dateien mit identischem Dateinamen für einen OJS-Artikel und eine vollständige OMP-Monografie mit Version 3.5.0-6 beider Systeme.
 
 **Nachtrag vom 9. Dezember · SPEC-170 Draft 0.3.0.** Drei Referenztests prüfen das Speichern und Wiederöffnen geteilter Zielabsätze, die erneute Prüfung nach einer Zieltextänderung und die Auswirkungen einer geänderten Quelle auf zwei Sprachfassungen.
 

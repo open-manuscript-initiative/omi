@@ -45,7 +45,7 @@ The 25 active Drafts below reflect the current canonical registry, not the histo
 
 {/* current-draft-versions:end */}
 
-**SPEC-230 Draft 0.3.0.** The receipt checker distinguishes an unknown delivery outcome, receiver-reported reuse, matching native proof identities and conflicting transfers. The native print PDF retry tests cover an OJS article and a whole OMP monograph on 3.5.0-6.
+**SPEC-230 Draft 0.3.0.** The receipt checker distinguishes an unknown delivery outcome, receiver-reported reuse, matching native proof identities and conflicting transfers. The native print and interactive PDF retry tests cover an OJS article and a whole OMP monograph on 3.5.0-6.
 
 **9 December update · SPEC-170 Draft 0.3.0.** Three reference cases cover saving and reopening a split translation, retaining a stale review after a target edit, and reevaluating English and German variants after a shared source edit. These cases exercise the snapshot profile. Interchange with a second implementation remains to be tested.
 
