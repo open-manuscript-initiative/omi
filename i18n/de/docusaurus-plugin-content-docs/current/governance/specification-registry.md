@@ -150,7 +150,7 @@ Aktuelle Daten aus dem kanonischen Register zum 01.12.2026 (0.10.0). Der übrige
 | `OMI-SPEC-220` | Modell für bibliografische Datensätze | Aktiv | Entwurf | 0.2.0 | `docs/specifications/bibliographic-record-model.md` |
 | `OMI-SPEC-221` | Architektur für Referenzbibliothek und Registrierungsstelle | Aktiv | Entwurf | 0.2.0 | `docs/specifications/reference-library-registry.md` |
 | `OMI-SPEC-225` | Quellen- und Ableitungsmodell | Aktiv | Entwurf | 0.3.0 | `docs/specifications/source-attribution-model.md` |
-| `OMI-SPEC-230` | Veröffentlichungsmodell | Aktiv | Entwurf | 0.2.0 | `docs/specifications/publishing-model.md` |
+| `OMI-SPEC-230` | Veröffentlichungsmodell | Aktiv | Entwurf | 0.3.0 | `docs/specifications/publishing-model.md` |
 | `OMI-SPEC-240` | Modell für Darstellung und Veröffentlichung | Aktiv | Entwurf | 0.3.0 | `docs/specifications/rendering-publication-profile-model.md` |
 
 ### 6.3 Plattform, Austausch und Konformität

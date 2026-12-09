@@ -33,7 +33,7 @@ The 25 active Drafts below reflect the current canonical registry, not the histo
 | `OMI-SPEC-220` | Bibliographic Record Model | 0.2.0 |
 | `OMI-SPEC-221` | Reference Library and Registry Architecture | 0.2.0 |
 | `OMI-SPEC-225` | Source and Derivation Model | 0.3.0 |
-| `OMI-SPEC-230` | Publishing Model | 0.2.0 |
+| `OMI-SPEC-230` | Publishing Model | 0.3.0 |
 | `OMI-SPEC-240` | Rendering and Publication Profile Model | 0.3.0 |
 | `OMI-SPEC-300` | Plugin Architecture | 0.2.0 |
 | `OMI-SPEC-310` | Platform API | 0.2.0 |
@@ -44,6 +44,8 @@ The 25 active Drafts below reflect the current canonical registry, not the histo
 | `OMI-SPEC-360` | Research Project Model | 0.2.0 |
 
 {/* current-draft-versions:end */}
+
+**SPEC-230 Draft 0.3.0.** The receipt checker distinguishes an unknown delivery outcome, receiver-reported reuse, matching native proof identities and conflicting transfers.
 
 **9 December update · SPEC-170 Draft 0.3.0.** Three reference cases cover saving and reopening a split translation, retaining a stale review after a target edit, and reevaluating English and German variants after a shared source edit. These cases exercise the snapshot profile. Interchange with a second implementation remains to be tested.
 

@@ -1,0 +1,313 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openmanuscript.org/schemas/omi-pkp-pdf-delivery-review-0.1.schema.json",
+  "title": "OMI-SPEC-230 PKP PDF proof delivery review",
+  "type": "object",
+  "properties": {
+    "profile": {
+      "const": "urn:omi:profile:pkp-pdf-delivery-review:0.1.0"
+    },
+    "expected": {
+      "$ref": "#/$defs/binding"
+    },
+    "attempts": {
+      "type": "array",
+      "maxItems": 16,
+      "items": {
+        "type": "object",
+        "properties": {
+          "binding": {
+            "$ref": "#/$defs/binding"
+          },
+          "receipt": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/ojsReceipt"
+              },
+              {
+                "$ref": "#/$defs/ompReceipt"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "binding",
+          "receipt"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "profile",
+    "expected",
+    "attempts"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "pk": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "identifier": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256,
+      "pattern": "\\S"
+    },
+    "format": {
+      "enum": [
+        "pdf-print",
+        "pdf-interactive"
+      ]
+    },
+    "digest": {
+      "type": "string",
+      "minLength": 64,
+      "maxLength": 64,
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "build": {
+      "type": "string",
+      "pattern": "^urn:omi:publication-build:sha256:[a-f0-9]{64}$",
+      "maxLength": 97
+    },
+    "binding": {
+      "type": "object",
+      "properties": {
+        "platform": {
+          "enum": [
+            "ojs",
+            "omp"
+          ]
+        },
+        "installationId": {
+          "$ref": "#/$defs/identifier"
+        },
+        "contextId": {
+          "$ref": "#/$defs/pk"
+        },
+        "submissionId": {
+          "$ref": "#/$defs/pk"
+        },
+        "publicationId": {
+          "$ref": "#/$defs/pk"
+        },
+        "issueId": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/pk"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "locale": {
+          "$ref": "#/$defs/identifier"
+        },
+        "genreId": {
+          "$ref": "#/$defs/pk"
+        },
+        "operationId": {
+          "$ref": "#/$defs/identifier"
+        },
+        "releaseId": {
+          "$ref": "#/$defs/identifier"
+        },
+        "releaseRevisionId": {
+          "$ref": "#/$defs/identifier"
+        },
+        "artifactId": {
+          "$ref": "#/$defs/identifier"
+        },
+        "format": {
+          "$ref": "#/$defs/format"
+        },
+        "fileName": {
+          "$ref": "#/$defs/identifier"
+        },
+        "buildId": {
+          "$ref": "#/$defs/build"
+        },
+        "sha256": {
+          "$ref": "#/$defs/digest"
+        }
+      },
+      "required": [
+        "platform",
+        "installationId",
+        "contextId",
+        "submissionId",
+        "publicationId",
+        "issueId",
+        "locale",
+        "genreId",
+        "operationId",
+        "releaseId",
+        "releaseRevisionId",
+        "artifactId",
+        "format",
+        "fileName",
+        "buildId",
+        "sha256"
+      ],
+      "additionalProperties": false
+    },
+    "ojsReceipt": {
+      "type": "object",
+      "properties": {
+        "protocol": {
+          "const": "omi-publication-artifact/1"
+        },
+        "submissionId": {
+          "$ref": "#/$defs/pk"
+        },
+        "publicationId": {
+          "$ref": "#/$defs/pk"
+        },
+        "submissionFileId": {
+          "$ref": "#/$defs/pk"
+        },
+        "format": {
+          "$ref": "#/$defs/format"
+        },
+        "mediaType": {
+          "const": "application/pdf"
+        },
+        "artifactFileName": {
+          "$ref": "#/$defs/identifier"
+        },
+        "buildId": {
+          "$ref": "#/$defs/build"
+        },
+        "sha256": {
+          "$ref": "#/$defs/digest"
+        },
+        "unchanged": {
+          "type": "boolean"
+        },
+        "provenanceVerified": {
+          "const": true
+        },
+        "published": {
+          "const": false
+        },
+        "galleyId": {
+          "$ref": "#/$defs/pk"
+        },
+        "issueId": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/pk"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "protocol",
+        "submissionId",
+        "publicationId",
+        "submissionFileId",
+        "format",
+        "mediaType",
+        "artifactFileName",
+        "buildId",
+        "sha256",
+        "unchanged",
+        "provenanceVerified",
+        "published",
+        "galleyId",
+        "issueId"
+      ],
+      "additionalProperties": false
+    },
+    "ompReceipt": {
+      "type": "object",
+      "properties": {
+        "protocol": {
+          "const": "omi-publication-artifact/1"
+        },
+        "submissionId": {
+          "$ref": "#/$defs/pk"
+        },
+        "publicationId": {
+          "$ref": "#/$defs/pk"
+        },
+        "submissionFileId": {
+          "$ref": "#/$defs/pk"
+        },
+        "format": {
+          "$ref": "#/$defs/format"
+        },
+        "mediaType": {
+          "const": "application/pdf"
+        },
+        "artifactFileName": {
+          "$ref": "#/$defs/identifier"
+        },
+        "buildId": {
+          "$ref": "#/$defs/build"
+        },
+        "sha256": {
+          "$ref": "#/$defs/digest"
+        },
+        "unchanged": {
+          "type": "boolean"
+        },
+        "provenanceVerified": {
+          "const": true
+        },
+        "published": {
+          "const": false
+        },
+        "publicationFormatId": {
+          "$ref": "#/$defs/pk"
+        },
+        "installationId": {
+          "$ref": "#/$defs/identifier"
+        },
+        "contextId": {
+          "$ref": "#/$defs/pk"
+        },
+        "formatApproved": {
+          "type": "boolean"
+        },
+        "formatAvailable": {
+          "type": "boolean"
+        },
+        "proofViewable": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "protocol",
+        "submissionId",
+        "publicationId",
+        "submissionFileId",
+        "format",
+        "mediaType",
+        "artifactFileName",
+        "buildId",
+        "sha256",
+        "unchanged",
+        "provenanceVerified",
+        "published",
+        "publicationFormatId",
+        "installationId",
+        "contextId",
+        "formatApproved",
+        "formatAvailable",
+        "proofViewable"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

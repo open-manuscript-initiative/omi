@@ -29,7 +29,7 @@ Az alábbi 25 aktív tervezet a kanonikus regiszter aktuális verzióit mutatja,
 | `OMI-SPEC-220` | Bibliográfiai rekordmodell | 0.2.0 |
 | `OMI-SPEC-221` | Hivatkozási könyvtár és regiszter | 0.2.0 |
 | `OMI-SPEC-225` | Forrás- és származási modell | 0.3.0 |
-| `OMI-SPEC-230` | Publikálási modell | 0.2.0 |
+| `OMI-SPEC-230` | Publikálási modell | 0.3.0 |
 | `OMI-SPEC-240` | Megjelenítési és publikációs profilmodell | 0.3.0 |
 | `OMI-SPEC-300` | Bővítményarchitektúra | 0.2.0 |
 | `OMI-SPEC-310` | Platform API | 0.2.0 |
@@ -40,6 +40,8 @@ Az alábbi 25 aktív tervezet a kanonikus regiszter aktuális verzióit mutatja,
 | `OMI-SPEC-360` | Kutatási projektmodell | 0.2.0 |
 
 {/* current-draft-versions:end */}
+
+**SPEC-230 Draft 0.3.0.** Az ellenőrző megkülönbözteti az ismeretlen átadási kimenetelt, a fogadó által jelzett újrahasználatot, a két nyugtával igazolt azonos próbafájlt és az ütközést.
 
 **December 9-i kiegészítés · SPEC-170 Draft 0.3.0.** Három referenciateszt ellenőrzi a több bekezdésre bontott fordítás mentését és újranyitását, a jóváhagyás megőrzését javításkor, valamint az angol és a német változat újraértékelését a közös magyar forrás módosításakor. A következő próba a mentett adatok megnyitása egy második megvalósítással.
 
