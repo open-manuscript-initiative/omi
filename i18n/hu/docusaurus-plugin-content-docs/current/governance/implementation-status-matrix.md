@@ -41,7 +41,7 @@ Az alábbi 25 aktív tervezet a kanonikus regiszter aktuális verzióit mutatja,
 
 {/* current-draft-versions:end */}
 
-**SPEC-230 Draft 0.3.0.** Az ellenőrző megkülönbözteti az ismeretlen átadási kimenetelt, a fogadó által jelzett újrahasználatot, a két nyugtával igazolt azonos próbafájlt és az ütközést.
+**SPEC-230 Draft 0.3.0.** Az ellenőrző megkülönbözteti az ismeretlen átadási kimenetelt, a fogadó által jelzett újrahasználatot, a két nyugtával igazolt azonos próbafájlt és az ütközést. A nyomdai PDF ismételt átvitelét a tesztek egy OJS-cikken és egy teljes OMP-monográfián ellenőrzik mindkét rendszer 3.5.0-6-os verziójában.
 
 **December 9-i kiegészítés · SPEC-170 Draft 0.3.0.** Három referenciateszt ellenőrzi a több bekezdésre bontott fordítás mentését és újranyitását, a jóváhagyás megőrzését javításkor, valamint az angol és a német változat újraértékelését a közös magyar forrás módosításakor. A következő próba a mentett adatok megnyitása egy második megvalósítással.
 

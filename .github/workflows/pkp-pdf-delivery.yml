@@ -1,4 +1,4 @@
-name: SPEC-230 native OJS PDF receipt
+name: SPEC-230 native PKP PDF receipts
 on:
   pull_request:
     paths:
@@ -11,10 +11,21 @@ on:
 permissions:
   contents: read
 jobs:
-  native-ojs:
+  native-pdf:
+    name: native-${{ matrix.platform }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: ojs
+            plugin_sha: 49c85c355e3139d68b70a9aac473e73ce2fd4d25
+          - platform: omp
+            plugin_sha: 246efe2a3700c700bf7742cfd7a5c364297b2b4b
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:
+      PKP_PLATFORM: ${{ matrix.platform }}
+      PKP_COMPOSE_PROJECT_NAME: spec230-${{ matrix.platform }}
       PKP_VERSION: 3_5_0-6
     steps:
       - uses: actions/checkout@v4
@@ -32,16 +43,21 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
-          repository: open-manuscript-initiative/omi-ojs-plugin
-          ref: 49c85c355e3139d68b70a9aac473e73ce2fd4d25
+          repository: open-manuscript-initiative/omi-${{ matrix.platform }}-plugin
+          ref: ${{ matrix.plugin_sha }}
           path: studio/tests/pkp-integration/runtime/plugin
           persist-credentials: false
       - run: npm ci && npx playwright install --with-deps --only-shell chromium
         working-directory: studio
-      - run: npm run pkp:up -- ojs
+      - run: npm run pkp:up -- "$PKP_PLATFORM"
         working-directory: studio
-      - run: node --experimental-strip-types --import ./tests/register-ts-extension-loader.mjs ../tests/pkp-delivery/native-ojs.mjs
+      - name: Install disposable OMP fixture helper
+        if: matrix.platform == 'omp'
+        run: >-
+          docker compose -p "$PKP_COMPOSE_PROJECT_NAME" -f studio/tests/pkp-integration/compose.yml
+          cp tests/pkp-delivery/omp-proof-fixture.php pkp:/var/www/html/tools/omiSpec230Fixture.php
+      - run: node --experimental-strip-types --import ./tests/register-ts-extension-loader.mjs ../tests/pkp-delivery/native-pdf.mjs
         working-directory: studio
       - if: always()
-        run: npm run pkp:down -- ojs
+        run: npm run pkp:down -- "$PKP_PLATFORM"
         working-directory: studio
