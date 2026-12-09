@@ -56,8 +56,8 @@ final class OmiSpec230Fixture extends CommandLineTool
                     $result[] = ['publicationFormatId' => $formatId, 'submissionFileId' => (int)$proof->getId()];
                 }
             }
-            if ($formatCount !== 1) {
-                throw new RuntimeException('Expected exactly one native publication format after retry.');
+            if ($formatCount !== 2) {
+                throw new RuntimeException('Expected separate print and interactive publication formats after retry.');
             }
         } else {
             throw new RuntimeException('Unknown fixture action or changed publication.');
