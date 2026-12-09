@@ -29,7 +29,7 @@ Die 25 aktiven Entwürfe entsprechen dem aktuellen kanonischen Register, nicht d
 | `OMI-SPEC-220` | Bibliografisches Datensatzmodell | 0.2.0 |
 | `OMI-SPEC-221` | Referenzbibliothek und Register | 0.2.0 |
 | `OMI-SPEC-225` | Quellen- und Ableitungsmodell | 0.3.0 |
-| `OMI-SPEC-230` | Veröffentlichungsmodell | 0.2.0 |
+| `OMI-SPEC-230` | Veröffentlichungsmodell | 0.3.0 |
 | `OMI-SPEC-240` | Darstellungs- und Publikationsprofilmodell | 0.3.0 |
 | `OMI-SPEC-300` | Plugin-Architektur | 0.2.0 |
 | `OMI-SPEC-310` | Plattform-API | 0.2.0 |
@@ -40,6 +40,8 @@ Die 25 aktiven Entwürfe entsprechen dem aktuellen kanonischen Register, nicht d
 | `OMI-SPEC-360` | Forschungsprojektmodell | 0.2.0 |
 
 {/* current-draft-versions:end */}
+
+**SPEC-230 Draft 0.3.0.** Der Prüfer unterscheidet einen unbekannten Übertragungsstatus, eine vom Empfänger gemeldete Wiederverwendung, übereinstimmende native Beleg-IDs und widersprüchliche Übertragungen.
 
 **Nachtrag vom 9. Dezember · SPEC-170 Draft 0.3.0.** Drei Referenztests prüfen das Speichern und Wiederöffnen geteilter Zielabsätze, die erneute Prüfung nach einer Zieltextänderung und die Auswirkungen einer geänderten Quelle auf zwei Sprachfassungen.
 

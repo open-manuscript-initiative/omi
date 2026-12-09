@@ -1,0 +1,80 @@
+{
+  "profile": "urn:omi:profile:pkp-pdf-delivery-review:0.1.0",
+  "expected": {
+    "platform": "ojs",
+    "installationId": "example-journal",
+    "contextId": 1,
+    "submissionId": 217,
+    "publicationId": 301,
+    "issueId": 41,
+    "locale": "hu",
+    "genreId": 1,
+    "operationId": "transfer-1",
+    "releaseId": "example-issue",
+    "releaseRevisionId": "r1",
+    "artifactId": "article-print",
+    "format": "pdf-print",
+    "fileName": "spec-230-proof.pdf",
+    "buildId": "urn:omi:publication-build:sha256:86198d1c5ec8baae320f11f7b3b3a322ef8475d3f28b15faf33546ac1a327b97",
+    "sha256": "13bed82a25c90f6e65154a10aa8ba35f443ba4bbf4da0e45bbab291f4856104b"
+  },
+  "attempts": [
+    {
+      "binding": {
+        "platform": "ojs",
+        "installationId": "example-journal",
+        "contextId": 1,
+        "submissionId": 217,
+        "publicationId": 301,
+        "issueId": 41,
+        "locale": "hu",
+        "genreId": 1,
+        "operationId": "transfer-1",
+        "releaseId": "example-issue",
+        "releaseRevisionId": "r1",
+        "artifactId": "article-print",
+        "format": "pdf-print",
+        "fileName": "spec-230-proof.pdf",
+        "buildId": "urn:omi:publication-build:sha256:86198d1c5ec8baae320f11f7b3b3a322ef8475d3f28b15faf33546ac1a327b97",
+        "sha256": "13bed82a25c90f6e65154a10aa8ba35f443ba4bbf4da0e45bbab291f4856104b"
+      },
+      "receipt": null
+    },
+    {
+      "binding": {
+        "platform": "ojs",
+        "installationId": "example-journal",
+        "contextId": 1,
+        "submissionId": 217,
+        "publicationId": 301,
+        "issueId": 41,
+        "locale": "hu",
+        "genreId": 1,
+        "operationId": "transfer-1",
+        "releaseId": "example-issue",
+        "releaseRevisionId": "r1",
+        "artifactId": "article-print",
+        "format": "pdf-print",
+        "fileName": "spec-230-proof.pdf",
+        "buildId": "urn:omi:publication-build:sha256:86198d1c5ec8baae320f11f7b3b3a322ef8475d3f28b15faf33546ac1a327b97",
+        "sha256": "13bed82a25c90f6e65154a10aa8ba35f443ba4bbf4da0e45bbab291f4856104b"
+      },
+      "receipt": {
+        "protocol": "omi-publication-artifact/1",
+        "submissionId": 217,
+        "publicationId": 301,
+        "issueId": 41,
+        "galleyId": 72,
+        "submissionFileId": 124,
+        "format": "pdf-print",
+        "mediaType": "application/pdf",
+        "artifactFileName": "spec-230-proof.pdf",
+        "sha256": "13bed82a25c90f6e65154a10aa8ba35f443ba4bbf4da0e45bbab291f4856104b",
+        "buildId": "urn:omi:publication-build:sha256:86198d1c5ec8baae320f11f7b3b3a322ef8475d3f28b15faf33546ac1a327b97",
+        "unchanged": true,
+        "provenanceVerified": true,
+        "published": false
+      }
+    }
+  ]
+}

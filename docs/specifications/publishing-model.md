@@ -13,13 +13,13 @@ sidebar_position: 16
 |---|---|
 | Identifier | `OMI-SPEC-230` |
 | Title | Publishing Model |
-| Version | `0.2.0` |
+| Version | `0.3.0` |
 | Status | Draft |
 | Document type | Normative Draft with bounded review profile |
 | Normative language | English |
 | Editors | OMI maintainers |
-| Last updated | 2026-11-29 |
-| Replaces | 0.1.0 Draft |
+| Last updated | 2026-12-09 |
+| Replaces | 0.2.0 Draft |
 | Depends on | OMI-SPEC-100, OMI-SPEC-140, OMI-SPEC-180, OMI-SPEC-210, OMI-SPEC-240, OMI-SPEC-320 |
 | Schema | [Bounded publication release schema](https://openmanuscript.org/schemas/omi-publication-release-0.1.schema.json) |
 | Profile | `urn:omi:profile:publication-release-review:0.1.0` (unapproved review profile) |
@@ -88,6 +88,38 @@ The module computes an approval binding digest over [publicationId, releaseRevis
 A publication-delivery operation (including OJS/OMP destinations) references a local artifact and the exact digest, destination ID, release revision, operation ID and outcome. A metadata-deposit operation additionally requires a local DOI assertion and exact metadata-artifact digest; the allowed artifact formats for this bounded deposit profile are crossref-xml and datacite-xml. The DOI is a recorded bare ASCII name, not a registry response; lexical checks use a deliberately narrow syntax subset and no remote resolution. Operations have pending, failed or succeeded status, with a receipt reference required for succeeded. Operation IDs are unique in the snapshot; cross-snapshot idempotency enforcement requires external durable history. A recorded successful operation is not a proof of actual remote delivery, public availability or DOI registration. A release with stale or failed current evidence can retain historical operation records, with a readiness finding. A withdrawn release is not ready even if its former evidence remains valid. No network request, state mutation, publication, or deposit is performed.
 
 Limits: 256 components, artifacts, validation assertions and operations per collection, 64 trusted targets; 256 UTF-16 units per string. Diagnostics use codes and structural paths only. The result distinguishes malformed relationships, incomplete inspection and readiness. Even ready-within-scope denotes consistency of supplied evidence against the supplied policy only, not verification of acceptance, rights, authorization, bytes, conformance, remote availability or registration. Real release enforcement requires a trusted authority and atomic revalidation at commitment.
+
+## Reconciling an interrupted PKP PDF proof transfer
+
+**REQ-PUB-023:** Before sending, the producer MUST durably bind the operation ID to its release, revision, artifact, exact bytes and build, delivery format and destination. Each retry MUST use that same binding. When the destination requires a fresh workflow token, the producer MUST inspect the same target again. The inspection token may change. Reusing the operation for a different payload or destination is a conflict.
+
+**REQ-PUB-024:** A sender that loses a response MUST record the result as unknown. To record receipt it MUST match a response from the intended receiver to the request and artifact bytes. A receiver's assertion that it reused a proof is distinct from observing the same native representation and file IDs on two attempts. Conflicting proofs or a repeated write after a recorded success MUST be reported for reconciliation.
+
+The optional `urn:omi:profile:pkp-pdf-delivery-review:0.1.0` profile covers print and interactive PDF proofs for OJS articles and OMP whole publications. It supplements the 0.1 publication-release snapshot. Chapter-specific OMP responses have additional identity fields and require a separate profile.
+
+**Inputs.** Supply the original PDF and a [bounded evidence document](https://openmanuscript.org/schemas/omi-pkp-pdf-delivery-review-0.1.schema.json). Populate `expected` from the saved delivery intent before transmission. Link `operationId`, `releaseId`, `releaseRevisionId`, `artifactId` and `sha256` to the release snapshot's operation ID, publication ID, release revision, artifact ID and artifact digest respectively. The local release ID and the remote PKP publication ID have separate fields. Record each actual request binding and its native receipt in chronological order. Use JSON null for an unavailable response. Retain the complete operation history outside this bounded projection.
+
+The caller obtains installation, context, locale, genre and operation correlation from its own authenticated request journal. An OJS response echoes the native submission, publication and issue scope. OMP also echoes installation and context. Neither receiver echoes every local binding field. An untrusted upload alone cannot establish that a receiver supplied a receipt. In particular, a client MUST NOT fill in missing native proof IDs or claim that a lost response had `unchanged: true`.
+
+The [reference checker](https://github.com/open-manuscript-initiative/omi/blob/main/scripts/review-pkp-pdf-delivery.mjs) recomputes SHA-256 over the supplied PDF bytes. It compares format, build, filename, digest, scope and native identities. It accepts a maximum of 16 attempts, 256 KiB of evidence and 32 MiB of PDF bytes. Run it from a checkout with the repository dependencies installed:
+
+```sh
+node scripts/review-pkp-pdf-delivery.mjs evidence.json proof.pdf
+```
+
+| Observed evidence | Result |
+|---|---|
+| Final response lost or unavailable | `indeterminate`. A timeout cannot settle the delivery. |
+| One matching receipt, `unchanged: true` | `received / reuse-reported`. The receiver reports reusing an existing proof. |
+| One matching receipt, `unchanged: false` | `received / prior-identity-unverified`. The receipt identifies this write. Earlier unobserved writes remain unknown. |
+| Two matching receipts, identical representation and file IDs, later receipt declares reuse | `received / same-proof-observed`. |
+| Different file or representation IDs, a changed request binding, conflicting bytes, or a later receipt reporting another write | `conflict`. Inspect the destination before further action. |
+
+The [synthetic lost-response example](https://openmanuscript.org/examples/omi-spec-230/lost-ojs-receipt.json) pairs with the [reference PDF](https://openmanuscript.org/examples/omi-spec-240/page-box-review/a5-proof.pdf). Running the checker on these two files yields `received / reuse-reported`. The identifiers in this example are illustrative.
+
+Exit codes are 0 for received, 1 for conflict and 2 for indeterminate. The bounded result describes the supplied observations. Database-wide duplicate detection, physical storage history, editorial authorization, public availability and DOI deposit require independent evidence.
+
+The [OJS receiver](https://github.com/open-manuscript-initiative/omi-ojs-plugin/blob/49c85c355e3139d68b70a9aac473e73ce2fd4d25/StudioIntegrationApiController.php) returns a galley ID and submission file ID. The [OMP receiver](https://github.com/open-manuscript-initiative/omi-omp-plugin/blob/246efe2a3700c700bf7742cfd7a5c364297b2b4b/StudioIntegrationApiController.php) returns a publication format ID and submission file ID. The native OJS acceptance test uses a disposable 3.5.0-6 installation, submits the reference PDF, withholds the first receipt from the sender, refreshes the inspection token and sends the identical PDF again. The observer retains both responses for comparison. The OMP cases use contract fixtures.
 
 ## Compatibility and review gates
 
@@ -527,6 +559,7 @@ Future specifications will define:
 
 # Change history
 
+- **0.3.0** — Added requirements 023–024 and a bounded profile for reconciling native PKP PDF transfer receipts.
 - **0.2.0** — Added 22 permanent requirements and a bounded publication release review schema, evidence binding and executable checks; Draft retained.
 - **0.1.0** — Migrated from provisional `OMI-SPEC-007` to canonical `OMI-SPEC-230`.
 

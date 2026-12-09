@@ -7,7 +7,7 @@ description: Az Open Manuscript Initiative specifikációinak azonosítóit, cí
 
 # Az Open Manuscript Initiative specifikációs regisztere
 
-**A fordítás alapja:** [az angol nyelvű kanonikus regiszter 0.14.0-s változata](https://openmanuscript.org/docs/governance/specification-registry/), 2026. december 9. Fordítási revízió: hu-1. A fordítás e forrásverzióhoz igazodik; eltérés esetén az angol normatív szöveg az irányadó.
+**A fordítás alapja:** [az angol nyelvű kanonikus regiszter 0.15.0-s változata](https://openmanuscript.org/docs/governance/specification-registry/), 2026. december 9. Fordítási revízió: hu-1. A fordítás e forrásverzióhoz igazodik; eltérés esetén az angol normatív szöveg az irányadó.
 
 ## A dokumentum metaadatai
 
@@ -15,11 +15,11 @@ description: Az Open Manuscript Initiative specifikációinak azonosítóit, cí
 |---|---|
 | Dokumentumtípus | Irányítási regiszter |
 | Állapot | Draft (tervezet) |
-| Verzió | 0.14.0 |
+| Verzió | 0.15.0 |
 | Normatív nyelv | Angol |
 | A regiszter névtere | `OMI-SPEC` |
 | Hatókör | Normatív OMI-specifikációk és fenntartott specifikációazonosítók |
-| Utolsó frissítés | 2026. december 9. (SPEC-170, Draft 0.3.0) |
+| Utolsó frissítés | 2026. december 9. (SPEC-230, Draft 0.3.0) |
 
 ## 1. Cél
 
@@ -154,7 +154,7 @@ A [hivatkozások és a bibliográfia közös adatcserepróbája](../specificatio
 | `OMI-SPEC-220` | [Bibliográfiai rekordmodell](/docs/specifications/bibliographic-record-model/) | Aktív | Draft | 0.2.0 | `docs/specifications/bibliographic-record-model.md` |
 | `OMI-SPEC-221` | [Hivatkozási könyvtár és regiszter architektúrája](/docs/specifications/reference-library-registry/) | Aktív | Draft | 0.2.0 | `docs/specifications/reference-library-registry.md` |
 | `OMI-SPEC-225` | [Forrás- és származási modell](/docs/specifications/source-attribution-model/) | Aktív | Draft | 0.3.0 | `docs/specifications/source-attribution-model.md` |
-| `OMI-SPEC-230` | [Publikálási modell](/docs/specifications/publishing-model/) | Aktív | Draft | 0.2.0 | `docs/specifications/publishing-model.md` |
+| `OMI-SPEC-230` | [Publikálási modell](/docs/specifications/publishing-model/) | Aktív | Draft | 0.3.0 | `docs/specifications/publishing-model.md` |
 | `OMI-SPEC-240` | [Megjelenítési és publikációs profilmodell](/docs/specifications/rendering-publication-profile-model/) | Aktív | Draft | 0.3.0 | `docs/specifications/rendering-publication-profile-model.md` |
 
 ### 6.3 Platform, adatcsere és megfelelőség
@@ -578,6 +578,7 @@ Az elfogadás önmagában egyetlen specifikáció életciklusállapotát sem mó
 
 | Verzió | Dátum | Összefoglaló |
 |---|---|---|
+| 0.15.0 | 2026-12-09 | A publikációs modell 0.3.0-s tervezete rögzíti az ismételt PDF-átadás nyugtáinak ellenőrzését. |
 | 0.14.0 | 2026-12-09 | A fordítási modell 0.3.0-s tervezete rögzíti a több célbekezdés sorrendjét és közös jóváhagyását. |
 | 0.13.0 | 2026-12-08 | Az Alapelvek 0.3.0 tervezete két követelménnyel pontosítja a szerkesztői döntések alkalmazását. |
 | 0.12.0 | 2026-12-08 | A SPEC-240 0.3.0-s tervezete rögzíti a kész PDF oldalhatárainak vizsgálatát. |

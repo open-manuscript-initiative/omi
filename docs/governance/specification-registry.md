@@ -13,11 +13,11 @@ description: Authoritative registry of Open Manuscript Initiative specification 
 |---|---|
 | Document type | Governance registry |
 | Status | Draft |
-| Version | 0.14.0 |
+| Version | 0.15.0 |
 | Normative language | English |
 | Registry namespace | `OMI-SPEC` |
 | Applies to | Normative OMI specifications and reserved specification identifiers |
-| Last updated | 2026-12-09 (SPEC-170 Draft 0.3.0) |
+| Last updated | 2026-12-09 (SPEC-230 Draft 0.3.0) |
 
 ## 1. Purpose
 
@@ -152,7 +152,7 @@ The [citation and bibliography exchange check](../specifications/reference-libra
 | `OMI-SPEC-220` | [Bibliographic Record Model](/docs/specifications/bibliographic-record-model/) | Active | Draft | 0.2.0 | `docs/specifications/bibliographic-record-model.md` |
 | `OMI-SPEC-221` | [Reference Library and Registry Architecture](/docs/specifications/reference-library-registry/) | Active | Draft | 0.2.0 | `docs/specifications/reference-library-registry.md` |
 | `OMI-SPEC-225` | [Source and Derivation Model](/docs/specifications/source-attribution-model/) | Active | Draft | 0.3.0 | `docs/specifications/source-attribution-model.md` |
-| `OMI-SPEC-230` | [Publishing Model](/docs/specifications/publishing-model/) | Active | Draft | 0.2.0 | `docs/specifications/publishing-model.md` |
+| `OMI-SPEC-230` | [Publishing Model](/docs/specifications/publishing-model/) | Active | Draft | 0.3.0 | `docs/specifications/publishing-model.md` |
 | `OMI-SPEC-240` | [Rendering and Publication Profile Model](/docs/specifications/rendering-publication-profile-model/) | Active | Draft | 0.3.0 | `docs/specifications/rendering-publication-profile-model.md` |
 
 ### 6.3 Platform, exchange, and conformance
@@ -576,6 +576,7 @@ The adoption does not by itself change the lifecycle status of any specification
 
 | Version | Date | Summary |
 |---|---|---|
+| 0.15.0 | 2026-12-09 | Records Publishing Model Draft 0.3.0 and reconciliation of interrupted PKP PDF transfers. |
 | 0.14.0 | 2026-12-09 | Records Translation Model Draft 0.3.0 and ordered target paragraph review. |
 | 0.13.0 | 2026-12-08 | Records Core Principles Draft 0.3.0 and its two requirements on editorial decisions. |
 | 0.12.0 | 2026-12-08 | Records SPEC-240 Draft 0.3.0 and the artifact page-box review. |
