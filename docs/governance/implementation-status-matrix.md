@@ -9,7 +9,7 @@ import EvidenceLink from '@site/src/components/EvidenceLink';
 
 # OMI Implementation Status Matrix
 
-## Current specification versions — 2026-12-08
+## Current specification versions — 2026-12-09
 
 The 25 active Drafts below reflect the current canonical registry, not the historical evidence baseline. No lifecycle promotion or independent conformance is implied. [Canonical registry](https://openmanuscript.org/docs/governance/specification-registry/).
 
@@ -25,7 +25,7 @@ The 25 active Drafts below reflect the current canonical registry, not the histo
 | `OMI-SPEC-140` | Metadata Model | 0.2.0 |
 | `OMI-SPEC-150` | Identity and Contributor Model | 0.2.0 |
 | `OMI-SPEC-160` | Versioning and Change Model | 0.2.0 |
-| `OMI-SPEC-170` | Translation Model | 0.2.0 |
+| `OMI-SPEC-170` | Translation Model | 0.3.0 |
 | `OMI-SPEC-180` | Validation Model | 0.2.0 |
 | `OMI-SPEC-190` | Collaboration and Permission Model | 0.2.0 |
 | `OMI-SPEC-200` | Review Model | 0.2.0 |
@@ -44,6 +44,8 @@ The 25 active Drafts below reflect the current canonical registry, not the histo
 | `OMI-SPEC-360` | Research Project Model | 0.2.0 |
 
 {/* current-draft-versions:end */}
+
+**9 December update · SPEC-170 Draft 0.3.0.** Three reference cases cover saving and reopening a split translation, retaining a stale review after a target edit, and reevaluating English and German variants after a shared source edit. These cases exercise the snapshot profile. Interchange with a second implementation remains to be tested.
 
 ## Model review — 2026-12-08
 

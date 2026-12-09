@@ -13,11 +13,11 @@ description: Authoritative registry of Open Manuscript Initiative specification 
 |---|---|
 | Document type | Governance registry |
 | Status | Draft |
-| Version | 0.13.0 |
+| Version | 0.14.0 |
 | Normative language | English |
 | Registry namespace | `OMI-SPEC` |
 | Applies to | Normative OMI specifications and reserved specification identifiers |
-| Last updated | 2026-12-08 (SPEC-000 Draft 0.3.0) |
+| Last updated | 2026-12-09 (SPEC-170 Draft 0.3.0) |
 
 ## 1. Purpose
 
@@ -139,7 +139,7 @@ The [citation and bibliography exchange check](../specifications/reference-libra
 | `OMI-SPEC-140` | [Metadata Model](/docs/specifications/metadata-model/) | Active | Draft | 0.2.0 | `docs/specifications/metadata-model.md` |
 | `OMI-SPEC-150` | [Identity and Contributor Model](/docs/specifications/identity-contributor-model/) | Active | Draft | 0.2.0 | `docs/specifications/identity-contributor-model.md` |
 | `OMI-SPEC-160` | [Versioning and Change Model](/docs/specifications/versioning-change-model/) | Active | Draft | 0.2.0 | `docs/specifications/versioning-change-model.md` |
-| `OMI-SPEC-170` | [Translation Model](/docs/specifications/translation-model/) | Active | Draft | 0.2.0 | `docs/specifications/translation-model.md` |
+| `OMI-SPEC-170` | [Translation Model](/docs/specifications/translation-model/) | Active | Draft | 0.3.0 | `docs/specifications/translation-model.md` |
 | `OMI-SPEC-180` | [Validation Model](/docs/specifications/validation-model/) | Active | Draft | 0.2.0 | `docs/specifications/validation-model.md` |
 | `OMI-SPEC-190` | [Collaboration and Permission Model](/docs/specifications/collaboration-permission-model/) | Active | Draft | 0.2.0 | `docs/specifications/collaboration-permission-model.md` |
 
@@ -576,6 +576,7 @@ The adoption does not by itself change the lifecycle status of any specification
 
 | Version | Date | Summary |
 |---|---|---|
+| 0.14.0 | 2026-12-09 | Records Translation Model Draft 0.3.0 and ordered target paragraph review. |
 | 0.13.0 | 2026-12-08 | Records Core Principles Draft 0.3.0 and its two requirements on editorial decisions. |
 | 0.12.0 | 2026-12-08 | Records SPEC-240 Draft 0.3.0 and the artifact page-box review. |
 | 0.11.0 | 2026-12-08 | Recorded Draft 0.2.0 for SPEC-350 and SPEC-360, with case-coverage and research-project integrity review. |

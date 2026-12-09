@@ -4,6 +4,14 @@ export const textDigest = text => createHash('sha256').update(text,'utf8').diges
 const scalar=text=>!/[\uD800-\uDFFF]/u.test(text);
 const nonblank=text=>text.trim().length>0;
 export function evaluateTranslationSnapshot(s,policy) {
+  return evaluateTranslationUnits(s, policy, {
+    parts: a => [{text: a.targetText, path: '/targetText'}],
+    reviewMatchesTarget: (a, review) => review.targetDigest === textDigest(a.targetText),
+  });
+}
+
+// Shared source freshness, policy, and review checks for schema-validated profiles.
+export function evaluateTranslationUnits(s, policy, target) {
   const diagnostics=[], variants=[],add=(code,path)=>diagnostics.push({code,path});
   const finish=(outcome,complete)=>({outcome,complete,diagnostics,variants});
   if(s.sourceUnits.length>256||s.variants.length>16||s.variants.some(v=>v.alignments.length>256)){
@@ -22,8 +30,10 @@ export function evaluateTranslationSnapshot(s,policy) {
     const active=new Set();
     for(const [j,a] of v.alignments.entries()){
       const q=p+'/alignments/'+j;record(a.id,q+'/id');
-      if(a.targetText.length>16384){add('RESOURCE_LIMIT',q);return finish('indeterminate',false);}
-      if(!scalar(a.targetText))add('INVALID_UNICODE',q+'/targetText');
+      for (const part of target.parts(a)) {
+        if (part.text.length > 16384) { add('RESOURCE_LIMIT', q); return finish('indeterminate', false); }
+        if (!scalar(part.text)) add('INVALID_UNICODE', q + part.path);
+      }
       if(a.state==='active'){if(active.has(a.sourceUnitId))add('DUPLICATE_ACTIVE_ALIGNMENT',q+'/sourceUnitId');active.add(a.sourceUnitId);}
     }
   }
@@ -46,7 +56,7 @@ export function evaluateTranslationSnapshot(s,policy) {
       const q=p+'/alignments/'+j, u=units.get(a.sourceUnitId);
       const freshness=!u?'missing':u.digest===a.baselineDigest?'current':'stale';
       const review=a.review;
-      const reviewState=!review?'unreviewed':review.sourceManuscriptId===s.sourceManuscriptId&&review.sourceUnitId===a.sourceUnitId&&review.sourceLanguage===s.sourceLanguage&&review.variantId===v.id&&review.targetLanguage===v.targetLanguage&&review.sourceRevisionId===a.baselineRevisionId&&review.sourceDigest===a.baselineDigest&&review.targetDigest===textDigest(a.targetText)&&review.equivalence===a.equivalence&&freshness==='current'?'current':'stale';
+      const reviewState=!review?'unreviewed':review.sourceManuscriptId===s.sourceManuscriptId&&review.sourceUnitId===a.sourceUnitId&&review.sourceLanguage===s.sourceLanguage&&review.variantId===v.id&&review.targetLanguage===v.targetLanguage&&review.sourceRevisionId===a.baselineRevisionId&&review.sourceDigest===a.baselineDigest&&target.reviewMatchesTarget(a, review)&&review.equivalence===a.equivalence&&freshness==='current'?'current':'stale';
       const result={path:q,state:a.state,freshness,reviewState};
       alignments.push(result);
       if(a.state==='active')active.set(a.sourceUnitId,{a,result});
@@ -56,7 +66,7 @@ export function evaluateTranslationSnapshot(s,policy) {
       if(!item){issues.push({code:'REQUIRED_ALIGNMENT_MISSING',path:p+'/alignments'});continue;}
       const {a,result}=item;
       if(result.freshness!=='current')issues.push({code:'SOURCE_STALE_OR_MISSING',path:result.path});
-      if(!nonblank(a.targetText))issues.push({code:'TARGET_EMPTY',path:result.path});
+      if(target.parts(a).some(part => !nonblank(part.text)))issues.push({code:'TARGET_EMPTY',path:result.path});
       if(a.equivalence==='unassessed')issues.push({code:'EQUIVALENCE_UNASSESSED',path:result.path});
       if(result.reviewState!=='current')issues.push({code:'REVIEW_NOT_CURRENT',path:result.path});
     }

@@ -5,7 +5,7 @@ title: Megvalósítási állapotmátrix
 
 import EvidenceLink from '@site/src/components/EvidenceLink';
 
-## Aktuális specifikációverziók – 2026. december 8.
+## Aktuális specifikációverziók – 2026. december 9.
 
 Az alábbi 25 aktív tervezet a kanonikus regiszter aktuális verzióit mutatja, nem a történeti bizonyítékleltárt. Ez nem életciklus-előrelépés vagy független megfelelőségi igazolás. [Canonical registry](https://openmanuscript.org/docs/governance/specification-registry/).
 
@@ -21,7 +21,7 @@ Az alábbi 25 aktív tervezet a kanonikus regiszter aktuális verzióit mutatja,
 | `OMI-SPEC-140` | Metaadatmodell | 0.2.0 |
 | `OMI-SPEC-150` | Azonosítási és közreműködői modell | 0.2.0 |
 | `OMI-SPEC-160` | Verzió- és változásmodell | 0.2.0 |
-| `OMI-SPEC-170` | Fordítási modell | 0.2.0 |
+| `OMI-SPEC-170` | Fordítási modell | 0.3.0 |
 | `OMI-SPEC-180` | Validációs modell | 0.2.0 |
 | `OMI-SPEC-190` | Együttműködési és jogosultsági modell | 0.2.0 |
 | `OMI-SPEC-200` | Lektorálási modell | 0.2.0 |
@@ -40,6 +40,8 @@ Az alábbi 25 aktív tervezet a kanonikus regiszter aktuális verzióit mutatja,
 | `OMI-SPEC-360` | Kutatási projektmodell | 0.2.0 |
 
 {/* current-draft-versions:end */}
+
+**December 9-i kiegészítés · SPEC-170 Draft 0.3.0.** Három referenciateszt ellenőrzi a több bekezdésre bontott fordítás mentését és újranyitását, a jóváhagyás megőrzését javításkor, valamint az angol és a német változat újraértékelését a közös magyar forrás módosításakor. A következő próba a mentett adatok megnyitása egy második megvalósítással.
 
 ## A 25 modell felülvizsgálata – 2026. december 8.
 

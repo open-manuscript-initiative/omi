@@ -7,7 +7,7 @@ description: Az Open Manuscript Initiative specifikációinak azonosítóit, cí
 
 # Az Open Manuscript Initiative specifikációs regisztere
 
-**A fordítás alapja:** [az angol nyelvű kanonikus regiszter 0.13.0-s változata](https://openmanuscript.org/docs/governance/specification-registry/), 2026. december 8. Fordítási revízió: hu-1. A fordítás e forrásverzióhoz igazodik; eltérés esetén az angol normatív szöveg az irányadó.
+**A fordítás alapja:** [az angol nyelvű kanonikus regiszter 0.14.0-s változata](https://openmanuscript.org/docs/governance/specification-registry/), 2026. december 9. Fordítási revízió: hu-1. A fordítás e forrásverzióhoz igazodik; eltérés esetén az angol normatív szöveg az irányadó.
 
 ## A dokumentum metaadatai
 
@@ -15,11 +15,11 @@ description: Az Open Manuscript Initiative specifikációinak azonosítóit, cí
 |---|---|
 | Dokumentumtípus | Irányítási regiszter |
 | Állapot | Draft (tervezet) |
-| Verzió | 0.13.0 |
+| Verzió | 0.14.0 |
 | Normatív nyelv | Angol |
 | A regiszter névtere | `OMI-SPEC` |
 | Hatókör | Normatív OMI-specifikációk és fenntartott specifikációazonosítók |
-| Utolsó frissítés | 2026. december 8. (SPEC-000, Draft 0.3.0) |
+| Utolsó frissítés | 2026. december 9. (SPEC-170, Draft 0.3.0) |
 
 ## 1. Cél
 
@@ -141,7 +141,7 @@ A [hivatkozások és a bibliográfia közös adatcserepróbája](../specificatio
 | `OMI-SPEC-140` | [Metaadatmodell](/docs/specifications/metadata-model/) | Aktív | Draft | 0.2.0 | `docs/specifications/metadata-model.md` |
 | `OMI-SPEC-150` | [Azonosítási és közreműködői modell](/docs/specifications/identity-contributor-model/) | Aktív | Draft | 0.2.0 | `docs/specifications/identity-contributor-model.md` |
 | `OMI-SPEC-160` | [Verzió- és változásmodell](/docs/specifications/versioning-change-model/) | Aktív | Draft | 0.2.0 | `docs/specifications/versioning-change-model.md` |
-| `OMI-SPEC-170` | [Fordítási modell](/docs/specifications/translation-model/) | Aktív | Draft | 0.2.0 | `docs/specifications/translation-model.md` |
+| `OMI-SPEC-170` | [Fordítási modell](/docs/specifications/translation-model/) | Aktív | Draft | 0.3.0 | `docs/specifications/translation-model.md` |
 | `OMI-SPEC-180` | [Validációs modell](/docs/specifications/validation-model/) | Aktív | Draft | 0.2.0 | `docs/specifications/validation-model.md` |
 | `OMI-SPEC-190` | [Együttműködési és jogosultsági modell](/docs/specifications/collaboration-permission-model/) | Aktív | Draft | 0.2.0 | `docs/specifications/collaboration-permission-model.md` |
 
@@ -578,6 +578,7 @@ Az elfogadás önmagában egyetlen specifikáció életciklusállapotát sem mó
 
 | Verzió | Dátum | Összefoglaló |
 |---|---|---|
+| 0.14.0 | 2026-12-09 | A fordítási modell 0.3.0-s tervezete rögzíti a több célbekezdés sorrendjét és közös jóváhagyását. |
 | 0.13.0 | 2026-12-08 | Az Alapelvek 0.3.0 tervezete két követelménnyel pontosítja a szerkesztői döntések alkalmazását. |
 | 0.12.0 | 2026-12-08 | A SPEC-240 0.3.0-s tervezete rögzíti a kész PDF oldalhatárainak vizsgálatát. |
 | 0.11.0 | 2026-12-08 | A SPEC-350 és SPEC-360 0.2.0 tervezete rögzíti a tesztlefedettség és a kutatási projektfájlok sértetlenségének ellenőrzését. |

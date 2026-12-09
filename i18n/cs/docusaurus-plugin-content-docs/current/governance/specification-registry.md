@@ -137,7 +137,7 @@ Aktuální údaje z kanonického registru k 1. 12. 2026 (0.10.0). Zbytek překla
 | `OMI-SPEC-140` | Model metadat | Aktivní | Návrh | 0.2.0 | `docs/specifications/metadata-model.md` |
 | `OMI-SPEC-150` | Identita a model přispěvatelů | Aktivní | Návrh | 0.2.0 | `docs/specifications/identity-contributor-model.md` |
 | `OMI-SPEC-160` | Model verzí a změn | Aktivní | Návrh | 0.2.0 | `docs/specifications/versioning-change-model.md` |
-| `OMI-SPEC-170` | Překladový model | Aktivní | Návrh | 0.2.0 | `docs/specifications/translation-model.md` |
+| `OMI-SPEC-170` | Překladový model | Aktivní | Návrh | 0.3.0 | `docs/specifications/translation-model.md` |
 | `OMI-SPEC-180` | Validační model | Aktivní | Návrh | 0.2.0 | `docs/specifications/validation-model.md` |
 | `OMI-SPEC-190` | Model spolupráce a oprávnění | Aktivní | Návrh | 0.2.0 | `docs/specifications/collaboration-permission-model.md` |
 
