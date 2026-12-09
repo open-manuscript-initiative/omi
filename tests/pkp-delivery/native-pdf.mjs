@@ -44,9 +44,10 @@ try {
       Accept:'application/json', 'X-Csrf-Token': window.pkp.currentUser.csrfToken}, body: JSON.stringify(body)});
     if (response.status !== expectedStatus) {
       const problem = await response.json().catch(() => null);
-      const code = problem?.error?.code;
-      throw new Error('Local PKP fixture returned HTTP ' + response.status + ' on ' + body.action +
-        (typeof code === 'string' && /^[a-z_]{1,80}$/i.test(code) ? ' (' + code + ')' : ''));
+      // PKP may return its own error string instead of the plugin's structured error.
+      const detail = typeof problem?.error === 'string' ? problem.error : problem?.error?.message;
+      const message = String(detail ?? '').split(/\n|\(Connection:|\(SQL:/, 1)[0].slice(0, 250);
+      throw new Error('Local PKP fixture returned HTTP ' + response.status + ' on ' + body.action + ' ' + message);
     }
     return response.json();
   }, {url: context + '/api/v1/omi-integration/publication-artifact', body, expectedStatus});
