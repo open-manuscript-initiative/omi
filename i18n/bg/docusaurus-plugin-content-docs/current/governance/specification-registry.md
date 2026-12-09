@@ -137,7 +137,7 @@ OMI използва диапазони от числа, базирани на �
 | `OMI-SPEC-140` | Модел на метаданни | Активен | Чернова | 0.2.0 | `docs/specifications/metadata-model.md` |
 | `OMI-SPEC-150` | Модел за идентичност и сътрудници | Активен | Чернова | 0.2.0 | `docs/specifications/identity-contributor-model.md` |
 | `OMI-SPEC-160` | Модел за версии и промени | Активен | Чернова | 0.2.0 | `docs/specifications/versioning-change-model.md` |
-| `OMI-SPEC-170` | Модел за превод | Активен | Чернова | 0.2.0 | `docs/specifications/translation-model.md` |
+| `OMI-SPEC-170` | Модел за превод | Активен | Чернова | 0.3.0 | `docs/specifications/translation-model.md` |
 | `OMI-SPEC-180` | Модел за валидиране | Активен | Чернова | 0.2.0 | `docs/specifications/validation-model.md` |
 | `OMI-SPEC-190` | Модел за сътрудничество и разрешения | Активен | Чернова | 0.2.0 | `docs/specifications/collaboration-permission-model.md` |
 

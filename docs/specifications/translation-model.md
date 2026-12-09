@@ -19,17 +19,17 @@ keywords:
 |---|---|
 | Identifier | `OMI-SPEC-170` |
 | Title | Translation Model |
-| Version | `0.2.0` |
+| Version | `0.3.0` |
 | Status | Draft |
 | Document type | Normative (draft requirements); examples and implementation notes are informative |
 | Normative language | English |
 | Editors | OMI maintainers |
-| Last updated | 2026-11-29 |
-| Replaces | 0.1.0 Draft |
+| Last updated | 2026-12-09 |
+| Replaces | 0.2.0 Draft |
 | Replaced by | None |
 | Depends on | `OMI-SPEC-100`, `OMI-SPEC-110`, `OMI-SPEC-120`, `OMI-SPEC-140`, `OMI-SPEC-150`, `OMI-SPEC-160` |
 | Used by | Publishing, review, validation, import/export and future conformance profiles |
-| Schemas | [Bounded translation snapshot review schema](https://openmanuscript.org/schemas/omi-translation-snapshot-0.1.schema.json); no Stable canonical schema |
+| Schemas | [Bounded translation snapshot review schema](https://openmanuscript.org/schemas/omi-translation-snapshot-0.1.schema.json), [ordered target snapshot schema](https://openmanuscript.org/schemas/omi-translation-snapshot-0.2.schema.json); no Stable canonical schema |
 | Profiles | [Studio experimental translation profile](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/main/docs/omi-spec-170-translation-model.md) (non-normative, `studio-translation-0.1`) |
 | Implementation status | [OMI Implementation Status Matrix](https://openmanuscript.org/docs/governance/implementation-status-matrix/) |
 | Issue tracker | [OMI specification issues](https://github.com/open-manuscript-initiative/omi/issues) |
@@ -40,7 +40,7 @@ OMI-SPEC-170 defines a provider-independent semantic relationship between a sour
 
 The model supports multiple translations, individual alignment records, version-aware detection of changed or missing sources, non-destructive resynchronization, translation provenance and portable preservation of review evidence. The source manuscript remains freely editable even when translations become outdated. It does not require any particular editor, translation service or user-interface language.
 
-This Draft sets the interoperable semantic direction; a canonical wire schema, complete fixture suite and independent conformance tests have **not** yet been published. The existing Studio implementation is a useful experimental profile, **not** a certification of OMI-SPEC-170@0.2.0 conformance.
+This Draft sets the interoperable semantic direction; a canonical wire schema, complete fixture suite and independent conformance tests have **not** yet been published. The existing Studio implementation is a useful experimental profile, **not** a certification of OMI-SPEC-170@0.3.0 conformance.
 
 ## 2. Status of this document
 
@@ -261,6 +261,18 @@ Callers MUST enforce a 2 MiB UTF-8 input limit and schema validation before invo
 
 Many-to-many alignment, structured/rich text, mixed-language source scopes, external provider requests and response adoption, assignment authorization, complete identity/revision verification, event history, migration, publication export and independent conformance remain outside the executable profile. Unknown data must be preserved or explicitly reported unsupported. The existing four-model OMI-SPEC-180 manifest is unchanged; adding this check to a composite manifest requires a new manifest version.
 
+### 10.3 Ordered target paragraphs
+
+The bounded profile `urn:omi:profile:translation-snapshot-review:0.2.0` extends the review in §10.2 to one source unit aligned to an ordered group of plain-text target units. Consumers select the schema by the exact profile identifier. The [0.2 schema](https://openmanuscript.org/schemas/omi-translation-snapshot-0.2.schema.json) and [reference evaluator](https://openmanuscript.org/tools/translation-snapshot-review-0.2.mjs) use the same source inventory, independent coverage policy, review context and input limits as §10.2. Download both evaluator modules together for offline use.
+
+**REQ-TRN-083:** An implementation of this profile MUST preserve each target unit's stable ID, exact text, position in the alignment's `targetUnits` array and link to the alignment's `sourceUnitId` when writing and reopening a snapshot. Each alignment has 1–256 target units. IDs MUST be unique among active target units of a variant and within each archived alignment. Archived alignments may retain IDs that occur in a later alignment. Every target unit in a required alignment must contain nonblank text for the variant to be ready.
+
+**REQ-TRN-084:** A group review MUST bind the alignment ID and the identities, texts and order of all its target units, in addition to the source and variant bindings in §10.2. A reader MUST retain a recorded review after an edit and report it as stale if its binding no longer matches. An edit in one target variant MUST leave other variants' review results independent. Changing a shared source unit's text makes every review based on its old digest stale.
+
+For `targetSequenceDigest`, form an array of two-string arrays `[id, text]` in stored order, serialize using ECMAScript `JSON.stringify` with no replacer or whitespace argument, encode as UTF-8 without a BOM and hash with SHA-256. Encode the digest as lowercase hexadecimal. Preserve exact Unicode text without normalization. Inserting, deleting, renaming or reordering units therefore changes the binding even when their concatenated text is identical.
+
+A 0.1 reader can continue reading its single-text profile. An authoring tool migrating 0.1 data can place the former target text in one newly identified unit. Preserve the old snapshot and review as history. The old text digest cannot serve as a 0.2 group approval. Reading or migrating data alone cannot create a new approval.
+
 ## 11. Extensibility
 
 Implementations MAY store translation relationships in namespaced OMI extensions until a canonical serialization is adopted. Namespaces MUST avoid collisions with existing fields; processors MUST NOT reinterpret unknown extension members as normative OMI-SPEC-170 semantics.
@@ -353,7 +365,7 @@ These tests validate the local implementation profile, **not** the canonical OMI
 
 1. Adopt a canonical JSON Schema and durable, editor-independent text-range anchoring.
 2. Specify independent target manuscript identities, full structured target editing and revision graphs.
-3. Model many-to-many, split/merge and cross-manuscript alignments without data loss.
+3. Extend the bounded one-to-many plain-text profile to many-to-many, merged-source and cross-manuscript alignments without data loss.
 4. Define equivalence, human-review roles and mixed-language source semantics for conformance classes.
 5. Standardize whole-manuscript coverage and publication profiles for JATS, DOCX, HTML and PDF.
 6. Publish positive/negative fixtures, semantic validator, migration guide and independent interoperability results.
@@ -363,6 +375,7 @@ These tests validate the local implementation profile, **not** the canonical OMI
 
 | Version | Date | Change |
 |---|---|---|
+| 0.3.0 | 2026-12-09 | Added ordered target paragraph identities and group review bindings, with three executable acceptance cases. |
 | 0.2.0 | 2026-11-29 | Added ten normative requirements, bounded translation snapshot schema, source/target freshness and readiness evaluator, and executable cases; Draft retained. |
 | 0.1.0 | 2026-10-31 | Initial canonical Draft derived from and critically separated from Studio's experimental translation profile. |
 

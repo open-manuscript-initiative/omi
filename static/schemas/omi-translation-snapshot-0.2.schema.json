@@ -1,0 +1,249 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openmanuscript.org/schemas/omi-translation-snapshot-0.2.schema.json",
+  "title": "OMI translation snapshot with ordered target units",
+  "type": "object",
+  "properties": {
+    "profile": {
+      "const": "urn:omi:profile:translation-snapshot-review:0.2.0"
+    },
+    "sourceManuscriptId": {
+      "$ref": "#/$defs/id"
+    },
+    "sourceRevisionId": {
+      "$ref": "#/$defs/id"
+    },
+    "sourceLanguage": {
+      "$ref": "#/$defs/language"
+    },
+    "sourceUnits": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/sourceUnit"
+      },
+      "maxItems": 256,
+      "minItems": 0
+    },
+    "variants": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/variant"
+      },
+      "maxItems": 16,
+      "minItems": 1
+    }
+  },
+  "required": [
+    "profile",
+    "sourceManuscriptId",
+    "sourceRevisionId",
+    "sourceLanguage",
+    "sourceUnits",
+    "variants"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256,
+      "pattern": "\\S"
+    },
+    "language": {
+      "type": "string",
+      "pattern": "^[a-z]{2,3}(?:-[A-Z][a-z]{3})?(?:-[A-Z]{2}|-[0-9]{3})?$"
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "text": {
+      "type": "string",
+      "maxLength": 16384
+    },
+    "review": {
+      "type": "object",
+      "properties": {
+        "sourceRevisionId": {
+          "$ref": "#/$defs/id"
+        },
+        "sourceDigest": {
+          "$ref": "#/$defs/digest"
+        },
+        "equivalence": {
+          "enum": [
+            "equivalent",
+            "adapted"
+          ]
+        },
+        "reviewerAgentId": {
+          "$ref": "#/$defs/id"
+        },
+        "reviewedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "sourceManuscriptId": {
+          "$ref": "#/$defs/id"
+        },
+        "sourceUnitId": {
+          "$ref": "#/$defs/id"
+        },
+        "variantId": {
+          "$ref": "#/$defs/id"
+        },
+        "sourceLanguage": {
+          "$ref": "#/$defs/language"
+        },
+        "targetLanguage": {
+          "$ref": "#/$defs/language"
+        },
+        "alignmentId": {
+          "$ref": "#/$defs/id"
+        },
+        "targetSequenceDigest": {
+          "$ref": "#/$defs/digest"
+        }
+      },
+      "required": [
+        "sourceRevisionId",
+        "sourceDigest",
+        "equivalence",
+        "reviewerAgentId",
+        "reviewedAt",
+        "sourceManuscriptId",
+        "sourceUnitId",
+        "variantId",
+        "sourceLanguage",
+        "targetLanguage",
+        "alignmentId",
+        "targetSequenceDigest"
+      ],
+      "additionalProperties": false
+    },
+    "targetUnit": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "text": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [
+        "id",
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "alignment": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "sourceUnitId": {
+          "$ref": "#/$defs/id"
+        },
+        "baselineRevisionId": {
+          "$ref": "#/$defs/id"
+        },
+        "baselineDigest": {
+          "$ref": "#/$defs/digest"
+        },
+        "origin": {
+          "enum": [
+            "human",
+            "machine"
+          ]
+        },
+        "equivalence": {
+          "enum": [
+            "unassessed",
+            "equivalent",
+            "adapted"
+          ]
+        },
+        "state": {
+          "enum": [
+            "active",
+            "archived"
+          ]
+        },
+        "review": {
+          "$ref": "#/$defs/review"
+        },
+        "targetUnits": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 256,
+          "items": {
+            "$ref": "#/$defs/targetUnit"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "sourceUnitId",
+        "baselineRevisionId",
+        "baselineDigest",
+        "targetUnits",
+        "origin",
+        "equivalence",
+        "state"
+      ],
+      "additionalProperties": false
+    },
+    "variant": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "targetLanguage": {
+          "$ref": "#/$defs/language"
+        },
+        "alignments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/alignment"
+          },
+          "maxItems": 256,
+          "minItems": 0
+        }
+      },
+      "required": [
+        "id",
+        "targetLanguage",
+        "alignments"
+      ],
+      "additionalProperties": false
+    },
+    "sourceUnit": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "enum": [
+            "title",
+            "abstract",
+            "keywords",
+            "body"
+          ]
+        },
+        "text": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "text"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

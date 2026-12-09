@@ -5,7 +5,7 @@ title: Implementierungsstatus
 
 import EvidenceLink from '@site/src/components/EvidenceLink';
 
-## Aktuelle Spezifikationsversionen – 08.12.2026
+## Aktuelle Spezifikationsversionen – 09.12.2026
 
 Die 25 aktiven Entwürfe entsprechen dem aktuellen kanonischen Register, nicht dem historischen Nachweisbestand. Keine Lebenszyklus-Hochstufung oder unabhängige Konformitätsbestätigung. [Canonical registry](https://openmanuscript.org/docs/governance/specification-registry/).
 
@@ -21,7 +21,7 @@ Die 25 aktiven Entwürfe entsprechen dem aktuellen kanonischen Register, nicht d
 | `OMI-SPEC-140` | Metadatenmodell | 0.2.0 |
 | `OMI-SPEC-150` | Identitäts- und Mitwirkermodell | 0.2.0 |
 | `OMI-SPEC-160` | Versions- und Änderungsmodell | 0.2.0 |
-| `OMI-SPEC-170` | Übersetzungsmodell | 0.2.0 |
+| `OMI-SPEC-170` | Übersetzungsmodell | 0.3.0 |
 | `OMI-SPEC-180` | Validierungsmodell | 0.2.0 |
 | `OMI-SPEC-190` | Zusammenarbeits- und Berechtigungsmodell | 0.2.0 |
 | `OMI-SPEC-200` | Begutachtungsmodell | 0.2.0 |
@@ -40,6 +40,8 @@ Die 25 aktiven Entwürfe entsprechen dem aktuellen kanonischen Register, nicht d
 | `OMI-SPEC-360` | Forschungsprojektmodell | 0.2.0 |
 
 {/* current-draft-versions:end */}
+
+**Nachtrag vom 9. Dezember · SPEC-170 Draft 0.3.0.** Drei Referenztests prüfen das Speichern und Wiederöffnen geteilter Zielabsätze, die erneute Prüfung nach einer Zieltextänderung und die Auswirkungen einer geänderten Quelle auf zwei Sprachfassungen.
 
 **OMI-SPEC-340 Draft 0.8.0:** Draft 0.8.0 konsolidiert die experimentellen Verträge und Referenzprüfer der kanonischen Austauscharchitektur (PRs #331–#343; Abschnitte 13.65–13.73). Neben Mapping-, Aushandlungs-, Transformations- und Verlustberichtmodellen umfasst der Entwurf 135 Diagnosecodes mit englischen, ungarischen und deutschen Meldungen, 24 Invarianten, drei Konformitätsklassen, zwölf kanonische Import-/Exportpfade, 36 zusammengesetzte Routen und 72 Testpläne. Hinzu kommen zweistufige Nachweisbindung, lokale und externe Validatoren, Sicherheits-, Datenschutz- und Barrierefreiheitsbeobachtungen, Studio-Adapterverträge und die Konformitätsprüfung mit zwölf Prüfschritten. Alle PR-bezogenen CI-Workflows der konsolidierten Stände #338 und #343 waren erfolgreich. Dies belegt weder produktive Konvertierung noch vollständige native Interoperabilität oder tatsächliche Studio-Integration. Die 34 normativen Anforderungen, vorhandene Schema- und Profilkennungen, festgelegte Vertragsrevisionen und der Draft-Status bleiben unverändert.
 

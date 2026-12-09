@@ -137,7 +137,7 @@ Aktuelle Daten aus dem kanonischen Register zum 01.12.2026 (0.10.0). Der übrige
 | `OMI-SPEC-140` | Metadatenmodell | Aktiv | Entwurf | 0.2.0 | `docs/specifications/metadata-model.md` |
 | `OMI-SPEC-150` | Identitäts- und Mitwirkermodell | Aktiv | Entwurf | 0.2.0 | `docs/specifications/identity-contributor-model.md` |
 | `OMI-SPEC-160` | Versionsverwaltung und Änderungsmodell | Aktiv | Entwurf | 0.2.0 | `docs/specifications/versioning-change-model.md` |
-| `OMI-SPEC-170` | Übersetzungsmodell | Aktiv | Entwurf | 0.2.0 | `docs/specifications/translation-model.md` |
+| `OMI-SPEC-170` | Übersetzungsmodell | Aktiv | Entwurf | 0.3.0 | `docs/specifications/translation-model.md` |
 | `OMI-SPEC-180` | Validierungsmodell | Aktiv | Entwurf | 0.2.0 | `docs/specifications/validation-model.md` |
 | `OMI-SPEC-190` | Modell für Zusammenarbeit und Berechtigungen | Aktiv | Entwurf | 0.2.0 | `docs/specifications/collaboration-permission-model.md` |
 
