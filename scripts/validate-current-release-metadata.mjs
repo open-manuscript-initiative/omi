@@ -27,6 +27,9 @@ assert.match(status.web.build, /^\d+$/);
 assert.ok(
   Date.parse(status.web.builtAt) <= Date.parse(`${status.checkedAt}T23:59:59Z`),
 );
+assert.match(status.googlePlay.internal.version, semver);
+for (const channel of [status.android, status.googlePlay.internal])
+  assert.ok(Number.isSafeInteger(channel.versionCode) && channel.versionCode > 0);
 assert.match(status.android.sha, /^[a-f0-9]{40}$/);
 assert.match(status.android.buildUrl, /\/actions\/runs\/\d+$/);
 assert.ok(
@@ -197,11 +200,20 @@ for (const locale of ['en', 'hu', 'de']) {
   }
 }
 for (const platform of ['ojs', 'omp']) {
-  const file = await read(`docs/integrations/${platform}-plugin.md`);
-  assert.ok(
-    file.includes(`/releases/download/v${status.plugins[platform].version}/`),
-    `${platform}: stale download`,
-  );
+  const plugin = status.plugins[platform];
+  assert.match(plugin.packageVersion, /^\d+\.\d+\.\d+\.\d+$/);
+  for (const root of ['docs', ...localeDirs.map(locale => `i18n/${locale}/docusaurus-plugin-content-docs/current`)]) {
+    const path = `${root}/integrations/${platform}-plugin.md`;
+    let file;
+    try {
+      file = await read(path);
+    } catch (error) {
+      if (root !== 'docs' && error.code === 'ENOENT') continue;
+      throw error;
+    }
+    assert.ok(file.includes(`/releases/download/v${plugin.version}/`), `${path}: stale download`);
+    assert.ok(file.includes(`PKP \`${plugin.packageVersion}\``), `${path}: stale package identity`);
+  }
 }
 const wrapper = await read('src/theme/DocItem/Content/index.js');
 assert.ok(

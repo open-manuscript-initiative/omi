@@ -15,7 +15,7 @@ export default function StudioCandidateReview() {
       <p>{c.releaseFeatures} <Link to={STUDIO_SOURCE_RELEASE_NOTES}>{c.releaseNotes}</Link></p>
       <ul>
         <li>{c.nativeResult} <Link to={review.native}>Tauri CI</Link></li>
-        <li>{c.pkpResult} <Link to={review.pkp}>OJS / OMP CI</Link></li>
+        <li>{c.pkpResult} <Link to={review.pkp}>OJS / OMP CI · {review.pkpSha.slice(0, 7)}</Link></li>
         <li>{c.readinessResult} <Link to={review.readiness}>1.0 Readiness</Link></li>
       </ul>
     </section>

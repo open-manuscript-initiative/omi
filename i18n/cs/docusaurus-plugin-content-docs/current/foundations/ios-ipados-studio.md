@@ -36,7 +36,7 @@ Aktuální stav vývoje:
 - předávání ověřovacích údajů v nativním mobilním prostředí je sdílené s Androidem;
 - Veřejná distribuce prostřednictvím TestFlight a App Store **zatím nebyla zprovozněna**, protože je ještě třeba nakonfigurovat podpisové údaje Apple Developer a finální přiřazení univerzálních odkazů.
 
-Současná veřejná řada verzí ve Studiu je `0.3.0-beta.13`. Metadata balíčku v App Storu pro iOS používají zkrácenou verzi a číslo sestavení kompatibilní s Apple, přičemž v uživatelském rozhraní aplikace a v dokumentaci projektu zůstává zachována identita verze ze Studia.
+Metadata balíčku v App Storu pro iOS používají zkrácenou verzi a číslo sestavení kompatibilní s Apple, přičemž v uživatelském rozhraní aplikace a v dokumentaci projektu zůstává zachována identita verze ze Studia.
 
 ## Identita aplikace
 
@@ -45,8 +45,8 @@ Současná veřejná řada verzí ve Studiu je `0.3.0-beta.13`. Metadata balíč
 | Identifikátor balíčku | `org.openmanuscript.studio` |
 | Minimální požadavky na platformu | iOS/iPadOS 14.0 |
 | Zkrácená verze v App Store | `1.0.0` |
-| Číslo sestavení v App Store | `33` |
-| Řada produktů Studio | `1.0.0-rc.8` |
+| Číslo sestavení v App Store | `37` |
+| Řada produktů Studio | `1.0.0-rc.12` |
 
 Zkrácené označení verzí/číslování sestavení společnosti Apple představuje metadata balíčku. Nemění verzi schématu OMI ani nevytváří samostatnou řadu dokumentů o kompatibilitě s iOS.
 

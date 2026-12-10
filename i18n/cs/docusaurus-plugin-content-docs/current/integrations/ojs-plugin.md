@@ -6,13 +6,13 @@ slug: /integrations/ojs-plugin
 
 # OMI OJS Integrační plugin
 
-[Current status / Aktuális állapot / Aktueller Stand — 2026-12-07](/status).
+[Current status / Aktuális állapot / Aktueller Stand](/status).
 
 **Plugin pro integraciOMI a OJS** propojuje Open Journal Systems (OJS) verze 3.5.x s platformou Open Manuscript Studio prostřednictvím integrace OMI API. OJS zůstává hlavním systémem pro řízení pracovního toku časopisu, identifikaci autorů, přidělování recenzí a chráněné soubory; Studio přímo nečte databázi OJS ani úložiště soukromých souborů.
 
 ## Aktuální verze
 
-**Stabilní verze:** `v1.13.1`
+**Stabilní verze:** `v1.13.1` (PKP `1.13.1.0`)
 **Cílová platforma:** OJS 3.5.x
 **Licence:** GNU GPL v3.0
 
