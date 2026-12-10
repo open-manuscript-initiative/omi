@@ -20,7 +20,7 @@ Beim Import und beim Hinzufügen von Kapiteln übernimmt Studio die Autor:innenr
 
 Versionshinweise: [OJS 3.5.0-7](https://github.com/pkp/ojs/blob/3_5_0-7/docs/release-notes/README-3.5.0) · [OMP 3.5.0-7](https://github.com/pkp/omp/blob/3_5_0-7/docs/release-notes/README-3.5.0)
 
-Testläufe: [Studio](https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/48529835195) · [OJS](https://github.com/open-manuscript-initiative/omi-ojs-plugin/actions/runs/48528931241) · [OMP](https://github.com/open-manuscript-initiative/omi-omp-plugin/actions/runs/48528946849)
+Testläufe: [Studio](https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/48530483929) · [OJS](https://github.com/open-manuscript-initiative/omi-ojs-plugin/actions/runs/48528931241) · [OMP](https://github.com/open-manuscript-initiative/omi-omp-plugin/actions/runs/48528946849)
 
 OMP -6 wird bei fehlendem offiziellem Docker-Tag aus dem exakten offiziellen Quellstand `9e2a7fd0054ca73e5f5a04c40fdcf9da2545dc6c` mit rekursiven Submodulen und gesperrten Composer-Abhängigkeiten auf der offiziellen -5-PHP/Apache-Laufzeit aufgebaut. CI prüft die tatsächliche Anwendungsversion. Dies ist kein offizielles OMP-3.5.0-6-Image und keine Produktionsaktualisierung oder RC-Freigabe.
 

@@ -28,7 +28,7 @@ Importáláskor és fejezet hozzáfűzésekor a Stúdió az OMP-ben megadott fej
 
 Kiadási jegyzetek: [OJS 3.5.0-7](https://github.com/pkp/ojs/blob/3_5_0-7/docs/release-notes/README-3.5.0) · [OMP 3.5.0-7](https://github.com/pkp/omp/blob/3_5_0-7/docs/release-notes/README-3.5.0)
 
-Teszteredmények: [Studio](https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/48529835195) · [OJS](https://github.com/open-manuscript-initiative/omi-ojs-plugin/actions/runs/48528931241) · [OMP](https://github.com/open-manuscript-initiative/omi-omp-plugin/actions/runs/48528946849)
+Teszteredmények: [Studio](https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/48530483929) · [OJS](https://github.com/open-manuscript-initiative/omi-ojs-plugin/actions/runs/48528931241) · [OMP](https://github.com/open-manuscript-initiative/omi-omp-plugin/actions/runs/48528946849)
 
 A -6 kompatibilitást a Studio #877, OJS-plugin #34, OMP-plugin #26 és OMI #190 vezette be. A 2026-11-07-én megfigyelt [hatcélos Studio-workflow](https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/42344206487), [OJS-bővítmény telepítési mátrix](https://github.com/open-manuscript-initiative/omi-ojs-plugin/actions/runs/42344311652) és [OMP-bővítmény telepítési mátrix](https://github.com/open-manuscript-initiative/omi-omp-plugin/actions/runs/42344357858) saját commitján sikeres. Ezek történeti bemenetek, nem egy későbbi javítócommit, éles szerver vagy kiadott bővítményarchívum bizonyítékai.
 

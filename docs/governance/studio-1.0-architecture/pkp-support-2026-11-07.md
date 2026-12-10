@@ -28,7 +28,7 @@ Studio reads each chapter’s author order from OMP when importing or appending 
 
 Release notes: [OJS 3.5.0-7](https://github.com/pkp/ojs/blob/3_5_0-7/docs/release-notes/README-3.5.0) · [OMP 3.5.0-7](https://github.com/pkp/omp/blob/3_5_0-7/docs/release-notes/README-3.5.0)
 
-Test runs: [Studio](https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/48529835195) · [OJS](https://github.com/open-manuscript-initiative/omi-ojs-plugin/actions/runs/48528931241) · [OMP](https://github.com/open-manuscript-initiative/omi-omp-plugin/actions/runs/48528946849)
+Test runs: [Studio](https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/48530483929) · [OJS](https://github.com/open-manuscript-initiative/omi-ojs-plugin/actions/runs/48528931241) · [OMP](https://github.com/open-manuscript-initiative/omi-omp-plugin/actions/runs/48528946849)
 
 Studio #877, OJS-plugin #34, OMP-plugin #26 and OMI #190 introduced the -6 compatibility extension. On 2026-11-07, the [Studio six-target workflow](https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/42344206487), [OJS plugin installation matrix](https://github.com/open-manuscript-initiative/omi-ojs-plugin/actions/runs/42344311652) and [OMP plugin installation matrix](https://github.com/open-manuscript-initiative/omi-omp-plugin/actions/runs/42344357858) succeeded for their own commits. These are historical inputs, not evidence for a later repair commit, a deployed server or a published plugin archive.
 
