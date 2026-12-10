@@ -6,10 +6,10 @@ const read = path => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8'
 const support = JSON.parse(read('src/pkpSupport.json'));
 const folder = 'governance/studio-1.0-architecture/';
 
-test('public PKP inventory preserves older supported targets, adds -6 and keeps OMP Preview', () => {
+test('public PKP inventory preserves older supported targets, adds -7 and keeps OMP Preview', () => {
   assert.deepEqual(support.targets.map(target => target.platform), ['OJS', 'OMP']);
   for (const target of support.targets) {
-    assert.deepEqual(target.versions, ['3.5.0-4', '3.5.0-5', '3.5.0-6']);
+    assert.deepEqual(target.versions, ['3.5.0-4', '3.5.0-5', '3.5.0-6', '3.5.0-7']);
     assert.equal(target.tier, target.platform === 'OJS' ? 'Stable' : 'Preview');
     assert.deepEqual(target.manualGates, target.platform === 'OJS'
       ? target.versions.map(version => `ojs-${version}`) : []);
@@ -18,7 +18,7 @@ test('public PKP inventory preserves older supported targets, adds -6 and keeps 
   assert.match(read('src/components/PkpSupportStatus/index.tsx'), /support\.targets\.map/);
 });
 
-test('EN/HU/DE acceptance pages agree with the public support inventory and fourteen-gate scope', () => {
+test('EN/HU/DE acceptance pages agree with the public support inventory and fifteen-gate scope', () => {
   for (const locale of ['en', 'hu', 'de']) {
     const base = locale === 'en' ? 'docs/' : `i18n/${locale}/docusaurus-plugin-content-docs/current/`;
     const page = read(`${base}${folder}pkp-support-2026-11-07.md`);
@@ -29,7 +29,7 @@ test('EN/HU/DE acceptance pages agree with the public support inventory and four
       assert.ok(row.includes(target.tier), `${locale}: wrong tier for ${target.platform}`);
       for (const gate of target.manualGates) assert.ok(page.includes('`' + gate + '`'), `${locale}: ${gate}`);
     }
-    assert.match(page, /\*\*14\*\*/);
+    assert.match(page, /\*\*15\*\*/);
     assert.ok(page.includes('ADR-010') && page.includes('ADR-019'));
   }
 });
@@ -39,7 +39,7 @@ test('all five architecture baselines point to the current EN/HU support decisio
     for (const name of ['target-architecture', 'gap-analysis', 'refactoring-pr-plan', 'adr-register', 'executive-summary']) {
       const page = read(`${base}${folder}${name}.md`);
       assert.ok(page.includes('/pkp-support-2026-11-07/'), `${base}${name}: missing policy`);
-      assert.ok(page.includes('`ojs-3.5.0-6`'), `${base}${name}: missing manual target`);
+      assert.ok(page.includes('`ojs-3.5.0-7`'), `${base}${name}: missing manual target`);
     }
   }
 });

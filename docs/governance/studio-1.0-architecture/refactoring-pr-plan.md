@@ -13,7 +13,7 @@ The [current 1.0 roadmap](../../roadmap-to-omi-1.0/) lists the evidence for the 
 
 T02/T05 and A06/B06: retain the session-owned migration event, 0.1 legacy read, 0.2 history and exact ordered-group review checks. Add explicit editor-independent anchor mapping and round-trip evidence before promising interchange or stable conformance. Keep the public-note projection and ordinary source editing intact.
 
-C06–C09/D08: validate each proof receipt against the inspected receiver and exact artifact; retain earlier confirmed receipts, stop on uncertainty, and require native inspection before explicit retry. A durable delivery-intent and recovery ledger is follow-up work for SPEC-230 conformance, not implied by receiver reuse. In E02–E05, keep the six mandatory PKP jobs/archives and 14 manual receipts. Track the pinned two-platform SPEC-230 run as supplemental evidence; promotion to a mandatory gate needs its own decision and exact-candidate integration.
+C06–C09/D08: validate each proof receipt against the inspected receiver and exact artifact; retain earlier confirmed receipts, stop on uncertainty, and require native inspection before explicit retry. A durable delivery-intent and recovery ledger is follow-up work for SPEC-230 conformance, not implied by receiver reuse. In E02–E05, keep the eight mandatory PKP jobs/archives and 15 manual receipts. Track the pinned two-platform SPEC-230 run as supplemental evidence; promotion to a mandatory gate needs its own decision and exact-candidate integration.
 
 [Studio #1380](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/77298e83a400eb2ecc95e4f9e9b3ec9cb18d08b5) · [OMI #367](https://github.com/open-manuscript-initiative/omi/commit/7b3ab3cd274b63c057b873ec9324eaee324df2ab) · [OMI #370](https://github.com/open-manuscript-initiative/omi/commit/05a65bafdbf97133964402500fb76671f1f70b4b) · [OMP #39](https://github.com/open-manuscript-initiative/omi-omp-plugin/commit/e9f7133861fb5a20f0e099d68ba852c16e9355b5)
 
@@ -82,9 +82,9 @@ Companion source and this reconciliation remain proposed until merged and verifi
 [Studio ADR-034](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/2f65195633542fe194c9dc37760fd47ecfb95a46/docs/architecture/adr-034-privacy-api-and-account-overview.md); [Studio PR #886](https://github.com/open-manuscript-initiative/open-manuscript-studio/pull/886).
 
 
-## PKP support and release evidence — 2026-11-07
+## PKP support and release evidence — 2026-12-10
 
-OJS 3.5.0-4/-5/-6 are in the Stable acceptance scope; OMP 3.5.0-4/-5/-6 remain Preview. All six named E02 jobs/archives are mandatory regression evidence. Add `ojs-3.5.0-6` to the current v1 receipt (14 manual gates); preserve historical 13-gate receipts without treating them as approval for the expanded scope.
+OJS 3.5.0-4 through 3.5.0-7 are in the Stable acceptance scope. OMP remains Preview for the same four versions. E02 requires eight version-specific results and archives. The v1 receipt requires 15 manual gates, including the new `ojs-3.5.0-7` gate.
 
 Apply this evidence scope to C06–C09, D08 and E02–E05. Keep the original 54 units and dependency order. [Current support decision](https://openmanuscript.org/docs/governance/studio-1.0-architecture/pkp-support-2026-11-07/).
 

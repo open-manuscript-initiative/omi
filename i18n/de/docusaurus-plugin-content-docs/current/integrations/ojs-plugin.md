@@ -20,9 +20,9 @@ Das **OMI-OJS-Integrations-Plugin** verbindet Open Journal Systems (OJS) 3.5.x m
 
 Siehe [Publikationseditor](/docs/studio/publication-editor). Studio-Frontend/API und OJS-Plugin entsprechend der benötigten Funktion aktualisieren; das getrennt versionierte OMP-Plugin übernimmt keine OJS-Funktionen automatisch.
 
-## Kompatibilität mit PKP 3.5.0-6
+## Kompatibilität mit PKP 3.5
 
-Die Kompatibilitätsmatrix umfasst OJS **3.5.0-4, 3.5.0-5 und 3.5.0-6**. Jede Version erhält einen eigenen Installationstest; vor dem Laden des Plugins wird die tatsächliche PKP-Quellversion geprüft. Die Studio-Workflowtests umfassen beide neuen -6-Ziele mit Start, geschützten Dateien, anonymer Begutachtung und Rückübertragung.
+Die Kompatibilitätsmatrix umfasst OJS **3.5.0-4, 3.5.0-5, 3.5.0-6 und 3.5.0-7**. Jede Version erhält einen eigenen Installationstest; vor dem Laden des Plugins wird die tatsächliche PKP-Quellversion geprüft. Die Studio-Workflowtests umfassen die OJS- und OMP-Ziele für -7 mit Start, geschützten Dateien, anonymer Begutachtung und Rückübertragung.
 
 Die Abnahmeanforderungen für die stabile OJS-Unterstützung gelten weiterhin. Das -6-Update verbessert API-Anonymisierung und Zugriffskontrollen, ORCID/ROR sowie Publikationsversionen. Siehe [Quellprüfung und Testdetails](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/main/docs/pkp-3.5.0-6-review.md). Die erweiterte Matrix benötigt erfolgreiche CI-Nachweise; sie ist keine PKP-Zertifizierung und veröffentlicht kein neues Pluginarchiv.
 
@@ -125,7 +125,7 @@ Das Plugin wurde gemäß den Vorgaben von PKP/OJSs 3.5 APIentwickelt und wird de
 
 ## Freigabenachweise — 2026-11-07
 
-OJS 3.5.0-4, 3.5.0-5 und 3.5.0-6 benötigen jeweils automatisierte E02-Nachweise und eine manuelle Abnahme. Das aktuelle Protokoll hat 14 Prüfpunkte einschließlich `ojs-3.5.0-6`. Historische Protokolle mit 13 Prüfpunkten genehmigen den erweiterten Umfang nicht. Serverfähigkeiten und Berechtigungen bestimmen weiterhin die verfügbaren Aktionen. [Support und Abnahme](https://openmanuscript.org/de/docs/governance/studio-1.0-architecture/pkp-support-2026-11-07/).
+OJS 3.5.0-4, 3.5.0-5, 3.5.0-6 und 3.5.0-7 benötigen jeweils automatisierte E02-Nachweise und eine manuelle Abnahme. Das aktuelle Protokoll hat 15 Prüfpunkte einschließlich `ojs-3.5.0-7`. Historische Protokolle mit 13 Prüfpunkten genehmigen den erweiterten Umfang nicht. Serverfähigkeiten und Berechtigungen bestimmen weiterhin die verfügbaren Aktionen. [Support und Abnahme](https://openmanuscript.org/de/docs/governance/studio-1.0-architecture/pkp-support-2026-11-07/).
 
 ## Geplante Ausgaben — Vorbereitung 1.9.1
 
