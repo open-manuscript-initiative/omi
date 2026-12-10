@@ -6,7 +6,7 @@ slug: /integrations/omp-plugin
 
 # OMI OMP Integration Plugin
 
-[Current status / Aktuális állapot / Aktueller Stand — 2026-12-07](/status).
+[Current status / Aktuális állapot / Aktueller Stand](/status).
 
 The **OMI OMP Integration Plugin** connects Open Monograph Press (OMP) 3.5.x with Open Manuscript Studio through the OMI Integration API. OMP remains authoritative for press workflow, monograph submissions, review rounds, review assignments and private file storage; Studio communicates only through signed, application-level integration endpoints.
 
@@ -18,15 +18,15 @@ OMP remains Preview in Studio. The -6 update includes API anonymity and access-c
 
 ## Current release
 
-**Published plugin release (Studio integration: Preview):** `v1.8.0`<br />
+**Published plugin release (Studio integration: Preview):** `v1.8.1` (PKP `1.8.1.0`)<br />
 **Target platform:** OMP 3.5.x
 **License:** GNU GPL v3.0
 
 ### Download
 
-- **[Download OMP plugin v1.8.0 — ZIP](https://github.com/open-manuscript-initiative/omi-omp-plugin/releases/download/v1.8.0/studioIntegration-omp-3.5-v1.8.0.zip)**
-- **[Download OMP plugin v1.8.0 — TAR.GZ](https://github.com/open-manuscript-initiative/omi-omp-plugin/releases/download/v1.8.0/studioIntegration-omp-3.5-v1.8.0.tar.gz)**
-- [SHA-256 checksums](https://github.com/open-manuscript-initiative/omi-omp-plugin/releases/download/v1.8.0/SHA256SUMS.txt)
+- **[Download OMP plugin v1.8.1 — ZIP](https://github.com/open-manuscript-initiative/omi-omp-plugin/releases/download/v1.8.1/studioIntegration-omp-3.5-v1.8.1.zip)**
+- **[Download OMP plugin v1.8.1 — TAR.GZ](https://github.com/open-manuscript-initiative/omi-omp-plugin/releases/download/v1.8.1/studioIntegration-omp-3.5-v1.8.1.tar.gz)**
+- [SHA-256 checksums](https://github.com/open-manuscript-initiative/omi-omp-plugin/releases/download/v1.8.1/SHA256SUMS.txt)
 - [Latest GitHub release](https://github.com/open-manuscript-initiative/omi-omp-plugin/releases/latest)
 
 The release archive uses `studioIntegration/` as its package root for PKP-compatible installation.

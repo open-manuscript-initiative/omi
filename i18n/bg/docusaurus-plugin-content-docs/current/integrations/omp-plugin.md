@@ -6,21 +6,21 @@ slug: /integrations/omp-plugin
 
 # OMI OMP Плъгин за интеграция
 
-[Current status / Aktuális állapot / Aktueller Stand — 2026-12-07](/status).
+[Current status / Aktuális állapot / Aktueller Stand](/status).
 
 **Плъгинът за интеграция „OMI“ OMP** свързва Open Monograph Press (OMP) 3.5.x с Open Manuscript Studio чрез интеграцията „OMI“ API. OMP остава основната платформа за работния процес на издателството, подаването на монографии, рецензионните цикли, възлагането на рецензии и съхранението на файлове в частен режим; Studio комуникира единствено чрез подписани крайни точки за интеграция на ниво приложение.
 
 ## Текуща версия
 
-**Публикувана версия (Studio: Preview):** `v1.8.0`<br />
+**Публикувана версия (Studio: Preview):** `v1.8.1` (PKP `1.8.1.0`)<br />
 **Целева платформа:** OMP 3.5.x
 **Лиценз:** GNU GPL v3.0
 
 ### Изтегли
 
-- **[Download OMP plugin v1.8.0 — ZIP](https://github.com/open-manuscript-initiative/omi-omp-plugin/releases/download/v1.8.0/studioIntegration-omp-3.5-v1.8.0.zip)**
-- **[Download OMP plugin v1.8.0 — TAR.GZ](https://github.com/open-manuscript-initiative/omi-omp-plugin/releases/download/v1.8.0/studioIntegration-omp-3.5-v1.8.0.tar.gz)**
-- [SHA-256 checksums](https://github.com/open-manuscript-initiative/omi-omp-plugin/releases/download/v1.8.0/SHA256SUMS.txt)
+- **[Download OMP plugin v1.8.1 — ZIP](https://github.com/open-manuscript-initiative/omi-omp-plugin/releases/download/v1.8.1/studioIntegration-omp-3.5-v1.8.1.zip)**
+- **[Download OMP plugin v1.8.1 — TAR.GZ](https://github.com/open-manuscript-initiative/omi-omp-plugin/releases/download/v1.8.1/studioIntegration-omp-3.5-v1.8.1.tar.gz)**
+- [SHA-256 checksums](https://github.com/open-manuscript-initiative/omi-omp-plugin/releases/download/v1.8.1/SHA256SUMS.txt)
 - [Latest GitHub release](https://github.com/open-manuscript-initiative/omi-omp-plugin/releases/latest)
 
 Архивът на версията използва `studioIntegration/` като корен на пакетите за инсталация, съвместима с PKP.

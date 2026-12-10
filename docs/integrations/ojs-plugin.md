@@ -6,7 +6,7 @@ slug: /integrations/ojs-plugin
 
 # OMI OJS Integration Plugin
 
-[Current status / Aktuális állapot / Aktueller Stand — 2026-12-07](/status).
+[Current status / Aktuális állapot / Aktueller Stand](/status).
 
 **Updated 20 November 2026:** [RC2 versions and build evidence](/docs/studio/releases/1.0.0-rc.2). See the new guides for [publication templates, cover sheets and OJS Production](/docs/studio/publication-editor), [editable notes](/docs/studio/notes-and-formatting) and [family trees/research projects](/docs/studio/research-projects).
 
@@ -28,7 +28,7 @@ OJS retains its Stable acceptance requirements. The -6 update includes API anony
 
 ## Last verified release reference
 
-**Previously verified release:** `v1.13.1`
+**Previously verified release:** `v1.13.1` (PKP `1.13.1.0`)
 **Target platform:** OJS 3.5.x
 **License:** GNU GPL v3.0
 

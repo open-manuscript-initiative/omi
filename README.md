@@ -12,7 +12,7 @@ OMI treats the scholarly manuscript — structure, metadata, contributors, citat
 
 **Open Manuscript Studio** is the OMI reference implementation.
 
-Studio **1.0.0-rc.8** adds a shared OJS/OMP template editor, journal EPUB proofs and editable Gephi exchange. See the [RC8 notes](docs/studio/releases/1.0.0-rc.8.md) for Windows, Android and iOS package identities.
+Studio **1.0.0-rc.12** supports native Google Play translations on Android. The [RC12 release notes](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/819a2d97f9b2994c94ec51b91684387ff5e3d56b/docs/release/1.0.0-rc.12.md) list the package identities for each platform.
 
 Use the [current status](https://openmanuscript.org/status) and [downloads](https://openmanuscript.org/studio) for channel-specific availability. Dated announcements and superseded plans are in the [archive](https://openmanuscript.org/archive). Android build artifacts require GitHub sign-in and expire; Google Play and Microsoft Store are independently verified channels.
 

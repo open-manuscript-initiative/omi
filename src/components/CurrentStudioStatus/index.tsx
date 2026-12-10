@@ -30,10 +30,22 @@ export default function CurrentStudioStatus() {
       `${play.detail} (${status.googlePlay.checkedAt})`,
     ],
     [
+      c.playInternal,
+      `${status.googlePlay.internal.version} (${status.googlePlay.internal.versionCode})`,
+      status.googlePlay.internal.buildUrl,
+      'Google Play · AAB',
+    ],
+    [
       c.android,
-      status.android.version,
+      `${status.android.version} (${status.android.versionCode})`,
       status.android.artifactUrl,
       c.androidDetail,
+    ],
+    [
+      c.candidateBuilds,
+      status.desktop.candidate.version,
+      status.desktop.candidate.buildUrl,
+      'Windows · Linux · macOS',
     ],
     [
       c.desktop,
@@ -44,13 +56,13 @@ export default function CurrentStudioStatus() {
     [c.store, c.storeVersion, status.windowsStore.url, c.storeDetail],
     [
       c.ojs,
-      status.plugins.ojs.version,
+      status.plugins.ojs.packageVersion,
       status.plugins.ojs.url,
       'OJS 3.5.0-4 / 3.5.0-5 / 3.5.0-6',
     ],
     [
       c.omp,
-      status.plugins.omp.version,
+      status.plugins.omp.packageVersion,
       status.plugins.omp.url,
       'OMP 3.5.0-4 / 3.5.0-5 / 3.5.0-6 · Preview',
     ],

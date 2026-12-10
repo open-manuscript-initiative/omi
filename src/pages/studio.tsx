@@ -105,6 +105,9 @@ export default function StudioDownloads() {
             <div className={styles.grid}>
               <DownloadCard title="Android · Google Play" description={play.detail}>
                 <DownloadButton href={status.googlePlay.url}>{play.button}</DownloadButton>
+                <Link to={status.googlePlay.internal.buildUrl}>
+                  {c.playInternal} · {status.googlePlay.internal.version} ({status.googlePlay.internal.versionCode})
+                </Link>
                 <small>{c.checked}: <time dateTime={status.googlePlay.checkedAt}>{status.googlePlay.checkedAt}</time></small>
               </DownloadCard>
               <DownloadCard title={c.store} description={c.storeDetail}>
@@ -116,7 +119,7 @@ export default function StudioDownloads() {
                 </Link>
               </DownloadCard>
               <DownloadCard
-                title={`${c.androidTitle} · ${status.android.version}`}
+                title={`${c.androidTitle} · ${status.android.version} (${status.android.versionCode})`}
                 description={c.androidDetail}
               >
                 <DownloadButton href={status.android.artifactUrl}>
