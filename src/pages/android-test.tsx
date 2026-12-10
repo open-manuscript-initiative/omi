@@ -2,11 +2,12 @@ import React from 'react';
 import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
+import studioStatus from '../content/studio-status.json';
 import styles from './android-test.module.css';
 
 const SIGNUP_URL = 'https://studio.openmanuscript.org/api/public/android-test/signups';
 const PLAY_OPT_IN = 'https://play.google.com/apps/testing/org.openmanuscript.studio';
-const PLAY_STORE = 'https://play.google.com/store/apps/details?id=org.openmanuscript.studio';
+const PLAY_STORE = studioStatus.googlePlay.url;
 
 const copy = {
   en: {

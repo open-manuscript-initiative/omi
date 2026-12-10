@@ -5,14 +5,17 @@ import Layout from '@theme/Layout';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import {getPublicPageCopy} from '../i18n/publicPages';
 import {getSiteOrganization} from '../i18n/siteOrganization';
+import {getGooglePlayCopy} from '../i18n/googlePlay';
 import {OMI_OFFICIAL_CONTACT_EMAIL} from '../model/officialContact';
 import StudioReleaseStatus from '../components/StudioReleaseStatus';
 import RecentStudioDevelopments from '../components/RecentStudioDevelopments';
+import status from '../content/studio-status.json';
 import styles from './index.module.css';
 export default function Home() {
   const {i18n} = useDocusaurusContext();
   const t = getPublicPageCopy(i18n.currentLocale).home;
   const c = getSiteOrganization(i18n.currentLocale);
+  const play = getGooglePlayCopy(i18n.currentLocale);
   const localizedUrl = `https://openmanuscript.org/${i18n.currentLocale === 'en' ? '' : `${i18n.currentLocale}/`}`;
   const structuredData = {
     '@context': 'https://schema.org',
@@ -63,6 +66,9 @@ export default function Home() {
           <div className={styles.buttons}>
             <Link className="button button--primary button--lg" to="/studio">
               {c.downloads}
+            </Link>
+            <Link className="button button--secondary button--lg" to={status.googlePlay.url}>
+              {play.button}
             </Link>
             <Link
               className="button button--secondary button--lg"

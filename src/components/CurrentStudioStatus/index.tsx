@@ -4,10 +4,12 @@ import Link from '@docusaurus/Link';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import status from '../../content/studio-status.json';
 import {getSiteOrganization} from '../../i18n/siteOrganization';
+import {getGooglePlayCopy} from '../../i18n/googlePlay';
 import styles from './styles.module.css';
 export default function CurrentStudioStatus() {
   const {i18n} = useDocusaurusContext();
   const c = getSiteOrganization(i18n.currentLocale);
+  const play = getGooglePlayCopy(i18n.currentLocale);
   const rows = [
     [
       c.source,
@@ -20,6 +22,12 @@ export default function CurrentStudioStatus() {
       status.web.version,
       status.web.url,
       `${c.webDetail} Build ${status.web.build} · ${status.web.sha} · ${status.web.builtAt}`,
+    ],
+    [
+      'Android · Google Play',
+      play.button,
+      status.googlePlay.url,
+      `${play.detail} (${status.googlePlay.checkedAt})`,
     ],
     [
       c.android,

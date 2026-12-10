@@ -4,6 +4,7 @@ import Link from '@docusaurus/Link';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import {getPublicPageCopy} from '../i18n/publicPages';
 import {getSiteOrganization} from '../i18n/siteOrganization';
+import {getGooglePlayCopy} from '../i18n/googlePlay';
 import status from '../content/studio-status.json';
 import {STUDIO_PUBLISHED_DOWNLOAD_BASE} from '../studioReleaseVersions';
 import StudioReleaseStatus from '../components/StudioReleaseStatus';
@@ -29,6 +30,7 @@ export default function StudioDownloads() {
   const {i18n} = useDocusaurusContext();
   const t = getPublicPageCopy(i18n.currentLocale).studio;
   const c = getSiteOrganization(i18n.currentLocale);
+  const play = getGooglePlayCopy(i18n.currentLocale);
   const extra =
     i18n.currentLocale === 'hu'
       ? {
@@ -101,6 +103,10 @@ export default function StudioDownloads() {
           <div className={styles.container}>
             <h2>{c.channels}</h2>
             <div className={styles.grid}>
+              <DownloadCard title="Android · Google Play" description={play.detail}>
+                <DownloadButton href={status.googlePlay.url}>{play.button}</DownloadButton>
+                <small>{c.checked}: <time dateTime={status.googlePlay.checkedAt}>{status.googlePlay.checkedAt}</time></small>
+              </DownloadCard>
               <DownloadCard title={c.store} description={c.storeDetail}>
                 <DownloadButton href={status.windowsStore.url}>
                   {c.storeButton}

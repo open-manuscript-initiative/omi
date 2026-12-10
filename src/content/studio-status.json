@@ -20,6 +20,11 @@
     "expiresAt": "2027-03-08",
     "sha": "fce4885d861db1473b76d5cbc065e9949ad3842c"
   },
+  "googlePlay": {
+    "url": "https://play.google.com/store/apps/details?id=org.openmanuscript.studio",
+    "checkedAt": "2026-12-10",
+    "marketCount": 177
+  },
   "desktop": {
     "version": "0.3.0-beta.13",
     "releaseUrl": "https://github.com/open-manuscript-initiative/open-manuscript-studio/releases/tag/v0.3.0-beta.13",
