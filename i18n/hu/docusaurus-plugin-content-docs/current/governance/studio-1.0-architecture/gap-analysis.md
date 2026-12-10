@@ -8,6 +8,17 @@ description: A jelenlegi Open Manuscript Studio implementáció és az 1.0 céla
 
 A jelenlegi kiadásjelöltben igazolt fejlesztéseket és a még szükséges átvételt az [aktuális 1.0-s ütemterv](../../roadmap-to-omi-1.0/) ismerteti. Az alábbi dátumozott szakaszok az adott felülvizsgálat eredményeit rögzítik.
 
+
+## Fordítás és PKP PDF-próbafájl — 2026-12-10
+
+**Fordítás — megtartás és megerősítés.** A 0.2 író újranyitáskor megőrzi a célazonosítókat, a sorrendet és a felülvizsgálat előzményeit. A kötés nélküli régi jóváhagyás nem igazolja az új csoportot; a 0.1-es fájlok továbbra is olvashatók. A szerkesztőfüggetlen horgonyok, a Studio-profil és a SPEC-170 pillanatkép közötti veszteségmentes adatcsere, valamint a független interoperabilitás még ellenőrizendő.
+
+**PKP próbafájl — megerősítés.** A natív 3.5.0-6 tesztek mindkét PDF-módot vizsgálják, és elkülönítik az újrafelhasználás bejelentését az egyező natív azonosítók megfigyelésétől. A teszt közvetlenül a fogadót hívja; a telepített Studio–PKP útvonalat, a tartós műveleti naplót és helyreállítást, a renderelési hűséget és a közzétételt nem bizonyítja. Az E02-mátrix és a nyugták változatlanul kötelezők.
+
+[Studio #1380](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/77298e83a400eb2ecc95e4f9e9b3ec9cb18d08b5) · [OMI #367](https://github.com/open-manuscript-initiative/omi/commit/7b3ab3cd274b63c057b873ec9324eaee324df2ab) · [OMI #370](https://github.com/open-manuscript-initiative/omi/commit/05a65bafdbf97133964402500fb76671f1f70b4b) · [OMP #39](https://github.com/open-manuscript-initiative/omi-omp-plugin/commit/e9f7133861fb5a20f0e099d68ba852c16e9355b5)
+
+A régi jóváhagyások és a próbafájl-nyugták ellenőrzését a [Studio #1384](https://github.com/open-manuscript-initiative/open-manuscript-studio/pull/1384) javítja. A javítás a beolvasztás után lesz a főág része; ez a dokumentáció nem igazolja az éles működést.
+
 ## RC8 architekturális állapot — 2026. december 8.
 
 Az RC8-ban a közös tördelés menthető, és a forráscsomag exportálható. A verziózott útvonal egyezése, az export közbeni visszavonás és az alaprevízió-váltás utáni helyreállítás külön elfogadási eset. A szerkeszthető ábra választható Studio-mezőben hordozhatja a teljes gráfot, jegyzeteket és eredeti importfájlokat; az alapértelmezett SVG ezeket a munkatérben hagyja. A megosztás hatókörét külön jóvá kell hagyni, a más olvasók általi megőrzést pedig vizsgálni kell. A SPEC-360 0.2.0 és a SPEC-240 0.3.0 tervezetekhez profilonkénti bizonyíték szükséges.

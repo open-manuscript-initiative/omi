@@ -8,6 +8,17 @@ description: Az Open Manuscript Studio 1.0 célarchitektúrájának, fő kockáz
 
 A jelenlegi kiadásjelöltben igazolt fejlesztéseket és a még szükséges átvételt az [aktuális 1.0-s ütemterv](../../roadmap-to-omi-1.0/) ismerteti. Az alábbi dátumozott szakaszok az adott felülvizsgálat eredményeit rögzítik.
 
+
+## Fordítás és PKP PDF-próbafájl — 2026-12-10
+
+A Studio a kísérleti 0.2 profiljában sorrendezett fordítási bekezdéseket ment és tesz felülvizsgálhatóvá. A régi jóváhagyás látható marad az előzményekben, de nem igazolja az új bekezdéscsoportot. A SPEC-170 tervezet pillanatképe és a Studio kéziratbővítménye eltérő formátum.
+
+A SPEC-230 tervezet ellenőrzője és a natív OJS/OMP 3.5.0-6 tesztek elkülönítik a bizonytalan átvételt, a jelzett újrafelhasználást és az azonos próbafájl megfigyelését. Az OMP-átadás Preview marad, közzétételi engedélyt nem ad. A kéziratformátum és a kötelező kiadási kapuk változatlanok.
+
+[Studio #1380](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/77298e83a400eb2ecc95e4f9e9b3ec9cb18d08b5) · [OMI #367](https://github.com/open-manuscript-initiative/omi/commit/7b3ab3cd274b63c057b873ec9324eaee324df2ab) · [OMI #370](https://github.com/open-manuscript-initiative/omi/commit/05a65bafdbf97133964402500fb76671f1f70b4b) · [OMP #39](https://github.com/open-manuscript-initiative/omi-omp-plugin/commit/e9f7133861fb5a20f0e099d68ba852c16e9355b5)
+
+A régi jóváhagyások és a próbafájl-nyugták ellenőrzését a [Studio #1384](https://github.com/open-manuscript-initiative/open-manuscript-studio/pull/1384) javítja. A javítás a beolvasztás után lesz a főág része; ez a dokumentáció nem igazolja az éles működést.
+
 ## RC8 architekturális állapot — 2026. december 8.
 
 Az RC8-ban a közös tördelés exportja rögzített forrásrevízióhoz kötődik, az OJS cikkenkénti EPUB-átadás Preview. A szerkeszthető kutatási ábra külön megosztási döntés az SVG-hez képest, mert jegyzeteket és nyers forrásokat is tartalmazhat. Az új specifikációs tervezetek további bizonyítékokat kérnek; ettől nem változik a Stable besorolás vagy az OMI-SPEC-320 konténer alapja.

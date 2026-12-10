@@ -8,6 +8,17 @@ description: Evidence-based gap analysis between the audited Open Manuscript Stu
 
 The [current 1.0 roadmap](../../roadmap-to-omi-1.0/) lists the evidence for the current candidate and the remaining acceptance work. The dated checkpoints below record the findings at the time of each review.
 
+
+## Translation and PKP PDF proof delivery — 2026-12-10
+
+**Translation — KEEP + HARDEN.** The 0.2 writer preserves target IDs, order and review history on reopen. Group readiness excludes unbound legacy approvals; opening 0.1 remains read-compatible. Cross-editor anchors, lossless exchange between the Studio extension and the bounded SPEC-170 snapshot, and independent interoperability are still unverified.
+
+**PKP proof delivery — HARDEN.** Native 3.5.0-6 fixtures exercise each PDF mode and distinguish receiver-reported reuse from matching native IDs across observations. They call the receivers directly; they do not prove deployed Studio-to-PKP behavior, durable intent/recovery, renderer fidelity or editorial publication. Keep the existing E02 matrix and receipts.
+
+[Studio #1380](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/77298e83a400eb2ecc95e4f9e9b3ec9cb18d08b5) · [OMI #367](https://github.com/open-manuscript-initiative/omi/commit/7b3ab3cd274b63c057b873ec9324eaee324df2ab) · [OMI #370](https://github.com/open-manuscript-initiative/omi/commit/05a65bafdbf97133964402500fb76671f1f70b4b) · [OMP #39](https://github.com/open-manuscript-initiative/omi-omp-plugin/commit/e9f7133861fb5a20f0e099d68ba852c16e9355b5)
+
+The proposed Studio correction for legacy review readiness and exact proof receipt checks is [Studio #1384](https://github.com/open-manuscript-initiative/open-manuscript-studio/pull/1384). Treat those checks as implemented on main only after it merges; this documentation does not establish a deployed result.
+
 ## RC8 architecture checkpoint — 2026-12-08
 
 RC8 has shared layout persistence and a source-package export. Versioned route parity, revocation during export and recovery across a baseline change are separate acceptance cases. Editable research figures can carry the full graph, notes and original import files in an optional Studio image field; the default SVG snapshot leaves those data in the workspace. Require explicit sharing acknowledgement and test cross-reader retention before claiming interoperability. SPEC-360 Draft 0.2.0 and SPEC-240 Draft 0.3.0 require per-profile evidence; the older implementation and partial PDF geometry checks do not establish coverage.

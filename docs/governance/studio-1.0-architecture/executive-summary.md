@@ -8,6 +8,17 @@ description: Executive summary of the Open Manuscript Studio 1.0 target architec
 
 The [current 1.0 roadmap](../../roadmap-to-omi-1.0/) lists the evidence for the current candidate and the remaining acceptance work. The dated checkpoints below record the findings at the time of each review.
 
+
+## Translation and PKP PDF proof delivery — 2026-12-10
+
+Studio can save and review ordered translation paragraphs under its experimental 0.2 profile. Old approvals remain visible in history without qualifying as new group reviews. The SPEC-170 Draft snapshot and Studio's manuscript extension are distinct.
+
+The new SPEC-230 Draft checker and native OJS/OMP 3.5.0-6 cases distinguish receipt uncertainty, reported reuse and observed proof continuity. The OMP proof remains Preview and does not confer publication approval. No manuscript-format change, new mandatory release gate or Stable promotion follows from this checkpoint.
+
+[Studio #1380](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/77298e83a400eb2ecc95e4f9e9b3ec9cb18d08b5) · [OMI #367](https://github.com/open-manuscript-initiative/omi/commit/7b3ab3cd274b63c057b873ec9324eaee324df2ab) · [OMI #370](https://github.com/open-manuscript-initiative/omi/commit/05a65bafdbf97133964402500fb76671f1f70b4b) · [OMP #39](https://github.com/open-manuscript-initiative/omi-omp-plugin/commit/e9f7133861fb5a20f0e099d68ba852c16e9355b5)
+
+The proposed Studio correction for legacy review readiness and exact proof receipt checks is [Studio #1384](https://github.com/open-manuscript-initiative/open-manuscript-studio/pull/1384). Treat those checks as implemented on main only after it merges; this documentation does not establish a deployed result.
+
 ## RC8 architecture checkpoint — 2026-12-08
 
 RC8 adds shared layout export tied to an explicit source revision and OJS article EPUB transfer in Preview. Editable research figures are a distinct sharing choice from SVG snapshots because they can contain notes and raw sources. The new specification drafts expand the evidence to collect; they do not upgrade either feature to Stable or change the OMI-SPEC-320 container baseline.
