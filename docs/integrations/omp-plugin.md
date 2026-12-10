@@ -10,9 +10,9 @@ slug: /integrations/omp-plugin
 
 The **OMI OMP Integration Plugin** connects Open Monograph Press (OMP) 3.5.x with Open Manuscript Studio through the OMI Integration API. OMP remains authoritative for press workflow, monograph submissions, review rounds, review assignments and private file storage; Studio communicates only through signed, application-level integration endpoints.
 
-## PKP 3.5.0-6 compatibility
+## PKP 3.5 compatibility
 
-The compatibility matrix includes OMP **3.5.0-4, 3.5.0-5 and 3.5.0-6**. Each version has its own installation job; the selected PKP source version is checked before plugin loading. The Studio workflow suite also includes both new -6 targets, covering launch, protected files, anonymous review and writeback.
+The compatibility matrix includes OMP **3.5.0-4, 3.5.0-5, 3.5.0-6 and 3.5.0-7**. Each version has its own installation job; the selected PKP source version is checked before plugin loading. The Studio workflow suite also includes the OJS and OMP -7 targets, covering launch, protected files, anonymous review and writeback.
 
 OMP remains Preview in Studio. The -6 update includes API anonymity and access-control fixes, ORCID/ROR improvements and publication-version corrections. Read the [source review and test details](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/main/docs/pkp-3.5.0-6-review.md). A matrix extension requires passing CI evidence and does not imply PKP certification or publish a new plugin archive.
 
@@ -151,4 +151,4 @@ The plugin has been engineered against current OMP/PKP 3.5 workflow and reposito
 
 ## Release evidence policy — 2026-11-07
 
-OMP 3.5.0-4, 3.5.0-5 and 3.5.0-6 remain Preview. All three declared automated E02 regression jobs/archives are mandatory; this does not create Stable OMP support or a Stable manual OMP gate. Historical 13-gate receipts do not approve the expanded scope. Capability discovery and permissions still determine available actions. [Support and acceptance policy](https://openmanuscript.org/docs/governance/studio-1.0-architecture/pkp-support-2026-11-07/).
+OMP 3.5.0-4, 3.5.0-5, 3.5.0-6 and 3.5.0-7 remain Preview. All four declared automated E02 regression jobs/archives are mandatory; this does not create Stable OMP support or a Stable manual OMP gate. Historical 13-gate receipts do not approve the expanded scope. Capability discovery and permissions still determine available actions. [Support and acceptance policy](https://openmanuscript.org/docs/governance/studio-1.0-architecture/pkp-support-2026-11-07/).

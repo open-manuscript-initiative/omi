@@ -10,9 +10,9 @@ slug: /integrations/omp-plugin
 
 Das **OMI-OMP-Integrations-Plugin** verbindet Open Monograph Press (OMP) 3.5.x mit Open Manuscript Studio über die OMI-Integration API. OMP bleibt die maßgebliche Instanz für den Verlags-Workflow, die Einreichung von Monografien, Begutachtungsrunden, die Zuweisung von Gutachtern und die private Dateispeicherung; Studio kommuniziert ausschließlich über signierte Integrations-Endpunkte auf Anwendungsebene.
 
-## Kompatibilität mit PKP 3.5.0-6
+## Kompatibilität mit PKP 3.5
 
-Die Kompatibilitätsmatrix umfasst OMP **3.5.0-4, 3.5.0-5 und 3.5.0-6**. Jede Version erhält einen eigenen Installationstest; vor dem Laden des Plugins wird die tatsächliche PKP-Quellversion geprüft. Die Studio-Workflowtests umfassen beide neuen -6-Ziele mit Start, geschützten Dateien, anonymer Begutachtung und Rückübertragung.
+Die Kompatibilitätsmatrix umfasst OMP **3.5.0-4, 3.5.0-5, 3.5.0-6 und 3.5.0-7**. Jede Version erhält einen eigenen Installationstest; vor dem Laden des Plugins wird die tatsächliche PKP-Quellversion geprüft. Die Studio-Workflowtests umfassen die OJS- und OMP-Ziele für -7 mit Start, geschützten Dateien, anonymer Begutachtung und Rückübertragung.
 
 Die OMP-Unterstützung in Studio bleibt Preview. Das -6-Update verbessert API-Anonymisierung und Zugriffskontrollen, ORCID/ROR sowie Publikationsversionen. Siehe [Quellprüfung und Testdetails](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/main/docs/pkp-3.5.0-6-review.md). Die erweiterte Matrix benötigt erfolgreiche CI-Nachweise; sie ist keine PKP-Zertifizierung und veröffentlicht kein neues Pluginarchiv.
 
@@ -151,4 +151,4 @@ Das Plugin wurde unter Berücksichtigung der aktuellen Arbeitsabläufe (OMP) und
 
 ## Freigabenachweise — 2026-11-07
 
-OMP 3.5.0-4, 3.5.0-5 und 3.5.0-6 bleiben Preview. Alle drei deklarierten E02-Regressionsjobs/Archive sind verpflichtend; daraus entsteht keine Stable-Zusage für OMP. Historische Protokolle mit 13 Prüfpunkten genehmigen den erweiterten Umfang nicht. Serverfähigkeiten und Berechtigungen bestimmen weiterhin die verfügbaren Aktionen. [Support und Abnahme](https://openmanuscript.org/de/docs/governance/studio-1.0-architecture/pkp-support-2026-11-07/).
+OMP 3.5.0-4, 3.5.0-5, 3.5.0-6 und 3.5.0-7 bleiben Preview. Alle vier deklarierten E02-Regressionsjobs/Archive sind verpflichtend; daraus entsteht keine Stable-Zusage für OMP. Historische Protokolle mit 13 Prüfpunkten genehmigen den erweiterten Umfang nicht. Serverfähigkeiten und Berechtigungen bestimmen weiterhin die verfügbaren Aktionen. [Support und Abnahme](https://openmanuscript.org/de/docs/governance/studio-1.0-architecture/pkp-support-2026-11-07/).

@@ -20,9 +20,9 @@ The **OMI OJS Integration Plugin** connects Open Journal Systems (OJS) 3.5.x wit
 
 See [the publication-editor workflow](/docs/studio/publication-editor). Update the Studio frontend/API and the OJS plugin together as required by each capability; OMP's separately versioned plugin does not inherit OJS features.
 
-## PKP 3.5.0-6 compatibility
+## PKP 3.5 compatibility
 
-The compatibility matrix includes OJS **3.5.0-4, 3.5.0-5 and 3.5.0-6**. Each version has its own installation job; the selected PKP source version is checked before plugin loading. The Studio workflow suite also includes both new -6 targets, covering launch, protected files, anonymous review and writeback.
+The compatibility matrix includes OJS **3.5.0-4, 3.5.0-5, 3.5.0-6 and 3.5.0-7**. Each version has its own installation job; the selected PKP source version is checked before plugin loading. The Studio workflow suite also includes the OJS and OMP -7 targets, covering launch, protected files, anonymous review and writeback.
 
 OJS retains its Stable acceptance requirements. The -6 update includes API anonymity and access-control fixes, ORCID/ROR improvements and publication-version corrections. Read the [source review and test details](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/main/docs/pkp-3.5.0-6-review.md). A matrix extension requires passing CI evidence and does not imply PKP certification or publish a new plugin archive.
 
@@ -125,7 +125,7 @@ The plugin is designed against PKP/OJS 3.5 APIs and is being prepared for PKP-fa
 
 ## Release evidence policy — 2026-11-07
 
-OJS 3.5.0-4, 3.5.0-5 and 3.5.0-6 each require a version-specific automated E02 result and manual acceptance. The current receipt has 14 gates including `ojs-3.5.0-6`. Historical 13-gate receipts do not approve the expanded scope. Capability discovery and permissions still determine available actions. [Support and acceptance policy](https://openmanuscript.org/docs/governance/studio-1.0-architecture/pkp-support-2026-11-07/).
+OJS 3.5.0-4, 3.5.0-5, 3.5.0-6 and 3.5.0-7 each require a version-specific automated E02 result and manual acceptance. The current receipt has 15 gates including `ojs-3.5.0-7`. Historical 13-gate receipts do not approve the expanded scope. Capability discovery and permissions still determine available actions. [Support and acceptance policy](https://openmanuscript.org/docs/governance/studio-1.0-architecture/pkp-support-2026-11-07/).
 
 ## Planned issues — 1.9.1 preparation
 

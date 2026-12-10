@@ -2,6 +2,7 @@ import React from 'react';
 import StudioCandidateReview from '../StudioCandidateReview';
 import Link from '@docusaurus/Link';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
+import support from '../../pkpSupport.json';
 import status from '../../content/studio-status.json';
 import {getSiteOrganization} from '../../i18n/siteOrganization';
 import {getGooglePlayCopy} from '../../i18n/googlePlay';
@@ -10,6 +11,8 @@ export default function CurrentStudioStatus() {
   const {i18n} = useDocusaurusContext();
   const c = getSiteOrganization(i18n.currentLocale);
   const play = getGooglePlayCopy(i18n.currentLocale);
+  const supportedVersions = (platform: string) =>
+    support.targets.find(target => target.platform === platform)!.versions.join(' / ');
   const rows = [
     [
       c.source,
@@ -58,13 +61,13 @@ export default function CurrentStudioStatus() {
       c.ojs,
       status.plugins.ojs.packageVersion,
       status.plugins.ojs.url,
-      'OJS 3.5.0-4 / 3.5.0-5 / 3.5.0-6',
+      `OJS ${supportedVersions('OJS')}`,
     ],
     [
       c.omp,
       status.plugins.omp.packageVersion,
       status.plugins.omp.url,
-      'OMP 3.5.0-4 / 3.5.0-5 / 3.5.0-6 · Preview',
+      `OMP ${supportedVersions('OMP')} · Preview`,
     ],
   ];
   return (
