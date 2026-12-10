@@ -8,6 +8,17 @@ description: Proposed architecture decision record register for the Studio 1.0 s
 
 The [current 1.0 roadmap](../../roadmap-to-omi-1.0/) lists the evidence for the current candidate and the remaining acceptance work. The dated checkpoints below record the findings at the time of each review.
 
+
+## Translation and PKP PDF proof delivery — 2026-12-10
+
+ADR-004/005/007 and Studio ADR-029: the local 0.2 extension uses ordered target IDs and review digests without making editor paths canonical. Preserve 0.1 evidence as history on translation writes under 0.2; do not infer a group approval or scientific peer review. ADR-011/017/023 continue to govern audience projection.
+
+ADR-010/014/019 and Studio ADR-038: distinguish live OJS handoff, the separate Preview OMP proof adapter and the offline SPEC-230 reconciliation profile. A native receipt is evidence of delivery only; a reuse report is weaker than matching native IDs observed twice. Avoid automatic replay and retain the existing E02 promotion policy. Revisit for a deployed durable delivery ledger, chapter-specific evidence, live OMP parity or mandatory SPEC-230 aggregation.
+
+[Studio #1380](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/77298e83a400eb2ecc95e4f9e9b3ec9cb18d08b5) · [OMI #367](https://github.com/open-manuscript-initiative/omi/commit/7b3ab3cd274b63c057b873ec9324eaee324df2ab) · [OMI #370](https://github.com/open-manuscript-initiative/omi/commit/05a65bafdbf97133964402500fb76671f1f70b4b) · [OMP #39](https://github.com/open-manuscript-initiative/omi-omp-plugin/commit/e9f7133861fb5a20f0e099d68ba852c16e9355b5)
+
+The proposed Studio correction for legacy review readiness and exact proof receipt checks is [Studio #1384](https://github.com/open-manuscript-initiative/open-manuscript-studio/pull/1384). Treat those checks as implemented on main only after it merges; this documentation does not establish a deployed result.
+
 ## RC8 architecture checkpoint — 2026-12-08
 
 ADR-005/006/007/015/017: separate revision-bound layout persistence from authoring and apply the existing additive API policy to the publication endpoints. ADR-008/023/035: distinguish a visible SVG snapshot from explicit inclusion of editable research data; do not promote the Studio field to a normative OMI contract. ADR-009/010/014/019/038: journal EPUB is a capability-negotiated Preview output, with native permission, exact artifact validation and no implicit publishing. Review Draft 360 and 240 coverage by profile before any promotion.

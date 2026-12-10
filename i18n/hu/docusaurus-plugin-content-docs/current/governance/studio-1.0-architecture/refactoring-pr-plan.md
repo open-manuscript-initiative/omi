@@ -8,6 +8,17 @@ description: Függőségtudatos, kis és visszagörgethető pull requestekre bon
 
 A jelenlegi kiadásjelöltben igazolt fejlesztéseket és a még szükséges átvételt az [aktuális 1.0-s ütemterv](../../roadmap-to-omi-1.0/) ismerteti. Az alábbi dátumozott szakaszok az adott felülvizsgálat eredményeit rögzítik.
 
+
+## Fordítás és PKP PDF-próbafájl — 2026-12-10
+
+T02/T05 és A06/B06: a munkamenet naplózza a profilváltást. Megmarad a 0.1 olvasása, a 0.2 előzménye és a sorrendezett csoport ellenőrzése. Stabil megfelelőségi vagy adatcsere-állítás előtt külön szerkesztőfüggetlen horgonymegfeleltetés és oda-vissza teszt szükséges. A nyilvános jegyzetek szűrése és a forrásszerkesztés változatlan.
+
+C06–C09/D08: a nyugtát a megvizsgált célponthoz és a pontos fájlhoz kell ellenőrizni. A korábbi igazolt átvételek megmaradnak; bizonytalan eredménynél meg kell állni, és újraküldés előtt a célrendszerben ellenőrizni. A SPEC-230 szerinti tartós műveleti és helyreállítási napló külön feladat. Az E02–E05 hat kötelező PKP-feladata és az azokhoz tartozó csomagok, valamint a 14 kézi nyugta megmaradnak. A kétplatformos SPEC-230 teszt kiegészítő bizonyíték; kapuvá emelése külön döntést és a pontos kiadásjelölthöz kötött integrációt igényel.
+
+[Studio #1380](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/77298e83a400eb2ecc95e4f9e9b3ec9cb18d08b5) · [OMI #367](https://github.com/open-manuscript-initiative/omi/commit/7b3ab3cd274b63c057b873ec9324eaee324df2ab) · [OMI #370](https://github.com/open-manuscript-initiative/omi/commit/05a65bafdbf97133964402500fb76671f1f70b4b) · [OMP #39](https://github.com/open-manuscript-initiative/omi-omp-plugin/commit/e9f7133861fb5a20f0e099d68ba852c16e9355b5)
+
+A régi jóváhagyások és a próbafájl-nyugták ellenőrzését a [Studio #1384](https://github.com/open-manuscript-initiative/open-manuscript-studio/pull/1384) javítja. A javítás a beolvasztás után lesz a főág része; ez a dokumentáció nem igazolja az éles működést.
+
 ## RC8 architekturális állapot — 2026. december 8.
 
 A kollaboráció elfogadásánál vizsgálandó mindkét útvonal, az aktuális szerep, az elavult módosítás és a pontos forrásrevízió exportja a mentett tördeléssel. A kutatási csomag tesztje fedje le az SVG-be nem kerülő adatokat, a kifejezett beágyazást és a más olvasókkal való megnyitást. Az OJS EPUB bizonyítékot pontos Studio-, plugin- és PKP-verzióhoz kell kötni. A SPEC-360 0.2.0 és a SPEC-240 0.3.0 tervezetek ellenőrzése külön követendő; nem új E02-kapu.

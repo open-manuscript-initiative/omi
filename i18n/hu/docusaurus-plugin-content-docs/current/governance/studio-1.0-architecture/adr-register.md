@@ -8,6 +8,17 @@ description: A Studio 1.0 architektúra döntési nyilvántartása és a Phase A
 
 A jelenlegi kiadásjelöltben igazolt fejlesztéseket és a még szükséges átvételt az [aktuális 1.0-s ütemterv](../../roadmap-to-omi-1.0/) ismerteti. Az alábbi dátumozott szakaszok az adott felülvizsgálat eredményeit rögzítik.
 
+
+## Fordítás és PKP PDF-próbafájl — 2026-12-10
+
+Az ADR-004/005/007 és a Studio ADR-029 szerint a 0.2 helyi bővítmény sorrendezett célazonosítókat és ellenőrző kivonatot használ; a szerkesztő útvonalai nem válnak kanonikussá. Új fordítási íráskor a 0.1 jóváhagyása előzményként marad meg; abból nem következik csoportjóváhagyás vagy tudományos lektorálás. A láthatósági vetítésre továbbra is az ADR-011/017/023 vonatkozik.
+
+Az ADR-010/014/019 és a Studio ADR-038 elkülöníti az élő OJS-átadást, a különálló Preview OMP-próbafájl-adaptert és az offline SPEC-230 egyeztetési profilt. A natív nyugta az átvételről szól; az újrafelhasználás jelzése gyengébb bizonyíték, mint kétszer megfigyelni ugyanazokat az azonosítókat. Nincs automatikus újraküldés; az E02 szabálya megmarad. Felülvizsgálandó tartós üzemi napló, fejezetszintű bizonyíték, élő OMP-paritás vagy kötelező SPEC-230 összesítés esetén.
+
+[Studio #1380](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/77298e83a400eb2ecc95e4f9e9b3ec9cb18d08b5) · [OMI #367](https://github.com/open-manuscript-initiative/omi/commit/7b3ab3cd274b63c057b873ec9324eaee324df2ab) · [OMI #370](https://github.com/open-manuscript-initiative/omi/commit/05a65bafdbf97133964402500fb76671f1f70b4b) · [OMP #39](https://github.com/open-manuscript-initiative/omi-omp-plugin/commit/e9f7133861fb5a20f0e099d68ba852c16e9355b5)
+
+A régi jóváhagyások és a próbafájl-nyugták ellenőrzését a [Studio #1384](https://github.com/open-manuscript-initiative/open-manuscript-studio/pull/1384) javítja. A javítás a beolvasztás után lesz a főág része; ez a dokumentáció nem igazolja az éles működést.
+
 ## RC8 architekturális állapot — 2026. december 8.
 
 ADR-005/006/007/015/017: a revízióhoz kötött tördelési állapot különül el a szerzői állapottól; a kiadványvégpontokra a meglévő additív API-döntés vonatkozik. ADR-008/023/035: a látható SVG és a szerkeszthető kutatási adatok tudatos beágyazása külön mód; a Studio-mező nem normatív OMI-szerződés. ADR-009/010/014/019/038: az EPUB képességvizsgálathoz, natív engedélyhez és pontos fájlellenőrzéshez kötött Preview kimenet, automatikus publikálás nélkül. A 360 és a 240 tervezetek támogatását profilonként kell felülvizsgálni.

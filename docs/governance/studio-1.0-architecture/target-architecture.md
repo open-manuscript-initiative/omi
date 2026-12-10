@@ -8,6 +8,17 @@ description: Proposed target architecture for stabilizing the working Open Manus
 
 The [current 1.0 roadmap](../../roadmap-to-omi-1.0/) lists the evidence for the current candidate and the remaining acceptance work. The dated checkpoints below record the findings at the time of each review.
 
+
+## Translation and PKP PDF proof delivery — 2026-12-10
+
+Studio writes experimental `studio-translation-0.2` under `urn:omi:studio:translation:1`. Its ordered target paragraphs and variant-local review binding live in the existing application session and revision history. Read 0.1 without rewriting; on a 0.2 translation write, retain unbound approvals as history and require explicit group review for a reviewed proof. Tiptap paths remain transitional locators. The separate SPEC-170 Draft 0.3.0 snapshot profile is not the OMI-SPEC-320 manuscript or container contract.
+
+A PKP PDF receipt reports a native editorial proof, not publication authority: OJS returns a galley and file ID; OMP returns a publication format and file ID. OMP whole-monograph proof transfer remains a separate Preview capability; a new proof is unapproved, unavailable and non-viewable. A missing or mismatched response leaves the transfer unconfirmed. Verify the destination before an explicit retry. The SPEC-230 Draft 0.3.0 evidence profile does not supply an operational journal or a new release gate.
+
+[Studio #1380](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/77298e83a400eb2ecc95e4f9e9b3ec9cb18d08b5) · [OMI #367](https://github.com/open-manuscript-initiative/omi/commit/7b3ab3cd274b63c057b873ec9324eaee324df2ab) · [OMI #370](https://github.com/open-manuscript-initiative/omi/commit/05a65bafdbf97133964402500fb76671f1f70b4b) · [OMP #39](https://github.com/open-manuscript-initiative/omi-omp-plugin/commit/e9f7133861fb5a20f0e099d68ba852c16e9355b5)
+
+The proposed Studio correction for legacy review readiness and exact proof receipt checks is [Studio #1384](https://github.com/open-manuscript-initiative/open-manuscript-studio/pull/1384). Treat those checks as implemented on main only after it merges; this documentation does not establish a deployed result.
+
 ## RC8 architecture checkpoint — 2026-12-08
 
 Shared publication layout persists a versioned projection against one committed manuscript revision. The source OMI package, history and assets are retained for export. Later manuscript edits are not silently included. Current active collaboration membership governs access; owner provisioning and owner/editor layout changes do not authorize delivery or peer review. The canonical publication-only surface is planned under `/api/v1/collaboration`, with RC8 paths retained as compatibility facades. OJS keeps control of native publication. Article EPUB 3 transfer is Preview and separate from whole-issue EPUB download.

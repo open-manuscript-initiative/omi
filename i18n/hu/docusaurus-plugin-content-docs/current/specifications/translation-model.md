@@ -18,4 +18,4 @@ A [0.2-es séma](https://openmanuscript.org/schemas/omi-translation-snapshot-0.2
 
 Az azonos célnyelvű változatok külön értékelendők. A nyelvpár vagy közreműködői szerep önmagában nem jogosultság. A referencia-ellenőrző nem hitelesíti a lektort, nem ítéli meg a fordítás nyelvi minőségét és nem engedélyezi a publikálást.
 
-A formázott szöveg, a több-több megfeleltetés, a teljes BCP 47 nyilvántartási ellenőrzés, a külső fordítószolgáltatások, jogosultságok, Studio-migráció és független interoperabilitás további munka. Draft státusz változatlan.
+A Studio a `studio-translation-0.2` kéziratbővítményt írja, a régi `0.1` profilt átírás nélkül olvassa. A 0.2-es írás után a kötés nélküli régi jóváhagyás csak előzmény: a csoport felülvizsgálatához új döntés szükséges. A Studio-profil nem azonos a külön 0.2-es pillanatképsémával; a két formátum közti veszteségmentes adatcsere és a független interoperabilitás nincs igazolva. A tervezet státusza változatlan.

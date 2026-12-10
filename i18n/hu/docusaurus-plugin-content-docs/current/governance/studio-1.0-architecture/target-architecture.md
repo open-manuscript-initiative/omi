@@ -8,6 +8,17 @@ description: Az Open Manuscript Studio 1.0 javasolt célarchitektúrája a műk�
 
 A jelenlegi kiadásjelöltben igazolt fejlesztéseket és a még szükséges átvételt az [aktuális 1.0-s ütemterv](../../roadmap-to-omi-1.0/) ismerteti. Az alábbi dátumozott szakaszok az adott felülvizsgálat eredményeit rögzítik.
 
+
+## Fordítás és PKP PDF-próbafájl — 2026-12-10
+
+A Studio a meglévő `urn:omi:studio:translation:1` névtérben a kísérleti `studio-translation-0.2` profilt írja. A sorrendezett célbekezdéseket és a nyelvi változathoz kötött felülvizsgálatot a meglévő alkalmazásmunkamenet és revíziótörténet kezeli. A 0.1 megnyitása nem írja át a fájlt. A 0.2-be mentett, kötetlen régi jóváhagyás csak történeti adat; felülvizsgált exporthoz külön csoportjóváhagyás kell. A Tiptap-útvonal továbbra is átmeneti helyazonosító. A SPEC-170 Draft 0.3.0 külön pillanatképprofilja nem az OMI-SPEC-320 kézirat- vagy konténerszerződése.
+
+A PKP PDF-nyugta szerkesztőségi próbafájl átvételét jelzi. Az OJS galley- és fájlazonosítót, az OMP kiadványformátum- és fájlazonosítót ad vissza. A teljességében átadott OMP-monográfia Preview marad; az új próbafájl nem jóváhagyott, nem elérhető és nem megtekinthető. Hiányzó vagy eltérő válasz esetén az átvétel nincs igazolva; újabb, külön megerősített küldés előtt a célrendszerben kell ellenőrizni. A SPEC-230 Draft 0.3.0 bizonyítékprofilja nem üzemi műveleti napló és nem új kiadási kapu.
+
+[Studio #1380](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/77298e83a400eb2ecc95e4f9e9b3ec9cb18d08b5) · [OMI #367](https://github.com/open-manuscript-initiative/omi/commit/7b3ab3cd274b63c057b873ec9324eaee324df2ab) · [OMI #370](https://github.com/open-manuscript-initiative/omi/commit/05a65bafdbf97133964402500fb76671f1f70b4b) · [OMP #39](https://github.com/open-manuscript-initiative/omi-omp-plugin/commit/e9f7133861fb5a20f0e099d68ba852c16e9355b5)
+
+A régi jóváhagyások és a próbafájl-nyugták ellenőrzését a [Studio #1384](https://github.com/open-manuscript-initiative/open-manuscript-studio/pull/1384) javítja. A javítás a beolvasztás után lesz a főág része; ez a dokumentáció nem igazolja az éles működést.
+
 ## RC8 architekturális állapot — 2026. december 8.
 
 A közös tördelés külön, verziózott állapotként kapcsolódik egy rögzített kéziratrevízióhoz. Az export ehhez a forráscsomaghoz, előzményekhez és eszközökhöz kötődik; a későbbi szövegeditek nem kerülnek bele automatikusan. A hozzáférést az aktuális kollaborációs tagság szabályozza; a tördelési jogosultság nem ad publikálási vagy lektorálási jogot. A kiadványvégpontok tervezett kanonikus útvonala a `/api/v1/collaboration`; az RC8 útvonalai kompatibilitási címek maradnak. Az OJS cikkenkénti EPUB 3 átadása Preview, a teljes lapszám letöltése külön művelet.

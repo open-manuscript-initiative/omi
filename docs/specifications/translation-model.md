@@ -30,7 +30,7 @@ keywords:
 | Depends on | `OMI-SPEC-100`, `OMI-SPEC-110`, `OMI-SPEC-120`, `OMI-SPEC-140`, `OMI-SPEC-150`, `OMI-SPEC-160` |
 | Used by | Publishing, review, validation, import/export and future conformance profiles |
 | Schemas | [Bounded translation snapshot review schema](https://openmanuscript.org/schemas/omi-translation-snapshot-0.1.schema.json), [ordered target snapshot schema](https://openmanuscript.org/schemas/omi-translation-snapshot-0.2.schema.json); no Stable canonical schema |
-| Profiles | [Studio experimental translation profile](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/main/docs/omi-spec-170-translation-model.md) (non-normative, `studio-translation-0.1`) |
+| Profiles | [Studio experimental translation profile](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/main/docs/omi-spec-170-translation-model.md) (non-normative, `studio-translation-0.2` writer; legacy `studio-translation-0.1` reader) |
 | Implementation status | [OMI Implementation Status Matrix](https://openmanuscript.org/docs/governance/implementation-status-matrix/) |
 | Issue tracker | [OMI specification issues](https://github.com/open-manuscript-initiative/omi/issues) |
 
@@ -279,7 +279,9 @@ Implementations MAY store translation relationships in namespaced OMI extensions
 
 **REQ-TRN-050:** A round-trip consumer that claims extension preservation MUST retain unknown safe translation extension members and other unrelated namespaces without reinterpreting them.
 
-The experimental Studio namespace `urn:omi:studio:translation:1` and profile `studio-translation-0.1` are explicitly **not** the eventual canonical OMI-SPEC-170 wire namespace or version.
+The experimental Studio namespace `urn:omi:studio:translation:1` and its profiles
+`studio-translation-0.1` and `studio-translation-0.2` are not the bounded snapshot
+wire profiles in §10.2–10.3 or the eventual canonical interchange contract.
 
 ## 12. Versioning and compatibility
 
@@ -357,9 +359,14 @@ A canonical JSON Schema, positive/negative normative fixtures and an independent
 
 ## 20. Implementation status
 
-The Studio reference implementation merged in [PR #782](https://github.com/open-manuscript-initiative/open-manuscript-studio/pull/782). The experimental `studio-translation-0.1` profile implements named language variants; source text/anchor fingerprints and change detection; draft, equivalence and review states; optional agent provenance; explicit synchronization and archival; preservation in portable OMI state; DeepL preview acceptance; and constrained parallel/target text proofs. It has focused unit, build and Playwright evidence.
-
-These tests validate the local implementation profile, **not** the canonical OMI-SPEC-170 draft. The canonical record is new and has no independent conformance evidence.
+The legacy Studio implementation merged in [PR #782](https://github.com/open-manuscript-initiative/open-manuscript-studio/pull/782).
+[PR #1380](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/77298e83a400eb2ecc95e4f9e9b3ec9cb18d08b5)
+adds the experimental 0.2 writer, stable target paragraph IDs, group review
+bindings, review history and ordered paragraphs in both HTML proofs. Studio can
+open 0.1 without rewriting it. A translation write uses 0.2, where legacy approval
+is historical rather than current group evidence. The unit and Playwright cases
+exercise Studio's local profile. Neither exchange with the §10.3 snapshot nor
+independent OMI-SPEC-170 conformance is established.
 
 ## 21. Unresolved issues
 
