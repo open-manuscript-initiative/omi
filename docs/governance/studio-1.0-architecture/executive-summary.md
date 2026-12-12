@@ -8,6 +8,13 @@ description: Executive summary of the Open Manuscript Studio 1.0 target architec
 
 The [current 1.0 roadmap](../../roadmap-to-omi-1.0/) lists the evidence for the current candidate and the remaining acceptance work. The dated checkpoints below record the findings at the time of each review.
 
+## Local publication processing and OJS delivery — 2026-12-12
+
+Studio now has local preview and an explicitly selected publication workstation alongside hosted processing. Desktop package verification and add-on distribution are implemented paths; they do not establish production packaging, OS isolation or platform certification. Large exports can be refused locally while preserving the same publication build contract.
+
+OJS can receive complete planned-issue PDF/HTML galleys and native article JATS with separately verified images. Keep these transfers distinct from editorial publication. The 1.0 release evidence and support tiers are unchanged by this checkpoint.
+
+[Workstation](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/e2bdf6f9461887c14fced8f7a843313a0fee6445) · [Job workspace](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/73a5e0ee9edac0a83a01dd4b8574b0dd0d301) · [Canonical bytes](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/639e4135b102a41ac932773a02ec199e1a72a4cf) · [Issue galley](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/da1569013f323dd6af451df11adf8f129409f0f8) · [JATS images](https://github.com/open-manuscript-initiative/omi-ojs-plugin/commit/99b93f8bd92ee5d2ef5c7ce55fdcf5a0a78bd0b7)
 
 ## Translation and PKP PDF proof delivery — 2026-12-10
 

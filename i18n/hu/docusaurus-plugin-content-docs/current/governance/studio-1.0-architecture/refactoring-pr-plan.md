@@ -8,6 +8,13 @@ description: Függőségtudatos, kis és visszagörgethető pull requestekre bon
 
 A jelenlegi kiadásjelöltben igazolt fejlesztéseket és a még szükséges átvételt az [aktuális 1.0-s ütemterv](../../roadmap-to-omi-1.0/) ismerteti. Az alábbi dátumozott szakaszok az adott felülvizsgálat eredményeit rögzítik.
 
+## Helyi kiadványfeldolgozás és OJS-átadás — 2026-12-12
+
+A meglévő renderelő- és natívadapter-feladatokhoz tartozzon a platformonkénti indítás és leállítás, a megszakított telepítés és a kifejezett helyreállítás, valamint a helyi megszakítás szerveres újraküldés nélkül. Maradjanak CI-ben a laponkénti keret és a pontos bájtegyezés tesztjei; hosszú lapszámon külön mérendő a memória és a teljes feldolgozási idő.
+
+A C06–C09/D08 feladatban külön vizsgálandó a teljes lapszám és a cikk célpontja, a telepítés és a hatókör változása, a részleges eredmények és a képek visszaolvasása vagy cseréje. Az elfogadás adja meg a pontos Studio-, plugin- és PKP-verziót. Az E02 továbbra is nyolc PKP-eredményt és csomagot, valamint 15 kézi kaput ír elő. A jelöltcsomag és a mesterséges teszt ezeket nem váltja ki, és önmagában nem hoz létre új kötelező kaput.
+
+[Munkaállomás](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/e2bdf6f9461887c14fced8f7a843313a0fee6445) · [Munkakönyvtár](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/73a5e0ee9edac0a83a01dd4b8574b0dd0d301) · [Kanonikus bájtok](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/639e4135b102a41ac932773a02ec199e1a72a4cf) · [Lapszámgalley](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/da1569013f323dd6af451df11adf8f129409f0f8) · [JATS-képek](https://github.com/open-manuscript-initiative/omi-ojs-plugin/commit/99b93f8bd92ee5d2ef5c7ce55fdcf5a0a78bd0b7)
 
 ## Fordítás és PKP PDF-próbafájl — 2026-12-10
 

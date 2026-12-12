@@ -8,6 +8,13 @@ description: Proposed target architecture for stabilizing the working Open Manus
 
 The [current 1.0 roadmap](../../roadmap-to-omi-1.0/) lists the evidence for the current candidate and the remaining acceptance work. The dated checkpoints below record the findings at the time of each review.
 
+## Local publication processing and OJS delivery — 2026-12-12
+
+Keep three distinct execution paths: browser-local preview, explicit paired loopback workstation jobs, and the isolated hosted processor. The app binds a job to the selected destination through completion; local failure does not authorize a hosted retry. Desktop package launch and installation require a configured native trust key; the optional signed catalog is a separate distribution channel. Per-job private workspaces limit accidental mixing, not OS-level filesystem or network access.
+
+Publication proof preparation may refuse a busy or oversized job before reading artifact bytes. Asynchronous metadata encoding must produce the same canonical bytes and build identity as the synchronous reference. Article transfer and whole-issue PDF/HTML galley transfer are separate OJS operations. Native article JATS may include exact-digest images when the installed receiver advertises image support. OJS retains native publication authority.
+
+[Workstation](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/e2bdf6f9461887c14fced8f7a843313a0fee6445) · [Job workspace](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/73a5e0ee9edac0a83a01dd4b8574b0dd0d301) · [Canonical bytes](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/639e4135b102a41ac932773a02ec199e1a72a4cf) · [Issue galley](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/da1569013f323dd6af451df11adf8f129409f0f8) · [JATS images](https://github.com/open-manuscript-initiative/omi-ojs-plugin/commit/99b93f8bd92ee5d2ef5c7ce55fdcf5a0a78bd0b7)
 
 ## Translation and PKP PDF proof delivery — 2026-12-10
 

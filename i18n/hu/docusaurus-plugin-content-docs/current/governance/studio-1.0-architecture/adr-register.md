@@ -8,6 +8,13 @@ description: A Studio 1.0 architektúra döntési nyilvántartása és a Phase A
 
 A jelenlegi kiadásjelöltben igazolt fejlesztéseket és a még szükséges átvételt az [aktuális 1.0-s ütemterv](../../roadmap-to-omi-1.0/) ismerteti. Az alábbi dátumozott szakaszok az adott felülvizsgálat eredményeit rögzítik.
 
+## Helyi kiadványfeldolgozás és OJS-átadás — 2026-12-12
+
+ADR-008/009/016/017/019: külön képesség a böngészős előnézet, a kiválasztott és párosított munkaállomás, valamint a szerveres feldolgozás. Az aláírt desktop csomag és katalógus kompatibilis, ellenőrzött kód terjesztésére szolgál. A párosítás feldolgozást enged, közzétételt nem. A privát munkakönyvtár, a folyamat leállítása és a csomagellenőrzés nem igazolja az éles gép izolációját. A két kivonatolási út buildazonosítója és pontos bájtjai maradjanak azonosak; a kapacitáshiány nem engedhet gyengébb ellenőrzést vagy másik feldolgozási célt.
+
+ADR-010/014/015 és Studio ADR-038: a natív OJS-lapszámgalley írása, a cikkpróba és a végső közzététel külön művelet. Bizonytalan eredmény után új célvizsgálat szükséges. A cikk-JATS képei külön, kivonathoz kötött mellékletek; a hozzáférést az OJS ellenőrzi.
+
+[Munkaállomás](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/e2bdf6f9461887c14fced8f7a843313a0fee6445) · [Munkakönyvtár](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/73a5e0ee9edac0a83a01dd4b8574b0dd0d301) · [Kanonikus bájtok](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/639e4135b102a41ac932773a02ec199e1a72a4cf) · [Lapszámgalley](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/da1569013f323dd6af451df11adf8f129409f0f8) · [JATS-képek](https://github.com/open-manuscript-initiative/omi-ojs-plugin/commit/99b93f8bd92ee5d2ef5c7ce55fdcf5a0a78bd0b7)
 
 ## Fordítás és PKP PDF-próbafájl — 2026-12-10
 

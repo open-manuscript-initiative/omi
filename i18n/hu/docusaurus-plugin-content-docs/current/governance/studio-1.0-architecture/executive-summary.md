@@ -8,6 +8,13 @@ description: Az Open Manuscript Studio 1.0 célarchitektúrájának, fő kockáz
 
 A jelenlegi kiadásjelöltben igazolt fejlesztéseket és a még szükséges átvételt az [aktuális 1.0-s ütemterv](../../roadmap-to-omi-1.0/) ismerteti. Az alábbi dátumozott szakaszok az adott felülvizsgálat eredményeit rögzítik.
 
+## Helyi kiadványfeldolgozás és OJS-átadás — 2026-12-12
+
+A Studio helyi előnézettel és külön választható munkaállomással bővült a szerveres feldolgozás mellett. A desktop csomagellenőrzés és a kiegészítők terjesztési útja működő kód; az éles csomag jóváhagyását, az operációs rendszer izolációját és a platformelfogadást külön kell igazolni. A nagy export helyben elutasítható, miközben a kiadvány build-szerződése változatlan.
+
+Az OJS átvehet teljes tervezett lapszámot PDF/HTML galleyként, illetve natív cikk-JATS-ot külön ellenőrzött képekkel. Ezek átadási műveletek; a közzététel külön szerkesztőségi döntés. Az 1.0 kötelező kiadási feltételei és támogatási szintjei ettől nem változnak.
+
+[Munkaállomás](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/e2bdf6f9461887c14fced8f7a843313a0fee6445) · [Munkakönyvtár](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/73a5e0ee9edac0a83a01dd4b8574b0dd0d301) · [Kanonikus bájtok](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/639e4135b102a41ac932773a02ec199e1a72a4cf) · [Lapszámgalley](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/da1569013f323dd6af451df11adf8f129409f0f8) · [JATS-képek](https://github.com/open-manuscript-initiative/omi-ojs-plugin/commit/99b93f8bd92ee5d2ef5c7ce55fdcf5a0a78bd0b7)
 
 ## Fordítás és PKP PDF-próbafájl — 2026-12-10
 
