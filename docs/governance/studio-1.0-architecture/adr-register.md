@@ -8,6 +8,13 @@ description: Proposed architecture decision record register for the Studio 1.0 s
 
 The [current 1.0 roadmap](../../roadmap-to-omi-1.0/) lists the evidence for the current candidate and the remaining acceptance work. The dated checkpoints below record the findings at the time of each review.
 
+## Local publication processing and OJS delivery — 2026-12-12
+
+ADR-008/009/016/017/019: record browser preview, explicit paired workstation execution and hosted processing as distinct capability paths. Signed desktop bundles and catalog entries authorize only compatible reviewed code distribution; pairing authorizes the chosen work, not publication or a new Stable claim. Private workspaces, process cleanup and package verification are separate from physical host isolation. Keep the existing build identity and exact-byte parity across synchronous and asynchronous verification; a local budget refusal must not lower verification or change destination.
+
+ADR-010/014/015 and Studio ADR-038: distinguish native OJS issue-galley writes from article proofs and from final publishing. Require fresh inspection after an uncertain result. Article JATS images are separate digest-bound payloads with individual native access controls.
+
+[Workstation](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/e2bdf6f9461887c14fced8f7a843313a0fee6445) · [Job workspace](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/73a5e0ee9edac0a83a01dd4b8574b0dd0d301) · [Canonical bytes](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/639e4135b102a41ac932773a02ec199e1a72a4cf) · [Issue galley](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/da1569013f323dd6af451df11adf8f129409f0f8) · [JATS images](https://github.com/open-manuscript-initiative/omi-ojs-plugin/commit/99b93f8bd92ee5d2ef5c7ce55fdcf5a0a78bd0b7)
 
 ## Translation and PKP PDF proof delivery — 2026-12-10
 

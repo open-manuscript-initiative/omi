@@ -8,6 +8,13 @@ description: Dependency-aware plan of small, testable, reversible pull requests 
 
 The [current 1.0 roadmap](../../roadmap-to-omi-1.0/) lists the evidence for the current candidate and the remaining acceptance work. The dated checkpoints below record the findings at the time of each review.
 
+## Local publication processing and OJS delivery — 2026-12-12
+
+Extend the existing renderer and native adapter work with platform-specific start/stop, interrupted install and explicit recovery, local cancellation and no implicit remote resend. Keep the existing per-tab resource and exact-byte parity regressions in CI; run representative long-issue memory and timing acceptance separately.
+
+For C06–C09/D08, test whole-issue versus article targets, installation and scope changes, separately confirmed partial results, and image readback/replacement on supported OJS versions. Record exact Studio/plugin/PKP identities. E02 keeps eight PKP results/archives and 15 manual gates. Candidate labs and synthetic checks neither waive those gates nor add a new mandatory gate by themselves.
+
+[Workstation](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/e2bdf6f9461887c14fced8f7a843313a0fee6445) · [Job workspace](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/73a5e0ee9edac0a83a01dd4b8574b0dd0d301) · [Canonical bytes](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/639e4135b102a41ac932773a02ec199e1a72a4cf) · [Issue galley](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/da1569013f323dd6af451df11adf8f129409f0f8) · [JATS images](https://github.com/open-manuscript-initiative/omi-ojs-plugin/commit/99b93f8bd92ee5d2ef5c7ce55fdcf5a0a78bd0b7)
 
 ## Translation and PKP PDF proof delivery — 2026-12-10
 
