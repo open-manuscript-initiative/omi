@@ -22,10 +22,25 @@ for (const key of ['readiness', 'native', 'pkp']) {
     /^https:\/\/github\.com\/open-manuscript-initiative\/open-manuscript-studio\/actions\/runs\/\d+$/,
     'Expected a Studio workflow run for ' + key);
 }
+for (const key of ['windows', 'androidPicker']) {
+  assert.match(status.candidateReview[key],
+    /^https:\/\/github\.com\/open-manuscript-initiative\/open-manuscript-studio\/actions\/runs\/\d+\/job\/\d+$/,
+    'Expected a Studio workflow job for ' + key);
+}
+assert.ok(status.candidateReview.windows.startsWith(status.candidateReview.native + '/job/'));
+assert.match(status.desktop.candidate.version, semver);
+assert.match(status.desktop.candidate.windowsVersion, /^\d+\.\d+\.\d+\.\d+$/);
+assert.match(status.ios.marketingVersion, semver);
+assert.ok(Number.isSafeInteger(status.ios.build) && status.ios.build > 0);
+assert.match(status.ios.simulatorUrl, /\/actions\/runs\/\d+$/);
+assert.ok((await read('README.md')).includes(
+  `/blob/${status.source.sha}/docs/release/${status.source.version}.md`,
+), 'README must point to the source candidate release notes');
 assert.match(status.web.sha, /^[a-f0-9]{7,40}$/);
+assert.match(status.web.deploymentUrl, /\/actions\/runs\/\d+\/job\/\d+$/);
 assert.match(status.web.build, /^\d+$/);
 assert.ok(
-  Date.parse(status.web.builtAt) <= Date.parse(`${status.checkedAt}T23:59:59Z`),
+  Date.parse(status.web.deployedAt) <= Date.parse(`${status.checkedAt}T23:59:59Z`),
 );
 assert.match(status.googlePlay.internal.version, semver);
 for (const channel of [status.android, status.googlePlay.internal])
@@ -129,6 +144,18 @@ assert.deepEqual(
   'Archive navigation and index must agree',
 );
 const localeDirs = await readdir(new URL('../i18n/', import.meta.url));
+assert.ok(currentIds.has('studio/installation-and-updates'));
+for (const root of ['docs', ...localeDirs.map(locale => `i18n/${locale}/docusaurus-plugin-content-docs/current`)]) {
+  const path = `${root}/foundations/ios-ipados-studio.md`;
+  const guide = await read(path).catch(error => {
+    if (root !== 'docs' && error.code === 'ENOENT') return null;
+    throw error;
+  });
+  if (guide === null) continue;
+  for (const value of [status.ios.marketingVersion, status.ios.build, status.source.version]) {
+    assert.ok(guide.includes('| `' + value + '` |'), `${path}: stale iOS identity ${value}`);
+  }
+}
 for (const entry of archive) {
   assert.ok(
     !currentIds.has(entry.id),
@@ -184,6 +211,11 @@ for (const locale of ['en', 'hu', 'de']) {
     locale === 'en'
       ? 'docs'
       : `i18n/${locale}/docusaurus-plugin-content-docs/current`;
+  const guide = await read(`${root}/studio/installation-and-updates.md`);
+  for (const [doc, anchor] of [['publication-editor', 'offline-print'], ['research-projects', 'android-graphml']]) {
+    assert.ok(guide.includes(`/docs/studio/${doc}#${anchor}`));
+    assert.ok((await read(`${root}/studio/${doc}.md`)).includes(`{/* #${anchor} */}`));
+  }
   for (const [name, component] of [
     ['studio-implementation-status', 'CurrentStudioStatus'],
     ['roadmap-to-omi-1.0', 'CurrentStudioRoadmap'],

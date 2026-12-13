@@ -12,11 +12,11 @@ OMI treats the scholarly manuscript — structure, metadata, contributors, citat
 
 **Open Manuscript Studio** is the OMI reference implementation.
 
-Studio **1.0.0-rc.12** supports native Google Play translations on Android. The [RC12 release notes](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/819a2d97f9b2994c94ec51b91684387ff5e3d56b/docs/release/1.0.0-rc.12.md) list the package identities for each platform.
+Studio **1.0.0-rc.13** lets readers print local manuscripts after restarting offline, save a collaborative PDF with its verification file and choose interface languages during Windows setup. See [installation and updates](docs/studio/installation-and-updates.md) and the [RC13 release notes](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/caa790b39a5e3edeaca70264e9ad0abcab340590/docs/release/1.0.0-rc.13.md).
 
 Use the [current status](https://openmanuscript.org/status) and [downloads](https://openmanuscript.org/studio) for channel-specific availability. Dated announcements and superseded plans are in the [archive](https://openmanuscript.org/archive). Android build artifacts require GitHub sign-in and expire; Google Play and Microsoft Store are independently verified channels.
 
-The shared codebase targets Web, Windows, Linux, macOS, Android and iOS/iPadOS. Studio 0.3.0-beta.13 packages native TLS and Tokio security updates, native plugin fixes and more reliable macOS DMG creation. The portable manuscript format remains `OMI-SPEC-320@0.3.0`. Published releases remain immutable and bound to their exact build commit; Google Play requires a separate signed release run. See the [release notes](docs/studio/releases/0.3.0-beta.13.md) for packaging identities and deployment steps. iOS public distribution still depends on signing, provisioning and device/TestFlight validation.
+The [permanent desktop downloads](https://github.com/open-manuscript-initiative/open-manuscript-studio/releases/tag/v0.3.0-beta.13) are still 0.3.0-beta.13. The portable format remains `OMI-SPEC-320@0.3.0`. After CI passes on an eligible version bump at the tip of `main`, Android Release submits a signed bundle to Google Play internal testing. Public distribution is a separate step. iOS and iPadOS builds are experimental and tested in the simulator.
 
 ### Studio capabilities
 

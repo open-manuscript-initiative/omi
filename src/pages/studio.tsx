@@ -36,7 +36,7 @@ export default function StudioDownloads() {
       ? {
           ios: 'iOS és iPadOS — kísérleti',
           iosText:
-            'Szimulátoros build elérhető; nyilvános App Store-kiadás még nincs.',
+            'A szimulátoros teszt sikerült. Nyilvános App Store-kiadás még nincs.',
           server: 'Saját szerver',
           serverText:
             'Konténerképek és telepítési útmutató intézményi üzemeltetéshez.',
@@ -50,7 +50,7 @@ export default function StudioDownloads() {
         ? {
             ios: 'iOS und iPadOS — Experimental',
             iosText:
-              'Simulator-Build verfügbar; noch keine öffentliche App-Store-Veröffentlichung.',
+              'Der Simulatortest war erfolgreich. Eine öffentliche App-Store-Version steht noch aus.',
             server: 'Eigener Server',
             serverText:
               'Container-Images und Installationsanleitung für Einrichtungen.',
@@ -63,7 +63,7 @@ export default function StudioDownloads() {
         : {
             ios: 'iOS and iPadOS — Experimental',
             iosText:
-              'Simulator build available; no public App Store release yet.',
+              'The simulator test passed. App Store distribution is still pending.',
             server: 'Self-hosted server',
             serverText:
               'Container images and deployment instructions for institutional operation.',
@@ -108,6 +108,7 @@ export default function StudioDownloads() {
                 <Link to={status.googlePlay.internal.buildUrl}>
                   {c.playInternal} · {status.googlePlay.internal.version} ({status.googlePlay.internal.versionCode})
                 </Link>
+                <small>{c.internalDetail}</small>
                 <small>{c.checked}: <time dateTime={status.googlePlay.checkedAt}>{status.googlePlay.checkedAt}</time></small>
               </DownloadCard>
               <DownloadCard title={c.store} description={c.storeDetail}>
@@ -125,6 +126,7 @@ export default function StudioDownloads() {
                 <DownloadButton href={status.android.artifactUrl}>
                   {c.buildArchive}
                 </DownloadButton>
+                <small>{c.expires} · <time dateTime={status.android.expiresAt}>{status.android.expiresAt}</time></small>
                 <Link to="/android-test">{extra.test}</Link>
               </DownloadCard>
             </div>
@@ -137,7 +139,7 @@ export default function StudioDownloads() {
             </h2>
             <p>
               {c.desktopDetail}{' '}
-              <Link to={status.desktop.candidate.buildUrl}>{c.candidateBuilds} · {status.desktop.candidate.version}</Link>
+              <Link to={status.desktop.candidate.buildUrl}>{c.candidateBuilds} · {status.desktop.candidate.version} · Windows MSI {status.desktop.candidate.windowsVersion}</Link>
             </p>
             <div className={styles.grid}>
               <DownloadCard
@@ -174,6 +176,7 @@ export default function StudioDownloads() {
                 </DownloadButton>
               </DownloadCard>
               <DownloadCard title={extra.ios} description={extra.iosText}>
+                <Link to={status.ios.simulatorUrl}>iOS CI · {status.ios.marketingVersion} ({status.ios.build})</Link>
                 <Link to="/docs/foundations/ios-ipados-studio">
                   {c.currentDocs}
                 </Link>

@@ -13,7 +13,8 @@ const copy = {
   en: {
     title: 'Join the Android closed test',
     lead: 'Test Open Manuscript Studio on Android through the Google Play closed-testing channel.',
-    note: 'The Play test and the direct-download RC APK are separate distribution channels. A Play installation is not automatically the current RC.',
+    note: 'This form requests access to the closed test. The internal Play track requires a separate invitation. The signed GitHub APK has its own version code.',
+    graphml: 'Test GraphML import with the Android file picker',
     formTitle: 'Request an invitation',
     emailLabel: 'Google Play account e-mail address',
     consentLabel: 'I agree that this e-mail address will be used to contact me about the OMI Android closed test and to prepare the tester list.',
@@ -44,7 +45,8 @@ const copy = {
   hu: {
     title: 'Feliratkozás az Android zárt tesztelésére',
     lead: 'Csatlakozz az Open Manuscript Studio Android-alkalmazásának Google Play-felületen zajló zárt teszteléséhez.',
-    note: 'A Google Play tesztcsatornája és a közvetlenül telepíthető RC APK külön kiadási csatorna. A Play-verzió nem feltétlenül az aktuális RC.',
+    note: 'Itt a zárt tesztre jelentkezhetsz. A Play belső tesztjéhez külön meghívás szükséges. A GitHubról letölthető aláírt APK önálló verziókódot kap.',
+    graphml: 'GraphML-import kipróbálása az Android fájlválasztójával',
     formTitle: 'Jelentkezés tesztelőnek',
     emailLabel: 'A Google Play-fiókod e-mail-címe',
     consentLabel: 'Hozzájárulok, hogy ezt az e-mail-címet az OMI Android zárt tesztelésével kapcsolatos értesítésre és a tesztelői lista előkészítésére használják.',
@@ -75,7 +77,8 @@ const copy = {
   de: {
     title: 'Für den geschlossenen Android-Test anmelden',
     lead: 'Nimm am geschlossenen Google-Play-Test von Open Manuscript Studio für Android teil.',
-    note: 'Der Google-Play-Test und das direkt installierbare RC-APK sind unterschiedliche Vertriebskanäle. Die Play-Version entspricht nicht zwingend dem aktuellen RC.',
+    note: 'Hier meldest du dich für den geschlossenen Test an. Der interne Play-Test erfordert eine eigene Einladung. Die signierte GitHub-APK hat einen eigenen Versionscode.',
+    graphml: 'GraphML-Import mit der Android-Dateiauswahl testen',
     formTitle: 'Einladung beantragen',
     emailLabel: 'E-Mail-Adresse deines Google-Play-Kontos',
     consentLabel: 'Ich stimme zu, dass diese E-Mail-Adresse zur Kontaktaufnahme bezüglich des geschlossenen OMI-Android-Tests und zur Vorbereitung der Testerliste verwendet wird.',
@@ -212,6 +215,7 @@ export default function AndroidTest(): React.ReactElement {
         <section className={styles.section} aria-labelledby="join-scope">
           <h2 id="join-scope">{t.scopeTitle}</h2>
           <p>{t.scope}</p>
+          <Link to="/docs/studio/research-projects#android-graphml">{t.graphml}</Link>
         </section>
         <p className={styles.privacy}>{t.privacy} {' '}<Link to="https://studio.openmanuscript.org/?privacy=1">Privacy / Adatvédelem / Datenschutz</Link></p>
         <p><Link to="/studio/">{t.back}</Link></p>

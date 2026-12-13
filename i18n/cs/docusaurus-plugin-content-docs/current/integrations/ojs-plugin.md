@@ -10,17 +10,21 @@ slug: /integrations/ojs-plugin
 
 **Plugin pro integraciOMI a OJS** propojuje Open Journal Systems (OJS) verze 3.5.x s platformou Open Manuscript Studio prostřednictvím integrace OMI API. OJS zůstává hlavním systémem pro řízení pracovního toku časopisu, identifikaci autorů, přidělování recenzí a chráněné soubory; Studio přímo nečte databázi OJS ani úložiště soukromých souborů.
 
+## Plánované číslo a obrázky v JATS
+
+Od verze 1.14.0 lze celé číslo přenést jako PDF (do 32 MiB) nebo HTML. Verze 1.15.0 umožňuje přenést obrázky spolu s článkem ve formátu JATS, pokud příjemce tuto funkci nabízí. Zkontrolujte potvrzení pro každý obrázek. Číslo zveřejněte samostatně v OJS.
+
 ## Aktuální verze
 
-**Stabilní verze:** `v1.13.1` (PKP `1.13.1.0`)
+**Stabilní verze:** `v1.15.0` (PKP `1.15.0.0`)
 **Cílová platforma:** OJS 3.5.x
 **Licence:** GNU GPL v3.0
 
 ### Stáhnout
 
-- **[Download OJS plugin v1.13.1 — ZIP](https://github.com/open-manuscript-initiative/omi-ojs-plugin/releases/download/v1.13.1/studioIntegration-ojs-3.5-v1.13.1.zip)**
-- **[Download OJS plugin v1.13.1 — TAR.GZ](https://github.com/open-manuscript-initiative/omi-ojs-plugin/releases/download/v1.13.1/studioIntegration-ojs-3.5-v1.13.1.tar.gz)**
-- [SHA-256 checksums](https://github.com/open-manuscript-initiative/omi-ojs-plugin/releases/download/v1.13.1/SHA256SUMS.txt)
+- **[Download OJS plugin v1.15.0 — ZIP](https://github.com/open-manuscript-initiative/omi-ojs-plugin/releases/download/v1.15.0/studioIntegration-ojs-3.5-v1.15.0.zip)**
+- **[Download OJS plugin v1.15.0 — TAR.GZ](https://github.com/open-manuscript-initiative/omi-ojs-plugin/releases/download/v1.15.0/studioIntegration-ojs-3.5-v1.15.0.tar.gz)**
+- [SHA-256 checksums](https://github.com/open-manuscript-initiative/omi-ojs-plugin/releases/download/v1.15.0/SHA256SUMS.txt)
 - [Latest GitHub release](https://github.com/open-manuscript-initiative/omi-ojs-plugin/releases/latest)
 
 Archiv vydání obsahuje plugin v kořenovém adresáři balíčku `studioIntegration/`, jak to vyžadují postupy instalace pluginů PKP.

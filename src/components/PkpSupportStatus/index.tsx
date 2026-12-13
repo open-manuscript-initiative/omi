@@ -2,6 +2,7 @@ import React from 'react';
 import Link from '@docusaurus/Link';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import support from '../../pkpSupport.json';
+import status from '../../content/studio-status.json';
 
 const copy = {
   en: {
@@ -37,6 +38,11 @@ export default function PkpSupportStatus(): React.JSX.Element {
           <tr key={target.platform}><th scope="row">{target.platform}</th><td>{target.versions.join(', ')}</td><td>{target.tier}</td></tr>
         ))}</tbody>
       </table>
+      <p>
+        <Link to="/docs/integrations/ojs-plugin">OJS · Studio Integration {status.plugins.ojs.version}</Link>
+        {' · '}
+        <Link to="/docs/integrations/omp-plugin">OMP · Studio Integration {status.plugins.omp.version}</Link>
+      </p>
       <p>{text.note}</p>
       <Link to="/docs/governance/studio-1.0-architecture/pkp-support-2026-11-07/">{text.details}</Link>
     </section>

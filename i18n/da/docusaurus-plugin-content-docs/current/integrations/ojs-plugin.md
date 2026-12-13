@@ -10,17 +10,21 @@ slug: /integrations/ojs-plugin
 
 **OMIOJS-integrationspluginet** forbinder Open Journal Systems (OJS) 3.5.x med Open Manuscript Studio via OMI-integrationen API. OJS er fortsat den primære kilde til tidsskriftets arbejdsgang, indsendelsesidentitet, tildeling af bedømmere og beskyttede filer; Studio læser ikke direkte fra OJS-databasen eller det private fillager.
 
+## Planlagte numre og billeder i JATS
+
+Fra version 1.14.0 kan hele nummeret overføres som PDF (op til 32 MiB) eller HTML. Version 1.15.0 kan modtage billeder sammen med artiklens JATS-fil, hvis modtageren tilbyder funktionen. Kontrollér kvitteringen for hvert billede. Udgiv nummeret separat i OJS.
+
 ## Aktuel udgave
 
-**Stabil udgave:** `v1.13.1` (PKP `1.13.1.0`)
+**Stabil udgave:** `v1.15.0` (PKP `1.15.0.0`)
 **Målplatform:** OJS 3.5.x
 **Licens:** GNU GPL v3.0
 
 ### Download
 
-- **[Download OJS plugin v1.13.1 — ZIP](https://github.com/open-manuscript-initiative/omi-ojs-plugin/releases/download/v1.13.1/studioIntegration-ojs-3.5-v1.13.1.zip)**
-- **[Download OJS plugin v1.13.1 — TAR.GZ](https://github.com/open-manuscript-initiative/omi-ojs-plugin/releases/download/v1.13.1/studioIntegration-ojs-3.5-v1.13.1.tar.gz)**
-- [SHA-256 checksums](https://github.com/open-manuscript-initiative/omi-ojs-plugin/releases/download/v1.13.1/SHA256SUMS.txt)
+- **[Download OJS plugin v1.15.0 — ZIP](https://github.com/open-manuscript-initiative/omi-ojs-plugin/releases/download/v1.15.0/studioIntegration-ojs-3.5-v1.15.0.zip)**
+- **[Download OJS plugin v1.15.0 — TAR.GZ](https://github.com/open-manuscript-initiative/omi-ojs-plugin/releases/download/v1.15.0/studioIntegration-ojs-3.5-v1.15.0.tar.gz)**
+- [SHA-256 checksums](https://github.com/open-manuscript-initiative/omi-ojs-plugin/releases/download/v1.15.0/SHA256SUMS.txt)
 - [Latest GitHub release](https://github.com/open-manuscript-initiative/omi-ojs-plugin/releases/latest)
 
 Udgivelsesarkivet indeholder plugin’et i mappen »`studioIntegration/`«, som er den rodmappe, der forventes i PKP-plugin-installationsprocesserne.

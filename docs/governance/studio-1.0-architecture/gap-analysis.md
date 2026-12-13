@@ -10,7 +10,7 @@ The [current 1.0 roadmap](../../roadmap-to-omi-1.0/) lists the evidence for the 
 
 ## Processing permissions, reader exports and Windows installation — 2026-12-13
 
-**Compute and validation — HARDEN.** At `937de69` policy discovery and the press validator connection are unversioned. Verify that the v1 and legacy routes in [Studio #1478](https://github.com/open-manuscript-initiative/open-manuscript-studio/pull/1478) enforce the same policy, including denial before parsing. Check unavailable discovery, session and destination changes, and no automatic replay of a probe. Qualify the actual licensed validator with independent positive and negative samples. A successful connection or pinned sample cannot satisfy required final-file validation.
+**Compute and validation — HARDEN.** RC13 includes both v1 and legacy routes. Verify on each installation that the aliases introduced in [Studio #1478](https://github.com/open-manuscript-initiative/open-manuscript-studio/pull/1478) enforce the same policy, including denial before parsing. Check unavailable discovery, session and destination changes, and no automatic replay of a probe. Qualify the actual licensed validator with independent positive and negative samples. A successful connection or pinned sample cannot satisfy required final-file validation.
 
 **Reader exports — HARDEN.** Test offline restart after cache eviction or corruption and verify pagination with device fonts. The 8 MiB program limit is separate from the 64 MiB `.omi` and 16 MiB `.omi.json` limits. Preserve cancellation on peer edits and verify the PDF and sidecar together. Two Chromium contexts and a PostgreSQL restore exercise a synthetic collaboration case, not physical-device acceptance or a new E02 gate.
 

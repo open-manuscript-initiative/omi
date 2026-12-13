@@ -12,11 +12,12 @@ export default function StudioReleaseStatus() {
       <strong>
         {c.status} · <Link to={STUDIO_SOURCE_RELEASE_NOTES}>{status.source.version}</Link>
       </strong>
-      <p>{c.summary}</p>
+      <p>{c.summary} {c.releaseFeatures}</p>
       <small>
         {c.checked}: <time dateTime={status.checkedAt}>{status.checkedAt}</time>
       </small>
       <p className="margin-bottom--none">
+        <Link to="/docs/studio/installation-and-updates">{c.installGuide}</Link> ·{' '}
         <Link to="/status">{c.status}</Link> ·{' '}
         <Link to="/docs/governance/roadmap-to-omi-1.0">{c.currentRoadmap}</Link> ·{' '}
         <Link to="/archive">{c.archive}</Link>

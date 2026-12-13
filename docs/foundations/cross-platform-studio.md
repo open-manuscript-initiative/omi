@@ -5,7 +5,7 @@ sidebar_label: Cross-platform Studio
 
 # Cross-platform Studio Architecture
 
-[Current versions and availability](/status).
+[Current versions and availability](/status) · [Installation and updates](/docs/studio/installation-and-updates)
 
 Open Manuscript Studio is designed as a single scholarly authoring environment that runs across web, desktop and mobile targets without fragmenting the manuscript model or workflow implementation.
 
@@ -22,7 +22,7 @@ The project does not maintain unrelated applications for each operating system. 
 | Android | [Current version](/status) | Signed direct-install APK package; Google Play is a separate channel |
 | iOS / iPadOS | **Validated native build target** | iPhone/iPad simulator build succeeds; TestFlight/App Store distribution requires Apple Developer signing and final Universal Link association |
 
-Android is no longer only an architectural or development target. A public universal APK is generated from the shared Tauri 2 code line and uses the same account, document, review, integration and export logic as the other clients, with mobile-specific responsive presentation and Android-native Documents/Storage Access Framework file handling.
+The signed Android candidate is a time-limited GitHub artifact. It uses the same account, document, review, integration and export logic as the other clients, with mobile-specific responsive presentation and Android-native Documents/Storage Access Framework file handling.
 
 iOS/iPadOS has also moved beyond architecture-only planning. CI now generates the Tauri/Xcode project, compiles the Apple Silicon iPhone/iPad simulator application and uploads the resulting simulator artifact. The remaining Apple-specific boundary is physical-device/public distribution: real Apple Developer signing, provisioning, Universal Link association and TestFlight/App Store validation are still required before a public iOS release is claimed.
 

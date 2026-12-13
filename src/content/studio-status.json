@@ -1,25 +1,26 @@
 {
-  "checkedAt": "2026-12-10",
+  "checkedAt": "2026-12-13",
   "source": {
-    "version": "1.0.0-rc.12",
-    "sha": "819a2d97f9b2994c94ec51b91684387ff5e3d56b",
-    "url": "https://github.com/open-manuscript-initiative/open-manuscript-studio/tree/819a2d97f9b2994c94ec51b91684387ff5e3d56b"
+    "version": "1.0.0-rc.13",
+    "sha": "caa790b39a5e3edeaca70264e9ad0abcab340590",
+    "url": "https://github.com/open-manuscript-initiative/open-manuscript-studio/tree/caa790b39a5e3edeaca70264e9ad0abcab340590"
   },
   "web": {
-    "version": "1.0.0-rc.12",
-    "sha": "819a2d9",
-    "build": "4914",
-    "builtAt": "2026-12-10T08:37:00Z",
+    "version": "1.0.0-rc.13",
+    "sha": "caa790b",
+    "build": "5164",
+    "deployedAt": "2026-12-13T11:08:00Z",
+    "deploymentUrl": "https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/49100283154/job/151041200161",
     "url": "https://studio.openmanuscript.org"
   },
   "android": {
-    "version": "1.0.0-rc.12",
-    "builtAt": "2026-12-10",
-    "buildUrl": "https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/48504848736",
-    "artifactUrl": "https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/48504848736/artifacts/16383991764",
-    "expiresAt": "2027-03-10",
-    "sha": "819a2d97f9b2994c94ec51b91684387ff5e3d56b",
-    "versionCode": 5500
+    "version": "1.0.0-rc.13",
+    "builtAt": "2026-12-13",
+    "buildUrl": "https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/49100283177",
+    "artifactUrl": "https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/49100283177/artifacts/16671335284",
+    "expiresAt": "2027-03-13",
+    "sha": "caa790b39a5e3edeaca70264e9ad0abcab340590",
+    "versionCode": 6000
   },
   "googlePlay": {
     "url": "https://play.google.com/store/apps/details?id=org.openmanuscript.studio",
@@ -35,8 +36,9 @@
     "version": "0.3.0-beta.13",
     "releaseUrl": "https://github.com/open-manuscript-initiative/open-manuscript-studio/releases/tag/v0.3.0-beta.13",
     "candidate": {
-      "version": "1.0.0-rc.12",
-      "buildUrl": "https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/48504848736"
+      "version": "1.0.0-rc.13",
+      "windowsVersion": "1.0.12.0",
+      "buildUrl": "https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/49100283177"
     }
   },
   "windowsStore": {
@@ -46,9 +48,9 @@
   },
   "plugins": {
     "ojs": {
-      "version": "1.13.1",
-      "url": "https://github.com/open-manuscript-initiative/omi-ojs-plugin/releases/tag/v1.13.1",
-      "packageVersion": "1.13.1.0"
+      "version": "1.15.0",
+      "url": "https://github.com/open-manuscript-initiative/omi-ojs-plugin/releases/tag/v1.15.0",
+      "packageVersion": "1.15.0.0"
     },
     "omp": {
       "version": "1.8.1",
@@ -57,10 +59,17 @@
     }
   },
   "candidateReview": {
-    "sha": "819a2d97f9b2994c94ec51b91684387ff5e3d56b",
-    "readiness": "https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/48504848743",
-    "native": "https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/48504848736",
-    "pkp": "https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/48530483929",
-    "pkpSha": "61ee91a4bc7f2ff726a0b7dd3d984447a2eb60b7"
+    "sha": "caa790b39a5e3edeaca70264e9ad0abcab340590",
+    "readiness": "https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/49100283304",
+    "native": "https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/49100283177",
+    "windows": "https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/49100283177/job/151036589429",
+    "androidPicker": "https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/49096235015/job/151025073461",
+    "pkp": "https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/49100283240",
+    "pkpSha": "caa790b39a5e3edeaca70264e9ad0abcab340590"
+  },
+  "ios": {
+    "marketingVersion": "1.0.0",
+    "build": 38,
+    "simulatorUrl": "https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/49096235037"
   }
 }

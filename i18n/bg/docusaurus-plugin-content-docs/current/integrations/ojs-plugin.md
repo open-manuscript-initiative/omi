@@ -10,17 +10,21 @@ slug: /integrations/ojs-plugin
 
 **Плъгинът за интеграция „OMI“ OJS** свързва Open Journal Systems (OJS) 3.5.x с Open Manuscript Studio чрез интеграцията „OMI“ API. OJS продължава да бъде основният източник на информация за работния процес на списанието, идентичността на подателите, възлагането на рецензии и защитените файлове; Studio не чете директно базата данни на OJS, нито хранилището за частни файлове.
 
+## Планиран брой и изображения в JATS
+
+От версия 1.14.0 можете да прехвърлите целия брой като PDF (до 32 MiB) или HTML. Версия 1.15.0 поддържа и изображения към JATS на статията, ако получателят предлага тази функция. Проверете потвърждението за всяко изображение. Публикуването се извършва отделно в OJS.
+
 ## Текуща версия
 
-**Стабилна версия:** `v1.13.1` (PKP `1.13.1.0`)
+**Стабилна версия:** `v1.15.0` (PKP `1.15.0.0`)
 **Целева платформа:** OJS 3.5.x
 **Лиценз:** GNU GPL v3.0
 
 ### Изтегли
 
-- **[Download OJS plugin v1.13.1 — ZIP](https://github.com/open-manuscript-initiative/omi-ojs-plugin/releases/download/v1.13.1/studioIntegration-ojs-3.5-v1.13.1.zip)**
-- **[Download OJS plugin v1.13.1 — TAR.GZ](https://github.com/open-manuscript-initiative/omi-ojs-plugin/releases/download/v1.13.1/studioIntegration-ojs-3.5-v1.13.1.tar.gz)**
-- [SHA-256 checksums](https://github.com/open-manuscript-initiative/omi-ojs-plugin/releases/download/v1.13.1/SHA256SUMS.txt)
+- **[Download OJS plugin v1.15.0 — ZIP](https://github.com/open-manuscript-initiative/omi-ojs-plugin/releases/download/v1.15.0/studioIntegration-ojs-3.5-v1.15.0.zip)**
+- **[Download OJS plugin v1.15.0 — TAR.GZ](https://github.com/open-manuscript-initiative/omi-ojs-plugin/releases/download/v1.15.0/studioIntegration-ojs-3.5-v1.15.0.tar.gz)**
+- [SHA-256 checksums](https://github.com/open-manuscript-initiative/omi-ojs-plugin/releases/download/v1.15.0/SHA256SUMS.txt)
 - [Latest GitHub release](https://github.com/open-manuscript-initiative/omi-ojs-plugin/releases/latest)
 
 Архивът с версията съдържа плъгина в кореновата директория на пакета „`studioIntegration/`“, както се изисква от процедурите за инсталиране на плъгини на PKP.

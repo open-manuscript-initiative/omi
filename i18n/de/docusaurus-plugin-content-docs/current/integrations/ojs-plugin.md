@@ -8,11 +8,17 @@ slug: /integrations/ojs-plugin
 
 [Current status / Aktuális állapot / Aktueller Stand](/status).
 
-**Aktualisiert am 20. November 2026:** [RC2-Versionen und Nachweise](/docs/studio/releases/1.0.0-rc.2). Neue Anleitungen: [Vorlagen, Umschlagbogen und OJS Production](/docs/studio/publication-editor), [Anmerkungen](/docs/studio/notes-and-formatting), [Stammbäume/Forschungsprojekte](/docs/studio/research-projects).
-
 Das **OMI-OJS-Integrations-Plugin** verbindet Open Journal Systems (OJS) 3.5.x mit Open Manuscript Studio über die OMI-Integration API. OJS bleibt die zentrale Instanz für den Zeitschriften-Workflow, die Identität der eingereichten Beiträge, die Zuweisung von Gutachtern und geschützte Dateien; Studio greift nicht direkt auf die Datenbank von OJS oder den privaten Dateispeicher zu.
 
-## Neu in der Integrationslinie 1.8
+## Ein geplantes Heft oder einen JATS-Artikel übertragen
+
+1. Prüfen Sie in Studio Zeitschrift, unveröffentlichtes Heft und Sprache. Ab Studio Integration 1.14.0 können Sie das gesamte Heft als PDF (bis 32 MiB) oder HTML senden. EPUB steht als separater Download bereit.
+2. Prüfen Sie bei Artikeln mit Bildern, ob die Gegenstelle mit Version 1.15.0 die Bildübertragung anbietet. Senden Sie das validierte JATS-XML gemeinsam mit den Bildern. Beim Ersetzen können bisherige Bildlinks ungültig werden.
+3. Bestätigen Sie Ziel und Dateien. Kontrollieren Sie die Heftdatei oder die Belege für die einzelnen Bilder in OJS. Prüfen Sie nach einer Unterbrechung zuerst den Bestand in OJS und bereiten Sie nur fehlende Dateien erneut vor. Veröffentlichen Sie separat in OJS.
+
+Weitere Schritte finden Sie unter [Publikationslayout und Export](/docs/studio/publication-editor).
+
+## Arbeitsablauf für Artikel
 
 - Nativen Workflow-Status lesen und ausgewählte Titel-, Untertitel-, Abstract- und Schlagwortfelder sprachweise vergleichen. Lizenz/Copyright ausdrücklich importieren; Mitwirkendenidentität, DOI und Publikationszuordnung bleiben unter OJS-Kontrolle.
 - Verlags-HTML und/oder eine PDF-Variante in Studio vorbereiten, die genauen Dateien prüfen und an eine vorhandene unveröffentlichte OJS-Production-Publikation mit nativen Rechten und Belegen übertragen. Dies veröffentlicht den Artikel nicht.
@@ -28,15 +34,15 @@ Die Abnahmeanforderungen für die stabile OJS-Unterstützung gelten weiterhin. D
 
 ## Aktuelle Version
 
-**Zuletzt bestätigte Version:** `v1.13.1` (PKP `1.13.1.0`)
+**Zuletzt bestätigte Version:** `v1.15.0` (PKP `1.15.0.0`)
 **Zielplattform:** OJS 3.5.x
 **Lizenz:** GNU GPL v3.0
 
 ### Herunterladen
 
-- **[Download OJS plugin v1.13.1 — ZIP](https://github.com/open-manuscript-initiative/omi-ojs-plugin/releases/download/v1.13.1/studioIntegration-ojs-3.5-v1.13.1.zip)**
-- **[Download OJS plugin v1.13.1 — TAR.GZ](https://github.com/open-manuscript-initiative/omi-ojs-plugin/releases/download/v1.13.1/studioIntegration-ojs-3.5-v1.13.1.tar.gz)**
-- [SHA-256 checksums](https://github.com/open-manuscript-initiative/omi-ojs-plugin/releases/download/v1.13.1/SHA256SUMS.txt)
+- **[Download OJS plugin v1.15.0 — ZIP](https://github.com/open-manuscript-initiative/omi-ojs-plugin/releases/download/v1.15.0/studioIntegration-ojs-3.5-v1.15.0.zip)**
+- **[Download OJS plugin v1.15.0 — TAR.GZ](https://github.com/open-manuscript-initiative/omi-ojs-plugin/releases/download/v1.15.0/studioIntegration-ojs-3.5-v1.15.0.tar.gz)**
+- [SHA-256 checksums](https://github.com/open-manuscript-initiative/omi-ojs-plugin/releases/download/v1.15.0/SHA256SUMS.txt)
 - [Latest GitHub release](https://github.com/open-manuscript-initiative/omi-ojs-plugin/releases/latest)
 
 Das Release-Archiv enthält das Plugin im Verzeichnis „`studioIntegration/`“, wie es von den Installationsabläufen für PKP-Plugins erwartet wird.
@@ -126,15 +132,3 @@ Das Plugin wurde gemäß den Vorgaben von PKP/OJSs 3.5 APIentwickelt und wird de
 ## Freigabenachweise — 2026-11-07
 
 OJS 3.5.0-4, 3.5.0-5, 3.5.0-6 und 3.5.0-7 benötigen jeweils automatisierte E02-Nachweise und eine manuelle Abnahme. Das aktuelle Protokoll hat 15 Prüfpunkte einschließlich `ojs-3.5.0-7`. Historische Protokolle mit 13 Prüfpunkten genehmigen den erweiterten Umfang nicht. Serverfähigkeiten und Berechtigungen bestimmen weiterhin die verfügbaren Aktionen. [Support und Abnahme](https://openmanuscript.org/de/docs/governance/studio-1.0-architecture/pkp-support-2026-11-07/).
-
-## Geplante Ausgaben — Vorbereitung 1.9.1
-
-Der integrierte Quellcode unterstützt den Import vollständiger geplanter Ausgaben, ausgabengebundene Dateiübertragung, Artikel-DOI und geprüfte Rückschreibung gedruckter Seitenzahlen. [Plugin 1.9.1](https://github.com/open-manuscript-initiative/omi-ojs-plugin/pull/50) ist noch kein bestätigter Download. Siehe [RC5-Bereitstellung](/docs/studio/releases/1.0.0-rc.5). Praxisabnahme steht aus; keine automatische Veröffentlichung.
-
-## Aktueller Quellstand – 27. November 2026
-
-RC5 ist integriert: vollständiger Import geplanter OJS-Ausgaben, beitragsbezogene Autorenbearbeitung, mehrsprachige Titelei-Felder und beitragsabhängige Kolumnentitel. Studio #1090 und #1091 sowie OJS #52 und #53 sind integriert. OJS main enthält 1.9.2.0; ein früheres Archiv derselben Version kann vor #53 erstellt worden sein. Paketprovenienz und Praxisabnahme prüfen.
-
-Zuletzt bestätigte Referenzen: Web/Android 1.0.0-rc.2, Desktop 0.3.0-beta.13, Store 1.0.0.0; historische OJS v1.13.0 und OMP v1.5.1. Keine neu geprüften Live-Versionen.
-
-[Studio #1091](https://github.com/open-manuscript-initiative/open-manuscript-studio/pull/1091) · [OJS #53](https://github.com/open-manuscript-initiative/omi-ojs-plugin/pull/53) · [RC5 #1089](https://github.com/open-manuscript-initiative/open-manuscript-studio/pull/1089) · [Update](/docs/studio/updates/2026-11-27)

@@ -1,5 +1,6 @@
 .page {
   min-height: 100vh;
+  overflow-wrap: anywhere;
 }
 
 .hero {
@@ -42,6 +43,11 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
+}
+
+.page :global(.button) {
+  max-width: 100%;
+  white-space: normal;
 }
 
 .actions {
@@ -119,7 +125,7 @@
 
   .grid,
   .infoGrid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .actions,

@@ -1,7 +1,7 @@
 ---
 title: "Publikationseditor: Bände, Zeitschriftenhefte und Vorlagen"
 sidebar_label: "Publikationseditor: Bände, Zeitschriftenhefte und Vorlagen"
-description: "Publikationseditor: Bände, Zeitschriftenhefte und Vorlagen — 2026-11-20"
+description: "Zeitschriftenhefte setzen, offline drucken, gemeinsame PDF-Exporte prüfen und Dateien an OJS übertragen."
 ---
 
 # Publikationseditor: Bände, Zeitschriftenhefte und Vorlagen
@@ -9,6 +9,18 @@ description: "Publikationseditor: Bände, Zeitschriftenhefte und Vorlagen — 20
 Öffnen Sie **Arbeitsbereichswechsler im Editor → Publikationslayout** für den Satz. Im Autorenbereich bleiben Titelmetadaten, Mitwirkende und Manuskriptstruktur. Die Publikationswerkzeuge sind nach Profilen/Verlag, Stilen/Vorlagen, Prüfungen, Dateien/Export und Einreichung/Publikation gegliedert. Ein Gruppenwechsel erhält begonnene Formulare.
 
 Öffnen Sie im Desktop-Editor über den Arbeitsbereichswechsler das Publikationslayout. Wählen Sie eine Zeitschriften- oder Buchvorlage, bearbeiten Sie Umschlag, Titelei oder Kolumnentitel und prüfen Sie die Vorschau mit den Daten der geöffneten Publikation. Speichern Sie eine integrierte Vorlage als eigene Kopie oder aktualisieren Sie Ihre eigene Vorlage. Wenden Sie die gespeicherte Vorlage auf das Heft oder den Band an.
+
+## Nach einem Neustart offline drucken {/* #offline-print */}
+
+1. Wählen Sie in der Webanwendung bei bestehender Verbindung **Druckvorschau → Offline drucken → Aktivieren**. Warten Sie auf die Bestätigung. Der Browser speichert das Druckprogramm. Speichern Sie das Manuskript separat als vollständige `.omi`-Datei mit Bildern und Layout.
+2. Öffnen Sie nach dem Neustart die Studio-Startseite im selben Browserprofil. Wählen Sie offline **OMI-Datei öffnen** und die gespeicherte Kopie.
+3. Wählen Sie **Alle Seiten zum Drucken vorbereiten** und anschließend **Drucken / Als PDF speichern**. Diese schreibgeschützte Ansicht nutzt den Druckdialog des Browsers. Für PDF/X kehren Sie zur Druckvorstufe zurück und prüfen die fertige Datei.
+
+Für die Verarbeitung auf einem anderen Gerät wählen Sie eine gekoppelte Arbeitsstation oder den Studio-Server. Prüfen Sie vor der Übertragung, ob das Ziel den Auftrag annimmt. Ein erfolgreicher Validatortest gilt nur für die geprüfte Beispieldatei.
+
+## Einen gemeinsam bearbeiteten Stand speichern
+
+Wählen Sie in der Präsentationsansicht **Druck-PDF speichern** und speichern Sie die zugehörige JSON-Prüfdatei neben dem PDF. Ändert jemand vor dem Download die Vorlage, wählen Sie **Vorschau aktualisieren** und exportieren Sie erneut. Bewahren Sie beide Dateien desselben Bearbeitungsstands zusammen auf.
 
 ## Publikation anlegen und identifizieren
 
@@ -33,11 +45,6 @@ Text- und Bildrahmen lassen sich verschieben, skalieren, drehen, formen, füllen
 Aktivierte Umschlagseiten werden als ganze Bogen in HTML/PDF ausgegeben, die Titelei im Beschnittformat. Prüfen Sie PDF und Schriftverfügbarkeit vor dem Druck.
 
 ## Dynamische Datenfelder (Shortcodes) in der Titelei
-
-Beide PRs sind integriert. Kompatible bereitgestellte Studio- und Plugin-Versionen erforderlich; Praxisabnahme steht aus.
-
-[Studio #1091](https://github.com/open-manuscript-initiative/open-manuscript-studio/pull/1091) · [OJS #53](https://github.com/open-manuscript-initiative/omi-ojs-plugin/pull/53) · [RC5 #1089](https://github.com/open-manuscript-initiative/open-manuscript-studio/pull/1089) · [Update](/docs/studio/updates/2026-11-27)
-
 
 Öffnen Sie **Arbeitsbereichswechsler im Editor → Publikationslayout → Umschlag und Titelei**. Wählen Sie eine Seite oder einen Textrahmen, setzen Sie den Cursor und wählen Sie **Datenfeld einfügen**. Codes können auch direkt eingegeben werden; die Formatierung innerhalb eines Codes muss einheitlich bleiben. Aktivieren Sie die **Datenfeldvorschau**, deaktivieren Sie sie zum Bearbeiten der Codes.
 
@@ -80,7 +87,9 @@ Die Datenfeldsprache ist unabhängig von der Oberflächensprache. Verwenden Sie 
 
 ## Satzdateien an OJS übertragen
 
-Erforderlich sind eine vorhandene unveröffentlichte Einreichung in **OJS Production**, persönliche redaktionelle Zugangsdaten und ein aktuelles OJS-Plugin; zuletzt dokumentiert ist **1.13.0**. Ziel prüfen, HTML und/oder eine PDF-Variante wählen, alle Ausgaben vorbereiten und ansehen. Anschließend genaue Dateien und Ziel bestätigen.
+Erforderlich sind eine vorhandene unveröffentlichte Einreichung in **OJS Production**, persönliche redaktionelle Zugangsdaten und das [OJS-Plugin](/docs/integrations/ojs-plugin). Ziel prüfen, HTML und/oder eine PDF-Variante wählen, alle Ausgaben vorbereiten und ansehen. Anschließend genaue Dateien und Ziel bestätigen.
+
+Wählen Sie für ein vollständiges geplantes Heft die Ausgabe und die Sprache separat. Studio Integration ab 1.14.0 empfängt ein PDF (bis 32 MiB) oder HTML. Mit Version 1.15.0 können Sie Bilder zusammen mit dem JATS eines Artikels übertragen, wenn die Gegenstelle Bildunterstützung meldet. Prüfen Sie den Beleg für jedes Bild. Veröffentlichen Sie anschließend separat in OJS.
 
 Änderungen an Text, Stil oder gewähltem Server verwerfen die Vorbereitung. OJS prüft eigene Rechte und Workflow-Zustand. Jede Übertragung hat einen eigenen Beleg. Bei Teilerfolg OJS prüfen und nur die fehlende Datei erneut vorbereiten. Die Übertragung veröffentlicht den Artikel nicht. OJS behält die Workflow-Hoheit; eine entsprechende OMP-Produktionsfunktion wird hierdurch nicht hinzugefügt.
 
