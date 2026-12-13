@@ -8,6 +8,12 @@ description: Executive summary of the Open Manuscript Studio 1.0 target architec
 
 The [current 1.0 roadmap](../../roadmap-to-omi-1.0/) lists the evidence for the current candidate and the remaining acceptance work. The dated checkpoints below record the findings at the time of each review.
 
+## Processing permissions, reader exports and Windows installation — 2026-12-13
+
+An institution can keep collaboration online while refusing standalone document processing. Studio must check permission before a shared upload. A working validator connection or a passing reference sample says nothing about whether the final print PDF passed. Roll out the versioned API before the new client; see the [target architecture](./target-architecture.md) for the transition from [Studio #1476](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/937de69f0c34e4b748ee221ed97babec7d7648e1).
+
+Offline printing can reopen a user-selected file after a browser restart. The collaborative reader can export a specific local revision with a verification file. Neither operation grants editing or publication authority. The Windows job now checks upgrades and retention on installed builds. These changes do not promote a platform or replace the [remaining acceptance work](./gap-analysis.md).
+
 ## Local publication processing and OJS delivery — 2026-12-12
 
 Studio now has local preview and an explicitly selected publication workstation alongside hosted processing. Desktop package verification and add-on distribution are implemented paths; they do not establish production packaging, OS isolation or platform certification. Large exports can be refused locally while preserving the same publication build contract.

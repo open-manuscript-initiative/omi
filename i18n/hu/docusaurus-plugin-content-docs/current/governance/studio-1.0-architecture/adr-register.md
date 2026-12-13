@@ -8,6 +8,14 @@ description: A Studio 1.0 architektúra döntési nyilvántartása és a Phase A
 
 A jelenlegi kiadásjelöltben igazolt fejlesztéseket és a még szükséges átvételt az [aktuális 1.0-s ütemterv](../../roadmap-to-omi-1.0/) ismerteti. Az alábbi dátumozott szakaszok az adott felülvizsgálat eredményeit rögzítik.
 
+## Feldolgozási engedélyek, olvasói export és Windows-telepítés — 2026-12-13
+
+**ADR-015/017 — API és bizalmi határok.** A szabályok lekérdezését és a validátor próbáját is ugyanaz a kód kezelje a v1 és a korábbi címeken. A régi GET kérés egyszer, kizárólag a kiválasztott Studio szerver `404 NOT_FOUND` válasza után, az eredeti határidőn belül, változatlan hitelesítéssel engedhető meg. Tiltás vagy igazolatlan engedély esetén nincs feltöltés. A kliens nem ismételhet meg feldolgozási POST kérést másik címen vagy feldolgozón. A mintafájl és a végleges PDF ellenőrzése külön bizonyítékot igényel (ADR-009).
+
+**ADR-005/007/009 és [Studio ADR-028](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/5fecb6d297747f8da34b2cd6040bd52a77a7e38b/docs/architecture/adr-028-draft-exchange-capability-permission-models.md).** Az olvasó exportjoga nem ad szerkesztési jogot. Csak a kifejezett PDF-kérés hoz létre helyi export-ellenőrzőpontot. A PDF és kísérőfájlja a rögzített bemenetekhez tartozik, nem igazol közösen elfogadott revíziót vagy szerkesztőségi jóváhagyást.
+
+**ADR-008/016/017/019.** Az offline nyomtatóprogramot a felhasználó fájljaitól elkülönítve kell tárolni. Kézirat gyorsítótárazása vagy offline szerkesztés előtt új döntés szükséges. Gépszintű Windows-telepítéskor az alapértelmezett célkönyvtárat ne a felhasználó HKCU-beállításai határozzák meg. A frissítés és az adatmegőrzés vizsgálata a meglévő Windows-ellenőrzést bővíti. A kiadási mátrix vagy a támogatási szint módosítása külön döntést igényel.
+
 ## Helyi kiadványfeldolgozás és OJS-átadás — 2026-12-12
 
 ADR-008/009/016/017/019: külön képesség a böngészős előnézet, a kiválasztott és párosított munkaállomás, valamint a szerveres feldolgozás. Az aláírt desktop csomag és katalógus kompatibilis, ellenőrzött kód terjesztésére szolgál. A párosítás feldolgozást enged, közzétételt nem. A privát munkakönyvtár, a folyamat leállítása és a csomagellenőrzés nem igazolja az éles gép izolációját. A két kivonatolási út buildazonosítója és pontos bájtjai maradjanak azonosak; a kapacitáshiány nem engedhet gyengébb ellenőrzést vagy másik feldolgozási célt.
