@@ -24,7 +24,7 @@ export default function CurrentStudioStatus() {
       c.web,
       status.web.version,
       status.web.url,
-      `${c.webDetail} Build ${status.web.build} · ${status.web.sha} · ${status.web.builtAt}`,
+      `Build ${status.web.build} · ${status.web.sha} · ${status.web.deployedAt}`,
     ],
     [
       'Android · Google Play',
@@ -36,19 +36,25 @@ export default function CurrentStudioStatus() {
       c.playInternal,
       `${status.googlePlay.internal.version} (${status.googlePlay.internal.versionCode})`,
       status.googlePlay.internal.buildUrl,
-      'Google Play · AAB',
+      c.internalDetail,
     ],
     [
       c.android,
       `${status.android.version} (${status.android.versionCode})`,
       status.android.artifactUrl,
-      c.androidDetail,
+      `${c.androidDetail} ${c.expires} · ${status.android.expiresAt}`,
     ],
     [
       c.candidateBuilds,
       status.desktop.candidate.version,
       status.desktop.candidate.buildUrl,
-      'Windows · Linux · macOS',
+      `Windows MSI ${status.desktop.candidate.windowsVersion} · Linux · macOS`,
+    ],
+    [
+      'iOS / iPadOS',
+      `${status.ios.marketingVersion} (${status.ios.build})`,
+      status.ios.simulatorUrl,
+      c.iosDetail,
     ],
     [
       c.desktop,
@@ -101,7 +107,10 @@ export default function CurrentStudioStatus() {
                 <td>
                   <Link to={url}>{version}</Link>
                 </td>
-                <td>{detail}</td>
+                <td>
+                  {name === c.web && <><Link to={status.web.deploymentUrl}>{c.webDetail}</Link>{' '}</>}
+                  {detail}
+                </td>
               </tr>
             ))}
           </tbody>

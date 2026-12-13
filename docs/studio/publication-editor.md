@@ -1,7 +1,7 @@
 ---
 title: "Publication editor: volumes, journal issues and templates"
 sidebar_label: "Publication editor: volumes, journal issues and templates"
-description: "Publication editor: volumes, journal issues and templates — 2026-11-20"
+description: "Lay out a journal issue, print offline, verify a collaborative PDF and transfer the selected files to OJS."
 ---
 
 # Publication editor: volumes, journal issues and templates
@@ -9,6 +9,18 @@ description: "Publication editor: volumes, journal issues and templates — 2026
 Open **Editor workspace switcher → Publication layout** for typesetting. The author workspace retains title metadata, contributors and manuscript structure. Publication tools are grouped into profiles/publisher, styles/templates, checks, files/export and submission/publishing; switching groups retains unfinished forms.
 
 In the desktop editor, open Publication layout from the workspace switcher. Select a journal or book template, edit the cover, title pages or running headers, then preview the fields against the open publication. Save a copy of a built-in template or update a custom template. Apply the saved template to use it for the issue or volume.
+
+## Print a local file after restarting offline {/* #offline-print */}
+
+1. While online, open **Print preview → Offline printing → Enable** in the web app. Wait for the ready message. The browser caches the print program. Save your manuscript separately as a complete `.omi` file with its images and layout.
+2. After restarting, open the Studio home page in the same browser profile. Offline, choose **Open OMI file** and select the saved copy.
+3. Choose **Prepare all pages for printing**, then **Print / Save as PDF**. This read-only view uses the browser print dialog. For PDF/X, return to the production workflow and validate the final file.
+
+For shared processing, select a paired workstation or the Studio server and check that the destination accepts the job. A successful validator sample confirms that the validator could process that sample.
+
+## Save a collaborative revision
+
+In the presentation reader, choose **Save print PDF** and save the matching verification JSON alongside the PDF. If another editor changes the source before download, choose **Refresh preview** and export again. Keep each PDF with the file generated for that revision.
 
 ## Create and identify a publication
 
@@ -33,11 +45,6 @@ Add rich text or graphic frames; move, resize, rotate, choose shapes, fills and 
 Enabled cover faces export as complete sheets in HTML/PDF. Title matter uses the trim size. Check the generated PDF and font availability before printing.
 
 ## Dynamic metadata fields (shortcodes)
-
-Both PRs are merged. Use compatible deployed Studio and connector builds; live acceptance is pending.
-
-[Studio #1091](https://github.com/open-manuscript-initiative/open-manuscript-studio/pull/1091) · [OJS #53](https://github.com/open-manuscript-initiative/omi-ojs-plugin/pull/53) · [RC5 #1089](https://github.com/open-manuscript-initiative/open-manuscript-studio/pull/1089) · [Update](/docs/studio/updates/2026-11-27)
-
 
 Open **Editor workspace switcher → Publication layout → Covers and title pages**. Select a page or text frame, position the cursor, and choose **Insert metadata field**. You may also type a shortcode directly. Keep each token in one text run with uniform formatting. Enable **Preview metadata fields** to display values and disable it to edit the source tokens.
 
@@ -80,7 +87,9 @@ Choose the metadata field language separately from the interface language, or ty
 
 ## Transfer typeset files to OJS
 
-Use an existing, unpublished submission in **OJS Production**, a personal editorial credential and a current OJS Integration plugin (latest documented release: **1.13.0**). Inspect the target, select HTML and/or one PDF mode, prepare all selected outputs and review them. Confirm the exact files and destination before transfer.
+Use an existing, unpublished submission in **OJS Production**, a personal editorial credential and the [OJS integration plugin](/docs/integrations/ojs-plugin). Inspect the target, select HTML and/or one PDF mode, prepare all selected outputs and review them. Confirm the exact files and destination before transfer.
+
+For a complete planned issue, select the issue and language separately. Studio Integration 1.14.0 or later accepts a PDF (up to 32 MiB) or HTML. Version 1.15.0 can receive images with article JATS when the receiver advertises image support. Check the receipt for each image. Publish separately in OJS.
 
 Content, style or selected-server changes invalidate prepared outputs. OJS checks permissions and its inspected workflow state. Each upload has a separate receipt: if one succeeds and another fails, inspect OJS and explicitly prepare only the remaining file. Transfer does not publish the article. OJS keeps workflow authority; this feature does not add an equivalent OMP production workflow.
 

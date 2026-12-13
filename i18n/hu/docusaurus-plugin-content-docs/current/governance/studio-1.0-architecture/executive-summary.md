@@ -10,7 +10,7 @@ A jelenlegi kiadásjelöltben igazolt fejlesztéseket és a még szükséges át
 
 ## Feldolgozási engedélyek, olvasói export és Windows-telepítés — 2026-12-13
 
-Az intézmény a közös szerkesztés fenntartása mellett letilthatja az önálló szerveres dokumentumfeldolgozást. A Studio feltöltés előtt ellenőrzi az engedélyt. A működő validátorkapcsolat vagy a sikeres mintavizsgálat nem igazolja a végleges nyomdai PDF megfelelőségét. A verziózott API-t az új kliens előtt kell telepíteni. A [Studio #1476](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/937de69f0c34e4b748ee221ed97babec7d7648e1) utáni átállást a [célarchitektúra](./target-architecture.md) részletezi.
+Az intézmény a közös szerkesztés fenntartása mellett letilthatja az önálló szerveres dokumentumfeldolgozást. A Studio feltöltés előtt ellenőrzi az engedélyt. A működő validátorkapcsolat vagy a sikeres mintavizsgálat nem igazolja a végleges nyomdai PDF megfelelőségét. Az RC13-ban elérhető [verziózott API-t](https://github.com/open-manuscript-initiative/open-manuscript-studio/pull/1478) az új kliens előtt telepítsd. A [célarchitektúra](./target-architecture.md) részletezi a korábbi kiszolgálók kezelését.
 
 A böngésző újraindítása után a felhasználó offline nyomtatásra megnyithat egy helyi fájlt. A közös kézirat olvasójából egy adott helyi revízió exportálható ellenőrzőfájllal. Egyik művelet sem ad szerkesztési vagy közzétételi jogot. A Windows-tesztek már a telepített alkalmazás frissítését és az adatok megőrzését is ellenőrzik. A platformok besorolása nem változik, a [hátralévő átvételi feladatok](./gap-analysis.md) továbbra is szükségesek.
 

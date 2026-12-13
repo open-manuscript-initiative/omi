@@ -1,7 +1,7 @@
 ---
 title: "Kiadványszerkesztő: kötetek, folyóiratszámok és sablonok"
 sidebar_label: "Kiadványszerkesztő: kötetek, folyóiratszámok és sablonok"
-description: "Kiadványszerkesztő: kötetek, folyóiratszámok és sablonok — 2026-11-20"
+description: "Folyóiratszám tördelése, offline nyomtatás, közösen szerkesztett PDF ellenőrzése és a fájlok átadása az OJS-nek."
 ---
 
 # Kiadványszerkesztő: kötetek, folyóiratszámok és sablonok
@@ -9,6 +9,18 @@ description: "Kiadványszerkesztő: kötetek, folyóiratszámok és sablonok —
 A tördelés helye: **Szerkesztő → Munkaterület-váltó → Kiadványszerkesztés**. A szerzői munkatérben a címadatok, közreműködők és a kézirat szerkezete maradnak. A publikálási eszközök öt feladatcsoportban érhetők el: profilok és kiadó, stílusok és sablonok, ellenőrzések, fájlok és export, beküldés és publikálás. A csoportváltás megőrzi a megkezdett űrlapokat.
 
 Asztali nézetben a szerkesztő munkaterület-váltójából nyisd meg a kiadványszerkesztést. Válassz folyóirat- vagy könyvsablont, szerkeszd a borítót, a címnegyedet vagy az élőfejeket, majd nézd meg az előnézetet a megnyitott kiadvány adataival. A beépített sablonból saját másolatot menthetsz, a saját sablonodat frissítheted. A mentett sablont ezután alkalmazhatod a lapszámra vagy kötetre.
+
+## Nyomtatás internet nélkül a böngésző újraindítása után {/* #offline-print */}
+
+1. Amíg van internetkapcsolatod, a webes Stúdióban válaszd a **Nyomtatási előnézet → Offline nyomtatás → Bekapcsolás** lehetőséget. Várd meg a visszajelzést. A böngésző a nyomtatóprogramot tárolja. A kéziratot a képekkel és a tördelési beállításokkal együtt külön mentsd el teljes `.omi` fájlként.
+2. Újraindítás után ugyanabban a böngészőprofilban nyisd meg a Stúdió kezdőlapját. Internetkapcsolat nélkül az **OMI-fájl megnyitása** gombbal válaszd ki a mentett példányt.
+3. Kattints **Az összes oldal előkészítése nyomtatásra**, majd a **Nyomtatás / Mentés PDF-ként** gombra. Ez az olvasási nézet a böngésző nyomtatási ablakát használja. PDF/X készítéséhez térj vissza a nyomdai előkészítéshez, és ellenőrizd a végleges fájlt.
+
+Ha másik gépre bíznád a feldolgozást, válaszd ki a párosított munkaállomást vagy a Stúdió szerverét. Küldés előtt ellenőrizd, hogy a célgép fogadja-e a feladatot. A validátor sikeres próbaeredménye csak a mintafájlra vonatkozik.
+
+## Közösen szerkesztett változat mentése
+
+A bemutatónézetben válaszd a **Nyomtatási PDF mentése** lehetőséget, majd mentsd mellé a hozzá tartozó ellenőrző JSON-fájlt is. Ha egy szerkesztőtársad a letöltés előtt megváltoztatja a szöveget, kattints a **Bemutató frissítése** gombra, és indíts új exportot. Mindig az azonos változathoz tartozó két fájlt őrizd meg együtt.
 
 ## Kiadvány létrehozása és azonosítói
 
@@ -34,12 +46,7 @@ A bekapcsolt borítóoldalak teljes ívként kerülnek a HTML/PDF-be, a címnegy
 
 ## Dinamikus adatmezők (shortcode-ok) a címnegyedben
 
-Mindkét PR beolvadt. Kompatibilis Stúdió- és plugin-build telepítése szükséges; az éles ellenőrzés hátravan.
-
-[Studio #1091](https://github.com/open-manuscript-initiative/open-manuscript-studio/pull/1091) · [OJS #53](https://github.com/open-manuscript-initiative/omi-ojs-plugin/pull/53) · [RC5 #1089](https://github.com/open-manuscript-initiative/open-manuscript-studio/pull/1089) · [Update](/docs/studio/updates/2026-11-27)
-
-
-Nyissa meg: **Szerkesztő → Munkaterület-váltó → Kiadványszerkesztés → Borítók és címnegyed**. Válasszon oldalt vagy szövegkeretet, helyezze el a kurzort, majd válassza az **Adatmező beszúrása** menüt. A kód kézzel is beírható; egy kódon belül ne váltson formázást. Az **Adatmezők előnézete** a behelyettesített adatokat mutatja; kikapcsolásával a kódok szerkeszthetők.
+Nyisd meg a **Szerkesztő → Munkaterület-váltó → Kiadványszerkesztés → Borítók és címnegyed** panelt. Válassz oldalt vagy szövegkeretet, helyezd el a kurzort, majd válaszd az **Adatmező beszúrása** menüt. A kódot kézzel is beírhatod. Egy kódon belül ne válts formázást. Az **Adatmezők előnézete** a behelyettesített adatokat mutatja. Kikapcsolásával a kódok szerkeszthetők.
 
 | Shortcode | Tartalom |
 | --- | --- |
@@ -70,9 +77,9 @@ Szerkesztőbizottság
 [omi:journal] [omi:volume]/[omi:number] ([omi:year])
 ```
 
-Mentse a formátumot kiadványsablonként. A korábbi, alkalmazáskor feloldódó dupla kapcsos helyőrzőkkel ellentétben a shortcode-ok a mentett szövegben maradnak, és az aktuális dokumentum adataira oldódnak fel az előnézetben és a HTML/PDF-kimenetben. Az impresszum és a natív szerkesztőbizottság importált OJS-pillanatképből származik. Már importált lapszámot nyisson meg újra az OJS-ből, és válassza az **Impresszum és szerkesztőbizottság frissítése** műveletet: a kézirat szövege és tördelése változatlan marad. Egyedi impresszum- vagy szerkesztőbizottsági pluginhoz külön illesztés kellhet. A személyes fiókok privát e-mail-címei nem jelennek meg.
+Mentsd a formátumot kiadványsablonként. A korábbi, alkalmazáskor feloldódó dupla kapcsos helyőrzőkkel ellentétben a shortcode-ok a mentett szövegben maradnak, és az aktuális dokumentum adataira oldódnak fel az előnézetben és a HTML/PDF-kimenetben. Az impresszum és a natív szerkesztőbizottság importált OJS-pillanatképből származik. Már importált lapszámot nyisson meg újra az OJS-ből, és válassza az **Impresszum és szerkesztőbizottság frissítése** műveletet: a kézirat szövege és tördelése változatlan marad. Egyedi impresszum- vagy szerkesztőbizottsági pluginhoz külön illesztés kellhet. A személyes fiókok privát e-mail-címei nem jelennek meg.
 
-Hiányzó vagy ismeretlen adatnál a kód látható marad, és exportálási hibajelzés keletkezik. A tartalomjegyzék szerzőket és címeket tartalmaz, oldalszámokat még nem. Ellenőrizze a végleges PDF-et, különösen a szövegkeretek túlcsordulását. Az IDML, DOCX és ODT shortcode-feloldása még nem igazolt. A teljes lista a Stúdió Súgójában és a címnegyedszerkesztő helyi súgójában is elérhető.
+Hiányzó vagy ismeretlen adatnál a kód látható marad, és exportálási hibajelzés keletkezik. A tartalomjegyzék szerzőket és címeket tartalmaz, oldalszámokat még nem. Ellenőrizd a végleges PDF-et, különösen a szövegkeretek túlcsordulását. Az IDML, DOCX és ODT shortcode-feloldása még nem igazolt. A teljes lista a Stúdió Súgójában és a címnegyedszerkesztő helyi súgójában is elérhető.
 
 ### Többnyelvű címnegyed
 
@@ -80,7 +87,9 @@ Az adatmező nyelve a kezelőfelület nyelvétől függetlenül választható. U
 
 ## Tördelt fájlok átadása az OJS-nek
 
-Meglévő, még nem publikált, **OJS Production** szakaszban lévő beküldéshez személyes szerkesztői hozzáférés és megfelelő OJS-bővítmény szükséges; a legutóbbi dokumentált kiadás **1.13.0**. Ellenőrizd a célt, válassz HTML-t és/vagy egy PDF-változatot, készítsd elő a kiválasztott kimeneteket és nézd át őket. Ezután erősítsd meg a pontos fájlokat és célt.
+Meglévő, még nem publikált, **OJS Production** szakaszban lévő beküldéshez személyes szerkesztői hozzáférés és az [OJS-bővítmény](/docs/integrations/ojs-plugin) szükséges. Ellenőrizd a célt, válassz HTML-t és/vagy egy PDF-változatot, készítsd elő a kiválasztott kimeneteket és nézd át őket. Ezután erősítsd meg a pontos fájlokat és célt.
+
+Teljes tervezett lapszám átadásakor külön válaszd ki a lapszámot és a nyelvet. A Studio Integration 1.14.0-tól PDF-et (legfeljebb 32 MiB) vagy HTML-t fogad. Az 1.15.0-s verzióval a cikk JATS-fájljával együtt a képek is átadhatók, ha a fogadó rendszer jelzi a képtámogatást. Ellenőrizd minden kép visszaigazolását. A közzétételt külön indítsd el az OJS-ben.
 
 A szöveg, stílus vagy kiválasztott szerver módosítása érvényteleníti az előkészítést. Az OJS saját jogosultságait és munkafolyamat-állapotát ellenőrzi. Minden fájl külön visszaigazolást kap: részleges siker esetén ellenőrizd az OJS-t, és csak a hiányzó fájlt készítsd elő újra. Az átadás nem publikálja a cikket. A munkafolyamat irányítása az OJS-nél marad; ez a funkció nem jelent azonos OMP-támogatást.
 

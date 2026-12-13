@@ -6,15 +6,16 @@ description: Current implementation status of Open Manuscript Studio integration
 
 # Integration Implementation Status
 
-**Status date:** 2026-11-29  
+**Status date** 2026-12-13
+
 **Scope:** Open Manuscript Studio reference implementation  
 **Authority:** Informative implementation report; the integration specifications remain normative where applicable.
 
 This page separates **implemented product behaviour** from **protocol design** and **planned connectors**. A documented integration profile does not by itself mean that the corresponding production connector is complete.
 
-## RC6 source snapshot — 29 November 2026
+## Studio RC13 and PKP integrations
 
-OJS/OMP role-specific return, review closure, translation-language isolation, localized metadata and work statements; batch author metadata updates and protected OMP volume identity. Plugin source versions: OJS 1.13.0.0; OMP 1.8.0.0 (Preview). [OJS #59](https://github.com/open-manuscript-initiative/omi-ojs-plugin/pull/59) · [OMP #38](https://github.com/open-manuscript-initiative/omi-omp-plugin/pull/38). Source versions are not installation evidence. Confirm exact plugin package provenance, role/translation scopes, work statements and publication return in an unpublished issue or volume. OMP remains Preview; support and formal conformance tiers are unchanged. [RC6 update](/docs/studio/updates/2026-11-29).
+[OJS Studio Integration](/docs/integrations/ojs-plugin) accepts whole-issue HTML and PDF from 1.14.0 and adds article JATS images in 1.15.0. Check the advertised capabilities, verify receipts for the intended issue or article and publish separately in OJS. The [OMP plugin](/docs/integrations/omp-plugin) has its own release and remains Preview. Check [current versions](/status) before testing an unpublished issue or volume.
 
 ## Status vocabulary
 
@@ -26,9 +27,9 @@ OJS/OMP role-specific return, review closure, translation-language isolation, lo
 | **Specification only** | The protocol/profile is documented, but the reference implementation does not yet provide the complete connector. |
 | **Planned** | Intended integration area without a complete implementation baseline. |
 
-## PKP compatibility — 2026-11-07
+## PKP compatibility
 
-OJS 3.5.0-4/-5/-6 are in the Studio Stable acceptance scope; OMP 3.5.0-4/-5/-6 remain Preview. All six declared E02 regression jobs/archives are mandatory. OJS -6 adds a separate manual gate (14 total); older receipts remain historical. Installed capabilities and permissions still control operations. [Current support and evidence policy](https://openmanuscript.org/docs/governance/studio-1.0-architecture/pkp-support-2026-11-07/).
+The [eight integration jobs](https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/49100283240) cover OJS and OMP 3.5.0-4, -5, -6 and -7. OJS requires separate manual acceptance for each version, including -7. The full Studio release has 15 manual gates. OMP remains Preview. See the [support and evidence policy](/docs/governance/studio-1.0-architecture/pkp-support-2026-11-07).
 
 ## Current integration matrix
 
