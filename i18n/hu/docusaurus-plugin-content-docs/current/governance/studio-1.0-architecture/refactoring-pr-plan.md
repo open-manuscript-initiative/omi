@@ -8,6 +8,14 @@ description: Függőségtudatos, kis és visszagörgethető pull requestekre bon
 
 A jelenlegi kiadásjelöltben igazolt fejlesztéseket és a még szükséges átvételt az [aktuális 1.0-s ütemterv](../../roadmap-to-omi-1.0/) ismerteti. Az alábbi dátumozott szakaszok az adott felülvizsgálat eredményeit rögzítik.
 
+## Feldolgozási engedélyek, olvasói export és Windows-telepítés — 2026-12-13
+
+**A09, C03–C05.** A szerver az új és a korábbi útvonalakat is szolgálja ki a kliensek v1-re állítása előtt. Az OpenAPI-leírást a futásidejű sémákkal kell összevetni. Mindkét címen tesztelendők az azonos engedélyek és a kérés törzsének feldolgozása előtti tiltás. A validátor mindkét POST útvonala feldolgozásnak számít, a szabályokat lekérdező GET vezérlőforgalom. A korábbi egyetlen GET-et rögzítő mérés olvasható marad, a kétszeres lekérdezés nem fogadható el. A végleges fájl ellenőrzéséhez külön minősíteni kell a licencelt motort és a profilokat.
+
+**B07, D02–D05.** A [közös kézirat olvasójában](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/5fecb6d297747f8da34b2cd6040bd52a77a7e38b) egy másik szerző módosítson a rögzítés és a letöltés között, majd ellenőrizni kell az új exportot. Az [offline újraindítás](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/8ef4963c9762ab40f7139e9f9a19aa772cc8454a) próbája minden támogatott böngészőben térjen ki a hiányzó vagy sérült programra, a többi útvonal érintetlenségére és a fájl kézi újranyitására. Meg kell tartani a Windows-frissítési mátrixot, a telepített WebView2 és a Program Files jogosultságainak vizsgálatát.
+
+**E02.** A Windows-eredmények ugyanahhoz a kiadásjelölthöz tartozzanak. A közös szerkesztési kísérlet kiegészítő bizonyíték. Továbbra is nyolc kötelező PKP-eredmény és a hozzájuk tartozó csomagok, valamint 15 kézi ellenőrzés szükséges.
+
 ## Helyi kiadványfeldolgozás és OJS-átadás — 2026-12-12
 
 A meglévő renderelő- és natívadapter-feladatokhoz tartozzon a platformonkénti indítás és leállítás, a megszakított telepítés és a kifejezett helyreállítás, valamint a helyi megszakítás szerveres újraküldés nélkül. Maradjanak CI-ben a laponkénti keret és a pontos bájtegyezés tesztjei; hosszú lapszámon külön mérendő a memória és a teljes feldolgozási idő.

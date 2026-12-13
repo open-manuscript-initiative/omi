@@ -8,6 +8,14 @@ description: Dependency-aware plan of small, testable, reversible pull requests 
 
 The [current 1.0 roadmap](../../roadmap-to-omi-1.0/) lists the evidence for the current candidate and the remaining acceptance work. The dated checkpoints below record the findings at the time of each review.
 
+## Processing permissions, reader exports and Windows installation — 2026-12-13
+
+**A09, C03–C05.** Deploy both API aliases before switching clients to v1. Compare OpenAPI with the runtime schemas and test both routes for equal permissions and denial before parsing. Count both validator POSTs as processing and the policy GET as control traffic. Keep older single-GET receipts readable; reject duplicate probes in a shared measurement. Require independent qualification of the licensed engine and profiles before relying on final-file validation.
+
+**B07, D02–D05.** Test the [collaborative reader](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/5fecb6d297747f8da34b2cd6040bd52a77a7e38b) with a peer edit between capture and download, then verify a fresh export. Check [offline restart](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/8ef4963c9762ab40f7139e9f9a19aa772cc8454a) with a missing or damaged program, unrelated routes and explicit file reopening on each supported browser. Retain the Windows upgrade matrix, installed WebView2 checks and Program Files permissions guard.
+
+**E02.** Keep the Windows evidence on the exact candidate. The collaborative experiment remains supplemental. Retain eight mandatory PKP results and archives and 15 manual gates.
+
 ## Local publication processing and OJS delivery — 2026-12-12
 
 Extend the existing renderer and native adapter work with platform-specific start/stop, interrupted install and explicit recovery, local cancellation and no implicit remote resend. Keep the existing per-tab resource and exact-byte parity regressions in CI; run representative long-issue memory and timing acceptance separately.

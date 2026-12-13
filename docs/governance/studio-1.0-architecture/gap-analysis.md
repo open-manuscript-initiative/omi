@@ -8,6 +8,16 @@ description: Evidence-based gap analysis between the audited Open Manuscript Stu
 
 The [current 1.0 roadmap](../../roadmap-to-omi-1.0/) lists the evidence for the current candidate and the remaining acceptance work. The dated checkpoints below record the findings at the time of each review.
 
+## Processing permissions, reader exports and Windows installation — 2026-12-13
+
+**Compute and validation — HARDEN.** At `937de69` policy discovery and the press validator connection are unversioned. Verify that the v1 and legacy routes in [Studio #1478](https://github.com/open-manuscript-initiative/open-manuscript-studio/pull/1478) enforce the same policy, including denial before parsing. Check unavailable discovery, session and destination changes, and no automatic replay of a probe. Qualify the actual licensed validator with independent positive and negative samples. A successful connection or pinned sample cannot satisfy required final-file validation.
+
+**Reader exports — HARDEN.** Test offline restart after cache eviction or corruption and verify pagination with device fonts. The 8 MiB program limit is separate from the 64 MiB `.omi` and 16 MiB `.omi.json` limits. Preserve cancellation on peer edits and verify the PDF and sidecar together. Two Chromium contexts and a PostgreSQL restore exercise a synthetic collaboration case, not physical-device acceptance or a new E02 gate.
+
+**Windows — HARDEN.** The existing Windows job now requires upgrades from pinned `v0.3.0-beta.13`, including both EXE/MSI directions, installed WebView2 checks, retained preferences, session and manuscript bytes, and access-control checks for default MSI installs. The native uninstaller probe changes test reliability, not the retention requirement. Custom directories need separate evidence.
+
+[Studio #1470](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/29169d5792839bd8ef0658a862f9c7c4f2e7049d) · [Studio #1476](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/937de69f0c34e4b748ee221ed97babec7d7648e1) · [Studio #1460](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/8ef4963c9762ab40f7139e9f9a19aa772cc8454a) · [Studio #1475](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/5fecb6d297747f8da34b2cd6040bd52a77a7e38b) · [Studio #1469](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/f8378fc5ead6dc0dbdc69f010c10d1e89b25aebd) · [Studio #1474](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/777af33ca31c9c7692c1b0c7f43dff0d22a0360e) · [Studio #1477](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/ac0866ea5071b09f70a1f268e3435f39110ce4dd)
+
 ## Local publication processing and OJS delivery — 2026-12-12
 
 **Local processing — HARDEN.** The desktop adapter supports operator configuration and independently verified signed packages; a private workspace and an owned process lifecycle are implemented. Verify recovery, process and egress containment on each claimed platform. Production trust keys, approved packages and physical-device acceptance need separate evidence.

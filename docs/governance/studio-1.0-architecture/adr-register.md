@@ -8,6 +8,14 @@ description: Proposed architecture decision record register for the Studio 1.0 s
 
 The [current 1.0 roadmap](../../roadmap-to-omi-1.0/) lists the evidence for the current candidate and the remaining acceptance work. The dated checkpoints below record the findings at the time of each review.
 
+## Processing permissions, reader exports and Windows installation — 2026-12-13
+
+**ADR-015/017 — API and trust.** Apply additive v1 to processing policy discovery and validator connection checks. Retain the old paths as shared handlers. A single compatibility GET on the selected server requires a Studio `404 NOT_FOUND` response, the original deadline and unchanged credentials. A denied or unverified policy cannot authorize a shared upload. Never retry a processing POST on a different route or processor. A reference sample and the finished PDF require separate evidence (ADR-009).
+
+**ADR-005/007/009 and [Studio ADR-028](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/5fecb6d297747f8da34b2cd6040bd52a77a7e38b/docs/architecture/adr-028-draft-exchange-capability-permission-models.md).** Viewer export does not grant mutation rights. Only an explicit PDF request establishes a local export checkpoint. A matching PDF and sidecar attest to the captured inputs, not peer consensus or editorial approval.
+
+**ADR-008/016/017/019.** Keep the offline print program separate from user files. Revisit before caching manuscripts or supporting offline editing. Windows machine-wide defaults must not inherit user-writable installation paths. Installed upgrade and retention checks strengthen the Windows job; changing the candidate matrix or support tier needs a separate decision.
+
 ## Local publication processing and OJS delivery — 2026-12-12
 
 ADR-008/009/016/017/019: record browser preview, explicit paired workstation execution and hosted processing as distinct capability paths. Signed desktop bundles and catalog entries authorize only compatible reviewed code distribution; pairing authorizes the chosen work, not publication or a new Stable claim. Private workspaces, process cleanup and package verification are separate from physical host isolation. Keep the existing build identity and exact-byte parity across synchronous and asynchronous verification; a local budget refusal must not lower verification or change destination.
