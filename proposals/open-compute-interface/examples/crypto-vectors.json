@@ -1,0 +1,50 @@
+{
+  "vectorVersion": "0.1.0",
+  "syntheticOnly": true,
+  "generation": {
+    "engine": "v24.24.0",
+    "source": "https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/1ae90cc26017e20815b8438cc8308232bbc8cd68/src/services/personalPdfProtocol.ts",
+    "sourceFileSha256": "bbf7f63fd8b66f706956a4ed83bfe425ed6961aa4ca1d670c1b7118ac018d1c3",
+    "note": "Generated independently with Node crypto and the pinned Studio personalProofMessage function. Never use these public deterministic keys for a service."
+  },
+  "job": "00112233445566778899aabbccddeeff",
+  "input": "54855df1027b46e5ef8452a811560e2993658f7e8f8834515a0d001c860f188d",
+  "bodyBytes": 211,
+  "rawHtmlSha256": "3923a01bfa10d895121d0345a4793e5cab1cc375b575bf812862808da5612356",
+  "callerOrigin": "https://studio.example.org",
+  "providerOrigin": "https://pdf.example.org",
+  "issued": 1797200000,
+  "capabilities": {
+    "protocol": "omi-personal-pdf/1",
+    "operation": "renderPdf",
+    "profile": "render-pdf/1",
+    "input": "application/json",
+    "output": "application/pdf",
+    "renderer": "vivliostyle-cli",
+    "rendererVersion": "11.0.4",
+    "specimenOnly": false,
+    "region": "HU",
+    "currency": "EUR",
+    "costMicros": 250000,
+    "maxInputBytes": 1048576,
+    "maxOutputBytes": 2097152,
+    "retentionSeconds": 240,
+    "maxRenderSeconds": 60
+  },
+  "personal": {
+    "syntheticKeyHex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "jobMessageUtf8": "[\"omi-personal-pdf/1\",\"job\",\"https://studio.example.org\",\"https://pdf.example.org\",{\"protocol\":\"omi-personal-pdf/1\",\"operation\":\"renderPdf\",\"profile\":\"render-pdf/1\",\"input\":\"application/json\",\"output\":\"application/pdf\",\"renderer\":\"vivliostyle-cli\",\"rendererVersion\":\"11.0.4\",\"specimenOnly\":false,\"region\":\"HU\",\"currency\":\"EUR\",\"costMicros\":250000,\"maxInputBytes\":1048576,\"maxOutputBytes\":2097152,\"retentionSeconds\":240,\"maxRenderSeconds\":60},\"00112233445566778899aabbccddeeff\",\"54855df1027b46e5ef8452a811560e2993658f7e8f8834515a0d001c860f188d\",1797200000]",
+    "admitMessageUtf8": "[\"omi-personal-pdf/1\",\"admit\",\"https://studio.example.org\",\"https://pdf.example.org\",{\"protocol\":\"omi-personal-pdf/1\",\"operation\":\"renderPdf\",\"profile\":\"render-pdf/1\",\"input\":\"application/json\",\"output\":\"application/pdf\",\"renderer\":\"vivliostyle-cli\",\"rendererVersion\":\"11.0.4\",\"specimenOnly\":false,\"region\":\"HU\",\"currency\":\"EUR\",\"costMicros\":250000,\"maxInputBytes\":1048576,\"maxOutputBytes\":2097152,\"retentionSeconds\":240,\"maxRenderSeconds\":60},\"00112233445566778899aabbccddeeff\",\"54855df1027b46e5ef8452a811560e2993658f7e8f8834515a0d001c860f188d\",1797200000]",
+    "jobMacHex": "b3a84e4e15a79af148ce261174468176e02f3a5428ad1bd5e5241ada77ac6a17",
+    "admitMacHex": "abc56233fbcfc48887767ac5446a7336f67b8b08e7c4b9a850be8cf0ca8da783"
+  },
+  "institutional": {
+    "syntheticSeedHex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "publicKeyHex": "03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8",
+    "nonceHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+    "proofSha256": "72dbb7336c76780023f83da4c355f2eeea85733b13d3477697917790c1229084",
+    "messageUtf8": "[\"omi-institutional-pdf/1\",\"https://pdf.example.org\",\"HU\",\"00112233445566778899aabbccddeeff\",\"54855df1027b46e5ef8452a811560e2993658f7e8f8834515a0d001c860f188d\",\"72dbb7336c76780023f83da4c355f2eeea85733b13d3477697917790c1229084\",1797200000]",
+    "signatureBase64url": "7L_lLwSjP5fMALU5jReWYHMOi6jti3P-WUrMWaI5-jxozOisTEkQXPm6d1QXLRQl0DubUJK54gfDuj7qkoKiDg",
+    "token": "omipdf2_1797200000.7L_lLwSjP5fMALU5jReWYHMOi6jti3P-WUrMWaI5-jxozOisTEkQXPm6d1QXLRQl0DubUJK54gfDuj7qkoKiDg.202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+  }
+}

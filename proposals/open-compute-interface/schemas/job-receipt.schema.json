@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/omi-proposals/open-compute-interface/0.1.0/job-receipt.schema.json",
+  "title": "LCC-13 remote job receipt — proposal-local structural schema",
+  "description": "OCI-JOB. Six fields, with no artifact URL or diagnostic text. Sequence identity, state transitions and digest agreement require semantic checks. Failure/cancellation may lower progress; completion cannot.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "protocol": {
+      "enum": [
+        "omi-pdf-probe/1",
+        "omi-institutional-pdf/1",
+        "omi-personal-pdf/1"
+      ]
+    },
+    "job": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{32}$",
+      "minLength": 32,
+      "maxLength": 32
+    },
+    "input": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "minLength": 64,
+      "maxLength": 64
+    },
+    "status": {
+      "enum": [
+        "queued",
+        "running",
+        "completed",
+        "failed",
+        "cancelled"
+      ]
+    },
+    "progress": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "output": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "minLength": 64,
+          "maxLength": 64
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "protocol",
+    "job",
+    "input",
+    "status",
+    "progress",
+    "output"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "completed"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "progress": {
+            "const": 100
+          },
+          "output": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$",
+            "minLength": 64,
+            "maxLength": 64
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "progress": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 99
+          },
+          "output": {
+            "type": "null"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -7,7 +7,7 @@ description: Az Open Manuscript Initiative specifikációinak azonosítóit, cí
 
 # Az Open Manuscript Initiative specifikációs regisztere
 
-**A fordítás alapja:** [az angol nyelvű kanonikus regiszter 0.16.0-s változata](https://openmanuscript.org/docs/governance/specification-registry/), 2026. december 14. Fordítási revízió: hu-1. A fordítás e forrásverzióhoz igazodik; eltérés esetén az angol normatív szöveg az irányadó.
+**A fordítás alapja:** [az angol nyelvű kanonikus regiszter 0.17.0-s változata](https://openmanuscript.org/docs/governance/specification-registry/), 2026. december 14. Fordítási revízió: hu-2. A fordítás e forrásverzióhoz igazodik; eltérés esetén az angol normatív szöveg az irányadó.
 
 ## A dokumentum metaadatai
 
@@ -15,11 +15,11 @@ description: Az Open Manuscript Initiative specifikációinak azonosítóit, cí
 |---|---|
 | Dokumentumtípus | Irányítási regiszter |
 | Állapot | Draft (tervezet) |
-| Verzió | 0.16.0 |
+| Verzió | 0.17.0 |
 | Normatív nyelv | Angol |
 | A regiszter névtere | `OMI-SPEC` |
 | Hatókör | Normatív OMI-specifikációk és fenntartott specifikációazonosítók |
-| Utolsó frissítés | 2026. december 14. (SPEC-230 és SPEC-240, Draft 0.4.0) |
+| Utolsó frissítés | 2026. december 14. (SPEC-311 azonosítófoglalás) |
 
 ## 1. Cél
 
@@ -165,11 +165,14 @@ A [december 14-i összevetés](./implementation-status-matrix.md#studio-reconcil
 |---|---|---|---|---|---|
 | `OMI-SPEC-300` | [Bővítményarchitektúra](/docs/specifications/plugin-architecture/) | Aktív | Draft | 0.2.0 | `docs/specifications/plugin-architecture.md` |
 | `OMI-SPEC-310` | [Platform API](/docs/specifications/platform-api/) | Aktív | Draft | 0.2.0 | `docs/specifications/api.md` |
+| `OMI-SPEC-311` | [Open Compute Interface](/docs/specifications/open-compute-interface/) | Fenntartott (Reserved) | Feltáró (Exploratory) | — | `docs/specifications/open-compute-interface.md` |
 | `OMI-SPEC-320` | [Fájlformátum](/docs/specifications/file-format/) | Aktív | Draft | 0.3.0 | `docs/specifications/file-format.md` |
 | `OMI-SPEC-330` | [Konténerarchitektúra](/docs/specifications/container-architecture/) | Aktív | Draft | 0.2.0 | `docs/specifications/container-architecture.md` |
 | `OMI-SPEC-340` | [Import- és exportmodell](/docs/specifications/import-export-model/) | Aktív | Draft | 0.8.0 | `docs/specifications/import-export-model.md` |
 | `OMI-SPEC-350` | [Képesség- és megfelelőségi modell](/docs/specifications/capability-conformance-model/) | Aktív | Draft | 0.2.0 | `docs/specifications/capability-conformance-model.md` |
 | `OMI-SPEC-360` | [Kutatási projektmodell](/docs/specifications/research-project-model/) | Aktív | Draft | 0.2.0 | `docs/specifications/research-project-model.md` |
+
+A fenntartott OMI-SPEC-311 bejegyzésnek még nincs elfogadott normatív verziója. Kanonikus oldala a foglalás hatókörét rögzíti, és a feltáró javaslatcsomagra hivatkozik; implementációs megfelelőségi célt nem hoz létre. A profilok, sémák és tesztek ugyanahhoz az egy specifikációazonosítóhoz tartoznak.
 
 ## 7. Függőségi regiszter
 
@@ -580,6 +583,7 @@ Az elfogadás önmagában egyetlen specifikáció életciklusállapotát sem mó
 
 | Verzió | Dátum | Összefoglaló |
 |---|---|---|
+| 0.17.0 | 2026-12-14 | Az OMI-SPEC-311, Open Compute Interface azonosító fenntartása Exploratory állapottal és informatív foglalási oldallal; normatív Draft aktiválása és a meglévő specifikációverziók módosítása nélkül. |
 | 0.16.0 | 2026-12-14 | A SPEC-230 és SPEC-240 0.4.0-s tervezetének nyilvántartásba vétele. |
 | 0.15.0 | 2026-12-09 | A publikációs modell 0.3.0-s tervezete rögzíti az ismételt PDF-átadás nyugtáinak ellenőrzését. |
 | 0.14.0 | 2026-12-09 | A fordítási modell 0.3.0-s tervezete rögzíti a több célbekezdés sorrendjét és közös jóváhagyását. |

@@ -1,0 +1,14 @@
+{
+  "protocol": "omi-pdf-probe/1",
+  "operation": "renderPdf",
+  "profile": "render-pdf/1",
+  "input": "application/json",
+  "output": "application/pdf",
+  "renderer": "vivliostyle-cli",
+  "rendererVersion": "11.0.4",
+  "specimenOnly": true,
+  "costMicros": 0,
+  "retentionSeconds": 300,
+  "maxInputBytes": 4096,
+  "maxOutputBytes": 4194304
+}

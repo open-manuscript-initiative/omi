@@ -1,0 +1,216 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/omi-proposals/open-compute-interface/0.1.0/test-report.schema.json",
+  "title": "Open compute proposal offline suite report — not a SPEC-350 claim",
+  "description": "Proposal-local test evidence only. Passing these checks does not establish a deployed service, a full Studio integration, a PDF/X profile, location/retention truth or an adopted OMI conformance claim. No universal SPEC-350 manifest is allocated or implied.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "proposal": {
+      "const": "open-compute-interface"
+    },
+    "proposalVersion": {
+      "const": "0.1.0"
+    },
+    "suiteVersion": {
+      "const": "0.1.0"
+    },
+    "generatedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "scope": {
+      "const": "offline-contract-and-observation-checks"
+    },
+    "execution": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "python": {
+          "type": "string"
+        },
+        "jsonschema": {
+          "type": "string"
+        },
+        "cryptography": {
+          "type": "string"
+        },
+        "platform": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "python",
+        "jsonschema",
+        "cryptography",
+        "platform"
+      ]
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "tests": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "failures": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "errors": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "skipped": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "tests",
+        "failures",
+        "errors",
+        "skipped"
+      ]
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "test": {
+            "type": "string"
+          },
+          "requirementFamilies": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "OCI-NEGOTIATE",
+                "OCI-INPUT",
+                "OCI-CAPABILITY",
+                "OCI-APPROVAL",
+                "OCI-AUTH",
+                "OCI-JOB",
+                "OCI-ARTIFACT",
+                "OCI-CLEANUP",
+                "OCI-ISOLATION",
+                "OCI-JSON"
+              ]
+            }
+          },
+          "outcome": {
+            "enum": [
+              "pass",
+              "fail",
+              "error",
+              "skip"
+            ]
+          }
+        },
+        "required": [
+          "test",
+          "requirementFamilies",
+          "outcome"
+        ]
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "bindings": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "suiteSha256": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 64,
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "suiteDigestAlgorithm": {
+          "const": "sha256-path-nul-filedigest-lf-v1"
+        },
+        "draftSha256": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 64,
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "requirementCoverageSha256": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 64,
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "studioBaselineCommit": {
+          "const": "1ae90cc26017e20815b8438cc8308232bbc8cd68"
+        },
+        "omiRegistryCommit": {
+          "const": "d3cc789ecf760c1b6daa012057ee9bfde24e51dc"
+        }
+      },
+      "required": [
+        "suiteSha256",
+        "suiteDigestAlgorithm",
+        "draftSha256",
+        "requirementCoverageSha256",
+        "studioBaselineCommit",
+        "omiRegistryCommit"
+      ]
+    },
+    "suiteFiles": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "not": {
+              "pattern": "[\\r\\n\\u0000]"
+            }
+          },
+          "sha256": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64,
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "required": [
+          "path",
+          "sha256"
+        ]
+      }
+    }
+  },
+  "required": [
+    "proposal",
+    "proposalVersion",
+    "suiteVersion",
+    "generatedAt",
+    "scope",
+    "execution",
+    "summary",
+    "checks",
+    "limitations",
+    "bindings",
+    "suiteFiles"
+  ]
+}

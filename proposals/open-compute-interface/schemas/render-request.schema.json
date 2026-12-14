@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/omi-proposals/open-compute-interface/0.1.0/render-request.schema.json",
+  "title": "LCC-13 render request — proposal-local structural schema",
+  "description": "OCI-INPUT. JSON structure only. Hash exact transmitted UTF-8 bytes before parsing; no normalization. Private profiles additionally require their exact compact serialization and manuscript.pdf; probe requires the byte-exact built-in specimen. HTML safety and byte budgets are separate checks.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "html": {
+      "type": "string",
+      "minLength": 1
+    },
+    "fileName": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "html",
+    "fileName"
+  ]
+}

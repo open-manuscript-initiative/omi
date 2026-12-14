@@ -1,0 +1,63 @@
+{
+  "artifact": "informative-reservation-request",
+  "proposedIdentifier": "OMI-SPEC-311",
+  "officialTitle": "Open Compute Interface",
+  "requestedAllocation": "Reserved",
+  "requestedLifecycle": "Exploratory",
+  "acceptedNormativeVersion": null,
+  "technicalProposalVersion": "0.1.0",
+  "packageEditorialRevision": "0.1.1",
+  "proposedRegistryVersion": "0.17.0",
+  "canonicalPath": "docs/specifications/open-compute-interface.md",
+  "proposedMaintainer": "OMI maintainers",
+  "date": "2026-12-14",
+  "reviewBranch": "spec/reserve-311-open-compute",
+  "state": "reservation-change-prepared-for-review",
+  "authority": "The allocation becomes official only when accepted into the authoritative registry. The review branch alone is not a permanent allocation or accepted Draft.",
+  "baseline": {
+    "repository": "open-manuscript-initiative/omi",
+    "commit": "d3cc789ecf760c1b6daa012057ee9bfde24e51dc",
+    "registryVersion": "0.16.0",
+    "registryBlobSha": "6a0f802d779be4bc3a4bca9cea21aa31a4f7f749"
+  },
+  "scope": "Capability negotiation, per-attempt authorization, bounded compute job execution, exact-byte input and artifact binding, uncertain outcomes, recovery and cleanup. HTML-to-PDF is the initial operation profile.",
+  "rationale": "One distinct execution contract in the 300-399 platform/API family; adjacent to OMI-SPEC-310. Profiles, schemas, translations and tests share this one specification lineage.",
+  "expectedDependencies": {
+    "core": [
+      "OMI-SPEC-310",
+      "OMI-SPEC-350"
+    ],
+    "renderingOperation": [
+      "OMI-SPEC-240"
+    ],
+    "publicationHandoff": [
+      "OMI-SPEC-230"
+    ]
+  },
+  "unchangedCompatibilityProfiles": [
+    "render-pdf/1",
+    "omi-pdf-probe/1",
+    "omi-institutional-pdf/1",
+    "omi-personal-pdf/1"
+  ],
+  "originalPackage": {
+    "version": "0.1.0",
+    "sha256": "18b3a774f10b599e102f10ce320424f90f42cdf2ff8644c59dc2d56a78a9371e",
+    "relationship": "Historical package predating the reservation request; retained separately. The technical contract is unchanged."
+  },
+  "collisionReview": {
+    "date": "2026-12-14",
+    "registryContainsIdentifier": false,
+    "openPullRequests": 0,
+    "remoteBranchNamesExamined": 118,
+    "exactIdentifierCodeSearchMatches": 0,
+    "openIdentifierIssueMatches": 0,
+    "limitation": "Read-time observations, not an allocation lock or exhaustive content review of all dormant branches."
+  },
+  "excludedEffects": [
+    "No additional OMI-SPEC number is requested.",
+    "No existing specification version changes.",
+    "No activation of a normative Draft or conformance claim.",
+    "No changes to wire profile tokens or schema identifiers."
+  ]
+}

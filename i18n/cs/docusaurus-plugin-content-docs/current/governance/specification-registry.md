@@ -123,7 +123,9 @@ Vývoj byl ukončen ještě předtím, než se specifikace stala stabilní. Iden
 
 ## 6. Registr kanonických specifikací
 
-Aktuální údaje z kanonického registru k 1. 12. 2026 (0.10.0). Zbytek překladu může odpovídat starší revizi; rozhodující je anglické znění. [English registry](https://openmanuscript.org/docs/governance/specification-registry/).
+Aktuální údaje z kanonického registru k 14. 12. 2026 (0.17.0). Zbytek překladu může odpovídat starší revizi; rozhodující je anglické znění. [English registry](https://openmanuscript.org/docs/governance/specification-registry/).
+
+OMI-SPEC-311 je veden jako Reserved / Exploratory. Zatím nemá přijatou normativní verzi; tento záznam nezakládá možnost prohlašovat shodu implementace.
 
 ### 6.1 Základy a základní sémantické modely
 
@@ -159,6 +161,7 @@ Aktuální údaje z kanonického registru k 1. 12. 2026 (0.10.0). Zbytek překla
 |---|---|---|---|---|---|
 | `OMI-SPEC-300` | Architektura pluginů | Aktivní | Návrh | 0.2.0 | `docs/specifications/plugin-architecture.md` |
 | `OMI-SPEC-310` | Platforma API | Aktivní | Návrh | 0.2.0 | `docs/specifications/api.md` |
+| `OMI-SPEC-311` | [Open Compute Interface](/docs/specifications/open-compute-interface/) | Reserved | Exploratory | — | `docs/specifications/open-compute-interface.md` |
 | `OMI-SPEC-320` | Formát souboru | Aktivní | Návrh | 0.3.0 | `docs/specifications/file-format.md` |
 | `OMI-SPEC-330` | Architektura kontejnerů | Aktivní | Návrh | 0.2.0 | `docs/specifications/container-architecture.md` |
 | `OMI-SPEC-340` | Model importu a exportu | Aktivní | Návrh | 0.8.0 | `docs/specifications/import-export-model.md` |
