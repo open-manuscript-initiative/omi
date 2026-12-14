@@ -2,17 +2,17 @@
 title: Open Manuscript Studio – az OMI-SPEC-240 megvalósítási profilja
 sidebar_label: A Stúdió OMI-SPEC-240 profilja
 sidebar_position: 3
-description: Az OMI-SPEC-240 0.3.0 tervezetének 56 követelménye, a Stúdió megvalósítási állapota és a nyomdai próbák mérési eredményei.
+description: Az OMI-SPEC-240 0.4.0 tervezetének 58 követelménye, a Stúdió megvalósítási állapota és a nyomdai próbák mérési eredményei.
 ---
 
 # Open Manuscript Studio – az OMI-SPEC-240 megvalósítási profilja
 
 | Adat | Érték |
 |---|---|
-| A megvalósítási profil verziója | `0.2.0` |
-| Vizsgált specifikáció | `OMI-SPEC-240@0.3.0` – aktív tervezet |
+| A megvalósítási profil verziója | `0.3.0` |
+| Vizsgált specifikáció | `OMI-SPEC-240@0.4.0` – aktív tervezet |
 | Megfigyelt webes Stúdió | [1.0.0-rc.8, 4890-es build, `05e9171`](https://github.com/open-manuscript-initiative/open-manuscript-studio/tree/05e91718205b6ca80e945eab6ebe2c5ca0d70be5) |
-| Felülvizsgálat | 2026. december 8. |
+| Felülvizsgálat | 2026. december 14. |
 | Minősítés | **Részleges megvalósítás** |
 | Formális megfelelőségi nyilatkozat | Nincs. Jóváhagyott megfelelőségi tesztcsomag még nincs közzétéve. |
 
@@ -35,7 +35,7 @@ A [specifikáció magyar oldaláról](../specifications/rendering-publication-pr
 
 A **megvalósítva** minősítés a megjelölt Stúdió-funkcióra vonatkozik. A **részleges** sorok megnevezik a további vizsgálatot igénylő eseteket. A **nem igazolt** állapothoz hiányzik a megfelelő Stúdió-bizonyíték. A **referenciamérés** az OMI külön ellenőrzőjének eredménye.
 
-Az első 37 követelmény besorolása a [2026. szeptemberi Stúdió-vizsgálatból](https://github.com/open-manuscript-initiative/open-manuscript-studio/tree/63e391d8a3e0191ec2b24e494664df30d66f43e3) származik. A decemberi felülvizsgálat a 232–250. követelménnyel egészíti ki ezt a felmérést.
+Az első 37 követelmény besorolása a [2026. szeptemberi Stúdió-vizsgálatból](https://github.com/open-manuscript-initiative/open-manuscript-studio/tree/63e391d8a3e0191ec2b24e494664df30d66f43e3) származik. A decemberi felülvizsgálat a 232–252. követelménnyel egészíti ki ezt a felmérést.
 
 
 ### Kézirat és kiadványprofil
@@ -139,6 +139,13 @@ Az első 37 követelmény besorolása a [2026. szeptemberi Stúdió-vizsgálatb�
 | `REQ-RPP-249` | **Referenciamérés** | Az ellenőrző fizikai élenként mér, figyelembe veszi az elforgatást és a PDF koordinátaegységét. A mért eltérés akkor is megmarad, ha másik adat hiányzik. |
 | `REQ-RPP-250` | **Referenciamérés** | A jelentés feltünteti a mérési korlátokat és a bizonytalan eredményt. A látható jelek, a tükrözött margók és a PDF/X-megfelelőség külön vizsgálatot igényel. |
 
+### A DOI-szöveg és a link vizsgálata – a 0.4.0 újdonságai
+
+| Követelmény | Állapot | Bizonyíték és korlát |
+|---|---|---|
+| `REQ-RPP-251` | **Részleges** | A Studio teszteli a megfelelő cikkhez mutató DOI-linket és annak elhagyását. A tényleges lapszámban és a kivágott cikkben a látható feliratot is ugyanahhoz az OJS-adathoz kell mérni. |
+| `REQ-RPP-252` | **Referenciamérés** | Az [OMI ellenőrző](../specifications/rendering-publication-profile-model.md) a pontos PDF-et és vizsgálati tervet köti a fizikai oldalakhoz. Nem igazolja a felirat és kattintható terület egybeesését, a DOI feloldását vagy a Studio teljes megfelelőségét. |
+
 ## Mi szükséges a teljes megfelelőség igazolásához?
 
 A fennmaradó feladatok közé tartozik az ismeretlen stílusbővítmények, a körkörös öröklés és az erőforrás-helyettesítés ellenőrzése. A jegyzeteket és az olvasási jogosultságokat minden támogatott kimeneten vizsgálni kell. Az akadálymentes PDF-hez a címkézés és az olvasási sorrend önálló tesztet igényel. A nyomdai kimenetnél további Stúdió-próbanyomat szükséges a tükrözött margókhoz, a színkivonatokhoz és a független PDF-ellenőrzéshez.
@@ -147,5 +154,6 @@ A kiadvány munkafolyamatát az OMI-SPEC-230 írja le. Az itt szereplő minősí
 
 ## Változások
 
+- **2026. december 14. · 0.3.0** – A 0.4.0 tervezet mind az 58 követelményének besorolása, a korábbi próbák változatlan megőrzésével.
 - **2026. december 8. · 0.2.0** – A profil az OMI-SPEC-240 0.3.0 tervezetének mind az 56 követelményét lefedi, a négy nyomdai próba eredetével és mérési eredményével együtt.
 - **2026. szeptember 18. · 0.1.0** – Az első felmérés az OMI-SPEC-240 0.1.0 tervezetében szereplő 37 követelményt vizsgálta.

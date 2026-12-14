@@ -7,7 +7,7 @@ description: Az Open Manuscript Initiative specifikációinak azonosítóit, cí
 
 # Az Open Manuscript Initiative specifikációs regisztere
 
-**A fordítás alapja:** [az angol nyelvű kanonikus regiszter 0.15.0-s változata](https://openmanuscript.org/docs/governance/specification-registry/), 2026. december 9. Fordítási revízió: hu-1. A fordítás e forrásverzióhoz igazodik; eltérés esetén az angol normatív szöveg az irányadó.
+**A fordítás alapja:** [az angol nyelvű kanonikus regiszter 0.16.0-s változata](https://openmanuscript.org/docs/governance/specification-registry/), 2026. december 14. Fordítási revízió: hu-1. A fordítás e forrásverzióhoz igazodik; eltérés esetén az angol normatív szöveg az irányadó.
 
 ## A dokumentum metaadatai
 
@@ -15,11 +15,11 @@ description: Az Open Manuscript Initiative specifikációinak azonosítóit, cí
 |---|---|
 | Dokumentumtípus | Irányítási regiszter |
 | Állapot | Draft (tervezet) |
-| Verzió | 0.15.0 |
+| Verzió | 0.16.0 |
 | Normatív nyelv | Angol |
 | A regiszter névtere | `OMI-SPEC` |
 | Hatókör | Normatív OMI-specifikációk és fenntartott specifikációazonosítók |
-| Utolsó frissítés | 2026. december 9. (SPEC-230, Draft 0.3.0) |
+| Utolsó frissítés | 2026. december 14. (SPEC-230 és SPEC-240, Draft 0.4.0) |
 
 ## 1. Cél
 
@@ -129,7 +129,7 @@ Az [aktuális követelményjegyzék JSON-formátumban](https://openmanuscript.or
 
 A [hivatkozások és a bibliográfia közös adatcserepróbája](../specifications/reference-library-registry.md#citation-library-comparison) az OMI-SPEC-210, 220 és 221 modellt együtt vizsgálja. A két mintakézirat egyetlen idézett fólióban tér el.
 
-A [december 14-i összevetés](./implementation-status-matrix.md#studio-reconciliation-2026-12-14) minden aktív tervezetet a Studio rögzített revíziójához mér. Az új, korlátozott publikációs ellenőrzések nem módosítják a Draft-verziókat, a normatív követelményazonosítókat vagy az életciklusállapotot.
+A [december 14-i összevetés](./implementation-status-matrix.md#studio-reconciliation-2026-12-14) minden aktív tervezetet a Studio rögzített revíziójához mér. A publikációs átadáshoz és a DOI szövegének és linkjének vizsgálatához új Draft-követelmények készültek; az életciklusállapot nem változott.
 
 ### 6.1 Alapok és alapvető szemantikai modellek
 
@@ -156,8 +156,8 @@ A [december 14-i összevetés](./implementation-status-matrix.md#studio-reconcil
 | `OMI-SPEC-220` | [Bibliográfiai rekordmodell](/docs/specifications/bibliographic-record-model/) | Aktív | Draft | 0.2.0 | `docs/specifications/bibliographic-record-model.md` |
 | `OMI-SPEC-221` | [Hivatkozási könyvtár és regiszter architektúrája](/docs/specifications/reference-library-registry/) | Aktív | Draft | 0.2.0 | `docs/specifications/reference-library-registry.md` |
 | `OMI-SPEC-225` | [Forrás- és származási modell](/docs/specifications/source-attribution-model/) | Aktív | Draft | 0.3.0 | `docs/specifications/source-attribution-model.md` |
-| `OMI-SPEC-230` | [Publikálási modell](/docs/specifications/publishing-model/) | Aktív | Draft | 0.3.0 | `docs/specifications/publishing-model.md` |
-| `OMI-SPEC-240` | [Megjelenítési és publikációs profilmodell](/docs/specifications/rendering-publication-profile-model/) | Aktív | Draft | 0.3.0 | `docs/specifications/rendering-publication-profile-model.md` |
+| `OMI-SPEC-230` | [Publikálási modell](/docs/specifications/publishing-model/) | Aktív | Draft | 0.4.0 | `docs/specifications/publishing-model.md` |
+| `OMI-SPEC-240` | [Megjelenítési és publikációs profilmodell](/docs/specifications/rendering-publication-profile-model/) | Aktív | Draft | 0.4.0 | `docs/specifications/rendering-publication-profile-model.md` |
 
 ### 6.3 Platform, adatcsere és megfelelőség
 
@@ -580,6 +580,7 @@ Az elfogadás önmagában egyetlen specifikáció életciklusállapotát sem mó
 
 | Verzió | Dátum | Összefoglaló |
 |---|---|---|
+| 0.16.0 | 2026-12-14 | A SPEC-230 és SPEC-240 0.4.0-s tervezetének nyilvántartásba vétele. |
 | 0.15.0 | 2026-12-09 | A publikációs modell 0.3.0-s tervezete rögzíti az ismételt PDF-átadás nyugtáinak ellenőrzését. |
 | 0.14.0 | 2026-12-09 | A fordítási modell 0.3.0-s tervezete rögzíti a több célbekezdés sorrendjét és közös jóváhagyását. |
 | 0.13.0 | 2026-12-08 | Az Alapelvek 0.3.0 tervezete két követelménnyel pontosítja a szerkesztői döntések alkalmazását. |
