@@ -2,29 +2,27 @@
 id: open-compute-interface
 title: OMI-SPEC-311 — Open Compute Interface
 sidebar_label: Open Compute Interface
-description: Informative reservation proposal for a bounded, provider-independent compute interface and its operation profiles.
+description: Informative reservation for a bounded, provider-independent compute interface and its operation profiles.
 ---
 
 # OMI-SPEC-311 — Open Compute Interface
 
-## Reservation under review
+## Reserved scope
 
-This page proposes reserving **OMI-SPEC-311** for the **Open Compute Interface**. The requested allocation is **Reserved**, with **Exploratory** lifecycle status. It is an informative scope and reservation record, not an accepted normative specification.
+The [Specification Registry](/docs/governance/specification-registry/) reserves **OMI-SPEC-311** for the **Open Compute Interface**. Its lifecycle is **Exploratory**. The allocation protects the identifier; the technical proposal is not normative.
 
-The reservation becomes official only when the change is accepted into the authoritative [Specification Registry](/docs/governance/specification-registry/) through its contribution and review process. An identifier appearing on this review branch does not establish a permanent allocation.
-
-The complete [proposal package on the review branch](https://github.com/open-manuscript-initiative/omi/tree/spec/reserve-311-open-compute/proposals/open-compute-interface) supplies candidate normative text, a Hungarian explanation, overlap and implementation analyses, schemas, fixtures and executable checks. The package revision is **0.1.1**. The technical proposal, schema and test-profile versions remain **0.1.0**; this reservation does not change the existing wire protocol tokens.
+The complete [proposal package](https://github.com/open-manuscript-initiative/omi/tree/b83ece27428e6d42798ccc9a3607ea85babd076b/proposals/open-compute-interface) supplies candidate normative text, a Hungarian explanation, overlap and implementation analyses, schemas, fixtures and executable checks. The package revision is **0.1.1**. The technical proposal, schema and test-profile versions remain **0.1.0**; this reservation does not change the existing wire protocol tokens.
 
 ## Document metadata
 
 | Field | Value |
 |---|---|
-| Proposed identifier | `OMI-SPEC-311` |
+| Identifier | `OMI-SPEC-311` |
 | Proposed title | Open Compute Interface |
-| Proposed allocation | Reserved |
+| Allocation | Reserved |
 | Lifecycle | Exploratory |
 | Accepted normative specification version | —; none |
-| Document type | Informative reservation proposal and scope record |
+| Document type | Informative reservation and scope record |
 | Language | English; the proposal package contains an informative Hungarian companion |
 | Proposed maintainer | OMI maintainers; a responsible editor is to be appointed before activation |
 | Proposal package revision | `0.1.1` |
@@ -87,7 +85,7 @@ Specification identity is separate from schema, profile, suite and software iden
 
 ## Expected artifacts and evidence
 
-The [review package](https://github.com/open-manuscript-initiative/omi/tree/spec/reserve-311-open-compute/proposals/open-compute-interface) includes or specifies:
+The [review package](https://github.com/open-manuscript-initiative/omi/tree/b83ece27428e6d42798ccc9a3607ea85babd076b/proposals/open-compute-interface) includes or specifies:
 
 - candidate English normative clauses and an informative Hungarian explanation;
 - a comparison with 230, 240, 310 and 350, with pinned source provenance;
@@ -102,11 +100,11 @@ The supplied checks do not attest a deployed institutional service, physical-dev
 
 ## Maintainer and adoption gates
 
-The proposed maintainer is **OMI maintainers**. No named person's editor appointment or technical approval is inferred from this reservation request.
+The proposed maintainer is **OMI maintainers**. No named person's editor appointment or technical approval is inferred from this reservation.
 
 The next review decisions are:
 
-1. Accept the reservation into the authoritative registry while keeping its allocation Reserved and lifecycle Exploratory.
+1. Keep the allocation Reserved and the lifecycle Exploratory until a separate activation decision.
 2. Appoint the responsible editor and confirm the execution boundary, title and relationship to the Platform API.
 3. Review the proposed clauses, parent-requirement applicability, role boundaries and differences from the pinned implementation.
 4. Review canonical schema/profile naming, cryptographic bindings, replay and restart behavior, resource limits and evidence requirements.

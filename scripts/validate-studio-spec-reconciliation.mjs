@@ -39,6 +39,7 @@ export function inspectReconciliation(report, inventory) {
   assert.deepEqual(report.models.map(row => row.identifier), inventory.map(model => model.identifier));
   for (const [i, row] of report.models.entries()) {
     const spec = inventory[i];
+    assert.equal(row.version, spec.version, row.identifier + ' review version differs from inventory');
     assert.match(row.version, /^\d+\.\d+\.\d+$/);
     for (const locale of Object.keys(labels)) {
       assert.ok(Object.hasOwn(labels[locale], row.classification));

@@ -8,6 +8,14 @@ description: A Studio 1.0 architektúra döntési nyilvántartása és a Phase A
 
 A jelenlegi kiadásjelöltben igazolt fejlesztéseket és a még szükséges átvételt az [aktuális 1.0-s ütemterv](../../roadmap-to-omi-1.0/) ismerteti. Az alábbi dátumozott szakaszok az adott felülvizsgálat eredményeit rögzítik.
 
+## Külső PDF-feldolgozás és publikációs bizonyítékok — 2026-12-14
+
+[ADR-039](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/47f30412f50c2707b8fb4ec91c49f04b6ae64004/docs/architecture/adr-039-open-compute.md) (javaslat; kísérleti szolgáltatók) · OMI-SPEC-311: Reserved / Exploratory · OMI-SPEC-230 `0.4.0` Draft · OMI-SPEC-240 `0.4.0` Draft
+
+**ADR-039 (az ADR-008/009, 014–017 és 019 pontosítása).** A helyi előnézet, a párosított munkaállomás és az elkülönített közös feldolgozás mellett külön választható a nem bizalmas HTML közvetlen exportja. Tilos automatikusan más feldolgozóra váltani. Az intézményi engedély a tagsághoz és a bemenethez kötött. A személyes jogosultság nem ad megbízáshoz kötött engedélyt. A személyes kulcsot a szolgáltató ellenőrzi; a Studio közbeiktatása kiterjesztené a bizalmi határt. Bizalmas használat, új művelet, tartós helyreállítás vagy stabil besorolás előtt új döntés kell. A 311-es azonosító lefoglalása nem igazol megfelelést.
+
+**ADR-010/019/021.** Az átadás, a nyilvános visszaolvasás és a megjelenítés hűsége külön bizonyítandó. A REQ-PUB-025/026 célhoz kötött nyugtát és részleges eredményeket, a REQ-RPP-251/252 külön felirat- és célvizsgálatot ír elő. Ezek az E02 kiegészítései; a kötelező feltételek módosításához külön döntés kell.
+
 ## Feldolgozási engedélyek, olvasói export és Windows-telepítés — 2026-12-13
 
 **ADR-015/017 — API és bizalmi határok.** A szabályok lekérdezését és a validátor próbáját is ugyanaz a kód kezelje a v1 és a korábbi címeken. A régi GET kérés egyszer, kizárólag a kiválasztott Studio szerver `404 NOT_FOUND` válasza után, az eredeti határidőn belül, változatlan hitelesítéssel engedhető meg. Tiltás vagy igazolatlan engedély esetén nincs feltöltés. A kliens nem ismételhet meg feldolgozási POST kérést másik címen vagy feldolgozón. A mintafájl és a végleges PDF ellenőrzése külön bizonyítékot igényel (ADR-009).

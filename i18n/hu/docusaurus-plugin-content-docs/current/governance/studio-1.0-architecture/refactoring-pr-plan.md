@@ -8,6 +8,14 @@ description: Függőségtudatos, kis és visszagörgethető pull requestekre bon
 
 A jelenlegi kiadásjelöltben igazolt fejlesztéseket és a még szükséges átvételt az [aktuális 1.0-s ütemterv](../../roadmap-to-omi-1.0/) ismerteti. Az alábbi dátumozott szakaszok az adott felülvizsgálat eredményeit rögzítik.
 
+## Külső PDF-feldolgozás és publikációs bizonyítékok — 2026-12-14
+
+[ADR-039](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/47f30412f50c2707b8fb4ec91c49f04b6ae64004/docs/architecture/adr-039-open-compute.md) (javaslat; kísérleti szolgáltatók) · OMI-SPEC-311: Reserved / Exploratory · OMI-SPEC-230 `0.4.0` Draft · OMI-SPEC-240 `0.4.0` Draft
+
+- C03–C05: a v1 sémákat vessük össze a tényleges elutasításokkal. Tesztelendő a letiltott személyes hozzáférés, a tagságváltás, a téves lenyomat, az elavult szerverválasztás és a visszavonás újraindítás után és eszközön is. Bizonytalan POST automatikusan nem ismételhető.
+- C06–C09/D08: ellenőrizzük különböző cikkek azonos nevű ábráit, a mellékletek sorrendcseréjét és a részleges átadást. A visszaigazolt, bizonytalan és meg nem kísérelt kimeneteket külön őrizzük meg. Ismétlés előtt ellenőrizzük a célt.
+- E02: kimenetenként rögzítsük a PDF lenyomatát, a vizsgálati tervet, a fizikai oldalt, külön a DOI-feliratot és a hivatkozás célját. Ez kiegészítő ellenőrzés. Marad a nyolc kötelező PKP-eredmény az archívumokkal és a 15 kézi feltétel.
+
 ## Feldolgozási engedélyek, olvasói export és Windows-telepítés — 2026-12-13
 
 **A09, C03–C05.** A szerver az új és a korábbi útvonalakat is szolgálja ki a kliensek v1-re állítása előtt. Az OpenAPI-leírást a futásidejű sémákkal kell összevetni. Mindkét címen tesztelendők az azonos engedélyek és a kérés törzsének feldolgozása előtti tiltás. A validátor mindkét POST útvonala feldolgozásnak számít, a szabályokat lekérdező GET vezérlőforgalom. A korábbi egyetlen GET-et rögzítő mérés olvasható marad, a kétszeres lekérdezés nem fogadható el. A végleges fájl ellenőrzéséhez külön minősíteni kell a licencelt motort és a profilokat.

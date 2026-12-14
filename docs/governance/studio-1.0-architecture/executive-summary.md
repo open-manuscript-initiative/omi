@@ -8,6 +8,12 @@ description: Executive summary of the Open Manuscript Studio 1.0 target architec
 
 The [current 1.0 roadmap](../../roadmap-to-omi-1.0/) lists the evidence for the current candidate and the remaining acceptance work. The dated checkpoints below record the findings at the time of each review.
 
+## External PDF processing and publication evidence — 2026-12-14
+
+[ADR-039](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/47f30412f50c2707b8fb4ec91c49f04b6ae64004/docs/architecture/adr-039-open-compute.md) (proposed; experimental providers) · OMI-SPEC-311: Reserved / Exploratory · OMI-SPEC-230 `0.4.0` Draft · OMI-SPEC-240 `0.4.0` Draft
+
+External PDF export is optional and limited to non-confidential work. Personal account eligibility and institutional job authorization are separate. The reserved interface has no normative version. The current drafts supersede earlier publication review references for new checks: verify illustrated JATS delivery per output and DOI labels separately from PDF links. These observations supplement E02 without changing Studio 1.0 release gates or granting Stable status.
+
 ## Processing permissions, reader exports and Windows installation — 2026-12-13
 
 An institution can keep collaboration online while refusing standalone document processing. Studio must check permission before a shared upload. A working validator connection or a passing reference sample says nothing about whether the final print PDF passed. Deploy the [RC13 versioned API](https://github.com/open-manuscript-initiative/open-manuscript-studio/pull/1478) before the new client. See the [target architecture](./target-architecture.md) for compatibility with older servers.

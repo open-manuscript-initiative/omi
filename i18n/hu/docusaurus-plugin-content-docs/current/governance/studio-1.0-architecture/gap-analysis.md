@@ -8,6 +8,14 @@ description: A jelenlegi Open Manuscript Studio implementáció és az 1.0 céla
 
 A jelenlegi kiadásjelöltben igazolt fejlesztéseket és a még szükséges átvételt az [aktuális 1.0-s ütemterv](../../roadmap-to-omi-1.0/) ismerteti. Az alábbi dátumozott szakaszok az adott felülvizsgálat eredményeit rögzítik.
 
+## Külső PDF-feldolgozás és publikációs bizonyítékok — 2026-12-14
+
+[ADR-039](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/47f30412f50c2707b8fb4ec91c49f04b6ae64004/docs/architecture/adr-039-open-compute.md) (javaslat; kísérleti szolgáltatók) · OMI-SPEC-311: Reserved / Exploratory · OMI-SPEC-230 `0.4.0` Draft · OMI-SPEC-240 `0.4.0` Draft
+
+A Studio javítási javaslata kizárja más tag jóváhagyásának használatát és az implicit személyes hozzáférést. A bevezetéshez konfiguráció és újraindítás kell. A kiadás letiltása nem érvényteleníti a már kiadott engedélyeket. A memóriában vezetett napló újraindítás után nem garantál egyszeri végrehajtást. A független együttműködési és eszközpróbák, valamint a megbízáshoz kötött jogosultság igazolása még hiányzik; bizalmas anyag kizárva.
+
+Az azonos fájlnév nem azonosítja a cikk mellékletét. A nyugta nélküli eredmény megerősítetlen; a nyilvános begyűjthetőséghez dokumentált hozzáférési körű olvasás kell. A helyes PDF-hivatkozás nem igazolja a látható DOI-t. Egyik megfigyelés sem igazolja a DOI feloldását.
+
 ## Feldolgozási engedélyek, olvasói export és Windows-telepítés — 2026-12-13
 
 **Feldolgozás és validálás — átállás és megerősítés.** Az RC13 a verziózott és a korábbi útvonalakat is kezeli. Telepítésenként ellenőrizni kell, hogy a [Studio #1478](https://github.com/open-manuscript-initiative/open-manuscript-studio/pull/1478) szerinti v1 és a korábbi útvonalak azonos szabályokat érvényesítenek, beleértve a tiltott kérés elutasítását a törzs feldolgozása előtt. Vizsgálandó a sikertelen lekérdezés, a munkamenet- és célváltás, valamint az automatikus próbaismétlés kizárása. A telepített, licencelt validátort független pozitív és negatív mintákkal kell minősíteni. Sem a sikeres kapcsolat, sem a mintafájl eredménye nem helyettesíti a végleges fájl előírt ellenőrzését.
