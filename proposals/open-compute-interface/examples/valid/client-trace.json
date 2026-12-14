@@ -1,0 +1,164 @@
+{
+  "traceVersion": "0.1.0",
+  "capabilities": {
+    "protocol": "omi-personal-pdf/1",
+    "operation": "renderPdf",
+    "profile": "render-pdf/1",
+    "input": "application/json",
+    "output": "application/pdf",
+    "renderer": "vivliostyle-cli",
+    "rendererVersion": "11.0.4",
+    "specimenOnly": false,
+    "region": "HU",
+    "currency": "EUR",
+    "costMicros": 250000,
+    "maxInputBytes": 1048576,
+    "maxOutputBytes": 2097152,
+    "retentionSeconds": 240,
+    "maxRenderSeconds": 60
+  },
+  "callerOrigin": "https://studio.example.org",
+  "providerOrigin": "https://pdf.example.org",
+  "job": "00112233445566778899aabbccddeeff",
+  "input": "54855df1027b46e5ef8452a811560e2993658f7e8f8834515a0d001c860f188d",
+  "attemptBudgetMs": 60000,
+  "events": [
+    {
+      "kind": "submit",
+      "atMs": 0,
+      "method": "PUT",
+      "origin": "https://pdf.example.org",
+      "path": "/omi/personal-pdf/v1/jobs/00112233445566778899aabbccddeeff",
+      "job": "00112233445566778899aabbccddeeff",
+      "input": "54855df1027b46e5ef8452a811560e2993658f7e8f8834515a0d001c860f188d",
+      "outcome": "accepted"
+    },
+    {
+      "kind": "receipt",
+      "atMs": 1,
+      "httpStatus": 202,
+      "receipt": {
+        "protocol": "omi-personal-pdf/1",
+        "job": "00112233445566778899aabbccddeeff",
+        "input": "54855df1027b46e5ef8452a811560e2993658f7e8f8834515a0d001c860f188d",
+        "status": "queued",
+        "progress": 0,
+        "output": null
+      }
+    },
+    {
+      "kind": "poll",
+      "atMs": 2,
+      "origin": "https://pdf.example.org",
+      "path": "/omi/personal-pdf/v1/jobs/00112233445566778899aabbccddeeff",
+      "job": "00112233445566778899aabbccddeeff",
+      "input": "54855df1027b46e5ef8452a811560e2993658f7e8f8834515a0d001c860f188d"
+    },
+    {
+      "kind": "receipt",
+      "atMs": 3,
+      "httpStatus": 200,
+      "receipt": {
+        "protocol": "omi-personal-pdf/1",
+        "job": "00112233445566778899aabbccddeeff",
+        "input": "54855df1027b46e5ef8452a811560e2993658f7e8f8834515a0d001c860f188d",
+        "status": "running",
+        "progress": 10,
+        "output": null
+      }
+    },
+    {
+      "kind": "poll",
+      "atMs": 4,
+      "origin": "https://pdf.example.org",
+      "path": "/omi/personal-pdf/v1/jobs/00112233445566778899aabbccddeeff",
+      "job": "00112233445566778899aabbccddeeff",
+      "input": "54855df1027b46e5ef8452a811560e2993658f7e8f8834515a0d001c860f188d"
+    },
+    {
+      "kind": "receipt",
+      "atMs": 5,
+      "httpStatus": 200,
+      "receipt": {
+        "protocol": "omi-personal-pdf/1",
+        "job": "00112233445566778899aabbccddeeff",
+        "input": "54855df1027b46e5ef8452a811560e2993658f7e8f8834515a0d001c860f188d",
+        "status": "completed",
+        "progress": 100,
+        "output": "c0054747bacc3b00059169db21fa28b05e47164403e1d9e27c77f703def4d090"
+      }
+    },
+    {
+      "kind": "artifact-fetch",
+      "atMs": 6,
+      "origin": "https://pdf.example.org",
+      "path": "/omi/personal-pdf/v1/jobs/00112233445566778899aabbccddeeff/artifact",
+      "job": "00112233445566778899aabbccddeeff",
+      "input": "54855df1027b46e5ef8452a811560e2993658f7e8f8834515a0d001c860f188d"
+    },
+    {
+      "kind": "verified",
+      "atMs": 59998,
+      "metadata": {
+        "status": 200,
+        "redirected": false,
+        "headers": [
+          {
+            "name": "content-type",
+            "value": "application/pdf"
+          },
+          {
+            "name": "content-length",
+            "value": "77"
+          },
+          {
+            "name": "x-omi-compute-profile",
+            "value": "render-pdf/1"
+          },
+          {
+            "name": "x-omi-compute-job",
+            "value": "00112233445566778899aabbccddeeff"
+          },
+          {
+            "name": "x-omi-compute-input",
+            "value": "54855df1027b46e5ef8452a811560e2993658f7e8f8834515a0d001c860f188d"
+          },
+          {
+            "name": "x-omi-compute-output",
+            "value": "c0054747bacc3b00059169db21fa28b05e47164403e1d9e27c77f703def4d090"
+          },
+          {
+            "name": "x-omi-pdf-renderer",
+            "value": "vivliostyle-cli"
+          },
+          {
+            "name": "x-omi-pdf-renderer-version",
+            "value": "11.0.4"
+          }
+        ]
+      },
+      "artifactBase64": "JVBERi0xLjcKU3ludGhldGljIHRyYW5zcG9ydCBmaXh0dXJlOyBubyBQREYgc3ludGF4IG9yIGZpZGVsaXR5IGNsYWltLgolJUVPRgo="
+    },
+    {
+      "kind": "attempt-timeout",
+      "atMs": 60000
+    },
+    {
+      "kind": "cleanup",
+      "atMs": 60001,
+      "independent": true,
+      "budgetMs": 5000,
+      "endAtMs": 61000,
+      "httpStatus": 204,
+      "method": "DELETE",
+      "origin": "https://pdf.example.org",
+      "path": "/omi/personal-pdf/v1/jobs/00112233445566778899aabbccddeeff",
+      "job": "00112233445566778899aabbccddeeff",
+      "input": "54855df1027b46e5ef8452a811560e2993658f7e8f8834515a0d001c860f188d"
+    },
+    {
+      "kind": "deliver",
+      "atMs": 61001
+    }
+  ]
+}

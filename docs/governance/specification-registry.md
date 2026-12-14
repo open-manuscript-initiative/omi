@@ -13,11 +13,11 @@ description: Authoritative registry of Open Manuscript Initiative specification 
 |---|---|
 | Document type | Governance registry |
 | Status | Draft |
-| Version | 0.16.0 |
+| Version | 0.17.0 |
 | Normative language | English |
 | Registry namespace | `OMI-SPEC` |
 | Applies to | Normative OMI specifications and reserved specification identifiers |
-| Last updated | 2026-12-14 (SPEC-230 and SPEC-240 Draft 0.4.0) |
+| Last updated | 2026-12-14 (SPEC-311 identifier reservation) |
 
 ## 1. Purpose
 
@@ -163,11 +163,14 @@ The [December 14 Studio reconciliation](./implementation-status-matrix.md#studio
 |---|---|---|---|---|---|
 | `OMI-SPEC-300` | [Plugin Architecture](/docs/specifications/plugin-architecture/) | Active | Draft | 0.2.0 | `docs/specifications/plugin-architecture.md` |
 | `OMI-SPEC-310` | [Platform API](/docs/specifications/platform-api/) | Active | Draft | 0.2.0 | `docs/specifications/api.md` |
+| `OMI-SPEC-311` | [Open Compute Interface](/docs/specifications/open-compute-interface/) | Reserved | Exploratory | — | `docs/specifications/open-compute-interface.md` |
 | `OMI-SPEC-320` | [File Format](/docs/specifications/file-format/) | Active | Draft | 0.3.0 | `docs/specifications/file-format.md` |
 | `OMI-SPEC-330` | [Container Architecture](/docs/specifications/container-architecture/) | Active | Draft | 0.2.0 | `docs/specifications/container-architecture.md` |
 | `OMI-SPEC-340` | [Import and Export Model](/docs/specifications/import-export-model/) | Active | Draft | 0.8.0 | `docs/specifications/import-export-model.md` |
 | `OMI-SPEC-350` | [Capability and Conformance Model](/docs/specifications/capability-conformance-model/) | Active | Draft | 0.2.0 | `docs/specifications/capability-conformance-model.md` |
 | `OMI-SPEC-360` | [Research Project Model](/docs/specifications/research-project-model/) | Active | Draft | 0.2.0 | `docs/specifications/research-project-model.md` |
+
+The Reserved OMI-SPEC-311 entry has no accepted normative version. Its canonical page records the allocation scope and links to the exploratory proposal package; it does not establish an implementation conformance target. The profiles, schemas and tests share this one specification identity.
 
 ## 7. Dependency registry
 
@@ -578,6 +581,7 @@ The adoption does not by itself change the lifecycle status of any specification
 
 | Version | Date | Summary |
 |---|---|---|
+| 0.17.0 | 2026-12-14 | Reserve OMI-SPEC-311, Open Compute Interface, as Exploratory; record an informative allocation page without activating a normative Draft or changing existing specification versions. |
 | 0.16.0 | 2026-12-14 | Register SPEC-230 and SPEC-240 Draft 0.4.0. |
 | 0.15.0 | 2026-12-09 | Records Publishing Model Draft 0.3.0 and reconciliation of interrupted PKP PDF transfers. |
 | 0.14.0 | 2026-12-09 | Records Translation Model Draft 0.3.0 and ordered target paragraph review. |

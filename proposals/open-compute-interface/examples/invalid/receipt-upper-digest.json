@@ -1,0 +1,8 @@
+{
+  "protocol": "omi-personal-pdf/1",
+  "job": "00112233445566778899aabbccddeeff",
+  "input": "54855DF1027B46E5EF8452A811560E2993658F7E8F8834515A0D001C860F188D",
+  "status": "completed",
+  "progress": 100,
+  "output": "c0054747bacc3b00059169db21fa28b05e47164403e1d9e27c77f703def4d090"
+}

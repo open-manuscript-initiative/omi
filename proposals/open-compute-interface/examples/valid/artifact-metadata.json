@@ -1,0 +1,38 @@
+{
+  "status": 200,
+  "redirected": false,
+  "headers": [
+    {
+      "name": "content-type",
+      "value": "application/pdf"
+    },
+    {
+      "name": "content-length",
+      "value": "77"
+    },
+    {
+      "name": "x-omi-compute-profile",
+      "value": "render-pdf/1"
+    },
+    {
+      "name": "x-omi-compute-job",
+      "value": "00112233445566778899aabbccddeeff"
+    },
+    {
+      "name": "x-omi-compute-input",
+      "value": "54855df1027b46e5ef8452a811560e2993658f7e8f8834515a0d001c860f188d"
+    },
+    {
+      "name": "x-omi-compute-output",
+      "value": "c0054747bacc3b00059169db21fa28b05e47164403e1d9e27c77f703def4d090"
+    },
+    {
+      "name": "x-omi-pdf-renderer",
+      "value": "vivliostyle-cli"
+    },
+    {
+      "name": "x-omi-pdf-renderer-version",
+      "value": "11.0.4"
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+[
+  {
+    "file": "valid/capabilities-personal.json",
+    "schema": "capabilities",
+    "valid": true
+  },
+  {
+    "file": "valid/capabilities-institutional.json",
+    "schema": "capabilities",
+    "valid": true
+  },
+  {
+    "file": "valid/capabilities-probe.json",
+    "schema": "capabilities",
+    "valid": true
+  },
+  {
+    "file": "valid/receipt-completed.json",
+    "schema": "job-receipt",
+    "valid": true
+  },
+  {
+    "file": "valid/receipt-queued.json",
+    "schema": "job-receipt",
+    "valid": true
+  },
+  {
+    "file": "valid/receipt-running.json",
+    "schema": "job-receipt",
+    "valid": true
+  },
+  {
+    "file": "valid/receipt-failed.json",
+    "schema": "job-receipt",
+    "valid": true
+  },
+  {
+    "file": "valid/receipt-cancelled.json",
+    "schema": "job-receipt",
+    "valid": true
+  },
+  {
+    "file": "valid/input-utf8.json",
+    "schema": "render-request",
+    "valid": true
+  },
+  {
+    "file": "valid/probe-input.json",
+    "schema": "render-request",
+    "valid": true
+  },
+  {
+    "file": "valid/artifact-metadata.json",
+    "schema": "artifact-metadata",
+    "valid": true
+  },
+  {
+    "file": "valid/client-trace.json",
+    "schema": "client-trace",
+    "valid": true
+  },
+  {
+    "file": "valid/client-trace-ambiguous.json",
+    "schema": "client-trace",
+    "valid": true
+  },
+  {
+    "file": "valid/provider-observation.json",
+    "schema": "provider-observation",
+    "valid": true
+  },
+  {
+    "file": "invalid/capabilities-fractional-cent.json",
+    "schema": "capabilities",
+    "valid": false
+  },
+  {
+    "file": "invalid/capabilities-unknown-field.json",
+    "schema": "capabilities",
+    "valid": false
+  },
+  {
+    "file": "invalid/capabilities-wrong-version.json",
+    "schema": "capabilities",
+    "valid": false
+  },
+  {
+    "file": "invalid/capabilities-institutional-currency.json",
+    "schema": "capabilities",
+    "valid": false
+  },
+  {
+    "file": "invalid/capabilities-duplicate-key.json",
+    "schema": "capabilities",
+    "valid": false
+  },
+  {
+    "file": "invalid/receipt-progress.json",
+    "schema": "job-receipt",
+    "valid": false
+  },
+  {
+    "file": "invalid/receipt-no-output.json",
+    "schema": "job-receipt",
+    "valid": false
+  },
+  {
+    "file": "invalid/receipt-upper-digest.json",
+    "schema": "job-receipt",
+    "valid": false
+  },
+  {
+    "file": "invalid/request-extra-field.json",
+    "schema": "render-request",
+    "valid": false
+  }
+]

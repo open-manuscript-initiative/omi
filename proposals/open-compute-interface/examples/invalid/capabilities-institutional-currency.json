@@ -1,0 +1,16 @@
+{
+  "protocol": "omi-institutional-pdf/1",
+  "operation": "renderPdf",
+  "profile": "render-pdf/1",
+  "input": "application/json",
+  "output": "application/pdf",
+  "renderer": "vivliostyle-cli",
+  "rendererVersion": "11.0.4",
+  "specimenOnly": false,
+  "region": "HU",
+  "costMicros": 0,
+  "retentionSeconds": 300,
+  "maxInputBytes": 16777216,
+  "maxOutputBytes": 33554432,
+  "currency": "EUR"
+}

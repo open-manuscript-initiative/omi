@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/omi-proposals/open-compute-interface/0.1.0/provider-observation.schema.json",
+  "title": "Bounded provider replay observations — not a wire message",
+  "description": "OCI-JOB, OCI-CLEANUP, OCI-AUTH. Single-process observation window for one job ID and credential owner. renderCount is the instrumented cumulative invocation count for this ID. The checker covers duplicate PUT, changed input/owner, deletion-before-PUT and replay refusal only within the recorded authorization/retention interval. It does not assert global exactly-once execution, a durable ledger, physical deletion or probe restart protection. For probe, issuedOrAdmittedAt is admission time; for private profiles it is authorization issuance.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "protocol": {
+      "enum": [
+        "omi-pdf-probe/1",
+        "omi-institutional-pdf/1",
+        "omi-personal-pdf/1"
+      ]
+    },
+    "job": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{32}$",
+      "minLength": 32,
+      "maxLength": 32
+    },
+    "issuedOrAdmittedAt": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "retentionSeconds": {
+      "type": "integer",
+      "minimum": 180,
+      "maximum": 300
+    },
+    "observations": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 128,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "PUT",
+              "DELETE",
+              "GET_ARTIFACT"
+            ]
+          },
+          "atSeconds": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "principal": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "input": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "status": {
+            "type": "integer",
+            "minimum": 100,
+            "maximum": 599
+          },
+          "renderCount": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "action",
+          "atSeconds",
+          "principal",
+          "input",
+          "status",
+          "renderCount"
+        ]
+      }
+    }
+  },
+  "required": [
+    "protocol",
+    "job",
+    "issuedOrAdmittedAt",
+    "retentionSeconds",
+    "observations"
+  ]
+}

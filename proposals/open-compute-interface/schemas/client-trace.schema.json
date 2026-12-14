@@ -1,0 +1,945 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/omi-proposals/open-compute-interface/0.1.0/client-trace.schema.json",
+  "title": "Remote client observation trace — not a wire message",
+  "description": "OCI-JOB, OCI-CLEANUP, OCI-ISOLATION. Local offline observations, with relative millisecond timestamps from attempt start. A verified event embeds actual artifact bytes in base64 and the public-header projection, so this checker rehashes them. Do not record manuscripts, credentials or other private session material. Observed facts are supplied by the tester: the format is not remote attestation or an API protocol.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "traceVersion": {
+      "const": "0.1.0"
+    },
+    "capabilities": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "protocol": {
+              "const": "omi-pdf-probe/1"
+            },
+            "operation": {
+              "const": "renderPdf"
+            },
+            "profile": {
+              "const": "render-pdf/1"
+            },
+            "input": {
+              "const": "application/json"
+            },
+            "output": {
+              "const": "application/pdf"
+            },
+            "renderer": {
+              "const": "vivliostyle-cli"
+            },
+            "rendererVersion": {
+              "const": "11.0.4"
+            },
+            "specimenOnly": {
+              "const": true
+            },
+            "costMicros": {
+              "const": 0
+            },
+            "retentionSeconds": {
+              "const": 300
+            },
+            "maxInputBytes": {
+              "const": 4096
+            },
+            "maxOutputBytes": {
+              "const": 4194304
+            }
+          },
+          "required": [
+            "protocol",
+            "operation",
+            "profile",
+            "input",
+            "output",
+            "renderer",
+            "rendererVersion",
+            "specimenOnly",
+            "costMicros",
+            "retentionSeconds",
+            "maxInputBytes",
+            "maxOutputBytes"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "protocol": {
+              "const": "omi-institutional-pdf/1"
+            },
+            "operation": {
+              "const": "renderPdf"
+            },
+            "profile": {
+              "const": "render-pdf/1"
+            },
+            "input": {
+              "const": "application/json"
+            },
+            "output": {
+              "const": "application/pdf"
+            },
+            "renderer": {
+              "const": "vivliostyle-cli"
+            },
+            "rendererVersion": {
+              "const": "11.0.4"
+            },
+            "specimenOnly": {
+              "const": false
+            },
+            "region": {
+              "enum": [
+                "AT",
+                "BE",
+                "BG",
+                "HR",
+                "CY",
+                "CZ",
+                "DE",
+                "DK",
+                "EE",
+                "ES",
+                "FI",
+                "FR",
+                "GR",
+                "HU",
+                "IE",
+                "IT",
+                "LT",
+                "LU",
+                "LV",
+                "MT",
+                "NL",
+                "PL",
+                "PT",
+                "RO",
+                "SE",
+                "SI",
+                "SK"
+              ]
+            },
+            "costMicros": {
+              "const": 0
+            },
+            "retentionSeconds": {
+              "const": 300
+            },
+            "maxInputBytes": {
+              "const": 16777216
+            },
+            "maxOutputBytes": {
+              "const": 33554432
+            }
+          },
+          "required": [
+            "protocol",
+            "operation",
+            "profile",
+            "input",
+            "output",
+            "renderer",
+            "rendererVersion",
+            "specimenOnly",
+            "region",
+            "costMicros",
+            "retentionSeconds",
+            "maxInputBytes",
+            "maxOutputBytes"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "protocol": {
+              "const": "omi-personal-pdf/1"
+            },
+            "operation": {
+              "const": "renderPdf"
+            },
+            "profile": {
+              "const": "render-pdf/1"
+            },
+            "input": {
+              "const": "application/json"
+            },
+            "output": {
+              "const": "application/pdf"
+            },
+            "renderer": {
+              "const": "vivliostyle-cli"
+            },
+            "rendererVersion": {
+              "const": "11.0.4"
+            },
+            "specimenOnly": {
+              "const": false
+            },
+            "region": {
+              "enum": [
+                "AT",
+                "BE",
+                "BG",
+                "HR",
+                "CY",
+                "CZ",
+                "DE",
+                "DK",
+                "EE",
+                "ES",
+                "FI",
+                "FR",
+                "GR",
+                "HU",
+                "IE",
+                "IT",
+                "LT",
+                "LU",
+                "LV",
+                "MT",
+                "NL",
+                "PL",
+                "PT",
+                "RO",
+                "SE",
+                "SI",
+                "SK"
+              ]
+            },
+            "currency": {
+              "const": "EUR"
+            },
+            "costMicros": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100000000,
+              "multipleOf": 10000,
+              "description": "Integer millionths of one euro, in exact whole-cent steps. One cent is 10000 micros."
+            },
+            "maxInputBytes": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 16777216
+            },
+            "maxOutputBytes": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 33554432
+            },
+            "retentionSeconds": {
+              "type": "integer",
+              "minimum": 180,
+              "maximum": 300
+            },
+            "maxRenderSeconds": {
+              "type": "integer",
+              "minimum": 15,
+              "maximum": 120
+            }
+          },
+          "required": [
+            "protocol",
+            "operation",
+            "profile",
+            "input",
+            "output",
+            "renderer",
+            "rendererVersion",
+            "specimenOnly",
+            "region",
+            "currency",
+            "costMicros",
+            "maxInputBytes",
+            "maxOutputBytes",
+            "retentionSeconds",
+            "maxRenderSeconds"
+          ]
+        }
+      ]
+    },
+    "callerOrigin": {
+      "type": "string",
+      "maxLength": 512
+    },
+    "providerOrigin": {
+      "type": "string",
+      "maxLength": 512
+    },
+    "job": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{32}$",
+      "minLength": 32,
+      "maxLength": 32
+    },
+    "input": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "minLength": 64,
+      "maxLength": 64
+    },
+    "attemptBudgetMs": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 120000
+    },
+    "events": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 512,
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "const": "submit"
+              },
+              "atMs": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "method": {
+                "const": "PUT"
+              },
+              "origin": {
+                "type": "string",
+                "maxLength": 512
+              },
+              "path": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "job": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{32}$",
+                "minLength": 32,
+                "maxLength": 32
+              },
+              "input": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$",
+                "minLength": 64,
+                "maxLength": 64
+              },
+              "outcome": {
+                "enum": [
+                  "accepted",
+                  "ambiguous",
+                  "rejected"
+                ]
+              }
+            },
+            "required": [
+              "kind",
+              "atMs",
+              "method",
+              "origin",
+              "path",
+              "job",
+              "input",
+              "outcome"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "const": "recover"
+              },
+              "atMs": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "origin": {
+                "type": "string",
+                "maxLength": 512
+              },
+              "path": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "job": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{32}$",
+                "minLength": 32,
+                "maxLength": 32
+              },
+              "input": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$",
+                "minLength": 64,
+                "maxLength": 64
+              }
+            },
+            "required": [
+              "kind",
+              "atMs",
+              "origin",
+              "path",
+              "job",
+              "input"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "const": "poll"
+              },
+              "atMs": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "origin": {
+                "type": "string",
+                "maxLength": 512
+              },
+              "path": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "job": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{32}$",
+                "minLength": 32,
+                "maxLength": 32
+              },
+              "input": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$",
+                "minLength": 64,
+                "maxLength": 64
+              }
+            },
+            "required": [
+              "kind",
+              "atMs",
+              "origin",
+              "path",
+              "job",
+              "input"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "const": "artifact-fetch"
+              },
+              "atMs": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "origin": {
+                "type": "string",
+                "maxLength": 512
+              },
+              "path": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "job": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{32}$",
+                "minLength": 32,
+                "maxLength": 32
+              },
+              "input": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$",
+                "minLength": 64,
+                "maxLength": 64
+              }
+            },
+            "required": [
+              "kind",
+              "atMs",
+              "origin",
+              "path",
+              "job",
+              "input"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "const": "receipt"
+              },
+              "atMs": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "httpStatus": {
+                "enum": [
+                  200,
+                  202
+                ]
+              },
+              "receipt": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "protocol": {
+                    "enum": [
+                      "omi-pdf-probe/1",
+                      "omi-institutional-pdf/1",
+                      "omi-personal-pdf/1"
+                    ]
+                  },
+                  "job": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{32}$",
+                    "minLength": 32,
+                    "maxLength": 32
+                  },
+                  "input": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$",
+                    "minLength": 64,
+                    "maxLength": 64
+                  },
+                  "status": {
+                    "enum": [
+                      "queued",
+                      "running",
+                      "completed",
+                      "failed",
+                      "cancelled"
+                    ]
+                  },
+                  "progress": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "output": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^[0-9a-f]{64}$",
+                        "minLength": 64,
+                        "maxLength": 64
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "protocol",
+                  "job",
+                  "input",
+                  "status",
+                  "progress",
+                  "output"
+                ],
+                "allOf": [
+                  {
+                    "if": {
+                      "properties": {
+                        "status": {
+                          "const": "completed"
+                        }
+                      },
+                      "required": [
+                        "status"
+                      ]
+                    },
+                    "then": {
+                      "properties": {
+                        "progress": {
+                          "const": 100
+                        },
+                        "output": {
+                          "type": "string",
+                          "pattern": "^[0-9a-f]{64}$",
+                          "minLength": 64,
+                          "maxLength": 64
+                        }
+                      }
+                    },
+                    "else": {
+                      "properties": {
+                        "progress": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 99
+                        },
+                        "output": {
+                          "type": "null"
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "required": [
+              "kind",
+              "atMs",
+              "httpStatus",
+              "receipt"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "const": "verified"
+              },
+              "atMs": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "metadata": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "status": {
+                    "type": "integer",
+                    "minimum": 100,
+                    "maximum": 599
+                  },
+                  "redirected": {
+                    "type": "boolean"
+                  },
+                  "headers": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 16,
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "name": {
+                          "enum": [
+                            "content-type",
+                            "content-length",
+                            "x-omi-compute-profile",
+                            "x-omi-compute-job",
+                            "x-omi-compute-input",
+                            "x-omi-compute-output",
+                            "x-omi-pdf-renderer",
+                            "x-omi-pdf-renderer-version"
+                          ]
+                        },
+                        "value": {
+                          "type": "string",
+                          "maxLength": 1024,
+                          "not": {
+                            "pattern": "[\\r\\n]"
+                          }
+                        }
+                      },
+                      "required": [
+                        "name",
+                        "value"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "status",
+                  "redirected",
+                  "headers"
+                ]
+              },
+              "artifactBase64": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "kind",
+              "atMs",
+              "metadata",
+              "artifactBase64"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "const": "cancel"
+              },
+              "atMs": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "kind",
+              "atMs"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "const": "invalidate"
+              },
+              "atMs": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "reason": {
+                "enum": [
+                  "snapshot",
+                  "account",
+                  "settings",
+                  "provider",
+                  "pairing"
+                ]
+              }
+            },
+            "required": [
+              "kind",
+              "atMs",
+              "reason"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "const": "attempt-timeout"
+              },
+              "atMs": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "kind",
+              "atMs"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "const": "failure"
+              },
+              "atMs": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "reason": {
+                "enum": [
+                  "authorization",
+                  "busy",
+                  "unavailable",
+                  "timeout",
+                  "cancelled",
+                  "integrity",
+                  "failed",
+                  "consent"
+                ]
+              }
+            },
+            "required": [
+              "kind",
+              "atMs",
+              "reason"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "const": "cleanup"
+              },
+              "atMs": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "independent": {
+                "type": "boolean"
+              },
+              "budgetMs": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5000
+              },
+              "endAtMs": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "httpStatus": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 100,
+                    "maximum": 599
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "method": {
+                "const": "DELETE"
+              },
+              "origin": {
+                "type": "string",
+                "maxLength": 512
+              },
+              "path": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "job": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{32}$",
+                "minLength": 32,
+                "maxLength": 32
+              },
+              "input": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$",
+                "minLength": 64,
+                "maxLength": 64
+              }
+            },
+            "required": [
+              "kind",
+              "atMs",
+              "independent",
+              "budgetMs",
+              "endAtMs",
+              "httpStatus",
+              "method",
+              "origin",
+              "path",
+              "job",
+              "input"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "const": "deliver"
+              },
+              "atMs": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "kind",
+              "atMs"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "const": "switch-provider"
+              },
+              "atMs": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "origin": {
+                "type": "string",
+                "maxLength": 512
+              }
+            },
+            "required": [
+              "kind",
+              "atMs",
+              "origin"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "const": "processing-api"
+              },
+              "atMs": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "inputBytes": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "outputBytes": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "providerCredentialSent": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "kind",
+              "atMs",
+              "inputBytes",
+              "outputBytes",
+              "providerCredentialSent"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "required": [
+    "traceVersion",
+    "capabilities",
+    "callerOrigin",
+    "providerOrigin",
+    "job",
+    "input",
+    "attemptBudgetMs",
+    "events"
+  ]
+}

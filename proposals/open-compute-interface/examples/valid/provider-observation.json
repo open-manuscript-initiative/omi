@@ -1,0 +1,72 @@
+{
+  "protocol": "omi-personal-pdf/1",
+  "job": "00112233445566778899aabbccddeeff",
+  "issuedOrAdmittedAt": 1797200000,
+  "retentionSeconds": 240,
+  "observations": [
+    {
+      "action": "PUT",
+      "atSeconds": 1797200001,
+      "principal": "synthetic-principal-a",
+      "input": "54855df1027b46e5ef8452a811560e2993658f7e8f8834515a0d001c860f188d",
+      "status": 202,
+      "renderCount": 1
+    },
+    {
+      "action": "PUT",
+      "atSeconds": 1797200002,
+      "principal": "synthetic-principal-a",
+      "input": "54855df1027b46e5ef8452a811560e2993658f7e8f8834515a0d001c860f188d",
+      "status": 200,
+      "renderCount": 1
+    },
+    {
+      "action": "GET_ARTIFACT",
+      "atSeconds": 1797200003,
+      "principal": "synthetic-principal-a",
+      "input": "54855df1027b46e5ef8452a811560e2993658f7e8f8834515a0d001c860f188d",
+      "status": 200,
+      "renderCount": 1
+    },
+    {
+      "action": "DELETE",
+      "atSeconds": 1797200004,
+      "principal": "synthetic-principal-a",
+      "input": "54855df1027b46e5ef8452a811560e2993658f7e8f8834515a0d001c860f188d",
+      "status": 204,
+      "renderCount": 1
+    },
+    {
+      "action": "PUT",
+      "atSeconds": 1797200005,
+      "principal": "synthetic-principal-a",
+      "input": "54855df1027b46e5ef8452a811560e2993658f7e8f8834515a0d001c860f188d",
+      "status": 410,
+      "renderCount": 1
+    },
+    {
+      "action": "GET_ARTIFACT",
+      "atSeconds": 1797200006,
+      "principal": "synthetic-principal-a",
+      "input": "54855df1027b46e5ef8452a811560e2993658f7e8f8834515a0d001c860f188d",
+      "status": 410,
+      "renderCount": 1
+    },
+    {
+      "action": "DELETE",
+      "atSeconds": 1797200007,
+      "principal": "synthetic-principal-a",
+      "input": "54855df1027b46e5ef8452a811560e2993658f7e8f8834515a0d001c860f188d",
+      "status": 204,
+      "renderCount": 1
+    },
+    {
+      "action": "PUT",
+      "atSeconds": 1797200008,
+      "principal": "synthetic-principal-b",
+      "input": "54855df1027b46e5ef8452a811560e2993658f7e8f8834515a0d001c860f188d",
+      "status": 401,
+      "renderCount": 1
+    }
+  ]
+}

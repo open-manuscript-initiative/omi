@@ -1,0 +1,176 @@
+{
+  "artifact": "informative-source-index",
+  "proposal": "open-compute-interface",
+  "proposalVersion": "0.1.0",
+  "retrievedOn": "2026-12-14",
+  "notes": [
+    "This is provenance metadata, not a normative compute message, registered OMI schema or conformance claim.",
+    "File hashes cover exact raw UTF-8 repository bytes; every OMI source was also checked against its Git blob SHA-1.",
+    "OMI current main is pinned separately from the requested December 13 Studio implementation baseline.",
+    "The issue is a mutable planning record. Its update timestamp and captured body digest do not make it an immutable specification.",
+    "At the captured registry 0.16.0 baseline, no OMI-SPEC identifier was allocated or reserved for this proposal. The later OMI-SPEC-311 reservation request is recorded separately in reservation.json; these source pins remain unchanged."
+  ],
+  "repositories": [
+    {
+      "repository": "open-manuscript-initiative/omi",
+      "refObserved": "main",
+      "commit": "d3cc789ecf760c1b6daa012057ee9bfde24e51dc",
+      "registryVersion": "0.16.0",
+      "url": "https://github.com/open-manuscript-initiative/omi/commit/d3cc789ecf760c1b6daa012057ee9bfde24e51dc"
+    },
+    {
+      "repository": "open-manuscript-initiative/open-manuscript-studio",
+      "refBasis": "merge of pull request 1486",
+      "commit": "1ae90cc26017e20815b8438cc8308232bbc8cd68",
+      "url": "https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/1ae90cc26017e20815b8438cc8308232bbc8cd68"
+    }
+  ],
+  "omiFiles": [
+    {
+      "path": "docs/specifications/publishing-model.md",
+      "url": "https://github.com/open-manuscript-initiative/omi/blob/d3cc789ecf760c1b6daa012057ee9bfde24e51dc/docs/specifications/publishing-model.md",
+      "byteLength": 26481,
+      "gitBlobSha": "32a72668506d543ea064ee13a01abe058f728829",
+      "sha256": "63fe9468fb3397960268f257f11c1a9a6748b276da676bdb2184563d6f8bf580",
+      "kind": "OMI-SPEC-230",
+      "declaredVersion": "0.4.0",
+      "sourceCommit": "d3cc789ecf760c1b6daa012057ee9bfde24e51dc"
+    },
+    {
+      "path": "docs/specifications/rendering-publication-profile-model.md",
+      "url": "https://github.com/open-manuscript-initiative/omi/blob/d3cc789ecf760c1b6daa012057ee9bfde24e51dc/docs/specifications/rendering-publication-profile-model.md",
+      "byteLength": 66534,
+      "gitBlobSha": "9b428485713481be491b34c6b061d3ed7daddaf5",
+      "sha256": "37111ea32e3c9ed9e137a09a7a5831eebcd6d591e211e869d2d74271c327122d",
+      "kind": "OMI-SPEC-240",
+      "declaredVersion": "0.4.0",
+      "sourceCommit": "d3cc789ecf760c1b6daa012057ee9bfde24e51dc"
+    },
+    {
+      "path": "docs/specifications/api.md",
+      "url": "https://github.com/open-manuscript-initiative/omi/blob/d3cc789ecf760c1b6daa012057ee9bfde24e51dc/docs/specifications/api.md",
+      "byteLength": 14320,
+      "gitBlobSha": "2065d866bb26abb7f8a9e6a410a68b40c4f67f42",
+      "sha256": "43e0541d6c82f8092ee97de24f04444a865300c19503a2312f56d889b55b128c",
+      "kind": "OMI-SPEC-310",
+      "declaredVersion": "0.2.0",
+      "sourceCommit": "d3cc789ecf760c1b6daa012057ee9bfde24e51dc"
+    },
+    {
+      "path": "docs/specifications/capability-conformance-model.md",
+      "url": "https://github.com/open-manuscript-initiative/omi/blob/d3cc789ecf760c1b6daa012057ee9bfde24e51dc/docs/specifications/capability-conformance-model.md",
+      "byteLength": 24348,
+      "gitBlobSha": "3f5f9c47db44923a3a44c4b5ba6bc7f54d2d1af2",
+      "sha256": "adedbb7e1f75d419fbcc81819dcdc7047e76ad3395c6204ae8132c95efc562b7",
+      "kind": "OMI-SPEC-350",
+      "declaredVersion": "0.2.0",
+      "sourceCommit": "d3cc789ecf760c1b6daa012057ee9bfde24e51dc"
+    },
+    {
+      "path": "docs/governance/specification-template.md",
+      "url": "https://github.com/open-manuscript-initiative/omi/blob/d3cc789ecf760c1b6daa012057ee9bfde24e51dc/docs/governance/specification-template.md",
+      "byteLength": 24414,
+      "gitBlobSha": "37f79fca5487dc7239379112c81ed55989bae3a3",
+      "sha256": "8aeed90cee95b85e22bb52e8da42c946116ab74abb8c52b71980265d217a8c8d",
+      "kind": "governance",
+      "declaredVersion": null,
+      "sourceCommit": "d3cc789ecf760c1b6daa012057ee9bfde24e51dc"
+    },
+    {
+      "path": "docs/governance/style-guide.md",
+      "url": "https://github.com/open-manuscript-initiative/omi/blob/d3cc789ecf760c1b6daa012057ee9bfde24e51dc/docs/governance/style-guide.md",
+      "byteLength": 34177,
+      "gitBlobSha": "d41e929eeeb26251095c207bca5dae626a5eb5fd",
+      "sha256": "c11d84f6ae98093f5a97c3bbe8fc41abcd812564d3bd73f6ca8e7ee2e3ebce8a",
+      "kind": "governance",
+      "declaredVersion": null,
+      "sourceCommit": "d3cc789ecf760c1b6daa012057ee9bfde24e51dc"
+    },
+    {
+      "path": "docs/governance/specification-lifecycle.md",
+      "url": "https://github.com/open-manuscript-initiative/omi/blob/d3cc789ecf760c1b6daa012057ee9bfde24e51dc/docs/governance/specification-lifecycle.md",
+      "byteLength": 17566,
+      "gitBlobSha": "5782720d99003d6db919becfd56dc093075dbd44",
+      "sha256": "4da71bf730f3a820ad93ef83ea0db7f5ce65ad4c893bde2c172395890f3d8891",
+      "kind": "governance",
+      "declaredVersion": null,
+      "sourceCommit": "d3cc789ecf760c1b6daa012057ee9bfde24e51dc"
+    },
+    {
+      "path": "docs/governance/implementation-status-matrix.md",
+      "url": "https://github.com/open-manuscript-initiative/omi/blob/d3cc789ecf760c1b6daa012057ee9bfde24e51dc/docs/governance/implementation-status-matrix.md",
+      "byteLength": 57796,
+      "gitBlobSha": "f63b02334c69fb46f16b4da776e0c461927445ef",
+      "sha256": "dffe2961cb97c20978a45216e587d8f02b6fef94228c978ec92249e2d5d3301e",
+      "kind": "implementation-evidence",
+      "declaredVersion": null,
+      "sourceCommit": "d3cc789ecf760c1b6daa012057ee9bfde24e51dc"
+    },
+    {
+      "path": "docs/governance/specification-registry.md",
+      "url": "https://github.com/open-manuscript-initiative/omi/blob/d3cc789ecf760c1b6daa012057ee9bfde24e51dc/docs/governance/specification-registry.md",
+      "byteLength": 29638,
+      "gitBlobSha": "6a0f802d779be4bc3a4bca9cea21aa31a4f7f749",
+      "sha256": "bb646feead27dd1874c919d1daede333aa10aa385f97e72cc07c782f69c5c5c6",
+      "kind": "registry",
+      "declaredVersion": "0.16.0",
+      "sourceCommit": "d3cc789ecf760c1b6daa012057ee9bfde24e51dc"
+    }
+  ],
+  "studioPullRequests": [
+    {
+      "number": 1482,
+      "title": "LCC-13a: verify local PDF jobs against the exact request and returned bytes",
+      "url": "https://github.com/open-manuscript-initiative/open-manuscript-studio/pull/1482",
+      "merged": true,
+      "mergedAt": "2026-12-13T16:23:54Z",
+      "mergeCommit": "7916e2bf7ab4483e3e467c009a812168e12aceee",
+      "headCommit": "3ec1d2cb9234da79c11290748bdfc007d6cace27"
+    },
+    {
+      "number": 1483,
+      "title": "LCC-12e: preserve footnote navigation when exporting individual articles",
+      "url": "https://github.com/open-manuscript-initiative/open-manuscript-studio/pull/1483",
+      "merged": true,
+      "mergedAt": "2026-12-13T16:50:55Z",
+      "mergeCommit": "708c437121597e39a6603f8564175b4fd6e398fe",
+      "headCommit": "57b78878ba37045b89b572f295d05e53a6921157"
+    },
+    {
+      "number": 1484,
+      "title": "LCC-13b: discover HTTPS providers and verify the full PDF test job lifecycle",
+      "url": "https://github.com/open-manuscript-initiative/open-manuscript-studio/pull/1484",
+      "merged": true,
+      "mergedAt": "2026-12-13T17:44:17Z",
+      "mergeCommit": "236d7d1c558f0fbb037b8431bb35165a04687a0f",
+      "headCommit": "784fc2a307c66d7a3bcd881eac373d9be30e9625"
+    },
+    {
+      "number": 1485,
+      "title": "LCC-13c: authorize one institutional PDF export for an approved manuscript snapshot",
+      "url": "https://github.com/open-manuscript-initiative/open-manuscript-studio/pull/1485",
+      "merged": true,
+      "mergedAt": "2026-12-13T18:41:43Z",
+      "mergeCommit": "70968b69385a7534fd548948ad7e5e8f08bc1bd6",
+      "headCommit": "2c9bdc302ea86c30f3647c4df9ba9a13e6fdbb76"
+    },
+    {
+      "number": 1486,
+      "title": "LCC-13d: verify the fee and resource limits before a direct PDF export to a personal VPS or provider",
+      "url": "https://github.com/open-manuscript-initiative/open-manuscript-studio/pull/1486",
+      "merged": true,
+      "mergedAt": "2026-12-13T19:14:00Z",
+      "mergeCommit": "1ae90cc26017e20815b8438cc8308232bbc8cd68",
+      "headCommit": "26e826250ad7de26ffa9b04709caabf36de53b4b"
+    }
+  ],
+  "planningIssue": {
+    "repository": "open-manuscript-initiative/open-manuscript-studio",
+    "number": 1391,
+    "url": "https://github.com/open-manuscript-initiative/open-manuscript-studio/issues/1391",
+    "title": "LCC-01–13: Local-first client computing, open compute providers and coordination-only Studio server",
+    "updatedAtObserved": "2026-12-13T05:19:50Z",
+    "capturedBodySha256": "bca274ff881c74b251e9084e0136ee1b86c95a218a255ee88aff18b20a401586",
+    "mutable": true
+  }
+}

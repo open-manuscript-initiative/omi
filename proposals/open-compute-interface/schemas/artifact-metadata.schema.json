@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/omi-proposals/open-compute-interface/0.1.0/artifact-metadata.schema.json",
+  "title": "Artifact HTTP observation — not a wire message",
+  "description": "OCI-ARTIFACT. A local projection of eight public verification headers, with names lowercased and repeated fields preserved as separate entries. Do not copy Authorization/Cookie headers. This is NOT a new HTTP response body. Successful use additionally requires exactly one occurrence of every field, status 200, no redirect, exact media type/renderer/length/framing and matching SHA-256 of actual bytes and completed receipt.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "status": {
+      "type": "integer",
+      "minimum": 100,
+      "maximum": 599
+    },
+    "redirected": {
+      "type": "boolean"
+    },
+    "headers": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 16,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "enum": [
+              "content-type",
+              "content-length",
+              "x-omi-compute-profile",
+              "x-omi-compute-job",
+              "x-omi-compute-input",
+              "x-omi-compute-output",
+              "x-omi-pdf-renderer",
+              "x-omi-pdf-renderer-version"
+            ]
+          },
+          "value": {
+            "type": "string",
+            "maxLength": 1024,
+            "not": {
+              "pattern": "[\\r\\n]"
+            }
+          }
+        },
+        "required": [
+          "name",
+          "value"
+        ]
+      }
+    }
+  },
+  "required": [
+    "status",
+    "redirected",
+    "headers"
+  ]
+}
