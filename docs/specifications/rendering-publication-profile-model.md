@@ -30,7 +30,7 @@ keywords:
 | Normative language | English |
 | Editors | Open Manuscript Initiative maintainers |
 | Last updated | 2026-12-14 |
-| Replaces | 0.2.0 Draft |
+| Replaces | 0.3.0 Draft |
 | Replaced by | None |
 | Depends on | `OMI-SPEC-100`, `OMI-SPEC-140`, `OMI-SPEC-210` |
 | Used by | `OMI-SPEC-230` |
@@ -1108,6 +1108,7 @@ The [Studio provider environment receipt](https://github.com/open-manuscript-ini
 
 ## 22. Change history
 
+- **0.4.0 — 2026-12-14:** Added REQ-RPP-251 and REQ-RPP-252 for component-specific identifier labels and targets and independent observations on the exact artifact.
 - **0.3.0 — 2026-12-08:** Added three requirements and a reference review of the final PDF's physical page boxes. The configuration profile remains at 0.1.0.
 
 - **0.2.0 — 2026-11-29:** Added 16 permanent requirements and bounded cascade, geometry, press and capability review profile; Draft retained.

@@ -19,7 +19,7 @@ sidebar_position: 16
 | Normative language | English |
 | Editors | OMI maintainers |
 | Last updated | 2026-12-14 |
-| Replaces | 0.2.0 Draft |
+| Replaces | 0.3.0 Draft |
 | Depends on | OMI-SPEC-100, OMI-SPEC-140, OMI-SPEC-180, OMI-SPEC-210, OMI-SPEC-240, OMI-SPEC-320 |
 | Schema | [Bounded publication release schema](https://openmanuscript.org/schemas/omi-publication-release-0.1.schema.json) |
 | Profile | `urn:omi:profile:publication-release-review:0.1.0` (unapproved review profile) |

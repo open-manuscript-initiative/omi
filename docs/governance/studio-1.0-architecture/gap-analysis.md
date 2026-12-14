@@ -8,6 +8,14 @@ description: Evidence-based gap analysis between the audited Open Manuscript Stu
 
 The [current 1.0 roadmap](../../roadmap-to-omi-1.0/) lists the evidence for the current candidate and the remaining acceptance work. The dated checkpoints below record the findings at the time of each review.
 
+## External PDF processing and publication evidence — 2026-12-14
+
+[ADR-039](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/47f30412f50c2707b8fb4ec91c49f04b6ae64004/docs/architecture/adr-039-open-compute.md) (proposed; experimental providers) · OMI-SPEC-311: Reserved / Exploratory · OMI-SPEC-230 `0.4.0` Draft · OMI-SPEC-240 `0.4.0` Draft
+
+The proposed Studio fix rejects cross-member approvals and implicit personal access. Deployment still needs configuration and restart. Disabling issuance does not cancel outstanding permits. A volatile ledger cannot guarantee exactly-once execution across restarts. Independent provider interoperability, device tests and assignment-specific authority remain open; exclude confidential work.
+
+A matching filename cannot identify an article asset. Missing receipts stay unconfirmed; public harvesting needs a scoped read. A correct PDF link alone leaves the visible DOI unverified. Neither observation establishes registry resolution.
+
 ## Processing permissions, reader exports and Windows installation — 2026-12-13
 
 **Compute and validation — HARDEN.** RC13 includes both v1 and legacy routes. Verify on each installation that the aliases introduced in [Studio #1478](https://github.com/open-manuscript-initiative/open-manuscript-studio/pull/1478) enforce the same policy, including denial before parsing. Check unavailable discovery, session and destination changes, and no automatic replay of a probe. Qualify the actual licensed validator with independent positive and negative samples. A successful connection or pinned sample cannot satisfy required final-file validation.

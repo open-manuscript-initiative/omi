@@ -8,6 +8,14 @@ description: Dependency-aware plan of small, testable, reversible pull requests 
 
 The [current 1.0 roadmap](../../roadmap-to-omi-1.0/) lists the evidence for the current candidate and the remaining acceptance work. The dated checkpoints below record the findings at the time of each review.
 
+## External PDF processing and publication evidence — 2026-12-14
+
+[ADR-039](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/47f30412f50c2707b8fb4ec91c49f04b6ae64004/docs/architecture/adr-039-open-compute.md) (proposed; experimental providers) · OMI-SPEC-311: Reserved / Exploratory · OMI-SPEC-230 `0.4.0` Draft · OMI-SPEC-240 `0.4.0` Draft
+
+- C03–C05: compare v1 schemas with runtime denials. Test disabled personal access, membership changes, wrong digest, stale selection and revocation. Repeat across restart and on devices. Never replay an uncertain POST automatically.
+- C06–C09/D08: test same-name figures across articles, reordered dependencies and partial delivery. Retain confirmed receipts separately from unconfirmed and unattempted outputs. Inspect the destination before retry.
+- E02: record PDF digest, inspection plan, physical page and independent DOI label/target results for each artifact. Keep these checks supplemental. Retain eight mandatory PKP results and archives and 15 manual gates.
+
 ## Processing permissions, reader exports and Windows installation — 2026-12-13
 
 **A09, C03–C05.** Deploy both API aliases before switching clients to v1. Compare OpenAPI with the runtime schemas and test both routes for equal permissions and denial before parsing. Count both validator POSTs as processing and the policy GET as control traffic. Keep older single-GET receipts readable; reject duplicate probes in a shared measurement. Require independent qualification of the licensed engine and profiles before relying on final-file validation.

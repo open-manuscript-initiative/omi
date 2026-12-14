@@ -8,6 +8,17 @@ description: Proposed target architecture for stabilizing the working Open Manus
 
 The [current 1.0 roadmap](../../roadmap-to-omi-1.0/) lists the evidence for the current candidate and the remaining acceptance work. The dated checkpoints below record the findings at the time of each review.
 
+## External PDF processing and publication evidence — 2026-12-14
+
+[ADR-039](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/47f30412f50c2707b8fb4ec91c49f04b6ae64004/docs/architecture/adr-039-open-compute.md) (proposed; experimental providers) · OMI-SPEC-311: Reserved / Exploratory · OMI-SPEC-230 `0.4.0` Draft · OMI-SPEC-240 `0.4.0` Draft
+
+The three built-in paths remain. Direct external PDF export is a separate opt-in for reviewed, non-confidential snapshots. Studio does not relay HTML, provider keys or PDF bytes. The platform adapter captures caller and server selection; recheck before sending. Probes use a fixed sample only.
+
+- Personal web/native: authenticated `GET /api/v1/publication/personal-pdf` checks explicit deployment opt-in and account eligibility only. Confirm destination and job separately; revoke the HMAC key at the provider.
+- Institutional web: `GET /api/v1/publication/institutional-pdf` discovers the destination. POST on that path checks current membership and approved digest together before issuing a short-lived Ed25519 permit bound to destination, region, job, input and proof. Native institutional simulation stays offline.
+
+Bind article XML and ordered dependency digests to the installation, publication and build. Preserve each output independently. Derive DOI label and link from the same component assertion; inspect both on the exact PDF and each slice. No receipt authorizes publication.
+
 ## Processing permissions, reader exports and Windows installation — 2026-12-13
 
 **Server policy.** Before each shared processing request, verify permission on the selected server. Unverified or denied permission stops that operation. In `coordination-only` mode the API authenticates and refuses standalone processing before body parsing. Collaboration and publication acceptance retain their own checks. The seven permissions include `pressPdf`, which also covers validator inspection and a pinned specimen test. Neither result qualifies the final PDF/X file.

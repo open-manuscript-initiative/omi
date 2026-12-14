@@ -8,6 +8,17 @@ description: Az Open Manuscript Studio 1.0 javasolt célarchitektúrája a műk�
 
 A jelenlegi kiadásjelöltben igazolt fejlesztéseket és a még szükséges átvételt az [aktuális 1.0-s ütemterv](../../roadmap-to-omi-1.0/) ismerteti. Az alábbi dátumozott szakaszok az adott felülvizsgálat eredményeit rögzítik.
 
+## Külső PDF-feldolgozás és publikációs bizonyítékok — 2026-12-14
+
+[ADR-039](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/47f30412f50c2707b8fb4ec91c49f04b6ae64004/docs/architecture/adr-039-open-compute.md) (javaslat; kísérleti szolgáltatók) · OMI-SPEC-311: Reserved / Exploratory · OMI-SPEC-230 `0.4.0` Draft · OMI-SPEC-240 `0.4.0` Draft
+
+A három beépített út megmarad. A közvetlen külső PDF-export külön választható, ellenőrzött, nem bizalmas pillanatképhez. A Studio nem közvetíti a HTML-t, a szolgáltatói kulcsot vagy a PDF-et. A platformadapter rögzíti a hívót és a szerverválasztást; küldés előtt újra ellenőrizni kell őket. A próba csak rögzített mintát használhat.
+
+- Személyes webes és natív kliens: a hitelesített `GET /api/v1/publication/personal-pdf` csak a telepítés kifejezett engedélyét és a fiók jogosultságát ellenőrzi. A célt és a feladatot külön jóvá kell hagyni; a HMAC-kulcs a szolgáltatónál vonható vissza.
+- Intézményi web: a `GET /api/v1/publication/institutional-pdf` a célt adja meg. Ugyanitt a POST együtt ellenőrzi az aktuális tagságot és a jóváhagyott lenyomatot. A rövid életű Ed25519-engedély a célhoz, régióhoz, feladathoz, bemenethez és igazoláshoz kötött. A natív intézményi szimuláció offline marad.
+
+A cikk XML-jének és a kapcsolódó fájlok rendezett listájának lenyomatait a telepítéshez, publikációhoz és buildhez kell kötni. Minden kimenet eredménye külön tárolandó. A DOI-felirat és a hivatkozás ugyanazon komponens adatából származzon; mindkettőt külön ellenőrizni kell a végleges PDF-en és minden kivágaton. A nyugta nem engedélyezi a publikálást.
+
 ## Feldolgozási engedélyek, olvasói export és Windows-telepítés — 2026-12-13
 
 **Szerveres szabályok.** Minden új szerveres feldolgozás előtt a kiválasztott szerveren kell ellenőrizni az engedélyt. Ha az engedély hiányzik vagy nem ellenőrizhető, a művelet leáll. A `coordination-only` módban az API hitelesítés után, még a kérés törzsének feldolgozása előtt elutasítja az önálló feldolgozási kéréseket. Az együttműködés és a kiadványok átvétele továbbra is a saját szabályait követi. A hét engedély közül a `pressPdf` vonatkozik a validátor lekérdezésére és a rögzített mintafájl vizsgálatára is. Egyik eredmény sem igazolja a végleges PDF/X megfelelőségét.

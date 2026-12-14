@@ -24,3 +24,12 @@ test('missing models, wrong-owner requirement IDs and conformance inflation are 
   wrongOwner.models.find(x => x.identifier === 'OMI-SPEC-230').requirements = ['REQ-TRN-084'];
   assert.throws(() => inspectReconciliation(wrongOwner, inventory), /REQ-TRN-084/);
 });
+
+test('a stale publication or rendering review cannot cover a newer draft', async () => {
+  const inventory = await collectRequirementInventory();
+  for (const id of ['OMI-SPEC-230', 'OMI-SPEC-240']) {
+    const report = JSON.parse(await readFile(reportUrl, 'utf8'));
+    report.models.find(row => row.identifier === id).version = '0.3.0';
+    assert.throws(() => inspectReconciliation(report, inventory), new RegExp(id + ' review version'));
+  }
+});

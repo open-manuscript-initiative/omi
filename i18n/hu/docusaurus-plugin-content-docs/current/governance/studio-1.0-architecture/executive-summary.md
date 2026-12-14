@@ -8,6 +8,12 @@ description: Az Open Manuscript Studio 1.0 célarchitektúrájának, fő kockáz
 
 A jelenlegi kiadásjelöltben igazolt fejlesztéseket és a még szükséges átvételt az [aktuális 1.0-s ütemterv](../../roadmap-to-omi-1.0/) ismerteti. Az alábbi dátumozott szakaszok az adott felülvizsgálat eredményeit rögzítik.
 
+## Külső PDF-feldolgozás és publikációs bizonyítékok — 2026-12-14
+
+[ADR-039](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/47f30412f50c2707b8fb4ec91c49f04b6ae64004/docs/architecture/adr-039-open-compute.md) (javaslat; kísérleti szolgáltatók) · OMI-SPEC-311: Reserved / Exploratory · OMI-SPEC-230 `0.4.0` Draft · OMI-SPEC-240 `0.4.0` Draft
+
+A külső PDF-export választható, kizárólag nem bizalmas anyaghoz. A személyes fiók jogosultsága és az intézményi feladat engedélyezése külön döntés. A lefoglalt interfésznek nincs normatív verziója. Új vizsgálatnál a korábbi hivatkozásokat a fenti tervezetek váltják fel: az ábrás JATS átadását kimenetenként, a DOI-feliratokat a PDF-hivatkozásoktól külön ellenőrizzük. Ez kiegészíti az E02-t, nem változtat a Studio 1.0 kiadási feltételein és nem ad stabil besorolást.
+
 ## Feldolgozási engedélyek, olvasói export és Windows-telepítés — 2026-12-13
 
 Az intézmény a közös szerkesztés fenntartása mellett letilthatja az önálló szerveres dokumentumfeldolgozást. A Studio feltöltés előtt ellenőrzi az engedélyt. A működő validátorkapcsolat vagy a sikeres mintavizsgálat nem igazolja a végleges nyomdai PDF megfelelőségét. Az RC13-ban elérhető [verziózott API-t](https://github.com/open-manuscript-initiative/open-manuscript-studio/pull/1478) az új kliens előtt telepítsd. A [célarchitektúra](./target-architecture.md) részletezi a korábbi kiszolgálók kezelését.

@@ -8,6 +8,14 @@ description: Proposed architecture decision record register for the Studio 1.0 s
 
 The [current 1.0 roadmap](../../roadmap-to-omi-1.0/) lists the evidence for the current candidate and the remaining acceptance work. The dated checkpoints below record the findings at the time of each review.
 
+## External PDF processing and publication evidence — 2026-12-14
+
+[ADR-039](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/47f30412f50c2707b8fb4ec91c49f04b6ae64004/docs/architecture/adr-039-open-compute.md) (proposed; experimental providers) · OMI-SPEC-311: Reserved / Exploratory · OMI-SPEC-230 `0.4.0` Draft · OMI-SPEC-240 `0.4.0` Draft
+
+**ADR-039 (refines ADR-008/009, 014–017 and 019).** Keep local preview, paired workstation and isolated shared processing. Permit a separate, explicitly chosen direct export of non-confidential HTML. Never fall back to another processor. Institutional issuance binds membership and input; personal eligibility does not authorize an assignment. A personal provider checks its own key. Relaying that key through Studio would broaden its trust boundary. Revisit before confidential use, new operations, durable recovery or promotion. The 311 reservation grants no conformance status.
+
+**ADR-010/019/021.** Separate delivery, public readback and rendered fidelity. REQ-PUB-025/026 require scoped receipts and partial outcomes. REQ-RPP-251/252 separate identifier text from its target. These checks supplement E02; changing mandatory gates requires another decision.
+
 ## Processing permissions, reader exports and Windows installation — 2026-12-13
 
 **ADR-015/017 — API and trust.** Apply additive v1 to processing policy discovery and validator connection checks. Retain the old paths as shared handlers. A single compatibility GET on the selected server requires a Studio `404 NOT_FOUND` response, the original deadline and unchanged credentials. A denied or unverified policy cannot authorize a shared upload. Never retry a processing POST on a different route or processor. A reference sample and the finished PDF require separate evidence (ADR-009).
