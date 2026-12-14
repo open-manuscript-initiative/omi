@@ -36,3 +36,7 @@ Az `OMI-SPEC-180` egy kézirat hibáit és ellenőrzöttségét írja le; az `OM
 Még szükséges a képesség- és bizonyítéksémák jóváhagyása, tesztjegyzékek és futtatók kialakítása, a követelmények teljes lefedése, a független ellenőrzés szabályai és a kompatibilitási tesztkészlet. Az OMI 1.0 megfelelőségét nem lehet kizárólag a tervezet vagy a korábbi részleges tesztek alapján megállapítani.
 
 A bizonyítékok aktuális állapotát a [megvalósítási mátrix](https://openmanuscript.org/docs/governance/implementation-status-matrix/) tartalmazza.
+
+## A helyi feldolgozás bizonyítékai (tájékoztató)
+
+Az [LCC-01–13 áttekintése](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/e18ddd5df85357dfc3abd415a973ddd99058500c/docs/architecture/lcc-program-review.md) elkülöníti a szimulációt, a böngészős mérést, a fizikai eszközpróbát, a fogadó rendszer próbáját és a független validálást. Egy minta nulla távoli feldolgozási kérése nem jelent nulla koordinációs forgalmat. A szolgáltatói nyilatkozat alapján nem állítható független megfelelőség vagy éles intézményi bevezetés.

@@ -1088,6 +1088,20 @@ After page-box verification, the reviewer rasterizes each media page as in §21.
 
 At least two physical pages and a difference greater than 0.40 mm between inner and outer margins are needed to distinguish mirroring at this tolerance. A blank page, a broken frame or unrelated marginal ink that prevents frame detection yields `indeterminate`. A measurable error on another page still yields an overall `mismatched`. Raster budgets and CLI exit codes are those of §21.4.
 
+## 21.7 Visible identifiers, PDF links and provider evidence (informative) {/* #pdf-doi-review */}
+
+A PDF may render one DOI while its link annotation points elsewhere. For each selected opening page, compare the visible label and exact HTTPS DOI annotation separately against the source assertion. Test both a full-issue artifact and any slice, using **physical PDF positions** (one-based), not printed page labels. Include at least two articles with distinct DOIs and an isolated no-DOI opening. A registry redirect is not an exact source match, and absence of an identifier is not provisional permission to invent one.
+
+The [bounded PDF DOI review schema](https://openmanuscript.org/schemas/omi-pdf-doi-review-0.1.schema.json) accepts `profile: "urn:omi:profile:pdf-doi-review:0.1.0"` and up to 32 entries of `{ "page": 1, "doi": "10.1234/example" }`, or `doi: null` for an opening where neither a DOI label nor DOI URI annotation is expected. Run with Poppler's `pdftotext` and the repository dependencies installed:
+
+```sh
+node scripts/review-pdf-doi.mjs plan.json issue.pdf
+```
+
+The check binds both input digests, observes a stand-alone `DOI:` line in selectable text and reads page URI annotations in a bounded subprocess. Missing text or unsupported observations remain indeterminate. On a DOI-positive page other DOI citations may exist; the tool does not prove which rectangle overlaps the DOI label. The no-DOI control must use a page intended to have no other DOI links. Exit codes: matched 0, mismatched 1, indeterminate 2. Scope: PDFs up to 32 MiB and 512 pages. No OCR, network resolution, glyph comparison, visual proof, authorization or PDF/X conformance is claimed.
+
+The [Studio provider environment receipt](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/e18ddd5df85357dfc3abd415a973ddd99058500c/docs/architecture/pdf-environment.md) binds exact artifact and build evidence to a reviewed declaration. Declared fonts, actual embedded font use, line breaks, ink, and independent PDF/X preflight are separate observations. For face/footnote comparison, pin the approved baseline; check note continuity, even/odd running matter and separate print/web figure targets. A browser-local preview or system print is not equivalent to a paired binary export, a provider render or a validated press output.
+
 ## 22. Change history
 
 - **0.3.0 — 2026-12-08:** Added three requirements and a reference review of the final PDF's physical page boxes. The configuration profile remains at 0.1.0.

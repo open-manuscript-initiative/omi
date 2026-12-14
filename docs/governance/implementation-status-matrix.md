@@ -2,7 +2,7 @@
 id: implementation-status-matrix
 title: OMI Implementation Status Matrix
 sidebar_label: Implementation Status Matrix
-description: Version-pinned evidence inventory for all 24 OMI models, with core review coverage and explicit maturity gates.
+description: Version-pinned evidence inventory for all 25 OMI models, with core review coverage and explicit maturity gates.
 ---
 
 import EvidenceLink from '@site/src/components/EvidenceLink';
@@ -48,6 +48,46 @@ The 25 active Drafts below reflect the current canonical registry, not the histo
 **SPEC-230 Draft 0.3.0.** The receipt checker distinguishes an unknown delivery outcome, receiver-reported reuse, matching native proof identities and conflicting transfers. The native print and interactive PDF retry tests cover an OJS article and a whole OMP monograph on 3.5.0-6.
 
 **9 December update · SPEC-170 Draft 0.3.0.** Three reference cases cover saving and reopening a split translation, retaining a stale review after a target edit, and reevaluating English and German variants after a shared source edit. These cases exercise the snapshot profile. Interchange with a second implementation remains to be tested.
+
+## Studio reconciliation — 2026-12-14 {/* #studio-reconciliation-2026-12-14 */}
+
+All 25 registered Drafts were compared with Studio main at [e18ddd5](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/e18ddd5df85357dfc3abd415a973ddd99058500c), including the [LCC-01–13 review](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/e18ddd5df85357dfc3abd415a973ddd99058500c/docs/architecture/lcc-program-review.md). The current registry carries 746 requirement IDs. This is a dated reconciliation of the affected boundaries, not a result for each requirement. Bounded evidence references specific Studio behavior; related behavior is not a new specification implementation claim. No new claim does not mean unsupported.
+
+<EvidenceLink file="studio-spec-reconciliation-2026-12-14.json">Machine-readable review with pinned source links</EvidenceLink>.
+
+{/* studio-spec-review:start */}
+
+| Specification | Evidence level | Current boundary or next check |
+|---|---|---|
+| `OMI-SPEC-000` | Related only | Local execution and explicit remote approval strengthen the boundary; compare protected projections across independent exporters. |
+| `OMI-SPEC-100` | Related only | The offline reader is read-only. Verify editable structure and note identities after a cold start separately. |
+| `OMI-SPEC-110` | No new claim | No new anchor-resolution contract; test split/merge and Unicode range rebinding on a common fixture. |
+| `OMI-SPEC-120` | Related only | Article, issue, representation and dependent image identities remain distinct in PKP delivery. Verify portable object identity separately. |
+| `OMI-SPEC-130` | Related only | Reader outputs continue to use public projections; test private review and annotations on every enabled publication target. |
+| `OMI-SPEC-140` | Bounded evidence | OJS supplies article and issue DOI assertions separately. Compare the displayed DOI, target and metadata against one source; do not infer registration. [Studio](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/e18ddd5df85357dfc3abd415a973ddd99058500c/docs/architecture/adr-038-live-publication-ojs-handoff.md) |
+| `OMI-SPEC-150` | Related only | Institutional native export checks membership in simulation only. Verify identity and permission changes against the real authority later. |
+| `OMI-SPEC-160` | Bounded evidence | Collaborative export suppresses stale results in the two-browser fixture. This does not establish a portable revision history. [Studio](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/e18ddd5df85357dfc3abd415a973ddd99058500c/docs/architecture/lcc-program-review.md) |
+| `OMI-SPEC-170` | Bounded evidence | The Studio split-target implementation follows the earlier Draft cases. A second implementation must still reopen and review the same ordered translation. [Studio](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/e18ddd5df85357dfc3abd415a973ddd99058500c/docs/architecture/adr-029-translation-export-and-application-boundaries.md) |
+| `OMI-SPEC-180` | Bounded evidence | Local JATS/EPUB checking binds an artifact digest; receiver and independent PDF/X findings are separate evidence. [Studio](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/e18ddd5df85357dfc3abd415a973ddd99058500c/docs/architecture/local-publication-validation.md) |
+| `OMI-SPEC-190` | Related only | Processor selection does not grant publication or institutional rights. Verify revocation against real membership storage. |
+| `OMI-SPEC-200` | Related only | PKP proof delivery is not editorial review or approval. Repeat the test using separate OJS/OMP actors and private/public views. |
+| `OMI-SPEC-210` | No new claim | No new citation mapping claim from PDF links; check grouped locators through a native save. |
+| `OMI-SPEC-220` | No new claim | A publication DOI link is not a bibliographic identity merge. Verify conflicting source assertions separately. |
+| `OMI-SPEC-221` | No new claim | Keep citation-library exchange evidence separate from publication render and cache reuse. |
+| `OMI-SPEC-225` | Related only | Exact export input may include manuscript HTML and embedded assets; keep it private and do not infer upstream rights from its digest. |
+| `OMI-SPEC-230` | Bounded evidence | Native issue PDF/HTML is separate from article-scoped JATS and dependent images. Test partial success, same basename isolation, anonymous retrieval and harvest as distinct observations. [Studio](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/e18ddd5df85357dfc3abd415a973ddd99058500c/docs/architecture/adr-038-live-publication-ojs-handoff.md) |
+| `OMI-SPEC-240` | Bounded evidence | Test local preview, PDF layout, visible DOI labels/links and actual output bytes independently from provider declarations and press conformance. [Studio](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/e18ddd5df85357dfc3abd415a973ddd99058500c/docs/architecture/pdf-environment.md) |
+| `OMI-SPEC-300` | Related only | Signed workstation package handling is not a portable OMI plugin lifecycle; test installation and rollback on each packaged OS. |
+| `OMI-SPEC-310` | Bounded evidence | Negotiated processor contracts and exact byte binding do not prove cross-provider execution or remote commitment. [Studio](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/e18ddd5df85357dfc3abd415a973ddd99058500c/docs/architecture/pdf-compute-provider.md) |
+| `OMI-SPEC-320` | No new claim | Provider receipts, package metadata and read-only reader snapshots do not revise the canonical container schema. |
+| `OMI-SPEC-330` | Related only | Local workstation archives use separate trust and installation rules; do not treat them as manuscript containers. |
+| `OMI-SPEC-340` | Bounded evidence | Bounded PDF reconstruction is an import aid, not round-trip fidelity or OCR. Keep source bytes and report reading-order and layout losses. [Studio](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/e18ddd5df85357dfc3abd415a973ddd99058500c/docs/architecture/local-pdf-import.md) |
+| `OMI-SPEC-350` | Bounded evidence | Separate automated checks, exact-artifact observations, physical-device runs and independent validation. No lifecycle promotion. [Studio](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/e18ddd5df85357dfc3abd415a973ddd99058500c/docs/architecture/lcc-program-review.md) |
+| `OMI-SPEC-360` | No new claim | The offline publication reader does not establish durable project resource identity or recovery. |
+
+{/* studio-spec-review:end */}
+
+Local render traffic observations do not remove authentication, collaboration or publication traffic. A reference provider or institutional simulation does not establish a deployed institutional processor. A native galley receipt does not prove public availability or external JATS harvest. Test the actual destination with the exact installed versions before changing the implementation status.
 
 ## Model review — 2026-12-08
 

@@ -45,6 +45,46 @@ Az alábbi 25 aktív tervezet a kanonikus regiszter aktuális verzióit mutatja,
 
 **December 9-i kiegészítés · SPEC-170 Draft 0.3.0.** Három referenciateszt ellenőrzi a több bekezdésre bontott fordítás mentését és újranyitását, a jóváhagyás megőrzését javításkor, valamint az angol és a német változat újraértékelését a közös magyar forrás módosításakor. A következő próba a mentett adatok megnyitása egy második megvalósítással.
 
+## Összevetés a Studio fejlesztéseivel — 2026. december 14. {/* #studio-reconciliation-2026-12-14 */}
+
+Mind a 25 regisztrált tervezetet összevetettük a Studio főágának [e18ddd5](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/e18ddd5df85357dfc3abd415a973ddd99058500c) állapotával, az [LCC-01–13 felülvizsgálatával](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/e18ddd5df85357dfc3abd415a973ddd99058500c/docs/architecture/lcc-program-review.md) együtt. A regiszter jelenleg 746 követelményazonosítót tartalmaz. Ez dátumhoz kötött áttekintés, nem követelményenkénti megfelelőségi eredmény. A korlátozott bizonyíték konkrét Studio-viselkedésre mutat. A kapcsolódó változás nem új megvalósítási állítás. A „nincs új állítás” nem jelent támogatáshiányt.
+
+<EvidenceLink file="studio-spec-reconciliation-2026-12-14.json">Géppel olvasható áttekintés, rögzített forráshivatkozásokkal</EvidenceLink>.
+
+{/* studio-spec-review:start */}
+
+| Specifikáció | Bizonyíték szintje | Határ vagy következő próba |
+|---|---|---|
+| `OMI-SPEC-000` | Kapcsolódó változás | A helyi feldolgozás és a külön jóváhagyás erősíti a határt; független exportálókkal kell összevetni a védett kimeneteket. |
+| `OMI-SPEC-100` | Kapcsolódó változás | Az offline olvasó csak olvasásra szolgál. A szerkeszthető szerkezetet és a jegyzetazonosítókat külön kell ellenőrizni hideg indítás után. |
+| `OMI-SPEC-110` | Nincs új állítás | Nincs új horgonyfeloldási szerződés; közös mintán ellenőrizendő a bontás, egyesítés és a Unicode-tartomány újrakötése. |
+| `OMI-SPEC-120` | Kapcsolódó változás | A cikk, a lapszám, a megjelenítés és a csatolt kép azonosítója külön marad a PKP-átadáskor. A hordozható objektumazonosság külön ellenőrzendő. |
+| `OMI-SPEC-130` | Kapcsolódó változás | Az olvasói kimenetek nyilvános vetületet alkalmaznak; minden kiadási célon ellenőrizendő a bizalmas bírálat és megjegyzés kizárása. |
+| `OMI-SPEC-140` | Korlátozott bizonyíték | Az OJS külön adja át a cikk- és lapszám-DOI-t. A megjelenő értéket, a linket és a metaadatot azonos forráshoz kell mérni; ez nem regisztrációs bizonyíték. [Studio](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/e18ddd5df85357dfc3abd415a973ddd99058500c/docs/architecture/adr-038-live-publication-ojs-handoff.md) |
+| `OMI-SPEC-150` | Kapcsolódó változás | Az intézményi natív export csak szimulációban vizsgálja a tagságot. A tagsági és jogosultsági változásokat később valós környezetben kell ellenőrizni. |
+| `OMI-SPEC-160` | Korlátozott bizonyíték | A kétböngészős próba kiszűri az együttszerkesztés elavult exportját. Ez nem igazolja a hordozható verziótörténetet. [Studio](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/e18ddd5df85357dfc3abd415a973ddd99058500c/docs/architecture/lcc-program-review.md) |
+| `OMI-SPEC-170` | Korlátozott bizonyíték | A Studio bekezdésbontása a korábbi Draft eseteit követi. Ugyanazt a rendezett fordítást másik megvalósításban is meg kell nyitni és ellenőrizni. [Studio](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/e18ddd5df85357dfc3abd415a973ddd99058500c/docs/architecture/adr-029-translation-export-and-application-boundaries.md) |
+| `OMI-SPEC-180` | Korlátozott bizonyíték | A helyi JATS/EPUB-ellenőrzés a kimenet lenyomatához kötött; a fogadó rendszer és a független PDF/X-ellenőrző megállapítása külön bizonyíték. [Studio](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/e18ddd5df85357dfc3abd415a973ddd99058500c/docs/architecture/local-publication-validation.md) |
+| `OMI-SPEC-190` | Kapcsolódó változás | A feldolgozó kiválasztása nem ad kiadási vagy intézményi jogosultságot. A visszavonást a tényleges tagsági tárolón kell ellenőrizni. |
+| `OMI-SPEC-200` | Kapcsolódó változás | A PKP próbafájl-átadás nem bírálat és nem jóváhagyás. Külön OJS/OMP-szereplőkkel és bizalmas/nyilvános nézettel ismétlendő. |
+| `OMI-SPEC-210` | Nincs új állítás | A PDF-hivatkozás nem igazol új idézetleképezést; natív mentés után ellenőrizendők a csoportos helymegjelölések. |
+| `OMI-SPEC-220` | Nincs új állítás | A kiadvány DOI-linkje nem bibliográfiai azonosság-összevonás. Az ütköző forrásállításokat külön kell ellenőrizni. |
+| `OMI-SPEC-221` | Nincs új állítás | Az idézetkönyvtár-csere bizonyítéka külön kezelendő a kiadvány renderelésétől és a gyorsítótár újrafelhasználásától. |
+| `OMI-SPEC-225` | Kapcsolódó változás | Az export pontos bemenete kéziratot és beágyazott elemeket tartalmazhat; bizalmasan kezelendő, a lenyomat nem igazolja a forrásjogokat. |
+| `OMI-SPEC-230` | Korlátozott bizonyíték | A natív lapszám-PDF/HTML külön átadás a cikkenkénti JATS-tól és képektől. A részleges siker, az azonos fájlnév elkülönítése, a névtelen letöltés és az aratás külön ellenőrzés. [Studio](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/e18ddd5df85357dfc3abd415a973ddd99058500c/docs/architecture/adr-038-live-publication-ojs-handoff.md) |
+| `OMI-SPEC-240` | Korlátozott bizonyíték | A helyi előnézet, a PDF-tördelés, a DOI-szöveg és -link, valamint a kimeneti bájtok külön vizsgálandók a szolgáltatói nyilatkozattól és a nyomdai megfeleléstől. [Studio](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/e18ddd5df85357dfc3abd415a973ddd99058500c/docs/architecture/pdf-environment.md) |
+| `OMI-SPEC-300` | Kapcsolódó változás | Az aláírt munkaállomáscsomag kezelése nem hordozható OMI-bővítmény-életciklus; a telepítés és visszaállítás csomagolt rendszerenként tesztelendő. |
+| `OMI-SPEC-310` | Korlátozott bizonyíték | Az egyeztetett feldolgozói szerződés és bájtkötés nem igazol szolgáltatók közti végrehajtást vagy távoli véglegesítést. [Studio](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/e18ddd5df85357dfc3abd415a973ddd99058500c/docs/architecture/pdf-compute-provider.md) |
+| `OMI-SPEC-320` | Nincs új állítás | A szolgáltatói nyugták, csomagmetaadatok és csak olvasható olvasói pillanatképek nem módosítják a kanonikus konténersémát. |
+| `OMI-SPEC-330` | Kapcsolódó változás | A helyi munkaállomás-archívumok külön bizalmi és telepítési szabályokat alkalmaznak; nem kéziratkonténerek. |
+| `OMI-SPEC-340` | Korlátozott bizonyíték | A korlátozott PDF-rekonstrukció importsegédlet, nem oda-vissza megőrzés és nem OCR. A forrásbájtok megtartandók, az olvasási sorrend és tördelés vesztesége jelzendő. [Studio](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/e18ddd5df85357dfc3abd415a973ddd99058500c/docs/architecture/local-pdf-import.md) |
+| `OMI-SPEC-350` | Korlátozott bizonyíték | Az automatizált próbák, a konkrét fájl mérései, a fizikai eszközpróbák és a független validálás külön szintek. Nincs életciklus-előrelépés. [Studio](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/e18ddd5df85357dfc3abd415a973ddd99058500c/docs/architecture/lcc-program-review.md) |
+| `OMI-SPEC-360` | Nincs új állítás | Az offline kiadványolvasó nem igazolja a kutatási projekt erőforrásainak tartós azonosságát és helyreállítását. |
+
+{/* studio-spec-review:end */}
+
+A helyi renderelés forgalmi mérése nem szünteti meg a hitelesítés, együttszerkesztés és publikálás hálózati forgalmát. Referenciaszolgáltató vagy intézményi szimuláció nem igazol éles intézményi feldolgozót. A natív fájlátvételi nyugta nem igazol nyilvános elérhetőséget vagy külső JATS-aratást. Az állapot módosítása előtt a tényleges fogadót a pontos telepített verziókkal kell próbálni.
+
 ## A 25 modell felülvizsgálata – 2026. december 8.
 
 A 25 aktív tervezetben 740 követelményazonosító szerepel. A táblázat modellenként mutatja a megvizsgált példákat és a következő ellenőrizhető lépést. A 240-es, 350-es és 360-as modellhez futtatható PDF-, lefedettségi és projektellenőrzés tartozik. A CI a forrásváltozathoz kötött követelményjegyzéket `core-requirement-inventory.json` néven teszi elérhetővé.

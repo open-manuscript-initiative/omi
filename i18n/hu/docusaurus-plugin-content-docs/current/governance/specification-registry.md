@@ -129,6 +129,8 @@ Az [aktuális követelményjegyzék JSON-formátumban](https://openmanuscript.or
 
 A [hivatkozások és a bibliográfia közös adatcserepróbája](../specifications/reference-library-registry.md#citation-library-comparison) az OMI-SPEC-210, 220 és 221 modellt együtt vizsgálja. A két mintakézirat egyetlen idézett fólióban tér el.
 
+A [december 14-i összevetés](./implementation-status-matrix.md#studio-reconciliation-2026-12-14) minden aktív tervezetet a Studio rögzített revíziójához mér. Az új, korlátozott publikációs ellenőrzések nem módosítják a Draft-verziókat, a normatív követelményazonosítókat vagy az életciklusállapotot.
+
 ### 6.1 Alapok és alapvető szemantikai modellek
 
 | Azonosító | Hivatalos cím magyarul | Kiosztás | Életciklus | Verzió | Kanonikus útvonal |
