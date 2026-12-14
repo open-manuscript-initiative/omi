@@ -1058,6 +1058,10 @@ An invalid evidence binding yields a separate invalid review response, not a con
 
 Six additional regression cases in the existing exchange-review suite cover schema-valid reports, separate gate states, semantic and validation failures, stale plan bindings, application artifact substitution, missing application evidence, unsuccessful execution, actual local marker execution and diagnostic privacy. Run `node --test tests/exchange-review.test.mjs` with repository dependencies and Python 3 installed. No existing schema identifier, normative requirement identifier or lifecycle state changes. The two schemas remain experimental contracts outside the earlier seven-contract negotiation bundle.
 
+### 13.74 Bounded PDF reconstruction and native delivery (informative)
+
+[Studio local PDF import](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/e18ddd5df85357dfc3abd415a973ddd99058500c/docs/architecture/local-pdf-import.md) reconstructs editable material from a bounded PDF input, with review for reading order and missing structure. Preserving the original PDF bytes and reading order in a fixture does not establish semantic or layout round-trip equivalence. Text extraction, OCR, links/notes, figures and table topology require separate observations. A local failure does not authorize uploading the input to a remote processor. For publication delivery, review JATS/HTML/PDF separately; matching an OJS receipt does not establish fidelity, accessibility or public availability.
+
 ## 14. Security, privacy and integrity considerations
 
 **REQ-IO-031:** Processors MUST bound resource consumption, reject unsafe archive paths and active payload execution, and MUST NOT fetch remote resources or dereference external entities without an explicit allowlist and authorization.

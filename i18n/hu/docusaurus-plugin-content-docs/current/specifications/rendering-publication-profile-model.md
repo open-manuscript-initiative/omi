@@ -62,3 +62,9 @@ node scripts/review-pdf-facing-margins.mjs \
 ```
 
 A méréshez legalább két oldal kell, a belső és a külső margó különbségének pedig meg kell haladnia a 0,40 mm-t. Üres oldalon vagy megszakadt keretnél az adott oldal eredménye bizonytalan. A módszer a keretezett próbanyomat ellenőrzésére szolgál. Egy tetszőleges folyóiratoldal szövegsoraiból önmagukban nem határozhatók meg a beállított margók.
+
+## A látható DOI és a PDF-link ellenőrzése (tájékoztató)
+
+A [PDF DOI-ellenőrző](https://openmanuscript.org/docs/specifications/rendering-publication-profile-model/#pdf-doi-review) külön hasonlítja a kinyerhető DOI-sort és az adott oldalon szereplő HTTPS-linket a várt értékhez. A tervben a PDF-néző egytől számozott oldala szerepel, nem a nyomtatott oldalszám. Próbáljunk legalább két különböző DOI-jú cikket, egy DOI nélküli nyitóoldalt, valamint lapszám- és kivágott cikk-PDF-et is. A mérés nem olvassa a szkennelt szöveget, nem ellenőrzi a DOI feloldását vagy a link és a felirat helyének egyezését, és nem igazol nyomdai megfelelőséget.
+
+A [szolgáltatói környezeti nyugta](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/e18ddd5df85357dfc3abd415a973ddd99058500c/docs/architecture/pdf-environment.md) ettől független bizonyíték. A megadott betűkészlet nem igazolja a konkrét betűjelek használatát, a tördelési azonosságot vagy a PDF/X-szabvány szerinti megfelelést.

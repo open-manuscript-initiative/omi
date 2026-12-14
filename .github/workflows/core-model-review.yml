@@ -40,6 +40,16 @@ on:
       - 'static/examples/omi-spec-240/**'
       - 'static/tools/rendering-profile-review-0.1.mjs'
       - 'static/schemas/omi-rendering-profile-0.1.schema.json'
+      - 'scripts/review-ojs-jats-delivery.mjs'
+      - 'tests/ojs-jats-delivery-review.test.mjs'
+      - 'scripts/review-pdf-doi.mjs'
+      - 'scripts/read-pdf-uri-annotations.mjs'
+      - 'tests/pdf-doi-review.test.mjs'
+      - 'static/schemas/omi-pdf-doi-review-0.1.schema.json'
+      - 'scripts/validate-studio-spec-reconciliation.mjs'
+      - 'tests/studio-spec-reconciliation.test.mjs'
+      - 'docs/governance/implementation-status-matrix.md'
+      - 'i18n/hu/docusaurus-plugin-content-docs/current/governance/implementation-status-matrix.md'
       - 'scripts/read-pdf-page-boxes.mjs'
       - 'scripts/review-pdf-page-boxes.mjs'
       - 'tests/pdf-page-box-review.test.mjs'
@@ -73,6 +83,7 @@ jobs:
       - run: npm run test:core-models
         env:
           OMI_REQUIRE_XMLLINT: '1'
+      - run: npm run test:publication-review
       - run: node scripts/validate-core-review.mjs --report test-results/core-review.json
       - run: node scripts/validate-core-implementation-evidence.mjs --report test-results/core-implementation-evidence.json
       - run: node scripts/spec-requirement-inventory.mjs > test-results/core-requirement-inventory.json

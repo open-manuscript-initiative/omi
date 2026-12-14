@@ -127,6 +127,8 @@ The [current machine-readable requirement inventory](https://openmanuscript.org/
 
 The [citation and bibliography exchange check](../specifications/reference-library-registry.md#citation-library-comparison) exercises OMI-SPEC-210, 220 and 221 together. Its two sample manuscripts differ in a single cited folio.
 
+The [December 14 Studio reconciliation](./implementation-status-matrix.md#studio-reconciliation-2026-12-14) reviews every active Draft against a pinned Studio revision. It adds bounded publication checks without changing the registered Draft versions, normative requirement IDs or lifecycle states.
+
 ### 6.1 Foundations and core semantic models
 
 | Identifier | Official title | Allocation | Lifecycle | Version | Canonical path |

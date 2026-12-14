@@ -379,6 +379,10 @@ This is deliberately **not** a canonical OMI-SPEC-180 JSON example or an approve
 - [Studio author guide](https://openmanuscript.org/docs/studio/manuscript-validation/)
 - [OMI Implementation Status Matrix](https://openmanuscript.org/docs/governance/implementation-status-matrix/)
 
+### Artifact validation boundaries (informative)
+
+[Studio's local publication validation](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/e18ddd5df85357dfc3abd415a973ddd99058500c/docs/architecture/local-publication-validation.md) binds the JATS or EPUB bytes to the observer and tool version. A receiving journal retains authority for its own gate. Local DTD/EPUBCheck, the recipient's acceptance, the PDF provider declaration, and independent validation of exact press bytes are separate records. A successful connection probe or a receipt for a standard PDF cannot establish PDF/X conformance. Treat missing evidence, unsupported tool versions and changed artifact digests as distinct cases.
+
 ## 20. Implementation status
 
 The [Studio PR #783](https://github.com/open-manuscript-initiative/open-manuscript-studio/pull/783) supplies the experimental `studio-validation-0.1` authoring, exchange and publication-preflight profiles and a Manuscript → Validation panel. It evaluates IDs/hierarchy, references and anchors, history, recognized translation freshness, portable serialization, local assets and publisher metadata. Its snapshots bind report state and history digests without changing manuscript content. Reports support stable codes, JSON-pointer paths, status and completeness, filtering, navigation, pagination and JSON download.

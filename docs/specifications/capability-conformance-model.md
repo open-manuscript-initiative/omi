@@ -318,6 +318,10 @@ The other 21 remain unmapped in this suite.
 - [OMI Implementation Status Matrix](https://openmanuscript.org/docs/governance/implementation-status-matrix/)
 - [Roadmap to OMI 1.0](https://openmanuscript.org/docs/governance/roadmap-to-omi-1.0/)
 
+### Evidence ceilings for local processing (informative)
+
+The [Studio LCC-01–13 review](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/e18ddd5df85357dfc3abd415a973ddd99058500c/docs/architecture/lcc-program-review.md) illustrates separate evidence for synthetic flows, browser observations, physical clients, trusted receiving systems and independent validators. Record exact inputs, build, operating environment, tested processor and output digests. A loopback/HTTPS simulation or provider declaration cannot be upgraded into a physical installation or cross-provider conformance observation. Zero remote processing in one fixture does not mean zero legitimate coordination traffic, or that a deployment denies hosted processing. Compare traffic with matching inputs and report client/server placement and test limits separately.
+
 ## 20. Implementation status
 
 The reference repository has an OMI-SPEC-320 schema, fixtures and a validator with partial requirement coverage. This is not an approved suite-wide OMI-SPEC-350 claim system. No canonical capability statement schema, suite-manifest schema, independent verifier or certification authority has been published. [Matrix of observed evidence](https://openmanuscript.org/docs/governance/implementation-status-matrix/).

@@ -1,0 +1,288 @@
+{
+  "format": "omi-studio-specification-reconciliation",
+  "revision": "0.1.0",
+  "reviewDate": "2026-12-14",
+  "studioCommit": "e18ddd5df85357dfc3abd415a973ddd99058500c",
+  "independent": false,
+  "completeConformance": false,
+  "models": [
+    {
+      "identifier": "OMI-SPEC-000",
+      "version": "0.3.0",
+      "classification": "related",
+      "note": {
+        "en": "Local execution and explicit remote approval strengthen the boundary; compare protected projections across independent exporters.",
+        "hu": "A helyi feldolgozás és a külön jóváhagyás erősíti a határt; független exportálókkal kell összevetni a védett kimeneteket."
+      }
+    },
+    {
+      "identifier": "OMI-SPEC-100",
+      "version": "0.2.0",
+      "classification": "related",
+      "note": {
+        "en": "The offline reader is read-only. Verify editable structure and note identities after a cold start separately.",
+        "hu": "Az offline olvasó csak olvasásra szolgál. A szerkeszthető szerkezetet és a jegyzetazonosítókat külön kell ellenőrizni hideg indítás után."
+      }
+    },
+    {
+      "identifier": "OMI-SPEC-110",
+      "version": "0.2.0",
+      "classification": "unchanged",
+      "note": {
+        "en": "No new anchor-resolution contract; test split/merge and Unicode range rebinding on a common fixture.",
+        "hu": "Nincs új horgonyfeloldási szerződés; közös mintán ellenőrizendő a bontás, egyesítés és a Unicode-tartomány újrakötése."
+      }
+    },
+    {
+      "identifier": "OMI-SPEC-120",
+      "version": "0.3.0",
+      "classification": "related",
+      "note": {
+        "en": "Article, issue, representation and dependent image identities remain distinct in PKP delivery. Verify portable object identity separately.",
+        "hu": "A cikk, a lapszám, a megjelenítés és a csatolt kép azonosítója külön marad a PKP-átadáskor. A hordozható objektumazonosság külön ellenőrzendő."
+      }
+    },
+    {
+      "identifier": "OMI-SPEC-130",
+      "version": "0.3.0",
+      "classification": "related",
+      "note": {
+        "en": "Reader outputs continue to use public projections; test private review and annotations on every enabled publication target.",
+        "hu": "Az olvasói kimenetek nyilvános vetületet alkalmaznak; minden kiadási célon ellenőrizendő a bizalmas bírálat és megjegyzés kizárása."
+      }
+    },
+    {
+      "identifier": "OMI-SPEC-140",
+      "version": "0.2.0",
+      "classification": "bounded",
+      "note": {
+        "en": "OJS supplies article and issue DOI assertions separately. Compare the displayed DOI, target and metadata against one source; do not infer registration.",
+        "hu": "Az OJS külön adja át a cikk- és lapszám-DOI-t. A megjelenő értéket, a linket és a metaadatot azonos forráshoz kell mérni; ez nem regisztrációs bizonyíték."
+      },
+      "requirements": [
+        "REQ-MET-001"
+      ],
+      "studioSource": "docs/architecture/adr-038-live-publication-ojs-handoff.md"
+    },
+    {
+      "identifier": "OMI-SPEC-150",
+      "version": "0.2.0",
+      "classification": "related",
+      "note": {
+        "en": "Institutional native export checks membership in simulation only. Verify identity and permission changes against the real authority later.",
+        "hu": "Az intézményi natív export csak szimulációban vizsgálja a tagságot. A tagsági és jogosultsági változásokat később valós környezetben kell ellenőrizni."
+      }
+    },
+    {
+      "identifier": "OMI-SPEC-160",
+      "version": "0.2.0",
+      "classification": "bounded",
+      "note": {
+        "en": "Collaborative export suppresses stale results in the two-browser fixture. This does not establish a portable revision history.",
+        "hu": "A kétböngészős próba kiszűri az együttszerkesztés elavult exportját. Ez nem igazolja a hordozható verziótörténetet."
+      },
+      "requirements": [
+        "REQ-VCH-017",
+        "REQ-VCH-027"
+      ],
+      "studioSource": "docs/architecture/lcc-program-review.md"
+    },
+    {
+      "identifier": "OMI-SPEC-170",
+      "version": "0.3.0",
+      "classification": "bounded",
+      "note": {
+        "en": "The Studio split-target implementation follows the earlier Draft cases. A second implementation must still reopen and review the same ordered translation.",
+        "hu": "A Studio bekezdésbontása a korábbi Draft eseteit követi. Ugyanazt a rendezett fordítást másik megvalósításban is meg kell nyitni és ellenőrizni."
+      },
+      "requirements": [
+        "REQ-TRN-084"
+      ],
+      "studioSource": "docs/architecture/adr-029-translation-export-and-application-boundaries.md"
+    },
+    {
+      "identifier": "OMI-SPEC-180",
+      "version": "0.2.0",
+      "classification": "bounded",
+      "note": {
+        "en": "Local JATS/EPUB checking binds an artifact digest; receiver and independent PDF/X findings are separate evidence.",
+        "hu": "A helyi JATS/EPUB-ellenőrzés a kimenet lenyomatához kötött; a fogadó rendszer és a független PDF/X-ellenőrző megállapítása külön bizonyíték."
+      },
+      "requirements": [
+        "REQ-VAL-009",
+        "REQ-VAL-010",
+        "REQ-VAL-041"
+      ],
+      "studioSource": "docs/architecture/local-publication-validation.md"
+    },
+    {
+      "identifier": "OMI-SPEC-190",
+      "version": "0.2.0",
+      "classification": "related",
+      "note": {
+        "en": "Processor selection does not grant publication or institutional rights. Verify revocation against real membership storage.",
+        "hu": "A feldolgozó kiválasztása nem ad kiadási vagy intézményi jogosultságot. A visszavonást a tényleges tagsági tárolón kell ellenőrizni."
+      }
+    },
+    {
+      "identifier": "OMI-SPEC-200",
+      "version": "0.2.0",
+      "classification": "related",
+      "note": {
+        "en": "PKP proof delivery is not editorial review or approval. Repeat the test using separate OJS/OMP actors and private/public views.",
+        "hu": "A PKP próbafájl-átadás nem bírálat és nem jóváhagyás. Külön OJS/OMP-szereplőkkel és bizalmas/nyilvános nézettel ismétlendő."
+      }
+    },
+    {
+      "identifier": "OMI-SPEC-210",
+      "version": "0.3.0",
+      "classification": "unchanged",
+      "note": {
+        "en": "No new citation mapping claim from PDF links; check grouped locators through a native save.",
+        "hu": "A PDF-hivatkozás nem igazol új idézetleképezést; natív mentés után ellenőrizendők a csoportos helymegjelölések."
+      }
+    },
+    {
+      "identifier": "OMI-SPEC-220",
+      "version": "0.2.0",
+      "classification": "unchanged",
+      "note": {
+        "en": "A publication DOI link is not a bibliographic identity merge. Verify conflicting source assertions separately.",
+        "hu": "A kiadvány DOI-linkje nem bibliográfiai azonosság-összevonás. Az ütköző forrásállításokat külön kell ellenőrizni."
+      }
+    },
+    {
+      "identifier": "OMI-SPEC-221",
+      "version": "0.2.0",
+      "classification": "unchanged",
+      "note": {
+        "en": "Keep citation-library exchange evidence separate from publication render and cache reuse.",
+        "hu": "Az idézetkönyvtár-csere bizonyítéka külön kezelendő a kiadvány renderelésétől és a gyorsítótár újrafelhasználásától."
+      }
+    },
+    {
+      "identifier": "OMI-SPEC-225",
+      "version": "0.3.0",
+      "classification": "related",
+      "note": {
+        "en": "Exact export input may include manuscript HTML and embedded assets; keep it private and do not infer upstream rights from its digest.",
+        "hu": "Az export pontos bemenete kéziratot és beágyazott elemeket tartalmazhat; bizalmasan kezelendő, a lenyomat nem igazolja a forrásjogokat."
+      }
+    },
+    {
+      "identifier": "OMI-SPEC-230",
+      "version": "0.3.0",
+      "classification": "bounded",
+      "note": {
+        "en": "Native issue PDF/HTML is separate from article-scoped JATS and dependent images. Test partial success, same basename isolation, anonymous retrieval and harvest as distinct observations.",
+        "hu": "A natív lapszám-PDF/HTML külön átadás a cikkenkénti JATS-tól és képektől. A részleges siker, az azonos fájlnév elkülönítése, a névtelen letöltés és az aratás külön ellenőrzés."
+      },
+      "requirements": [
+        "REQ-PUB-005",
+        "REQ-PUB-013",
+        "REQ-PUB-014",
+        "REQ-PUB-015",
+        "REQ-PUB-023",
+        "REQ-PUB-024"
+      ],
+      "studioSource": "docs/architecture/adr-038-live-publication-ojs-handoff.md"
+    },
+    {
+      "identifier": "OMI-SPEC-240",
+      "version": "0.3.0",
+      "classification": "bounded",
+      "note": {
+        "en": "Test local preview, PDF layout, visible DOI labels/links and actual output bytes independently from provider declarations and press conformance.",
+        "hu": "A helyi előnézet, a PDF-tördelés, a DOI-szöveg és -link, valamint a kimeneti bájtok külön vizsgálandók a szolgáltatói nyilatkozattól és a nyomdai megfeleléstől."
+      },
+      "requirements": [
+        "REQ-RPP-243",
+        "REQ-RPP-246",
+        "REQ-RPP-250"
+      ],
+      "studioSource": "docs/architecture/pdf-environment.md"
+    },
+    {
+      "identifier": "OMI-SPEC-300",
+      "version": "0.2.0",
+      "classification": "related",
+      "note": {
+        "en": "Signed workstation package handling is not a portable OMI plugin lifecycle; test installation and rollback on each packaged OS.",
+        "hu": "Az aláírt munkaállomáscsomag kezelése nem hordozható OMI-bővítmény-életciklus; a telepítés és visszaállítás csomagolt rendszerenként tesztelendő."
+      }
+    },
+    {
+      "identifier": "OMI-SPEC-310",
+      "version": "0.2.0",
+      "classification": "bounded",
+      "note": {
+        "en": "Negotiated processor contracts and exact byte binding do not prove cross-provider execution or remote commitment.",
+        "hu": "Az egyeztetett feldolgozói szerződés és bájtkötés nem igazol szolgáltatók közti végrehajtást vagy távoli véglegesítést."
+      },
+      "requirements": [
+        "REQ-API-001",
+        "REQ-API-012",
+        "REQ-API-014"
+      ],
+      "studioSource": "docs/architecture/pdf-compute-provider.md"
+    },
+    {
+      "identifier": "OMI-SPEC-320",
+      "version": "0.3.0",
+      "classification": "unchanged",
+      "note": {
+        "en": "Provider receipts, package metadata and read-only reader snapshots do not revise the canonical container schema.",
+        "hu": "A szolgáltatói nyugták, csomagmetaadatok és csak olvasható olvasói pillanatképek nem módosítják a kanonikus konténersémát."
+      }
+    },
+    {
+      "identifier": "OMI-SPEC-330",
+      "version": "0.2.0",
+      "classification": "related",
+      "note": {
+        "en": "Local workstation archives use separate trust and installation rules; do not treat them as manuscript containers.",
+        "hu": "A helyi munkaállomás-archívumok külön bizalmi és telepítési szabályokat alkalmaznak; nem kéziratkonténerek."
+      }
+    },
+    {
+      "identifier": "OMI-SPEC-340",
+      "version": "0.8.0",
+      "classification": "bounded",
+      "note": {
+        "en": "Bounded PDF reconstruction is an import aid, not round-trip fidelity or OCR. Keep source bytes and report reading-order and layout losses.",
+        "hu": "A korlátozott PDF-rekonstrukció importsegédlet, nem oda-vissza megőrzés és nem OCR. A forrásbájtok megtartandók, az olvasási sorrend és tördelés vesztesége jelzendő."
+      },
+      "requirements": [
+        "REQ-IO-005",
+        "REQ-IO-011",
+        "REQ-IO-013"
+      ],
+      "studioSource": "docs/architecture/local-pdf-import.md"
+    },
+    {
+      "identifier": "OMI-SPEC-350",
+      "version": "0.2.0",
+      "classification": "bounded",
+      "note": {
+        "en": "Separate automated checks, exact-artifact observations, physical-device runs and independent validation. No lifecycle promotion.",
+        "hu": "Az automatizált próbák, a konkrét fájl mérései, a fizikai eszközpróbák és a független validálás külön szintek. Nincs életciklus-előrelépés."
+      },
+      "requirements": [
+        "REQ-CON-002",
+        "REQ-CON-013",
+        "REQ-CON-014",
+        "REQ-CON-019"
+      ],
+      "studioSource": "docs/architecture/lcc-program-review.md"
+    },
+    {
+      "identifier": "OMI-SPEC-360",
+      "version": "0.2.0",
+      "classification": "unchanged",
+      "note": {
+        "en": "The offline publication reader does not establish durable project resource identity or recovery.",
+        "hu": "Az offline kiadványolvasó nem igazolja a kutatási projekt erőforrásainak tartós azonosságát és helyreállítását."
+      }
+    }
+  ]
+}

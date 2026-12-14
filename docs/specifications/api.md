@@ -78,6 +78,10 @@ BCP 14 capitalized terms apply. These requirements govern the earlier informativ
 
 **REQ-API-023:** Successful review MUST NOT be represented as actual authentication, authorization enforcement, atomic commitment, delivery, or independent conformance.
 
+## Processor and publication operation examples (informative)
+
+[Studio's negotiated PDF processor](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/e18ddd5df85357dfc3abd415a973ddd99058500c/docs/architecture/pdf-compute-provider.md) is an implementation example, not a normative OMI endpoint. Negotiated request digests, selected processor and cancellation policy belong to the same job. A legacy peer without per-job verification is distinct from a current peer with checked bytes. A transport acceptance, cancellation request or timeout does not establish completion, deletion or a safe repeat. Keep the browser/coordinator authorization, processing outcome and native publication receipts separate. Institutional native execution in the referenced build is simulated, not evidence of a live institution's service.
+
 ## Bounded API operation review profile
 
 The unapproved profile `urn:omi:profile:api-operation-review:0.1.0` is a synthetic request and operation-ledger review, not a live API contract or authorization token. Its [JSON Schema](https://openmanuscript.org/schemas/omi-api-operation-0.1.schema.json) and [local Node.js evaluator](https://openmanuscript.org/tools/api-operation-review-0.1.mjs) inspect read, create, update and delete requests. Callers MUST enforce a 2 MiB UTF-8 byte limit and validate the envelope before invocation. No HTTP requests, payload execution, credential handling or persistence occur.
