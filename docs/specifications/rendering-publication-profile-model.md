@@ -24,12 +24,12 @@ keywords:
 |---|---|
 | Identifier | `OMI-SPEC-240` |
 | Title | Rendering and Publication Profile Model |
-| Version | `0.3.0` |
+| Version | `0.4.0` |
 | Status | Draft |
 | Document type | Normative with informative examples |
 | Normative language | English |
 | Editors | Open Manuscript Initiative maintainers |
-| Last updated | 2026-12-08 |
+| Last updated | 2026-12-14 |
 | Replaces | 0.2.0 Draft |
 | Replaced by | None |
 | Depends on | `OMI-SPEC-100`, `OMI-SPEC-140`, `OMI-SPEC-210` |
@@ -1088,7 +1088,11 @@ After page-box verification, the reviewer rasterizes each media page as in §21.
 
 At least two physical pages and a difference greater than 0.40 mm between inner and outer margins are needed to distinguish mirroring at this tolerance. A blank page, a broken frame or unrelated marginal ink that prevents frame detection yields `indeterminate`. A measurable error on another page still yields an overall `mismatched`. Raster budgets and CLI exit codes are those of §21.4.
 
-## 21.7 Visible identifiers, PDF links and provider evidence (informative) {/* #pdf-doi-review */}
+## 21.7 Visible identifiers, PDF links and provider evidence {/* #pdf-doi-review */}
+
+**REQ-RPP-251:** If a publication profile requests a visible, clickable persistent identifier, the renderer MUST derive the displayed identifier and its hyperlink target from the same authoritative assertion for that artifact's component. Absence of that assertion MUST NOT cause reuse of another component's identifier. A renderer that cannot preserve a required visible label or target MUST report the limitation.
+
+**REQ-RPP-252:** An artifact review claiming that a rendered identifier agrees with its expected assertion MUST bind the exact artifact and inspection plan, distinguish inspection of the label from inspection of the link target, and identify inspected physical pages or equivalent stable output locations. A successful link observation MUST NOT imply a successful label observation, actual registry resolution, or a full conformance result. If one observation is unavailable, the reviewer MUST NOT claim both agree.
 
 A PDF may render one DOI while its link annotation points elsewhere. For each selected opening page, compare the visible label and exact HTTPS DOI annotation separately against the source assertion. Test both a full-issue artifact and any slice, using **physical PDF positions** (one-based), not printed page labels. Include at least two articles with distinct DOIs and an isolated no-DOI opening. A registry redirect is not an exact source match, and absence of an identifier is not provisional permission to invent one.
 

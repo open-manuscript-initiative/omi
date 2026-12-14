@@ -171,7 +171,7 @@
     },
     {
       "identifier": "OMI-SPEC-230",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "classification": "bounded",
       "note": {
         "en": "Native issue PDF/HTML is separate from article-scoped JATS and dependent images. Test partial success, same basename isolation, anonymous retrieval and harvest as distinct observations.",
@@ -183,13 +183,15 @@
         "REQ-PUB-014",
         "REQ-PUB-015",
         "REQ-PUB-023",
-        "REQ-PUB-024"
+        "REQ-PUB-024",
+        "REQ-PUB-025",
+        "REQ-PUB-026"
       ],
       "studioSource": "docs/architecture/adr-038-live-publication-ojs-handoff.md"
     },
     {
       "identifier": "OMI-SPEC-240",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "classification": "bounded",
       "note": {
         "en": "Test local preview, PDF layout, visible DOI labels/links and actual output bytes independently from provider declarations and press conformance.",
@@ -198,7 +200,9 @@
       "requirements": [
         "REQ-RPP-243",
         "REQ-RPP-246",
-        "REQ-RPP-250"
+        "REQ-RPP-250",
+        "REQ-RPP-251",
+        "REQ-RPP-252"
       ],
       "studioSource": "docs/architecture/pdf-environment.md"
     },

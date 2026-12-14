@@ -58,3 +58,14 @@ test('indeterminate for image-only text, malformed bytes and duplicate page expe
   duplicate.pages[1].page = 1;
   assert.equal(reviewPdfDoi(Buffer.from(JSON.stringify(duplicate)), pdf).code, 'INVALID_PLAN');
 });
+
+
+test('verify a sliced article against the new physical page position', async () => {
+  const parent = await PDFDocument.load(await example([A, url(A)], [B, url(B)]));
+  const child = await PDFDocument.create();
+  const [copied] = await child.copyPages(parent, [1]);
+  child.addPage(copied);
+  const bytes = await child.save();
+  assert.equal(reviewPdfDoi(plan(B), bytes).outcome, 'matched');
+  assert.equal(reviewPdfDoi(plan(A), bytes).outcome, 'mismatched');
+});

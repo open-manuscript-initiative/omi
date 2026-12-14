@@ -2,7 +2,7 @@
 title: Open Manuscript Studio — OMI-SPEC-240 Implementation Profile
 sidebar_label: Studio OMI-SPEC-240 Profile
 sidebar_position: 3
-description: Requirement-mapped implementation evidence for Open Manuscript Studio against OMI-SPEC-240 0.3.0 Draft, without making a formal conformance claim.
+description: Requirement-mapped implementation evidence for Open Manuscript Studio against OMI-SPEC-240 0.4.0 Draft, without making a formal conformance claim.
 keywords:
   - Open Manuscript Studio
   - OMI-SPEC-240
@@ -19,13 +19,13 @@ keywords:
 | Field | Value |
 |---|---|
 | Document type | Reference implementation profile / implementation evidence report |
-| Profile version | `0.2.0` |
+| Profile version | `0.3.0` |
 | Status | Draft |
-| Target specification | `OMI-SPEC-240@0.3.0` — Rendering and Publication Profile Model |
+| Target specification | `OMI-SPEC-240@0.4.0` — Rendering and Publication Profile Model |
 | Target specification status | Active Draft |
 | Reference implementation | Open Manuscript Studio |
 | Studio web build observed | [1.0.0-rc.8, build 4890, commit `05e9171`](https://github.com/open-manuscript-initiative/open-manuscript-studio/tree/05e91718205b6ca80e945eab6ebe2c5ca0d70be5) |
-| Evidence review date | 2026-12-08 |
+| Evidence review date | 2026-12-14 |
 | Formal conformance claim | **None** |
 | Approved conformance suite | Not published |
 | Evidence classification | **Partial implementation** |
@@ -45,7 +45,7 @@ This document is an **implementation profile**, not a publication profile author
 
 ## 2. Conformance boundary
 
-OMI-SPEC-240 is an **Active Draft** specification. Version `0.3.0` includes the print production and PDF geometry requirements through REQ-RPP-250.
+OMI-SPEC-240 is an **Active Draft** specification. Version `0.4.0` includes the print production, PDF geometry and identifier evidence requirements through REQ-RPP-252. The RC8 web observation and older preparation proofs remain historical.
 
 Open Manuscript Studio implements a substantial subset of its model, including publisher profiles, reusable publication styles, semantic-role-based rendering, print and interactive PDF targets, semantic HTML, IDML style import, publication diagnostics, deterministic build provenance and target-specific rendering.
 
@@ -269,6 +269,13 @@ The statuses in this table are evidence classifications for this implementation 
 | `REQ-RPP-249` | **Reference only** | The reviewer compares each physical edge, accounting for page rotation and PDF user units. A measured mismatch survives other missing measurements. |
 | `REQ-RPP-250` | **Reference only** | The reviewer reports inspection limits and inconclusive measurements. Visible marks, facing margins and PDF/X each require separate evidence. |
 
+### 5.10 DOI label and link evidence (0.4.0 additions)
+
+| Requirement | Status | Studio evidence / limitation |
+|---|---|---|
+| `REQ-RPP-251` | **Partial** | Studio article DOI fixtures check per-article URI targets and absence on eligible opening pages. Compare visible labels with the same OJS assertion on real full issues and slices before claiming complete coverage. |
+| `REQ-RPP-252` | **Reference only** | The [OMI reviewer](../specifications/rendering-publication-profile-model.md#pdf-doi-review) checks selected physical pages and binds both artifact and plan digests. It does not certify geometric association, DOI resolution or the Studio's own implementation. |
+
 ## 6. Implementation-specific capabilities beyond the minimum mapping
 
 Studio currently contains publication capabilities that are useful implementation evidence but do not, by themselves, establish additional conformance:
@@ -325,7 +332,7 @@ A future conformance statement must identify:
 
 Until then, user-facing language should use formulations such as:
 
-> Studio implementation profile for OMI-SPEC-240@0.3.0 Draft. Implementation coverage is documented separately; this is not a formal conformance claim.
+> Studio implementation profile for OMI-SPEC-240@0.4.0 Draft. Implementation coverage is documented separately; this is not a formal conformance claim.
 
 ## 9. Relationship to OMI-SPEC-230
 
@@ -365,6 +372,7 @@ Requirement statuses should be changed only when repository evidence supports th
 
 ## 11. Change history
 
+- **0.3.0 — 2026-12-14**. Mapped all 58 Draft 0.4.0 requirements; added bounded identifier evidence without changing the historical proofs.
 - **0.2.0 — 2026-12-08**. Updated the target to Draft 0.3.0, mapped all 56 requirements and recorded the provenance of the four print proofs.
 
 - **0.1.0 — 2026-09-18:** Initial Studio implementation profile for `OMI-SPEC-240@0.1.0`; records the declared target surface, requirement-by-requirement implementation evidence, non-conformance boundary and gaps to stronger evidence.

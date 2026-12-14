@@ -13,11 +13,11 @@ description: Authoritative registry of Open Manuscript Initiative specification 
 |---|---|
 | Document type | Governance registry |
 | Status | Draft |
-| Version | 0.15.0 |
+| Version | 0.16.0 |
 | Normative language | English |
 | Registry namespace | `OMI-SPEC` |
 | Applies to | Normative OMI specifications and reserved specification identifiers |
-| Last updated | 2026-12-09 (SPEC-230 Draft 0.3.0) |
+| Last updated | 2026-12-14 (SPEC-230 and SPEC-240 Draft 0.4.0) |
 
 ## 1. Purpose
 
@@ -127,7 +127,7 @@ The [current machine-readable requirement inventory](https://openmanuscript.org/
 
 The [citation and bibliography exchange check](../specifications/reference-library-registry.md#citation-library-comparison) exercises OMI-SPEC-210, 220 and 221 together. Its two sample manuscripts differ in a single cited folio.
 
-The [December 14 Studio reconciliation](./implementation-status-matrix.md#studio-reconciliation-2026-12-14) reviews every active Draft against a pinned Studio revision. It adds bounded publication checks without changing the registered Draft versions, normative requirement IDs or lifecycle states.
+The [December 14 Studio reconciliation](./implementation-status-matrix.md#studio-reconciliation-2026-12-14) reviews every active Draft against a pinned Studio revision. It adds bounded publication checks with new Draft requirements for publication delivery and visible/link evidence. All lifecycle states remain unchanged.
 
 ### 6.1 Foundations and core semantic models
 
@@ -154,8 +154,8 @@ The [December 14 Studio reconciliation](./implementation-status-matrix.md#studio
 | `OMI-SPEC-220` | [Bibliographic Record Model](/docs/specifications/bibliographic-record-model/) | Active | Draft | 0.2.0 | `docs/specifications/bibliographic-record-model.md` |
 | `OMI-SPEC-221` | [Reference Library and Registry Architecture](/docs/specifications/reference-library-registry/) | Active | Draft | 0.2.0 | `docs/specifications/reference-library-registry.md` |
 | `OMI-SPEC-225` | [Source and Derivation Model](/docs/specifications/source-attribution-model/) | Active | Draft | 0.3.0 | `docs/specifications/source-attribution-model.md` |
-| `OMI-SPEC-230` | [Publishing Model](/docs/specifications/publishing-model/) | Active | Draft | 0.3.0 | `docs/specifications/publishing-model.md` |
-| `OMI-SPEC-240` | [Rendering and Publication Profile Model](/docs/specifications/rendering-publication-profile-model/) | Active | Draft | 0.3.0 | `docs/specifications/rendering-publication-profile-model.md` |
+| `OMI-SPEC-230` | [Publishing Model](/docs/specifications/publishing-model/) | Active | Draft | 0.4.0 | `docs/specifications/publishing-model.md` |
+| `OMI-SPEC-240` | [Rendering and Publication Profile Model](/docs/specifications/rendering-publication-profile-model/) | Active | Draft | 0.4.0 | `docs/specifications/rendering-publication-profile-model.md` |
 
 ### 6.3 Platform, exchange, and conformance
 
@@ -578,6 +578,7 @@ The adoption does not by itself change the lifecycle status of any specification
 
 | Version | Date | Summary |
 |---|---|---|
+| 0.16.0 | 2026-12-14 | Register SPEC-230 and SPEC-240 Draft 0.4.0. |
 | 0.15.0 | 2026-12-09 | Records Publishing Model Draft 0.3.0 and reconciliation of interrupted PKP PDF transfers. |
 | 0.14.0 | 2026-12-09 | Records Translation Model Draft 0.3.0 and ordered target paragraph review. |
 | 0.13.0 | 2026-12-08 | Records Core Principles Draft 0.3.0 and its two requirements on editorial decisions. |

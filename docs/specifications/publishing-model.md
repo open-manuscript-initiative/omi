@@ -13,12 +13,12 @@ sidebar_position: 16
 |---|---|
 | Identifier | `OMI-SPEC-230` |
 | Title | Publishing Model |
-| Version | `0.3.0` |
+| Version | `0.4.0` |
 | Status | Draft |
 | Document type | Normative Draft with bounded review profile |
 | Normative language | English |
 | Editors | OMI maintainers |
-| Last updated | 2026-12-09 |
+| Last updated | 2026-12-14 |
 | Replaces | 0.2.0 Draft |
 | Depends on | OMI-SPEC-100, OMI-SPEC-140, OMI-SPEC-180, OMI-SPEC-210, OMI-SPEC-240, OMI-SPEC-320 |
 | Schema | [Bounded publication release schema](https://openmanuscript.org/schemas/omi-publication-release-0.1.schema.json) |
@@ -121,13 +121,19 @@ Exit codes are 0 for received, 1 for conflict and 2 for indeterminate. The bound
 
 The [OJS receiver](https://github.com/open-manuscript-initiative/omi-ojs-plugin/blob/49c85c355e3139d68b70a9aac473e73ce2fd4d25/StudioIntegrationApiController.php) returns a galley ID and submission file ID. The [OMP receiver](https://github.com/open-manuscript-initiative/omi-omp-plugin/blob/e9f7133861fb5a20f0e099d68ba852c16e9355b5/StudioIntegrationApiController.php) returns a publication format ID and submission file ID. The [native acceptance tests](https://github.com/open-manuscript-initiative/omi/blob/main/.github/workflows/pkp-pdf-delivery.yml) run against disposable OJS and OMP 3.5.0-6 installations. The sender submits the same PDF bytes and filename as two distinct outputs, `pdf-print` and `pdf-interactive`, to the same publication. It loses both initial receipts, inspects the target again before each retry, then resends each output. The observer checks that each output reuses its own representation and file IDs and that the checker rejects the other output’s receipt. For the OMP monograph, a separate read checks that exactly two unapproved, unavailable digital publication formats exist, each with a single non-viewable whole-publication proof matching the receipt. This test calls the pinned receivers directly. It covers delivery identity, not the deployed Studio sender, its durable operation ledger or the mandatory Studio 1.0 E02 matrix. PDF rendering and interactive features have separate acceptance criteria.
 
-## Issue outputs and illustrated article JATS (informative)
+## Issue outputs and illustrated article JATS
+
+**REQ-PUB-025:** When a delivery includes an article XML artifact and dependent files, the delivery evidence MUST bind the exact destination installation and article publication scope, source build, XML digest, and ordered dependent-file digests. Filename equality across articles MUST NOT establish native identity or justify reuse. Verification MUST report conflicting bindings and preserve an unconfirmed outcome when the corresponding receipt is unavailable.
+
+**REQ-PUB-026:** For a planned issue with independently delivered outputs, a successful receipt MUST apply only to its own issue or article destination, output type and artifact. A producer MUST retain verified partial results separately from unconfirmed or not-attempted outputs. A receipt MUST NOT be presented as evidence of public availability or of harvestable JATS and figures. A claim of harvestability MUST identify an actual read observation and its access scope.
+
+The 0.4.0 Draft adds these requirements for evidence and reporting; the prior bounded release and PDF receipt profile formats have not changed.
 
 The [Studio planned-issue handoff](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/e18ddd5df85357dfc3abd415a973ddd99058500c/docs/architecture/adr-038-live-publication-ojs-handoff.md) separates issue-wide PDF/HTML galleys from per-article JATS and its dependent files. An issue-level success does not settle any article transfer. Keep the receiver's native scope, exact build, output type and bytes separate. A missing or incompatible response leaves that article unconfirmed; earlier valid receipts remain observations, not permission to replay the batch. Verify storage, anonymous availability and OAI harvest separately. An OAI JATS prefix alone does not establish that the harvested XML contains the article body or anonymously retrievable figures.
 
 ### Bounded OJS JATS receipt and file observation
 
-The optional reference command checks a supplied request/receipt projection of unpublished **native OJS article** JATS. It does not implement a sender, a new connector contract, XML validation, OMP transport, or OAI harvesting. The plan has `profile: "urn:omi:profile:ojs-jats-delivery-observation:0.1.0"`, `installationId`, `issueId` and an ordered `articles` array. Each entry supplies the prepared `submissionId`, `publicationId`, `buildId`, `fileName`, XML `sha256`, ordered `imageDigests` and the observed native `receipt` (or null if unavailable). Obtain installation and correlation from the authenticated request journal, not from assumptions about the receipt.
+The optional reference command checks a supplied request/receipt projection of unpublished **native OJS article** JATS. It does not implement a sender, a new connector contract, XML validation, OMP transport, or OAI harvesting. The plan has `profile: "urn:omi:profile:ojs-jats-delivery-observation:0.1.0"`, `installationId`, `issueId` and an ordered `articles` array. Each entry supplies the prepared `submissionId`, `publicationId`, `buildId`, `fileName`, XML `sha256`, ordered `imageDigests` and the observed native `receipt` (or null if unavailable). Set `attempted: false` only if no transfer was attempted; this requires a null receipt and is reported separately from an unconfirmed attempt. Obtain installation and correlation from the authenticated request journal, not from assumptions about the receipt.
 
 ```sh
 node scripts/review-ojs-jats-delivery.mjs evidence.json a.xml a-figure1.png a-figure2.png b.xml b-figure1.png
@@ -549,6 +555,13 @@ A published output should always be traceable to:
 - validation/release conditions that governed delivery
 
 This ensures reproducibility and transparency.
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 0.4.0 | 2026-12-14 | Add illustrated article transfer binding and partial-batch outcome requirements; retain the existing receipt and release profile identifiers. |
+| 0.3.0 | 2026-12-09 | Add interrupted PDF proof transfer and bounded receipt reconciliation. |
 
 ## Reference implementation note
 

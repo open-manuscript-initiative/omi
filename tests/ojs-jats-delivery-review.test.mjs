@@ -62,3 +62,15 @@ test('duplicate scopes and incomplete artifact set are rejected', () => {
   plan.articles[1].publicationId = plan.articles[0].publicationId;
   assert.equal(run().code, 'DUPLICATE_ARTICLE_SCOPE');
 });
+
+
+test('a not-attempted article is distinct from a lost receipt and cannot have a receipt', () => {
+  const { plan, run } = fixture();
+  const receipt = plan.articles[1].receipt;
+  plan.articles[1].receipt = null;
+  plan.articles[1].attempted = false;
+  assert.equal(run().outcome, 'indeterminate');
+  assert.deepEqual(run().articles.map(a => a.outcome), ['matched', 'not-attempted']);
+  plan.articles[1].receipt = receipt;
+  assert.equal(run().code, 'INVALID_PLAN');
+});

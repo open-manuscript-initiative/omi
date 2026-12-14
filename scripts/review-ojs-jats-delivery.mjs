@@ -25,7 +25,9 @@ function parse(bytes) {
     if (!object(article) || !id(article.submissionId) || !id(article.publicationId) || !signature(article.buildId) ||
         typeof article.fileName !== 'string' || !/^[a-z0-9][a-z0-9._-]{0,191}\.xml$/i.test(article.fileName) ||
         !digest(article.sha256) || !Array.isArray(article.imageDigests) || article.imageDigests.length > 64 ||
-        !article.imageDigests.every(digest) || !(article.receipt === null || object(article.receipt)))
+        !article.imageDigests.every(digest) || !(article.receipt === null || object(article.receipt)) ||
+        (article.attempted !== undefined && typeof article.attempted !== 'boolean') ||
+        (article.attempted === false && article.receipt !== null))
       throw new Error('INVALID_PLAN');
     const key = article.submissionId + ':' + article.publicationId;
     if (seen.has(key)) throw new Error('DUPLICATE_ARTICLE_SCOPE');
@@ -80,11 +82,11 @@ export function reviewOjsJatsDelivery(planBytes, files) {
         }
       }
     }
-    return { article: i + 1, outcome: findings.length ? 'conflict' : r === null ? 'unconfirmed' : 'matched', findings };
+    return { article: i + 1, outcome: findings.length ? 'conflict' : r === null ? (article.attempted === false ? 'not-attempted' : 'unconfirmed') : 'matched', findings };
   });
   const conflicts = results.some(a => a.outcome === 'conflict');
   return { ...binding, outcome: conflicts ? 'conflict'
-    : results.some(a => a.outcome === 'unconfirmed') ? 'indeterminate' : 'matched', articles: results };
+    : results.some(a => a.outcome !== 'matched') ? 'indeterminate' : 'matched', articles: results };
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

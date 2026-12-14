@@ -9,7 +9,7 @@ import EvidenceLink from '@site/src/components/EvidenceLink';
 
 # OMI Implementation Status Matrix
 
-## Current specification versions — 2026-12-09
+## Current specification versions — 2026-12-14
 
 The 25 active Drafts below reflect the current canonical registry, not the historical evidence baseline. No lifecycle promotion or independent conformance is implied. [Canonical registry](https://openmanuscript.org/docs/governance/specification-registry/).
 
@@ -33,8 +33,8 @@ The 25 active Drafts below reflect the current canonical registry, not the histo
 | `OMI-SPEC-220` | Bibliographic Record Model | 0.2.0 |
 | `OMI-SPEC-221` | Reference Library and Registry Architecture | 0.2.0 |
 | `OMI-SPEC-225` | Source and Derivation Model | 0.3.0 |
-| `OMI-SPEC-230` | Publishing Model | 0.3.0 |
-| `OMI-SPEC-240` | Rendering and Publication Profile Model | 0.3.0 |
+| `OMI-SPEC-230` | Publishing Model | 0.4.0 |
+| `OMI-SPEC-240` | Rendering and Publication Profile Model | 0.4.0 |
 | `OMI-SPEC-300` | Plugin Architecture | 0.2.0 |
 | `OMI-SPEC-310` | Platform API | 0.2.0 |
 | `OMI-SPEC-320` | File Format | 0.3.0 |
@@ -45,13 +45,15 @@ The 25 active Drafts below reflect the current canonical registry, not the histo
 
 {/* current-draft-versions:end */}
 
+**Draft 0.4.0.** SPEC-230 adds scoped illustrated delivery and partial-result requirements. SPEC-240 adds separate evidence for the visible identifier and link target. These checks do not certify a live receiver or independent conformance.
+
 **SPEC-230 Draft 0.3.0.** The receipt checker distinguishes an unknown delivery outcome, receiver-reported reuse, matching native proof identities and conflicting transfers. The native print and interactive PDF retry tests cover an OJS article and a whole OMP monograph on 3.5.0-6.
 
 **9 December update · SPEC-170 Draft 0.3.0.** Three reference cases cover saving and reopening a split translation, retaining a stale review after a target edit, and reevaluating English and German variants after a shared source edit. These cases exercise the snapshot profile. Interchange with a second implementation remains to be tested.
 
 ## Studio reconciliation — 2026-12-14 {/* #studio-reconciliation-2026-12-14 */}
 
-All 25 registered Drafts were compared with Studio main at [e18ddd5](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/e18ddd5df85357dfc3abd415a973ddd99058500c), including the [LCC-01–13 review](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/e18ddd5df85357dfc3abd415a973ddd99058500c/docs/architecture/lcc-program-review.md). The current registry carries 746 requirement IDs. This is a dated reconciliation of the affected boundaries, not a result for each requirement. Bounded evidence references specific Studio behavior; related behavior is not a new specification implementation claim. No new claim does not mean unsupported.
+All 25 registered Drafts were compared with Studio main at [e18ddd5](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/e18ddd5df85357dfc3abd415a973ddd99058500c), including the [LCC-01–13 review](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/e18ddd5df85357dfc3abd415a973ddd99058500c/docs/architecture/lcc-program-review.md). The current registry carries 750 requirement IDs. This is a dated reconciliation of the affected boundaries, not a result for each requirement. Bounded evidence references specific Studio behavior; related behavior is not a new specification implementation claim. No new claim does not mean unsupported.
 
 <EvidenceLink file="studio-spec-reconciliation-2026-12-14.json">Machine-readable review with pinned source links</EvidenceLink>.
 

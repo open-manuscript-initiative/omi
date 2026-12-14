@@ -7,7 +7,7 @@ sidebar_position: 16
 
 # OMI-SPEC-230 — Publikációs modell
 
-**0.3.0 Draft — 2026. december 9.**
+**0.4.0 Draft — 2026. december 14.**
 
 Tájékoztató magyar összefoglaló; a [teljes angol specifikáció](https://openmanuscript.org/docs/specifications/publishing-model/) az irányadó.
 
@@ -26,3 +26,5 @@ A PDF-átadási ellenőrző újraszámítja a megadott PDF bájtjainak kivonatá
 A [Studio OJS-átadása](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/e18ddd5df85357dfc3abd415a973ddd99058500c/docs/architecture/adr-038-live-publication-ojs-handoff.md) külön kezeli a lapszám PDF/HTML-fájljait és a cikkenkénti JATS XML-t a hozzá tartozó képekkel. A sikeres lapszámátadás nem igazolja az egyes cikkek átvételét. A hiányzó nyugta bizonytalan eredmény, nem indok a teljes köteg megismétlésére. A tárolt fájl, a névtelen letöltés és az OAI-PMH JATS-aratás külön próba.
 
 A helyi `review-ojs-jats-delivery.mjs` az XML és a képfájlok pontos bájtjait, sorrendjét és a nyugtában szereplő cikkhez tartozást hasonlítja össze. A terv az átadás előtt rögzített azonosítókat, a lenyomatokat és a fogadó válaszát tartalmazza; a hiányzó nyugtát `null` jelöli. A fájlokat cikkenként XML, majd képek sorrendben kell megadni. Az egyezés nem igazol XML-érvényességet, nyilvános letöltést vagy éles kiadást. [Pontos tervformátum és korlátok](https://openmanuscript.org/docs/specifications/publishing-model/#bounded-ojs-jats-receipt-and-file-observation).
+
+A 0.4.0-s Draft új követelményei: `REQ-PUB-025` (az XML, a képfájlok sorrendje és lenyomata, valamint a fogadó cikkazonosítója együtt ellenőrzendő) és `REQ-PUB-026` (a részleges siker, a nem igazolt átadás és a névtelen aratás külön állapot). A normatív szöveg az angol változatban található.

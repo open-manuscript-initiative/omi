@@ -7,7 +7,7 @@ sidebar_position: 17
 
 # OMI-SPEC-240 — Renderelési és publikációs profilmodell
 
-**0.3.0 Draft — 2026. december 8.**
+**0.4.0 Draft — 2026. december 14.**
 
 Tájékoztató magyar összefoglaló; a [teljes angol specifikáció](https://openmanuscript.org/docs/specifications/rendering-publication-profile-model/) az irányadó.
 
@@ -68,3 +68,5 @@ A méréshez legalább két oldal kell, a belső és a külső margó különbs�
 A [PDF DOI-ellenőrző](https://openmanuscript.org/docs/specifications/rendering-publication-profile-model/#pdf-doi-review) külön hasonlítja a kinyerhető DOI-sort és az adott oldalon szereplő HTTPS-linket a várt értékhez. A tervben a PDF-néző egytől számozott oldala szerepel, nem a nyomtatott oldalszám. Próbáljunk legalább két különböző DOI-jú cikket, egy DOI nélküli nyitóoldalt, valamint lapszám- és kivágott cikk-PDF-et is. A mérés nem olvassa a szkennelt szöveget, nem ellenőrzi a DOI feloldását vagy a link és a felirat helyének egyezését, és nem igazol nyomdai megfelelőséget.
 
 A [szolgáltatói környezeti nyugta](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/e18ddd5df85357dfc3abd415a973ddd99058500c/docs/architecture/pdf-environment.md) ettől független bizonyíték. A megadott betűkészlet nem igazolja a konkrét betűjelek használatát, a tördelési azonosságot vagy a PDF/X-szabvány szerinti megfelelést.
+
+A 0.4.0-s Draft új követelményei: `REQ-RPP-251` (a látható azonosító és linkje egy forrásból származzon, és ne öröklődjön másik cikkre) és `REQ-RPP-252` (a felirat és a link külön ellenőrzése a pontos kimenethez és PDF-oldalhoz kötve). A normatív szöveg az angol változatban található.
