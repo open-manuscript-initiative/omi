@@ -8,6 +8,14 @@ description: Proposed architecture decision record register for the Studio 1.0 s
 
 The [current 1.0 roadmap](../../roadmap-to-omi-1.0/) lists the evidence for the current candidate and the remaining acceptance work. The dated checkpoints below record the findings at the time of each review.
 
+## Editable images, JATS delivery and PDF evidence — 2026-12-15
+
+**ADR-040 — Image authoring v1 (proposed; ADR-001/003/004/008/018/023/035).** Use the [versioned extension](/schemas/studio-image-authoring-1.schema.json) at `visual.imageEditing`, not editor JSON or a new container. Keep original, optional editable vector and derived asset distinct. Unknown edits must not be silently rewritten. Revisit before a breaking edit or promotion to the core schema.
+
+**ADR-041 — JATS image delivery v1 (proposed; ADR-009/010/014/015/017/038).** Negotiate [image capability](/schemas/omi-jats-images-1.schema.json) and [static SVG](/profiles/omi-svg-static-v1.json) for the inspected publication. A capability grants neither write permission nor publication. Revisit before changing admissible bytes, destination scope or access policy.
+
+**ADR-009/019.** Keep strict PDF vector diagnostics separate from E02. Unit checks and a reproducible fixture do not attest to the rendered geometry, colour or PDF/X conformance.
+
 ## External PDF processing and publication evidence — 2026-12-14
 
 [ADR-039](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/47f30412f50c2707b8fb4ec91c49f04b6ae64004/docs/architecture/adr-039-open-compute.md) (proposed; experimental providers) · OMI-SPEC-311: Reserved / Exploratory · OMI-SPEC-230 `0.4.0` Draft · OMI-SPEC-240 `0.4.0` Draft

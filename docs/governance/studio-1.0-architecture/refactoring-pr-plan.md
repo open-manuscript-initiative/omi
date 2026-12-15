@@ -8,6 +8,12 @@ description: Dependency-aware plan of small, testable, reversible pull requests 
 
 The [current 1.0 roadmap](../../roadmap-to-omi-1.0/) lists the evidence for the current candidate and the remaining acceptance work. The dated checkpoints below record the findings at the time of each review.
 
+## Editable images, JATS delivery and PDF evidence — 2026-12-15
+
+1. **A02–A06, B01/B05, C14:** pin and compile the optional image schema; test original, derivative, trace, history, rejection of unknown edits and public projection.
+2. **C03–C11, C14, E01/E04:** pin identical policy, capability example and SVG cases in all three consumers. Exercise both API paths with the same guards, old raster peers, target changes, digest order and OMP set mismatches.
+3. **E02:** record the limit of workflow evidence. Archive strict PDF results against the tested revision separately. No new required workflow or support promotion.
+
 ## External PDF processing and publication evidence — 2026-12-14
 
 [ADR-039](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/47f30412f50c2707b8fb4ec91c49f04b6ae64004/docs/architecture/adr-039-open-compute.md) (proposed; experimental providers) · OMI-SPEC-311: Reserved / Exploratory · OMI-SPEC-230 `0.4.0` Draft · OMI-SPEC-240 `0.4.0` Draft

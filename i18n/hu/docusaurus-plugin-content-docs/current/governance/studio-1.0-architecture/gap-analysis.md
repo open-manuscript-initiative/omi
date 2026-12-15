@@ -8,6 +8,10 @@ description: A jelenlegi Open Manuscript Studio implementáció és az 1.0 céla
 
 A jelenlegi kiadásjelöltben igazolt fejlesztéseket és a még szükséges átvételt az [aktuális 1.0-s ütemterv](../../roadmap-to-omi-1.0/) ismerteti. Az alábbi dátumozott szakaszok az adott felülvizsgálat eredményeit rögzítik.
 
+## Szerkeszthető képek, JATS-átadás és PDF-bizonyítékok — 2026-12-15
+
+A v1 séma nem bizonyítja a fájlazonosságot, az XML biztonságát és az előzmények visszaállíthatóságát. Ezeket a hordozható fájloknál kell vizsgálni (ADR-040). Az azonos SVG-minta nem igazolja a célhelyet: mindkét adapterben ellenőrizni kell az elavult vagy felcserélt nyugtákat (ADR-041). Zöld E02 mellett is igazolatlan a vektorhűség: a december 14-i mintában a fényességmaszk raszterizálódott, egyes nyomdai színátmenetek ellaposodtak. Megőrzési állítás előtt új, renderelőnkénti szigorú mérés szükséges.
+
 ## Külső PDF-feldolgozás és publikációs bizonyítékok — 2026-12-14
 
 [ADR-039](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/47f30412f50c2707b8fb4ec91c49f04b6ae64004/docs/architecture/adr-039-open-compute.md) (javaslat; kísérleti szolgáltatók) · OMI-SPEC-311: Reserved / Exploratory · OMI-SPEC-230 `0.4.0` Draft · OMI-SPEC-240 `0.4.0` Draft

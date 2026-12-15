@@ -427,6 +427,12 @@ These artefacts require their own identifiers or versioned names under the appli
 
 A registry entry SHOULD link to such artefacts when they exist.
 
+Studio implementation profiles (proposed, 2026-12-15); these allocate no specification identifier and do not change the core format.
+
+- ADR-040: [`visual.imageEditing` v1](/schemas/studio-image-authoring-1.schema.json)
+- ADR-041: [`omi-jats-images/1`](/schemas/omi-jats-images-1.schema.json) · [JSON](/examples/omi-jats-images-1.json)
+- ADR-041: [`omi-svg-static/1`](/profiles/omi-svg-static-v1.json) · [SVG tests](/examples/omi-svg-static-v1.json)
+
 ## 20. Implementation status
 
 The registry records specification identity and maturity, not implementation conformance.
