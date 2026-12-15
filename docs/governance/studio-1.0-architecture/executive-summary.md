@@ -8,6 +8,10 @@ description: Executive summary of the Open Manuscript Studio 1.0 target architec
 
 The [current 1.0 roadmap](../../roadmap-to-omi-1.0/) lists the evidence for the current candidate and the remaining acceptance work. The dated checkpoints below record the findings at the time of each review.
 
+## Editable images, JATS delivery and PDF evidence — 2026-12-15
+
+An editable original belongs to the manuscript; the publisher receives only the selected rendition. The proposed image and JATS profiles (ADR-040/041) preserve existing files and raster delivery. Neither an upload receipt nor a passing E02 establishes publication, vector preservation or PDF/X compliance.
+
 ## External PDF processing and publication evidence — 2026-12-14
 
 [ADR-039](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/47f30412f50c2707b8fb4ec91c49f04b6ae64004/docs/architecture/adr-039-open-compute.md) (proposed; experimental providers) · OMI-SPEC-311: Reserved / Exploratory · OMI-SPEC-230 `0.4.0` Draft · OMI-SPEC-240 `0.4.0` Draft

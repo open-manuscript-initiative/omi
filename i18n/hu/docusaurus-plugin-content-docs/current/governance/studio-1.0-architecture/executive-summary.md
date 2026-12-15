@@ -8,6 +8,10 @@ description: Az Open Manuscript Studio 1.0 célarchitektúrájának, fő kockáz
 
 A jelenlegi kiadásjelöltben igazolt fejlesztéseket és a még szükséges átvételt az [aktuális 1.0-s ütemterv](../../roadmap-to-omi-1.0/) ismerteti. Az alábbi dátumozott szakaszok az adott felülvizsgálat eredményeit rögzítik.
 
+## Szerkeszthető képek, JATS-átadás és PDF-bizonyítékok — 2026-12-15
+
+A szerkeszthető eredeti a kézirathoz tartozik, a kiadó csak a kiválasztott kimenetet kapja. A javasolt képszerkesztési és JATS-profilok (ADR-040/041) megtartják a meglévő fájlokat és a raszteres átadást. Sem a feltöltési nyugta, sem a sikeres E02 nem igazol közzétételt, vektorhűséget vagy PDF/X-megfelelést.
+
 ## Külső PDF-feldolgozás és publikációs bizonyítékok — 2026-12-14
 
 [ADR-039](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/47f30412f50c2707b8fb4ec91c49f04b6ae64004/docs/architecture/adr-039-open-compute.md) (javaslat; kísérleti szolgáltatók) · OMI-SPEC-311: Reserved / Exploratory · OMI-SPEC-230 `0.4.0` Draft · OMI-SPEC-240 `0.4.0` Draft

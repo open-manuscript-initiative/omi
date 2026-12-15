@@ -8,6 +8,14 @@ description: Az Open Manuscript Studio 1.0 javasolt célarchitektúrája a műk�
 
 A jelenlegi kiadásjelöltben igazolt fejlesztéseket és a még szükséges átvételt az [aktuális 1.0-s ütemterv](../../roadmap-to-omi-1.0/) ismerteti. Az alábbi dátumozott szakaszok az adott felülvizsgálat eredményeit rögzítik.
 
+## Szerkeszthető képek, JATS-átadás és PDF-bizonyítékok — 2026-12-15
+
+**ADR-040.** A jelenlegi és a történeti képek szerkesztési állapota opcionális. A v1 séma mellett ellenőrizni kell a fájlhivatkozásokat, a dekódolt méretet, a kivágást és az SVG nézetét. Az eredeti, a műveletek és az esetleges vektorizált változat megőrzendő. A `data-omi-vector-*` réteg-, név- és zárolási mezők szerkesztési jelzések, nem jogosultságok. Nyilvános kimenetbe csak a származtatott kép kerül. Az OMI-SPEC-320 konténer és a Tiptap szerepe nem változik.
+
+**ADR-041.** A `POST /api/v1/integrations/connections/{connectionId}/publication-artifact` és a korábbi útvonal közös kezelőt használjon. A cél és a hitelesítés ellenőrzése után a `publication.jats.svg.write` feltétele a megfelelő `omi-jats-images/1` médiatípus, az `omi-svg-static/1` korlátai és az írási jogosultság. Az átadott bájtokat, az XML-hivatkozásokat és a nyugta SHA-256 sorrendjét ellenőrizni kell. Az OJS tervezett lapszám cikkéhez és a galley függő fájljaihoz köt. Az OMP privát próbafájl-jegyzéke önálló kiadványhoz vagy konkrét fejezethez és digitális formátumhoz tartozik, nem a teljes szerkesztett kötethez. A friss `jatsImageSet` értéket vissza kell igazolni. Csak biztonságos, nem támogatott ábra alakítható PNG-vé, előzetes jelzéssel, az írás előtt. Veszélyes tartalom elutasítandó. Nincs automatikus ismételt írás.
+
+Böngészős nyomtatás előtt meg kell várni a beágyazott képeket és betűket. A renderelőnkénti objektum- és látványvizsgálat külön bizonyíték az E02 mellett.
+
 ## Külső PDF-feldolgozás és publikációs bizonyítékok — 2026-12-14
 
 [ADR-039](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/47f30412f50c2707b8fb4ec91c49f04b6ae64004/docs/architecture/adr-039-open-compute.md) (javaslat; kísérleti szolgáltatók) · OMI-SPEC-311: Reserved / Exploratory · OMI-SPEC-230 `0.4.0` Draft · OMI-SPEC-240 `0.4.0` Draft

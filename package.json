@@ -21,7 +21,7 @@
     "test:i18n:markup": "node scripts/translate-site-incremental-with-deepl.mjs --test-markup-protection",
     "test:i18n:azure-adapter": "node scripts/translate-site-incremental-with-azure.mjs --test-adapter",
     "test:i18n:placeholders": "node scripts/validate-i18n-placeholders.mjs",
-    "test:file-format": "python3 -B -m unittest discover -s tests -p container_archive_review_test.py && node --test tests/container-profile.test.mjs tests/text-box-profile.test.mjs tests/research-project.test.mjs && node scripts/validate-file-format-requirement-coverage.mjs && node --test tests/file-format-conformance.test.mjs tests/file-format-migration-review.test.mjs && node scripts/validate-file-format-fixtures.mjs && python3 -B -m unittest discover -s tests -p 'exchange_native_*_test.py'",
+    "test:file-format": "python3 -B -m unittest discover -s tests -p container_archive_review_test.py && node --test tests/container-profile.test.mjs tests/text-box-profile.test.mjs tests/image-publication-profiles.test.mjs tests/research-project.test.mjs && node scripts/validate-file-format-requirement-coverage.mjs && node --test tests/file-format-conformance.test.mjs tests/file-format-migration-review.test.mjs && node scripts/validate-file-format-fixtures.mjs && python3 -B -m unittest discover -s tests -p 'exchange_native_*_test.py'",
     "test:release-metadata": "node --test tests/site-organization.test.mjs && node scripts/validate-current-release-metadata.mjs",
     "test:react-runtime": "node scripts/validate-react-runtime.mjs",
     "test:publication-review": "node --test tests/pdf-doi-review.test.mjs tests/ojs-jats-delivery-review.test.mjs",

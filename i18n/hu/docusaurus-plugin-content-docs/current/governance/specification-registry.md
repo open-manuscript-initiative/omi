@@ -429,6 +429,12 @@ Ezek az artefaktumok az alkalmazandó OMI-irányítási szabályok alapján saj�
 
 A regiszterbejegyzésben **AJÁNLOTT (SHOULD)** az ilyen artefaktumokra hivatkozni, ha léteznek.
 
+A Studio javasolt megvalósítási profiljai (2026-12-15). Nem kapnak új specifikációazonosítót és nem módosítják az alapformátumot.
+
+- ADR-040: [`visual.imageEditing` v1](/schemas/studio-image-authoring-1.schema.json)
+- ADR-041: [`omi-jats-images/1`](/schemas/omi-jats-images-1.schema.json) · [JSON](/examples/omi-jats-images-1.json)
+- ADR-041: [`omi-svg-static/1`](/profiles/omi-svg-static-v1.json) · [SVG tests](/examples/omi-svg-static-v1.json)
+
 ## 20. Megvalósítási állapot
 
 A regiszter a specifikáció identitását és érettségét rögzíti, nem a megvalósítás megfelelőségét.

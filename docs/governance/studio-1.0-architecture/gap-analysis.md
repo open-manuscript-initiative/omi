@@ -8,6 +8,10 @@ description: Evidence-based gap analysis between the audited Open Manuscript Stu
 
 The [current 1.0 roadmap](../../roadmap-to-omi-1.0/) lists the evidence for the current candidate and the remaining acceptance work. The dated checkpoints below record the findings at the time of each review.
 
+## Editable images, JATS delivery and PDF evidence — 2026-12-15
+
+The v1 authoring schema cannot prove binary identity, safe XML or history recovery. Exercise those at the portable boundary (ADR-040). Identical SVG examples do not prove that the correct article or proof received the bytes: check both adapters and stale or reordered receipts (ADR-041). A green E02 leaves vector fidelity unverified: the December 14 sample rasterized luminance masks and flattened some press gradients. Retain the per-renderer results and require a fresh strict run before claiming preservation.
+
 ## External PDF processing and publication evidence — 2026-12-14
 
 [ADR-039](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/47f30412f50c2707b8fb4ec91c49f04b6ae64004/docs/architecture/adr-039-open-compute.md) (proposed; experimental providers) · OMI-SPEC-311: Reserved / Exploratory · OMI-SPEC-230 `0.4.0` Draft · OMI-SPEC-240 `0.4.0` Draft

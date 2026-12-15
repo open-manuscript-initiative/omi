@@ -8,6 +8,14 @@ description: A Studio 1.0 architektúra döntési nyilvántartása és a Phase A
 
 A jelenlegi kiadásjelöltben igazolt fejlesztéseket és a még szükséges átvételt az [aktuális 1.0-s ütemterv](../../roadmap-to-omi-1.0/) ismerteti. Az alábbi dátumozott szakaszok az adott felülvizsgálat eredményeit rögzítik.
 
+## Szerkeszthető képek, JATS-átadás és PDF-bizonyítékok — 2026-12-15
+
+**ADR-040 — Képszerkesztés v1 (javaslat; ADR-001/003/004/008/018/023/035).** A `visual.imageEditing` [verziózott kiterjesztés](/schemas/studio-image-authoring-1.schema.json). Az eredeti, a választható szerkeszthető vektor és a származtatott kép külön marad. Ismeretlen szerkesztési adatot tilos észrevétlenül átírni. Inkompatibilis módosítás vagy az alapsémába emelés előtt új döntés szükséges.
+
+**ADR-041 — JATS-képek átadása v1 (javaslat; ADR-009/010/014/015/017/038).** A [képképességet](/schemas/omi-jats-images-1.schema.json) és a [statikus SVG-profilt](/profiles/omi-svg-static-v1.json) az adott publikációra kell egyeztetni. A képesség nem ad írási vagy közzétételi jogot. A megengedett tartalom, cél vagy hozzáférés változásakor felülvizsgálandó.
+
+**ADR-009/019.** A szigorú PDF-vektorvizsgálat külön marad az E02-től. Az egységteszt és a reprodukálható minta nem igazolja a nyomdai geometriát, a színhűséget vagy a PDF/X-megfelelést.
+
 ## Külső PDF-feldolgozás és publikációs bizonyítékok — 2026-12-14
 
 [ADR-039](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/47f30412f50c2707b8fb4ec91c49f04b6ae64004/docs/architecture/adr-039-open-compute.md) (javaslat; kísérleti szolgáltatók) · OMI-SPEC-311: Reserved / Exploratory · OMI-SPEC-230 `0.4.0` Draft · OMI-SPEC-240 `0.4.0` Draft

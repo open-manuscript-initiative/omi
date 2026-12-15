@@ -8,6 +8,14 @@ description: Proposed target architecture for stabilizing the working Open Manus
 
 The [current 1.0 roadmap](../../roadmap-to-omi-1.0/) lists the evidence for the current candidate and the remaining acceptance work. The dated checkpoints below record the findings at the time of each review.
 
+## Editable images, JATS delivery and PDF evidence — 2026-12-15
+
+**ADR-040.** Each current or historical image may omit editing state. For v1 validate structure and cross-asset references, decoded budgets, crop and SVG viewport. Preserve the immutable source and edit recipe, including a traced vector if present. Layer, name and lock attributes (`data-omi-vector-*`) are editing hints, never authorization. Public outputs use the rendition only. This does not revise the OMI-SPEC-320 container or introduce Tiptap-owned state.
+
+**ADR-041.** Use `POST /api/v1/integrations/connections/{connectionId}/publication-artifact`; keep the unversioned alias on the same handler. Inspect the bound target and credentials before transfer. `publication.jats.svg.write` requires matching `omi-jats-images/1` media and `omi-svg-static/1` limits plus write authorization. Verify original transfer bytes, XML links and ordered SHA-256 receipts. OJS uses native planned-issue article galleys and dependent files. OMP uses a private proof manifest for a standalone publication or a specific chapter and digital format, never the entire edited volume. Bind and echo a fresh `jatsImageSet`. Only a safe unsupported graphic may use warned PNG conversion before writing; reject unsafe content. Never retry a write on another path.
+
+For browser printing await embedded images and fonts. Keep renderer-specific object and visual results separate from the E02 workflow inventory.
+
 ## External PDF processing and publication evidence — 2026-12-14
 
 [ADR-039](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/47f30412f50c2707b8fb4ec91c49f04b6ae64004/docs/architecture/adr-039-open-compute.md) (proposed; experimental providers) · OMI-SPEC-311: Reserved / Exploratory · OMI-SPEC-230 `0.4.0` Draft · OMI-SPEC-240 `0.4.0` Draft

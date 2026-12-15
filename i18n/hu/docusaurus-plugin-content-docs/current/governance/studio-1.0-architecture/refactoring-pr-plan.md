@@ -8,6 +8,12 @@ description: Függőségtudatos, kis és visszagörgethető pull requestekre bon
 
 A jelenlegi kiadásjelöltben igazolt fejlesztéseket és a még szükséges átvételt az [aktuális 1.0-s ütemterv](../../roadmap-to-omi-1.0/) ismerteti. Az alábbi dátumozott szakaszok az adott felülvizsgálat eredményeit rögzítik.
 
+## Szerkeszthető képek, JATS-átadás és PDF-bizonyítékok — 2026-12-15
+
+1. **A02–A06, B01/B05, C14:** a rögzített képséma fordítása; az eredeti, a származék, a vektorizálás, az előzmény, az ismeretlen adatok elutasítása és a nyilvános kimenet ellenőrzése.
+2. **C03–C11, C14, E01/E04:** azonos szabályok és minták rögzítése mindhárom fogyasztónál. Azonos védelem mindkét API-útvonalon; tesztelendő a régi raszteres partner, a célváltás, a kivonatok sorrendje és az eltérő OMP-készlet.
+3. **E02:** a munkafolyamat bizonyító erejének határát fel kell tüntetni. A szigorú PDF-mérés külön, a vizsgált verzióval együtt archiválandó. Nincs új kötelező kapu vagy támogatási besorolás.
+
 ## Külső PDF-feldolgozás és publikációs bizonyítékok — 2026-12-14
 
 [ADR-039](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/47f30412f50c2707b8fb4ec91c49f04b6ae64004/docs/architecture/adr-039-open-compute.md) (javaslat; kísérleti szolgáltatók) · OMI-SPEC-311: Reserved / Exploratory · OMI-SPEC-230 `0.4.0` Draft · OMI-SPEC-240 `0.4.0` Draft
