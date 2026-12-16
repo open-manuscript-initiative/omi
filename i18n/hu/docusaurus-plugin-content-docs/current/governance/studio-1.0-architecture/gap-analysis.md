@@ -8,6 +8,12 @@ description: A jelenlegi Open Manuscript Studio implementáció és az 1.0 céla
 
 A jelenlegi kiadásjelöltben igazolt fejlesztéseket és a még szükséges átvételt az [aktuális 1.0-s ütemterv](../../roadmap-to-omi-1.0/) ismerteti. Az alábbi dátumozott szakaszok az adott felülvizsgálat eredményeit rögzítik.
 
+## Szkennelési képprofil v2 és nyomdai kiadási bizonyíték — 2026-12-16
+
+**Képhordozhatóság — megerősítés.** Az [IMG-04](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/6ffd5523dd737fe8d4cc0f4da81a085319383da3) eltárolható v2 profilt vezetett be; a nyilvántartás most a v1 mellé a pontos v2 sémát is tartalmazza. A Studio mindkettőt rögzítse és fordítsa. Vizsgálandó a vegyes v1/v2 aktuális és történeti állapot, az ismeretlen verzió bemenetmódosítás nélküli elutasítása, az eredeti bájtok megőrzése, a konvex és forráshoz kötött geometria, az archívum és JSON visszaolvasása, valamint a kizárólag származékot tartalmazó nyilvános kimenet. A v2 nem értelmezhető v1-ként; régebbi szerkesztő nem írhatja észrevétlenül át. A profil közzététele még nem független megfelelőségi igazolás és nem fájlmigráció.
+
+**Kiadási bizonyíték — megtartás és megerősítés.** A szokásos nyomdai workflow [december 7. óta](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/a88824bec947fb8b962ecff2030921cbf88a25ca) kötelező. A szigorú vektorhűségi diagnosztika külön workflow-azonosítót kapjon, hogy hibás futása ne helyettesíthesse a legutóbbi kötelező nyomdai próbát. A hiányzó vagy hibás kötelező nyomdai bizonyíték továbbra is blokkolja az E02-t. A konkrét renderelés objektum- és látványvizsgálata, valamint a végleges PDF/X független ellenőrzése külön marad.
+
 ## Szerkeszthető képek, JATS-átadás és PDF-bizonyítékok — 2026-12-15
 
 A v1 séma nem bizonyítja a fájlazonosságot, az XML biztonságát és az előzmények visszaállíthatóságát. Ezeket a hordozható fájloknál kell vizsgálni (ADR-040). Az azonos SVG-minta nem igazolja a célhelyet: mindkét adapterben ellenőrizni kell az elavult vagy felcserélt nyugtákat (ADR-041). Zöld E02 mellett is igazolatlan a vektorhűség: a december 14-i mintában a fényességmaszk raszterizálódott, egyes nyomdai színátmenetek ellaposodtak. Megőrzési állítás előtt új, renderelőnkénti szigorú mérés szükséges.

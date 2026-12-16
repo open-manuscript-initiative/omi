@@ -8,6 +8,12 @@ description: Executive summary of the Open Manuscript Studio 1.0 target architec
 
 The [current 1.0 roadmap](../../roadmap-to-omi-1.0/) lists the evidence for the current candidate and the remaining acceptance work. The dated checkpoints below record the findings at the time of each review.
 
+## Scan authoring v2 and exact-candidate Press evidence — 2026-12-16
+
+The optional v2 authoring profile records perspective corrections without replacing original scan bytes or rewriting history; v1 remains unchanged. Older clients must not silently downgrade an unsupported profile. Only the derived artwork enters public output. The format/container and publishing authority are unchanged.
+
+The existing mandatory Press E02 gate remains intact. Actual SVG/PDF vector-fidelity diagnostics have a separate manual workflow and evidence archive; they do not establish or change 1.0 release approval. Independent rendered-output checks remain necessary for fidelity and PDF/X claims.
+
 ## Editable images, JATS delivery and PDF evidence — 2026-12-15
 
 An editable original belongs to the manuscript; the publisher receives only the selected rendition. The proposed image and JATS profiles (ADR-040/041) preserve existing files and raster delivery. Neither an upload receipt nor a passing E02 establishes publication, vector preservation or PDF/X compliance.

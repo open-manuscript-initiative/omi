@@ -8,6 +8,11 @@ description: Függőségtudatos, kis és visszagörgethető pull requestekre bon
 
 A jelenlegi kiadásjelöltben igazolt fejlesztéseket és a még szükséges átvételt az [aktuális 1.0-s ütemterv](../../roadmap-to-omi-1.0/) ismerteti. Az alábbi dátumozott szakaszok az adott felülvizsgálat eredményeit rögzítik.
 
+## Szkennelési képprofil v2 és nyomdai kiadási bizonyíték — 2026-12-16
+
+1. **A02–A06, B01/B05, C14:** a [v2 képprofil](/schemas/studio-image-authoring-2.schema.json) regisztrálása; a v1 megtartása változatlanul; mindkét séma pontos bájtjainak rögzítése a Studióban. Pozitív és negatív sématesztek, a meglévő geometriai, fájl-, vegyes előzmény- és nyilvános kimeneti ellenőrzések megtartása. Ismeretlen verzió elutasítása bemenetmódosítás nélkül. Nincs automatikus migráció vagy konténerváltozás.
+2. **E02 / ADR-019:** mind a hét kötelező workflow marad, köztük a `press-production.yml` és a hosszú lapszám átadási archívuma. A szigorú, tényleges SVG/PDF-diagnosztika önálló `press-vector-fidelity.yml` workflow-ba kerül; nem E02-feltétel. Hűségi állítás előtt az archivált jelentést és PDF-ek kivonatát a vizsgált commithoz kell kötni. A pontosítás nem ad hozzá és nem vesz el kötelező kaput, nem emel támogatási besorolást.
+
 ## Szerkeszthető képek, JATS-átadás és PDF-bizonyítékok — 2026-12-15
 
 1. **A02–A06, B01/B05, C14:** a rögzített képséma fordítása; az eredeti, a származék, a vektorizálás, az előzmény, az ismeretlen adatok elutasítása és a nyilvános kimenet ellenőrzése.

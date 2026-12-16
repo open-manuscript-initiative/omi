@@ -8,6 +8,12 @@ description: Evidence-based gap analysis between the audited Open Manuscript Stu
 
 The [current 1.0 roadmap](../../roadmap-to-omi-1.0/) lists the evidence for the current candidate and the remaining acceptance work. The dated checkpoints below record the findings at the time of each review.
 
+## Scan authoring v2 and exact-candidate Press evidence — 2026-12-16
+
+**Image portability — HARDEN.** [IMG-04](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/6ffd5523dd737fe8d4cc0f4da81a085319383da3) introduced a persisted v2 profile; the registry now supplies the exact schema alongside v1. Pin both schemas and compile both validators in Studio. Verify mixed v1/v2 current and historical snapshots, unsupported-version rejection without source mutation, immutable original bytes, convexity and source-bound geometry, archive/JSON recovery, and rendition-only public projection. V2 is not readable as v1; older editors must retain the input rather than silently downgrade it. This supplies a proposed profile, not independent conformance or a migration of stored files.
+
+**Release evidence — KEEP/HARDEN.** The ordinary press workflow has been mandatory since [7 December](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/a88824bec947fb8b962ecff2030921cbf88a25ca); the optional strict vector diagnostic must have a separate workflow identity so a failing diagnostic cannot replace the latest required Press attempt. Missing or failed ordinary press evidence continues to block E02. Rendered object/visual evidence and independent final PDF/X validation remain separate.
+
 ## Editable images, JATS delivery and PDF evidence — 2026-12-15
 
 The v1 authoring schema cannot prove binary identity, safe XML or history recovery. Exercise those at the portable boundary (ADR-040). Identical SVG examples do not prove that the correct article or proof received the bytes: check both adapters and stale or reordered receipts (ADR-041). A green E02 leaves vector fidelity unverified: the December 14 sample rasterized luminance masks and flattened some press gradients. Retain the per-renderer results and require a fresh strict run before claiming preservation.

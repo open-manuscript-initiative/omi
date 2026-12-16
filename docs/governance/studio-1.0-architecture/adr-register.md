@@ -8,6 +8,12 @@ description: Proposed architecture decision record register for the Studio 1.0 s
 
 The [current 1.0 roadmap](../../roadmap-to-omi-1.0/) lists the evidence for the current candidate and the remaining acceptance work. The dated checkpoints below record the findings at the time of each review.
 
+## Scan authoring v2 and exact-candidate Press evidence — 2026-12-16
+
+**ADR-040 — Image authoring v2 (proposed refinement of v1).** Register [v2](/schemas/studio-image-authoring-2.schema.json) as an optional versioned authoring extension alongside the unchanged [v1](/schemas/studio-image-authoring-1.schema.json). A raster original plus four ordered, normalized points defines rectification before the existing recipe and optional trace. Retain the original and immutable revision history; validate geometry and asset identity beyond schema validation. Unsupported versions are rejected for editing, not reinterpreted or discarded. A current edit may explicitly return to v1 when perspective is removed. Public rendering still uses only the derivative. Revisit for any other geometry/compatibility change or core promotion. Source: [IMG-04](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/6ffd5523dd737fe8d4cc0f4da81a085319383da3).
+
+**ADR-019 — clarify existing Press evidence.** The [7 December](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/a88824bec947fb8b962ecff2030921cbf88a25ca) E02 contract already requires the ordinary `press-production.yml` workflow. Its jobs and attempt-bound long-issue archive remain mandatory. Strict actual SVG/PDF fidelity diagnostics are separate, manual evidence in `press-vector-fidelity.yml` with their own failed or successful result and candidate SHA. They cannot substitute for or poison the required workflow inventory. A gate-scope change still requires a separate decision.
+
 ## Editable images, JATS delivery and PDF evidence — 2026-12-15
 
 **ADR-040 — Image authoring v1 (proposed; ADR-001/003/004/008/018/023/035).** Use the [versioned extension](/schemas/studio-image-authoring-1.schema.json) at `visual.imageEditing`, not editor JSON or a new container. Keep original, optional editable vector and derived asset distinct. Unknown edits must not be silently rewritten. Revisit before a breaking edit or promotion to the core schema.

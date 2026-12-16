@@ -8,6 +8,12 @@ description: Az Open Manuscript Studio 1.0 célarchitektúrájának, fő kockáz
 
 A jelenlegi kiadásjelöltben igazolt fejlesztéseket és a még szükséges átvételt az [aktuális 1.0-s ütemterv](../../roadmap-to-omi-1.0/) ismerteti. Az alábbi dátumozott szakaszok az adott felülvizsgálat eredményeit rögzítik.
 
+## Szkennelési képprofil v2 és nyomdai kiadási bizonyíték — 2026-12-16
+
+Az opcionális v2 képszerkesztési profil a perspektívakorrekciót az eredeti felvétel bájtjainak és a történeti állapotnak a megőrzésével tárolja; a v1 változatlan. A régebbi kliens nem minősítheti észrevétlenül v1-nek az ismeretlen szerkesztési profilt. Nyilvános kimenetbe csak a származtatott ábra kerül. A konténer, az alapformátum és a kiadói jogosultság nem változik.
+
+A meglévő kötelező nyomdai E02-kapu megmarad. A tényleges SVG/PDF-vektorhűség külön kézi workflow-val és bizonyítékarchívummal vizsgálható; ez nem állapítja meg vagy változtatja meg az 1.0 kiadási jóváhagyását. Hűségi és PDF/X-állításokhoz továbbra is szükséges a konkrét kimenet független ellenőrzése.
+
 ## Szerkeszthető képek, JATS-átadás és PDF-bizonyítékok — 2026-12-15
 
 A szerkeszthető eredeti a kézirathoz tartozik, a kiadó csak a kiválasztott kimenetet kapja. A javasolt képszerkesztési és JATS-profilok (ADR-040/041) megtartják a meglévő fájlokat és a raszteres átadást. Sem a feltöltési nyugta, sem a sikeres E02 nem igazol közzétételt, vektorhűséget vagy PDF/X-megfelelést.

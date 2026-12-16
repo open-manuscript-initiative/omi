@@ -8,6 +8,11 @@ description: Dependency-aware plan of small, testable, reversible pull requests 
 
 The [current 1.0 roadmap](../../roadmap-to-omi-1.0/) lists the evidence for the current candidate and the remaining acceptance work. The dated checkpoints below record the findings at the time of each review.
 
+## Scan authoring v2 and exact-candidate Press evidence — 2026-12-16
+
+1. **A02–A06, B01/B05, C14:** register the [v2 image profile](/schemas/studio-image-authoring-2.schema.json), retain v1 unchanged, and pin the exact bytes of both in Studio. Add schema-positive/negative fixtures and retain the existing semantic geometry, assets, mixed-revision and public-projection tests. Reject unsupported versions without input mutation. No automatic migration or container change.
+2. **E02 / ADR-019:** retain all seven mandatory workflow classes, including `press-production.yml` and its long-issue delivery archive. Separate the strict real SVG/PDF diagnostic into `press-vector-fidelity.yml`; it is not an E02 workflow class. Match its archived report and output digests to the reviewed SHA before making fidelity claims. This restores the intended distinction without adding or removing a mandatory gate or promoting any support tier.
+
 ## Editable images, JATS delivery and PDF evidence — 2026-12-15
 
 1. **A02–A06, B01/B05, C14:** pin and compile the optional image schema; test original, derivative, trace, history, rejection of unknown edits and public projection.
