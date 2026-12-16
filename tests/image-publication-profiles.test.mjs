@@ -47,6 +47,36 @@ test('authoring v2 is a separate raster rectification contract; v1 remains reada
   // are separately enforced by the portable-boundary implementation.
 });
 
+test('authoring v3 adds bounded raster tone edits without changing old profile validators', () => {
+  const ajv = new Ajv2020({ strict: true });
+  const v1 = json('schemas/studio-image-authoring-1.schema.json');
+  const v2 = json('schemas/studio-image-authoring-2.schema.json');
+  ajv.addSchema(v1); ajv.addSchema(v2);
+  const old = ajv.getSchema(v1.$id), scan = ajv.getSchema(v2.$id);
+  const valid = ajv.compile(json('schemas/studio-image-authoring-3.schema.json'));
+  const source = { assetId: 'original', width: 10, height: 8, mediaType: 'image/png' };
+  const corners = [{ x: 0, y: 0 }, { x: 1, y: 0 }, { x: 1, y: 1 }, { x: 0, y: 1 }];
+  const tone = { blackPoint: 10, whitePoint: 240, gamma: 1.2, redGain: 1, greenGain: 1, blueGain: .9, curve: [50, 128, 200] };
+  const state = { version: 3, source, recipe: { tone }, renderedAssetId: 'output' };
+  assert.ok(valid(state));
+  assert.ok(valid({ ...state, perspective: corners, recipe: { ...state.recipe, rotation: 90 } }));
+  assert.ok(old({ ...state, version: 1, recipe: {} }));
+  assert.ok(scan({ ...state, version: 2, perspective: corners, recipe: {} }));
+  assert.equal(old({ ...state, version: 1 }), false);
+  assert.equal(scan({ ...state, version: 2, perspective: corners }), false);
+  for (const patch of [
+    { version: 2 }, { recipe: {} }, { recipe: { tone: { ...tone, gamma: 0 } } },
+    { recipe: { tone: { ...tone, redGain: 2.1 } } }, { recipe: { tone: { ...tone, blackPoint: .5 } } },
+    { recipe: { tone: { ...tone, curve: [64, 128] } } },
+    { recipe: { tone: { ...tone, unknown: true } } },
+    { recipe: { tone: { blackPoint: 0, whitePoint: 255, gamma: 1, redGain: 1, greenGain: 1, blueGain: 1, curve: [64, 128, 192] } } },
+    { source: { ...source, mediaType: 'image/svg+xml' } }, { vector: { version: 1, svg: '<svg/>' } },
+    { perspective: corners.slice(0, 3) }, { recipe: { tone, unknown: true } },
+  ]) assert.equal(valid({ ...state, ...patch }), false, JSON.stringify(patch));
+  // Cross-field level ordering and monotonic curve constraints are additionally
+  // validated by the portable-boundary implementation.
+});
+
 test('both adapters share an inspect example, a bounded static policy and positive and negative SVG cases', () => {
   const valid = validator('omi-jats-images-1');
   const example = json('examples/omi-jats-images-1.json');
