@@ -8,6 +8,12 @@ description: A Studio 1.0 architektúra döntési nyilvántartása és a Phase A
 
 A jelenlegi kiadásjelöltben igazolt fejlesztéseket és a még szükséges átvételt az [aktuális 1.0-s ütemterv](../../roadmap-to-omi-1.0/) ismerteti. Az alábbi dátumozott szakaszok az adott felülvizsgálat eredményeit rögzítik.
 
+## Szkennelési képprofil v2 és nyomdai kiadási bizonyíték — 2026-12-16
+
+**ADR-040 — Képszerkesztés v2 (a v1 javasolt pontosítása).** A [v2](/schemas/studio-image-authoring-2.schema.json) opcionális verziózott kiterjesztés a változatlan [v1](/schemas/studio-image-authoring-1.schema.json) mellett. Raszteres eredeti és négy rendezett normalizált pont határozza meg a perspektívakorrekciót a meglévő műveletek és vektorizálás előtt. Az eredeti és a változatlan előzmények megőrzendők; a séma mellett ellenőrizendő a geometria és a fájlazonosság. Nem támogatott verzió szerkesztéskor elutasítandó, nem értelmezhető át és nem törölhető. A perspektíva eltávolításakor az aktuális szerkesztés kifejezetten visszatérhet v1-re. Nyilvános kimenetben továbbra is csak a származék jelenik meg. Más geometriai/kompatibilitási változás vagy alapsémába emelés előtt új vizsgálat szükséges. Forrás: [IMG-04](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/6ffd5523dd737fe8d4cc0f4da81a085319383da3).
+
+**ADR-019 — A meglévő nyomdai bizonyíték pontosítása.** A [december 7-i](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/a88824bec947fb8b962ecff2030921cbf88a25ca) E02-szerződésben a rendes `press-production.yml` már kötelező. A munkái és a futási kísérlethez kötött hosszú lapszám átadási archívuma továbbra is kötelező. A szigorú SVG/PDF-hűségi diagnosztika külön, kézi `press-vector-fidelity.yml` bizonyíték, saját eredménnyel és commitazonosítóval. Nem helyettesítheti és nem ronthatja el a kötelező workflow-k összesítését. A kötelező kapuk körének változtatásához továbbra is külön döntés kell.
+
 ## Szerkeszthető képek, JATS-átadás és PDF-bizonyítékok — 2026-12-15
 
 **ADR-040 — Képszerkesztés v1 (javaslat; ADR-001/003/004/008/018/023/035).** A `visual.imageEditing` [verziózott kiterjesztés](/schemas/studio-image-authoring-1.schema.json). Az eredeti, a választható szerkeszthető vektor és a származtatott kép külön marad. Ismeretlen szerkesztési adatot tilos észrevétlenül átírni. Inkompatibilis módosítás vagy az alapsémába emelés előtt új döntés szükséges.

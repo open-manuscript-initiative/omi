@@ -21,6 +21,32 @@ test('authoring v1 accepts legacy sparse recipes and traces, rejects lossy reint
   ]) assert.equal(valid({ ...state, ...patch }), false, JSON.stringify(patch));
 });
 
+test('authoring v2 is a separate raster rectification contract; v1 remains readable', () => {
+  const ajv = new Ajv2020({ strict: true });
+  const v1 = json('schemas/studio-image-authoring-1.schema.json');
+  ajv.addSchema(v1);
+  const old = ajv.getSchema(v1.$id);
+  const valid = ajv.compile(json('schemas/studio-image-authoring-2.schema.json'));
+  const source = { assetId: 'original', width: 10, height: 8, mediaType: 'image/png' };
+  const corners = [{ x: 0, y: 0 }, { x: 1, y: 0 }, { x: 1, y: 1 }, { x: 0, y: 1 }];
+  const state = { version: 2, source, perspective: corners, recipe: {}, renderedAssetId: 'output' };
+  assert.ok(valid(state));
+  assert.ok(valid({ ...state, vector: { version: 1, svg: '<svg xmlns="http://www.w3.org/2000/svg"/>' } }));
+  assert.ok(old({ version: 1, source, recipe: {}, renderedAssetId: 'output' }));
+  assert.equal(old(state), false);
+  for (const patch of [
+    { version: 1 }, { version: 3 }, { perspective: undefined },
+    { perspective: corners.slice(0, 3) }, { perspective: [...corners, corners[0]] },
+    { perspective: [{ x: -0.01, y: 0 }, ...corners.slice(1)] },
+    { perspective: [{ ...corners[0], unexpected: true }, ...corners.slice(1)] },
+    { source: { ...source, mediaType: 'image/svg+xml' } },
+    { source: { ...source, width: 1.25 } }, { recipe: { unknown: true } },
+    { unknown: true },
+  ]) assert.equal(valid({ ...state, ...patch }), false, JSON.stringify(patch));
+  // Convexity, coordinate-to-pixel resolution, asset identity and SVG safety
+  // are separately enforced by the portable-boundary implementation.
+});
+
 test('both adapters share an inspect example, a bounded static policy and positive and negative SVG cases', () => {
   const valid = validator('omi-jats-images-1');
   const example = json('examples/omi-jats-images-1.json');
