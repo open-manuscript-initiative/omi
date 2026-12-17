@@ -8,6 +8,14 @@ description: Az Open Manuscript Studio 1.0 célarchitektúrájának, fő kockáz
 
 A jelenlegi kiadásjelöltben igazolt fejlesztéseket és a még szükséges átvételt az [aktuális 1.0-s ütemterv](../../roadmap-to-omi-1.0/) ismerteti. Az alábbi dátumozott szakaszok az adott felülvizsgálat eredményeit rögzítik.
 
+## V3 képprofil, helyi HTR és kiadási átadás — 2026-12-17
+
+Az opcionális [v3](/schemas/studio-image-authoring-3.schema.json) képprofil fejlett raszteres tónuskorrekciót ad a v1/v2, az eredeti forrás és a változatlan történet megőrzésével ([OMI #385](https://github.com/open-manuscript-initiative/omi/commit/399018ab2f7d42d2aa43c12c9d6e666aac6021c8) · [Studio #1542](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/9e88a201160cf39eabe673211421e367dec2e485)). A régebbi szerkesztő az ismeretlen profilt szerkesztéskor elutasítja; nyilvános kimenetbe csak a rendíció kerül.
+
+A paleográfiai projekt helyi formátuma v7; a HTR-modellek külön exportálhatók és választhatóan megőrizhetők ([Studio #1543](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/c23be9207b9af202dd8cbaa6884df9e542240e27) · [#1545](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/7de7b092cc170255bf73cdd649052f38a1dbd32b) · [#1556](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/464f8007f944fe37a076adc7d7db7789d042cd0a)). A modellek a kézirattól és projektexporttól független magánjellegű eszközök; a forrás törlése nem távolítja el a tanult információt. Külön mentés és modelltörlés szükséges; a kanonikus projekt-erőforrás integráció és a független HTR-pontosságmérés még nyitott.
+
+[Studio #1559](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/06506176da2120b10dd2ac807df8740ff5d3b9a9): a demó helyét a kötelező proxy ellenőrzés veszi át, a hét pontos jelölti osztály és a többi kapu megmarad. A régi Plesk-telepítéseket külön ellenőrizni kell. [Studio #1554](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/f339663210fa441539e39c16c2de29011d3ebdb1): a Google Play beküldés és tényleges elérhetőség elkülönül a sikeres feltöltéstől; a sávot és verziót külön igazolni kell. Egyik változás sem enyhíti az E02-t vagy engedélyezi a Stable kiadást.
+
 ## Szkennelési képprofil v2 és nyomdai kiadási bizonyíték — 2026-12-16
 
 Az opcionális v2 képszerkesztési profil a perspektívakorrekciót az eredeti felvétel bájtjainak és a történeti állapotnak a megőrzésével tárolja; a v1 változatlan. A régebbi kliens nem minősítheti észrevétlenül v1-nek az ismeretlen szerkesztési profilt. Nyilvános kimenetbe csak a származtatott ábra kerül. A konténer, az alapformátum és a kiadói jogosultság nem változik.

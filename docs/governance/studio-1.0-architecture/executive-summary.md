@@ -8,6 +8,14 @@ description: Executive summary of the Open Manuscript Studio 1.0 target architec
 
 The [current 1.0 roadmap](../../roadmap-to-omi-1.0/) lists the evidence for the current candidate and the remaining acceptance work. The dated checkpoints below record the findings at the time of each review.
 
+## Image v3, local HTR and release handoff — 2026-12-17
+
+The optional [v3](/schemas/studio-image-authoring-3.schema.json) authoring profile adds advanced raster tone while retaining v1/v2, original bytes and immutable history ([OMI #385](https://github.com/open-manuscript-initiative/omi/commit/399018ab2f7d42d2aa43c12c9d6e666aac6021c8) · [Studio #1542](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/9e88a201160cf39eabe673211421e367dec2e485)). Older readers reject unsupported profiles for editing; public delivery uses only the rendition.
+
+Palaeography now has a v7 local project and separately exportable, optionally remembered HTR models ([Studio #1543](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/c23be9207b9af202dd8cbaa6884df9e542240e27) · [#1545](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/7de7b092cc170255bf73cdd649052f38a1dbd32b) · [#1556](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/464f8007f944fe37a076adc7d7db7789d042cd0a)). Models are private local tools, independent of the manuscript and project export; source deletion cannot remove learned information. Keep separate backups and explicit forgetting. Canonical project-resource integration and independent HTR accuracy evidence remain open.
+
+[Studio #1559](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/06506176da2120b10dd2ac807df8740ff5d3b9a9) replaces the required collaboration demo job with the production proxy checks; seven exact-candidate classes and other gates remain. Validate older Plesk hosts independently. [Studio #1554](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/f339663210fa441539e39c16c2de29011d3ebdb1) makes review submission and Google Play availability separate from a successful signed upload; verify the selected track and version before announcing availability. Neither change weakens E02 or authorizes Stable release.
+
 ## Scan authoring v2 and exact-candidate Press evidence — 2026-12-16
 
 The optional v2 authoring profile records perspective corrections without replacing original scan bytes or rewriting history; v1 remains unchanged. Older clients must not silently downgrade an unsupported profile. Only the derived artwork enters public output. The format/container and publishing authority are unchanged.

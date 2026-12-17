@@ -421,6 +421,14 @@ Diese Artefakte erfordern gemäß den geltenden Governance-Regeln für die „OM
 
 Ein Registrierungseintrag SOLLTE auf solche Artefakte verweisen, sofern diese vorhanden sind.
 
+Vorgeschlagene Studio-Implementierungsprofile (kein neuer Spezifikationsidentifikator und keine Änderung des Kernformats):
+
+- ADR-040: [`visual.imageEditing` v1](/schemas/studio-image-authoring-1.schema.json)
+- ADR-040: [`visual.imageEditing` v2](/schemas/studio-image-authoring-2.schema.json) (2026-12-16)
+- ADR-040: [`visual.imageEditing` v3](/schemas/studio-image-authoring-3.schema.json) (2026-12-17)
+- ADR-041: [`omi-jats-images/1`](/schemas/omi-jats-images-1.schema.json) · [JSON](/examples/omi-jats-images-1.json)
+- ADR-041: [`omi-svg-static/1`](/profiles/omi-svg-static-v1.json) · [SVG-Tests](/examples/omi-svg-static-v1.json)
+
 ## 20. Stand der Umsetzung
 
 Das Register erfasst die Spezifikation, Identität und Reife, nicht die Konformität der Umsetzung.
