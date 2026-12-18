@@ -91,6 +91,8 @@ Erforderlich sind eine vorhandene unveröffentlichte Einreichung in **OJS Produc
 
 Wählen Sie für ein vollständiges geplantes Heft die Ausgabe und die Sprache separat. Studio Integration ab 1.14.0 empfängt ein PDF (bis 32 MiB) oder HTML. Mit Version 1.15.0 können Sie Bilder zusammen mit dem JATS eines Artikels übertragen, wenn die Gegenstelle Bildunterstützung meldet. Prüfen Sie den Beleg für jedes Bild. Veröffentlichen Sie anschließend separat in OJS.
 
+Bewahren Sie das bearbeitbare Original auf, wenn Sie Bilder zuschneiden oder SVG-Pfade, Ebenen, Masken und Verläufe ändern. Prüfen Sie beim OJS-Plugin 1.16.0 und beim [OMP-Plugin 1.9.0](/docs/integrations/omp-plugin) die Unterstützung von `omi-svg-static/1`. Kontrollieren Sie bei reinen Rasterzielen die PNG-Kopie. In OMP sind JATS-Korrekturfassungen für einzelne Beiträge und Kapitel vorgesehen. Nutzen Sie für den gesamten Band PDF oder EPUB.
+
 Änderungen an Text, Stil oder gewähltem Server verwerfen die Vorbereitung. OJS prüft eigene Rechte und Workflow-Zustand. Jede Übertragung hat einen eigenen Beleg. Bei Teilerfolg OJS prüfen und nur die fehlende Datei erneut vorbereiten. Die Übertragung veröffentlicht den Artikel nicht. OJS behält die Workflow-Hoheit; eine entsprechende OMP-Produktionsfunktion wird hierdurch nicht hinzugefügt.
 
 Für verifizierte Studio-eigene Publikationsorte sind Lektorat, Satz, Korrekturfahnen und Freigabe getrennte Stufen. Freigaben gelten für die genaue Revision/Datei und verfallen bei Ersatz. Dieser Ablauf bleibt Preview mit Installations- und Abnahmebedingungen.

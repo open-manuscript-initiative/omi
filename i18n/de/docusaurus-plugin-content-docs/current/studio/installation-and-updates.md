@@ -6,7 +6,7 @@ description: Wählen Sie das passende Paket und die Oberflächensprachen und beh
 
 # Studio installieren und aktualisieren
 
-Wählen Sie unter [Downloads](/studio) die Plattform und prüfen Sie die [verfügbare Version](/status). Die Webanwendung läuft im Browser. Die Desktop-Schaltflächen führen zur letzten dauerhaft verfügbaren Version. Für den Release Candidate öffnen Sie den separaten Build-Link, melden sich bei GitHub an und laden das passende Archiv vor dem Ablaufdatum herunter.
+Prüfen Sie auf der [Downloadseite](/studio) die [Version für Ihre Plattform](/status). Für einen Release Candidate melden Sie sich bei GitHub an und wählen vor dem Ablaufdatum unter **Desktop-Testpakete auf GitHub** Ihr System. Die dauerhaft verfügbaren Installer stehen in einem eigenen Abschnitt. Sichern Sie vor dem Update Manuskripte, Forschungsprojekte, Originalscans und lokal trainierte Handschriftmodelle.
 
 ## Oberflächensprachen unter Windows auswählen
 

@@ -91,6 +91,8 @@ Use an existing, unpublished submission in **OJS Production**, a personal editor
 
 For a complete planned issue, select the issue and language separately. Studio Integration 1.14.0 or later accepts a PDF (up to 32 MiB) or HTML. Version 1.15.0 can receive images with article JATS when the receiver advertises image support. Check the receipt for each image. Publish separately in OJS.
 
+Keep the editable original when you crop an image or change SVG paths, layers, masks and gradients. With the OJS 1.16.0 or [OMP 1.9.0](/docs/integrations/omp-plugin) plugin, check for `omi-svg-static/1` before sending SVG. Review the PNG copy if the target accepts raster figures only. OMP supports JATS proofs of individual studies and chapters. Use PDF or EPUB for the complete volume.
+
 Content, style or selected-server changes invalidate prepared outputs. OJS checks permissions and its inspected workflow state. Each upload has a separate receipt: if one succeeds and another fails, inspect OJS and explicitly prepare only the remaining file. Transfer does not publish the article. OJS keeps workflow authority; this feature does not add an equivalent OMP production workflow.
 
 For Studio-native verified venues, copyediting, layout, proof correction and final approval are separate stages. Source/proof approvals apply to the exact revision and files; replacement invalidates approvals. This remains Preview with installation and acceptance prerequisites.

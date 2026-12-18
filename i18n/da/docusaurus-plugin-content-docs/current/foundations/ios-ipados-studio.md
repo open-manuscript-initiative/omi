@@ -45,8 +45,8 @@ Metadataene for iOS App Store-pakken anvender et Apple-kompatibelt par beståend
 | Bundle-identifikator | `org.openmanuscript.studio` |
 | Minimumskrav til platform | iOS/iPadOS 14.0 |
 | Kort version i App Store | `1.0.0` |
-| App Store-buildnummer | `38` |
-| Studio-udviklingsserie | `1.0.0-rc.13` |
+| App Store-buildnummer | `39` |
+| Studio-udviklingsserie | `1.0.0-rc.14` |
 
 Apples korte version/build-nummerering er metadata om pakken. Det ændrer ikke versionen af skemaet »OMI« og opretter heller ikke en separat linje for iOS-dokumentkompatibilitet.
 

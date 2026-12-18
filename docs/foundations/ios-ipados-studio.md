@@ -45,8 +45,8 @@ The iOS App Store bundle metadata uses an Apple-compatible short version/build p
 | Bundle identifier | `org.openmanuscript.studio` |
 | Minimum platform | iOS/iPadOS 14.0 |
 | App Store short version | `1.0.0` |
-| App Store build number | `38` |
-| Studio development line | `1.0.0-rc.13` |
+| App Store build number | `39` |
+| Studio development line | `1.0.0-rc.14` |
 
 The Apple short version/build numbering is packaging metadata. It does not change the OMI schema version or create a separate iOS document compatibility line.
 

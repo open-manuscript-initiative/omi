@@ -12,11 +12,11 @@ OMI treats the scholarly manuscript — structure, metadata, contributors, citat
 
 **Open Manuscript Studio** is the OMI reference implementation.
 
-Studio **1.0.0-rc.13** lets readers print local manuscripts after restarting offline, save a collaborative PDF with its verification file and choose interface languages during Windows setup. See [installation and updates](docs/studio/installation-and-updates.md) and the [RC13 release notes](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/caa790b39a5e3edeaca70264e9ad0abcab340590/docs/release/1.0.0-rc.13.md).
+Studio **1.0.0-rc.14** lets researchers review local handwriting recognition line by line on scans and PDF pages. Editors can refine vector artwork and transfer static SVG figures in JATS to compatible OJS and OMP installations. See [installation and updates](docs/studio/installation-and-updates.md) and the [RC14 release notes](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/75a034674502987663c22c1230ef25775698b35d/docs/release/1.0.0-rc.14.md).
 
 Use the [current status](https://openmanuscript.org/status) and [downloads](https://openmanuscript.org/studio) for channel-specific availability. Dated announcements and superseded plans are in the [archive](https://openmanuscript.org/archive). Android build artifacts require GitHub sign-in and expire; Google Play and Microsoft Store are independently verified channels.
 
-The [permanent desktop downloads](https://github.com/open-manuscript-initiative/open-manuscript-studio/releases/tag/v0.3.0-beta.13) are still 0.3.0-beta.13. The portable format remains `OMI-SPEC-320@0.3.0`. After CI passes on an eligible version bump at the tip of `main`, Android Release submits a signed bundle to Google Play internal testing. Public distribution is a separate step. iOS and iPadOS builds are experimental and tested in the simulator.
+The [permanent desktop downloads](https://github.com/open-manuscript-initiative/open-manuscript-studio/releases/tag/v0.3.0-beta.13) are still 0.3.0-beta.13. The portable format remains `OMI-SPEC-320@0.3.0`. The public [Google Play release](https://play.google.com/store/apps/details?id=org.openmanuscript.studio) is 1.0.0-rc.14 (6788), available in 178 countries and regions since 17 December 2026. The separate GitHub APK uses version code 6500. iOS and iPadOS builds are experimental and tested in the simulator.
 
 ### Studio capabilities
 

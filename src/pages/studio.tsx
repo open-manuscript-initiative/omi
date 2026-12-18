@@ -18,6 +18,13 @@ const SERVER_WEB_PACKAGE_URL =
   'https://github.com/open-manuscript-initiative/open-manuscript-studio/pkgs/container/open-manuscript-studio-web';
 const SERVER_DEPLOYMENT_URL =
   'https://github.com/open-manuscript-initiative/open-manuscript-studio/tree/main/deployment';
+const candidate = status.desktop.candidate;
+const candidatePackages = [
+  ['Windows x64 · EXE / MSI', candidate.artifacts.windows],
+  ['Linux x64 · AppImage / DEB', candidate.artifacts.linux],
+  ['macOS · Apple Silicon', candidate.artifacts.macArm],
+  ['macOS · Intel', candidate.artifacts.macIntel],
+] as const;
 const downloads = {
   windowsExe: `${RELEASE_BASE}/Open-Manuscript-Studio-Windows-x64-Setup.exe`,
   windowsMsi: `${RELEASE_BASE}/Open-Manuscript-Studio-Windows-x64.msi`,
@@ -108,13 +115,15 @@ export default function StudioDownloads() {
           <div className={styles.container}>
             <h2>{c.channels}</h2>
             <div className={styles.grid}>
-              <DownloadCard title="Android · Google Play" description={play.detail}>
+              <DownloadCard
+                title={`Android · Google Play · ${status.googlePlay.production.version} (${status.googlePlay.production.versionCode})`}
+                description={`${c.playProduction} · ${status.googlePlay.production.publishedAt}. ${play.detail}`}>
                 <DownloadButton href={status.googlePlay.url}>{play.button}</DownloadButton>
+                <small>{c.checked}: <time dateTime={status.googlePlay.checkedAt}>{status.googlePlay.checkedAt}</time></small>
                 <Link to={status.googlePlay.internal.buildUrl}>
                   {c.playInternal} · {status.googlePlay.internal.version} ({status.googlePlay.internal.versionCode})
                 </Link>
-                <small>{c.internalDetail}</small>
-                <small>{c.checked}: <time dateTime={status.googlePlay.checkedAt}>{status.googlePlay.checkedAt}</time></small>
+                <small>{c.internalDetail} · <time dateTime={status.googlePlay.internal.uploadedAt}>{status.googlePlay.internal.uploadedAt}</time></small>
               </DownloadCard>
               <DownloadCard title={c.store} description={c.storeDetail}>
                 <DownloadButton href={status.windowsStore.url}>
@@ -134,6 +143,13 @@ export default function StudioDownloads() {
                 <small>{c.expires} · <time dateTime={status.android.expiresAt}>{status.android.expiresAt}</time></small>
                 <Link to="/android-test">{extra.test}</Link>
               </DownloadCard>
+              <DownloadCard title={`${c.candidateBuilds} · ${candidate.version}`} description={c.candidateDetail}>
+                {candidatePackages.map(([label, id]) => (
+                  <DownloadButton key={id} href={`${candidate.buildUrl}/artifacts/${id}`}>{label}</DownloadButton>
+                ))}
+                <small>{c.expires} · <time dateTime={candidate.expiresAt}>{candidate.expiresAt}</time></small>
+                <Link to={candidate.buildUrl}>Tauri CI · Windows MSI {candidate.windowsVersion}</Link>
+              </DownloadCard>
             </div>
           </div>
         </section>
@@ -142,10 +158,7 @@ export default function StudioDownloads() {
             <h2>
               {c.desktopTitle} · {status.desktop.version}
             </h2>
-            <p>
-              {c.desktopDetail}{' '}
-              <Link to={status.desktop.candidate.buildUrl}>{c.candidateBuilds} · {status.desktop.candidate.version} · Windows MSI {status.desktop.candidate.windowsVersion}</Link>
-            </p>
+            <p>{c.desktopDetail}</p>
             <div className={styles.grid}>
               <DownloadCard
                 title="Windows · EXE / MSI"

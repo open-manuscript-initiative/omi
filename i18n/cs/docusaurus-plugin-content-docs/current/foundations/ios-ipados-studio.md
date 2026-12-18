@@ -45,8 +45,8 @@ Metadata balíčku v App Storu pro iOS používají zkrácenou verzi a číslo s
 | Identifikátor balíčku | `org.openmanuscript.studio` |
 | Minimální požadavky na platformu | iOS/iPadOS 14.0 |
 | Zkrácená verze v App Store | `1.0.0` |
-| Číslo sestavení v App Store | `38` |
-| Řada produktů Studio | `1.0.0-rc.13` |
+| Číslo sestavení v App Store | `39` |
+| Řada produktů Studio | `1.0.0-rc.14` |
 
 Zkrácené označení verzí/číslování sestavení společnosti Apple představuje metadata balíčku. Nemění verzi schématu OMI ani nevytváří samostatnou řadu dokumentů o kompatibilitě s iOS.
 

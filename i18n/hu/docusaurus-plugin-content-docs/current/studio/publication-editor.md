@@ -91,6 +91,8 @@ Meglévő, még nem publikált, **OJS Production** szakaszban lévő beküldésh
 
 Teljes tervezett lapszám átadásakor külön válaszd ki a lapszámot és a nyelvet. A Studio Integration 1.14.0-tól PDF-et (legfeljebb 32 MiB) vagy HTML-t fogad. Az 1.15.0-s verzióval a cikk JATS-fájljával együtt a képek is átadhatók, ha a fogadó rendszer jelzi a képtámogatást. Ellenőrizd minden kép visszaigazolását. A közzétételt külön indítsd el az OJS-ben.
 
+Körülvágáskor és az SVG-görbék, rétegek, maszkok vagy színátmenetek szerkesztésekor őrizd meg a szerkeszthető eredetit. Az OJS 1.16.0-s és az [OMP 1.9.0-s bővítményével](/docs/integrations/omp-plugin) ellenőrizd az `omi-svg-static/1` profil támogatását. Ha a cél csak raszteres képet fogad, nézd át a PNG-másolatot. Az OMP-ben a JATS-korrektúra önálló tanulmányhoz vagy fejezethez tartozik. Teljes kötethez használj PDF-et vagy EPUB-ot.
+
 A szöveg, stílus vagy kiválasztott szerver módosítása érvényteleníti az előkészítést. Az OJS saját jogosultságait és munkafolyamat-állapotát ellenőrzi. Minden fájl külön visszaigazolást kap: részleges siker esetén ellenőrizd az OJS-t, és csak a hiányzó fájlt készítsd elő újra. Az átadás nem publikálja a cikket. A munkafolyamat irányítása az OJS-nél marad; ez a funkció nem jelent azonos OMP-támogatást.
 
 A Stúdió saját, hitelesített kiadványainál a szöveggondozás, tördelés, korrektúra és végső jóváhagyás külön szakasz. A jóváhagyás a pontos változathoz és fájlhoz kötött; csere esetén érvényét veszti. Ez a munkafolyamat Preview, telepítési és elfogadási feltételekkel.

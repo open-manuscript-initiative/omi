@@ -45,8 +45,8 @@ Die Metadaten des Bundles im iOS App Store verwenden ein Apple-kompatibles Paar 
 | Bundle-ID | `org.openmanuscript.studio` |
 | Mindestanforderungen an die Plattform | iOS/iPadOS 14.0 |
 | Kurzbeschreibung im App Store | `1.0.0` |
-| App Store-Build-Nummer | `38` |
-| Studio-Entwicklungsreihe | `1.0.0-rc.13` |
+| App Store-Build-Nummer | `39` |
+| Studio-Entwicklungsreihe | `1.0.0-rc.14` |
 
 Die Apple-Kurzbezeichnung bzw. die Build-Nummerierung ist eine Metadatenangabe zur Paketierung. Sie ändert weder die Schemaversion von „OMI“ noch führt sie zu einer separaten Kompatibilitätsreihe für iOS-Dokumente.
 
