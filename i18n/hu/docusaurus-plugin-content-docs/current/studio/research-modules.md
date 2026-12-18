@@ -7,7 +7,7 @@ slug: /studio/research-modules
 
 # Kutatási modulok az Open Manuscript Stúdióban
 
-**Frissítve: 2026. december 16.** A [Stúdió forráskódja](https://github.com/open-manuscript-initiative/open-manuscript-studio/tree/30eadfc011ea5272a7f257276c606938a5f4d830) (1.0.0-rc.13 fejlesztési ág) alapján ellenőrizve. Az útmutató a megvalósított funkciókat mutatja be; a ténylegesen telepített webes és terjesztett alkalmazásverziókról az [aktuális állapotoldal](/status) tájékoztat.
+**Frissítve: 2026. december 18.** A [Stúdió forráskódja](https://github.com/open-manuscript-initiative/open-manuscript-studio/tree/75a034674502987663c22c1230ef25775698b35d) (1.0.0-rc.14 fejlesztési ág) alapján ellenőrizve. Az útmutató a megvalósított funkciókat mutatja be; a ténylegesen telepített webes és terjesztett alkalmazásverziókról az [aktuális állapotoldal](/status) tájékoztat.
 
 A Stúdió opcionális kutatási moduljai a tudományos forrásfeldolgozást, az adatgyűjtést és az elemzést támogatják a kézirat készítése előtt és közben. A **Kutatás → Modulok** menüben vagy a kutatási modulok beállításaiban aktiválhatók a szükséges szakterületi eszközök. Az elérhetőséget a telepítés rendszergazdája szabályozza; minden felhasználó maga választja ki az adott munkatérben aktív modulokat. A kéziratszerkesztő eszköztárának kutatási ikonja az ezt támogató felületeken megnyitja a kutatási oldalsávot is, ahol az aktív modulok között lehet váltani és azok sorrendje módosítható.
 
@@ -42,6 +42,8 @@ A beépített katalógus jelenleg **19 kutatási modult** tartalmaz. Az alábbi 
 A kutatási rekordok többsége a kézirattól elkülönítve, felhasználóhoz és munkatérhez kötött helyi tárhelyen marad. Modultól függően JSON-projekt vagy szakterületi formátum (például CSV, TEI XML vagy GeoJSON) exportálható. A statisztikai adatkészletek lehetőség szerint IndexedDB-t használnak. A paleográfiai munkatér helyben megőrizheti a forrásképeket; az eredeti felvételeket külön is tartsuk meg, és a projektről készítsünk biztonsági másolatot. Részletes [paleográfiai útmutató](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/464f8007f944fe37a076adc7d7db7789d042cd0a/docs/palaeography.hu.md).
 
 A paleográfiai projekt JSON-formátuma (legfeljebb v7) az olvasatokat és a sorgeometriát tartalmazza; a forrásképeket és modellsúlyokat nem. A HTR-modellek választható, helyi fiókhoz/munkatérhez rendelt eszközök: külön exportálhatók, betölthetők és helyben megőrizhetők. A modellfájlokról és az eredeti forrásokról külön készítsünk biztonsági másolatot. A forrás törlése nem vonja vissza a tanítást. Ha a tanult információt el kell távolítani, külön töröljük az érintett modelleket és az exportált másolatokat. A modellfájlok tanult forrásinformációt hordozhatnak; kezeljük bizalmasan.
+
+Tanítás előtt tegyél félre egy oldalt ugyanattól a kéztől. Csak a többi lap ellenőrzött soraival tanítsd a modellt. Minden kör után mérd meg a félretett lapon a karakterhibák arányát. Ha nőtt, vond vissza az utolsó kört. A magyar modell mesterségesen előállított írásmintákon tanult. Eredeti magyar kéziratokon még nem mérték a pontosságát.
 
 A családfa és a kapcsolati háló közös, szerkeszthető, hordozható kutatási projektet használ. Választható felhőfájl-kapcsolatuk a modul megnyitása alatt szinkronizálja a kiválasztott projektfájlt; ütközés esetén felhasználói döntésig szünetel. A párhuzamos szerkesztés kerülendő. A behozatal, mentés, szinkronizálás és beillesztés részletei a [kutatási projektek útmutatójában](/docs/studio/research-projects) olvashatók.
 

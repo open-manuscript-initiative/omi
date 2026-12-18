@@ -42,8 +42,29 @@ assert.match(status.web.build, /^\d+$/);
 assert.ok(
   Date.parse(status.web.deployedAt) <= Date.parse(`${status.checkedAt}T23:59:59Z`),
 );
-assert.match(status.googlePlay.internal.version, semver);
-for (const channel of [status.android, status.googlePlay.internal])
+const desktop = status.desktop.candidate;
+assert.match(desktop.buildUrl, /\/actions\/runs\/\d+$/);
+assert.match(desktop.expiresAt, date);
+assert.ok(desktop.expiresAt > status.checkedAt);
+const ids = ['windows', 'linux', 'macArm', 'macIntel'].map(key => desktop.artifacts[key]);
+assert.ok(ids.every(id => Number.isSafeInteger(id) && id > 0));
+assert.equal(new Set(ids).size, ids.length, 'Each desktop architecture needs its own archive');
+const {production, internal, marketCount, checkedAt} = status.googlePlay;
+assert.match(checkedAt, date);
+assert.match(production.publishedAt, date);
+assert.match(internal.uploadedAt, date);
+assert.ok(production.publishedAt <= checkedAt && checkedAt <= status.checkedAt);
+assert.ok(internal.uploadedAt <= status.checkedAt);
+assert.ok(Number.isSafeInteger(marketCount) && marketCount > 0);
+for (const channel of [production, internal]) assert.match(channel.version, semver);
+for (const path of ['src/pages/studio.tsx', 'src/components/CurrentStudioStatus/index.tsx']) {
+  const page = await read(path);
+  for (const track of ['production', 'internal']) {
+    for (const field of ['version', 'versionCode'])
+      assert.ok(page.includes('status.googlePlay.' + track + '.' + field + '}'), path + ': missing ' + track + ' ' + field);
+  }
+}
+for (const channel of [status.android, production, internal])
   assert.ok(Number.isSafeInteger(channel.versionCode) && channel.versionCode > 0);
 assert.match(status.android.sha, /^[a-f0-9]{40}$/);
 assert.match(status.android.buildUrl, /\/actions\/runs\/\d+$/);
@@ -243,7 +264,10 @@ for (const platform of ['ojs', 'omp']) {
       if (root !== 'docs' && error.code === 'ENOENT') continue;
       throw error;
     }
-    assert.ok(file.includes(`/releases/download/v${plugin.version}/`), `${path}: stale download`);
+    const base = `https://github.com/open-manuscript-initiative/omi-${platform}-plugin/releases/download/v${plugin.version}/`;
+    const archiveName = `studioIntegration-${platform}-3.5-v${plugin.version}`;
+    for (const asset of [archiveName + '.zip', archiveName + '.tar.gz', 'SHA256SUMS.txt'])
+      assert.ok(file.includes(`](${base}${asset})`), `${path}: missing release asset ${asset}`);
     assert.ok(file.includes(`PKP \`${plugin.packageVersion}\``), `${path}: stale package identity`);
   }
 }

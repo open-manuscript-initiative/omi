@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10",
+  "updated": "2026-12-18",
   "targets": [
     {"platform": "OJS", "versions": ["3.5.0-4", "3.5.0-5", "3.5.0-6", "3.5.0-7"], "tier": "Stable", "manualGates": ["ojs-3.5.0-4", "ojs-3.5.0-5", "ojs-3.5.0-6", "ojs-3.5.0-7"]},
     {"platform": "OMP", "versions": ["3.5.0-4", "3.5.0-5", "3.5.0-6", "3.5.0-7"], "tier": "Preview", "manualGates": []}

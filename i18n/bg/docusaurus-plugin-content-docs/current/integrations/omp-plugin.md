@@ -12,15 +12,17 @@ slug: /integrations/omp-plugin
 
 ## Текуща версия
 
-**Публикувана версия (Studio: Preview):** `v1.8.1` (PKP `1.8.1.0`)<br />
+**Публикувана версия (Studio: Preview):** `v1.9.0` (PKP `1.9.0.0`)<br />
 **Целева платформа:** OMP 3.5.x
 **Лиценз:** GNU GPL v3.0
 
+За коректури на отделни студии и глави във формат JATS Studio може да изпраща статични SVG изображения, ако получателят поддържа `omi-svg-static/1`. Ако приема само растерни изображения, проверете PNG файла и потвърждението за всяко изображение.
+
 ### Изтегли
 
-- **[Download OMP plugin v1.8.1 — ZIP](https://github.com/open-manuscript-initiative/omi-omp-plugin/releases/download/v1.8.1/studioIntegration-omp-3.5-v1.8.1.zip)**
-- **[Download OMP plugin v1.8.1 — TAR.GZ](https://github.com/open-manuscript-initiative/omi-omp-plugin/releases/download/v1.8.1/studioIntegration-omp-3.5-v1.8.1.tar.gz)**
-- [SHA-256 checksums](https://github.com/open-manuscript-initiative/omi-omp-plugin/releases/download/v1.8.1/SHA256SUMS.txt)
+- **[Download OMP plugin v1.9.0 — ZIP](https://github.com/open-manuscript-initiative/omi-omp-plugin/releases/download/v1.9.0/studioIntegration-omp-3.5-v1.9.0.zip)**
+- **[Download OMP plugin v1.9.0 — TAR.GZ](https://github.com/open-manuscript-initiative/omi-omp-plugin/releases/download/v1.9.0/studioIntegration-omp-3.5-v1.9.0.tar.gz)**
+- [SHA-256 checksums](https://github.com/open-manuscript-initiative/omi-omp-plugin/releases/download/v1.9.0/SHA256SUMS.txt)
 - [Latest GitHub release](https://github.com/open-manuscript-initiative/omi-omp-plugin/releases/latest)
 
 Архивът на версията използва `studioIntegration/` като корен на пакетите за инсталация, съвместима с PKP.

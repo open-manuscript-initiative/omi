@@ -7,7 +7,7 @@ slug: /studio/research-modules
 
 # Research modules in Open Manuscript Studio
 
-**Updated 16 December 2026:** verified against the [Studio source](https://github.com/open-manuscript-initiative/open-manuscript-studio/tree/30eadfc011ea5272a7f257276c606938a5f4d830) (1.0.0-rc.13 development branch). This guide describes the implemented source capabilities; consult [current status](/status) for verified deployed and distributed builds.
+**Updated 18 December 2026:** verified against the [Studio source](https://github.com/open-manuscript-initiative/open-manuscript-studio/tree/75a034674502987663c22c1230ef25775698b35d) (1.0.0-rc.14 development branch). This guide describes the implemented source capabilities; consult [current status](/status) for verified deployed and distributed builds.
 
 Studio's optional research modules support discipline-specific work before and alongside manuscript authoring. Enable the modules you need in **Research → Modules** or the research module settings. The installation administrator controls the availability list; each account selects its active modules for the workspace. The manuscript toolbar's research icon also opens the research dock where supported: choose an active module and change its display order.
 
@@ -42,6 +42,8 @@ The current built-in catalogue contains **19 modules**. They are listed below al
 Most research records remain in account/workspace-scoped local storage, separate from the manuscript. Depending on the module, export a JSON project or a specialist format such as CSV, TEI XML or GeoJSON. Statistical datasets use IndexedDB where available. Palaeography can retain source images locally; keep the original scanned files separately and back up the project. See the [palaeography guide (Hungarian)](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/464f8007f944fe37a076adc7d7db7789d042cd0a/docs/palaeography.hu.md).
 
 Palaeography project JSON (up to v7) records reading and line geometry, not source images or model weights. HTR models are optional, local account/workspace tools; they can be independently exported/imported and remembered on the device. Back up model files and originals separately. Deleting a source does not untrain a model: forget affected models and remove exported copies separately if the learned information must be removed. Model files may retain source information; keep them private.
+
+Before training, set aside a page written by the same hand. Train only on verified lines from other pages. Compare character errors on the reserved page after each round and undo the last round if errors increase. The Hungarian model uses synthetic handwriting. Its accuracy on original Hungarian manuscripts is still unknown.
 
 Family trees and relationship networks share an editable, portable project. Their optional cloud-file adapter synchronizes a selected project file while the module is open and pauses for conflict decisions; simultaneous edits should be avoided. See the [research projects guide](/docs/studio/research-projects) for import, backup, synchronization and insertion options.
 

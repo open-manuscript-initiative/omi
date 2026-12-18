@@ -7,7 +7,7 @@ slug: /studio/research-modules
 
 # Forschungsmodule in Open Manuscript Studio
 
-**Aktualisiert am 16. Dezember 2026:** anhand des [Studio-Quellcodes](https://github.com/open-manuscript-initiative/open-manuscript-studio/tree/30eadfc011ea5272a7f257276c606938a5f4d830) (Entwicklungsstand 1.0.0-rc.13) geprüft. Diese Anleitung beschreibt implementierte Funktionen; der [aktuelle Status](/status) informiert über verifizierte bereitgestellte und verteilte Versionen.
+**Aktualisiert am 18. Dezember 2026:** anhand des [Studio-Quellcodes](https://github.com/open-manuscript-initiative/open-manuscript-studio/tree/75a034674502987663c22c1230ef25775698b35d) (Entwicklungsstand 1.0.0-rc.14) geprüft. Diese Anleitung beschreibt implementierte Funktionen; der [aktuelle Status](/status) informiert über verifizierte bereitgestellte und verteilte Versionen.
 
 Die optionalen Forschungsmodule unterstützen disziplinspezifische Aufgaben vor und während der Manuskripterstellung. Aktivieren Sie die benötigten Module unter **Research → Modules** oder in den Einstellungen für Forschungsmodule. Die Installationsadministration verwaltet die Verfügbarkeit; jedes Konto wählt die aktiven Module für den Arbeitsbereich. Das Forschungssymbol in der Manuskript-Werkzeugleiste öffnet auf unterstützten Oberflächen auch die Forschungs-Seitenleiste, in der aktive Module ausgewählt und umsortiert werden können.
 
@@ -42,6 +42,8 @@ Der integrierte Katalog umfasst derzeit **19 Forschungsmodule**. Die Liste ist n
 Die meisten Forschungsdatensätze bleiben lokal, nach Konto und Arbeitsbereich getrennt und unabhängig vom Manuskript gespeichert. Je nach Modul können Sie ein JSON-Projekt oder ein Fachformat wie CSV, TEI XML oder GeoJSON exportieren. Statistikdatensätze verwenden nach Möglichkeit IndexedDB. Paläographie kann Quellbilder lokal aufbewahren; behalten Sie die Originalscans separat und sichern Sie das Projekt. Siehe die [Anleitung zur Paläographie (Ungarisch)](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/464f8007f944fe37a076adc7d7db7789d042cd0a/docs/palaeography.hu.md).
 
 Paläographie-Projekt-JSON (bis v7) enthält Lesarten und Zeilengeometrie, keine Quellbilder oder Modellgewichte. HTR-Modelle sind optionale lokale Werkzeuge pro Konto und Arbeitsbereich; sie lassen sich separat exportieren, importieren und auf dem Gerät speichern. Modelle und Originale getrennt sichern. Das Löschen einer Quelle macht das Training nicht rückgängig: betroffene Modelle und exportierte Kopien separat entfernen, wenn gelernte Informationen gelöscht werden müssen. Modell-Dateien können Quellinformationen enthalten und sind vertraulich zu behandeln.
+
+Legen Sie vor dem Training eine Seite derselben Hand als Testseite zurück. Trainieren Sie nur mit geprüften Zeilen anderer Seiten. Vergleichen Sie nach jeder Runde die Zeichenfehlerrate auf der Testseite. Steigt sie, machen Sie die letzte Runde rückgängig. Das ungarische Modell wurde mit synthetischen Schriftproben trainiert. Seine Genauigkeit bei ungarischen Originalhandschriften ist noch unbekannt.
 
 Stammbäume und Beziehungsnetzwerke teilen ein bearbeitbares, portables Projekt. Der optionale Cloud-Dateiadapter synchronisiert bei geöffnetem Modul eine ausgewählte Projektdatei und pausiert bei Konflikten bis zur Benutzerentscheidung. Gleichzeitige Bearbeitung sollte vermieden werden. Details zu Import, Sicherung, Synchronisation und Einfügen finden Sie unter [Forschungsprojekte](/docs/studio/research-projects).
 
