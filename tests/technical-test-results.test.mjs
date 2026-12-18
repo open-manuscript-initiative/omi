@@ -1,0 +1,63 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {test} from 'node:test';
+import {getTechnicalTestCopy} from '../src/i18n/technicalTests.mjs';
+
+const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
+const data = JSON.parse(read('src/content/technical-test-results.json'));
+test('technical evidence is bound to an exact candidate, not latest distributions', () => {
+  assert.match(data.candidate.sha, /^[a-f0-9]{40}$/);
+  assert.match(data.candidate.version, /^\d+\.\d+\.\d+-rc\.\d+$/);
+  assert.match(data.candidate.date, /^\d{4}-\d{2}-\d{2}$/);
+  assert.equal(data.e02.status, 'ready-for-manual-review');
+  assert.equal(data.workflows.length, data.e02.workflowTotal);
+  assert.equal(data.e02.workflowPassed, data.e02.workflowTotal);
+  assert.equal(new Set(data.workflows.map(w => w.id)).size, data.workflows.length);
+  assert.equal(new Set(data.workflows.map(w => w.run)).size, data.workflows.length);
+  assert.equal(data.e02.archivesVerified, data.e02.archivesTotal);
+  assert.equal(data.e02.installerHashesMatched, data.e02.installerHashesTotal);
+  for (const w of data.workflows) assert.ok(Number.isSafeInteger(w.run) && w.run > 0);
+});
+test('benchmark data preserves units, positive times, model scope and source runs', () => {
+  assert.equal(data.docx.run, data.workflows.find(w => w.id === 'ci').run);
+  assert.equal(data.pagination.run, data.docx.run);
+  assert.deepEqual(data.docx.rows.map(r => r.targetWords), [10000, 120000, 500000]);
+  for (const r of data.docx.rows) {
+    for (const n of [r.bytes, r.importMs, r.firstModelMs, r.rssMiB]) assert.ok(Number.isFinite(n) && n > 0);
+    assert.ok(r.firstModelMs >= r.importMs);
+    assert.equal(r.semanticRoundtrip, true);
+  }
+  assert.equal(data.pagination.rows.length, 6);
+  assert.equal(data.pagination.cacheHits, data.pagination.repeatCount);
+  for (const blocks of [300, 2000, 10000]) {
+    const rows = data.pagination.rows.filter(r => r.blocks === blocks);
+    assert.deepEqual(rows.map(r => r.notes), [false, true]);
+    for (const r of rows) for (const n of [r.pages, r.coldMs, r.warmMs, r.incrementalMs]) assert.ok(Number.isFinite(n) && n > 0);
+  }
+});
+test('translations retain the full evidence and acceptance scope; other locales fall back to English', () => {
+  const en = getTechnicalTestCopy('en');
+  for (const locale of ['en', 'hu', 'de']) {
+    const copy = getTechnicalTestCopy(locale);
+    assert.deepEqual(Object.keys(copy).sort(), Object.keys(en).sort());
+    assert.deepEqual(Object.keys(copy.workflows).sort(), data.workflows.map(w => w.id).sort());
+    assert.equal(copy.limits.length, en.limits.length);
+    for (const [key, value] of Object.entries(copy)) {
+      if (typeof value === 'string') assert.ok(value.trim(), key);
+      else if (Array.isArray(value)) assert.ok(value.every(v => v.trim()), key);
+      else for (const [id, pair] of Object.entries(value)) assert.ok(pair.length === 2 && pair.every(v => v.trim()), id);
+    }
+  }
+  assert.equal(getTechnicalTestCopy('fr'), en);
+  assert.notEqual(getTechnicalTestCopy('hu').title, en.title);
+  assert.notEqual(getTechnicalTestCopy('de').title, en.title);
+});
+test('the evidence page is discoverable and explicitly separates current release status', () => {
+  for (const page of ['index', 'studio', 'status']) assert.match(read('src/pages/' + page + '.tsx'), /to="\/technical-tests"/);
+  const page = read('src/pages/technical-tests.tsx');
+  assert.match(page, /to="\/status"/);
+  assert.match(page, /candidate\.sha/);
+  assert.match(page, /t\.wordNote/);
+  assert.match(page, /t\.limits\.map/);
+  assert.match(read('package.json'), /tests\/technical-test-results\.test\.mjs/);
+});

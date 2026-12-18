@@ -5,6 +5,7 @@ import Layout from '@theme/Layout';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import {getPublicPageCopy} from '../i18n/publicPages';
 import {getSiteOrganization} from '../i18n/siteOrganization';
+import {getTechnicalTestCopy} from '../i18n/technicalTests.mjs';
 import {getGooglePlayCopy} from '../i18n/googlePlay';
 import {OMI_OFFICIAL_CONTACT_EMAIL} from '../model/officialContact';
 import StudioReleaseStatus from '../components/StudioReleaseStatus';
@@ -15,6 +16,7 @@ export default function Home() {
   const {i18n} = useDocusaurusContext();
   const t = getPublicPageCopy(i18n.currentLocale).home;
   const c = getSiteOrganization(i18n.currentLocale);
+  const technicalTests = getTechnicalTestCopy(i18n.currentLocale);
   const play = getGooglePlayCopy(i18n.currentLocale);
   const localizedUrl = `https://openmanuscript.org/${i18n.currentLocale === 'en' ? '' : `${i18n.currentLocale}/`}`;
   const structuredData = {
@@ -80,6 +82,7 @@ export default function Home() {
         </section>
         <section className="container margin-vert--lg" style={{maxWidth: 1050}}>
           <StudioReleaseStatus />
+          <p className="margin-top--md"><Link to="/technical-tests">{technicalTests.title}</Link></p>
         </section>
         <section className={styles.introduction}>
           <div className={styles.container}>

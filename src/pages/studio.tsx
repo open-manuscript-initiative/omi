@@ -4,6 +4,7 @@ import Link from '@docusaurus/Link';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import {getPublicPageCopy} from '../i18n/publicPages';
 import {getSiteOrganization} from '../i18n/siteOrganization';
+import {getTechnicalTestCopy} from '../i18n/technicalTests.mjs';
 import {getGooglePlayCopy} from '../i18n/googlePlay';
 import status from '../content/studio-status.json';
 import {STUDIO_PUBLISHED_DOWNLOAD_BASE} from '../studioReleaseVersions';
@@ -30,6 +31,7 @@ export default function StudioDownloads() {
   const {i18n} = useDocusaurusContext();
   const t = getPublicPageCopy(i18n.currentLocale).studio;
   const c = getSiteOrganization(i18n.currentLocale);
+  const technicalTests = getTechnicalTestCopy(i18n.currentLocale);
   const play = getGooglePlayCopy(i18n.currentLocale);
   const extra =
     i18n.currentLocale === 'hu'
@@ -95,6 +97,9 @@ export default function StudioDownloads() {
             </Link>
             <Link className="button button--secondary button--lg" to="/status">
               {c.status}
+            </Link>
+            <Link className="button button--secondary button--lg" to="/technical-tests">
+              {technicalTests.title}
             </Link>
           </div>
           <StudioReleaseStatus />
