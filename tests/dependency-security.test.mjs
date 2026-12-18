@@ -33,3 +33,33 @@ test('WebSocket consumers resolve the patched driver and its compatible extensio
     assert.equal(typeof fromDriver('websocket-driver').server, 'function');
   }
 });
+
+test('all selector consumers share the patched css-what implementation', () => {
+  const require = createRequire(import.meta.url);
+  const fromRenderkid = createRequire(require.resolve('renderkid'));
+  const consumers = [
+    require.resolve('cheerio-select'),
+    require.resolve('css-select'),
+    fromRenderkid.resolve('css-select'),
+    require.resolve('svgo'),
+  ];
+  for (const consumer of consumers) {
+    const fromConsumer = createRequire(consumer);
+    assert.equal(fromConsumer('css-what'), require('css-what'), consumer);
+  }
+  assert.equal(require('css-what/package.json').version, '8.1.0');
+});
+
+test('deeply nested selectors survive parsing and serialization', () => {
+  const { parse, stringify } = createRequire(import.meta.url)('css-what');
+  const depth = 8000;
+  const selector = ':not('.repeat(depth) + 'a' + ')'.repeat(depth);
+  assert.equal(stringify(parse(selector)), selector);
+});
+
+test('selector names cannot introduce raw CSS rule boundaries', () => {
+  const { parse, stringify } = createRequire(import.meta.url)('css-what');
+  assert.throws(() => parse('.note{color:red}'));
+  const escaped = '.note\\{a\\;b\\}';
+  assert.equal(stringify(parse(escaped)), escaped);
+});
