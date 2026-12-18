@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "candidate": {
+    "version": "1.0.0-rc.14",
+    "sha": "75a034674502987663c22c1230ef25775698b35d",
+    "date": "2026-12-18"
+  },
+  "e02": {
+    "run": 50227972406,
+    "status": "ready-for-manual-review",
+    "workflowPassed": 7,
+    "workflowTotal": 7,
+    "archivesVerified": 15,
+    "archivesTotal": 15,
+    "installerHashesMatched": 7,
+    "installerHashesTotal": 7
+  },
+  "workflows": [
+    {"id": "ci", "run": 50225245932},
+    {"id": "readiness", "run": 50226181922},
+    {"id": "codeql", "run": 50225246268},
+    {"id": "spec320", "run": 50225246009},
+    {"id": "pkp", "run": 50225245942},
+    {"id": "press", "run": 50225246019},
+    {"id": "tauri", "run": 50225246068}
+  ],
+  "docx": {
+    "run": 50225245932,
+    "environment": "Linux x64 / Node.js 24.24.0",
+    "rows": [
+      {"targetWords": 10000, "bytes": 99966, "importMs": 51.75, "firstModelMs": 68.03, "rssMiB": 146.17, "semanticRoundtrip": true},
+      {"targetWords": 120000, "bytes": 1169140, "importMs": 196.03, "firstModelMs": 275.25, "rssMiB": 226.74, "semanticRoundtrip": true},
+      {"targetWords": 500000, "bytes": 4863346, "importMs": 336.54, "firstModelMs": 617.77, "rssMiB": 363.32, "semanticRoundtrip": true}
+    ]
+  },
+  "pagination": {
+    "run": 50225245932,
+    "artifact": 17195331973,
+    "repeatCount": 7,
+    "cacheHits": 7,
+    "rows": [
+      {"blocks": 300, "notes": false, "pages": 25, "coldMs": 0.91, "warmMs": 0.13, "incrementalMs": 0.16},
+      {"blocks": 300, "notes": true, "pages": 28, "coldMs": 1.53, "warmMs": 0.17, "incrementalMs": 0.18},
+      {"blocks": 2000, "notes": false, "pages": 167, "coldMs": 2.63, "warmMs": 0.54, "incrementalMs": 0.59},
+      {"blocks": 2000, "notes": true, "pages": 184, "coldMs": 6.58, "warmMs": 0.87, "incrementalMs": 0.70},
+      {"blocks": 10000, "notes": false, "pages": 834, "coldMs": 5.56, "warmMs": 2.08, "incrementalMs": 2.10},
+      {"blocks": 10000, "notes": true, "pages": 917, "coldMs": 27.95, "warmMs": 2.94, "incrementalMs": 2.83}
+    ]
+  },
+  "pkp": {
+    "run": 50225245942,
+    "versions": ["3.5.0-4", "3.5.0-5", "3.5.0-6", "3.5.0-7"],
+    "ojsChecks": 10,
+    "reviewWritebackChecks": 5,
+    "pluginSha": "549ec05d0fdb27abb6e31c0ea779c54070b60638"
+  },
+  "msix": {
+    "run": 50226263127,
+    "packageVersion": "1.0.13.0",
+    "packagingChecks": 9,
+    "receiverChecks": 5,
+    "nativeChecks": 2
+  },
+  "glib": {
+    "issue": 271,
+    "linuxJob": 154902102213,
+    "lockedVersion": "0.22.11",
+    "advisory": "RUSTSEC-2024-0429"
+  }
+}
