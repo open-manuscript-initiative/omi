@@ -16,15 +16,17 @@ slug: /integrations/ojs-plugin
 
 ## Текуща версия
 
-**Стабилна версия:** `v1.15.0` (PKP `1.15.0.0`)
+**Стабилна версия:** `v1.16.0` (PKP `1.16.0.0`)
 **Целева платформа:** OJS 3.5.x
 **Лиценз:** GNU GPL v3.0
 
+За статии във формат JATS Studio може да изпраща статични SVG изображения, ако получателят поддържа `omi-svg-static/1`. Ако приема само растерни изображения, проверете PNG файла и потвърждението за всяко изображение.
+
 ### Изтегли
 
-- **[Download OJS plugin v1.15.0 — ZIP](https://github.com/open-manuscript-initiative/omi-ojs-plugin/releases/download/v1.15.0/studioIntegration-ojs-3.5-v1.15.0.zip)**
-- **[Download OJS plugin v1.15.0 — TAR.GZ](https://github.com/open-manuscript-initiative/omi-ojs-plugin/releases/download/v1.15.0/studioIntegration-ojs-3.5-v1.15.0.tar.gz)**
-- [SHA-256 checksums](https://github.com/open-manuscript-initiative/omi-ojs-plugin/releases/download/v1.15.0/SHA256SUMS.txt)
+- **[Download OJS plugin v1.16.0 — ZIP](https://github.com/open-manuscript-initiative/omi-ojs-plugin/releases/download/v1.16.0/studioIntegration-ojs-3.5-v1.16.0.zip)**
+- **[Download OJS plugin v1.16.0 — TAR.GZ](https://github.com/open-manuscript-initiative/omi-ojs-plugin/releases/download/v1.16.0/studioIntegration-ojs-3.5-v1.16.0.tar.gz)**
+- [SHA-256 checksums](https://github.com/open-manuscript-initiative/omi-ojs-plugin/releases/download/v1.16.0/SHA256SUMS.txt)
 - [Latest GitHub release](https://github.com/open-manuscript-initiative/omi-ojs-plugin/releases/latest)
 
 Архивът с версията съдържа плъгина в кореновата директория на пакета „`studioIntegration/`“, както се изисква от процедурите за инсталиране на плъгини на PKP.

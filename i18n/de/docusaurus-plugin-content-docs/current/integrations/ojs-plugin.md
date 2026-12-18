@@ -13,7 +13,7 @@ Das **OMI-OJS-Integrations-Plugin** verbindet Open Journal Systems (OJS) 3.5.x m
 ## Ein geplantes Heft oder einen JATS-Artikel übertragen
 
 1. Prüfen Sie in Studio Zeitschrift, unveröffentlichtes Heft und Sprache. Ab Studio Integration 1.14.0 können Sie das gesamte Heft als PDF (bis 32 MiB) oder HTML senden. EPUB steht als separater Download bereit.
-2. Prüfen Sie bei Artikeln mit Bildern, ob die Gegenstelle mit Version 1.15.0 die Bildübertragung anbietet. Senden Sie das validierte JATS-XML gemeinsam mit den Bildern. Beim Ersetzen können bisherige Bildlinks ungültig werden.
+2. Prüfen Sie bei Artikeln mit Bildern, ob die Gegenstelle die Bildübertragung anbietet. Senden Sie das validierte JATS-XML gemeinsam mit den Bildern. Beim Ersetzen können bisherige Bildlinks ungültig werden.
 3. Bestätigen Sie Ziel und Dateien. Kontrollieren Sie die Heftdatei oder die Belege für die einzelnen Bilder in OJS. Prüfen Sie nach einer Unterbrechung zuerst den Bestand in OJS und bereiten Sie nur fehlende Dateien erneut vor. Veröffentlichen Sie separat in OJS.
 
 Weitere Schritte finden Sie unter [Publikationslayout und Export](/docs/studio/publication-editor).
@@ -34,15 +34,17 @@ Die Abnahmeanforderungen für die stabile OJS-Unterstützung gelten weiterhin. D
 
 ## Aktuelle Version
 
-**Zuletzt bestätigte Version:** `v1.15.0` (PKP `1.15.0.0`)
+**Zuletzt bestätigte Version:** `v1.16.0` (PKP `1.16.0.0`)
 **Zielplattform:** OJS 3.5.x
 **Lizenz:** GNU GPL v3.0
 
+Bei JATS-Artikeln kann Studio statische SVG-Abbildungen übertragen, wenn das Ziel `omi-svg-static/1` unterstützt. Akzeptiert es nur Rasterbilder, prüfen Sie die PNG-Vorschau und die Bestätigung für jedes Bild.
+
 ### Herunterladen
 
-- **[Download OJS plugin v1.15.0 — ZIP](https://github.com/open-manuscript-initiative/omi-ojs-plugin/releases/download/v1.15.0/studioIntegration-ojs-3.5-v1.15.0.zip)**
-- **[Download OJS plugin v1.15.0 — TAR.GZ](https://github.com/open-manuscript-initiative/omi-ojs-plugin/releases/download/v1.15.0/studioIntegration-ojs-3.5-v1.15.0.tar.gz)**
-- [SHA-256 checksums](https://github.com/open-manuscript-initiative/omi-ojs-plugin/releases/download/v1.15.0/SHA256SUMS.txt)
+- **[Download OJS plugin v1.16.0 — ZIP](https://github.com/open-manuscript-initiative/omi-ojs-plugin/releases/download/v1.16.0/studioIntegration-ojs-3.5-v1.16.0.zip)**
+- **[Download OJS plugin v1.16.0 — TAR.GZ](https://github.com/open-manuscript-initiative/omi-ojs-plugin/releases/download/v1.16.0/studioIntegration-ojs-3.5-v1.16.0.tar.gz)**
+- [SHA-256 checksums](https://github.com/open-manuscript-initiative/omi-ojs-plugin/releases/download/v1.16.0/SHA256SUMS.txt)
 - [Latest GitHub release](https://github.com/open-manuscript-initiative/omi-ojs-plugin/releases/latest)
 
 Das Release-Archiv enthält das Plugin im Verzeichnis „`studioIntegration/`“, wie es von den Installationsabläufen für PKP-Plugins erwartet wird.

@@ -16,15 +16,17 @@ Fra version 1.14.0 kan hele nummeret overføres som PDF (op til 32 MiB) eller HT
 
 ## Aktuel udgave
 
-**Stabil udgave:** `v1.15.0` (PKP `1.15.0.0`)
+**Stabil udgave:** `v1.16.0` (PKP `1.16.0.0`)
 **Målplatform:** OJS 3.5.x
 **Licens:** GNU GPL v3.0
 
+For artikler i JATS-format kan Studio overføre statiske SVG-figurer, når modtageren understøtter `omi-svg-static/1`. Hvis modtageren kun accepterer rasterbilleder, skal du kontrollere PNG-visningen og kvitteringen for hvert billede.
+
 ### Download
 
-- **[Download OJS plugin v1.15.0 — ZIP](https://github.com/open-manuscript-initiative/omi-ojs-plugin/releases/download/v1.15.0/studioIntegration-ojs-3.5-v1.15.0.zip)**
-- **[Download OJS plugin v1.15.0 — TAR.GZ](https://github.com/open-manuscript-initiative/omi-ojs-plugin/releases/download/v1.15.0/studioIntegration-ojs-3.5-v1.15.0.tar.gz)**
-- [SHA-256 checksums](https://github.com/open-manuscript-initiative/omi-ojs-plugin/releases/download/v1.15.0/SHA256SUMS.txt)
+- **[Download OJS plugin v1.16.0 — ZIP](https://github.com/open-manuscript-initiative/omi-ojs-plugin/releases/download/v1.16.0/studioIntegration-ojs-3.5-v1.16.0.zip)**
+- **[Download OJS plugin v1.16.0 — TAR.GZ](https://github.com/open-manuscript-initiative/omi-ojs-plugin/releases/download/v1.16.0/studioIntegration-ojs-3.5-v1.16.0.tar.gz)**
+- [SHA-256 checksums](https://github.com/open-manuscript-initiative/omi-ojs-plugin/releases/download/v1.16.0/SHA256SUMS.txt)
 - [Latest GitHub release](https://github.com/open-manuscript-initiative/omi-ojs-plugin/releases/latest)
 
 Udgivelsesarkivet indeholder plugin’et i mappen »`studioIntegration/`«, som er den rodmappe, der forventes i PKP-plugin-installationsprocesserne.

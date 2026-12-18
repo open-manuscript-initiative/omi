@@ -28,15 +28,15 @@ export default function CurrentStudioStatus() {
     ],
     [
       'Android · Google Play',
-      play.button,
+      `${status.googlePlay.production.version} (${status.googlePlay.production.versionCode})`,
       status.googlePlay.url,
-      `${play.detail} (${status.googlePlay.checkedAt})`,
+      `${c.playProduction} · ${status.googlePlay.production.publishedAt}. ${play.detail} (${status.googlePlay.checkedAt})`,
     ],
     [
       c.playInternal,
       `${status.googlePlay.internal.version} (${status.googlePlay.internal.versionCode})`,
       status.googlePlay.internal.buildUrl,
-      c.internalDetail,
+      `${c.internalDetail} (${status.googlePlay.internal.uploadedAt})`,
     ],
     [
       c.android,

@@ -6,16 +6,16 @@ description: Current implementation status of Open Manuscript Studio integration
 
 # Integration Implementation Status
 
-**Status date** 2026-12-13
+**Status date** 2026-12-18
 
 **Scope:** Open Manuscript Studio reference implementation  
 **Authority:** Informative implementation report; the integration specifications remain normative where applicable.
 
 This page separates **implemented product behaviour** from **protocol design** and **planned connectors**. A documented integration profile does not by itself mean that the corresponding production connector is complete.
 
-## Studio RC13 and PKP integrations
+## Studio RC14 and PKP integrations
 
-[OJS Studio Integration](/docs/integrations/ojs-plugin) accepts whole-issue HTML and PDF from 1.14.0 and adds article JATS images in 1.15.0. Check the advertised capabilities, verify receipts for the intended issue or article and publish separately in OJS. The [OMP plugin](/docs/integrations/omp-plugin) has its own release and remains Preview. Check [current versions](/status) before testing an unpublished issue or volume.
+[OJS Studio Integration 1.16.0](/docs/integrations/ojs-plugin) accepts static SVG figures in article JATS. [OMP Studio Integration 1.9.0](/docs/integrations/omp-plugin) supports the same profile for standalone studies and chapter proofs. OMP remains in Preview. Check that the selected target advertises `omi-svg-static/1`. Where only raster images are supported, review the PNG output. Verify the destination and image receipts before publishing in the host system. See [current versions](/status).
 
 ## Status vocabulary
 
@@ -29,7 +29,7 @@ This page separates **implemented product behaviour** from **protocol design** a
 
 ## PKP compatibility
 
-The [eight integration jobs](https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/49100283240) cover OJS and OMP 3.5.0-4, -5, -6 and -7. OJS requires separate manual acceptance for each version, including -7. The full Studio release has 15 manual gates. OMP remains Preview. See the [support and evidence policy](/docs/governance/studio-1.0-architecture/pkp-support-2026-11-07).
+The [eight integration jobs](https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/50225245942) cover OJS and OMP 3.5.0-4, -5, -6 and -7. OJS requires separate manual acceptance for each version, including -7. The full Studio release has 15 manual gates. OMP remains Preview. See the [support and evidence policy](/docs/governance/studio-1.0-architecture/pkp-support-2026-11-07).
 
 ## Current integration matrix
 

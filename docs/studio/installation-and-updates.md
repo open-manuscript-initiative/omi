@@ -6,7 +6,7 @@ description: Choose a Studio download, set the interface language and move from 
 
 # Installing and updating Studio
 
-Open [Studio downloads](/studio) and check the [version for your platform](/status). The web app opens in a browser. The desktop buttons offer the latest permanent release. To try the release candidate, follow the separate build link, sign in to GitHub and download the archive for your system before it expires.
+Check [Studio downloads](/studio) and the [version for your platform](/status). For a desktop release candidate, sign in to GitHub and select your system under **Desktop test packages on GitHub** before the archive expires. The permanent installers appear in a separate section. Back up manuscripts, research projects, original scans and any locally trained handwriting models before updating.
 
 ## Choose interface languages on Windows
 

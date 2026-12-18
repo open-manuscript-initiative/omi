@@ -6,7 +6,7 @@ description: A megfelelő telepítő kiválasztása, a felület nyelvének beál
 
 # A Stúdió telepítése és frissítése
 
-A [letöltési oldalon](/studio) válassz platformot, majd ellenőrizd az [elérhető verziót](/status). A webes Stúdió böngészőben használható. Az asztali letöltőgombok a legutóbbi tartósan elérhető kiadáshoz vezetnek. Ha a kiadásra jelölt változatot próbálnád ki, kattints az **Asztali tesztcsomagok a GitHubon** hivatkozásra, jelentkezz be a GitHubra, és a lejárat előtt töltsd le a rendszeredhez tartozó csomagot.
+A [letöltési oldalon](/studio) ellenőrizd a [platformodhoz tartozó verziót](/status). Az **Asztali tesztcsomagok a GitHubon** részen válaszd ki az operációs rendszeredet. A letöltéshez jelentkezz be a GitHubra a csomag lejárata előtt. A tartósan elérhető telepítőket külön szakaszban találod. Frissítés előtt mentsd el a kéziratokat, a kutatási projekteket, az eredeti képeket és a helyben tanított kézírás-felismerő modelleket.
 
 ## A kezelőfelület nyelvei Windows alatt
 
