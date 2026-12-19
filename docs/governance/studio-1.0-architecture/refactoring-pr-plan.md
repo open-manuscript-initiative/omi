@@ -8,6 +8,11 @@ description: Dependency-aware plan of small, testable, reversible pull requests 
 
 The [current 1.0 roadmap](../../roadmap-to-omi-1.0/) lists the evidence for the current candidate and the remaining acceptance work. The dated checkpoints below record the findings at the time of each review.
 
+## ReadCube integration boundary — 2026-12-19
+
+- **ADR-008/014/015/017/019:** review [Studio #1573](https://github.com/open-manuscript-initiative/open-manuscript-studio/pull/1573) ([proposed source](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/6f95a043a8b434cb61d64105ccc13a25cde2f18b)) against the drift introduced by [Studio #1571](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/6f98d24957ad35df94eed6db962f63a7e88c0696). Keep file exchange and reviewed citation updates. Require identical admission on both API mounts, exact Zod/OpenAPI regeneration, negative missing/replayed/expired/cross-account/destination/connection-changed grant tests, allow-listed response and credential/audit privacy tests. A grant is limited to one personal library pull and never authorizes manuscript or confidential disclosure.
+- Deploy server and updated clients together; old unversioned sync clients lacking a grant fail closed. No DB migration. Check live licensed endpoint and native file exchange/connection/disconnect before any Enterprise Stable promotion. Revisit before a multi-instance deployment (shared atomic grant storage required), new scopes, remote write or background sync. Keep exact-candidate mandatory release gates intact.
+
 ## Image v3, local HTR and release handoff — 2026-12-17
 
 1. **A02–A06, B01/B05, C14 / ADR-040:** register [v3](/schemas/studio-image-authoring-3.schema.json), keep v1/v2 immutable and pin the canonical OMI commit ([OMI #385](https://github.com/open-manuscript-initiative/omi/commit/399018ab2f7d42d2aa43c12c9d6e666aac6021c8) · [Studio #1542](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/9e88a201160cf39eabe673211421e367dec2e485)). Retain mixed-version/history, unsupported-profile rejection, geometry/asset, neutral reset and raster-only tone/trace tests. Run conformance without changing the container.
