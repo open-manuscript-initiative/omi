@@ -46,7 +46,19 @@ A jegyzékben 795 követelményazonosító szerepel. A SPEC-350 elkülöníti a 
 
 A [SPEC-311 megfelelőségi tesztjei](/docs/specifications/open-compute-interface/#offline-coverage) már mind a 39 követelménycsoporthoz tartalmaznak futtatható eseteket. Az eredeti tesztcsomag 26 csoportot részben fed le. A további 13 csoporthoz 187 szimulált eset készült. A független együttműködési és üzemi vizsgálatok még hátravannak. [Tesztek követelményenként](https://openmanuscript.org/examples/open-compute/coverage-1.json).
 
-A [helyi HTTPS-vizsgálat](https://openmanuscript.org/evidence/compute-loopback-311-stdio-1.json) során három Stúdió-szolgáltató 87 kérést kapott. Mind a 12 elkészült kétoldalas PDF megfelelt az azonosító-, ellenőrzőösszeg- és szövegvizsgálaton. A foglalt feldolgozók 75 kérésre HTTP 429 választ adtak. A két külön PDF-feldolgozó szabványos adatfolyamokon kapcsolódott. A mérésből nem állapítható meg egy külső szolgáltató üzemi kapacitása.
+### SPEC-311 – A referencia-szolgáltatók vizsgálata
+
+Egy Python-kliens HTTPS-en kapcsolódott a Stúdió három helyben futó szolgáltatásához. A [linuxos mérésben](https://github.com/open-manuscript-initiative/omi/actions/runs/50692343308/job/156422258995) az eredeti indítóprogramokat és Unix-foglalatokat használtuk. A kliens szolgáltatónként először 1, majd 4, 8 és 16 kérést indított egyszerre. A legnagyobb terhelés így összesen 48 egyidejű beküldés volt.
+
+| Profil | Beküldés | Ellenőrzött PDF | Foglalt (429) | A kéréscsoport feldolgozási ideje |
+|---|---:|---:|---:|---:|
+| Rögzített minta | 29 | 4 | 25 | 2,66–2,91 mp |
+| Intézményi | 29 | 4 | 25 | 2,62–2,88 mp |
+| Személyes | 29 | 4 | 25 | 2,65–2,91 mp |
+
+Mindegyik szolgáltató egyszerre egy feladatot dolgozott fel. Az időmérés az első feltöltéstől a törlés utáni ellenőrzésig tartott, a PDF vizsgálatát is beleértve. Megszakítás után sem az intézményi, sem a személyes szolgáltató nem adta ki a későn elkészült fájlt. A feldolgozó leállításakor mindkettő 503-as választ adott már a feltöltés előtti ellenőrzésnél. Ezeket a próbákat és a négy elutasított forrást külön számoltuk. A tartós üzemi kapacitás és az operációs rendszer szintjén biztosított elkülönítés további mérést igényel.
+
+[Unix-foglalatos mérés](https://openmanuscript.org/evidence/compute-loopback-311-unix-1.json) · [Külön mérés szabványos adatfolyamokkal](https://openmanuscript.org/evidence/compute-loopback-311-stdio-1.json)
 
 **Draft 0.4.0.** A SPEC-230 képes JATS-átadási és részleges sikerre vonatkozó követelményeket kapott. A SPEC-240 az azonosító látható szövegét és kattintható célját külön ellenőrzi. Az eredmények nem jelentenek éles fogadóoldali vagy független megfelelőségi igazolást.
 
