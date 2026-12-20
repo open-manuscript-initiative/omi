@@ -1,6 +1,12 @@
 # LCC-13 Open Compute Interface — OMI-SPEC-311 reservation proposal
 
-Editorial package revision **0.1.1**, 2026-12-14. The technical proposal/requirements and schema/suite contract remain **0.1.0**. This **Exploratory** package supports the proposed **OMI-SPEC-311 — Open Compute Interface** reservation in registry 0.17.0, with allocation **Reserved**. The branch/PR change awaits review; the identifier is not yet registered on main. No formal Draft promotion or merge is implied.
+**2026-12-20 review.** Registry 0.17.0 reserved OMI-SPEC-311 on 14 December.
+The identifier remains Reserved / Exploratory. The original 0.1.1 package
+records the pre-merge proposal. For the proposed Draft 0.1.0 read the
+[activation review](../../docs/specifications/open-compute-interface.md#activation-review)
+together with the [technical text](draft.md) and [role map](../../static/examples/open-compute/role-map-1.json).
+The original seven schemas and 39 clause labels keep their existing versions.
+Package descriptions of the allocation as pending are historical.
 
 ## Start here
 
@@ -27,11 +33,11 @@ See the exact commands in [conformance/README.md](conformance/README.md). The su
 
 Schema identifiers under `https://example.invalid/omi-proposals/open-compute-interface/0.1.0/` are local offline identifiers, not published standards or fetch destinations. The artifact-metadata schema is a test observation projection; the test-report schema is a package run record, not a universal SPEC-350 claim.
 
-## Proposed repository placement
+## Historical proposal layout
 
 Keep the whole directory at `proposals/open-compute-interface/` during review. The same change proposes one Reserved/Exploratory registry entry in registry 0.17.0 and an informative reservation landing page at `docs/specifications/open-compute-interface.md`. The four compatibility profiles and seven schemas remain within this one proposed specification lineage. The active normative requirement inventory, existing schema catalog, deployed routes and Studio application are not advanced by a reservation.
 
-The requested identifier is OMI-SPEC-311, adjacent to SPEC-310 in the platform/API family. Its common execution contract references SPEC-310/350 and composes the PDF operation with SPEC-240; publication authority remains with SPEC-230. Acceptance of the reservation is separate from formal Draft status and technical adoption. Implementations cannot claim conformance to a Reserved specification.
+The reserved identifier is OMI-SPEC-311, adjacent to SPEC-310 in the platform/API family. Its common execution contract references SPEC-310/350 and composes the PDF operation with SPEC-240; publication authority remains with SPEC-230. Acceptance of the reservation is separate from formal Draft status and technical adoption. Implementations cannot claim conformance to a Reserved specification.
 
 Revision 0.1.1 changes allocation metadata only. The earlier unnumbered 0.1.0 package remains historical. Requirement clauses and `OCI-*` labels, wire profiles/routes, schema identifiers, and the test contract remain unchanged. A regenerated report keeps `proposalVersion` and `suiteVersion` at 0.1.0 and binds this exact document through `draftSha256`.
 
@@ -41,4 +47,7 @@ A passing run confirms the included offline cases and supplied observations at t
 
 ## Publication state
 
-This is a review package for the requested identifier reservation. A proposed Reserved entry on a branch/PR is not an accepted main-registry allocation. Formal Draft promotion, implementation certification, release and deployment remain separate decisions. The change is prepared for review without merging.
+The December 20 review updates the proposed dependency on SPEC-350 to Draft
+0.3.0. No new transport token, normative version or conformance claim follows
+from the reservation. Run `node --test tests/compute-review.test.mjs` at the
+repository root to check the crosswalk and the detached retry examples.

@@ -13,11 +13,11 @@ description: Authoritative registry of Open Manuscript Initiative specification 
 |---|---|
 | Document type | Governance registry |
 | Status | Draft |
-| Version | 0.17.0 |
+| Version | 0.18.0 |
 | Normative language | English |
 | Registry namespace | `OMI-SPEC` |
 | Applies to | Normative OMI specifications and reserved specification identifiers |
-| Last updated | 2026-12-14 (SPEC-311 identifier reservation) |
+| Last updated | 2026-12-20 (module assessments and project edits) |
 
 ## 1. Purpose
 
@@ -167,10 +167,12 @@ The [December 14 Studio reconciliation](./implementation-status-matrix.md#studio
 | `OMI-SPEC-320` | [File Format](/docs/specifications/file-format/) | Active | Draft | 0.3.0 | `docs/specifications/file-format.md` |
 | `OMI-SPEC-330` | [Container Architecture](/docs/specifications/container-architecture/) | Active | Draft | 0.2.0 | `docs/specifications/container-architecture.md` |
 | `OMI-SPEC-340` | [Import and Export Model](/docs/specifications/import-export-model/) | Active | Draft | 0.8.0 | `docs/specifications/import-export-model.md` |
-| `OMI-SPEC-350` | [Capability and Conformance Model](/docs/specifications/capability-conformance-model/) | Active | Draft | 0.2.0 | `docs/specifications/capability-conformance-model.md` |
-| `OMI-SPEC-360` | [Research Project Model](/docs/specifications/research-project-model/) | Active | Draft | 0.2.0 | `docs/specifications/research-project-model.md` |
+| `OMI-SPEC-350` | [Capability and Conformance Model](/docs/specifications/capability-conformance-model/) | Active | Draft | 0.3.0 | `docs/specifications/capability-conformance-model.md` |
+| `OMI-SPEC-360` | [Research Project Model](/docs/specifications/research-project-model/) | Active | Draft | 0.3.0 | `docs/specifications/research-project-model.md` |
 
 The Reserved OMI-SPEC-311 entry has no accepted normative version. Its canonical page records the allocation scope and links to the exploratory proposal package; it does not establish an implementation conformance target. The profiles, schemas and tests share this one specification identity.
+
+The [December 20 review](/docs/specifications/open-compute-interface/#activation-review) maps 39 proposed clauses to six roles. It examines how a client can recover from an uncertain submission without uploading the document again. The [role map](https://openmanuscript.org/examples/open-compute/role-map-1.json) links the proposals to requirements in the active Drafts.
 
 ## 7. Dependency registry
 
@@ -432,8 +434,11 @@ Studio implementation profiles (proposed, 2026-12-15); these allocate no specifi
 - ADR-040: [`visual.imageEditing` v1](/schemas/studio-image-authoring-1.schema.json)
 - ADR-040: [`visual.imageEditing` v2](/schemas/studio-image-authoring-2.schema.json) (2026-12-16)
 - ADR-040: [`visual.imageEditing` v3](/schemas/studio-image-authoring-3.schema.json) (2026-12-17)
-- ADR-041: [`omi-jats-images/1`](/schemas/omi-jats-images-1.schema.json) · [JSON](/examples/omi-jats-images-1.json)
-- ADR-041: [`omi-svg-static/1`](/profiles/omi-svg-static-v1.json) · [SVG tests](/examples/omi-svg-static-v1.json)
+- SPEC-350: [`case-coverage-review/0.2.0`](https://openmanuscript.org/schemas/module-assessment-scope-1.schema.json) · [JSON](https://openmanuscript.org/examples/module-assessment/scope-1.json)
+- SPEC-360: [`org.omi.mechanics/1`](https://openmanuscript.org/examples/research-project/mechanics-1.json)
+- ADR-043: [`studio-code-authoring/1`](https://openmanuscript.org/schemas/studio-code-authoring-1.schema.json) · [JSON](https://openmanuscript.org/examples/studio-code-authoring/1.json)
+- ADR-041: [`omi-jats-images/1`](https://openmanuscript.org/schemas/omi-jats-images-1.schema.json) · [JSON](https://openmanuscript.org/examples/omi-jats-images-1.json)
+- ADR-041: [`omi-svg-static/1`](https://openmanuscript.org/profiles/omi-svg-static-v1.json) · [SVG tests](https://openmanuscript.org/examples/omi-svg-static-v1.json)
 
 ## 20. Implementation status
 
@@ -589,6 +594,7 @@ The adoption does not by itself change the lifecycle status of any specification
 
 | Version | Date | Summary |
 |---|---|---|
+| 0.18.0 | 2026-12-20 | Register SPEC-350 and SPEC-360 Draft 0.3.0. SPEC-311 remains Reserved / Exploratory. |
 | 0.17.0 | 2026-12-14 | Reserve OMI-SPEC-311, Open Compute Interface, as Exploratory; record an informative allocation page without activating a normative Draft or changing existing specification versions. |
 | 0.16.0 | 2026-12-14 | Register SPEC-230 and SPEC-240 Draft 0.4.0. |
 | 0.15.0 | 2026-12-09 | Records Publishing Model Draft 0.3.0 and reconciliation of interrupted PKP PDF transfers. |

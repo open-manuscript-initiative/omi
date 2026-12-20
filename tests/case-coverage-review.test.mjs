@@ -26,7 +26,7 @@ test('coverage enumerates all canonical requirements and keeps results within th
   assert.equal(r.coverage, 'all-mapped-cases-passed');
   assert.equal(r.build, build);
   assert.deepEqual(r.requirements.map(row => row.id), model.requirements);
-  assert.equal(model.requirements.length, 24);
+  assert.equal(model.requirements.length, 27);
 });
 
 test('missing mappings and cases stay visible alongside skip, error and explicit not-run', () => {

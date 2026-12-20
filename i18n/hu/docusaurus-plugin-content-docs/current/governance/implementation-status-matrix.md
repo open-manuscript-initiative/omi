@@ -5,7 +5,7 @@ title: Megvalósítási állapotmátrix
 
 import EvidenceLink from '@site/src/components/EvidenceLink';
 
-## Aktuális specifikációverziók – 2026. december 14.
+## Aktuális specifikációverziók – 2026. december 20.
 
 Az alábbi 25 aktív tervezet a kanonikus regiszter aktuális verzióit mutatja, nem a történeti bizonyítékleltárt. Ez nem életciklus-előrelépés vagy független megfelelőségi igazolás. [Canonical registry](https://openmanuscript.org/docs/governance/specification-registry/).
 
@@ -36,10 +36,12 @@ Az alábbi 25 aktív tervezet a kanonikus regiszter aktuális verzióit mutatja,
 | `OMI-SPEC-320` | Fájlformátum | 0.3.0 |
 | `OMI-SPEC-330` | Konténerarchitektúra | 0.2.0 |
 | `OMI-SPEC-340` | Import- és exportmodell | 0.8.0 |
-| `OMI-SPEC-350` | Képesség- és megfelelőségi modell | 0.2.0 |
-| `OMI-SPEC-360` | Kutatási projektmodell | 0.2.0 |
+| `OMI-SPEC-350` | Képesség- és megfelelőségi modell | 0.3.0 |
+| `OMI-SPEC-360` | Kutatási projektmodell | 0.3.0 |
 
 {/* current-draft-versions:end */}
+
+A jegyzékben 756 követelményazonosító szerepel. A SPEC-350 elkülöníti a modul, a művelet és a futtatási környezet mérési eredményeit. A SPEC-360 az egyetlen erőforrásra korlátozott módosítást, az adatmegőrzést és a helyreállítást szabályozza. A [mechanikai modul](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/82d41af73c1a926bbbe94c3a36a5c58d708e93eb/src/modules/mechanics/project.ts) forráskódját vizsgáltuk. Az új követelmények teljesülését külön kell mérni. A SPEC-311 továbbra is feltáró állapotú. <EvidenceLink file="module-review-2026-12-20.json">Kiegészítő felülvizsgálat</EvidenceLink>.
 
 **Draft 0.4.0.** A SPEC-230 képes JATS-átadási és részleges sikerre vonatkozó követelményeket kapott. A SPEC-240 az azonosító látható szövegét és kattintható célját külön ellenőrzi. Az eredmények nem jelentenek éles fogadóoldali vagy független megfelelőségi igazolást.
 
@@ -49,7 +51,7 @@ Az alábbi 25 aktív tervezet a kanonikus regiszter aktuális verzióit mutatja,
 
 ## Összevetés a Studio fejlesztéseivel — 2026. december 14. {/* #studio-reconciliation-2026-12-14 */}
 
-Mind a 25 regisztrált tervezetet összevetettük a Studio főágának [e18ddd5](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/e18ddd5df85357dfc3abd415a973ddd99058500c) állapotával, az [LCC-01–13 felülvizsgálatával](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/e18ddd5df85357dfc3abd415a973ddd99058500c/docs/architecture/lcc-program-review.md) együtt. A regiszter jelenleg 750 követelményazonosítót tartalmaz. Ez dátumhoz kötött áttekintés, nem követelményenkénti megfelelőségi eredmény. A korlátozott bizonyíték konkrét Studio-viselkedésre mutat. A kapcsolódó változás nem új megvalósítási állítás. A „nincs új állítás” nem jelent támogatáshiányt.
+Mind a 25 regisztrált tervezetet összevetettük a Studio főágának [e18ddd5](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/e18ddd5df85357dfc3abd415a973ddd99058500c) állapotával, az [LCC-01–13 felülvizsgálatával](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/e18ddd5df85357dfc3abd415a973ddd99058500c/docs/architecture/lcc-program-review.md) együtt. A december 14-i jegyzékben 750 követelményazonosító szerepelt. Ez dátumhoz kötött áttekintés, nem követelményenkénti megfelelőségi eredmény. A korlátozott bizonyíték konkrét Studio-viselkedésre mutat. A kapcsolódó változás nem új megvalósítási állítás. A „nincs új állítás” nem jelent támogatáshiányt.
 
 <EvidenceLink file="studio-spec-reconciliation-2026-12-14.json">Géppel olvasható áttekintés, rögzített forráshivatkozásokkal</EvidenceLink>.
 

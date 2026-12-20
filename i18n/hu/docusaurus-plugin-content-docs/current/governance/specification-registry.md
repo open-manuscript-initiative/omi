@@ -7,7 +7,7 @@ description: Az Open Manuscript Initiative specifikációinak azonosítóit, cí
 
 # Az Open Manuscript Initiative specifikációs regisztere
 
-**A fordítás alapja:** [az angol nyelvű kanonikus regiszter 0.17.0-s változata](https://openmanuscript.org/docs/governance/specification-registry/), 2026. december 14. Fordítási revízió: hu-2. A fordítás e forrásverzióhoz igazodik; eltérés esetén az angol normatív szöveg az irányadó.
+**A fordítás alapja:** [az angol nyelvű kanonikus regiszter 0.18.0-s változata](https://openmanuscript.org/docs/governance/specification-registry/), 2026. december 20. Fordítási revízió: hu-3. A fordítás e forrásverzióhoz igazodik; eltérés esetén az angol normatív szöveg az irányadó.
 
 ## A dokumentum metaadatai
 
@@ -15,11 +15,11 @@ description: Az Open Manuscript Initiative specifikációinak azonosítóit, cí
 |---|---|
 | Dokumentumtípus | Irányítási regiszter |
 | Állapot | Draft (tervezet) |
-| Verzió | 0.17.0 |
+| Verzió | 0.18.0 |
 | Normatív nyelv | Angol |
 | A regiszter névtere | `OMI-SPEC` |
 | Hatókör | Normatív OMI-specifikációk és fenntartott specifikációazonosítók |
-| Utolsó frissítés | 2026. december 14. (SPEC-311 azonosítófoglalás) |
+| Utolsó frissítés | 2026. december 20. (modulértékelés és projektmódosítás) |
 
 ## 1. Cél
 
@@ -169,10 +169,12 @@ A [december 14-i összevetés](./implementation-status-matrix.md#studio-reconcil
 | `OMI-SPEC-320` | [Fájlformátum](/docs/specifications/file-format/) | Aktív | Draft | 0.3.0 | `docs/specifications/file-format.md` |
 | `OMI-SPEC-330` | [Konténerarchitektúra](/docs/specifications/container-architecture/) | Aktív | Draft | 0.2.0 | `docs/specifications/container-architecture.md` |
 | `OMI-SPEC-340` | [Import- és exportmodell](/docs/specifications/import-export-model/) | Aktív | Draft | 0.8.0 | `docs/specifications/import-export-model.md` |
-| `OMI-SPEC-350` | [Képesség- és megfelelőségi modell](/docs/specifications/capability-conformance-model/) | Aktív | Draft | 0.2.0 | `docs/specifications/capability-conformance-model.md` |
-| `OMI-SPEC-360` | [Kutatási projektmodell](/docs/specifications/research-project-model/) | Aktív | Draft | 0.2.0 | `docs/specifications/research-project-model.md` |
+| `OMI-SPEC-350` | [Képesség- és megfelelőségi modell](/docs/specifications/capability-conformance-model/) | Aktív | Draft | 0.3.0 | `docs/specifications/capability-conformance-model.md` |
+| `OMI-SPEC-360` | [Kutatási projektmodell](/docs/specifications/research-project-model/) | Aktív | Draft | 0.3.0 | `docs/specifications/research-project-model.md` |
 
 A fenntartott OMI-SPEC-311 bejegyzésnek még nincs elfogadott normatív verziója. Kanonikus oldala a foglalás hatókörét rögzíti, és a feltáró javaslatcsomagra hivatkozik; implementációs megfelelőségi célt nem hoz létre. A profilok, sémák és tesztek ugyanahhoz az egy specifikációazonosítóhoz tartoznak.
+
+A [december 20-i felülvizsgálat](/docs/specifications/open-compute-interface/#activation-review) a javaslat 39 pontját hat szerepkörhöz rendeli. Külön vizsgálja, hogyan kérdezheti le a kliens egy bizonytalan kimenetelű beküldés állapotát a dokumentum ismételt feltöltése nélkül. A [géppel olvasható táblázat](https://openmanuscript.org/examples/open-compute/role-map-1.json) az aktív tervezetek kapcsolódó követelményeit is feltünteti.
 
 ## 7. Függőségi regiszter
 
@@ -434,8 +436,11 @@ A Studio javasolt megvalósítási profiljai (2026-12-15). Nem kapnak új specif
 - ADR-040: [`visual.imageEditing` v1](/schemas/studio-image-authoring-1.schema.json)
 - ADR-040: [`visual.imageEditing` v2](/schemas/studio-image-authoring-2.schema.json) (2026-12-16)
 - ADR-040: [`visual.imageEditing` v3](/schemas/studio-image-authoring-3.schema.json) (2026-12-17)
-- ADR-041: [`omi-jats-images/1`](/schemas/omi-jats-images-1.schema.json) · [JSON](/examples/omi-jats-images-1.json)
-- ADR-041: [`omi-svg-static/1`](/profiles/omi-svg-static-v1.json) · [SVG tests](/examples/omi-svg-static-v1.json)
+- SPEC-350: [`case-coverage-review/0.2.0`](https://openmanuscript.org/schemas/module-assessment-scope-1.schema.json) · [JSON](https://openmanuscript.org/examples/module-assessment/scope-1.json)
+- SPEC-360: [`org.omi.mechanics/1`](https://openmanuscript.org/examples/research-project/mechanics-1.json)
+- ADR-043: [`studio-code-authoring/1`](https://openmanuscript.org/schemas/studio-code-authoring-1.schema.json) · [JSON](https://openmanuscript.org/examples/studio-code-authoring/1.json)
+- ADR-041: [`omi-jats-images/1`](https://openmanuscript.org/schemas/omi-jats-images-1.schema.json) · [JSON](https://openmanuscript.org/examples/omi-jats-images-1.json)
+- ADR-041: [`omi-svg-static/1`](https://openmanuscript.org/profiles/omi-svg-static-v1.json) · [SVG tests](https://openmanuscript.org/examples/omi-svg-static-v1.json)
 
 ## 20. Megvalósítási állapot
 
@@ -591,6 +596,7 @@ Az elfogadás önmagában egyetlen specifikáció életciklusállapotát sem mó
 
 | Verzió | Dátum | Összefoglaló |
 |---|---|---|
+| 0.18.0 | 2026-12-20 | A SPEC-350 és a SPEC-360 0.3.0-s tervezetének bejegyzése. A SPEC-311 azonosító továbbra is fenntartott, állapota feltáró. |
 | 0.17.0 | 2026-12-14 | Az OMI-SPEC-311, Open Compute Interface azonosító fenntartása Exploratory állapottal és informatív foglalási oldallal; normatív Draft aktiválása és a meglévő specifikációverziók módosítása nélkül. |
 | 0.16.0 | 2026-12-14 | A SPEC-230 és SPEC-240 0.4.0-s tervezetének nyilvántartásba vétele. |
 | 0.15.0 | 2026-12-09 | A publikációs modell 0.3.0-s tervezete rögzíti az ismételt PDF-átadás nyugtáinak ellenőrzését. |

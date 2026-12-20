@@ -1,0 +1,493 @@
+{
+  "specification": "OMI-SPEC-311",
+  "allocation": "Reserved",
+  "lifecycle": "Exploratory",
+  "proposalVersion": "0.1.0",
+  "reviewDate": "2026-12-20",
+  "approved": false,
+  "dependencies": {
+    "OMI-SPEC-310": "0.2.0",
+    "OMI-SPEC-350": "0.3.0",
+    "OMI-SPEC-240": "0.4.0",
+    "OMI-SPEC-230": "0.4.0"
+  },
+  "clauses": [
+    {
+      "clause": "OCI-EVIDENCE.1",
+      "roles": [
+        "issuer",
+        "reviewer"
+      ],
+      "related": [
+        "REQ-CON-002",
+        "REQ-CON-013",
+        "REQ-CON-014",
+        "REQ-CON-019",
+        "REQ-CON-039",
+        "REQ-CON-040",
+        "REQ-CON-041"
+      ]
+    },
+    {
+      "clause": "OCI-EVIDENCE.2",
+      "roles": [
+        "issuer",
+        "reviewer"
+      ],
+      "related": [
+        "REQ-CON-002",
+        "REQ-CON-013",
+        "REQ-CON-014",
+        "REQ-CON-019",
+        "REQ-CON-039",
+        "REQ-CON-040",
+        "REQ-CON-041"
+      ]
+    },
+    {
+      "clause": "OCI-EVIDENCE.3",
+      "roles": [
+        "issuer",
+        "reviewer"
+      ],
+      "related": [
+        "REQ-CON-002",
+        "REQ-CON-013",
+        "REQ-CON-014",
+        "REQ-CON-019",
+        "REQ-CON-039",
+        "REQ-CON-040",
+        "REQ-CON-041"
+      ]
+    },
+    {
+      "clause": "OCI-INPUT.1",
+      "roles": [
+        "client",
+        "provider"
+      ],
+      "related": [
+        "REQ-API-001",
+        "REQ-API-004",
+        "REQ-API-020"
+      ]
+    },
+    {
+      "clause": "OCI-INPUT.2",
+      "roles": [
+        "client",
+        "provider"
+      ],
+      "related": [
+        "REQ-API-001",
+        "REQ-API-004",
+        "REQ-API-020"
+      ]
+    },
+    {
+      "clause": "OCI-INPUT.3",
+      "roles": [
+        "client",
+        "provider"
+      ],
+      "related": [
+        "REQ-API-001",
+        "REQ-API-004",
+        "REQ-API-020",
+        "REQ-RPP-004",
+        "REQ-RPP-040"
+      ]
+    },
+    {
+      "clause": "OCI-CAPABILITY.1",
+      "roles": [
+        "client"
+      ],
+      "related": [
+        "REQ-API-001",
+        "REQ-API-021",
+        "REQ-CON-007",
+        "REQ-CON-008"
+      ]
+    },
+    {
+      "clause": "OCI-CAPABILITY.2",
+      "roles": [
+        "client",
+        "provider"
+      ],
+      "related": [
+        "REQ-API-001",
+        "REQ-API-021",
+        "REQ-CON-007",
+        "REQ-CON-008"
+      ]
+    },
+    {
+      "clause": "OCI-EVIDENCE.4",
+      "roles": [
+        "publisher"
+      ],
+      "related": [
+        "REQ-PUB-002",
+        "REQ-PUB-005",
+        "REQ-PUB-007",
+        "REQ-PUB-009"
+      ]
+    },
+    {
+      "clause": "OCI-NEGOTIATE.1",
+      "roles": [
+        "client",
+        "provider"
+      ],
+      "related": [
+        "REQ-API-001",
+        "REQ-API-003",
+        "REQ-API-021"
+      ]
+    },
+    {
+      "clause": "OCI-NEGOTIATE.2",
+      "roles": [
+        "client",
+        "provider"
+      ],
+      "related": [
+        "REQ-API-001",
+        "REQ-API-003",
+        "REQ-API-021"
+      ]
+    },
+    {
+      "clause": "OCI-NEGOTIATE.3",
+      "roles": [
+        "client"
+      ],
+      "related": [
+        "REQ-API-001",
+        "REQ-API-003",
+        "REQ-API-021"
+      ]
+    },
+    {
+      "clause": "OCI-APPROVAL.1",
+      "roles": [
+        "client"
+      ],
+      "related": [
+        "REQ-API-003",
+        "REQ-API-004",
+        "REQ-API-007"
+      ]
+    },
+    {
+      "clause": "OCI-APPROVAL.2",
+      "roles": [
+        "client"
+      ],
+      "related": [
+        "REQ-API-003",
+        "REQ-API-004",
+        "REQ-API-007"
+      ]
+    },
+    {
+      "clause": "OCI-APPROVAL.3",
+      "roles": [
+        "client"
+      ],
+      "related": [
+        "REQ-API-003",
+        "REQ-API-004",
+        "REQ-API-007"
+      ]
+    },
+    {
+      "clause": "OCI-APPROVAL.4",
+      "roles": [
+        "client"
+      ],
+      "related": [
+        "REQ-API-003",
+        "REQ-API-004",
+        "REQ-API-007"
+      ]
+    },
+    {
+      "clause": "OCI-AUTH.1",
+      "roles": [
+        "client",
+        "issuer",
+        "provider"
+      ],
+      "related": [
+        "REQ-API-003",
+        "REQ-API-004",
+        "REQ-API-013"
+      ]
+    },
+    {
+      "clause": "OCI-AUTH.2",
+      "roles": [
+        "issuer"
+      ],
+      "related": [
+        "REQ-API-003",
+        "REQ-API-004",
+        "REQ-API-013"
+      ]
+    },
+    {
+      "clause": "OCI-AUTH.3",
+      "roles": [
+        "provider"
+      ],
+      "related": [
+        "REQ-API-003",
+        "REQ-API-004",
+        "REQ-API-013"
+      ]
+    },
+    {
+      "clause": "OCI-AUTH.4",
+      "roles": [
+        "client",
+        "issuer",
+        "provider"
+      ],
+      "related": [
+        "REQ-API-003",
+        "REQ-API-004",
+        "REQ-API-013"
+      ]
+    },
+    {
+      "clause": "OCI-AUTH.5",
+      "roles": [
+        "client",
+        "provider"
+      ],
+      "related": [
+        "REQ-API-003",
+        "REQ-API-004",
+        "REQ-API-013"
+      ]
+    },
+    {
+      "clause": "OCI-JOB.1",
+      "roles": [
+        "client"
+      ],
+      "related": [
+        "REQ-API-010",
+        "REQ-API-011",
+        "REQ-API-012",
+        "REQ-API-013",
+        "REQ-API-014"
+      ]
+    },
+    {
+      "clause": "OCI-JOB.2",
+      "roles": [
+        "provider"
+      ],
+      "related": [
+        "REQ-API-010",
+        "REQ-API-011",
+        "REQ-API-012",
+        "REQ-API-013",
+        "REQ-API-014"
+      ]
+    },
+    {
+      "clause": "OCI-JOB.3",
+      "roles": [
+        "client"
+      ],
+      "related": [
+        "REQ-API-010",
+        "REQ-API-011",
+        "REQ-API-012",
+        "REQ-API-013",
+        "REQ-API-014"
+      ]
+    },
+    {
+      "clause": "OCI-JOB.4",
+      "roles": [
+        "client"
+      ],
+      "related": [
+        "REQ-API-010",
+        "REQ-API-011",
+        "REQ-API-012",
+        "REQ-API-013",
+        "REQ-API-014"
+      ]
+    },
+    {
+      "clause": "OCI-ARTIFACT.1",
+      "roles": [
+        "verifier"
+      ],
+      "related": [
+        "REQ-API-014",
+        "REQ-API-022",
+        "REQ-API-023"
+      ]
+    },
+    {
+      "clause": "OCI-ARTIFACT.2",
+      "roles": [
+        "verifier"
+      ],
+      "related": [
+        "REQ-API-014",
+        "REQ-API-022",
+        "REQ-API-023"
+      ]
+    },
+    {
+      "clause": "OCI-ARTIFACT.3",
+      "roles": [
+        "verifier"
+      ],
+      "related": [
+        "REQ-API-014",
+        "REQ-API-022",
+        "REQ-API-023",
+        "REQ-RPP-005"
+      ]
+    },
+    {
+      "clause": "OCI-CLEANUP.1",
+      "roles": [
+        "client"
+      ],
+      "related": [
+        "REQ-API-004",
+        "REQ-API-014",
+        "REQ-API-020"
+      ]
+    },
+    {
+      "clause": "OCI-CLEANUP.2",
+      "roles": [
+        "provider"
+      ],
+      "related": [
+        "REQ-API-004",
+        "REQ-API-014",
+        "REQ-API-020"
+      ]
+    },
+    {
+      "clause": "OCI-CLEANUP.3",
+      "roles": [
+        "client",
+        "provider"
+      ],
+      "related": [
+        "REQ-API-004",
+        "REQ-API-014",
+        "REQ-API-020"
+      ]
+    },
+    {
+      "clause": "OCI-JSON.1",
+      "roles": [
+        "client",
+        "provider",
+        "verifier"
+      ],
+      "related": [
+        "REQ-API-008",
+        "REQ-API-015",
+        "REQ-API-020"
+      ]
+    },
+    {
+      "clause": "OCI-JSON.2",
+      "roles": [
+        "client",
+        "provider",
+        "verifier"
+      ],
+      "related": [
+        "REQ-API-008",
+        "REQ-API-015",
+        "REQ-API-020"
+      ]
+    },
+    {
+      "clause": "OCI-EXTENSION.1",
+      "roles": [
+        "client",
+        "provider"
+      ],
+      "related": [
+        "REQ-API-021"
+      ]
+    },
+    {
+      "clause": "OCI-PROFILE.1",
+      "roles": [
+        "issuer",
+        "reviewer"
+      ],
+      "related": [
+        "REQ-CON-010",
+        "REQ-CON-011",
+        "REQ-CON-032"
+      ]
+    },
+    {
+      "clause": "OCI-PROFILE.2",
+      "roles": [
+        "publisher",
+        "reviewer"
+      ],
+      "related": [
+        "REQ-PUB-002",
+        "REQ-PUB-005",
+        "REQ-PUB-007",
+        "REQ-PUB-009"
+      ]
+    },
+    {
+      "clause": "OCI-ISOLATION.1",
+      "roles": [
+        "client",
+        "provider"
+      ],
+      "related": [
+        "REQ-API-004",
+        "REQ-API-005",
+        "REQ-API-020"
+      ]
+    },
+    {
+      "clause": "OCI-ISOLATION.2",
+      "roles": [
+        "provider"
+      ],
+      "related": [
+        "REQ-API-004",
+        "REQ-API-005",
+        "REQ-API-020"
+      ]
+    },
+    {
+      "clause": "OCI-ISOLATION.3",
+      "roles": [
+        "provider"
+      ],
+      "related": [
+        "REQ-API-004",
+        "REQ-API-005",
+        "REQ-API-020"
+      ]
+    }
+  ]
+}

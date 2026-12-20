@@ -1,0 +1,95 @@
+{
+  "format": "omi-research-project",
+  "version": "0.1.0",
+  "projectId": "urn:example:mechanics:1",
+  "title": "Mixed project",
+  "createdAt": "2026-12-20T10:00:00Z",
+  "updatedAt": "2026-12-20T11:00:00Z",
+  "resources": [
+    {
+      "resourceId": "beam-set",
+      "resourceType": "org.omi.mechanics",
+      "schemaVersion": "1",
+      "mediaType": "application/json",
+      "extensions": {
+        "urn:example:note": {
+          "keep": true
+        }
+      },
+      "inline": {
+        "selected": "case-1",
+        "cases": [
+          {
+            "version": 1,
+            "id": "case-1",
+            "title": "Beam",
+            "source": "Synthetic",
+            "kind": "beam",
+            "tables": [
+              [
+                [
+                  "6"
+                ]
+              ],
+              [
+                [
+                  "0",
+                  "pin"
+                ],
+                [
+                  "6",
+                  "roller"
+                ]
+              ],
+              [
+                [
+                  "3",
+                  "0",
+                  "-12",
+                  "0"
+                ]
+              ],
+              [],
+              []
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resourceId": "urn:uuid:47e047d9-e0be-4f27-9309-ef3becb74e37",
+      "resourceType": "org.omi.genealogy",
+      "schemaVersion": "omi-research-graph/1",
+      "mediaType": "application/json",
+      "inline": {
+        "schema": "omi-research-graph/1",
+        "title": "Synthetic Ő project",
+        "nodes": [],
+        "edges": [],
+        "imports": []
+      },
+      "extensions": {
+        "urn:example:descriptor": {
+          "keep": true
+        }
+      }
+    },
+    {
+      "resourceId": "urn:uuid:edb74d28-a6bc-472d-b9be-f403c5bd41c8",
+      "resourceType": "org.example.future",
+      "schemaVersion": "2",
+      "mediaType": "application/json",
+      "inline": {
+        "unrecognized": [
+          "keep",
+          "α"
+        ]
+      }
+    }
+  ],
+  "extensions": {
+    "urn:example:project": {
+      "keep": true
+    }
+  }
+}

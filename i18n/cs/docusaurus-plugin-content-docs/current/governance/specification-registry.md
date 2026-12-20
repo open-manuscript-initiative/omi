@@ -123,7 +123,7 @@ Vývoj byl ukončen ještě předtím, než se specifikace stala stabilní. Iden
 
 ## 6. Registr kanonických specifikací
 
-Aktuální údaje z kanonického registru k 14. 12. 2026 (0.17.0). Zbytek překladu může odpovídat starší revizi; rozhodující je anglické znění. [English registry](https://openmanuscript.org/docs/governance/specification-registry/).
+Aktuální údaje z kanonického registru k 20. 12. 2026 (0.18.0). Zbytek překladu může odpovídat starší revizi; rozhodující je anglické znění. [English registry](https://openmanuscript.org/docs/governance/specification-registry/).
 
 OMI-SPEC-311 je veden jako Reserved / Exploratory. Zatím nemá přijatou normativní verzi; tento záznam nezakládá možnost prohlašovat shodu implementace.
 
@@ -165,8 +165,8 @@ OMI-SPEC-311 je veden jako Reserved / Exploratory. Zatím nemá přijatou normat
 | `OMI-SPEC-320` | Formát souboru | Aktivní | Návrh | 0.3.0 | `docs/specifications/file-format.md` |
 | `OMI-SPEC-330` | Architektura kontejnerů | Aktivní | Návrh | 0.2.0 | `docs/specifications/container-architecture.md` |
 | `OMI-SPEC-340` | Model importu a exportu | Aktivní | Návrh | 0.8.0 | `docs/specifications/import-export-model.md` |
-| `OMI-SPEC-350` | Model schopností a shody | Aktivní | Návrh | 0.2.0 | `docs/specifications/capability-conformance-model.md` |
-| `OMI-SPEC-360` | Model výzkumného projektu | Aktivní | Návrh | 0.2.0 | `docs/specifications/research-project-model.md` |
+| `OMI-SPEC-350` | Model schopností a shody | Aktivní | Návrh | 0.3.0 | `docs/specifications/capability-conformance-model.md` |
+| `OMI-SPEC-360` | Model výzkumného projektu | Aktivní | Návrh | 0.3.0 | `docs/specifications/research-project-model.md` |
 
 ## 7. Registr závislostí
 

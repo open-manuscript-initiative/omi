@@ -2,14 +2,16 @@
 id: capability-conformance-model
 title: OMI-SPEC-350 — Képesség- és megfelelőségi modell
 sidebar_label: Képesség és megfelelőség
-description: Az OMI-SPEC-350 Draft 0.2.0 magyar nyelvű, tájékoztató áttekintése.
+description: Az OMI-SPEC-350 Draft 0.3.0 magyar nyelvű, tájékoztató áttekintése.
 ---
 
 # OMI-SPEC-350 — Képesség- és megfelelőségi modell
 
-**Állapot:** Draft 0.2.0 — 2026. december 8.
+**Állapot:** Draft 0.3.0 — 2026. december 20.
 
-**Ez magyar nyelvű, tájékoztató összefoglaló, nem teljes normatív fordítás.** A hiteles [angol OMI-SPEC-350](https://openmanuscript.org/docs/specifications/capability-conformance-model/) `REQ-CON-001`–`REQ-CON-038` követelményeket tartalmaz. A tervezet közzététele nem jelent tanúsítást.
+**Ez magyar nyelvű, tájékoztató összefoglaló, nem teljes normatív fordítás.** A hiteles [angol OMI-SPEC-350](https://openmanuscript.org/docs/specifications/capability-conformance-model/) `REQ-CON-001`–`REQ-CON-041` követelményeket tartalmaz. A tervezet közzététele nem jelent tanúsítást.
+
+A `REQ-CON-039–041` szerint egy modul eredménye csak az ellenőrzött műveletre, erőforrásverzióra és környezetre érvényes. A [mintában](https://openmanuscript.org/examples/module-assessment/scope-1.json) a mechanikai modul helyi szerkesztését mesterséges adatokon vizsgáljuk. Ezzel nem igazolható egy szolgáltatónál végrehajtott számítás. A korábbi méréseket külön kell megőrizni.
 
 ## Mit old meg?
 

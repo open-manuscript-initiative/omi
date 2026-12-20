@@ -1,0 +1,44 @@
+{
+  "format": "omi-studio-specification-reconciliation",
+  "revision": "0.1.0",
+  "reviewDate": "2026-12-20",
+  "studioCommit": "82d41af73c1a926bbbe94c3a36a5c58d708e93eb",
+  "independent": false,
+  "completeConformance": false,
+  "reviewedPaths": [
+    "src/modules/mechanics/project.ts",
+    "src/modules/mechanics/model.ts"
+  ],
+  "models": [
+    {
+      "identifier": "OMI-SPEC-350",
+      "version": "0.3.0",
+      "sourceSha256": "e7dcaf9d1c5a888ca7d04ed7197f144cb7c10bff6e1bc27d9452d26c2d289269",
+      "classification": "related",
+      "addedRequirements": [
+        "REQ-CON-039",
+        "REQ-CON-040",
+        "REQ-CON-041"
+      ],
+      "note": {
+        "en": "The module and operation can be identified. No independently scoped Studio assessment or execution attestation was supplied.",
+        "hu": "A modul és a művelet azonosítható. A vizsgálat hatókörét és a futtatást független fél még nem igazolta."
+      }
+    },
+    {
+      "identifier": "OMI-SPEC-360",
+      "version": "0.3.0",
+      "sourceSha256": "8cd43011caf090114db77d861884079158c7fabc82dcc18f431e1c29e86ee4e2",
+      "classification": "related",
+      "addedRequirements": [
+        "REQ-PRJ-025",
+        "REQ-PRJ-026",
+        "REQ-PRJ-027"
+      ],
+      "note": {
+        "en": "The mechanics adapter preserved unrelated resources in a synthetic edit. In-memory checks covered a failed write and missing, malformed and mismatched entries. Explicit target binding and durable recovery remain open.",
+        "hu": "A mechanikai modul próbaszerkesztése megőrizte a többi erőforrást. Memóriában sikertelen írást, hiányzó, hibás és eltérő azonosítójú bejegyzéseket is vizsgáltunk. A célpont kifejezett kijelölése és a tartós helyreállítás még ellenőrzendő."
+      }
+    }
+  ]
+}
