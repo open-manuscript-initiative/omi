@@ -46,6 +46,20 @@ Das Verzeichnis umfasst jetzt 795 Anforderungskennungen. SPEC-350 trennt Nachwei
 
 Die [Offline-Tests für SPEC-311](/docs/specifications/open-compute-interface/#offline-coverage) umfassen jetzt alle 39 Anforderungsgruppen. Die ursprüngliche Testsuite prüft 26 Gruppen teilweise. Hinzu kommen 187 synthetische Fälle für die übrigen 13 Gruppen. Unabhängige Interoperabilitäts- und Betriebsprüfungen stehen noch aus. [Testverzeichnis](https://openmanuscript.org/examples/open-compute/coverage-1.json).
 
+### Referenzdienste für SPEC-311
+
+Ein Python-Client verband sich über HTTPS mit drei lokal ausgeführten Studio-Diensten. Der [Linux-Test](https://github.com/open-manuscript-initiative/omi/actions/runs/50692343308/job/156422258995) verwendete die ursprünglichen Startprogramme und Unix-Sockets. Pro Dienst wurden nacheinander 1, 4, 8 und 16 Aufträge gleichzeitig eingereicht, insgesamt bis zu 48 auf einmal.
+
+| Profil | Aufträge | Geprüfte PDFs | Belegt (429) | Dauer je Gruppe |
+|---|---:|---:|---:|---:|
+| Festes Muster | 29 | 4 | 25 | 2,66–2,91 s |
+| Institutionell | 29 | 4 | 25 | 2,62–2,88 s |
+| Persönlich | 29 | 4 | 25 | 2,65–2,91 s |
+
+Jeder Dienst bearbeitete jeweils einen Auftrag. Die Dauer umfasst den ersten Upload bis zur Kontrolle nach der Löschung einschließlich PDF-Prüfung. Beide privaten Dienste hielten verspätete Ergebnisse nach einem Abbruch zurück und meldeten bei gestopptem Worker bereits vor dem Upload HTTP 503. Diese Prüfungen und vier abgelehnte Eingaben wurden separat gezählt. Dauerlast und Isolation auf Betriebssystemebene erfordern weitere Prüfungen.
+
+[Messwerte mit Unix-Sockets](https://openmanuscript.org/evidence/compute-loopback-311-unix-1.json) · [Separater Lauf mit Standarddatenströmen](https://openmanuscript.org/evidence/compute-loopback-311-stdio-1.json)
+
 **SPEC-230 Draft 0.3.0.** Der Prüfer unterscheidet einen unbekannten Übertragungsstatus, eine vom Empfänger gemeldete Wiederverwendung, übereinstimmende native Beleg-IDs und widersprüchliche Übertragungen. Die Integrationstests prüfen die erneute Übertragung von Druck- und interaktiven PDF-Dateien mit identischem Dateinamen für einen OJS-Artikel und eine vollständige OMP-Monografie mit Version 3.5.0-6 beider Systeme.
 
 **Nachtrag vom 9. Dezember · SPEC-170 Draft 0.3.0.** Drei Referenztests prüfen das Speichern und Wiederöffnen geteilter Zielabsätze, die erneute Prüfung nach einer Zieltextänderung und die Auswirkungen einer geänderten Quelle auf zwei Sprachfassungen.

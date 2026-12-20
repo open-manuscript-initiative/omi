@@ -1,0 +1,233 @@
+{
+  "format": "omi-311-loopback/1",
+  "transport": "unix",
+  "studioRevision": "82d41af73c1a926bbbe94c3a36a5c58d708e93eb",
+  "startedUtc": "2026-12-20T23:05:46+00:00",
+  "specification": "OMI-SPEC-311",
+  "draft": "0.1.0",
+  "sources": {
+    "run.py": "6d00f3040bed2c0d0a20edf8e335e5ade2da414a65e9fcdf590467c935fa59ca",
+    "worker.mjs": "7333ab092311dd62b7831a43bd120b8fe617531298437b4694f71be063490c93",
+    "stdio-provider.mjs": "4206ef95b073a63bdd0d832670e9ce5eff663c78f00dcff249ad5115e94b8b7b",
+    "studio.json": "f1d7a01624f2b676ae81f4ae6adbab7a458f8ccfab860534023582cc0523a9af",
+    "check.py": "79c937ad43bac0eb7fc28e70d71ea78824081bba9b1c892320d2ded5dc3db797",
+    "open-compute-interface.md": "114f40416c30ed363aa231790d2303479ddca921ca75d560ff6e9a4b6dded7ed"
+  },
+  "versions": {
+    "python": "3.12.16",
+    "node": "v24.22.3",
+    "browser": "Chromium 143.0.7499.0",
+    "renderer": "vivliostyle-cli/11.0.4"
+  },
+  "externalDeployment": false,
+  "independentConformance": false,
+  "waves": {
+    "probe": [
+      {
+        "width": 1,
+        "accepted": 1,
+        "busy429": 0,
+        "bytes": 15365,
+        "putMs": [
+          43.8
+        ],
+        "waveMs": 2910
+      },
+      {
+        "width": 4,
+        "accepted": 1,
+        "busy429": 3,
+        "bytes": 15365,
+        "putMs": [
+          51.2,
+          51.3,
+          53.6,
+          53.9
+        ],
+        "waveMs": 2896
+      },
+      {
+        "width": 8,
+        "accepted": 1,
+        "busy429": 7,
+        "bytes": 15365,
+        "putMs": [
+          12.6,
+          14.9,
+          19.1,
+          19.6,
+          50.8,
+          51.6,
+          52.9,
+          54.5
+        ],
+        "waveMs": 2660
+      },
+      {
+        "width": 16,
+        "accepted": 1,
+        "busy429": 15,
+        "bytes": 15365,
+        "putMs": [
+          17.3,
+          27.3,
+          34.8,
+          41.9,
+          52.3,
+          52.4,
+          55.9,
+          59.8,
+          69.6,
+          74.6,
+          75.4,
+          80.3,
+          81.0,
+          84.0,
+          86.2,
+          90.6
+        ],
+        "waveMs": 2676
+      }
+    ],
+    "institutional": [
+      {
+        "width": 1,
+        "accepted": 1,
+        "busy429": 0,
+        "bytes": 17128,
+        "putMs": [
+          9.5
+        ],
+        "waveMs": 2880
+      },
+      {
+        "width": 4,
+        "accepted": 1,
+        "busy429": 3,
+        "bytes": 17330,
+        "putMs": [
+          9.5,
+          11.6,
+          11.9,
+          12.7
+        ],
+        "waveMs": 2618
+      },
+      {
+        "width": 8,
+        "accepted": 1,
+        "busy429": 7,
+        "bytes": 17187,
+        "putMs": [
+          15.9,
+          15.9,
+          16.0,
+          19.1,
+          22.1,
+          22.1,
+          22.4,
+          50.3
+        ],
+        "waveMs": 2651
+      },
+      {
+        "width": 16,
+        "accepted": 1,
+        "busy429": 15,
+        "bytes": 16989,
+        "putMs": [
+          14.9,
+          20.1,
+          21.2,
+          33.6,
+          38.6,
+          40.5,
+          40.6,
+          43.9,
+          46.0,
+          46.1,
+          46.5,
+          46.6,
+          46.8,
+          49.0,
+          51.8,
+          51.9
+        ],
+        "waveMs": 2662
+      }
+    ],
+    "personal": [
+      {
+        "width": 1,
+        "accepted": 1,
+        "busy429": 0,
+        "bytes": 17277,
+        "putMs": [
+          45.9
+        ],
+        "waveMs": 2914
+      },
+      {
+        "width": 4,
+        "accepted": 1,
+        "busy429": 3,
+        "bytes": 17454,
+        "putMs": [
+          8.8,
+          11.0,
+          12.5,
+          48.9
+        ],
+        "waveMs": 2650
+      },
+      {
+        "width": 8,
+        "accepted": 1,
+        "busy429": 7,
+        "bytes": 17493,
+        "putMs": [
+          13.0,
+          13.4,
+          15.1,
+          20.2,
+          20.8,
+          21.4,
+          22.6,
+          45.2
+        ],
+        "waveMs": 2899
+      },
+      {
+        "width": 16,
+        "accepted": 1,
+        "busy429": 15,
+        "bytes": 17269,
+        "putMs": [
+          20.9,
+          25.1,
+          28.7,
+          31.3,
+          32.4,
+          32.6,
+          40.2,
+          40.3,
+          42.5,
+          43.3,
+          45.4,
+          46.2,
+          47.1,
+          47.5,
+          48.5,
+          49.3
+        ],
+        "waveMs": 2660
+      }
+    ]
+  },
+  "privateChecks": {
+    "rejectedBeforeDispatch": 4,
+    "cancelledDuringRender": 2,
+    "lateResultsWithheld": 2,
+    "workerLoss503": 2
+  }
+}

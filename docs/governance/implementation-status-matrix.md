@@ -50,6 +50,20 @@ The inventory now contains 795 IDs. SPEC-350 separates module, operation and exe
 
 [SPEC-311 offline coverage](/docs/specifications/open-compute-interface/#offline-coverage) now includes executable cases for all 39 requirement groups. The original suite covers parts of 26 groups. Another 187 synthetic cases exercise the remaining 13. Independent interoperability and operational tests remain open. [Test index](https://openmanuscript.org/examples/open-compute/coverage-1.json).
 
+### SPEC-311 reference providers
+
+A Python client connected over HTTPS to three locally running Studio services. The [Linux run](https://github.com/open-manuscript-initiative/omi/actions/runs/50692343308/job/156422258995) used the stock launchers and Unix sockets. Each service received 1, 4, 8 and 16 concurrent submissions in successive bursts. At peak, the client released 48 submissions together.
+
+| Profile | Submitted | Verified PDFs | Busy (429) | Burst duration |
+|---|---:|---:|---:|---:|
+| Fixed specimen | 29 | 4 | 25 | 2.66–2.91 s |
+| Institutional | 29 | 4 | 25 | 2.62–2.88 s |
+| Personal | 29 | 4 | 25 | 2.65–2.91 s |
+
+Each service has one active slot. Duration runs from the first upload through the post-deletion check and includes PDF verification. Both private services withheld late results after cancellation and returned 503 at admission when their workers stopped. The load figures exclude those checks and four rejected source inputs. This test measures one implementation under short bursts. Sustained capacity and operating-system isolation require separate evidence.
+
+[Unix socket measurements](https://openmanuscript.org/evidence/compute-loopback-311-unix-1.json) · [Separate run with standard streams](https://openmanuscript.org/evidence/compute-loopback-311-stdio-1.json)
+
 **Draft 0.4.0.** SPEC-230 adds scoped illustrated delivery and partial-result requirements. SPEC-240 adds separate evidence for the visible identifier and link target. These checks do not certify a live receiver or independent conformance.
 
 **SPEC-230 Draft 0.3.0.** The receipt checker distinguishes an unknown delivery outcome, receiver-reported reuse, matching native proof identities and conflicting transfers. The native print and interactive PDF retry tests cover an OJS article and a whole OMP monograph on 3.5.0-6.

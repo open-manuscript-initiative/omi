@@ -1,0 +1,68 @@
+name: SPEC-311 reference providers
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/spec-311-providers.yml'
+      - 'tests/compute-live/**'
+      - 'docs/specifications/open-compute-interface.md'
+      - 'proposals/open-compute-interface/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  loopback:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: open-manuscript-initiative/open-manuscript-studio
+          ref: 82d41af73c1a926bbbe94c3a36a5c58d708e93eb
+          path: reference-studio
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare PDF tools and the Studio renderer
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends poppler-utils fonts-liberation
+          python -m pip install -r proposals/open-compute-interface/requirements.txt
+          tools="$RUNNER_TEMP/omi-pdf"
+          npm install --prefix "$tools" --no-audit --no-fund --ignore-scripts \
+            typescript@5.9.3 zod@4.6.6 @vivliostyle/cli@11.0.4 @sparticuz/chromium@143.0.4
+          ln -s "$tools/node_modules" reference-studio/node_modules
+          cd reference-studio
+          node_modules/.bin/tsc --noCheck --target es2023 --module nodenext \
+            --rootDir server/src --outDir server/dist \
+            server/src/workers/pdfWorkerServer.ts server/src/config/institutionalPdf.ts
+          echo "VIVLIOSTYLE_CLI_JS=$(realpath node_modules/.bin/vivliostyle)" >> "$GITHUB_ENV"
+          browser=$(node --input-type=module -e 'import c from "@sparticuz/chromium"; console.log(await c.executablePath())')
+          echo "VIVLIOSTYLE_EXECUTABLE_BROWSER=$browser" >> "$GITHUB_ENV"
+      - name: Test stock endpoints with the Studio client fixtures and real workers
+        working-directory: reference-studio
+        env:
+          OMI_RUN_VIVLIOSTYLE_SMOKE: '1'
+        run: node --test tests/{personal-pdf,institutional-pdf,pdf-probe}-provider.test.mjs
+      - name: Run the independent Python client against three HTTPS processes
+        run: |
+          python -B tests/compute-live/run.py --studio reference-studio \
+            --browser "$VIVLIOSTYLE_EXECUTABLE_BROWSER" --cli "$VIVLIOSTYLE_CLI_JS" \
+            --transport unix > "$RUNNER_TEMP/compute-live.json"
+          python -B tests/compute-live/verify.py "$RUNNER_TEMP/compute-live.json" unix
+          cat "$RUNNER_TEMP/compute-live.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: spec-311-loopback
+          path: ${{ runner.temp }}/compute-live.json
+          retention-days: 14
+          if-no-files-found: error
