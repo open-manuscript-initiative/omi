@@ -449,6 +449,55 @@ A future scientific execution operation would need a separate capability,
 input closure, isolation rules, resource ceilings and result acceptance tests.
 A local run supplies no authority to transfer the project.
 
+### 17.3 Supplemental offline conformance cases {/* #offline-coverage */}
+
+The [test index for all 39 groups](https://openmanuscript.org/examples/open-compute/coverage-1.json)
+pairs historical test names with the stable `REQ-OCI` identifiers. For the 13
+groups previously marked `review-required`, the supplemental suite checks 18
+accepted observations and 169 counterexamples. Each counterexample must produce
+the expected diagnostic. A parser error cannot stand in for a policy decision.
+
+| Requirement IDs | Synthetic observation | Cases |
+|---|---|---:|
+| 001–003 | Claim scope, evidence class, visibility of missing and failed results | 34 |
+| 006 | Offline file, script and network access, filename treated as metadata | 7 |
+| 009 | Raw HTML and output identity, private data excluded from public records | 9 |
+| 010 | Credential-free discovery across all three remote profiles | 36 |
+| 015 | Fresh approval, unchanged personal offer and disclosure policy | 12 |
+| 018 | Institutional policy, membership, veto and exact approved input | 14 |
+| 031 | Logical deletion, late output disposal and slot release after drain | 8 |
+| 034 | Closed capabilities and explicit profile changes | 29 |
+| 035 | Renderer, operation and version binding before transfer | 9 |
+| 036 | Publication authority and separate identity of a derived slice | 9 |
+| 039 | Six resource ceilings, worker isolation and no automatic fallback | 20 |
+
+From the repository root, after `npm ci`, run the following commands. Use the
+actual revision of the test checkout as the build label.
+
+```sh
+npm run test:spec-311
+node scripts/run-compute-coverage.mjs "$(git rev-parse HEAD)" > compute-run.json
+```
+
+The Node command runs only the supplemental observations. It preserves plan
+bytes, observation and reference digests, exact diagnostics and five separate
+synthetic role assessments under the SPEC-350 case-coverage review profile.
+Each role sees the other requirements as unmapped. A passing counterexample
+means that the checker rejected the observation as expected. Run the original
+Python suite separately using the guide above. To regenerate the public index
+after a reviewed source change, append `--index` to the Node command before
+redirection and write to `static/examples/open-compute/coverage-1.json`.
+
+The observation records are local test projections. For a repeatable comparison,
+select an accepted challenge from `tests/fixtures/compute-observations.mjs`,
+keep its trusted context fixed and call `reviewComputeObservation` with its
+requirement ID, the UTF-8 bytes of the projected observation and that context.
+Only use synthetic data. Exact field lists and event sequences apply to these
+challenges. They introduce no new protocol fields. The reviewer does not
+execute HTML, issue permits, render PDFs, observe a running worker or attest to
+the origin of a supplied trace. Real deployment and independent interoperability
+evidence remain necessary for all 39 groups.
+
 ## 18. Normative references
 
 - [OMI Specification Registry](/docs/governance/specification-registry/).
@@ -494,7 +543,7 @@ The package supplies structural and semantic conformance material plus a detache
 
 | Version | Date | Change |
 |---|---|---|
-| 0.1.0 | 2026-12-20 | Activated the first Draft, assigned 39 permanent requirement IDs, updated the SPEC-350 dependency and retained the original wire profiles. |
+| 0.1.0 | 2026-12-20 | Activated the first Draft, assigned 39 permanent requirement IDs, updated the SPEC-350 dependency and retained the original wire profiles. Added supplemental offline checks in section 17.3 without changing the contract. |
 | Reservation | 2026-12-14 | Registry 0.17.0 reserved the identifier. The historical proposal and its test suite remain separately versioned. |
 
 ## 23. Acknowledgements and review provenance

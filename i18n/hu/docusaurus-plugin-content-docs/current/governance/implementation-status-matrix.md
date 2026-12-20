@@ -44,7 +44,7 @@ A nyilvántartásban 26 aktív tervezet szerepel. A korábbi vizsgálatok eredm�
 
 A jegyzékben 795 követelményazonosító szerepel. A SPEC-350 elkülöníti a modul, a művelet és a futtatási környezet mérési eredményeit. A SPEC-360 az egyetlen erőforrásra korlátozott módosítást, az adatmegőrzést és a helyreállítást szabályozza. A [mechanikai modul](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/82d41af73c1a926bbbe94c3a36a5c58d708e93eb/src/modules/mechanics/project.ts) forráskódját vizsgáltuk. Az új követelmények teljesülését külön kell mérni. <EvidenceLink file="module-review-2026-12-20.json">Kiegészítő felülvizsgálat</EvidenceLink>.
 
-A [SPEC-311](/docs/specifications/open-compute-interface/) 39 új azonosítót vezet be. Az eredeti offline tesztek 26 pontot részben fednek le. A további 13 pont és a független kliens és szolgáltató együttműködése még vizsgálandó.
+A [SPEC-311 megfelelőségi tesztjei](/docs/specifications/open-compute-interface/#offline-coverage) már mind a 39 követelménycsoporthoz tartalmaznak futtatható eseteket. Az eredeti tesztcsomag 26 csoportot részben fed le. A további 13 csoporthoz 187 szimulált eset készült. A független együttműködési és üzemi vizsgálatok még hátravannak. [Tesztek követelményenként](https://openmanuscript.org/examples/open-compute/coverage-1.json).
 
 **Draft 0.4.0.** A SPEC-230 képes JATS-átadási és részleges sikerre vonatkozó követelményeket kapott. A SPEC-240 az azonosító látható szövegét és kattintható célját külön ellenőrzi. Az eredmények nem jelentenek éles fogadóoldali vagy független megfelelőségi igazolást.
 
