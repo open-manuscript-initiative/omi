@@ -7,13 +7,24 @@ slug: /studio/research-modules
 
 # Kutatási modulok az Open Manuscript Stúdióban
 
-**Frissítve: 2026. december 18.** A [Stúdió forráskódja](https://github.com/open-manuscript-initiative/open-manuscript-studio/tree/75a034674502987663c22c1230ef25775698b35d) (1.0.0-rc.14 fejlesztési ág) alapján ellenőrizve. Az útmutató a megvalósított funkciókat mutatja be; a ténylegesen telepített webes és terjesztett alkalmazásverziókról az [aktuális állapotoldal](/status) tájékoztat.
+**Frissítve 2026. december 20-án.** A leírás a [Stúdió forráskódjának](https://github.com/open-manuscript-initiative/open-manuscript-studio/tree/82d41af73c1a926bbbe94c3a36a5c58d708e93eb) állapotát követi. A telepített webes és terjesztett alkalmazásverziókról az [aktuális állapotoldal](/status) tájékoztat.
 
 A Stúdió opcionális kutatási moduljai a tudományos forrásfeldolgozást, az adatgyűjtést és az elemzést támogatják a kézirat készítése előtt és közben. A **Kutatás → Modulok** menüben vagy a kutatási modulok beállításaiban aktiválhatók a szükséges szakterületi eszközök. Az elérhetőséget a telepítés rendszergazdája szabályozza; minden felhasználó maga választja ki az adott munkatérben aktív modulokat. A kéziratszerkesztő eszköztárának kutatási ikonja az ezt támogató felületeken megnyitja a kutatási oldalsávot is, ahol az aktív modulok között lehet váltani és azok sorrendje módosítható.
 
+## Fejlesztés és ellenőrzés
+
+A <a href="/hu/kutatasi-modulok/">modulnyilvántartásban</a> külön követheted a feladatokat, a teszteredményeket, a PR-eket és az útmutatók frissítését. A kezdőadatok a december 20-i állapotot mutatják. A változtatások az adott böngészőben maradnak, a GitHub és a Stúdió adatait nem módosítják. A teljes nyilvántartást JSON-fájlba, a szűrt listát CSV-fájlba mentheted.
+
+<details>
+<summary>A munkalista megnyitása ezen az oldalon</summary>
+
+<iframe title="A Stúdió kutatási moduljainak munkalistája" loading="lazy" src="/hu/kutatasi-modulok/" style={{width: '100%', height: '82vh', minHeight: '560px', border: 0}} />
+
+</details>
+
 ## Elérhető modulok
 
-A beépített katalógus jelenleg **19 kutatási modult** tartalmaz. Az alábbi lista a magyar megnevezések szerinti ábécérendet követi. A kulturális örökség funkciói a régészeti modulba épültek be. A Transkribus a kritikai szövegkiadás választható eszköze, nem külön modul.
+A beépített katalógus jelenleg **20 kutatási modult** tartalmaz. Az alábbi lista a magyar megnevezések szerinti ábécérendet követi. A kulturális örökség funkciói a régészeti modulba épültek be. A Transkribus a kritikai szövegkiadás választható eszköze, nem külön modul.
 
 | Modul | Jelenlegi funkciók |
 | --- | --- |
@@ -25,7 +36,8 @@ A beépített katalógus jelenleg **19 kutatási modult** tartalmaz. Az alábbi 
 | **Korpusz és nyelvészeti annotáció** | DOCX-, TXT- és Markdown-import; konkordanciakeresés szövegkörnyezettel, nyelvészeti annotáció és párhuzamos szövegek illesztése; JSON- és CSV-export. Keresés a CLARIN Virtual Language Observatory katalógusában. |
 | **Kritikai szövegkiadás (a felületen: Kritikus szövegkiadás)** | Kézirati tanúk, átírások és szöveghelyhez kötött variánsok rögzítése; olvasatok összevetése és kritikai apparátus; JSON- és TEI XML-export. OpenAlex-keresés és opcionális Transkribus-felismerés beállított fiókkal. |
 | **Kutatási adatok és reprodukálhatóság** | Kutatási eredmények összekapcsolása verziókkal, repozitóriumokkal, tartós azonosítókkal, licencekkel és megjegyzésekkel; SHA-256 fájlellenőrzőösszeg készítése a fájltartalom tárolása nélkül. JSON-export és Zenodo-keresés. |
-| **Matematika** | LaTeX-képletek létrehozása tört-, gyök-, összeg-, integrál-, mátrix- és más sablonokkal, valamint megjelenített előnézettel; szerkeszthető egyenletek beszúrása a kéziratba opcionális címkével és képaláírással. Képletszerkesztő, nem számítógépes algebrai rendszer. |
+| **Matematika** | LaTeX-képletek létrehozása tört-, gyök-, összeg-, integrál-, mátrix- és más sablonokkal, valamint megjelenített előnézettel; szerkeszthető egyenletek beszúrása a kéziratba opcionális címkével és képaláírással. Szerkeszthető függvényábrák, közös tengelyhatárok és mentett mintapontok. |
+| **Mechanika** | Statika, gerendák, rácsos tartók, szilárdságtan, rezgések és lineáris végeselemes számítások. A Mohr-kör és az ideális Euler-féle kihajlás vizsgálata a modell feltételei mellett értelmezhető. [Magyar útmutató](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/82d41af73c1a926bbbe94c3a36a5c58d708e93eb/docs/mechanics.hu.md). |
 | **Orvostudomány és egészségtudomány** | Vizsgálati terv, regisztráció, beavatkozás, összehasonlítás, végpontok, összesített eredmények, nemkívánatos események és etikai adatok dokumentálása. PubMed-, Europe PMC- és ClinicalTrials.gov-keresés, kiválasztott bibliográfiai hivatkozások átvétele utólagos ellenőrzéssel. JSON-export; nem betegnyilvántartó vagy diagnosztikai eszköz. |
 | **Paleográfia és kézírás-felismerés** | Szkennelt képek és PDF-oldalak feldolgozása; ellenőrzött írásminták, sorfelismerés, kiegyenesítés és korrekció, betű- és szócsoportok szerkesztése, hasonló írásképek keresése és átírás. Kísérleti helyi HTR-modellek tanítása, külön tesztlapon mérése és önálló mentése. JSON-projekt- és TXT-olvasatexport. Minden javaslatot kutatónak kell ellenőriznie. |
 | **Pszichológia** | Mérőeszközök, verziók, nyelvek, használati jogok, pontozási és hiányzó válaszokra vonatkozó szabályok, a kutató által megadott pszichometriai eredmények és etikai adatok rögzítése. PubMed-, Europe PMC- és ClinicalTrials.gov-keresés; külső PsychArchives-, APA PsycInfo- és WHO ICTRP-hivatkozások. JSON-export; nincs automatikus diagnózis vagy pszichometriai pontszámítás. |
@@ -36,6 +48,35 @@ A beépített katalógus jelenleg **19 kutatási modult** tartalmaz. Az alábbi 
 | **Történelem és levéltár** | Keresés a Stúdióban az Europeana és az amerikai National Archives Catalog adatbázisában. További választható levéltári források külső kereséshez: eLevéltár, román nemzeti levéltárak, olasz Archivi Nazionali (ICAR), SIUSA és más európai portálok. |
 | **Vallási szövegek és források** | Keresés a Sefaria zsidó szöveg- és kommentárgyűjteményében, rövid hivatkozott részletek megjelenítése. Biblia-, Korán- és buddhista szövegportálok külső hivatkozással. |
 | **Zenetudomány** | Tömörítetlen MusicXML és támogatott MIDI-hangesemények importja; zenei események nyilvántartása ütem, ütés, szólam, hangmagasság, időtartam és felvételi időpont szerint. JSON-export; külső RISM- és MusicBrainz-keresés. Kottát nem jelenít meg. |
+
+## Mechanika két terhelési példán {/* #mechanics */}
+
+1. Nyisd meg a **Mechanika** kezdőmodelljét. A 6 méteres gerendát középen 12 kN erő terheli. Mindkét támasznál 6 kN a függőleges reakció, középen 18 kN·m a hajlítónyomaték.
+2. Készíts másolatot a teheresetről. Töröld a pontterhet, majd adj meg a teljes hosszon egyenletes, lefelé ható terhet (−2 kN/m). A két támaszerő változatlan, a legnagyobb hajlítónyomaték 9 kN·m-re csökken.
+3. Mentsd a teheresetet a forrásával együtt. A **Beszúrás → Kutatási modulok** menüben ellenőrizd a kivonatot. Ha később módosítod a terhelést, az új eredményt ismét be kell illesztened. A számítás megismétléséhez őrizd meg a JSON-fájlt is.
+
+A gerenda végeselemes modellje lineáris, tömör téglalap keresztmetszettel számol. Az Euler-féle kritikus erő ideális, egyenes, központosan nyomott rúdra vonatkozik. A számítás önmagában nem igazolja a szabvány szerinti megfelelést.
+
+## Projekt, kód és kapcsolt eredmények {/* #code-results */}
+
+Az **Új projekt** lehetőséggel több forrásfájlt kezelhetsz együtt. A **Projekt ellenőrzése** megmutatja a hiányzó fájlokat és a körkörös függőségeket. Válaszd ki az **Indítófájl** mezőben a futtatandó programot, majd indítsd el a **Helyi futtatás** műveletet.
+
+A Stúdió Python-futtatójában így ábrázolhatsz két függvényt.
+
+```python
+import omi
+omi.plot(["sin(x)", "cos(x)"], -6.28, 6.28)
+```
+
+Ugyanezt kód nélkül a **Beszúrás → Kutatási modulok → Matematika → Függvényábra** menüben próbálhatod ki. Írd külön sorba a `sin(x)` és a `cos(x)` kifejezést. Legfeljebb négy görbét rajzolhatsz közös tengelyekre. A kézirat a képleteket és a mintapontokat is megőrzi. A mintavétel kihagyhat keskeny csúcsokat vagy szakadásokat, ezért ellenőrizd az ábrát a kérdéses helyeken.
+
+Ha táblázatot vagy grafikont kapcsolsz egy kódblokkhoz, újrafuttatás után összevetheted a két eredményt. Jóváhagyás után frissül a kézirat. A GitHubra külön kiválaszthatod a jóváhagyott forrásfájlokat. A teljes `.omi` csomagot csak saját, helyi, meg nem osztott projektből mentheted privát tárolóba. [A kódszerkesztő részletes útmutatója](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/82d41af73c1a926bbbe94c3a36a5c58d708e93eb/docs/code-editor.hu.md)
+
+## ReadCube-hivatkozások átvétele {/* #readcube */}
+
+A hivatkozások vagy az integrációk között nyisd meg a **ReadCube (Papers)** panelt. Keress a helyben megnyitott CSV-, RIS- vagy BibTeX-fájlban, majd válaszd ki az átvenni kívánt tételeket. A kézirat hivatkozásait vagy csak az irodalomjegyzéket külön is exportálhatod.
+
+Az Enterprise-kapcsolat előzetes funkció. Használatához intézményi hozzáférés és szerveroldali beállítás szükséges. A lekérés csak olvasásra szolgál. Az új és módosult rekordok közül te választod ki, melyeket alkalmazza a Stúdió.
 
 ## Kutatási adatok, kéziratba illesztés és hordozhatóság
 

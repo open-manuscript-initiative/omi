@@ -1,0 +1,285 @@
+{
+  "prs": [
+    {
+      "number": 1588,
+      "mod": "mech",
+      "title": "Szilárdságtan, Mohr-kör és Euler-féle kihajlás",
+      "date": "2026-12-20T10:55:48Z",
+      "sha": "0d9586f982f969b7f5fe8ed235840e292962ac06",
+      "ci": 50614016448,
+      "ok": true
+    },
+    {
+      "number": 1587,
+      "mod": "calc",
+      "title": "Projektek hordozhatósága és helyi futtatási korlátok",
+      "date": "2026-12-20T09:05:53Z",
+      "sha": "8e748817b9a556284446dbc992f90fc5837977f1",
+      "ci": 50603176759,
+      "ok": true
+    },
+    {
+      "number": 1586,
+      "mod": "mech",
+      "title": "Statika, végeselemek és gerendarezgések",
+      "date": "2026-12-20T06:57:13Z",
+      "sha": "365e8aa862a19dc3cf2e9d4ea36e85cff84f88cb",
+      "ci": 50591418800,
+      "ok": true
+    },
+    {
+      "number": 1585,
+      "mod": "calc",
+      "title": "Többfájlos szerkesztés, hibakeresés és tesztek",
+      "date": "2026-12-20T05:33:43Z",
+      "sha": "0f5834bf4777f7dc39d1d10ff2c2d3111e3f984b",
+      "ci": 50584567189,
+      "ok": true
+    },
+    {
+      "number": 1576,
+      "mod": "calc",
+      "title": "Függőségek ellenőrzése és helyi futtatás",
+      "date": "2026-12-19T12:23:42Z",
+      "sha": "b968bdbff914ec2216c01741f98d7ae93c6da33e",
+      "ci": 50481990339,
+      "ok": true
+    },
+    {
+      "number": 1556,
+      "mod": "paleo",
+      "title": "Helyi HTR-modellek megőrzése és romlásjelzés",
+      "date": "2026-12-16T23:41:38Z",
+      "sha": "d94429ed28b1f73e3ee33d664dc552577397e656",
+      "ci": 49911754983,
+      "ok": true
+    },
+    {
+      "number": 1552,
+      "mod": "paleo",
+      "title": "Kézírásmodellek összehasonlítása és betanítása",
+      "date": "2026-12-16T19:56:09Z",
+      "sha": "0bf710356cec208e7ffb230cd9aee5b4557225ac",
+      "ci": 49887347131,
+      "ok": true
+    },
+    {
+      "number": 1547,
+      "mod": "paleo",
+      "title": "Teljes kéziratoldal átírása soronkénti ellenőrzéssel",
+      "date": "2026-12-16T17:15:40Z",
+      "sha": "6ee3adc27bcc4388e102635e936c0955c8d0a912",
+      "ci": 49852642579,
+      "ok": true
+    },
+    {
+      "number": 1543,
+      "mod": "paleo",
+      "title": "Ívelt kéziratsorok kiegyenesítése",
+      "date": "2026-12-16T12:25:51Z",
+      "sha": "cf6c35cf255fa841a007ca7b73ff02509549fa82",
+      "ci": 49793052691,
+      "ok": true
+    },
+    {
+      "number": 1542,
+      "mod": "img",
+      "title": "Tónuskorrekció és hordozható képprofil",
+      "date": "2026-12-16T11:58:08Z",
+      "sha": "6bb721a2b9ab0544abef36cf5b0e32b5bb4bf6c1",
+      "ci": 49783849899,
+      "ok": true
+    },
+    {
+      "number": 1541,
+      "mod": "img",
+      "title": "Összehasonlító hisztogram",
+      "date": "2026-12-16T11:15:56Z",
+      "sha": "bab4bce1a0aa7866ce72f508bc383aeeb9aef185",
+      "ci": 49776983927,
+      "ok": true
+    },
+    {
+      "number": 1528,
+      "mod": "img",
+      "title": "Kiegyenesítés és perspektívakorrekció",
+      "date": "2026-12-15T19:56:58Z",
+      "sha": "6ffd5523dd737fe8d4cc0f4da81a085319383da3",
+      "ci": 49613823850,
+      "ok": true
+    },
+    {
+      "number": 1526,
+      "mod": "vec",
+      "title": "Önálló ábraexport és nyomdai színhűség",
+      "date": "2026-12-15T17:12:23Z",
+      "sha": "02fa2f44a323414793de9d0ca9fb561c6692d34c",
+      "ci": 49594211116,
+      "ok": true
+    },
+    {
+      "number": 1525,
+      "mod": "vec",
+      "title": "PDF-oldal beolvasása szerkeszthető vektorgrafikaként",
+      "date": "2026-12-15T16:22:19Z",
+      "sha": "dbbc456fb063d09a443ec0019d760110e1ab07b9",
+      "ci": 49581508538,
+      "ok": true
+    },
+    {
+      "number": 1516,
+      "mod": "vec",
+      "title": "SVG-maszkok és színátmenetek megőrzése PDF-ben",
+      "date": "2026-12-15T09:11:03Z",
+      "sha": "6614e4a8908f1505da4b57b99640d0c7761fa0fc",
+      "ci": 49500542063,
+      "ok": true
+    },
+    {
+      "number": 1507,
+      "mod": "vec",
+      "title": "A PDF vektorhűségének ellenőrzése",
+      "date": "2026-12-15T01:23:52Z",
+      "sha": "91a7133e7840f85a14b439bb5fa3f18d53f1f47a",
+      "ci": 49421597595,
+      "ok": true
+    },
+    {
+      "number": 1500,
+      "mod": "calc",
+      "title": "Helyi számítások és a PDF-időtúllépés javítása",
+      "date": "2026-12-14T04:31:02Z",
+      "sha": "58c065df65470db8dced04f87e65a6cb91ae6b2c",
+      "ci": 49209785743,
+      "ok": true
+    }
+  ],
+  "mods": [
+    [
+      "genealogy",
+      "Családfák és genealógia",
+      "0.1.0",
+      "Személyek, intézmények, események, helyek, rokonsági kapcsolatok és forráshivatkozások szerkesztése, generációk ábrázolása. A Kapcsolati hálók modullal közös hordozható gráfprojekt. GEDCOM-, GEXF- és GraphML-import, SVG- és CSV-export.",
+      "genealogy"
+    ],
+    [
+      "literary-studies",
+      "Irodalomtudomány",
+      "0.1.0",
+      "TXT- és Markdown-import. Kiadások, források és jogok nyilvántartása. Motívumok, narratíva, poétika és intertextualitás annotálása. Művek kapcsolatai, konkordancia és szógyakoriság. JSON-projekt- és annotációs CSV-export.",
+      "literary-studies"
+    ],
+    [
+      "legal-sources",
+      "Jogi források és hivatkozások",
+      "0.1.0",
+      "Joghatóság, hivatkozás, dátum, forráslink és mentett jogszabályváltozatok nyilvántartása. Két változat összevetése. Külső EUR-Lex-, InfoCuria-, ENSZ-szerződéstári, római jogi és vatikáni kánonjogi keresések.",
+      "legal-sources"
+    ],
+    [
+      "relationship-networks",
+      "Kapcsolati hálók",
+      "0.1.0",
+      "Személyek, intézmények és más entitások közötti kapcsolatok szerkesztése és vizualizálása. GEDCOM-, GEXF- és GraphML-import, hordozható projekt mentése és megnyitása, SVG- vagy kapcsolati CSV-export. Közös adatkészlet a Családfák és genealógia modullal.",
+      "genealogy"
+    ],
+    [
+      "experimental-laboratory",
+      "Kísérleti és laboratóriumi kutatás",
+      "0.1.0",
+      "Vizsgálatok, protokollok, anyagok, műszerek és kalibrálás, kísérleti eljárások, mérések és kutatási eredményfájlok nyilvántartása. JSON-import és -export. Adatbázis-keresés: INSPIRE-HEP, PubChem, GBIF, OpenAlex, USGS ScienceBase és ERIC.",
+      "experimental-laboratory"
+    ],
+    [
+      "corpus-linguistics",
+      "Korpusz és nyelvészeti annotáció",
+      "0.1.0",
+      "DOCX-, TXT- és Markdown-import. Konkordanciakeresés szövegkörnyezettel, nyelvészeti annotáció és párhuzamos szövegek illesztése. JSON- és CSV-export. Keresés a CLARIN Virtual Language Observatory katalógusában.",
+      "corpus-linguistics"
+    ],
+    [
+      "critical-text-edition",
+      "Kritikai szövegkiadás",
+      "0.1.0",
+      "Kézirati tanúk, átírások és szöveghelyhez kötött variánsok rögzítése. Olvasatok összevetése és kritikai apparátus. JSON- és TEI XML-export. OpenAlex-keresés és opcionális Transkribus-felismerés beállított fiókkal.",
+      "critical-text-edition"
+    ],
+    [
+      "research-reproducibility",
+      "Kutatási adatok és reprodukálhatóság",
+      "0.1.0",
+      "Kutatási eredmények összekapcsolása verziókkal, repozitóriumokkal, tartós azonosítókkal, licencekkel és megjegyzésekkel. SHA-256 fájlellenőrzőösszeg készítése a fájltartalom tárolása nélkül. JSON-export és Zenodo-keresés.",
+      "research-reproducibility"
+    ],
+    [
+      "mathematics",
+      "Matematika",
+      "0.1.0",
+      "LaTeX-képletek létrehozása tört-, gyök-, összeg-, integrál-, mátrix- és más sablonokkal, valamint megjelenített előnézettel. Szerkeszthető egyenletek beszúrása a kéziratba opcionális címkével és képaláírással. Szerkeszthető függvényábrák is beilleszthetők a #1585 módosításával.",
+      "mathematics"
+    ],
+    [
+      "medical-sciences",
+      "Orvostudomány és egészségtudomány",
+      "0.2.0",
+      "Vizsgálati terv, regisztráció, beavatkozás, összehasonlítás, végpontok, összesített eredmények, nemkívánatos események és etikai adatok dokumentálása. PubMed-, Europe PMC- és ClinicalTrials.gov-keresés, kiválasztott bibliográfiai hivatkozások átvétele utólagos ellenőrzéssel. JSON-export. Nem betegnyilvántartó vagy diagnosztikai eszköz.",
+      "medical-sciences"
+    ],
+    [
+      "psychology",
+      "Pszichológia",
+      "0.2.0",
+      "Mérőeszközök, verziók, nyelvek, használati jogok, pontozási és hiányzó válaszokra vonatkozó szabályok, a kutató által megadott pszichometriai eredmények és etikai adatok rögzítése. PubMed-, Europe PMC- és ClinicalTrials.gov-keresés. Külső PsychArchives-, APA PsycInfo- és WHO ICTRP-hivatkozások. JSON-export. Nincs automatikus diagnózis vagy pszichometriai pontszámítás.",
+      "psychology"
+    ],
+    [
+      "archaeology",
+      "Régészet és kulturális örökség",
+      "0.1.0",
+      "Régészeti kontextusok, rétegek, leletek, minták és források rögzítése. A beépített kulturálisörökség-munkatér tárgyakat, jogokat, provenienciát és képrészleteket kezel. JSON-adatcsere. Külső keresés a Pleiades, ARIADNE és Open Context portálokon.",
+      "archaeology"
+    ],
+    [
+      "statistical-analysis",
+      "Statisztikai elemzés és adatok",
+      "0.1.0",
+      "CSV-/TSV-adatok vagy laboratóriumi mérések importja. Mintanagyság becslése és randomizálás, kutatási terv és eltérések rögzítése. Leíró statisztika, hisztogram, Welch-féle t-próba, egyutas ANOVA és lineáris regresszió. JSON-jelentés és randomizálási CSV. Külső Eurostat- és uniós nemzeti statisztikai hivatali keresések.",
+      "statistical-analysis"
+    ],
+    [
+      "social-research-methods",
+      "Társadalomtudományi kutatási adatok és módszerek",
+      "0.1.0",
+      "Kutatási terv és etikai megjegyzések, kódkönyv és kiválasztott átiratrészletek kódolása. ERIC- és OpenAlex-keresés. Csak anonimizált kutatási adatokkal használható.",
+      "social-research-methods"
+    ],
+    [
+      "spatial-research",
+      "Térbeli kutatás és GIS",
+      "0.1.0",
+      "Térbeli objektumok, korszakok, koordináták, források és megjegyzések kezelése. GeoJSON-import és -export, WGS 84 koordináták. Kutatási adatkezelő, nem teljes körű GIS-alkalmazás.",
+      "spatial-research"
+    ],
+    [
+      "history-archives",
+      "Történelem és levéltár",
+      "0.1.0",
+      "Keresés a Stúdióban az Europeana és az amerikai National Archives Catalog adatbázisában. További választható levéltári források külső kereséshez: eLevéltár, román nemzeti levéltárak, olasz Archivi Nazionali (ICAR), SIUSA és más európai portálok.",
+      "history-archives"
+    ],
+    [
+      "religious-texts",
+      "Vallási szövegek és források",
+      "0.2.0",
+      "Keresés a Sefaria zsidó szöveg- és kommentárgyűjteményében, rövid hivatkozott részletek megjelenítése. Biblia-, Korán- és buddhista szövegportálok külső hivatkozással.",
+      "religious-texts"
+    ],
+    [
+      "musicology",
+      "Zenetudomány",
+      "0.1.0",
+      "Tömörítetlen MusicXML és támogatott MIDI-hangesemények importja. Zenei események nyilvántartása ütem, ütés, szólam, hangmagasság, időtartam és felvételi időpont szerint. JSON-export. Külső RISM- és MusicBrainz-keresés. Kottát nem jelenít meg.",
+      "musicology"
+    ]
+  ]
+}

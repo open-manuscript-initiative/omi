@@ -7,13 +7,13 @@ slug: /studio/research-modules
 
 # Forschungsmodule in Open Manuscript Studio
 
-**Aktualisiert am 18. Dezember 2026:** anhand des [Studio-Quellcodes](https://github.com/open-manuscript-initiative/open-manuscript-studio/tree/75a034674502987663c22c1230ef25775698b35d) (Entwicklungsstand 1.0.0-rc.14) geprüft. Diese Anleitung beschreibt implementierte Funktionen; der [aktuelle Status](/status) informiert über verifizierte bereitgestellte und verteilte Versionen.
+**Aktualisiert am 20. Dezember 2026:** anhand des [Studio-Quellcodes](https://github.com/open-manuscript-initiative/open-manuscript-studio/tree/82d41af73c1a926bbbe94c3a36a5c58d708e93eb) (Entwicklungsstand 1.0.0-rc.14) geprüft. Diese Anleitung beschreibt implementierte Funktionen; der [aktuelle Status](/status) informiert über verifizierte bereitgestellte und verteilte Versionen.
 
 Die optionalen Forschungsmodule unterstützen disziplinspezifische Aufgaben vor und während der Manuskripterstellung. Aktivieren Sie die benötigten Module unter **Research → Modules** oder in den Einstellungen für Forschungsmodule. Die Installationsadministration verwaltet die Verfügbarkeit; jedes Konto wählt die aktiven Module für den Arbeitsbereich. Das Forschungssymbol in der Manuskript-Werkzeugleiste öffnet auf unterstützten Oberflächen auch die Forschungs-Seitenleiste, in der aktive Module ausgewählt und umsortiert werden können.
 
 ## Verfügbare Module
 
-Der integrierte Katalog umfasst derzeit **19 Forschungsmodule**. Die Liste ist nach den deutschen Bezeichnungen alphabetisch sortiert. Die Kulturerbe-Funktionen sind in die Archäologie integriert. Transkribus ist ein optionales Werkzeug der kritischen Textedition, kein eigenes zwanzigstes Modul.
+Der integrierte Katalog umfasst derzeit **20 Forschungsmodule**. Die Liste ist nach den deutschen Bezeichnungen alphabetisch sortiert. Die Kulturerbe-Funktionen sind in die Archäologie integriert. Transkribus ist ein optionales Werkzeug der kritischen Textedition, kein eigenes zwanzigstes Modul.
 
 | Modul | Aktueller Funktionsumfang |
 | --- | --- |
@@ -25,7 +25,8 @@ Der integrierte Katalog umfasst derzeit **19 Forschungsmodule**. Die Liste ist n
 | **Korpus und linguistische Annotation** | DOCX, TXT und Markdown importieren; Konkordanzen mit Kontext durchsuchen, Sprachmerkmale annotieren und Paralleltexte ausrichten; JSON- und CSV-Export. Suche im CLARIN Virtual Language Observatory. |
 | **Kritische Textedition** | Textzeugen, Transkriptionen und stellenbezogene Varianten erfassen; Lesarten vergleichen und einen kritischen Apparat erstellen; JSON- und TEI-XML-Export. OpenAlex-Suche und optionale Transkribus-Erkennung mit eingerichtetem Konto. |
 | **Literaturwissenschaft** | TXT und Markdown importieren; Ausgaben, Quellen und Rechte dokumentieren; Motive, Narration, Poetik und Intertextualität annotieren; Werkbeziehungen, Konkordanzen und Worthäufigkeiten untersuchen. JSON-Projekt- und Annotations-CSV-Export. |
-| **Mathematik** | LaTeX-Formeln mit Vorlagen für Brüche, Wurzeln, Summen, Integrale, Matrizen und mehr sowie gerenderter Vorschau erstellen; bearbeitbare Gleichungen mit optionaler Kennzeichnung und Beschriftung ins Manuskript einfügen. Formelerstellung, kein Computeralgebrasystem. |
+| **Mathematik** | LaTeX-Formeln mit Vorlagen für Brüche, Wurzeln, Summen, Integrale, Matrizen und mehr sowie gerenderter Vorschau erstellen; bearbeitbare Gleichungen mit optionaler Kennzeichnung und Beschriftung ins Manuskript einfügen. Bearbeitbare Funktionsgraphen mit gespeicherten Formeln und Stützpunkten. |
+| **Mechanik** | Statik, Fachwerke, Balken, Durchbiegung, Schwingungen und lineare Finite-Elemente-Berechnungen. Spannungen mit dem Mohrschen Spannungskreis untersuchen und die ideale Euler-Knicklast berechnen. |
 | **Medizin und Gesundheitswissenschaften** | Studiendesign, Registrierung, Interventionen, Vergleiche, Endpunkte, aggregierte Ergebnisse, unerwünschte Ereignisse und Ethik dokumentieren. Suche in PubMed, Europe PMC und ClinicalTrials.gov; ausgewählte Literaturverweise zur Prüfung übernehmen. JSON-Export; keine Patientendatenbank oder Diagnostik. |
 | **Musikwissenschaft** | Unkomprimiertes MusicXML und unterstützte MIDI-Notenereignisse importieren; musikalische Ereignisse nach Takt, Schlag, Stimme, Tonhöhe, Dauer und Aufnahmezeit erfassen. JSON-Export; externe RISM- und MusicBrainz-Suche. Keine Notendarstellung. |
 | **Paläographie und Handschrifterkennung** | Scans und PDF-Seiten bearbeiten; Schriftproben bestätigen, Zeilen erkennen, begradigen und korrigieren, Wort- und Buchstabengruppen abgrenzen, ähnliche Formen suchen und Transkriptionen prüfen. Experimentelle lokale HTR-Modelle trainieren, auf reservierten Testseiten prüfen und separat speichern. JSON-Projekt- und TXT-Lesartenexport. Jeder Vorschlag erfordert fachliche Prüfung. |
@@ -36,6 +37,35 @@ Der integrierte Katalog umfasst derzeit **19 Forschungsmodule**. Die Liste ist n
 | **Sozialwissenschaftliche Daten und Methoden** | Forschungsdesign und Ethiknotizen dokumentieren, Codebuch verwalten und ausgewählte Transkriptpassagen codieren. ERIC- und OpenAlex-Suche; nur anonymisierte Forschungsdaten verwenden. |
 | **Stammbäume und Genealogie** | Personen, Institutionen, Ereignisse, Orte, Verwandtschaft und Quellenverweise bearbeiten; Generationen visualisieren. Gemeinsames portables Graphprojekt mit Beziehungsnetzwerke; GEDCOM-, GEXF- und GraphML-Import, SVG- und CSV-Export. |
 | **Statistik und Datenanalyse** | CSV-/TSV-Daten oder Labormessungen importieren; Stichprobengröße und Randomisierung planen, Studiendesign und Abweichungen dokumentieren; deskriptive Statistik, Histogramm, Welch-t-Test, einfaktorielle ANOVA und lineare Regression. JSON-Bericht und Randomisierungs-CSV; externe Suche bei Eurostat und nationalen Statistikämtern der EU. |
+
+## Zwei Lastfälle in der Mechanik vergleichen {/* #mechanics */}
+
+1. Öffnen Sie das Ausgangsmodell im Modul **Mechanik**. Auf einen 6 m langen, an beiden Enden gelagerten Balken wirkt in der Mitte eine Einzellast von 12 kN. Die Auflagerkräfte betragen jeweils 6 kN, das Biegemoment in der Mitte 18 kN·m.
+2. Kopieren Sie den Lastfall. Ersetzen Sie die Einzellast durch eine gleichmäßig verteilte Last von −2 kN/m über die gesamte Länge. Die Auflagerkräfte bleiben gleich, das maximale Biegemoment sinkt auf 9 kN·m.
+3. Speichern Sie den Lastfall mit Quellenangabe. Prüfen Sie den Auszug unter **Einfügen → Forschungsmodule**. Fügen Sie nach einer Laständerung den neuen Stand erneut ein. Bewahren Sie die JSON-Datei für spätere Berechnungen auf.
+
+Das lineare Finite-Elemente-Modell des Balkens setzt einen massiven Rechteckquerschnitt voraus. Die Euler-Knicklast gilt für einen ideal geraden, zentrisch gedrückten Stab. Die Berechnung allein belegt keine Normkonformität. [Anleitung zur Mechanik auf Ungarisch](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/82d41af73c1a926bbbe94c3a36a5c58d708e93eb/docs/mechanics.hu.md)
+
+## Projektcode und verknüpfte Ergebnisse {/* #code-results */}
+
+Mit **Neues Projekt** können Sie mehrere Quelldateien zusammen bearbeiten. Prüfen Sie das Projekt auf fehlende Dateien und zyklische Abhängigkeiten. Wählen Sie die Startdatei und führen Sie das Programm lokal aus.
+
+Mit diesem Beispiel zeichnen Sie zwei Kurven in der Python-Laufzeitumgebung von Studio.
+
+```python
+import omi
+omi.plot(["sin(x)", "cos(x)"], -6.28, 6.28)
+```
+
+Öffnen Sie alternativ **Einfügen → Forschungsmodule → Mathematik**. Geben Sie im Funktionseditor `sin(x)` und `cos(x)` in getrennten Zeilen ein. Bis zu vier Kurven teilen sich ein Koordinatensystem. Studio speichert Formeln und Stützpunkte im Manuskript. Prüfen Sie schmale Spitzen und Unstetigkeiten, die zwischen zwei Stützpunkten liegen können.
+
+Verknüpfen Sie eine Tabelle oder ein Diagramm mit einem Codeblock. Nach dem nächsten Lauf können Sie die Ergebnisse vergleichen und die Aktualisierung bestätigen. Ausgewählte Quelldateien lassen sich nach Freigabe an GitHub senden. Für eine vollständige `.omi`-Sicherung benötigen Sie ein privates Repository und ein eigenes lokales Projekt ohne Freigabe für andere. [Anleitung zum Code-Editor auf Ungarisch](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/82d41af73c1a926bbbe94c3a36a5c58d708e93eb/docs/code-editor.hu.md)
+
+## Literatur mit ReadCube austauschen {/* #readcube */}
+
+Öffnen Sie **ReadCube (Papers)** über Literatur oder Integrationen. Durchsuchen Sie eine lokale CSV-, RIS- oder BibTeX-Datei und wählen Sie die gewünschten Einträge aus. Sie können alle Literaturangaben oder nur das Literaturverzeichnis exportieren.
+
+Die Enterprise-Anbindung ist als Vorschau verfügbar. Sie setzt einen institutionellen Zugang und eine Serverkonfiguration voraus. Der Abruf der Metadaten erfolgt auf Anfrage mit Leserechten. Prüfen Sie neue und geänderte Einträge, bevor Sie die Auswahl übernehmen.
 
 ## Forschungsdaten, Einfügen und Portabilität
 

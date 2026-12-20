@@ -78,3 +78,28 @@ test('English and Hungarian Studio profiles cover the current SPEC-240 draft', (
     assert.deepEqual(mapped, required, dir);
   }
 });
+
+test('research guides keep every module in one table and expose the same workflow links', () => {
+  const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
+  const copy = read('src/i18n/siteOrganization.ts');
+  for (const locale of ['en', 'hu', 'de']) {
+    const root = locale === 'en' ? 'docs' : 'i18n/' + locale + '/docusaurus-plugin-content-docs/current';
+    const guide = read(root + '/studio/research-modules.md');
+    const table = guide.match(/^(?:\| \*\*[^\n]+\n)+/m)?.[0] ?? '';
+    const names = [...table.matchAll(/^\| \*\*(.+?)\*\* \|/gm)].map(m => m[1]);
+    assert.equal(new Set(names).size, 20, locale);
+    assert.equal(guide.match(/^\| \*\*/gm)?.length, names.length, locale);
+    for (const section of ['mechanics', 'code-results', 'readcube']) {
+      assert.ok(guide.includes('{/* #' + section + ' */}'), locale + ' ' + section);
+      assert.equal(copy.split("'/docs/studio/research-modules#" + section + "'").length - 1, 3);
+    }
+    if (locale === 'hu') {
+      assert.match(guide, /<iframe[^>]+src="\/hu\/kutatasi-modulok\/"/);
+      const html = read('static/kutatasi-modulok/index.html');
+      for (const file of ['modulok.js', 'modulok.css', 'omi.svg']) {
+        assert.ok(html.includes('./' + file));
+        assert.ok(read('static/kutatasi-modulok/' + file).length > 0);
+      }
+    }
+  }
+});

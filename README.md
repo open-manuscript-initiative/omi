@@ -12,7 +12,7 @@ OMI treats the scholarly manuscript — structure, metadata, contributors, citat
 
 **Open Manuscript Studio** is the OMI reference implementation.
 
-Studio **1.0.0-rc.14** lets researchers review local handwriting recognition line by line on scans and PDF pages. Editors can refine vector artwork and transfer static SVG figures in JATS to compatible OJS and OMP installations. See [installation and updates](docs/studio/installation-and-updates.md) and the [RC14 release notes](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/75a034674502987663c22c1230ef25775698b35d/docs/release/1.0.0-rc.14.md).
+Studio **1.0.0-rc.14** lets researchers review local handwriting recognition line by line on scans and PDF pages. Editors can refine vector artwork and transfer static SVG figures in JATS to compatible OJS and OMP installations. See [installation and updates](docs/studio/installation-and-updates.md) and the [RC14 release notes](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/82d41af73c1a926bbbe94c3a36a5c58d708e93eb/docs/release/1.0.0-rc.14.md).
 
 Use the [current status](https://openmanuscript.org/status) and [downloads](https://openmanuscript.org/studio) for channel-specific availability. Dated announcements and superseded plans are in the [archive](https://openmanuscript.org/archive). Android build artifacts require GitHub sign-in and expire; Google Play and Microsoft Store are independently verified channels.
 
@@ -20,6 +20,9 @@ The [permanent desktop downloads](https://github.com/open-manuscript-initiative/
 
 ### Studio capabilities
 
+- [20 research modules](docs/studio/research-modules.md), including Mechanics, with local calculations, editable function plots in Mathematics and source-linked manuscript excerpts.
+- [Project code and results](https://openmanuscript.org/docs/studio/research-modules/#code-results) with dependency checks, on-device execution and review of linked tables and charts.
+- [ReadCube reference exchange](https://openmanuscript.org/docs/studio/research-modules/#readcube) using local files or a configured Enterprise connection in Preview.
 - Publication editor with reusable volume/journal templates, complete cover sheets, title matter, rich text/graphic frames and automatic paper-based spine calculation.
 - Combined ISBN/eISBN, print ISSN/eISSN, DOI and other publication identifiers.
 - Directly editable formatted notes, shared header formatting, inline/marginal/numbered note output and an optional starred funding note.
