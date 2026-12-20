@@ -113,7 +113,7 @@ A production-szolgáltatás a szabályokat, a HTTP-réteg a transportot, a repos
 
 ## Kutatásiprojekt-szerződés egyeztetése — 2026-11-15
 
-Az ADR-036 pontosítja az ADR-022-t: a moduladatok tulajdonosa a kutatási projekt; a fiók/munkatér csak a projektazonosítóhoz kötött helyi gyorsítótárat választja ki. A csereformátum az OMI-SPEC-360 Draft 0.1.0 beágyazott gráfadapterrel. A megnyitás megőrzi az azonosítót, időbélyegeket és ismeretlen beágyazott erőforrásokat; a rekordhozzáadás a célprojekt azonosítóját tartja meg. A felhő authority csak igazolt tárolóadapter beállítása után érvényes, nem a jelenlegi helyi/kézi mentés állítása.
+Az ADR-036 pontosítja az ADR-022-t: a moduladatok tulajdonosa a kutatási projekt; a fiók/munkatér csak a projektazonosítóhoz kötött helyi gyorsítótárat választja ki. Az OMI-SPEC-360 0.3.0-s tervezete megőrzi a gráf- és mechanikai adapterek 0.1.0-s projektformátumát. A megnyitás megőrzi az azonosítót, időbélyegeket és ismeretlen beágyazott erőforrásokat; a rekordhozzáadás a célprojekt azonosítóját tartja meg. A felhő authority csak igazolt tárolóadapter beállítása után érvényes, nem a jelenlegi helyi/kézi mentés állítása.
 
 Állapot: javasolt összehangolt javítás, a kapcsolódó merge/CI még szükséges; a telepítési és providerelfogadás külön lépés. Nem változtatja a kézirat/konténer generációját, és nem igényel adatbázis-migrációt.
 

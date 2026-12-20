@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { collectRequirementInventory } from './spec-requirement-inventory.mjs';
 
 export const evidencePath = 'static/evidence/studio-spec-reconciliation-2026-12-14.json';
+export const supplementPath = 'static/evidence/module-review-2026-12-20.json';
 export const matrixPaths = {
   en: 'docs/governance/implementation-status-matrix.md',
   hu: 'i18n/hu/docusaurus-plugin-content-docs/current/governance/implementation-status-matrix.md',
@@ -58,16 +59,46 @@ export function inspectReconciliation(report, inventory) {
   }
 }
 
+// December 14 reviewed the previous drafts. Never relabel that evidence as
+// covering later requirements, even when the original IDs are still present.
+const additions = new Map([
+  ['OMI-SPEC-350', ['REQ-CON-039', 'REQ-CON-040', 'REQ-CON-041']],
+  ['OMI-SPEC-360', ['REQ-PRJ-025', 'REQ-PRJ-026', 'REQ-PRJ-027']],
+]);
+
+export function inspectReviews(report, supplement, inventory) {
+  assert.equal(report.reviewDate, '2026-12-14');
+  assert.equal(supplement.reviewDate, '2026-12-20');
+  const revised = inventory.filter(spec => additions.has(spec.identifier));
+  assert.equal(revised.length, additions.size);
+  inspectReconciliation(report, inventory.map(spec => {
+    const ids = additions.get(spec.identifier);
+    return ids ? { ...spec, version: '0.2.0', requirements: spec.requirements.filter(id => !ids.includes(id)) } : spec;
+  }));
+  inspectReconciliation(supplement, revised);
+  for (const [i, row] of supplement.models.entries()) {
+    assert.equal(row.classification, 'related');
+    assert.equal(row.sourceSha256, revised[i].sourceSha256, row.identifier + ' source changed');
+    assert.deepEqual(row.addedRequirements, additions.get(row.identifier));
+    for (const id of row.addedRequirements) assert.ok(revised[i].requirements.includes(id), id);
+  }
+}
+
 export async function verifyReconciliation(studioCheckout) {
   const report = JSON.parse(await readFile(new URL(evidencePath, root), 'utf8'));
   const inventory = await collectRequirementInventory();
-  inspectReconciliation(report, inventory);
+  const supplement = JSON.parse(await readFile(new URL(supplementPath, root), 'utf8'));
+  inspectReviews(report, supplement, inventory);
   for (const [locale, file] of Object.entries(matrixPaths)) {
     const contents = await readFile(new URL(file, root), 'utf8');
+    assert.ok(contents.includes('file="' + supplementPath.split('/').pop() + '"'), 'Missing review supplement: ' + locale);
     assert.equal(contents.split('{/* studio-spec-review:start */}\n\n')[1]?.split('\n\n{/* studio-spec-review:end */}')[0],
       renderReviewTable(report, locale), 'Bilingual Studio reconciliation table drift: ' + locale);
   }
   if (studioCheckout) {
+    for (const path of supplement.reviewedPaths) {
+      execFileSync('git', ['-C', studioCheckout, 'cat-file', '-e', supplement.studioCommit + ':' + path], { stdio: 'pipe' });
+    }
     for (const path of new Set(report.models.flatMap(r => r.studioSource ? [r.studioSource] : []))) {
       execFileSync('git', ['-C', studioCheckout, 'cat-file', '-e', report.studioCommit + ':' + path], { stdio: 'pipe' });
     }

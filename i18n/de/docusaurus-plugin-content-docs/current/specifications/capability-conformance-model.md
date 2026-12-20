@@ -2,14 +2,16 @@
 id: capability-conformance-model
 title: OMI-SPEC-350 — Fähigkeits- und Konformitätsmodell
 sidebar_label: Fähigkeiten und Konformität
-description: Nichtnormativer deutschsprachiger Überblick über den Entwurf OMI-SPEC-350 0.2.0.
+description: Nichtnormativer deutschsprachiger Überblick über den Entwurf OMI-SPEC-350 0.3.0.
 ---
 
 # OMI-SPEC-350 — Fähigkeits- und Konformitätsmodell
 
-**Stand:** Draft 0.2.0 — 8. Dezember 2026.
+**Stand:** Draft 0.3.0 — 20. Dezember 2026.
 
-**Diese Seite ist eine informative Zusammenfassung und keine vollständige normative Übersetzung.** Maßgeblich ist die [englische Fassung von OMI-SPEC-350](https://openmanuscript.org/docs/specifications/capability-conformance-model/) mit den Anforderungen `REQ-CON-001` bis `REQ-CON-038`. Die Veröffentlichung stellt keine Zertifizierung dar.
+**Diese Seite ist eine informative Zusammenfassung und keine vollständige normative Übersetzung.** Maßgeblich ist die [englische Fassung von OMI-SPEC-350](https://openmanuscript.org/docs/specifications/capability-conformance-model/) mit den Anforderungen `REQ-CON-001` bis `REQ-CON-041`. Die Veröffentlichung stellt keine Zertifizierung dar.
+
+`REQ-CON-039–041` binden Ergebnisse an Modul, Ressourcenversion, Vorgang und Umgebung. Die [synthetische Prüfung](/examples/module-assessment/scope-1.json) erfasst eine lokale Änderung im Mechanikmodul. Sie belegt keine Ausführung bei einem Dienstleister. Frühere Ergebnisse bleiben getrennt erhalten.
 
 Das Referenzwerkzeug zum Entwurf 0.2.0 bindet einen gemeldeten Lauf an die Anforderungsliste der identifizierten Quellfassung, die Testplandatei und den angegebenen Build. Der Bericht weist für jede Anforderung die einzelnen Ergebnisse und fehlende Testfälle aus.
 

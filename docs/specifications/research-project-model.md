@@ -19,19 +19,19 @@ keywords:
 |---|---|
 | Identifier | `OMI-SPEC-360` |
 | Title | Research Project Model |
-| Version | `0.2.0` |
+| Version | `0.3.0` |
 | Status | Draft |
 | Document type | Normative draft; examples and implementation notes informative |
 | Normative language | English |
 | Editors | OMI maintainers |
-| Last updated | 2026-12-08 |
+| Last updated | 2026-12-20 |
 | Replaces | None |
 | Replaced by | None |
 | Depends on | OMI-SPEC-120, OMI-SPEC-140, OMI-SPEC-160, OMI-SPEC-180, OMI-SPEC-320, OMI-SPEC-330 |
-| Used by | Proposed Studio genealogy/network inline-project adapter; no Stable conformance claim |
+| Used by | Studio genealogy/network and mechanics inline adapters (partial) |
 | Schemas | [Draft envelope schema](/schemas/research-project-0.1.schema.json) |
 | Profiles | Research Project Core (proposed) |
-| Implementation status | Proposed canonical inline-JSON adapter and project-scoped local cache; direct cloud transfer remains unimplemented |
+| Implementation status | Inline JSON and project-scoped caches. See section 20 for the scope of each adapter. |
 | Issue tracker | OMI specification issues |
 
 ## 1. Abstract
@@ -55,7 +55,7 @@ specifications.
 
 ## 2. Status of this document
 
-This is a proposed **Draft 0.2.0**. Its data model and requirements may change
+This is a proposed **Draft 0.3.0**. Its data model and requirements may change
 incompatibly.
 
 **REQ-PRJ-001:** Implementations claiming support MUST identify the exact version
@@ -215,6 +215,30 @@ changed since it was read, the writer MUST surface a conflict and preserve both
 the local and remote candidates. Last-write-wins replacement MUST NOT be the
 implicit conflict policy.
 
+### 9.4 Editing a selected inline resource
+
+**REQ-PRJ-025:** A consumer editing one inline resource in place MUST resolve the
+selected project ID and resource ID together and check the resource type, media
+type and resource schema version against the proposed operation before editing.
+An absent, ambiguous or unsupported target MUST stop the edit. A title, array
+index, case name or last active module MUST NOT substitute for this identity.
+
+**REQ-PRJ-026:** For an in-place payload edit the producer MUST preserve the
+project identity, creation timestamp, target descriptor metadata and all other
+resources, including opaque extensions. Only the selected inline payload and
+the project modification time may change. The modification time MUST NOT
+precede creation or move backwards. If preservation is impossible, the producer
+MUST refuse the edit and retain the original. Copying, migrating or explicitly
+removing a resource is a different operation.
+
+**REQ-PRJ-027:** A consumer with an active project selector MUST verify that the
+loaded project matches the selected identity within the current account and
+workspace, where applicable. A missing, unreadable or mismatched entry MUST
+produce a recovery indication without silently opening a different project.
+A new selection MUST NOT become active before the corresponding validated
+project has been stored successfully. A single imported case MUST NOT be
+reported as a complete project restore.
+
 ## 10. Validation and error handling
 
 **REQ-PRJ-015:** Validators SHOULD distinguish malformed envelopes, unsupported project
@@ -329,6 +353,27 @@ language and text rather than replacing it with a translated label.
 The digest placeholder is explanatory; a conforming package MUST contain the
 actual digest.
 
+### 17.2 Editing one study in a mixed project
+
+The [synthetic project](/examples/research-project/mechanics-1.json) contains
+a six-metre beam, a graph and an unknown resource. For a payload-only edit,
+select the mechanics descriptor by project and resource ID, change the load
+from −12 to −9 kN and reopen the saved file. The graph and unknown resource
+must survive. Selecting the same resource ID in a different project must fail.
+
+Run `node --test tests/project-edit.test.mjs`. The experimental
+`reviewInlineEdit` function compares two independently supplied JSON snapshots
+against a trusted selection. It compares parsed values including array order,
+allows object key reordering and uses the limits in section 10.1. It accepts only
+UTC timestamps with a trailing Z and at most three fractional digits. Other
+representations yield an indeterminate
+result. This test checks
+structural preservation only. It cannot verify numeric lexemes, solver accuracy,
+the user’s authorization, a durable write or the contents of an external member.
+A producer that needs byte fidelity must retain original bytes or refuse.
+Envelope `0.1.0` and existing resource versions stay unchanged. Older consumers
+can read the envelope but need new evidence to claim these edit guarantees.
+
 ## 18. Normative references
 
 - OMI-SPEC-120 Scholarly Object Model.
@@ -345,6 +390,8 @@ actual digest.
 - Studio research-module implementation status and provider compatibility notes.
 
 ## 20. Implementation status
+
+### 20.1 Graph adapter
 
 The coordinated Studio repair writes the canonical `omi-research-project` /
 `0.1.0` envelope and supports one inline `org.omi.genealogy` resource with
@@ -380,12 +427,20 @@ The original file is not overwritten. Oversized/unsupported conversions fail
 without replacing the active project. Do not interpret the prototype as a second
 version of this Draft's envelope.
 
-Files are transferred manually using browser downloads/uploads or native
-OS-provider locations. Direct cloud OAuth/transfer, ETag conflict handling,
-provider-confirmed integrity receipts and searchable public publication remain
-unimplemented. A successful local cache write or download is not evidence of a
-provider save. The accepted ADR-036 cloud authority applies only after a durable
-location and the required adapter evidence have been configured.
+A local cache write or download does not establish a provider save. Assess each
+storage adapter separately against its transfer, conflict and receipt evidence.
+
+### 20.2 Mechanics adapter
+
+The [Studio adapter at 82d41af](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/82d41af73c1a926bbbe94c3a36a5c58d708e93eb/src/modules/mechanics/project.ts)
+accepts at most 2 MiB of UTF-8 JSON, exactly one `org.omi.mechanics` resource
+with schema version `1` and media type `application/json`, and no path-based
+members. The [workspace model](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/82d41af73c1a926bbbe94c3a36a5c58d708e93eb/src/modules/mechanics/model.ts)
+requires unique case IDs and a selected case. The adapter retains the legacy
+workspace on migration and stores the project before updating its selector.
+Its single-resource restriction is narrower than the general model. The adapter
+selects by resource type within that subset. Explicit operation binding and
+durable recovery across independent consumers still require separate testing.
 
 ## 21. Unresolved issues
 
@@ -405,6 +460,7 @@ location and the required adapter evidence have been configured.
 
 | Version | Date | Change |
 |---|---|---|
+| 0.3.0 | 2026-12-20 | Added REQ-PRJ-025–027 for scoped payload edits, preservation and selector recovery. No envelope migration. |
 | 0.2.0 | 2026-12-08 | Assigned permanent IDs to 24 existing requirement groups and added a reference envelope and member-integrity review. The exchange envelope remains 0.1.0. |
 | 0.1.0 | 2026-11-14 | Initial Draft covering portable project identity, versioned module resources, provider-neutral storage, direct payload transfer, conflict visibility, and explicit publication projection. |
 

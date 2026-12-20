@@ -123,7 +123,7 @@ OMI използва диапазони от числа, базирани на �
 
 ## 6. Регистър на каноничните спецификации
 
-Актуални данни от каноничния регистър към 14.12.2026 г. (0.17.0). Останалият превод може да отразява по-стара редакция; определящ е английският текст. [English registry](https://openmanuscript.org/docs/governance/specification-registry/).
+Актуални данни от каноничния регистър към 20.12.2026 г. (0.18.0). Останалият превод може да отразява по-стара редакция; определящ е английският текст. [English registry](https://openmanuscript.org/docs/governance/specification-registry/).
 
 OMI-SPEC-311 е вписан като Reserved / Exploratory. Все още няма приета нормативна версия; този запис не е основание за заявяване на съответствие на реализация.
 
@@ -165,8 +165,8 @@ OMI-SPEC-311 е вписан като Reserved / Exploratory. Все още ня
 | `OMI-SPEC-320` | Формат на файла | Активен | Чернова | 0.3.0 | `docs/specifications/file-format.md` |
 | `OMI-SPEC-330` | Контейнерна архитектура | Активен | Чернова | 0.2.0 | `docs/specifications/container-architecture.md` |
 | `OMI-SPEC-340` | Модел за импорт и експорт | Активен | Чернова | 0.8.0 | `docs/specifications/import-export-model.md` |
-| `OMI-SPEC-350` | Модел за възможности и съответствие | Активен | Чернова | 0.2.0 | `docs/specifications/capability-conformance-model.md` |
-| `OMI-SPEC-360` | Модел на научноизследователски проект | Активен | Чернова | 0.2.0 | `docs/specifications/research-project-model.md` |
+| `OMI-SPEC-350` | Модел за възможности и съответствие | Активен | Чернова | 0.3.0 | `docs/specifications/capability-conformance-model.md` |
+| `OMI-SPEC-360` | Модел на научноизследователски проект | Активен | Чернова | 0.3.0 | `docs/specifications/research-project-model.md` |
 
 ## 7. Регистър на зависимостите
 

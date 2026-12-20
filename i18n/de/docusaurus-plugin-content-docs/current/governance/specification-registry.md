@@ -123,7 +123,7 @@ Die Entwicklung wurde beendet, bevor die Spezifikation den Status „Stable“ e
 
 ## 6. Register für kanonische Spezifikationen
 
-Aktuelle Daten aus dem kanonischen Register zum 14.12.2026 (0.17.0). Der übrige übersetzte Text kann eine ältere Revision wiedergeben; maßgeblich ist die englische Fassung. [English registry](https://openmanuscript.org/docs/governance/specification-registry/).
+Aktuelle Daten aus dem kanonischen Register zum 20.12.2026 (0.18.0). Der übrige übersetzte Text kann eine ältere Revision wiedergeben; maßgeblich ist die englische Fassung. [English registry](https://openmanuscript.org/docs/governance/specification-registry/).
 
 OMI-SPEC-311 ist als Reserved / Exploratory eingetragen. Es gibt noch keine angenommene normative Version; der Eintrag begründet keine Implementierungskonformität.
 
@@ -165,8 +165,8 @@ OMI-SPEC-311 ist als Reserved / Exploratory eingetragen. Es gibt noch keine ange
 | `OMI-SPEC-320` | Dateiformat | Aktiv | Entwurf | 0.3.0 | `docs/specifications/file-format.md` |
 | `OMI-SPEC-330` | Container-Architektur | Aktiv | Entwurf | 0.2.0 | `docs/specifications/container-architecture.md` |
 | `OMI-SPEC-340` | Import- und Exportmodell | Aktiv | Entwurf | 0.8.0 | `docs/specifications/import-export-model.md` |
-| `OMI-SPEC-350` | Funktions- und Konformitätsmodell | Aktiv | Entwurf | 0.2.0 | `docs/specifications/capability-conformance-model.md` |
-| `OMI-SPEC-360` | Forschungsprojektmodell | Aktiv | Entwurf | 0.2.0 | `docs/specifications/research-project-model.md` |
+| `OMI-SPEC-350` | Funktions- und Konformitätsmodell | Aktiv | Entwurf | 0.3.0 | `docs/specifications/capability-conformance-model.md` |
+| `OMI-SPEC-360` | Forschungsprojektmodell | Aktiv | Entwurf | 0.3.0 | `docs/specifications/research-project-model.md` |
 
 ## 7. Abhängigkeitsregister
 

@@ -19,12 +19,12 @@ keywords:
 |---|---|
 | Identifier | `OMI-SPEC-350` |
 | Title | Capability and Conformance Model |
-| Version | `0.2.0` |
+| Version | `0.3.0` |
 | Status | Draft |
 | Document type | Normative draft with informative examples |
 | Normative language | English |
 | Editors | OMI maintainers |
-| Last updated | 2026-12-08 |
+| Last updated | 2026-12-20 |
 | Replaces | None |
 | Replaced by | None |
 | Depends on | `OMI-SPEC-000`, `OMI-SPEC-320`, `OMI-SPEC-340` |
@@ -43,7 +43,7 @@ It provides a common language for comparing editors, converters, servers, APIs, 
 
 ## 2. Status of this document
 
-This is **OMI-SPEC-350 Draft 0.2.0** for community review. Its claim schema, capability taxonomy, assertion levels, suite manifests and conformance-runner protocol are not yet canonical. No formal OMI 1.0 certificate or independently verified conformance claim can be issued solely by following the prose in this Draft.
+This is **OMI-SPEC-350 Draft 0.3.0** for community review. Its claim schema, capability taxonomy, assertion levels, suite manifests and conformance-runner protocol are not yet canonical. No formal OMI 1.0 certificate or independently verified conformance claim can be issued solely by following the prose in this Draft.
 
 The [Specification Registry](https://openmanuscript.org/docs/governance/specification-registry/) governs the effective lifecycle and version. Any claim MUST identify its exact versioned basis; a 'latest' or unqualified 'OMI-compatible' label is not a substitute.
 
@@ -175,7 +175,27 @@ A claim SHOULD identify issuer, subject, level, normative basis, evidence digest
 
 **REQ-CON-025:** A self-assessment MUST be labeled as such; issuing it MUST NOT automatically change a specification lifecycle to Stable or confer third-party certification.
 
-### 9.3 Invalidation
+### 9.3 Module-specific evidence
+
+**REQ-CON-039:** For a module-specific assessment the issuer MUST identify the
+module, resource schema version, tested operation and execution placement
+alongside the role, suite, environment and build. An observation for one module
+or operation MUST NOT count towards a different one solely because both use a
+common envelope or implementation.
+
+**REQ-CON-040:** A reviewer MUST compare the reported module scope with the
+independently selected assessment scope and the test plan before counting a
+result. Missing or mismatched scope MUST be reported as unusable evidence.
+A legacy report without this binding MUST NOT be upgraded by guessing from
+a filename, display name or current configuration.
+
+**REQ-CON-041:** A reviewer MUST retain separate outcomes for each scope and
+distinguish synthetic checks, observed local execution and observed delegated
+execution. A synthetic check MUST NOT establish execution on a physical device
+or provider. A skipped gate and a result from another build MUST NOT supply a
+missing pass. The failure and incomplete-evidence rules in section 9.2 apply per scope.
+
+### 9.4 Invalidation
 
 **REQ-CON-026:** Any claim- or evidence-consumer MUST consider a claim stale when its bound build, relevant dependencies, normative profile/suite, or authorization-relevant environment changes materially, unless equivalence is established with evidence.
 
@@ -263,7 +283,7 @@ the example digest with `sourceSha256` from the inventory for that model.
 ```json
 {
   "profile": "urn:omi:profile:case-coverage-review:0.1.0",
-  "specification": "OMI-SPEC-360", "version": "0.2.0", "role": "project-consumer",
+  "specification": "OMI-SPEC-360", "version": "0.3.0", "role": "project-consumer",
   "sourceSha256": "<source SHA-256>",
   "cases": [{"id": "duplicate-resource", "requirement": "REQ-PRJ-006"}]
 }
@@ -299,7 +319,27 @@ on the identified checkout. The command exercises the shared project fixture,
 duplicate resource IDs and supplied, changed or missing member bytes. Its JSON
 output contains the exact plan text, the observations and the requirement-level
 report. Five passing cases exercise parts of three research-project requirements.
-The other 21 remain unmapped in this suite.
+The other 24 remain unmapped in this suite.
+
+### 17.2 Scoped module review
+
+The experimental `urn:omi:profile:case-coverage-review:0.2.0` retains the
+plan and run fields above and requires the same `scope` object in both.
+An [example scope](/examples/module-assessment/scope-1.json) and a
+[closed scope schema](/schemas/module-assessment-scope-1.schema.json) specify
+the fields. The reviewer supplies the expected scope independently, including
+the role, environment identifier and evidence class. The plan role must match.
+Use `node scripts/review-case-coverage.mjs PLAN RUN BUILD EXPECTED_SCOPE.json`.
+The caller supplies the trusted plan and build. A scope mismatch rejects the
+input before aggregation. Keep one report per scope. The scope object carries
+no publication authorization or verification of actual execution.
+
+Run `node --test tests/module-coverage.test.mjs` to exercise missing and
+cross-module results. Keep `0.1.0` records for unscoped review. To migrate,
+create a scoped plan, rerun with the selected scope and retain the original
+records separately. A modified plan digest invalidates the earlier binding.
+Both profiles account for submitted cases only. They leave the runner’s
+identity, observation provenance and physical testing to separate assessment.
 
 ## 18. Normative references
 
@@ -339,6 +379,7 @@ The reference repository has an OMI-SPEC-320 schema, fixtures and a validator wi
 
 | Version | Date | Change |
 |---|---|---|
+| 0.3.0 | 2026-12-20 | Added REQ-CON-039–041 and experimental module scope checks. Existing 0.1.0 plans remain unscoped. |
 | 0.2.0 | 2026-12-08 | Added a source-bound requirement inventory and experimental case-coverage review profile. |
 | 0.1.0 | 2026-10-31 | First canonical Draft: capability statements, requirements/suites, evidence, claim levels, verification and lifecycle rules. |
 

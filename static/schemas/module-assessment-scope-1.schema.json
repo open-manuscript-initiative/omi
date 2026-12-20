@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openmanuscript.org/schemas/module-assessment-scope-1.schema.json",
+  "title": "Experimental scope binding for OMI-SPEC-350 Draft 0.3.0, case-coverage-review 0.2.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["module", "schemaVersion", "operation", "role", "environment", "placement", "evidence"],
+  "$defs": { "token": { "type": "string", "pattern": "^[!-~]+$", "maxLength": 256 } },
+  "properties": {
+    "module": { "type": "string", "pattern": "^[a-z0-9-]+(?:\\.[a-z0-9-]+)+$", "maxLength": 256 },
+    "schemaVersion": { "$ref": "#/$defs/token" },
+    "operation": { "$ref": "#/$defs/token" },
+    "role": { "$ref": "#/$defs/token" },
+    "environment": { "$ref": "#/$defs/token" },
+    "placement": { "enum": ["local", "delegated"] },
+    "evidence": { "enum": ["synthetic", "observed"] }
+  }
+}

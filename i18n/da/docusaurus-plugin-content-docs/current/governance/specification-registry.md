@@ -123,7 +123,7 @@ Udviklingen blev afsluttet, før specifikationen blev »Stable«. Identifikatore
 
 ## 6. Register over kanoniske specifikationer
 
-Aktuelle data fra det kanoniske register pr. 14.12.2026 (0.17.0). Resten af oversættelsen kan afspejle en ældre revision; den engelske tekst er autoritativ. [English registry](https://openmanuscript.org/docs/governance/specification-registry/).
+Aktuelle data fra det kanoniske register pr. 20.12.2026 (0.18.0). Resten af oversættelsen kan afspejle en ældre revision; den engelske tekst er autoritativ. [English registry](https://openmanuscript.org/docs/governance/specification-registry/).
 
 OMI-SPEC-311 er registreret som Reserved / Exploratory. Der er endnu ingen vedtaget normativ version; posten giver ikke grundlag for en påstand om implementeringsoverensstemmelse.
 
@@ -165,8 +165,8 @@ OMI-SPEC-311 er registreret som Reserved / Exploratory. Der er endnu ingen vedta
 | `OMI-SPEC-320` | Filformat | Aktiv | Udkast | 0.3.0 | `docs/specifications/file-format.md` |
 | `OMI-SPEC-330` | Containerarkitektur | Aktiv | Udkast | 0.2.0 | `docs/specifications/container-architecture.md` |
 | `OMI-SPEC-340` | Import- og eksportmodel | Aktiv | Udkast | 0.8.0 | `docs/specifications/import-export-model.md` |
-| `OMI-SPEC-350` | Kapacitets- og konformitetsmodel | Aktiv | Udkast | 0.2.0 | `docs/specifications/capability-conformance-model.md` |
-| `OMI-SPEC-360` | Forskningsprojektmodel | Aktiv | Udkast | 0.2.0 | `docs/specifications/research-project-model.md` |
+| `OMI-SPEC-350` | Kapacitets- og konformitetsmodel | Aktiv | Udkast | 0.3.0 | `docs/specifications/capability-conformance-model.md` |
+| `OMI-SPEC-360` | Forskningsprojektmodel | Aktiv | Udkast | 0.3.0 | `docs/specifications/research-project-model.md` |
 
 ## 7. Afhængighedsregister
 

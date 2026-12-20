@@ -1,0 +1,9 @@
+{
+  "module": "org.omi.mechanics",
+  "schemaVersion": "1",
+  "operation": "inline-edit",
+  "role": "project-consumer",
+  "environment": "node-24-fixtures",
+  "placement": "local",
+  "evidence": "synthetic"
+}

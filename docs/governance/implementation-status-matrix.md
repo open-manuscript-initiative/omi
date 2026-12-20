@@ -9,7 +9,7 @@ import EvidenceLink from '@site/src/components/EvidenceLink';
 
 # OMI Implementation Status Matrix
 
-## Current specification versions — 2026-12-14
+## Current specification versions — 2026-12-20
 
 The 25 active Drafts below reflect the current canonical registry, not the historical evidence baseline. No lifecycle promotion or independent conformance is implied. [Canonical registry](https://openmanuscript.org/docs/governance/specification-registry/).
 
@@ -40,10 +40,12 @@ The 25 active Drafts below reflect the current canonical registry, not the histo
 | `OMI-SPEC-320` | File Format | 0.3.0 |
 | `OMI-SPEC-330` | Container Architecture | 0.2.0 |
 | `OMI-SPEC-340` | Import and Export Model | 0.8.0 |
-| `OMI-SPEC-350` | Capability and Conformance Model | 0.2.0 |
-| `OMI-SPEC-360` | Research Project Model | 0.2.0 |
+| `OMI-SPEC-350` | Capability and Conformance Model | 0.3.0 |
+| `OMI-SPEC-360` | Research Project Model | 0.3.0 |
 
 {/* current-draft-versions:end */}
+
+The inventory now contains 756 IDs. SPEC-350 separates module, operation and execution evidence. SPEC-360 covers targeted edits, preservation and recovery. The [mechanics adapter](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/82d41af73c1a926bbbe94c3a36a5c58d708e93eb/src/modules/mechanics/project.ts) is a source observation only. The new requirements need separate assessment. SPEC-311 remains Exploratory. <EvidenceLink file="module-review-2026-12-20.json">Review supplement</EvidenceLink>.
 
 **Draft 0.4.0.** SPEC-230 adds scoped illustrated delivery and partial-result requirements. SPEC-240 adds separate evidence for the visible identifier and link target. These checks do not certify a live receiver or independent conformance.
 
@@ -53,7 +55,7 @@ The 25 active Drafts below reflect the current canonical registry, not the histo
 
 ## Studio reconciliation — 2026-12-14 {/* #studio-reconciliation-2026-12-14 */}
 
-All 25 registered Drafts were compared with Studio main at [e18ddd5](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/e18ddd5df85357dfc3abd415a973ddd99058500c), including the [LCC-01–13 review](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/e18ddd5df85357dfc3abd415a973ddd99058500c/docs/architecture/lcc-program-review.md). The current registry carries 750 requirement IDs. This is a dated reconciliation of the affected boundaries, not a result for each requirement. Bounded evidence references specific Studio behavior; related behavior is not a new specification implementation claim. No new claim does not mean unsupported.
+All 25 registered Drafts were compared with Studio main at [e18ddd5](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/e18ddd5df85357dfc3abd415a973ddd99058500c), including the [LCC-01–13 review](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/e18ddd5df85357dfc3abd415a973ddd99058500c/docs/architecture/lcc-program-review.md). The 14 December inventory contained 750 requirement IDs. This is a dated reconciliation of the affected boundaries, not a result for each requirement. Bounded evidence references specific Studio behavior; related behavior is not a new specification implementation claim. No new claim does not mean unsupported.
 
 <EvidenceLink file="studio-spec-reconciliation-2026-12-14.json">Machine-readable review with pinned source links</EvidenceLink>.
 

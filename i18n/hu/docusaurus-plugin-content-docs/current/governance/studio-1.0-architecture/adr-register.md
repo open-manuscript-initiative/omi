@@ -8,6 +8,14 @@ description: A Studio 1.0 architektúra döntési nyilvántartása és a Phase A
 
 A jelenlegi kiadásjelöltben igazolt fejlesztéseket és a még szükséges átvételt az [aktuális 1.0-s ütemterv](../../roadmap-to-omi-1.0/) ismerteti. Az alábbi dátumozott szakaszok az adott felülvizsgálat eredményeit rögzítik.
 
+## Helyi kódfuttatás és projektátadás – 2026. december 20.
+
+A 041-es számot az eredeti JATS-képátadási döntés tartja meg. A #392-ben ugyanezzel a számmal jelölt kódfuttatási javaslatra az ADR-043 azonosítóval hivatkozzunk.
+
+**ADR-042 — GitHub-adatcsere (javaslat).** A kijelölt források átadásához külön jóváhagyás szükséges. A teljes projekt csak saját, meg nem osztott helyi példányból menthető privát tárolóba.
+
+**ADR-043 — Helyi kódszerkesztés és tudományos számítás (javaslat).** A [kísérleti séma](/schemas/studio-code-authoring-1.schema.json) a mentett kódadatokat írja le. A helyi futtatás erőforráskorlátai, a külső számítás engedélyezése és a publikálás külön vizsgálandó.
+
 ## V3 képprofil, helyi HTR és kiadási átadás — 2026-12-17
 
 **ADR-040 — Képszerkesztés v3 (javasolt pontosítás).** [OMI #385](https://github.com/open-manuscript-initiative/omi/commit/399018ab2f7d42d2aa43c12c9d6e666aac6021c8) · [Studio #1542](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/9e88a201160cf39eabe673211421e367dec2e485). Az opcionális, kizárólag raszteres [v3](/schemas/studio-image-authoring-3.schema.json) a változatlan v1/v2 mellett áll. A nem semleges fejlett tónus választja ki a v3-at; vektorizálás előtt visszaállítás szükséges, perspektíva választható. A séma mellett ellenőrizni kell az értéksorrendet, a korlátozott görbét és az eszközhivatkozásokat. Az aktuális profil v1/v2-re vagy profil nélküli állapotra állítható vissza, de az ismeretlen vagy történeti profil nem dobható el. A nyilvános rendíció, a core/konténer és a szerkesztési tulajdonlás változatlan. Új színkezelés, transzformáció vagy kompatibilitási változás előtt felülvizsgálandó.

@@ -36,6 +36,64 @@ The complete [proposal package](https://github.com/open-manuscript-initiative/om
 
 The package revision identifies the review material. It is not an accepted `OMI-SPEC-311` specification version. Under the registry's reservation rules, an implementation cannot claim conformance to a Reserved specification.
 
+## Draft 0.1.0 activation review, 2026-12-20 {/* #activation-review */}
+
+**Decision requested.** Review the [39 proposed clauses](https://github.com/open-manuscript-initiative/omi/blob/b83ece27428e6d42798ccc9a3607ea85babd076b/proposals/open-compute-interface/draft.md)
+with the role assignments below. Registry 0.17.0 accepted the reservation on
+14 December. The proposal's earlier references to pending registration describe
+that historical submission. The candidate retains the existing four bindings,
+seven schemas and technical version 0.1.0. It updates the proposed assessment
+dependency to SPEC-350 Draft 0.3.0. No implementation may claim conformance
+to this Reserved identifier.
+
+### Role and applicability map
+
+The [machine-readable review map](/examples/open-compute/role-map-1.json)
+assigns every proposal clause to review roles and related parent requirements.
+The map identifies review duties. It grants no waiver and does not imply full
+coverage of a parent model. Apply the clause's own profile conditions first.
+
+| Role | Review question | Required counterexample before activation |
+|---|---|---|
+| Client | Does a single approval bind one source, destination and operation? | A timeout followed by an absent receipt cannot cause another upload. |
+| Provider | Is one job bound to its owner and input through cancellation and cleanup? | A delayed upload after logical deletion cannot restore the job. |
+| Issuer | Are scope and authority current at commitment? | A revoked membership blocks an institutional commitment. |
+| Verifier | Are received bytes bound to the reviewed attempt? | A valid artifact for an earlier source is withheld. |
+| Reviewer | Is evidence scoped to the exact profile, role, environment and build? | A synthetic run cannot replace provider or physical-device evidence. |
+| Publisher | Has a separate authorized handoff occurred? | Successful rendering alone cannot mark an issue published. |
+
+### Candidate processing rules
+
+For an asynchronous remote attempt, use the following interpretation of
+`OCI-JOB.1–4` and `OCI-CLEANUP.1–3`. These are review scenarios for the
+existing clauses. They add no wire fields.
+
+1. After an ambiguous submission, use at most one recovery lookup for the
+   original attempt. Keep the outcome unknown if no authoritative state is
+   available. Stop automatic transfer, including transfer to another provider.
+2. A recovered active receipt permits bounded polling. Reject a return from
+   running to queued, a changed identity or execution after a terminal state.
+   Never fetch an artifact from a failed or cancelled attempt.
+3. Before delivery, verify the artifact and recheck cancellation and current
+   source authority. Attempt cleanup even after failure. Record logical removal
+   separately from the execution outcome. An unconfirmed cleanup stays visible.
+
+Run `node --test tests/compute-review.test.mjs` from the repository root.
+The detached trace checker exercises a subset of client transitions, including
+an unavailable lookup and cancellation. The role-map test checks all 39 labels
+against the proposal and its coverage file. Neither test sends input to a
+provider, assesses live authorization or verifies a PDF. The original offline
+suite identifies 26 partially covered clauses and 13 requiring review.
+
+### Relationship to recent Studio work
+
+[Studio 82d41af](https://github.com/open-manuscript-initiative/open-manuscript-studio/tree/82d41af73c1a926bbbe94c3a36a5c58d708e93eb)
+runs user-selected project code locally (ADR-043). A local calculation,
+a mechanics study and a GitHub backup are outside the delegated PDF profiles.
+A future scientific execution operation would need a separate capability,
+input closure, isolation rules, resource ceilings and result acceptance tests.
+A local run supplies no authority to transfer the project.
+
 ## Problem and proposed scope
 
 Document processing can run on a paired workstation, an institutional service or a separately selected provider. A client needs to know which operation and renderer it is using, what input and resource limits apply, what it has authorized, whether an uncertain submission executed, and whether returned bytes belong to that attempt. These questions remain distinct from the manuscript's scholarly meaning, the quality of its rendering and the authority to publish it.
@@ -65,7 +123,7 @@ Provider declarations of price, processing location and retention remain disting
 | Existing specification and reviewed version | Retained authority | Relationship proposed for 311 |
 |---|---|---|
 | [OMI-SPEC-310 — Platform API](/docs/specifications/platform-api/), Draft `0.2.0` | Authentication and authorization separation, scoped operations, idempotency, uncertain outcomes, bounded errors and version negotiation | Expected core dependency. The compute interface specializes selected API obligations into execution messages and lifecycle rules. It does not create a replacement general API model. |
-| [OMI-SPEC-350 — Capability and Conformance Model](/docs/specifications/capability-conformance-model/), Draft `0.2.0` | Capability declarations, claim scope, requirement coverage, evidence provenance and independence | Expected core dependency. Compute discovery and test records remain scoped declarations and observations. No universal capability, claim or certification schema is introduced by this reservation. |
+| [OMI-SPEC-350 — Capability and Conformance Model](/docs/specifications/capability-conformance-model/), Draft `0.3.0` | Capability declarations, claim scope, requirement coverage, evidence provenance and independence | Expected core dependency. Compute discovery and test records remain scoped declarations and observations. No universal capability, claim or certification schema is introduced by this reservation. |
 | [OMI-SPEC-240 — Rendering and Publication Profile Model](/docs/specifications/rendering-publication-profile-model/), Draft `0.4.0` | Profile/style semantics, rendering resources, notes and links, layout and output-quality evidence | Operation-specific dependency for rendering claims. A compute receipt may bind an invocation and its artifact, but cannot establish full fidelity, accessibility or PDF/X conformance. |
 | [OMI-SPEC-230 — Publishing Model](/docs/specifications/publishing-model/), Draft `0.4.0` | Release identity, accepted source revisions, build provenance, publication authority and delivery evidence | Handoff-specific dependency. A verified artifact can become input to a separately authorized publication workflow; compute completion does not publish it. |
 
@@ -111,9 +169,12 @@ The next review decisions are:
 5. Account for all applicable requirements and unresolved implementation gaps; conduct independent interoperability and operational review before making corresponding claims.
 6. When the [Specification Lifecycle](/docs/governance/specification-lifecycle/) Draft criteria are met, approve a separate activation change with an explicit normative version and matching registry metadata.
 
-An accepted reservation protects the subject's identity; it does not itself activate a Draft, approve a conformance suite, publish a release or authorize provider deployment. The existing 230, 240, 310 and 350 versions remain unchanged.
+An accepted reservation protects the subject's identity; it does not itself activate a Draft, approve a conformance suite, publish a release or authorize provider deployment. This reservation does not control the versions of 230, 240, 310 or 350.
 
 ## Change record
+
+2026-12-20 — Added an activation review and clause-to-role crosswalk for the
+proposed Draft 0.1.0. The package revision below identifies the historical submission.
 
 | Package revision | Date | Change |
 |---|---|---|

@@ -20,11 +20,11 @@ keywords:
 |---|---|
 | Document type | Governance template |
 | Status | Draft |
-| Version | 0.1.0 |
+| Version | 0.2.0 |
 | Normative language | English |
 | Applies to | New and substantially rewritten OMI specifications |
 | Responsible group | OMI maintainers |
-| Last updated | 2026-08-06 |
+| Last updated | 2026-12-20 |
 
 ## 1. Purpose
 
@@ -84,6 +84,21 @@ Profiles, registries, schemas, examples, and mapping documents SHOULD use this t
 10. Record unresolved design questions explicitly while the document remains pre-Stable.
 
 A placeholder MUST NOT remain in a document proposed for Review Candidate status.
+
+### 3.1 Updating a specification from implementation work
+
+Start with an observed change and its immutable source. Identify the smallest
+interoperability rule that another implementation can test. Keep user interface
+choices, deployment settings and product release dates in implementation notes.
+For each proposed rule, record the affected role, stable requirement ID, an
+observable result, a counterexample and the remaining uncertainty. Preserve
+existing IDs when adding coverage. Record a mapping for splits or retirements.
+
+Before review, reconcile the canonical registry, translated version tables,
+implementation matrix and generated requirement inventory. Retain dated runs
+under their original source, environment and suite. If the change only adds
+evidence, explain why the specification and interchange versions stay fixed.
+A reserved proposal uses proposal-local labels until activation.
 
 ## 4. Placeholder conventions
 
@@ -288,7 +303,7 @@ A conformance claim SHOULD identify:
 
 ### 3.3 Requirement identifiers
 
-<!-- Assign stable identifiers by Review Candidate status. -->
+<!-- Place each stable requirement declaration at the start of its own paragraph for inventory extraction. -->
 
 **REQ-<CODE>-001:** <FIRST TESTABLE NORMATIVE REQUIREMENT>.
 
@@ -362,8 +377,8 @@ The diagram is informative. Normative behaviour is defined by the prose requirem
 
 #### 8.1.1 Invariants
 
-- **REQ-<CODE>-010:** <TESTABLE INVARIANT>.
-- **REQ-<CODE>-011:** <TESTABLE INVARIANT>.
+**REQ-<CODE>-010:** <TESTABLE INVARIANT>.
+**REQ-<CODE>-011:** <TESTABLE INVARIANT>.
 
 #### 8.1.2 Relationships
 
@@ -398,6 +413,13 @@ A conforming <PROCESSOR ROLE> MUST process the input in this order:
 ### 9.4 Determinism and implementation-defined behaviour
 
 <STATE WHICH RESULTS MUST BE DETERMINISTIC AND WHICH CHOICES MAY BE IMPLEMENTATION-DEFINED>.
+
+### 9.5 Execution and data boundaries
+
+<For each operation identify the initiating actor, execution location, required
+authorization, data leaving the device, retained data and cleanup. Specify the
+outcome on cancellation, uncertain completion or unavailable dependencies.
+If no processing or transfer occurs, explain why this section does not apply.>
 
 ## 10. Validation and error handling
 
@@ -467,6 +489,12 @@ The following compatibility dimensions apply:
 
 <DEFINE MIGRATION EXPECTATIONS, VERSION DETECTION, AND FAILURE BEHAVIOUR>.
 
+| Source version | Target version | Preserved identity and unknown data | Loss or refusal | Recovery check |
+|---|---|---|---|---|
+| <SOURCE> | <TARGET> | <FIELDS> | <DIAGNOSTIC> | <REOPEN ORIGINAL OR VERIFY MIGRATION> |
+
+Record specification, schema, profile, suite and transport versions separately.
+
 ### 12.5 Deprecation
 
 <DEFINE DEPRECATION NOTICE, REPLACEMENT, SUPPORT WINDOW, AND EARLIEST REMOVAL VERSION>.
@@ -506,8 +534,8 @@ This specification has been reviewed for risks involving:
 
 ### 14.2 Requirements
 
-- **REQ-<CODE>-200:** <SECURITY OR INTEGRITY REQUIREMENT>.
-- **REQ-<CODE>-201:** <PRIVACY OR ACCESS-CONTROL REQUIREMENT>.
+**REQ-<CODE>-200:** <SECURITY OR INTEGRITY REQUIREMENT>.
+**REQ-<CODE>-201:** <PRIVACY OR ACCESS-CONTROL REQUIREMENT>.
 
 <!--
 When no specification-specific risk is known, retain this section and state:
@@ -592,6 +620,19 @@ Link to the implementation status matrix when available.
 | Implementation | Version | Conformance class | Specification version | Status | Notes |
 |---|---|---|---|---|---|
 | <IMPLEMENTATION> | <VERSION> | <CLASS> | <VERSION> | <Experimental / Partial / Complete> | <NOTES> |
+
+### 20.1 Reproducible evidence
+
+| Requirement and role | Source commit and path | Schema and suite revision | Fixture and digest | Action | Expected outcome |
+|---|---|---|---|---|---|
+| <ID AND ROLE> | <IMMUTABLE SOURCE> | <EXACT VERSIONS> | <VALID INPUT> | <COMMAND> | <OBSERVABLE RESULT> |
+| <SAME ID AND ROLE> | <IMMUTABLE SOURCE> | <EXACT VERSIONS> | <INVALID INPUT> | <COMMAND> | <DIAGNOSTIC AND PRESERVATION> |
+
+<Identify each tested module, resource version, runner, build, environment,
+timestamp and metric with units or tolerance. Link a machine-readable run
+where available. Separate observed results, skipped cases, missing evidence,
+known implementation deviations and independent review. Use synthetic inputs
+or approved public fixtures. If a schema or test does not apply, explain why.>
 
 ## 21. Unresolved issues
 
@@ -766,7 +807,7 @@ A Stable document MUST NOT retain an “Unresolved issues” section containing 
 
 ## 12. Pull-request checklist
 
-A pull request adding a specification SHOULD confirm:
+A pull request adding or revising a specification SHOULD confirm the following.
 
 ### Identity and registry
 
@@ -783,6 +824,14 @@ A pull request adding a specification SHOULD confirm:
 - [ ] Central terminology is used consistently.
 - [ ] Normative requirements are testable.
 - [ ] Error handling and unknown-extension behaviour are defined.
+
+### Implementation evidence
+
+- [ ] The affected roles, stable IDs and immutable source revisions are recorded.
+- [ ] Positive and negative cases have expected outcomes and reproducible commands.
+- [ ] Local execution, delegation, transfer and publication permissions are distinguished where applicable.
+- [ ] Updated inventories preserve historical results and expose untested behaviour.
+- [ ] Translations and case mappings match the proposed version.
 
 ### Compatibility and risk
 
@@ -808,6 +857,11 @@ A pull request adding a specification SHOULD confirm:
 - [ ] The pull-request description classifies the change and its compatibility impact.
 
 ## 13. Maintenance
+
+Revision 0.2.0 (2026-12-20) adds evidence records, execution boundaries and
+migration checks to the existing 23 sections. Apply these additions to new
+specifications and at the next substantial revision of existing ones. Existing
+versions and historical results retain their original scope.
 
 This template is governed by the Specification Lifecycle, Versioning Policy, and Specification Style Guide.
 
