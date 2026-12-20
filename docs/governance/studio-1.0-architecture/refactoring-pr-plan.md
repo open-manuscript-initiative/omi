@@ -8,6 +8,19 @@ description: Dependency-aware plan of small, testable, reversible pull requests 
 
 The [current 1.0 roadmap](../../roadmap-to-omi-1.0/) lists the evidence for the current candidate and the remaining acceptance work. The dated checkpoints below record the findings at the time of each review.
 
+## Code authoring, local execution and research projects — 2026-12-20
+
+[Studio #1572](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/6ac6728a57b743fa114fe7ae3dfb7161a2af8efb) · [#1574](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/4c5f0f5f53f532ea0c0aa998cbcfc3674c9b04fc) · [#1576](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/6f90f40a95f92f8115b967cefb3f2cc656d72806) · [#1585](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/401c9c248f913a685737056c7f56bb43e403898a) · [#1586](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/727016865c5c60bd612790e7b2288aac3eba2daf)
+
+1. Publish the separate experimental code-authoring profile and pin its bytes in Studio; validate working and historical snapshots with synthetic negative and compatibility tests. Do not rewrite retained revisions.
+2. Bound paused execution and prove cancellation, memory, input and output limits; keep local runtimes Preview across native/web until actual hostile-corpus and device evidence.
+3. Contain GitHub package admission at the transport and UI boundaries, preserve explicit source review and Git head preconditions, and reject shared manuscript uploads pending a reviewed disclosure grant.
+4. Adopt Draft 360 for Mechanics project JSON and project-ID cache selection while retaining case-file exchange and legacy recovery. Test project switching, malformed pointers, opaque resources and exact reviewed contribution.
+5. Run exact-candidate CI, retain every existing mandatory workflow/archive, and review public/anonymous projections and live provider acceptance independently.
+
+Status: proposed companion Studio repair; verify merge, exact-candidate CI and deployment/device/provider evidence separately. No core schema or container version bump, database migration, new Studio API endpoint or change to mandatory E02 workflow classes. Preserve author editing.
+
+
 ## ReadCube integration boundary — 2026-12-19
 
 - **ADR-008/014/015/017/019:** review [Studio #1573](https://github.com/open-manuscript-initiative/open-manuscript-studio/pull/1573) ([proposed source](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/6f95a043a8b434cb61d64105ccc13a25cde2f18b)) against the drift introduced by [Studio #1571](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/6f98d24957ad35df94eed6db962f63a7e88c0696). Keep file exchange and reviewed citation updates. Require identical admission on both API mounts, exact Zod/OpenAPI regeneration, negative missing/replayed/expired/cross-account/destination/connection-changed grant tests, allow-listed response and credential/audit privacy tests. A grant is limited to one personal library pull and never authorizes manuscript or confidential disclosure.

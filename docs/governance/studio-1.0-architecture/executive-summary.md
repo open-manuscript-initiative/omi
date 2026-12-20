@@ -8,6 +8,15 @@ description: Executive summary of the Open Manuscript Studio 1.0 target architec
 
 The [current 1.0 roadmap](../../roadmap-to-omi-1.0/) lists the evidence for the current candidate and the remaining acceptance work. The dated checkpoints below record the findings at the time of each review.
 
+## Code authoring, local execution and research projects — 2026-12-20
+
+[Studio #1572](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/6ac6728a57b743fa114fe7ae3dfb7161a2af8efb) · [#1574](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/4c5f0f5f53f532ea0c0aa998cbcfc3674c9b04fc) · [#1576](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/6f90f40a95f92f8115b967cefb3f2cc656d72806) · [#1585](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/401c9c248f913a685737056c7f56bb43e403898a) · [#1586](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/727016865c5c60bd612790e7b2288aac3eba2daf)
+
+Preserve the newly merged scientific code editor, local runtime, GitHub workflow and Mechanics solver. A separate experimental code-authoring schema and runtime validation close the persistence ambiguity without changing canonical OMI 0.3 or restricting author editing. Treat local execution and GitHub as Preview pending platform/provider evidence; bound suspended guests, restrict full OMI uploads to private repositories/local projects and deny shared manuscript uploads without authority. Mechanics adopts the Draft 360 project envelope and project-specific local cache. No new mandatory release workflow or promotion claim.
+
+Status: proposed companion Studio repair; verify merge, exact-candidate CI and deployment/device/provider evidence separately. No core schema or container version bump, database migration, new Studio API endpoint or change to mandatory E02 workflow classes. Preserve author editing.
+
+
 ## ReadCube personal library access — 2026-12-19
 
 The new local ReadCube file exchange and optional Enterprise library pull ([Studio #1571](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/6f98d24957ad35df94eed6db962f63a7e88c0696)) can coexist with Studio's authoritative bibliographic model. The gap is API versioning and separately bounded integration authority. [Studio #1573](https://github.com/open-manuscript-initiative/open-manuscript-studio/pull/1573) ([proposed source](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/6f95a043a8b434cb61d64105ccc13a25cde2f18b)) proposes additive v1, a one-use personal metadata grant, shared legacy admission, scoped encrypted credentials and content-free audit. Keep explicit local review and stable citation IDs; no manuscript/review disclosure or external writes. Enterprise is Preview until actual licensed-service and native-device acceptance. Merge and full candidate evidence remain outstanding; server and clients need coordinated deployment, but there is no core/container or database migration and no change to the mandatory release gate inventory.
