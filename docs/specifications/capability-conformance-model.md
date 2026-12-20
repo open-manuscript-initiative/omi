@@ -325,8 +325,8 @@ The other 24 remain unmapped in this suite.
 
 The experimental `urn:omi:profile:case-coverage-review:0.2.0` retains the
 plan and run fields above and requires the same `scope` object in both.
-An [example scope](/examples/module-assessment/scope-1.json) and a
-[closed scope schema](/schemas/module-assessment-scope-1.schema.json) specify
+An [example scope](https://openmanuscript.org/examples/module-assessment/scope-1.json) and a
+[closed scope schema](https://openmanuscript.org/schemas/module-assessment-scope-1.schema.json) specify
 the fields. The reviewer supplies the expected scope independently, including
 the role, environment identifier and evidence class. The plan role must match.
 Use `node scripts/review-case-coverage.mjs PLAN RUN BUILD EXPECTED_SCOPE.json`.

@@ -13,7 +13,7 @@
     {
       "identifier": "OMI-SPEC-350",
       "version": "0.3.0",
-      "sourceSha256": "0b44c7471273f787ec3c2f9844012e55b490a6e45a9e03a1772bb717c2e1fc9d",
+      "sourceSha256": "e7dcaf9d1c5a888ca7d04ed7197f144cb7c10bff6e1bc27d9452d26c2d289269",
       "classification": "related",
       "addedRequirements": [
         "REQ-CON-039",
@@ -28,7 +28,7 @@
     {
       "identifier": "OMI-SPEC-360",
       "version": "0.3.0",
-      "sourceSha256": "7ad48b4a4ce0de4c467dd4e7aef1b993a49944afd4b5a8afcff75d7cf887e918",
+      "sourceSha256": "8cd43011caf090114db77d861884079158c7fabc82dcc18f431e1c29e86ee4e2",
       "classification": "related",
       "addedRequirements": [
         "REQ-PRJ-025",

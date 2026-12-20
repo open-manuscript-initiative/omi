@@ -11,7 +11,7 @@ description: Nichtnormativer deutschsprachiger Überblick über den Entwurf OMI-
 
 **Diese Seite ist eine informative Zusammenfassung und keine vollständige normative Übersetzung.** Maßgeblich ist die [englische Fassung von OMI-SPEC-350](https://openmanuscript.org/docs/specifications/capability-conformance-model/) mit den Anforderungen `REQ-CON-001` bis `REQ-CON-041`. Die Veröffentlichung stellt keine Zertifizierung dar.
 
-`REQ-CON-039–041` binden Ergebnisse an Modul, Ressourcenversion, Vorgang und Umgebung. Die [synthetische Prüfung](/examples/module-assessment/scope-1.json) erfasst eine lokale Änderung im Mechanikmodul. Sie belegt keine Ausführung bei einem Dienstleister. Frühere Ergebnisse bleiben getrennt erhalten.
+`REQ-CON-039–041` binden Ergebnisse an Modul, Ressourcenversion, Vorgang und Umgebung. Die [synthetische Prüfung](https://openmanuscript.org/examples/module-assessment/scope-1.json) erfasst eine lokale Änderung im Mechanikmodul. Sie belegt keine Ausführung bei einem Dienstleister. Frühere Ergebnisse bleiben getrennt erhalten.
 
 Das Referenzwerkzeug zum Entwurf 0.2.0 bindet einen gemeldeten Lauf an die Anforderungsliste der identifizierten Quellfassung, die Testplandatei und den angegebenen Build. Der Bericht weist für jede Anforderung die einzelnen Ergebnisse und fehlende Testfälle aus.
 

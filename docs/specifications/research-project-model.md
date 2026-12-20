@@ -29,7 +29,7 @@ keywords:
 | Replaced by | None |
 | Depends on | OMI-SPEC-120, OMI-SPEC-140, OMI-SPEC-160, OMI-SPEC-180, OMI-SPEC-320, OMI-SPEC-330 |
 | Used by | Studio genealogy/network and mechanics inline adapters (partial) |
-| Schemas | [Draft envelope schema](/schemas/research-project-0.1.schema.json) |
+| Schemas | [Draft envelope schema](https://openmanuscript.org/schemas/research-project-0.1.schema.json) |
 | Profiles | Research Project Core (proposed) |
 | Implementation status | Inline JSON and project-scoped caches. See section 20 for the scope of each adapter. |
 | Issue tracker | OMI specification issues |
@@ -355,7 +355,7 @@ actual digest.
 
 ### 17.2 Editing one study in a mixed project
 
-The [synthetic project](/examples/research-project/mechanics-1.json) contains
+The [synthetic project](https://openmanuscript.org/examples/research-project/mechanics-1.json) contains
 a six-metre beam, a graph and an unknown resource. For a payload-only edit,
 select the mechanics descriptor by project and resource ID, change the load
 from −12 to −9 kN and reopen the saved file. The graph and unknown resource
@@ -398,7 +398,7 @@ The coordinated Studio repair writes the canonical `omi-research-project` /
 `schemaVersion: "omi-research-graph/1"`, plus opaque inline resources retained
 without interpretation. It preserves unknown envelope and descriptor members,
 resource IDs, project identity and `createdAt` across supported graph edits.
-The independent [golden example](/examples/research-project/0.1.json) is shared
+The independent [golden example](https://openmanuscript.org/examples/research-project/0.1.json) is shared
 with Studio and checked against the canonical schema. Validators are generated
 at build time and the exact canonical schema/fixture bytes are commit/checksum-pinned.
 

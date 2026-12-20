@@ -48,7 +48,7 @@ to this Reserved identifier.
 
 ### Role and applicability map
 
-The [machine-readable review map](/examples/open-compute/role-map-1.json)
+The [machine-readable review map](https://openmanuscript.org/examples/open-compute/role-map-1.json)
 assigns every proposal clause to review roles and related parent requirements.
 The map identifies review duties. It grants no waiver and does not imply full
 coverage of a parent model. Apply the clause's own profile conditions first.

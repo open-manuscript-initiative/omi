@@ -172,7 +172,7 @@ The [December 14 Studio reconciliation](./implementation-status-matrix.md#studio
 
 The Reserved OMI-SPEC-311 entry has no accepted normative version. Its canonical page records the allocation scope and links to the exploratory proposal package; it does not establish an implementation conformance target. The profiles, schemas and tests share this one specification identity.
 
-The [December 20 review](/docs/specifications/open-compute-interface/#activation-review) maps 39 proposed clauses to six roles. It examines how a client can recover from an uncertain submission without uploading the document again. The [role map](/examples/open-compute/role-map-1.json) links the proposals to requirements in the active Drafts.
+The [December 20 review](/docs/specifications/open-compute-interface/#activation-review) maps 39 proposed clauses to six roles. It examines how a client can recover from an uncertain submission without uploading the document again. The [role map](https://openmanuscript.org/examples/open-compute/role-map-1.json) links the proposals to requirements in the active Drafts.
 
 ## 7. Dependency registry
 
@@ -434,11 +434,11 @@ Studio implementation profiles (proposed, 2026-12-15); these allocate no specifi
 - ADR-040: [`visual.imageEditing` v1](/schemas/studio-image-authoring-1.schema.json)
 - ADR-040: [`visual.imageEditing` v2](/schemas/studio-image-authoring-2.schema.json) (2026-12-16)
 - ADR-040: [`visual.imageEditing` v3](/schemas/studio-image-authoring-3.schema.json) (2026-12-17)
-- SPEC-350: [`case-coverage-review/0.2.0`](/schemas/module-assessment-scope-1.schema.json) · [JSON](/examples/module-assessment/scope-1.json)
-- SPEC-360: [`org.omi.mechanics/1`](/examples/research-project/mechanics-1.json)
-- ADR-043: [`studio-code-authoring/1`](/schemas/studio-code-authoring-1.schema.json) · [JSON](/examples/studio-code-authoring/1.json)
-- ADR-041: [`omi-jats-images/1`](/schemas/omi-jats-images-1.schema.json) · [JSON](/examples/omi-jats-images-1.json)
-- ADR-041: [`omi-svg-static/1`](/profiles/omi-svg-static-v1.json) · [SVG tests](/examples/omi-svg-static-v1.json)
+- SPEC-350: [`case-coverage-review/0.2.0`](https://openmanuscript.org/schemas/module-assessment-scope-1.schema.json) · [JSON](https://openmanuscript.org/examples/module-assessment/scope-1.json)
+- SPEC-360: [`org.omi.mechanics/1`](https://openmanuscript.org/examples/research-project/mechanics-1.json)
+- ADR-043: [`studio-code-authoring/1`](https://openmanuscript.org/schemas/studio-code-authoring-1.schema.json) · [JSON](https://openmanuscript.org/examples/studio-code-authoring/1.json)
+- ADR-041: [`omi-jats-images/1`](https://openmanuscript.org/schemas/omi-jats-images-1.schema.json) · [JSON](https://openmanuscript.org/examples/omi-jats-images-1.json)
+- ADR-041: [`omi-svg-static/1`](https://openmanuscript.org/profiles/omi-svg-static-v1.json) · [SVG tests](https://openmanuscript.org/examples/omi-svg-static-v1.json)
 
 ## 20. Implementation status
 

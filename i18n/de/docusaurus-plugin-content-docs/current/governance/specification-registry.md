@@ -426,8 +426,8 @@ Vorgeschlagene Studio-Implementierungsprofile (kein neuer Spezifikationsidentifi
 - ADR-040: [`visual.imageEditing` v1](/schemas/studio-image-authoring-1.schema.json)
 - ADR-040: [`visual.imageEditing` v2](/schemas/studio-image-authoring-2.schema.json) (2026-12-16)
 - ADR-040: [`visual.imageEditing` v3](/schemas/studio-image-authoring-3.schema.json) (2026-12-17)
-- ADR-041: [`omi-jats-images/1`](/schemas/omi-jats-images-1.schema.json) · [JSON](/examples/omi-jats-images-1.json)
-- ADR-041: [`omi-svg-static/1`](/profiles/omi-svg-static-v1.json) · [SVG-Tests](/examples/omi-svg-static-v1.json)
+- ADR-041: [`omi-jats-images/1`](https://openmanuscript.org/schemas/omi-jats-images-1.schema.json) · [JSON](https://openmanuscript.org/examples/omi-jats-images-1.json)
+- ADR-041: [`omi-svg-static/1`](https://openmanuscript.org/profiles/omi-svg-static-v1.json) · [SVG-Tests](https://openmanuscript.org/examples/omi-svg-static-v1.json)
 
 ## 20. Stand der Umsetzung
 

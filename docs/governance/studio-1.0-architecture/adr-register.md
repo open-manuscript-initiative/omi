@@ -47,7 +47,7 @@ Status: proposed companion Studio repair; verify merge, exact-candidate CI and d
 
 **ADR-040 — Image authoring v1 (proposed; ADR-001/003/004/008/018/023/035).** Use the [versioned extension](/schemas/studio-image-authoring-1.schema.json) at `visual.imageEditing`, not editor JSON or a new container. Keep original, optional editable vector and derived asset distinct. Unknown edits must not be silently rewritten. Revisit before a breaking edit or promotion to the core schema.
 
-**ADR-041 — JATS image delivery v1 (proposed; ADR-009/010/014/015/017/038).** Negotiate [image capability](/schemas/omi-jats-images-1.schema.json) and [static SVG](/profiles/omi-svg-static-v1.json) for the inspected publication. A capability grants neither write permission nor publication. Revisit before changing admissible bytes, destination scope or access policy.
+**ADR-041 — JATS image delivery v1 (proposed; ADR-009/010/014/015/017/038).** Negotiate [image capability](https://openmanuscript.org/schemas/omi-jats-images-1.schema.json) and [static SVG](https://openmanuscript.org/profiles/omi-svg-static-v1.json) for the inspected publication. A capability grants neither write permission nor publication. Revisit before changing admissible bytes, destination scope or access policy.
 
 **ADR-009/019.** Keep strict PDF vector diagnostics separate from E02. Unit checks and a reproducible fixture do not attest to the rendered geometry, colour or PDF/X conformance.
 

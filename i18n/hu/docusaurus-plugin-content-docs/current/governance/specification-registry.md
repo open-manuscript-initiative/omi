@@ -174,7 +174,7 @@ A [december 14-i összevetés](./implementation-status-matrix.md#studio-reconcil
 
 A fenntartott OMI-SPEC-311 bejegyzésnek még nincs elfogadott normatív verziója. Kanonikus oldala a foglalás hatókörét rögzíti, és a feltáró javaslatcsomagra hivatkozik; implementációs megfelelőségi célt nem hoz létre. A profilok, sémák és tesztek ugyanahhoz az egy specifikációazonosítóhoz tartoznak.
 
-A [december 20-i felülvizsgálat](/docs/specifications/open-compute-interface/#activation-review) a javaslat 39 pontját hat szerepkörhöz rendeli. Külön vizsgálja, hogyan kérdezheti le a kliens egy bizonytalan kimenetelű beküldés állapotát a dokumentum ismételt feltöltése nélkül. A [géppel olvasható táblázat](/examples/open-compute/role-map-1.json) az aktív tervezetek kapcsolódó követelményeit is feltünteti.
+A [december 20-i felülvizsgálat](/docs/specifications/open-compute-interface/#activation-review) a javaslat 39 pontját hat szerepkörhöz rendeli. Külön vizsgálja, hogyan kérdezheti le a kliens egy bizonytalan kimenetelű beküldés állapotát a dokumentum ismételt feltöltése nélkül. A [géppel olvasható táblázat](https://openmanuscript.org/examples/open-compute/role-map-1.json) az aktív tervezetek kapcsolódó követelményeit is feltünteti.
 
 ## 7. Függőségi regiszter
 
@@ -436,11 +436,11 @@ A Studio javasolt megvalósítási profiljai (2026-12-15). Nem kapnak új specif
 - ADR-040: [`visual.imageEditing` v1](/schemas/studio-image-authoring-1.schema.json)
 - ADR-040: [`visual.imageEditing` v2](/schemas/studio-image-authoring-2.schema.json) (2026-12-16)
 - ADR-040: [`visual.imageEditing` v3](/schemas/studio-image-authoring-3.schema.json) (2026-12-17)
-- SPEC-350: [`case-coverage-review/0.2.0`](/schemas/module-assessment-scope-1.schema.json) · [JSON](/examples/module-assessment/scope-1.json)
-- SPEC-360: [`org.omi.mechanics/1`](/examples/research-project/mechanics-1.json)
-- ADR-043: [`studio-code-authoring/1`](/schemas/studio-code-authoring-1.schema.json) · [JSON](/examples/studio-code-authoring/1.json)
-- ADR-041: [`omi-jats-images/1`](/schemas/omi-jats-images-1.schema.json) · [JSON](/examples/omi-jats-images-1.json)
-- ADR-041: [`omi-svg-static/1`](/profiles/omi-svg-static-v1.json) · [SVG tests](/examples/omi-svg-static-v1.json)
+- SPEC-350: [`case-coverage-review/0.2.0`](https://openmanuscript.org/schemas/module-assessment-scope-1.schema.json) · [JSON](https://openmanuscript.org/examples/module-assessment/scope-1.json)
+- SPEC-360: [`org.omi.mechanics/1`](https://openmanuscript.org/examples/research-project/mechanics-1.json)
+- ADR-043: [`studio-code-authoring/1`](https://openmanuscript.org/schemas/studio-code-authoring-1.schema.json) · [JSON](https://openmanuscript.org/examples/studio-code-authoring/1.json)
+- ADR-041: [`omi-jats-images/1`](https://openmanuscript.org/schemas/omi-jats-images-1.schema.json) · [JSON](https://openmanuscript.org/examples/omi-jats-images-1.json)
+- ADR-041: [`omi-svg-static/1`](https://openmanuscript.org/profiles/omi-svg-static-v1.json) · [SVG tests](https://openmanuscript.org/examples/omi-svg-static-v1.json)
 
 ## 20. Megvalósítási állapot
 

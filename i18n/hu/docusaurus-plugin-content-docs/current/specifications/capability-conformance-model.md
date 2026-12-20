@@ -11,7 +11,7 @@ description: Az OMI-SPEC-350 Draft 0.3.0 magyar nyelvű, tájékoztató áttekin
 
 **Ez magyar nyelvű, tájékoztató összefoglaló, nem teljes normatív fordítás.** A hiteles [angol OMI-SPEC-350](https://openmanuscript.org/docs/specifications/capability-conformance-model/) `REQ-CON-001`–`REQ-CON-041` követelményeket tartalmaz. A tervezet közzététele nem jelent tanúsítást.
 
-A `REQ-CON-039–041` szerint egy modul eredménye csak az ellenőrzött műveletre, erőforrásverzióra és környezetre érvényes. A [mintában](/examples/module-assessment/scope-1.json) a mechanikai modul helyi szerkesztését mesterséges adatokon vizsgáljuk. Ezzel nem igazolható egy szolgáltatónál végrehajtott számítás. A korábbi méréseket külön kell megőrizni.
+A `REQ-CON-039–041` szerint egy modul eredménye csak az ellenőrzött műveletre, erőforrásverzióra és környezetre érvényes. A [mintában](https://openmanuscript.org/examples/module-assessment/scope-1.json) a mechanikai modul helyi szerkesztését mesterséges adatokon vizsgáljuk. Ezzel nem igazolható egy szolgáltatónál végrehajtott számítás. A korábbi méréseket külön kell megőrizni.
 
 ## Mit old meg?
 

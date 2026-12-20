@@ -14,7 +14,7 @@ A 041-es számot az eredeti JATS-képátadási döntés tartja meg. A #392-ben u
 
 **ADR-042 — GitHub-adatcsere (javaslat).** A kijelölt források átadásához külön jóváhagyás szükséges. A teljes projekt csak saját, meg nem osztott helyi példányból menthető privát tárolóba.
 
-**ADR-043 — Helyi kódszerkesztés és tudományos számítás (javaslat).** A [kísérleti séma](/schemas/studio-code-authoring-1.schema.json) a mentett kódadatokat írja le. A helyi futtatás erőforráskorlátai, a külső számítás engedélyezése és a publikálás külön vizsgálandó.
+**ADR-043 — Helyi kódszerkesztés és tudományos számítás (javaslat).** A [kísérleti séma](https://openmanuscript.org/schemas/studio-code-authoring-1.schema.json) a mentett kódadatokat írja le. A helyi futtatás erőforráskorlátai, a külső számítás engedélyezése és a publikálás külön vizsgálandó.
 
 ## V3 képprofil, helyi HTR és kiadási átadás — 2026-12-17
 
@@ -36,7 +36,7 @@ A 041-es számot az eredeti JATS-képátadási döntés tartja meg. A #392-ben u
 
 **ADR-040 — Képszerkesztés v1 (javaslat; ADR-001/003/004/008/018/023/035).** A `visual.imageEditing` [verziózott kiterjesztés](/schemas/studio-image-authoring-1.schema.json). Az eredeti, a választható szerkeszthető vektor és a származtatott kép külön marad. Ismeretlen szerkesztési adatot tilos észrevétlenül átírni. Inkompatibilis módosítás vagy az alapsémába emelés előtt új döntés szükséges.
 
-**ADR-041 — JATS-képek átadása v1 (javaslat; ADR-009/010/014/015/017/038).** A [képképességet](/schemas/omi-jats-images-1.schema.json) és a [statikus SVG-profilt](/profiles/omi-svg-static-v1.json) az adott publikációra kell egyeztetni. A képesség nem ad írási vagy közzétételi jogot. A megengedett tartalom, cél vagy hozzáférés változásakor felülvizsgálandó.
+**ADR-041 — JATS-képek átadása v1 (javaslat; ADR-009/010/014/015/017/038).** A [képképességet](https://openmanuscript.org/schemas/omi-jats-images-1.schema.json) és a [statikus SVG-profilt](https://openmanuscript.org/profiles/omi-svg-static-v1.json) az adott publikációra kell egyeztetni. A képesség nem ad írási vagy közzétételi jogot. A megengedett tartalom, cél vagy hozzáférés változásakor felülvizsgálandó.
 
 **ADR-009/019.** A szigorú PDF-vektorvizsgálat külön marad az E02-től. Az egységteszt és a reprodukálható minta nem igazolja a nyomdai geometriát, a színhűséget vagy a PDF/X-megfelelést.
 
