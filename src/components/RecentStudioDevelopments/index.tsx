@@ -20,6 +20,9 @@ export default function RecentStudioDevelopments() {
                 <Link to={href}>{title}</Link>
               </h3>
               <p>{description}</p>
+              {i18n.currentLocale === 'hu' && href === '/docs/studio/research-modules' && (
+                <a href="/hu/kutatasi-modulok/">Modulnyilvántartás és tesztek</a>
+              )}
             </div>
           </article>
         ))}

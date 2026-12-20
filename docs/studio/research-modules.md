@@ -7,13 +7,13 @@ slug: /studio/research-modules
 
 # Research modules in Open Manuscript Studio
 
-**Updated 18 December 2026:** verified against the [Studio source](https://github.com/open-manuscript-initiative/open-manuscript-studio/tree/75a034674502987663c22c1230ef25775698b35d) (1.0.0-rc.14 development branch). This guide describes the implemented source capabilities; consult [current status](/status) for verified deployed and distributed builds.
+**Updated 20 December 2026:** verified against the [Studio source](https://github.com/open-manuscript-initiative/open-manuscript-studio/tree/82d41af73c1a926bbbe94c3a36a5c58d708e93eb) (1.0.0-rc.14 development branch). This guide describes the implemented source capabilities; consult [current status](/status) for verified deployed and distributed builds.
 
 Studio's optional research modules support discipline-specific work before and alongside manuscript authoring. Enable the modules you need in **Research → Modules** or the research module settings. The installation administrator controls the availability list; each account selects its active modules for the workspace. The manuscript toolbar's research icon also opens the research dock where supported: choose an active module and change its display order.
 
 ## Available modules
 
-The current built-in catalogue contains **19 modules**. They are listed below alphabetically by localized name. Cultural heritage is integrated into Archaeology, rather than a separate module. Transkribus is an optional tool within Critical text edition, rather than a twentieth module.
+The current built-in catalogue contains **20 modules**. They are listed below alphabetically by localized name. Cultural heritage is integrated into Archaeology, rather than a separate module. Transkribus is an optional tool within Critical text edition, rather than a twentieth module.
 
 | Module | Current capabilities |
 | --- | --- |
@@ -25,7 +25,8 @@ The current built-in catalogue contains **19 modules**. They are listed below al
 | **History and Archives** | Search Europeana and the U.S. National Archives Catalog within Studio. Select further archives, including eLevéltár, Romanian National Archives, Italian Archivi Nazionali (ICAR), SIUSA and other European portals, for external discovery. |
 | **Legal sources and citations** | Keep citations, jurisdictions, dates, source links and saved text versions; compare two versions. External EUR-Lex, InfoCuria, UN Treaty Collection, Roman-law and Vatican canon-law searches. |
 | **Literary Studies** | Import TXT/Markdown, record editions, sources and rights; annotate motifs, narrative, poetics and intertextual links; compare works, search concordances and word frequencies. JSON project and annotation CSV export. |
-| **Mathematics** | Compose LaTeX formulas with templates for fractions, roots, sums, integrals, matrices and more, and a rendered preview; insert editable equations with optional labels and captions into the manuscript. This is formula authoring, not a computer algebra system. |
+| **Mathematics** | Compose LaTeX formulas with templates for fractions, roots, sums, integrals, matrices and more, and a rendered preview; insert editable equations with optional labels and captions into the manuscript. Edit function plots with saved expressions and samples. |
+| **Mechanics** | Analyse beams, trusses, deflection and vibration. Explore linear finite elements, stress transformations with the Mohr circle and ideal Euler buckling. |
 | **Medical and Health Sciences** | Document study design, registration, interventions, comparators, endpoints, aggregate outcomes, adverse events and ethics. Search PubMed, Europe PMC and ClinicalTrials.gov; select provisional bibliographic references for review. JSON export; no patient database or diagnostic tool. |
 | **Musicology** | Import uncompressed MusicXML and supported MIDI note events; catalogue musical events with measure, beat, part, pitch, duration and recording time. JSON export; external RISM and MusicBrainz searches. No score rendering. |
 | **Palaeography and handwriting recognition** | Work with scans and PDF pages; verify specimens, detect, straighten and adjust lines, divide words and letter groups, compare similar forms and review transcriptions. Experimental local HTR models can be trained, compared on reserved test pages and saved separately. JSON project and TXT reading exports. Every suggestion requires expert review. |
@@ -36,6 +37,35 @@ The current built-in catalogue contains **19 modules**. They are listed below al
 | **Social research data and methods** | Document research design and ethics, maintain a codebook and code selected transcript passages. ERIC and OpenAlex search; use only anonymized research data. |
 | **Spatial research and GIS** | Manage spatial features, periods, coordinates, source references and notes. Import/export GeoJSON; coordinates use WGS 84. A research-data workspace, not a full GIS desktop application. |
 | **Statistical Analysis and Data** | Import CSV/TSV or laboratory measurements; plan sample size and randomization, record a study design and deviations, calculate descriptive statistics, histograms, Welch's t-test, one-way ANOVA and linear regression. JSON report and randomization CSV; external Eurostat and EU national statistical office searches. |
+
+## Compare two loads in Mechanics {/* #mechanics */}
+
+1. Open the default **Mechanics** model. A 12 kN point load acts at the centre of a 6 m simply supported beam. Each support carries 6 kN and the bending moment at midspan is 18 kN·m.
+2. Duplicate the case. Remove the point load and apply a uniform downward load of −2 kN/m over the full span. The reactions stay the same while the maximum bending moment drops to 9 kN·m.
+3. Save the case with its source. Preview the excerpt under **Insert → Research modules**. If the load changes, insert a new snapshot. Keep the JSON file to reproduce the calculation.
+
+The linear finite element beam model assumes a solid rectangular section. The Euler load assumes an ideal straight member under concentric compression. These calculations alone cannot establish design code compliance. [Mechanics guide in Hungarian](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/82d41af73c1a926bbbe94c3a36a5c58d708e93eb/docs/mechanics.hu.md)
+
+## Project code and linked results {/* #code-results */}
+
+Choose **New project** to work with multiple source files. Check the project for missing files and circular dependencies. Select the entry file and start a local run on your device.
+
+Try this in the Studio Python runtime to plot two curves.
+
+```python
+import omi
+omi.plot(["sin(x)", "cos(x)"], -6.28, 6.28)
+```
+
+To draw the same plot without code, open **Insert → Research modules → Mathematics** and enter `sin(x)` and `cos(x)` on separate lines in the function plot editor. Up to four curves can share the same axes. Studio saves the expressions and samples with the manuscript. Check narrow peaks and discontinuities manually because sampling can miss them.
+
+Link a table or chart to a code block to compare results after a new run. Review the differences before applying an update. You can send selected source files to GitHub after approval. Uploading a complete `.omi` backup requires a private repository and your own local, unshared project. [Code editor guide in Hungarian](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/82d41af73c1a926bbbe94c3a36a5c58d708e93eb/docs/code-editor.hu.md)
+
+## Exchange references with ReadCube {/* #readcube */}
+
+Open **ReadCube (Papers)** from References or Integrations. Search a local CSV, RIS or BibTeX export and select the records to add. Export all manuscript references or just the bibliography.
+
+The Enterprise connection is in Preview and requires institutional access and server configuration. It retrieves metadata on request with read-only access. Review new and changed records before applying selected updates.
 
 ## Research data, insertion and portability
 
