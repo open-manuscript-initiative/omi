@@ -172,6 +172,8 @@ The [December 14 Studio reconciliation](./implementation-status-matrix.md#studio
 
 The Reserved OMI-SPEC-311 entry has no accepted normative version. Its canonical page records the allocation scope and links to the exploratory proposal package; it does not establish an implementation conformance target. The profiles, schemas and tests share this one specification identity.
 
+The [December 20 review](/docs/specifications/open-compute-interface/#activation-review) maps 39 proposed clauses to six roles. It examines how a client can recover from an uncertain submission without uploading the document again. The [role map](/examples/open-compute/role-map-1.json) links the proposals to requirements in the active Drafts.
+
 ## 7. Dependency registry
 
 The dependency list records direct normative dependencies expected for the canonical specification architecture. A Draft may refine these dependencies before reaching Review Candidate.

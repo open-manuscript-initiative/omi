@@ -174,6 +174,8 @@ A [december 14-i összevetés](./implementation-status-matrix.md#studio-reconcil
 
 A fenntartott OMI-SPEC-311 bejegyzésnek még nincs elfogadott normatív verziója. Kanonikus oldala a foglalás hatókörét rögzíti, és a feltáró javaslatcsomagra hivatkozik; implementációs megfelelőségi célt nem hoz létre. A profilok, sémák és tesztek ugyanahhoz az egy specifikációazonosítóhoz tartoznak.
 
+A [december 20-i felülvizsgálat](/docs/specifications/open-compute-interface/#activation-review) a javaslat 39 pontját hat szerepkörhöz rendeli. Külön vizsgálja, hogyan kérdezheti le a kliens egy bizonytalan kimenetelű beküldés állapotát a dokumentum ismételt feltöltése nélkül. A [géppel olvasható táblázat](/examples/open-compute/role-map-1.json) az aktív tervezetek kapcsolódó követelményeit is feltünteti.
+
 ## 7. Függőségi regiszter
 
 A függőségi lista a kanonikus specifikációs architektúrában elvárt közvetlen normatív függőségeket rögzíti. A tervezet ezeket a függőségeket a felülvizsgálatra jelölt állapot elérése előtt pontosíthatja.

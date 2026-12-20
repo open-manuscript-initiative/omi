@@ -1,10 +1,28 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { collectRequirementInventory } from '../scripts/spec-requirement-inventory.mjs';
 import { reviewComputeTrace } from '../scripts/review-compute-trace.mjs';
 
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
+
+test('the 311 package manifest matches the distributed bytes, including the review notice', () => {
+  const root = new URL('../proposals/open-compute-interface/', import.meta.url);
+  const manifest = readFileSync(new URL('SHA256SUMS', root), 'utf8');
+  const files = new Set();
+  for (const line of manifest.trimEnd().split('\n')) {
+    assert.match(line, /^[a-f0-9]{64}  [A-Za-z0-9_-][A-Za-z0-9_./-]*$/);
+    const [expected, path] = line.split('  ');
+    assert.ok(!files.has(path) && !path.includes('..'));
+    files.add(path);
+    const bytes = readFileSync(new URL(path, root));
+    assert.equal(createHash('sha256').update(bytes).digest('hex'), expected, path);
+  }
+  for (const path of ['README.md', 'draft.md', 'conformance/requirement-coverage.json'])
+    assert.ok(files.has(path), path);
+});
+
 test('311 review covers every proposal clause once and references active parent versions only', async () => {
   const inventory = await collectRequirementInventory();
   const map = JSON.parse(read('static/examples/open-compute/role-map-1.json'));
