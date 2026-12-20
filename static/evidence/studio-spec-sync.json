@@ -146,6 +146,7 @@
         {
           "commit": "82d41af73c1a926bbbe94c3a36a5c58d708e93eb",
           "paths": [
+            "e2e/mechanics.spec.ts",
             "src/modules/mechanics/Diagram.tsx",
             "src/modules/mechanics/ElasticPanel.tsx",
             "src/modules/mechanics/MechanicsPanel.tsx",
@@ -155,10 +156,15 @@
             "src/modules/mechanics/index.ts",
             "src/modules/mechanics/model.ts",
             "src/modules/mechanics/statics.ts",
-            "src/modules/mechanics/strength.ts"
+            "src/modules/mechanics/strength.ts",
+            "tests/mechanics.test.ts"
           ],
           "references": [],
-          "tests": []
+          "tests": [
+            "e2e/mechanics.spec.ts",
+            "tests/mechanics.test.ts"
+          ],
+          "candidates": []
         }
       ]
     },
@@ -167,14 +173,28 @@
       "version": "0.2.0",
       "url": "/docs/specifications/platform-api/",
       "sourceSha256": "43e0541d6c82f8092ee97de24f04444a865300c19503a2312f56d889b55b128c",
-      "hits": []
+      "hits": [
+        {
+          "commit": "82d41af73c1a926bbbe94c3a36a5c58d708e93eb",
+          "via": [
+            "OMI-SPEC-350"
+          ]
+        }
+      ]
     },
     {
       "identifier": "OMI-SPEC-311",
       "version": "0.1.0",
       "url": "/docs/specifications/open-compute-interface/",
       "sourceSha256": "114f40416c30ed363aa231790d2303479ddca921ca75d560ff6e9a4b6dded7ed",
-      "hits": []
+      "hits": [
+        {
+          "commit": "82d41af73c1a926bbbe94c3a36a5c58d708e93eb",
+          "via": [
+            "OMI-SPEC-350"
+          ]
+        }
+      ]
     },
     {
       "identifier": "OMI-SPEC-320",
@@ -202,7 +222,35 @@
       "version": "0.3.0",
       "url": "/docs/specifications/capability-conformance-model/",
       "sourceSha256": "e7dcaf9d1c5a888ca7d04ed7197f144cb7c10bff6e1bc27d9452d26c2d289269",
-      "hits": []
+      "hits": [
+        {
+          "commit": "82d41af73c1a926bbbe94c3a36a5c58d708e93eb",
+          "paths": [
+            "e2e/mechanics.spec.ts",
+            "src/modules/mechanics/Diagram.tsx",
+            "src/modules/mechanics/ElasticPanel.tsx",
+            "src/modules/mechanics/MechanicsPanel.tsx",
+            "src/modules/mechanics/StrengthDiagram.tsx",
+            "src/modules/mechanics/copy.ts",
+            "src/modules/mechanics/finiteElements.ts",
+            "src/modules/mechanics/index.ts",
+            "src/modules/mechanics/model.ts",
+            "src/modules/mechanics/statics.ts",
+            "src/modules/mechanics/strength.ts",
+            "tests/mechanics.test.ts"
+          ],
+          "references": [],
+          "tests": [
+            "e2e/mechanics.spec.ts",
+            "tests/mechanics.test.ts"
+          ],
+          "candidates": [
+            "REQ-CON-039",
+            "REQ-CON-040",
+            "REQ-CON-041"
+          ]
+        }
+      ]
     },
     {
       "identifier": "OMI-SPEC-360",
@@ -231,6 +279,11 @@
           "tests": [
             "e2e/mechanics.spec.ts",
             "tests/mechanics.test.ts"
+          ],
+          "candidates": [
+            "REQ-PRJ-025",
+            "REQ-PRJ-026",
+            "REQ-PRJ-027"
           ]
         }
       ]

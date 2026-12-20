@@ -3,6 +3,7 @@ import { appendFile, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
+import { evidencePath, supplementPath } from './validate-studio-spec-reconciliation.mjs';
 import { collectRequirementInventory } from './spec-requirement-inventory.mjs';
 
 export const snapshot = 'static/evidence/studio-spec-sync.json';
@@ -22,7 +23,7 @@ export const routes = {
   '170': /translat|languagepair|multilingual/,
   '180': /validat|preflight|diagnostic|lint|schemas?\//,
   '190': /collab|permission|invitation|accesscontrol|yjs|presence/,
-  '200': /review|proofread|referee|editorial/,
+  '200': /(?<!p)review|proofread|referee|editorial/,
   '210': /citation|citeproc|csl[/.]|citekey/,
   '220': /bibliogra|bibtex|crossref|doi\b|zotero|readcube/,
   '221': /referencelibrar|references?|zotero|readcube|mendeley/,
@@ -35,7 +36,7 @@ export const routes = {
   '320': /fileformat|omiformat|omischema|portableformat|serializ|schemas?\/|\.omi\b/,
   '330': /container|archive|zip|packageformat|bundlemanifest/,
   '340': /import|export|docx|jats|idml|odt|epub|roundtrip/,
-  '350': /capabilit|conformance|compatibilit|implementationprofile|featureflag/,
+  '350': /capabilit|conformance|compatibilit|implementationprofile|featureflag|\/modules\/|omispecimpact/,
   '360': /project|research|codeauthor|codeeditor|\/code\/|\/modules\/|mechanics|genealogy|paleograph/,
 };
 
@@ -94,22 +95,34 @@ export async function assess(from, changes) {
     if (!dependencies.has(m.identifier)) throw new Error('Missing dependencies for ' + m.identifier);
   }
 
+  // Preserve the link to files reviewed by maintainers. Never inherit a historical verdict.
+  const readEvidence = async path => JSON.parse(await readFile(new URL('../' + path, import.meta.url), 'utf8'));
+  const historical = await readEvidence(evidencePath);
+  const modules = await readEvidence(supplementPath);
+  const reviewed = new Map(historical.models.filter(m => m.studioSource).map(m => [m.identifier, m.studioSource]));
   const revisions = changes.map(({ commit, files, markers }) => {
     sha(commit);
     const unmatched = new Set(files);
     const unknown = markers.filter(id => !owners.has(id) && !byId.has(id));
     const direct = [];
+    const moduleNames = new Set(files.map(p => /^src\/modules\/([^/]+)\//.exec(p)?.[1]).filter(Boolean));
+    const moduleTest = path => moduleNames.has(/^(?:tests|e2e)\/([^/.]+)\.(?:spec|test)\./.exec(path)?.[1]);
     for (const model of models) {
       const { identifier } = model;
       const pattern = routes[identifier.slice(-3)];
-      const paths = files.filter(path => pattern.test('/' + path.toLowerCase().replace(/[-_]/g, ''))
+      const prior = modules.models.find(m => m.identifier === identifier);
+      const priorPaths = prior ? files.filter(p => modules.reviewedPaths.includes(p)) : [];
+      const paths = files.filter(path => reviewed.get(identifier) === path || priorPaths.includes(path)
+        || (['OMI-SPEC-300', 'OMI-SPEC-350', 'OMI-SPEC-360'].includes(identifier) && moduleTest(path))
+        || pattern.test('/' + path.toLowerCase().replace(/[-_]/g, ''))
         || path.toLowerCase().includes(identifier.toLowerCase()));
       const references = markers.filter(id => id === identifier || owners.get(id) === identifier);
       if (!paths.length && !references.length) continue;
       direct.push(identifier);
       for (const path of paths) unmatched.delete(path);
       const tests = paths.filter(p => /(^|\/)(tests?|e2e|__tests__)\/|\.(spec|test)\./i.test(p));
-      model.hits.push({ commit, paths, references, tests });
+      const candidates = priorPaths.length ? prior.addedRequirements.filter(id => owners.get(id) === identifier) : [];
+      model.hits.push({ commit, paths, references, tests, candidates });
     }
     for (const m of models) {
       if (direct.includes(m.identifier)) continue;
@@ -126,15 +139,16 @@ export function summary(report) {
   const lines = ['## OMI-SPEC · Studio', '',
     '[' + from.slice(0, 8) + '…' + through.slice(0, 8) + '](' + site + '/compare/' + from + '...' + through + ')',
     '', 'Vizsgált modellek száma ' + models.length + '. Változáscsoportok száma ' + revisions.length + '.',
-    '', '| Modell | Közvetlen találatok (fájl / teszt) | Hivatkozások | Függőség révén |',
-    '|---|---|---|---|'];
+    '', '| Modell | Közvetlen találatok (fájl / teszt) | Hivatkozások | Korábbi vizsgálat alapján | Függőség révén |',
+    '|---|---|---|---|---|'];
   const unique = values => [...new Set(values)];
   for (const { identifier, version, url, hits } of models.filter(m => m.hits.length)) {
     const count = key => unique(hits.flatMap(hit => hit[key] ?? [])).length;
     const refs = unique(hits.flatMap(hit => hit.references ?? []));
+    const prior = unique(hits.flatMap(hit => hit.candidates ?? []));
     const deps = unique(hits.flatMap(hit => hit.via ?? []));
     lines.push('| [' + identifier + '](https://openmanuscript.org' + url + ') v' + version + ' | ' + count('paths') + ' / ' + count('tests') +
-      ' | ' + refs.join(', ') + ' | ' + deps.join(', ') + ' |');
+      ' | ' + refs.join(', ') + ' | ' + prior.join(', ') + ' | ' + deps.join(', ') + ' |');
   }
   lines.push('', 'Besorolatlan fájlváltozások száma ' + revisions.reduce((n, r) => n + r.unmatched.length, 0) +
     '. Ismeretlen hivatkozások száma ' + revisions.reduce((n, r) => n + r.unknown.length, 0) + '.',

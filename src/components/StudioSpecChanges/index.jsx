@@ -2,9 +2,9 @@ import React from 'react';
 import report from '../../../static/evidence/studio-spec-sync.json';
 
 const labels = {
-  en: ['Reviewed models', 'Studio commits', 'Unclassified file changes', 'Unknown references', 'Specification', 'Files', 'Test files', 'References', 'Via dependency', 'Full report (JSON)', 'No matches'],
-  hu: ['Vizsgált modellek', 'Stúdió-commitok', 'Besorolatlan fájlváltozások', 'Ismeretlen hivatkozások', 'Specifikáció', 'Fájlok', 'Tesztfájlok', 'Hivatkozások', 'Függőség révén', 'Teljes jelentés (JSON)', 'Nincs találat'],
-  de: ['Geprüfte Modelle', 'Studio-Commits', 'Nicht zugeordnete Dateiänderungen', 'Unbekannte Verweise', 'Spezifikation', 'Dateien', 'Testdateien', 'Verweise', 'Über Abhängigkeit', 'Vollständiger Bericht (JSON)', 'Keine Treffer'],
+  en: ['Reviewed models', 'Studio commits', 'Unclassified file changes', 'Unknown references', 'Specification', 'Files', 'Test files', 'References', 'Via dependency', 'Full report (JSON)', 'No matches', 'Prior review'],
+  hu: ['Vizsgált modellek', 'Stúdió-commitok', 'Besorolatlan fájlváltozások', 'Ismeretlen hivatkozások', 'Specifikáció', 'Fájlok', 'Tesztfájlok', 'Hivatkozások', 'Függőség révén', 'Teljes jelentés (JSON)', 'Nincs találat', 'Korábbi vizsgálat alapján'],
+  de: ['Geprüfte Modelle', 'Studio-Commits', 'Nicht zugeordnete Dateiänderungen', 'Unbekannte Verweise', 'Spezifikation', 'Dateien', 'Testdateien', 'Verweise', 'Über Abhängigkeit', 'Vollständiger Bericht (JSON)', 'Keine Treffer', 'Frühere Prüfung'],
 };
 
 const site = 'https://github.com/open-manuscript-initiative/open-manuscript-studio';
@@ -26,7 +26,9 @@ export default function StudioSpecChanges({ locale }) {
           return <tr key={identifier}>
             <td><a href={'https://openmanuscript.org' + url}>{identifier}</a> v{version}</td>
             <td>{values('paths').length}</td><td>{values('tests').length}</td>
-            <td>{values('references').join(', ') || '—'}</td>
+            <td>{values('references').join(', ') || '—'}
+              {values('candidates').length > 0 && <div><small>{t[11]} · {values('candidates').join(', ')}</small></div>}
+            </td>
             <td>{values('via').join(', ') || '—'}</td>
           </tr>;
         })}</tbody>

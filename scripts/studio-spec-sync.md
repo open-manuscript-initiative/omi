@@ -3,6 +3,9 @@
 Studio runs this repository’s analyzer on branch pushes, PRs and manual checks.
 The summary links to model texts. Download the artifact for changed paths, tests,
 explicit requirement references and unresolved items. A file can match several models.
+Previously reviewed source paths also trigger review. Candidate IDs from the
+module supplement are shown separately from explicit references and filtered
+against current requirement ownership. Past verdicts do not transfer.
 A direct match can flag the models that depend on it under registry section 7.
 To add a model, register its requirements and dependencies, extend `routes` and test it.
 Path matching is heuristic. Review unclassified paths even when no model matches.

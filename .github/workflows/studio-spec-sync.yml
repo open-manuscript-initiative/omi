@@ -10,9 +10,12 @@ on:
       - 'scripts/*studio-spec*.mjs'
       - 'tests/studio-spec-impact.test.mjs'
       - 'static/evidence/studio-spec-sync.json'
+      - 'docs/governance/specification-registry.md'
+      - 'scripts/spec-requirement-inventory.mjs'
 
 permissions:
   contents: read
+  pull-requests: read
 
 concurrency:
   group: studio-spec-sync-${{ github.event.pull_request.number || github.ref }}
@@ -33,6 +36,9 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 24
+      - name: Test rules and publisher offline
+        if: github.event_name == 'pull_request'
+        run: node --test tests/studio-spec-impact.test.mjs
       - name: Determine the accepted interval
         id: interval
         env:
@@ -41,7 +47,6 @@ jobs:
           file=static/evidence/studio-spec-sync.json
           cursor=$(jq -er .through "$file")
           if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
-            node --test tests/studio-spec-impact.test.mjs
             # Replay only new evidence. Old reports retain their original registry versions.
             if git diff --quiet HEAD^1 HEAD -- "$file"; then exit 0; fi
             if git cat-file -e "HEAD^1:$file" 2>/dev/null; then

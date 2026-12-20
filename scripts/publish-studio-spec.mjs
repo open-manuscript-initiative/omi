@@ -18,7 +18,7 @@ async function github(path, body, method = body ? 'POST' : 'GET') {
 }
 
 // One branch per accepted cursor. Only update the generated file, using its current blob as a precondition.
-export async function publish(api, base, accepted, content) {
+export async function publish(api, base, accepted, content, summaryFile) {
   const report = JSON.parse(content);
   if (![base, accepted, report.through].every(s => /^[a-f0-9]{40}$/.test(s)) ||
       report.from !== accepted || report.through === accepted) throw new Error('Invalid Studio interval');
@@ -57,7 +57,7 @@ export async function publish(api, base, accepted, content) {
   } catch (error) {
     const hint = 'Check Actions → General → Allow GitHub Actions to create and approve pull requests. ' +
       '[Open the prepared comparison](https://github.com/' + repo + '/compare/main...' + branch + ')\n';
-    if (process.env.GITHUB_STEP_SUMMARY) await appendFile(process.env.GITHUB_STEP_SUMMARY, hint);
+    if (summaryFile) await appendFile(summaryFile, hint);
     throw error;
   }
 }
@@ -67,6 +67,6 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   if (createHash('sha256').update(content).digest('hex') !== process.env.REPORT_SHA256)
     throw new Error('Unexpected artifact');
   const accepted = JSON.parse(await readFile(snapshot, 'utf8')).through;
-  const pr = await publish(github, process.env.GITHUB_SHA, accepted, content);
+  const pr = await publish(github, process.env.GITHUB_SHA, accepted, content, process.env.GITHUB_STEP_SUMMARY);
   await appendFile(process.env.GITHUB_STEP_SUMMARY, '[OMI-SPEC PR #' + pr.number + '](' + pr.html_url + ')\n');
 }

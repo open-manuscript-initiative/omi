@@ -19,7 +19,8 @@ test('all registered models have routes and path hints can overlap', async () =>
   assert.deepEqual(r.models.map(m => m.identifier.slice(-3)).sort(), Object.keys(routes).sort());
   assert.equal(hits(r, '360')[0].paths.length, 3);
   assert.deepEqual(hits(r, '360')[0].tests, ['tests/mechanics.test.ts']);
-  assert.equal(hits(r, '300')[0].paths.length, 1);
+  assert.equal(hits(r, '300')[0].paths.length, 2);
+  assert.deepEqual(hits(r, '350')[0].tests, ['tests/mechanics.test.ts']);
   assert.equal(hits(r, '311')[0].paths.length, 1);
   assert.equal(hits(r, '320').length, 0);
 });
@@ -120,4 +121,16 @@ test('a stale base, manual edit or missing permission fails visibly', async () =
   await publish(api, main, base, first);
   await assert.rejects(publish(api, main, base, JSON.stringify(await report(['b']))), /edited/);
   await assert.rejects(publish(fixture({ reject: true }).api, main, base, first), /Forbidden/);
+});
+
+test('reviewed sources contribute candidate requirements separately from diff references', async () => {
+  const r = await report(['src/modules/mechanics/model.ts', 'docs/architecture/lcc-program-review.md']);
+  assert.deepEqual(hits(r, '350')[0].candidates, ['REQ-CON-039', 'REQ-CON-040', 'REQ-CON-041']);
+  assert.deepEqual(hits(r, '360')[0].candidates, ['REQ-PRJ-025', 'REQ-PRJ-026', 'REQ-PRJ-027']);
+  assert.deepEqual(hits(r, '360')[0].references, []);
+  assert.equal(hits(r, '160')[0].paths.length, 1);
+  assert.match(summary(r), /REQ-CON-041/);
+  const preview = await report(['src/printPreview.ts']);
+  assert.equal(hits(preview, '200').length, 0);
+  assert.equal(hits(preview, '240').length, 1);
 });
