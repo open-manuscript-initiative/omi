@@ -1,0 +1,685 @@
+{
+  "specification": "OMI-SPEC-311",
+  "version": "0.1.0",
+  "sourceSha256": "114f40416c30ed363aa231790d2303479ddca921ca75d560ff6e9a4b6dded7ed",
+  "suite": "omi-311-detached/0.1.0",
+  "sources": {
+    "scripts/review-compute-observation.mjs": "4fdcdd0b9660016bf6ccce8ad11b0f0ec651e896dc7d23faeb3ac0cbf310d4c6",
+    "tests/fixtures/compute-observations.mjs": "5a0159bc30e77b26576202eee1dc0a4a2b54c2c14e0ce13812bd8ab828683f62",
+    "scripts/run-compute-coverage.mjs": "00c3f8cb5ebfe6acc4462c0d2bd96711c470bccd362b42e5b5da33d23bc89865",
+    "scripts/parse-unique-json.mjs": "efca6284d0ad749db478a74f6d21c96bd26f41a022bf643f4a7c917091726ac7",
+    "scripts/review-case-coverage.mjs": "806e6924efdc353342f18c2af18947f47d43e648b781322f4b61db17648ee9d8",
+    "static/examples/open-compute/role-map-1.json": "1162a6b302e2afdff12a59bcf84d1b37df129130792ed0398093415a61357056",
+    "proposals/open-compute-interface/SHA256SUMS": "57b3b098d1a83c2dbf4bb0737d80bd4d375ba0dd5db46f61f2f4195d025f972d"
+  },
+  "independent": false,
+  "completeConformance": false,
+  "scope": "Offline test index only. Historical test names and synthetic case IDs are not execution results.",
+  "requirements": [
+    {
+      "requirement": "REQ-OCI-001",
+      "clause": "OCI-EVIDENCE.1",
+      "historicalStatus": "review-required",
+      "historicalTestNames": [],
+      "detachedCases": [
+        "claim/accepted",
+        "claim/missing-draft",
+        "claim/missing-protocol",
+        "claim/missing-profile",
+        "claim/missing-revision",
+        "claim/missing-role",
+        "claim/missing-environment",
+        "claim/missing-deviations",
+        "claim/other-revision",
+        "claim/schema-only"
+      ],
+      "externalReviewRequired": true,
+      "remainingEvidence": "Review exact implementation revision, role, environment and deviations for each actual claim; suite report is not an implementation certificate."
+    },
+    {
+      "requirement": "REQ-OCI-002",
+      "clause": "OCI-EVIDENCE.2",
+      "historicalStatus": "review-required",
+      "historicalTestNames": [],
+      "detachedCases": [
+        "structural/accepted",
+        "structural/live",
+        "structural/independent",
+        "structural/operational",
+        "structural/substitution",
+        "semantic-offline/accepted",
+        "semantic-offline/live",
+        "semantic-offline/independent",
+        "semantic-offline/operational",
+        "semantic-offline/substitution"
+      ],
+      "externalReviewRequired": true,
+      "remainingEvidence": "Check evidence classification and actual scope: detached fixtures/observations, no live provider, renderer or independent deployment."
+    },
+    {
+      "requirement": "REQ-OCI-003",
+      "clause": "OCI-EVIDENCE.3",
+      "historicalStatus": "review-required",
+      "historicalTestNames": [],
+      "detachedCases": [
+        "results/accepted",
+        "results/omit-fail",
+        "results/hide-fail",
+        "results/omit-skip",
+        "results/hide-skip",
+        "results/omit-error",
+        "results/hide-error",
+        "results/omit-not-run",
+        "results/hide-not-run",
+        "results/omit-unavailable",
+        "results/hide-unavailable",
+        "results/duplicate",
+        "results/self-award",
+        "results/self-review"
+      ],
+      "externalReviewRequired": true,
+      "remainingEvidence": "Review completeness of failed/skipped/untested evidence and independence; an aggregate passing count cannot establish adoption or full conformity."
+    },
+    {
+      "requirement": "REQ-OCI-004",
+      "clause": "OCI-INPUT.1",
+      "historicalStatus": "partial-offline",
+      "historicalTestNames": [
+        "test_input_known_answer_is_exact_utf8_envelope",
+        "test_raw_html_digest_is_not_request_envelope_digest",
+        "test_semantically_equal_json_does_not_reuse_input_identity",
+        "test_private_provider_requires_its_exact_envelope_even_when_digest_matches"
+      ],
+      "detachedCases": [],
+      "externalReviewRequired": true,
+      "remainingEvidence": "Instrument actual client serialization and provider input hashing before execution; no live source upload is executed here."
+    },
+    {
+      "requirement": "REQ-OCI-005",
+      "clause": "OCI-INPUT.2",
+      "historicalStatus": "partial-offline",
+      "historicalTestNames": [
+        "test_request_budget_counts_utf8_bytes_not_code_points",
+        "test_all_offer_limits_must_fit_the_user_budget",
+        "test_artifact_length_is_canonical_exact_and_bounded"
+      ],
+      "detachedCases": [],
+      "externalReviewRequired": true,
+      "remainingEvidence": "Verify bounded streaming/allocation, incomplete upload handling, client resource release and real provider admission under load."
+    },
+    {
+      "requirement": "REQ-OCI-006",
+      "clause": "OCI-INPUT.3",
+      "historicalStatus": "review-required",
+      "historicalTestNames": [],
+      "detachedCases": [
+        "offline-io/accepted",
+        "offline-io/filename",
+        "offline-io/extra-write",
+        "offline-io/wrong-envelope",
+        "offline-io/scripts",
+        "offline-io/connections",
+        "offline-io/reads"
+      ],
+      "externalReviewRequired": true,
+      "remainingEvidence": "Run HTML/script/network/font/image sandbox and filesystem-path tests on the real worker. The envelope checker does not sanitize HTML or execute filenames."
+    },
+    {
+      "requirement": "REQ-OCI-007",
+      "clause": "OCI-CAPABILITY.1",
+      "historicalStatus": "partial-offline",
+      "historicalTestNames": [
+        "test_positive_fixture_corpus",
+        "test_negative_fixture_corpus",
+        "test_profile_field_sets_are_closed_and_distinct",
+        "test_poll_and_artifact_urls_are_fixed_by_the_client"
+      ],
+      "detachedCases": [],
+      "externalReviewRequired": true,
+      "remainingEvidence": "Observe real credential-free discovery, closed parsing, redirect refusal and rejection before source transmission."
+    },
+    {
+      "requirement": "REQ-OCI-008",
+      "clause": "OCI-CAPABILITY.2",
+      "historicalStatus": "partial-offline",
+      "historicalTestNames": [
+        "test_money_uses_exact_integer_micros_in_whole_cent_steps",
+        "test_personal_limits_region_renderer_and_currency_are_constrained",
+        "test_free_only_budget_rejects_a_paid_offer",
+        "test_input_need_only_fit_both_ceilings_not_equal_advertised_input_capacity"
+      ],
+      "detachedCases": [],
+      "externalReviewRequired": true,
+      "remainingEvidence": "Validate actual user-budget UI parsing and provider enforcement. Declared price, location and retention truth remain operational evidence."
+    },
+    {
+      "requirement": "REQ-OCI-009",
+      "clause": "OCI-EVIDENCE.4",
+      "historicalStatus": "review-required",
+      "historicalTestNames": [],
+      "detachedCases": [
+        "manifest/accepted",
+        "manifest/jobId",
+        "manifest/nonce",
+        "manifest/permit",
+        "manifest/accountId",
+        "manifest/secret",
+        "manifest/diagnostics",
+        "manifest/envelope",
+        "manifest/other-output"
+      ],
+      "externalReviewRequired": true,
+      "remainingEvidence": "Inspect real 230/240 build manifests: raw HTML and final output identities, no ephemeral job IDs, permits, nonces, account IDs or secrets. Observation job IDs are restricted diagnostic data."
+    },
+    {
+      "requirement": "REQ-OCI-010",
+      "clause": "OCI-NEGOTIATE.1",
+      "historicalStatus": "review-required",
+      "historicalTestNames": [],
+      "detachedCases": [
+        "discovery-probe/accepted",
+        "discovery-probe/query",
+        "discovery-probe/other-origin",
+        "discovery-probe/redirect",
+        "discovery-probe/follow",
+        "discovery-probe/cookie",
+        "discovery-probe/authorization",
+        "discovery-probe/referer",
+        "discovery-probe/x-job",
+        "discovery-probe/body",
+        "discovery-probe/credentials",
+        "discovery-probe/post",
+        "discovery-personal/accepted",
+        "discovery-personal/query",
+        "discovery-personal/other-origin",
+        "discovery-personal/redirect",
+        "discovery-personal/follow",
+        "discovery-personal/cookie",
+        "discovery-personal/authorization",
+        "discovery-personal/referer",
+        "discovery-personal/x-job",
+        "discovery-personal/body",
+        "discovery-personal/credentials",
+        "discovery-personal/post",
+        "discovery-institutional/accepted",
+        "discovery-institutional/query",
+        "discovery-institutional/other-origin",
+        "discovery-institutional/redirect",
+        "discovery-institutional/follow",
+        "discovery-institutional/cookie",
+        "discovery-institutional/authorization",
+        "discovery-institutional/referer",
+        "discovery-institutional/x-job",
+        "discovery-institutional/body",
+        "discovery-institutional/credentials",
+        "discovery-institutional/post"
+      ],
+      "externalReviewRequired": true,
+      "remainingEvidence": "Trace actual discovery GET, absence of authorization/cookies/referrer/manuscript/job details, CORS/TLS and redirect handling. Current client-trace format starts at submission."
+    },
+    {
+      "requirement": "REQ-OCI-011",
+      "clause": "OCI-NEGOTIATE.2",
+      "historicalStatus": "partial-offline",
+      "historicalTestNames": [
+        "test_provider_origin_is_canonical_independent_https_dns",
+        "test_caller_origin_is_nonopaque_canonical_and_profile_scoped"
+      ],
+      "detachedCases": [],
+      "externalReviewRequired": true,
+      "remainingEvidence": "Verify configured API-host exclusions, DNS resolution, certificates, browser private-network controls and deployed origin allowlists. Syntax is not trust."
+    },
+    {
+      "requirement": "REQ-OCI-012",
+      "clause": "OCI-NEGOTIATE.3",
+      "historicalStatus": "partial-offline",
+      "historicalTestNames": [
+        "test_absent_local_advertisement_is_explicitly_unverified_legacy",
+        "test_local_exact_advertisement_negotiates_verified_profile",
+        "test_local_unknown_empty_or_duplicate_advertisement_cannot_downgrade",
+        "test_no_provider_switch_or_processing_api_relay"
+      ],
+      "detachedCases": [],
+      "externalReviewRequired": true,
+      "remainingEvidence": "Observe the actual application failure path and no upload/relay/downgrade; supplied observations are not proof of undisclosed network requests."
+    },
+    {
+      "requirement": "REQ-OCI-013",
+      "clause": "OCI-APPROVAL.1",
+      "historicalStatus": "partial-offline",
+      "historicalTestNames": [
+        "test_current_explicit_single_attempt_approval_is_accepted",
+        "test_confirmation_must_be_boolean_true_and_match_origin_and_digest"
+      ],
+      "detachedCases": [],
+      "externalReviewRequired": true,
+      "remainingEvidence": "Review human-readable accessible disclosure, exact snapshot preview, specimen/manuscript distinction and genuine one-attempt user confirmation."
+    },
+    {
+      "requirement": "REQ-OCI-014",
+      "clause": "OCI-APPROVAL.2",
+      "historicalStatus": "partial-offline",
+      "historicalTestNames": [
+        "test_approval_expires_at_120_seconds_and_cannot_be_consumed_twice",
+        "test_every_bound_context_change_invalidates_approval",
+        "test_changed_offer_even_a_lower_price_requires_fresh_approval"
+      ],
+      "detachedCases": [],
+      "externalReviewRequired": true,
+      "remainingEvidence": "Exercise actual browser state capture, edits/account changes, panel closure and approval consumption. Offline helper only evaluates supplied contexts."
+    },
+    {
+      "requirement": "REQ-OCI-015",
+      "clause": "OCI-APPROVAL.3",
+      "historicalStatus": "review-required",
+      "historicalTestNames": [],
+      "detachedCases": [
+        "personal/accepted",
+        "personal/expired",
+        "personal/changed-snapshot",
+        "personal/consumed",
+        "personal/new-origin",
+        "personal/cheaper",
+        "personal/region",
+        "personal/retention",
+        "personal/reviewed",
+        "personal/confidential",
+        "personal/disclosureAllowed",
+        "personal/authorizedNow"
+      ],
+      "externalReviewRequired": true,
+      "remainingEvidence": "Exercise actual authoritative institutional policy and personal access/offer rechecks before release; independently review disclosure authorization and non-confidential input scope."
+    },
+    {
+      "requirement": "REQ-OCI-016",
+      "clause": "OCI-APPROVAL.4",
+      "historicalStatus": "partial-offline",
+      "historicalTestNames": [
+        "test_full_trace_retains_timely_result_when_attempt_expires_during_cleanup",
+        "test_caller_cancellation_or_context_change_still_withholds_timely_result"
+      ],
+      "detachedCases": [],
+      "externalReviewRequired": true,
+      "remainingEvidence": "Confirm the runtime cancellation/source-identity hooks are truthful and connected to all delivery/cache/publication consumers."
+    },
+    {
+      "requirement": "REQ-OCI-017",
+      "clause": "OCI-AUTH.1",
+      "historicalStatus": "partial-offline",
+      "historicalTestNames": [
+        "test_artifact_projection_cannot_contain_credentials",
+        "test_no_provider_switch_or_processing_api_relay"
+      ],
+      "detachedCases": [],
+      "externalReviewRequired": true,
+      "remainingEvidence": "Audit all real credentials, request headers, cookies, logs, storage, telemetry and publishing manifests. A restricted projection cannot prove omitted fields never existed."
+    },
+    {
+      "requirement": "REQ-OCI-018",
+      "clause": "OCI-AUTH.2",
+      "historicalStatus": "review-required",
+      "historicalTestNames": [],
+      "detachedCases": [
+        "institution/accepted",
+        "institution/accountActive",
+        "institution/institutionActive",
+        "institution/allowed",
+        "institution/serviceDenied",
+        "institution/invited",
+        "institution/subscriber",
+        "institution/self-declared",
+        "institution/revoked",
+        "institution/account",
+        "institution/institution",
+        "institution/input",
+        "institution/expired",
+        "institution/unreviewed"
+      ],
+      "externalReviewRequired": true,
+      "remainingEvidence": "Use real active-account/institution/membership/denial records and approved digests against the issuer; mock or detached evidence cannot qualify a real institution."
+    },
+    {
+      "requirement": "REQ-OCI-019",
+      "clause": "OCI-AUTH.3",
+      "historicalStatus": "partial-offline",
+      "historicalTestNames": [
+        "test_institutional_ed25519_matches_independent_node_vector",
+        "test_institutional_signature_binds_destination_region_job_digest_and_key",
+        "test_institutional_nonce_cannot_be_changed_or_omitted",
+        "test_institutional_signature_rejects_noncanonical_base64url_padding_bits",
+        "test_future_and_pre_restart_authorizations_fail"
+      ],
+      "detachedCases": [],
+      "externalReviewRequired": true,
+      "remainingEvidence": "Run real provider HEAD/PUT/GET/DELETE signature validation and Origin allowlist with isolated signing keys and clock/restart handling."
+    },
+    {
+      "requirement": "REQ-OCI-020",
+      "clause": "OCI-AUTH.4",
+      "historicalStatus": "partial-offline",
+      "historicalTestNames": [
+        "test_personal_hmac_matches_independent_node_and_pinned_studio_vector",
+        "test_personal_field_order_is_reconstructed_before_hmac",
+        "test_job_proof_cannot_be_reflected_as_admission_proof",
+        "test_hmac_binds_both_origins_job_digest_time_and_key",
+        "test_hmac_binds_every_variable_offer_term"
+      ],
+      "detachedCases": [],
+      "externalReviewRequired": true,
+      "remainingEvidence": "Verify actual job/admit proofs on the wire and dedicated key lifetime/isolation. Published vector keys are intentionally synthetic."
+    },
+    {
+      "requirement": "REQ-OCI-021",
+      "clause": "OCI-AUTH.5",
+      "historicalStatus": "partial-offline",
+      "historicalTestNames": [
+        "test_admission_window_is_separate_from_retention",
+        "test_future_and_pre_restart_authorizations_fail",
+        "test_private_duplicate_put_after_30_seconds_is_denied"
+      ],
+      "detachedCases": [],
+      "externalReviewRequired": true,
+      "remainingEvidence": "Observe successful HEAD 204 before private PUT, HMAC admission verification, no reservation at HEAD, reauthorization and complete upload before 30 seconds. Client trace begins at PUT and does not prove HEAD."
+    },
+    {
+      "requirement": "REQ-OCI-022",
+      "clause": "OCI-JOB.1",
+      "historicalStatus": "partial-offline",
+      "historicalTestNames": [
+        "test_second_source_upload_in_same_attempt_is_rejected",
+        "test_approval_expires_at_120_seconds_and_cannot_be_consumed_twice"
+      ],
+      "detachedCases": [],
+      "externalReviewRequired": true,
+      "remainingEvidence": "Inspect cryptographically random fresh IDs, actual request counts, local POST/no-ledger behavior and distinct explicitly approved attempts."
+    },
+    {
+      "requirement": "REQ-OCI-023",
+      "clause": "OCI-JOB.2",
+      "historicalStatus": "partial-offline",
+      "historicalTestNames": [
+        "test_provider_observation_accepts_bounded_idempotency_and_tombstone",
+        "test_duplicate_put_cannot_execute_twice",
+        "test_another_principal_or_digest_cannot_reuse_a_job",
+        "test_bounded_provider_observation_cannot_assert_global_replay_protection"
+      ],
+      "detachedCases": [],
+      "externalReviewRequired": true,
+      "remainingEvidence": "Instrument real provider execution counters and concurrent owner/input checks over the declared ledger interval; no global exactly-once or durable restart guarantee is asserted."
+    },
+    {
+      "requirement": "REQ-OCI-024",
+      "clause": "OCI-JOB.3",
+      "historicalStatus": "partial-offline",
+      "historicalTestNames": [
+        "test_ambiguous_submission_recovers_original_job_once_without_reupload",
+        "test_multiple_ambiguous_recovery_queries_are_rejected",
+        "test_second_source_upload_in_same_attempt_is_rejected"
+      ],
+      "detachedCases": [],
+      "externalReviewRequired": true,
+      "remainingEvidence": "Inject real interrupted submissions/status failures and check that 404, unavailable history or timeout never trigger another upload."
+    },
+    {
+      "requirement": "REQ-OCI-025",
+      "clause": "OCI-JOB.4",
+      "historicalStatus": "partial-offline",
+      "historicalTestNames": [
+        "test_receipt_sequence_allows_skipped_states_and_terminal_failure_progress_drop",
+        "test_running_cannot_return_to_queue_and_active_progress_cannot_regress",
+        "test_receipt_identity_cannot_change",
+        "test_terminal_receipts_are_immutable",
+        "test_poll_limit_is_160_and_no_polling_after_completion"
+      ],
+      "detachedCases": [],
+      "externalReviewRequired": true,
+      "remainingEvidence": "Exercise live polling concurrency, terminal outcome propagation and actual prevention of artifact retrieval after failed/cancelled jobs."
+    },
+    {
+      "requirement": "REQ-OCI-026",
+      "clause": "OCI-ARTIFACT.1",
+      "historicalStatus": "partial-offline",
+      "historicalTestNames": [
+        "test_artifact_requires_status_200_without_redirect",
+        "test_artifact_rejects_missing_or_repeated_header",
+        "test_artifact_binds_job_input_profile_media_type_renderer_and_output",
+        "test_artifact_binding_and_header_values_cannot_smuggle_invalid_scalars",
+        "test_artifact_length_is_canonical_exact_and_bounded"
+      ],
+      "detachedCases": [],
+      "externalReviewRequired": true,
+      "remainingEvidence": "Verify raw duplicate-header handling, browser header exposure and transport framing against actual HTTP/TLS responses. Projection must preserve each occurrence."
+    },
+    {
+      "requirement": "REQ-OCI-027",
+      "clause": "OCI-ARTIFACT.2",
+      "historicalStatus": "partial-offline",
+      "historicalTestNames": [
+        "test_artifact_checks_actual_bytes_and_completed_receipt",
+        "test_artifact_tampering_truncation_and_extension_fail",
+        "test_pdf_framing_has_exact_eof_window_and_whitespace",
+        "test_trace_rehashes_embedded_bytes_instead_of_trusting_a_verified_boolean"
+      ],
+      "detachedCases": [],
+      "externalReviewRequired": true,
+      "remainingEvidence": "Run bounded actual-byte retrieval, parser validation and separate layout/font/PDF-X checks. Synthetic framing bytes intentionally are not a valid complete PDF."
+    },
+    {
+      "requirement": "REQ-OCI-028",
+      "clause": "OCI-ARTIFACT.3",
+      "historicalStatus": "partial-offline",
+      "historicalTestNames": [
+        "test_completed_receipt_is_not_itself_artifact_verification",
+        "test_artifact_verified_at_or_after_deadline_is_withheld",
+        "test_caller_cancellation_or_context_change_still_withholds_timely_result"
+      ],
+      "detachedCases": [],
+      "externalReviewRequired": true,
+      "remainingEvidence": "Observe withholding across actual download, preview cache, range planner and publication workflow plus memory/resource release on all exit paths."
+    },
+    {
+      "requirement": "REQ-OCI-029",
+      "clause": "OCI-CLEANUP.1",
+      "historicalStatus": "partial-offline",
+      "historicalTestNames": [
+        "test_cleanup_uses_independent_budget_and_records_acknowledgement",
+        "test_cleanup_cannot_exceed_five_seconds_or_be_omitted",
+        "test_cancelled_submission_still_has_cleanup_without_artifact",
+        "test_processing_cannot_resume_after_cleanup_or_delete_another_job"
+      ],
+      "detachedCases": [],
+      "externalReviewRequired": true,
+      "remainingEvidence": "Execute actual authenticated DELETE under cancellation, timeout, lost response and verification failure; report acknowledgement truthfully. Supplied target observations do not authenticate a live request."
+    },
+    {
+      "requirement": "REQ-OCI-030",
+      "clause": "OCI-CLEANUP.2",
+      "historicalStatus": "partial-offline",
+      "historicalTestNames": [
+        "test_delete_before_put_blocks_late_admission",
+        "test_deleted_artifact_cannot_remain_readable",
+        "test_provider_observation_accepts_bounded_idempotency_and_tombstone",
+        "test_polling_or_deletion_does_not_extend_private_authorization"
+      ],
+      "detachedCases": [],
+      "externalReviewRequired": true,
+      "remainingEvidence": "Exercise real deletion/upload races, receipt visibility, natural expiry, ledger capacity/restart and probe DELETE+300s versus private issued+retention tombstones."
+    },
+    {
+      "requirement": "REQ-OCI-031",
+      "clause": "OCI-CLEANUP.3",
+      "historicalStatus": "review-required",
+      "historicalTestNames": [],
+      "detachedCases": [
+        "logical-delete/accepted",
+        "logical-delete/early-slot",
+        "logical-delete/late-delivery",
+        "logical-delete/physical-claim",
+        "logical-delete/backup-claim",
+        "logical-delete/missing-discard",
+        "logical-delete/missing-release",
+        "logical-delete/reopened"
+      ],
+      "externalReviewRequired": true,
+      "remainingEvidence": "Observe actual worker draining, occupied execution slot, temporary-file cleanup, late-result discard and truthful logical-removal wording. A 204 cannot prove physical erasure."
+    },
+    {
+      "requirement": "REQ-OCI-032",
+      "clause": "OCI-JSON.1",
+      "historicalStatus": "partial-offline",
+      "historicalTestNames": [
+        "test_schema_documents_are_valid_2020_12",
+        "test_positive_fixture_corpus",
+        "test_negative_fixture_corpus",
+        "test_local_closed_request_is_new_provider_hardening",
+        "test_hex_schema_patterns_cannot_accept_a_final_newline"
+      ],
+      "detachedCases": [],
+      "externalReviewRequired": true,
+      "remainingEvidence": "Integrate structural and semantic checks into real receivers. Pinned local worker is more permissive; proposed receiver hardening is not already-established compatibility evidence."
+    },
+    {
+      "requirement": "REQ-OCI-033",
+      "clause": "OCI-JSON.2",
+      "historicalStatus": "partial-offline",
+      "historicalTestNames": [
+        "test_duplicate_keys_at_any_depth_are_new_hardening",
+        "test_invalid_utf8_bom_surrogate_and_nonfinite_are_rejected"
+      ],
+      "detachedCases": [],
+      "externalReviewRequired": true,
+      "remainingEvidence": "Check all actual discovery/receipt/input parsers before object conversion. Universal duplicate rejection is new hardening, not universally implemented by baseline."
+    },
+    {
+      "requirement": "REQ-OCI-034",
+      "clause": "OCI-EXTENSION.1",
+      "historicalStatus": "review-required",
+      "historicalTestNames": [],
+      "detachedCases": [
+        "extension-probe/accepted",
+        "extension-probe/pollUrl",
+        "extension-probe/fonts",
+        "extension-probe/icc",
+        "extension-probe/secondOutput",
+        "extension-probe/discount",
+        "extension-probe/renderer",
+        "extension-probe/operation",
+        "extension-probe/unknown-version",
+        "extension-probe/profile-switch",
+        "extension-personal/accepted",
+        "extension-personal/pollUrl",
+        "extension-personal/fonts",
+        "extension-personal/icc",
+        "extension-personal/secondOutput",
+        "extension-personal/discount",
+        "extension-personal/renderer",
+        "extension-personal/operation",
+        "extension-personal/unknown-version",
+        "extension-institutional/accepted",
+        "extension-institutional/pollUrl",
+        "extension-institutional/fonts",
+        "extension-institutional/icc",
+        "extension-institutional/secondOutput",
+        "extension-institutional/discount",
+        "extension-institutional/renderer",
+        "extension-institutional/operation",
+        "extension-institutional/unknown-version",
+        "extension-institutional/profile-switch"
+      ],
+      "externalReviewRequired": true,
+      "remainingEvidence": "Review versioned extension governance and every new capability/operation/renderer. Closed fixture schemas alone do not police implementation claims or future wire changes."
+    },
+    {
+      "requirement": "REQ-OCI-035",
+      "clause": "OCI-PROFILE.1",
+      "historicalStatus": "review-required",
+      "historicalTestNames": [],
+      "detachedCases": [
+        "preflight/accepted",
+        "preflight/rendererVersion",
+        "preflight/renderer",
+        "preflight/protocol",
+        "preflight/operation",
+        "preflight/role",
+        "preflight/profile",
+        "preflight/draft",
+        "preflight/early-upload"
+      ],
+      "externalReviewRequired": true,
+      "remainingEvidence": "Review exact conformance profile/version/role claim and compatibility assertions; schema constants alone cannot qualify renderer interoperability."
+    },
+    {
+      "requirement": "REQ-OCI-036",
+      "clause": "OCI-PROFILE.2",
+      "historicalStatus": "review-required",
+      "historicalTestNames": [],
+      "detachedCases": [
+        "slice/accepted",
+        "slice/OJS",
+        "slice/OMP",
+        "slice/automatic-publication",
+        "slice/automatic-approval",
+        "slice/reuse",
+        "slice/wrong-parent",
+        "slice/pages",
+        "slice/unmapped"
+      ],
+      "externalReviewRequired": true,
+      "remainingEvidence": "Review publication authority boundary and 230/240 artifact derivation/hash mappings after slicing. Verify page/link fidelity with real issue/article PDFs separately."
+    },
+    {
+      "requirement": "REQ-OCI-037",
+      "clause": "OCI-ISOLATION.1",
+      "historicalStatus": "partial-offline",
+      "historicalTestNames": [
+        "test_no_provider_switch_or_processing_api_relay",
+        "test_poll_and_artifact_urls_are_fixed_by_the_client"
+      ],
+      "detachedCases": [],
+      "externalReviewRequired": true,
+      "remainingEvidence": "Capture all real provider/coordination network requests; distinguish permitted metadata policy calls from processing. Offline observations cannot detect omitted traffic."
+    },
+    {
+      "requirement": "REQ-OCI-038",
+      "clause": "OCI-ISOLATION.2",
+      "historicalStatus": "partial-offline",
+      "historicalTestNames": [
+        "test_another_principal_or_digest_cannot_reuse_a_job",
+        "test_provider_origin_is_canonical_independent_https_dns"
+      ],
+      "detachedCases": [],
+      "externalReviewRequired": true,
+      "remainingEvidence": "Test actual authorization on every read/delete and anonymous discovery, configured Origin/Host/CORS, nonbrowser callers and cross-principal isolation. No multi-tenant guarantee is proven."
+    },
+    {
+      "requirement": "REQ-OCI-039",
+      "clause": "OCI-ISOLATION.3",
+      "historicalStatus": "review-required",
+      "historicalTestNames": [],
+      "detachedCases": [
+        "capacity/accepted",
+        "capacity/over-inputBytes",
+        "capacity/absent-inputBytes",
+        "capacity/over-outputBytes",
+        "capacity/absent-outputBytes",
+        "capacity/over-concurrent",
+        "capacity/absent-concurrent",
+        "capacity/over-records",
+        "capacity/absent-records",
+        "capacity/over-runtimeMs",
+        "capacity/absent-runtimeMs",
+        "capacity/over-scratchBytes",
+        "capacity/absent-scratchBytes",
+        "capacity/network",
+        "capacity/issuer-keys",
+        "capacity/sessions",
+        "capacity/database",
+        "capacity/unrelated-files",
+        "capacity/retry",
+        "capacity/late-delivery"
+      ],
+      "externalReviewRequired": true,
+      "remainingEvidence": "Stress real concurrency, queue/ledger/temporary-storage/resource limits, isolated network/filesystem execution, issuer-key separation and late-result disposal."
+    }
+  ]
+}

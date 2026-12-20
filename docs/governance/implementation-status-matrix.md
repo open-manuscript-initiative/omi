@@ -48,7 +48,7 @@ The 26 active Drafts below reflect the current registry. Historical evidence ret
 
 The inventory now contains 795 IDs. SPEC-350 separates module, operation and execution evidence. SPEC-360 covers targeted edits, preservation and recovery. The [mechanics adapter](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/82d41af73c1a926bbbe94c3a36a5c58d708e93eb/src/modules/mechanics/project.ts) is a source observation only. The new requirements need separate assessment. <EvidenceLink file="module-review-2026-12-20.json">Review supplement</EvidenceLink>.
 
-[SPEC-311](/docs/specifications/open-compute-interface/) adds 39 IDs. The historical offline suite exercises parts of 26 clauses. The other 13 require review. Independent client and provider tests remain open.
+[SPEC-311 offline coverage](/docs/specifications/open-compute-interface/#offline-coverage) now includes executable cases for all 39 requirement groups. The original suite covers parts of 26 groups. Another 187 synthetic cases exercise the remaining 13. Independent interoperability and operational tests remain open. [Test index](https://openmanuscript.org/examples/open-compute/coverage-1.json).
 
 **Draft 0.4.0.** SPEC-230 adds scoped illustrated delivery and partial-result requirements. SPEC-240 adds separate evidence for the visible identifier and link target. These checks do not certify a live receiver or independent conformance.
 

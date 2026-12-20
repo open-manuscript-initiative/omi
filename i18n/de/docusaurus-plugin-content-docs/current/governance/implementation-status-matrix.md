@@ -44,7 +44,7 @@ Das aktuelle Register enthält 26 aktive Entwürfe. Frühere Nachweise gelten f�
 
 Das Verzeichnis umfasst jetzt 795 Anforderungskennungen. SPEC-350 trennt Nachweise nach Modul, Vorgang und Ausführungsumgebung. SPEC-360 behandelt gezielte Änderungen, Datenerhalt und Wiederherstellung. Die Prüfung des [Mechanik-Quelltexts](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/82d41af73c1a926bbbe94c3a36a5c58d708e93eb/src/modules/mechanics/project.ts) ersetzt keine Prüfung der neuen Anforderungen. <EvidenceLink file="module-review-2026-12-20.json">Ergänzende Prüfung</EvidenceLink>.
 
-[SPEC-311](/docs/specifications/open-compute-interface/) ergänzt 39 Kennungen. Die bisherigen Offline-Tests decken 26 Punkte teilweise ab. Für 13 Punkte und die unabhängige Interoperabilität stehen Prüfungen aus.
+Die [Offline-Tests für SPEC-311](/docs/specifications/open-compute-interface/#offline-coverage) umfassen jetzt alle 39 Anforderungsgruppen. Die ursprüngliche Testsuite prüft 26 Gruppen teilweise. Hinzu kommen 187 synthetische Fälle für die übrigen 13 Gruppen. Unabhängige Interoperabilitäts- und Betriebsprüfungen stehen noch aus. [Testverzeichnis](https://openmanuscript.org/examples/open-compute/coverage-1.json).
 
 **SPEC-230 Draft 0.3.0.** Der Prüfer unterscheidet einen unbekannten Übertragungsstatus, eine vom Empfänger gemeldete Wiederverwendung, übereinstimmende native Beleg-IDs und widersprüchliche Übertragungen. Die Integrationstests prüfen die erneute Übertragung von Druck- und interaktiven PDF-Dateien mit identischem Dateinamen für einen OJS-Artikel und eine vollständige OMP-Monografie mit Version 3.5.0-6 beider Systeme.
 
