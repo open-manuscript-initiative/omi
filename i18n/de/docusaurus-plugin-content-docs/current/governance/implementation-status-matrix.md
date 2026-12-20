@@ -3,7 +3,14 @@ id: implementation-status-matrix
 title: Implementierungsstatus
 ---
 
+import StudioSpecChanges from '@site/src/components/StudioSpecChanges';
 import EvidenceLink from '@site/src/components/EvidenceLink';
+
+## Änderungen in Studio {/* #studio-changes */}
+
+Der zuletzt angenommene Bericht zeigt, welche Spezifikationen redaktionell geprüft werden sollten. Die Anzahl geänderter Dateien und Tests belegt keine Konformität und ändert keinen Entwurfsstatus. Einzelne Pfade und ungeklärte Verweise stehen im JSON-Bericht.
+
+<StudioSpecChanges locale="de" />
 
 ## Aktuelle Spezifikationsversionen – 20.12.2026
 

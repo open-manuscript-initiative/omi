@@ -445,6 +445,8 @@ A Studio javasolt megvalósítási profiljai (2026-12-15). Nem kapnak új specif
 
 ## 20. Megvalósítási állapot
 
+A [Stúdió változásai](https://openmanuscript.org/hu/docs/governance/implementation-status-matrix/#studio-changes) specifikációnként és commitonként is áttekinthetők.
+
 A regiszter a specifikáció identitását és érettségét rögzíti, nem a megvalósítás megfelelőségét.
 
 A bizonyítékokon alapuló [OMI megvalósítási állapotmátrix](https://openmanuscript.org/hu/docs/governance/implementation-status-matrix/) minden regisztrált azonosítóhoz nyilvántartja a megvalósítással, sémákkal, tesztállományokkal, validátorokkal, teszteléssel és független megvalósításokkal kapcsolatos bizonyítékokat.

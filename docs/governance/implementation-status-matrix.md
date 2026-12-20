@@ -5,9 +5,16 @@ sidebar_label: Implementation Status Matrix
 description: Version-pinned evidence inventory for all 26 OMI models, with core review coverage and explicit maturity gates.
 ---
 
+import StudioSpecChanges from '@site/src/components/StudioSpecChanges';
 import EvidenceLink from '@site/src/components/EvidenceLink';
 
 # OMI Implementation Status Matrix
+
+## Studio change review {/* #studio-changes */}
+
+The latest accepted Studio interval highlights specifications for editorial review. File and test counts describe changes. They do not establish conformance or change a Draft’s status. See the JSON for individual paths and unresolved references.
+
+<StudioSpecChanges locale="en" />
 
 ## Current specification versions — 2026-12-20
 

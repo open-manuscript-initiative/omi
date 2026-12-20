@@ -1,0 +1,239 @@
+{
+  "format": 1,
+  "from": "e7891ec997327db4bc951d75015a10e368238e9c",
+  "through": "82d41af73c1a926bbbe94c3a36a5c58d708e93eb",
+  "revisions": [
+    {
+      "commit": "82d41af73c1a926bbbe94c3a36a5c58d708e93eb",
+      "files": 13,
+      "unmatched": [],
+      "unknown": []
+    }
+  ],
+  "models": [
+    {
+      "identifier": "OMI-SPEC-000",
+      "version": "0.3.0",
+      "url": "/docs/foundations/core-principles/",
+      "sourceSha256": "5bd2491c778fe098849bd65c3b376af016708c06aa2909de7c8d406c4495a8ac",
+      "hits": []
+    },
+    {
+      "identifier": "OMI-SPEC-100",
+      "version": "0.2.0",
+      "url": "/docs/specifications/document-model/",
+      "sourceSha256": "8b7b8d4dbe33c375e3b08a07bde880b1162cb7192b9a0ddb46d949259f715b1a",
+      "hits": []
+    },
+    {
+      "identifier": "OMI-SPEC-110",
+      "version": "0.2.0",
+      "url": "/docs/specifications/anchor-model/",
+      "sourceSha256": "5f21dac1362b96305747abbd60759b5b412472dde4ea59f12bdd042b51452c01",
+      "hits": []
+    },
+    {
+      "identifier": "OMI-SPEC-120",
+      "version": "0.3.0",
+      "url": "/docs/specifications/core/scholarly-object-model/",
+      "sourceSha256": "116946516febaee643227a04fda2f6929ebaba9efcc8cdfe800b925bb24ecd11",
+      "hits": []
+    },
+    {
+      "identifier": "OMI-SPEC-130",
+      "version": "0.3.0",
+      "url": "/docs/specifications/annotation-model/",
+      "sourceSha256": "10bf0134db3472d0f410bfdcd7dac9e8f3e052dbe27c72edc3f2b9e63d42e220",
+      "hits": []
+    },
+    {
+      "identifier": "OMI-SPEC-140",
+      "version": "0.2.0",
+      "url": "/docs/specifications/metadata-model/",
+      "sourceSha256": "0bff436a280bf8eacf35db9b7beefdc93fb8f6894e2f4fbd6474f55fc3bd5fc1",
+      "hits": []
+    },
+    {
+      "identifier": "OMI-SPEC-150",
+      "version": "0.2.0",
+      "url": "/docs/specifications/identity-contributor-model/",
+      "sourceSha256": "01ca045bcb8a4ebe42a037613e07fdf432b36a2eff1b3ec42b49d82a03709804",
+      "hits": []
+    },
+    {
+      "identifier": "OMI-SPEC-160",
+      "version": "0.2.0",
+      "url": "/docs/specifications/versioning-change-model/",
+      "sourceSha256": "ad681b6240273fcb8b9412907cc2bbf497d32d55285201fe25deb949072daa5f",
+      "hits": []
+    },
+    {
+      "identifier": "OMI-SPEC-170",
+      "version": "0.3.0",
+      "url": "/docs/specifications/translation-model/",
+      "sourceSha256": "7d294186862c0d9ef1c3251540ea9a6188f3643523376e7bdbb27929119fa18b",
+      "hits": []
+    },
+    {
+      "identifier": "OMI-SPEC-180",
+      "version": "0.2.0",
+      "url": "/docs/specifications/validation-model/",
+      "sourceSha256": "a01879accf4a7c4e89d229055bced9f3800f8cdb899022743ece4c5fdf91ecf7",
+      "hits": []
+    },
+    {
+      "identifier": "OMI-SPEC-190",
+      "version": "0.2.0",
+      "url": "/docs/specifications/collaboration-permission-model/",
+      "sourceSha256": "57ceb028904bddc30a65a917dc51d8c4a78368aecc18284e0aaec4cc7a0cf712",
+      "hits": []
+    },
+    {
+      "identifier": "OMI-SPEC-200",
+      "version": "0.2.0",
+      "url": "/docs/specifications/review-model/",
+      "sourceSha256": "1a7b471c8f9f51959efdb39357faf744e6015b2b180eadca09d8be760b1d0d67",
+      "hits": []
+    },
+    {
+      "identifier": "OMI-SPEC-210",
+      "version": "0.3.0",
+      "url": "/docs/specifications/citation-model/",
+      "sourceSha256": "343e19a459e35a48d40f1ea09f6a1eeb2d07e5e7a1e913bc32c82af6927ede42",
+      "hits": []
+    },
+    {
+      "identifier": "OMI-SPEC-220",
+      "version": "0.2.0",
+      "url": "/docs/specifications/bibliographic-record-model/",
+      "sourceSha256": "4bf189fa59279ae77b5341f29edd3577de10432675220b800c66f265ecbdd598",
+      "hits": []
+    },
+    {
+      "identifier": "OMI-SPEC-221",
+      "version": "0.2.0",
+      "url": "/docs/specifications/reference-library-registry/",
+      "sourceSha256": "7b6a1a1f2d035a22f0d35152f39cbde807470e2f7276ab55ce9b1aca97668725",
+      "hits": []
+    },
+    {
+      "identifier": "OMI-SPEC-225",
+      "version": "0.3.0",
+      "url": "/docs/specifications/source-attribution-model/",
+      "sourceSha256": "cffd015b30881b2c39a859f26c68958ec58af740a6e82590d1ebaf88ee30a837",
+      "hits": []
+    },
+    {
+      "identifier": "OMI-SPEC-230",
+      "version": "0.4.0",
+      "url": "/docs/specifications/publishing-model/",
+      "sourceSha256": "af983e4ebe799f7e451adb7f28c073d7695ab5569436a23c2bbc6fbc04205963",
+      "hits": []
+    },
+    {
+      "identifier": "OMI-SPEC-240",
+      "version": "0.4.0",
+      "url": "/docs/specifications/rendering-publication-profile-model/",
+      "sourceSha256": "2bdda491c0fe9e98aaa83a23ba9ef21aa80df770cd998ffd52b31ac2d8271b61",
+      "hits": []
+    },
+    {
+      "identifier": "OMI-SPEC-300",
+      "version": "0.2.0",
+      "url": "/docs/specifications/plugin-architecture/",
+      "sourceSha256": "22b4847ae049d64117ce163a5291cd0d61ad8094d5a077036da25b45c3d549a5",
+      "hits": [
+        {
+          "commit": "82d41af73c1a926bbbe94c3a36a5c58d708e93eb",
+          "paths": [
+            "src/modules/mechanics/Diagram.tsx",
+            "src/modules/mechanics/ElasticPanel.tsx",
+            "src/modules/mechanics/MechanicsPanel.tsx",
+            "src/modules/mechanics/StrengthDiagram.tsx",
+            "src/modules/mechanics/copy.ts",
+            "src/modules/mechanics/finiteElements.ts",
+            "src/modules/mechanics/index.ts",
+            "src/modules/mechanics/model.ts",
+            "src/modules/mechanics/statics.ts",
+            "src/modules/mechanics/strength.ts"
+          ],
+          "references": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "identifier": "OMI-SPEC-310",
+      "version": "0.2.0",
+      "url": "/docs/specifications/platform-api/",
+      "sourceSha256": "43e0541d6c82f8092ee97de24f04444a865300c19503a2312f56d889b55b128c",
+      "hits": []
+    },
+    {
+      "identifier": "OMI-SPEC-311",
+      "version": "0.1.0",
+      "url": "/docs/specifications/open-compute-interface/",
+      "sourceSha256": "114f40416c30ed363aa231790d2303479ddca921ca75d560ff6e9a4b6dded7ed",
+      "hits": []
+    },
+    {
+      "identifier": "OMI-SPEC-320",
+      "version": "0.3.0",
+      "url": "/docs/specifications/file-format/",
+      "sourceSha256": "362f11580a6c4e28a71c9354f911fce6f60d5c5156dd1712ffaf9cb1ada502fa",
+      "hits": []
+    },
+    {
+      "identifier": "OMI-SPEC-330",
+      "version": "0.2.0",
+      "url": "/docs/specifications/container-architecture/",
+      "sourceSha256": "ad83f5eea7b1409c0a4121c2d4c586ed457fdc87e297c716e9eef10db9c9ad47",
+      "hits": []
+    },
+    {
+      "identifier": "OMI-SPEC-340",
+      "version": "0.8.0",
+      "url": "/docs/specifications/import-export-model/",
+      "sourceSha256": "6e34e46085214f2e70a34993f2e4ee64cfee2489447437c898dd2080353813b8",
+      "hits": []
+    },
+    {
+      "identifier": "OMI-SPEC-350",
+      "version": "0.3.0",
+      "url": "/docs/specifications/capability-conformance-model/",
+      "sourceSha256": "e7dcaf9d1c5a888ca7d04ed7197f144cb7c10bff6e1bc27d9452d26c2d289269",
+      "hits": []
+    },
+    {
+      "identifier": "OMI-SPEC-360",
+      "version": "0.3.0",
+      "url": "/docs/specifications/research-project-model/",
+      "sourceSha256": "8cd43011caf090114db77d861884079158c7fabc82dcc18f431e1c29e86ee4e2",
+      "hits": [
+        {
+          "commit": "82d41af73c1a926bbbe94c3a36a5c58d708e93eb",
+          "paths": [
+            "docs/mechanics.hu.md",
+            "e2e/mechanics.spec.ts",
+            "src/modules/mechanics/Diagram.tsx",
+            "src/modules/mechanics/ElasticPanel.tsx",
+            "src/modules/mechanics/MechanicsPanel.tsx",
+            "src/modules/mechanics/StrengthDiagram.tsx",
+            "src/modules/mechanics/copy.ts",
+            "src/modules/mechanics/finiteElements.ts",
+            "src/modules/mechanics/index.ts",
+            "src/modules/mechanics/model.ts",
+            "src/modules/mechanics/statics.ts",
+            "src/modules/mechanics/strength.ts",
+            "tests/mechanics.test.ts"
+          ],
+          "references": [],
+          "tests": [
+            "e2e/mechanics.spec.ts",
+            "tests/mechanics.test.ts"
+          ]
+        }
+      ]
+    }
+  ]
+}

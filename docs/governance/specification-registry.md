@@ -443,6 +443,8 @@ Studio implementation profiles (proposed, 2026-12-15); these allocate no specifi
 
 ## 20. Implementation status
 
+Review [Studio changes](https://openmanuscript.org/docs/governance/implementation-status-matrix/#studio-changes) by specification and commit.
+
 The registry records specification identity and maturity, not implementation conformance.
 
 The evidence-based [OMI Implementation Status Matrix](https://openmanuscript.org/docs/governance/implementation-status-matrix/) records implementation, schema, fixture, validator, testing, and independent-implementation evidence for every registered identifier.
