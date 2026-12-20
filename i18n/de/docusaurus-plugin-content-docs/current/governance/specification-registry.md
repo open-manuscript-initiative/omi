@@ -123,9 +123,9 @@ Die Entwicklung wurde beendet, bevor die Spezifikation den Status „Stable“ e
 
 ## 6. Register für kanonische Spezifikationen
 
-Aktuelle Daten aus dem kanonischen Register zum 20.12.2026 (0.18.0). Der übrige übersetzte Text kann eine ältere Revision wiedergeben; maßgeblich ist die englische Fassung. [English registry](https://openmanuscript.org/docs/governance/specification-registry/).
+Aktuelle Daten aus dem kanonischen Register zum 20.12.2026 (0.19.0). Der übrige übersetzte Text kann eine ältere Revision wiedergeben; maßgeblich ist die englische Fassung. [English registry](https://openmanuscript.org/docs/governance/specification-registry/).
 
-OMI-SPEC-311 ist als Reserved / Exploratory eingetragen. Es gibt noch keine angenommene normative Version; der Eintrag begründet keine Implementierungskonformität.
+OMI-SPEC-311 ist als Entwurf 0.1.0 aktiv. Die unabhängige Prüfung der Interoperabilität steht noch aus.
 
 ### 6.1 Grundlagen und zentrale semantische Modelle
 
@@ -161,7 +161,7 @@ OMI-SPEC-311 ist als Reserved / Exploratory eingetragen. Es gibt noch keine ange
 |---|---|---|---|---|---|
 | `OMI-SPEC-300` | Plugin-Architektur | Aktiv | Entwurf | 0.2.0 | `docs/specifications/plugin-architecture.md` |
 | `OMI-SPEC-310` | Plattform API | Aktiv | Entwurf | 0.2.0 | `docs/specifications/api.md` |
-| `OMI-SPEC-311` | [Open Compute Interface](/docs/specifications/open-compute-interface/) | Reserved | Exploratory | — | `docs/specifications/open-compute-interface.md` |
+| `OMI-SPEC-311` | [Open Compute Interface](/docs/specifications/open-compute-interface/) | Aktiv | Entwurf | 0.1.0 | `docs/specifications/open-compute-interface.md` |
 | `OMI-SPEC-320` | Dateiformat | Aktiv | Entwurf | 0.3.0 | `docs/specifications/file-format.md` |
 | `OMI-SPEC-330` | Container-Architektur | Aktiv | Entwurf | 0.2.0 | `docs/specifications/container-architecture.md` |
 | `OMI-SPEC-340` | Import- und Exportmodell | Aktiv | Entwurf | 0.8.0 | `docs/specifications/import-export-model.md` |
@@ -193,6 +193,7 @@ Die Abhängigkeitsliste enthält die direkten normativen Abhängigkeiten, die f�
 | `OMI-SPEC-240` | `OMI-SPEC-100`, `OMI-SPEC-140`, `OMI-SPEC-210` |
 | `OMI-SPEC-300` | `OMI-SPEC-000`, `OMI-SPEC-350` |
 | `OMI-SPEC-310` | `OMI-SPEC-100`, `OMI-SPEC-150`, `OMI-SPEC-190`, `OMI-SPEC-350` |
+| `OMI-SPEC-311` | `OMI-SPEC-310`, `OMI-SPEC-350`, `OMI-SPEC-240`, `OMI-SPEC-230` |
 | `OMI-SPEC-320` | `OMI-SPEC-100`, `OMI-SPEC-120`, `OMI-SPEC-140`, `OMI-SPEC-160`, `OMI-SPEC-180` |
 | `OMI-SPEC-330` | `OMI-SPEC-320` |
 | `OMI-SPEC-340` | `OMI-SPEC-100`, `OMI-SPEC-140`, `OMI-SPEC-180`, `OMI-SPEC-220`, `OMI-SPEC-320` |

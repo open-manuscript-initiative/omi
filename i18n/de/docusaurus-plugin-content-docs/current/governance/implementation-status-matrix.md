@@ -7,7 +7,7 @@ import EvidenceLink from '@site/src/components/EvidenceLink';
 
 ## Aktuelle Spezifikationsversionen – 20.12.2026
 
-Die 25 aktiven Entwürfe entsprechen dem aktuellen kanonischen Register, nicht dem historischen Nachweisbestand. Keine Lebenszyklus-Hochstufung oder unabhängige Konformitätsbestätigung. [Canonical registry](https://openmanuscript.org/docs/governance/specification-registry/).
+Das aktuelle Register enthält 26 aktive Entwürfe. Frühere Nachweise gelten für die damals geprüften Versionen. [Canonical registry](https://openmanuscript.org/docs/governance/specification-registry/).
 
 {/* current-draft-versions:start */}
 
@@ -33,6 +33,7 @@ Die 25 aktiven Entwürfe entsprechen dem aktuellen kanonischen Register, nicht d
 | `OMI-SPEC-240` | Darstellungs- und Publikationsprofilmodell | 0.4.0 |
 | `OMI-SPEC-300` | Plugin-Architektur | 0.2.0 |
 | `OMI-SPEC-310` | Plattform-API | 0.2.0 |
+| `OMI-SPEC-311` | Open Compute Interface | 0.1.0 |
 | `OMI-SPEC-320` | Dateiformat | 0.3.0 |
 | `OMI-SPEC-330` | Containerarchitektur | 0.2.0 |
 | `OMI-SPEC-340` | Import- und Exportmodell | 0.8.0 |
@@ -41,7 +42,9 @@ Die 25 aktiven Entwürfe entsprechen dem aktuellen kanonischen Register, nicht d
 
 {/* current-draft-versions:end */}
 
-Das Verzeichnis umfasst jetzt 756 Anforderungskennungen. SPEC-350 trennt Nachweise nach Modul, Vorgang und Ausführungsumgebung. SPEC-360 behandelt gezielte Änderungen, Datenerhalt und Wiederherstellung. Die Prüfung des [Mechanik-Quelltexts](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/82d41af73c1a926bbbe94c3a36a5c58d708e93eb/src/modules/mechanics/project.ts) ersetzt keine Prüfung der neuen Anforderungen. SPEC-311 bleibt in der Erkundungsphase. <EvidenceLink file="module-review-2026-12-20.json">Ergänzende Prüfung</EvidenceLink>.
+Das Verzeichnis umfasst jetzt 795 Anforderungskennungen. SPEC-350 trennt Nachweise nach Modul, Vorgang und Ausführungsumgebung. SPEC-360 behandelt gezielte Änderungen, Datenerhalt und Wiederherstellung. Die Prüfung des [Mechanik-Quelltexts](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/82d41af73c1a926bbbe94c3a36a5c58d708e93eb/src/modules/mechanics/project.ts) ersetzt keine Prüfung der neuen Anforderungen. <EvidenceLink file="module-review-2026-12-20.json">Ergänzende Prüfung</EvidenceLink>.
+
+[SPEC-311](/docs/specifications/open-compute-interface/) ergänzt 39 Kennungen. Die bisherigen Offline-Tests decken 26 Punkte teilweise ab. Für 13 Punkte und die unabhängige Interoperabilität stehen Prüfungen aus.
 
 **SPEC-230 Draft 0.3.0.** Der Prüfer unterscheidet einen unbekannten Übertragungsstatus, eine vom Empfänger gemeldete Wiederverwendung, übereinstimmende native Beleg-IDs und widersprüchliche Übertragungen. Die Integrationstests prüfen die erneute Übertragung von Druck- und interaktiven PDF-Dateien mit identischem Dateinamen für einen OJS-Artikel und eine vollständige OMP-Monografie mit Version 3.5.0-6 beider Systeme.
 

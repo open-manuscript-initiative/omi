@@ -1,10 +1,9 @@
 {
   "specification": "OMI-SPEC-311",
-  "allocation": "Reserved",
-  "lifecycle": "Exploratory",
+  "allocation": "Active",
+  "lifecycle": "Draft",
   "proposalVersion": "0.1.0",
   "reviewDate": "2026-12-20",
-  "approved": false,
   "dependencies": {
     "OMI-SPEC-310": "0.2.0",
     "OMI-SPEC-350": "0.3.0",
@@ -26,7 +25,8 @@
         "REQ-CON-039",
         "REQ-CON-040",
         "REQ-CON-041"
-      ]
+      ],
+      "requirement": "REQ-OCI-001"
     },
     {
       "clause": "OCI-EVIDENCE.2",
@@ -42,7 +42,8 @@
         "REQ-CON-039",
         "REQ-CON-040",
         "REQ-CON-041"
-      ]
+      ],
+      "requirement": "REQ-OCI-002"
     },
     {
       "clause": "OCI-EVIDENCE.3",
@@ -58,7 +59,8 @@
         "REQ-CON-039",
         "REQ-CON-040",
         "REQ-CON-041"
-      ]
+      ],
+      "requirement": "REQ-OCI-003"
     },
     {
       "clause": "OCI-INPUT.1",
@@ -70,7 +72,8 @@
         "REQ-API-001",
         "REQ-API-004",
         "REQ-API-020"
-      ]
+      ],
+      "requirement": "REQ-OCI-004"
     },
     {
       "clause": "OCI-INPUT.2",
@@ -82,7 +85,8 @@
         "REQ-API-001",
         "REQ-API-004",
         "REQ-API-020"
-      ]
+      ],
+      "requirement": "REQ-OCI-005"
     },
     {
       "clause": "OCI-INPUT.3",
@@ -96,7 +100,8 @@
         "REQ-API-020",
         "REQ-RPP-004",
         "REQ-RPP-040"
-      ]
+      ],
+      "requirement": "REQ-OCI-006"
     },
     {
       "clause": "OCI-CAPABILITY.1",
@@ -108,7 +113,8 @@
         "REQ-API-021",
         "REQ-CON-007",
         "REQ-CON-008"
-      ]
+      ],
+      "requirement": "REQ-OCI-007"
     },
     {
       "clause": "OCI-CAPABILITY.2",
@@ -121,7 +127,8 @@
         "REQ-API-021",
         "REQ-CON-007",
         "REQ-CON-008"
-      ]
+      ],
+      "requirement": "REQ-OCI-008"
     },
     {
       "clause": "OCI-EVIDENCE.4",
@@ -133,7 +140,8 @@
         "REQ-PUB-005",
         "REQ-PUB-007",
         "REQ-PUB-009"
-      ]
+      ],
+      "requirement": "REQ-OCI-009"
     },
     {
       "clause": "OCI-NEGOTIATE.1",
@@ -145,7 +153,8 @@
         "REQ-API-001",
         "REQ-API-003",
         "REQ-API-021"
-      ]
+      ],
+      "requirement": "REQ-OCI-010"
     },
     {
       "clause": "OCI-NEGOTIATE.2",
@@ -157,7 +166,8 @@
         "REQ-API-001",
         "REQ-API-003",
         "REQ-API-021"
-      ]
+      ],
+      "requirement": "REQ-OCI-011"
     },
     {
       "clause": "OCI-NEGOTIATE.3",
@@ -168,7 +178,8 @@
         "REQ-API-001",
         "REQ-API-003",
         "REQ-API-021"
-      ]
+      ],
+      "requirement": "REQ-OCI-012"
     },
     {
       "clause": "OCI-APPROVAL.1",
@@ -179,7 +190,8 @@
         "REQ-API-003",
         "REQ-API-004",
         "REQ-API-007"
-      ]
+      ],
+      "requirement": "REQ-OCI-013"
     },
     {
       "clause": "OCI-APPROVAL.2",
@@ -190,7 +202,8 @@
         "REQ-API-003",
         "REQ-API-004",
         "REQ-API-007"
-      ]
+      ],
+      "requirement": "REQ-OCI-014"
     },
     {
       "clause": "OCI-APPROVAL.3",
@@ -201,7 +214,8 @@
         "REQ-API-003",
         "REQ-API-004",
         "REQ-API-007"
-      ]
+      ],
+      "requirement": "REQ-OCI-015"
     },
     {
       "clause": "OCI-APPROVAL.4",
@@ -212,7 +226,8 @@
         "REQ-API-003",
         "REQ-API-004",
         "REQ-API-007"
-      ]
+      ],
+      "requirement": "REQ-OCI-016"
     },
     {
       "clause": "OCI-AUTH.1",
@@ -225,7 +240,8 @@
         "REQ-API-003",
         "REQ-API-004",
         "REQ-API-013"
-      ]
+      ],
+      "requirement": "REQ-OCI-017"
     },
     {
       "clause": "OCI-AUTH.2",
@@ -236,7 +252,8 @@
         "REQ-API-003",
         "REQ-API-004",
         "REQ-API-013"
-      ]
+      ],
+      "requirement": "REQ-OCI-018"
     },
     {
       "clause": "OCI-AUTH.3",
@@ -247,7 +264,8 @@
         "REQ-API-003",
         "REQ-API-004",
         "REQ-API-013"
-      ]
+      ],
+      "requirement": "REQ-OCI-019"
     },
     {
       "clause": "OCI-AUTH.4",
@@ -260,7 +278,8 @@
         "REQ-API-003",
         "REQ-API-004",
         "REQ-API-013"
-      ]
+      ],
+      "requirement": "REQ-OCI-020"
     },
     {
       "clause": "OCI-AUTH.5",
@@ -272,7 +291,8 @@
         "REQ-API-003",
         "REQ-API-004",
         "REQ-API-013"
-      ]
+      ],
+      "requirement": "REQ-OCI-021"
     },
     {
       "clause": "OCI-JOB.1",
@@ -285,7 +305,8 @@
         "REQ-API-012",
         "REQ-API-013",
         "REQ-API-014"
-      ]
+      ],
+      "requirement": "REQ-OCI-022"
     },
     {
       "clause": "OCI-JOB.2",
@@ -298,7 +319,8 @@
         "REQ-API-012",
         "REQ-API-013",
         "REQ-API-014"
-      ]
+      ],
+      "requirement": "REQ-OCI-023"
     },
     {
       "clause": "OCI-JOB.3",
@@ -311,7 +333,8 @@
         "REQ-API-012",
         "REQ-API-013",
         "REQ-API-014"
-      ]
+      ],
+      "requirement": "REQ-OCI-024"
     },
     {
       "clause": "OCI-JOB.4",
@@ -324,7 +347,8 @@
         "REQ-API-012",
         "REQ-API-013",
         "REQ-API-014"
-      ]
+      ],
+      "requirement": "REQ-OCI-025"
     },
     {
       "clause": "OCI-ARTIFACT.1",
@@ -335,7 +359,8 @@
         "REQ-API-014",
         "REQ-API-022",
         "REQ-API-023"
-      ]
+      ],
+      "requirement": "REQ-OCI-026"
     },
     {
       "clause": "OCI-ARTIFACT.2",
@@ -346,7 +371,8 @@
         "REQ-API-014",
         "REQ-API-022",
         "REQ-API-023"
-      ]
+      ],
+      "requirement": "REQ-OCI-027"
     },
     {
       "clause": "OCI-ARTIFACT.3",
@@ -358,7 +384,8 @@
         "REQ-API-022",
         "REQ-API-023",
         "REQ-RPP-005"
-      ]
+      ],
+      "requirement": "REQ-OCI-028"
     },
     {
       "clause": "OCI-CLEANUP.1",
@@ -369,7 +396,8 @@
         "REQ-API-004",
         "REQ-API-014",
         "REQ-API-020"
-      ]
+      ],
+      "requirement": "REQ-OCI-029"
     },
     {
       "clause": "OCI-CLEANUP.2",
@@ -380,7 +408,8 @@
         "REQ-API-004",
         "REQ-API-014",
         "REQ-API-020"
-      ]
+      ],
+      "requirement": "REQ-OCI-030"
     },
     {
       "clause": "OCI-CLEANUP.3",
@@ -392,7 +421,8 @@
         "REQ-API-004",
         "REQ-API-014",
         "REQ-API-020"
-      ]
+      ],
+      "requirement": "REQ-OCI-031"
     },
     {
       "clause": "OCI-JSON.1",
@@ -405,7 +435,8 @@
         "REQ-API-008",
         "REQ-API-015",
         "REQ-API-020"
-      ]
+      ],
+      "requirement": "REQ-OCI-032"
     },
     {
       "clause": "OCI-JSON.2",
@@ -418,7 +449,8 @@
         "REQ-API-008",
         "REQ-API-015",
         "REQ-API-020"
-      ]
+      ],
+      "requirement": "REQ-OCI-033"
     },
     {
       "clause": "OCI-EXTENSION.1",
@@ -428,7 +460,8 @@
       ],
       "related": [
         "REQ-API-021"
-      ]
+      ],
+      "requirement": "REQ-OCI-034"
     },
     {
       "clause": "OCI-PROFILE.1",
@@ -440,7 +473,8 @@
         "REQ-CON-010",
         "REQ-CON-011",
         "REQ-CON-032"
-      ]
+      ],
+      "requirement": "REQ-OCI-035"
     },
     {
       "clause": "OCI-PROFILE.2",
@@ -453,7 +487,8 @@
         "REQ-PUB-005",
         "REQ-PUB-007",
         "REQ-PUB-009"
-      ]
+      ],
+      "requirement": "REQ-OCI-036"
     },
     {
       "clause": "OCI-ISOLATION.1",
@@ -465,7 +500,8 @@
         "REQ-API-004",
         "REQ-API-005",
         "REQ-API-020"
-      ]
+      ],
+      "requirement": "REQ-OCI-037"
     },
     {
       "clause": "OCI-ISOLATION.2",
@@ -476,7 +512,8 @@
         "REQ-API-004",
         "REQ-API-005",
         "REQ-API-020"
-      ]
+      ],
+      "requirement": "REQ-OCI-038"
     },
     {
       "clause": "OCI-ISOLATION.3",
@@ -487,7 +524,10 @@
         "REQ-API-004",
         "REQ-API-005",
         "REQ-API-020"
-      ]
+      ],
+      "requirement": "REQ-OCI-039"
     }
-  ]
+  ],
+  "specificationVersion": "0.1.0",
+  "conformanceSuiteApproved": false
 }

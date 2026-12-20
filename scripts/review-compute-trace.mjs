@@ -1,4 +1,4 @@
-// Detached, synthetic client observations for the Reserved 311 proposal.
+// Detached, synthetic client observations for SPEC-311 Draft 0.1.0.
 // No endpoint, credentials, execution or artifact bytes are consumed here.
 export function reviewComputeTrace(events) {
   if (!Array.isArray(events) || !events.length || events.length > 256)

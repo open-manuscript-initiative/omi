@@ -2,18 +2,19 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { collectRequirementInventory } from '../scripts/spec-requirement-inventory.mjs';
-import { evidencePath, inspectReconciliation, verifyReconciliation } from '../scripts/validate-studio-spec-reconciliation.mjs';
+import { december14Inventory, evidencePath, inspectReconciliation, verifyReconciliation } from '../scripts/validate-studio-spec-reconciliation.mjs';
 
 const reportUrl = new URL('../' + evidencePath, import.meta.url);
 
-test('all registered models have a bilingual review tied to the same snapshot', async () => {
+test('historical Studio review keeps its original scope after SPEC-311 activation', async () => {
   const result = await verifyReconciliation();
-  assert.ok(result.reviewedDrafts > 0);
+  assert.equal(result.reviewedDrafts, 25);
+  assert.deepEqual(result.outsideSnapshot, ['OMI-SPEC-311']);
   assert.ok(result.sourceBoundObservations > 0);
 });
 
 test('missing models, wrong-owner requirement IDs and conformance inflation are rejected', async () => {
-  const inventory = await collectRequirementInventory();
+  const inventory = december14Inventory(await collectRequirementInventory());
   const report = JSON.parse(await readFile(reportUrl, 'utf8'));
   const missing = structuredClone(report);
   missing.models.pop();
@@ -26,7 +27,7 @@ test('missing models, wrong-owner requirement IDs and conformance inflation are 
 });
 
 test('a stale publication or rendering review cannot cover a newer draft', async () => {
-  const inventory = await collectRequirementInventory();
+  const inventory = december14Inventory(await collectRequirementInventory());
   for (const id of ['OMI-SPEC-230', 'OMI-SPEC-240']) {
     const report = JSON.parse(await readFile(reportUrl, 'utf8'));
     report.models.find(row => row.identifier === id).version = '0.3.0';

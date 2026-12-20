@@ -7,7 +7,7 @@ import EvidenceLink from '@site/src/components/EvidenceLink';
 
 ## Aktuális specifikációverziók – 2026. december 20.
 
-Az alábbi 25 aktív tervezet a kanonikus regiszter aktuális verzióit mutatja, nem a történeti bizonyítékleltárt. Ez nem életciklus-előrelépés vagy független megfelelőségi igazolás. [Canonical registry](https://openmanuscript.org/docs/governance/specification-registry/).
+A nyilvántartásban 26 aktív tervezet szerepel. A korábbi vizsgálatok eredményei az akkor ellenőrzött verziókra vonatkoznak. [Canonical registry](https://openmanuscript.org/docs/governance/specification-registry/).
 
 {/* current-draft-versions:start */}
 
@@ -33,6 +33,7 @@ Az alábbi 25 aktív tervezet a kanonikus regiszter aktuális verzióit mutatja,
 | `OMI-SPEC-240` | Megjelenítési és publikációs profilmodell | 0.4.0 |
 | `OMI-SPEC-300` | Bővítményarchitektúra | 0.2.0 |
 | `OMI-SPEC-310` | Platform API | 0.2.0 |
+| `OMI-SPEC-311` | Open Compute Interface | 0.1.0 |
 | `OMI-SPEC-320` | Fájlformátum | 0.3.0 |
 | `OMI-SPEC-330` | Konténerarchitektúra | 0.2.0 |
 | `OMI-SPEC-340` | Import- és exportmodell | 0.8.0 |
@@ -41,7 +42,9 @@ Az alábbi 25 aktív tervezet a kanonikus regiszter aktuális verzióit mutatja,
 
 {/* current-draft-versions:end */}
 
-A jegyzékben 756 követelményazonosító szerepel. A SPEC-350 elkülöníti a modul, a művelet és a futtatási környezet mérési eredményeit. A SPEC-360 az egyetlen erőforrásra korlátozott módosítást, az adatmegőrzést és a helyreállítást szabályozza. A [mechanikai modul](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/82d41af73c1a926bbbe94c3a36a5c58d708e93eb/src/modules/mechanics/project.ts) forráskódját vizsgáltuk. Az új követelmények teljesülését külön kell mérni. A SPEC-311 továbbra is feltáró állapotú. <EvidenceLink file="module-review-2026-12-20.json">Kiegészítő felülvizsgálat</EvidenceLink>.
+A jegyzékben 795 követelményazonosító szerepel. A SPEC-350 elkülöníti a modul, a művelet és a futtatási környezet mérési eredményeit. A SPEC-360 az egyetlen erőforrásra korlátozott módosítást, az adatmegőrzést és a helyreállítást szabályozza. A [mechanikai modul](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/82d41af73c1a926bbbe94c3a36a5c58d708e93eb/src/modules/mechanics/project.ts) forráskódját vizsgáltuk. Az új követelmények teljesülését külön kell mérni. <EvidenceLink file="module-review-2026-12-20.json">Kiegészítő felülvizsgálat</EvidenceLink>.
+
+A [SPEC-311](/docs/specifications/open-compute-interface/) 39 új azonosítót vezet be. Az eredeti offline tesztek 26 pontot részben fednek le. A további 13 pont és a független kliens és szolgáltató együttműködése még vizsgálandó.
 
 **Draft 0.4.0.** A SPEC-230 képes JATS-átadási és részleges sikerre vonatkozó követelményeket kapott. A SPEC-240 az azonosító látható szövegét és kattintható célját külön ellenőrzi. Az eredmények nem jelentenek éles fogadóoldali vagy független megfelelőségi igazolást.
 

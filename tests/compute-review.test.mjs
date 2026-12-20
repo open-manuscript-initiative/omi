@@ -34,10 +34,23 @@ test('311 review covers every proposal clause once and references active parent 
   assert.deepEqual(coverage.requirements.map(x => x.requirement).sort(), ids);
   assert.equal(coverage.requirements.filter(x => x.offlineStatus === 'partial-offline').length, 26);
   assert.equal(map.proposalVersion, coverage.proposalVersion);
-  assert.equal(map.approved, false);
+  assert.equal(map.conformanceSuiteApproved, false);
+  assert.equal(map.allocation, 'Active');
+  assert.equal(map.lifecycle, 'Draft');
   assert.equal(map.specification, 'OMI-SPEC-311');
-  assert.match(read('docs/governance/specification-registry.md'), /OMI-SPEC-311.*\| Reserved \| Exploratory \|/);
-  assert.ok(!inventory.some(m => m.identifier === map.specification));
+  const draft = inventory.find(m => m.identifier === map.specification);
+  assert.equal(draft.status, map.lifecycle);
+  assert.equal(draft.version, map.specificationVersion);
+  assert.equal(draft.version, '0.1.0');
+  const canonical = read(draft.path);
+  const pairs = [...canonical.matchAll(/^\*\*(REQ-OCI-\d{3}):\*\* `(OCI-[A-Z]+\.\d+)`/gm)];
+  assert.deepEqual(pairs.map(m => m[1]), draft.requirements);
+  const crosswalk = map.clauses.map(row => [row.requirement, row.clause]);
+  assert.deepEqual(pairs.map(m => [m[1], m[2]]), crosswalk);
+  const historical = [...read(proposal + 'draft.md').matchAll(/^\*\*(OCI-[A-Z]+\.\d+)/gm)];
+  assert.deepEqual(crosswalk, historical.map((m, i) => [
+    'REQ-OCI-' + String(i + 1).padStart(3, '0'), m[1],
+  ]));
   const parents = new Set();
   for (const [id, version] of Object.entries(map.dependencies)) {
     const parent = inventory.find(m => m.identifier === id);

@@ -66,15 +66,21 @@ const additions = new Map([
   ['OMI-SPEC-360', ['REQ-PRJ-025', 'REQ-PRJ-026', 'REQ-PRJ-027']],
 ]);
 
+// The December 14 review predates the activation of SPEC-311. Exclude only
+// this known later addition and require an explicit decision for future models.
+export function december14Inventory(inventory) {
+  return inventory.filter(spec => spec.identifier !== 'OMI-SPEC-311').map(spec => {
+    const ids = additions.get(spec.identifier);
+    return ids ? { ...spec, version: '0.2.0', requirements: spec.requirements.filter(id => !ids.includes(id)) } : spec;
+  });
+}
+
 export function inspectReviews(report, supplement, inventory) {
   assert.equal(report.reviewDate, '2026-12-14');
   assert.equal(supplement.reviewDate, '2026-12-20');
   const revised = inventory.filter(spec => additions.has(spec.identifier));
   assert.equal(revised.length, additions.size);
-  inspectReconciliation(report, inventory.map(spec => {
-    const ids = additions.get(spec.identifier);
-    return ids ? { ...spec, version: '0.2.0', requirements: spec.requirements.filter(id => !ids.includes(id)) } : spec;
-  }));
+  inspectReconciliation(report, december14Inventory(inventory));
   inspectReconciliation(supplement, revised);
   for (const [i, row] of supplement.models.entries()) {
     assert.equal(row.classification, 'related');
@@ -103,7 +109,10 @@ export async function verifyReconciliation(studioCheckout) {
       execFileSync('git', ['-C', studioCheckout, 'cat-file', '-e', report.studioCommit + ':' + path], { stdio: 'pipe' });
     }
   }
-  return { reviewedDrafts: report.models.length, sourceBoundObservations: report.models.filter(row => row.studioSource).length,
+  const reviewed = new Set(report.models.map(row => row.identifier));
+  return { reviewedDrafts: report.models.length,
+    outsideSnapshot: inventory.map(spec => spec.identifier).filter(id => !reviewed.has(id)),
+    sourceBoundObservations: report.models.filter(row => row.studioSource).length,
     activeRequirementIds: inventory.reduce((n, spec) => n + spec.requirements.length, 0) };
 }
 
