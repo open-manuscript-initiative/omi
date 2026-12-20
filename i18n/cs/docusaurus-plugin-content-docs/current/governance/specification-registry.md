@@ -123,9 +123,9 @@ Vývoj byl ukončen ještě předtím, než se specifikace stala stabilní. Iden
 
 ## 6. Registr kanonických specifikací
 
-Aktuální údaje z kanonického registru k 20. 12. 2026 (0.18.0). Zbytek překladu může odpovídat starší revizi; rozhodující je anglické znění. [English registry](https://openmanuscript.org/docs/governance/specification-registry/).
+Aktuální údaje z kanonického registru k 20. 12. 2026 (0.19.0). Zbytek překladu může odpovídat starší revizi; rozhodující je anglické znění. [English registry](https://openmanuscript.org/docs/governance/specification-registry/).
 
-OMI-SPEC-311 je veden jako Reserved / Exploratory. Zatím nemá přijatou normativní verzi; tento záznam nezakládá možnost prohlašovat shodu implementace.
+OMI-SPEC-311 je aktivní návrh ve verzi 0.1.0. Nezávislé ověření interoperability dosud neproběhlo.
 
 ### 6.1 Základy a základní sémantické modely
 
@@ -161,7 +161,7 @@ OMI-SPEC-311 je veden jako Reserved / Exploratory. Zatím nemá přijatou normat
 |---|---|---|---|---|---|
 | `OMI-SPEC-300` | Architektura pluginů | Aktivní | Návrh | 0.2.0 | `docs/specifications/plugin-architecture.md` |
 | `OMI-SPEC-310` | Platforma API | Aktivní | Návrh | 0.2.0 | `docs/specifications/api.md` |
-| `OMI-SPEC-311` | [Open Compute Interface](/docs/specifications/open-compute-interface/) | Reserved | Exploratory | — | `docs/specifications/open-compute-interface.md` |
+| `OMI-SPEC-311` | [Open Compute Interface](/docs/specifications/open-compute-interface/) | Aktivní | Návrh | 0.1.0 | `docs/specifications/open-compute-interface.md` |
 | `OMI-SPEC-320` | Formát souboru | Aktivní | Návrh | 0.3.0 | `docs/specifications/file-format.md` |
 | `OMI-SPEC-330` | Architektura kontejnerů | Aktivní | Návrh | 0.2.0 | `docs/specifications/container-architecture.md` |
 | `OMI-SPEC-340` | Model importu a exportu | Aktivní | Návrh | 0.8.0 | `docs/specifications/import-export-model.md` |
@@ -193,6 +193,7 @@ Seznam závislostí zaznamenává přímé normativní závislosti, které se o�
 | `OMI-SPEC-240` | `OMI-SPEC-100`, `OMI-SPEC-140`, `OMI-SPEC-210` |
 | `OMI-SPEC-300` | `OMI-SPEC-000`, `OMI-SPEC-350` |
 | `OMI-SPEC-310` | `OMI-SPEC-100`, `OMI-SPEC-150`, `OMI-SPEC-190`, `OMI-SPEC-350` |
+| `OMI-SPEC-311` | `OMI-SPEC-310`, `OMI-SPEC-350`, `OMI-SPEC-240`, `OMI-SPEC-230` |
 | `OMI-SPEC-320` | `OMI-SPEC-100`, `OMI-SPEC-120`, `OMI-SPEC-140`, `OMI-SPEC-160`, `OMI-SPEC-180` |
 | `OMI-SPEC-330` | `OMI-SPEC-320` |
 | `OMI-SPEC-340` | `OMI-SPEC-100`, `OMI-SPEC-140`, `OMI-SPEC-180`, `OMI-SPEC-220`, `OMI-SPEC-320` |

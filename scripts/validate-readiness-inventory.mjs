@@ -49,7 +49,7 @@ if (supplement.baselineInventory !== '/evidence/readiness-2026-10-31.json'
   || JSON.stringify(supplement.newPartialRequirements) !== JSON.stringify(newPartial)
   || summary.approved !== false || summary.outcome !== 'indeterminate'
   || supplement.independent !== false || supplement.lifecyclePromotions.length !== 0) throw new Error('Invalid behavioral evidence supplement or unauthorized promotion.');
-console.log(`Readiness inventory: all ${inventory.models.length} dated snapshot models reconcile with the current registry; ${rows.length - inventory.models.length} later registry models are outside this snapshot; no lifecycle promotions.`);
+console.log(`Readiness inventory: all ${inventory.models.length} dated snapshot models reconcile with the current registry; ${rows.length - inventory.models.length} later registry models are outside this snapshot; no promotions within the dated snapshot.`);
 console.log(`Core validation supplement: ${summary.behaviors} behavioral cases; ${summary.partial} partial and ${summary.untested} untested requirements.`);
 
 // Current website tables must not silently drift from the canonical registry.

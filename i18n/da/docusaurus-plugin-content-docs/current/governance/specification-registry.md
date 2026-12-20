@@ -123,9 +123,9 @@ Udviklingen blev afsluttet, før specifikationen blev »Stable«. Identifikatore
 
 ## 6. Register over kanoniske specifikationer
 
-Aktuelle data fra det kanoniske register pr. 20.12.2026 (0.18.0). Resten af oversættelsen kan afspejle en ældre revision; den engelske tekst er autoritativ. [English registry](https://openmanuscript.org/docs/governance/specification-registry/).
+Aktuelle data fra det kanoniske register pr. 20.12.2026 (0.19.0). Resten af oversættelsen kan afspejle en ældre revision; den engelske tekst er autoritativ. [English registry](https://openmanuscript.org/docs/governance/specification-registry/).
 
-OMI-SPEC-311 er registreret som Reserved / Exploratory. Der er endnu ingen vedtaget normativ version; posten giver ikke grundlag for en påstand om implementeringsoverensstemmelse.
+OMI-SPEC-311 er et aktivt udkast i version 0.1.0. Uafhængig afprøvning af interoperabilitet udestår.
 
 ### 6.1 Grundlag og centrale semantiske modeller
 
@@ -161,7 +161,7 @@ OMI-SPEC-311 er registreret som Reserved / Exploratory. Der er endnu ingen vedta
 |---|---|---|---|---|---|
 | `OMI-SPEC-300` | Plugin-arkitektur | Aktiv | Udkast | 0.2.0 | `docs/specifications/plugin-architecture.md` |
 | `OMI-SPEC-310` | Platform API | Aktiv | Udkast | 0.2.0 | `docs/specifications/api.md` |
-| `OMI-SPEC-311` | [Open Compute Interface](/docs/specifications/open-compute-interface/) | Reserved | Exploratory | — | `docs/specifications/open-compute-interface.md` |
+| `OMI-SPEC-311` | [Open Compute Interface](/docs/specifications/open-compute-interface/) | Aktiv | Udkast | 0.1.0 | `docs/specifications/open-compute-interface.md` |
 | `OMI-SPEC-320` | Filformat | Aktiv | Udkast | 0.3.0 | `docs/specifications/file-format.md` |
 | `OMI-SPEC-330` | Containerarkitektur | Aktiv | Udkast | 0.2.0 | `docs/specifications/container-architecture.md` |
 | `OMI-SPEC-340` | Import- og eksportmodel | Aktiv | Udkast | 0.8.0 | `docs/specifications/import-export-model.md` |
@@ -193,6 +193,7 @@ Afhængighedslisten indeholder de direkte normative afhængigheder, der forvente
 | `OMI-SPEC-240` | `OMI-SPEC-100`, `OMI-SPEC-140`, `OMI-SPEC-210` |
 | `OMI-SPEC-300` | `OMI-SPEC-000`, `OMI-SPEC-350` |
 | `OMI-SPEC-310` | `OMI-SPEC-100`, `OMI-SPEC-150`, `OMI-SPEC-190`, `OMI-SPEC-350` |
+| `OMI-SPEC-311` | `OMI-SPEC-310`, `OMI-SPEC-350`, `OMI-SPEC-240`, `OMI-SPEC-230` |
 | `OMI-SPEC-320` | `OMI-SPEC-100`, `OMI-SPEC-120`, `OMI-SPEC-140`, `OMI-SPEC-160`, `OMI-SPEC-180` |
 | `OMI-SPEC-330` | `OMI-SPEC-320` |
 | `OMI-SPEC-340` | `OMI-SPEC-100`, `OMI-SPEC-140`, `OMI-SPEC-180`, `OMI-SPEC-220`, `OMI-SPEC-320` |

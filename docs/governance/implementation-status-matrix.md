@@ -2,7 +2,7 @@
 id: implementation-status-matrix
 title: OMI Implementation Status Matrix
 sidebar_label: Implementation Status Matrix
-description: Version-pinned evidence inventory for all 25 OMI models, with core review coverage and explicit maturity gates.
+description: Version-pinned evidence inventory for all 26 OMI models, with core review coverage and explicit maturity gates.
 ---
 
 import EvidenceLink from '@site/src/components/EvidenceLink';
@@ -11,7 +11,7 @@ import EvidenceLink from '@site/src/components/EvidenceLink';
 
 ## Current specification versions — 2026-12-20
 
-The 25 active Drafts below reflect the current canonical registry, not the historical evidence baseline. No lifecycle promotion or independent conformance is implied. [Canonical registry](https://openmanuscript.org/docs/governance/specification-registry/).
+The 26 active Drafts below reflect the current registry. Historical evidence retains its original scope. [Canonical registry](https://openmanuscript.org/docs/governance/specification-registry/).
 
 {/* current-draft-versions:start */}
 
@@ -37,6 +37,7 @@ The 25 active Drafts below reflect the current canonical registry, not the histo
 | `OMI-SPEC-240` | Rendering and Publication Profile Model | 0.4.0 |
 | `OMI-SPEC-300` | Plugin Architecture | 0.2.0 |
 | `OMI-SPEC-310` | Platform API | 0.2.0 |
+| `OMI-SPEC-311` | Open Compute Interface | 0.1.0 |
 | `OMI-SPEC-320` | File Format | 0.3.0 |
 | `OMI-SPEC-330` | Container Architecture | 0.2.0 |
 | `OMI-SPEC-340` | Import and Export Model | 0.8.0 |
@@ -45,7 +46,9 @@ The 25 active Drafts below reflect the current canonical registry, not the histo
 
 {/* current-draft-versions:end */}
 
-The inventory now contains 756 IDs. SPEC-350 separates module, operation and execution evidence. SPEC-360 covers targeted edits, preservation and recovery. The [mechanics adapter](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/82d41af73c1a926bbbe94c3a36a5c58d708e93eb/src/modules/mechanics/project.ts) is a source observation only. The new requirements need separate assessment. SPEC-311 remains Exploratory. <EvidenceLink file="module-review-2026-12-20.json">Review supplement</EvidenceLink>.
+The inventory now contains 795 IDs. SPEC-350 separates module, operation and execution evidence. SPEC-360 covers targeted edits, preservation and recovery. The [mechanics adapter](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/82d41af73c1a926bbbe94c3a36a5c58d708e93eb/src/modules/mechanics/project.ts) is a source observation only. The new requirements need separate assessment. <EvidenceLink file="module-review-2026-12-20.json">Review supplement</EvidenceLink>.
+
+[SPEC-311](/docs/specifications/open-compute-interface/) adds 39 IDs. The historical offline suite exercises parts of 26 clauses. The other 13 require review. Independent client and provider tests remain open.
 
 **Draft 0.4.0.** SPEC-230 adds scoped illustrated delivery and partial-result requirements. SPEC-240 adds separate evidence for the visible identifier and link target. These checks do not certify a live receiver or independent conformance.
 
