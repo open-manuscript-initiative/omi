@@ -1,0 +1,24 @@
+{
+  "repository": "open-manuscript-initiative/open-manuscript-studio",
+  "revision": "82d41af73c1a926bbbe94c3a36a5c58d708e93eb",
+  "files": {
+    "scripts/institutional-pdf-provider.mjs": "a039cf9d82a848ab30fd45301d70d5375fa9236e32158a74d0ddfb4dd6b5b7a8",
+    "scripts/pdf-probe-provider.mjs": "1711783fefe64906205144a4d0c5f64bc43429c5d94da0197ef8911b303fdbfc",
+    "scripts/personal-pdf-provider.mjs": "0309196b07d0a98a0a832d488c7352388ed9c859e68e778b98dd91e66981314c",
+    "scripts/private-pdf-provider.mjs": "c2e8f81995392abf02f6650d62e6866f1f070e8a630bdba5af5dfa88904a802d",
+    "server/src/config/institutionalPdf.ts": "4e07594ffccfd928c1b61c56abc3d0e861ee5c2d38a30fe9c7c0944b87dafae4",
+    "server/src/security/pdfSubprocess.ts": "74da7966401e65b88f2dd2cb9259571fdf974308b136cc43ac55ce62985ef487",
+    "server/src/security/pdfWorkerEnvironment.ts": "5facbd6f6494fe997214bb013fa4e7a3f30b2313a71133ddd03e8b72b26f1d2b",
+    "server/src/security/pdfWorkerTransport.ts": "9cf54cda214b83d2e33f87617f89956d1a9663a9ba7d91a322efb5fb5e2c0242",
+    "server/src/security/workstationCancellation.ts": "51815e2380e0d769cdb6e97711bbcc5bffd260d061ba3431c6e0b889165334c5",
+    "server/src/security/workstationWorkspace.ts": "fe05bd18f63d3ba73527ea9566542ba7450213c8c8538ffcc9e62e13478c4677",
+    "server/src/services/epubCheckExecutor.ts": "78079fc3ad66a04987afbc040ec7b13d2381170c15f97bb293c9f30a644ce0d2",
+    "server/src/services/issuePdfSlice.ts": "7b396111e73dd44b2e657d382a521bc3aace7c7be16a39d2f624becaf5463fad",
+    "server/src/services/vivliostylePdfRenderer.ts": "c4b80c26b155ac897f6fa76a2d78b9e412db20a6ae05f989c31006b87b30285c",
+    "server/src/workers/pdfWorkerServer.ts": "e4c0e582aa56bbcfa3674447403bdfc00ac2dba80fd65ecf09d0ae2cea78a73c",
+    "src/services/institutionalPdfProtocol.ts": "99c05d74b0f1e7b6d485ed3148e0444bd14a637eb60e90569c26eb56af7416bd",
+    "src/services/pdfEnvironmentProtocol.ts": "693d5eb9fa3fe852bad9792a73de746840e517245a1e780f23b8fbd7a939d74f",
+    "src/services/pdfProviderProtocol.ts": "e4227ce2d40ab546865ca04bf1fc6e5b01fcddb125e1a27e0d33600b29f50993",
+    "src/services/personalPdfProtocol.ts": "ae0f4cb949d86d4303b5f424996ce32ff4fbaffb5a3ca186c9d463095644786f"
+  }
+}

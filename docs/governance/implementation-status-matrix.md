@@ -50,6 +50,8 @@ The inventory now contains 795 IDs. SPEC-350 separates module, operation and exe
 
 [SPEC-311 offline coverage](/docs/specifications/open-compute-interface/#offline-coverage) now includes executable cases for all 39 requirement groups. The original suite covers parts of 26 groups. Another 187 synthetic cases exercise the remaining 13. Independent interoperability and operational tests remain open. [Test index](https://openmanuscript.org/examples/open-compute/coverage-1.json).
 
+A separate [HTTPS reference run](https://openmanuscript.org/evidence/compute-loopback-311-stdio-1.json) submitted 87 jobs to three local Studio providers. Twelve two-page PDFs passed the receipt, digest and text checks. The other 75 requests received HTTP 429 while the single slots were occupied. The private workers used standard streams. This run does not qualify an external deployment.
+
 **Draft 0.4.0.** SPEC-230 adds scoped illustrated delivery and partial-result requirements. SPEC-240 adds separate evidence for the visible identifier and link target. These checks do not certify a live receiver or independent conformance.
 
 **SPEC-230 Draft 0.3.0.** The receipt checker distinguishes an unknown delivery outcome, receiver-reported reuse, matching native proof identities and conflicting transfers. The native print and interactive PDF retry tests cover an OJS article and a whole OMP monograph on 3.5.0-6.

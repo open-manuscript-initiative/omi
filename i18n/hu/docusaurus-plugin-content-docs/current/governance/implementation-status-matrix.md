@@ -46,6 +46,8 @@ A jegyzékben 795 követelményazonosító szerepel. A SPEC-350 elkülöníti a 
 
 A [SPEC-311 megfelelőségi tesztjei](/docs/specifications/open-compute-interface/#offline-coverage) már mind a 39 követelménycsoporthoz tartalmaznak futtatható eseteket. Az eredeti tesztcsomag 26 csoportot részben fed le. A további 13 csoporthoz 187 szimulált eset készült. A független együttműködési és üzemi vizsgálatok még hátravannak. [Tesztek követelményenként](https://openmanuscript.org/examples/open-compute/coverage-1.json).
 
+A [helyi HTTPS-vizsgálat](https://openmanuscript.org/evidence/compute-loopback-311-stdio-1.json) során három Stúdió-szolgáltató 87 kérést kapott. Mind a 12 elkészült kétoldalas PDF megfelelt az azonosító-, ellenőrzőösszeg- és szövegvizsgálaton. A foglalt feldolgozók 75 kérésre HTTP 429 választ adtak. A két külön PDF-feldolgozó szabványos adatfolyamokon kapcsolódott. A mérésből nem állapítható meg egy külső szolgáltató üzemi kapacitása.
+
 **Draft 0.4.0.** A SPEC-230 képes JATS-átadási és részleges sikerre vonatkozó követelményeket kapott. A SPEC-240 az azonosító látható szövegét és kattintható célját külön ellenőrzi. Az eredmények nem jelentenek éles fogadóoldali vagy független megfelelőségi igazolást.
 
 **SPEC-230 Draft 0.3.0.** Az ellenőrző megkülönbözteti az ismeretlen átadási kimenetelt, a fogadó által jelzett újrahasználatot, a két nyugtával igazolt azonos próbafájlt és az ütközést. Az azonos nevű nyomdai és interaktív PDF-ek ismételt átvitelét a tesztek egy OJS-cikken és egy teljes OMP-monográfián ellenőrzik mindkét rendszer 3.5.0-6-os verziójában.

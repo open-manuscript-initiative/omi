@@ -46,6 +46,8 @@ Das Verzeichnis umfasst jetzt 795 Anforderungskennungen. SPEC-350 trennt Nachwei
 
 Die [Offline-Tests für SPEC-311](/docs/specifications/open-compute-interface/#offline-coverage) umfassen jetzt alle 39 Anforderungsgruppen. Die ursprüngliche Testsuite prüft 26 Gruppen teilweise. Hinzu kommen 187 synthetische Fälle für die übrigen 13 Gruppen. Unabhängige Interoperabilitäts- und Betriebsprüfungen stehen noch aus. [Testverzeichnis](https://openmanuscript.org/examples/open-compute/coverage-1.json).
 
+Im [lokalen HTTPS-Test](https://openmanuscript.org/evidence/compute-loopback-311-stdio-1.json) erhielten drei Studio-Dienste 87 Aufträge. Zwölf zweiseitige PDFs bestanden die Prüfung von Auftragskennung, Prüfsumme und Text. Die Dienste meldeten für 75 weitere Anfragen HTTP 429. Die privaten Worker nutzten Standarddatenströme. Der Test belegt keine externe Betriebskapazität.
+
 **SPEC-230 Draft 0.3.0.** Der Prüfer unterscheidet einen unbekannten Übertragungsstatus, eine vom Empfänger gemeldete Wiederverwendung, übereinstimmende native Beleg-IDs und widersprüchliche Übertragungen. Die Integrationstests prüfen die erneute Übertragung von Druck- und interaktiven PDF-Dateien mit identischem Dateinamen für einen OJS-Artikel und eine vollständige OMP-Monografie mit Version 3.5.0-6 beider Systeme.
 
 **Nachtrag vom 9. Dezember · SPEC-170 Draft 0.3.0.** Drei Referenztests prüfen das Speichern und Wiederöffnen geteilter Zielabsätze, die erneute Prüfung nach einer Zieltextänderung und die Auswirkungen einer geänderten Quelle auf zwei Sprachfassungen.
