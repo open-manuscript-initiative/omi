@@ -22,6 +22,8 @@ export function sample() {
     ],
     edges: [{ ...model.newGraphEdge('ab', 'a', 'b', 'correspondence'), label: 'Levelezés' }], imports: [],
   }, '2026-12-20T08:00:00Z');
+  // The built-in example must have the same identity after a page reload.
+  base.resources[0].resourceId = 'urn:example:letters:graph';
   const a = structuredClone(base), b = structuredClone(base);
   a.updatedAt = '2026-12-21T07:00:00Z';
   b.updatedAt = '2026-12-21T08:00:00Z';
@@ -139,5 +141,6 @@ export function prepare([base, left, right], sourceLines) {
     const bytes = result.outcome === 'unchanged' ? right : result.bytes;
     return bytes ? { bytes, changes: changes(bytes) } : { code: result.code };
   }
-  return { title: snapshots[0].title, cards, preview };
+  return { title: snapshots[0].title, cards, preview,
+    context: { reviewId: initial.reviewId, conflicts, sourceLines } };
 }

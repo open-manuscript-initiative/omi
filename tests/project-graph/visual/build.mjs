@@ -30,6 +30,9 @@ try {
   const schema = JSON.parse(read('../../../static/schemas/research-project-0.1.schema.json'));
   const validator = join(temp, 'envelope.cjs');
   writeFileSync(validator, standalone(ajv, ajv.compile(schema)));
+  const checkpoint = join(temp, 'checkpoint.cjs');
+  const checkpointSchema = JSON.parse(read('../../../static/schemas/graph-review-checkpoint-0.1.schema.json'));
+  writeFileSync(checkpoint, standalone(ajv, ajv.compile(checkpointSchema)));
   const runtime = join(here, 'runtime.mjs');
   const studio = join(temp, 'src/modules/genealogy');
   const result = await build({
@@ -38,7 +41,8 @@ try {
     alias: { 'node:crypto': runtime, 'node:util': runtime, 'studio-model': join(studio, 'model.ts'),
       'studio-file': join(studio, 'projectFile.ts'), 'compiled-envelope': validator,
       'ajv2020/dist/runtime/ucs2length.js': fileURLToPath(import.meta.resolve('ajv/dist/runtime/ucs2length.js')) },
-    plugins: [{ name: 'precompiled-envelope', setup(b) {
+    plugins: [{ name: 'precompiled-validators', setup(b) {
+      b.onResolve({ filter: /\/graph-checkpoint-schema\.mjs$/ }, () => ({ path: checkpoint }));
       b.onLoad({ filter: /review-research-project\.mjs$/ }, ({ path }) => {
         const original = readFileSync(path, 'utf8');
         const start = original.indexOf('const ajv = new Ajv2020');

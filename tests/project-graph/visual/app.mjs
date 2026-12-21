@@ -1,3 +1,5 @@
+import { changeDecision, applyEdits, checkpointLimits, saveCheckpoint, resumeCheckpoint }
+  from '../../../scripts/graph-review-checkpoint.mjs';
 import { prepare, sample, decode, limit } from './review.mjs';
 
 const $ = id => document.getElementById(id);
@@ -48,6 +50,12 @@ function highlight(node, base, current) {
     el('del', a.slice(start, a.length - end).join('')), b.slice(b.length - end).join(''));
 }
 const errors = new Map(Object.entries({
+  INVALID_CHECKPOINT: 'A döntésfájl szerkezete vagy verziója nem megfelelő.',
+  CHECKPOINT_DAMAGED: 'Az ellenőrzőösszeg eltér. A döntésfájl megváltozott vagy megsérült.',
+  CHECKPOINT_LIMIT: 'A döntésfájl túl nagy.',
+  SOURCE_MODE_MISMATCH: 'Eltér a forrássorok kezelése. Nyisd meg a három változatot az eredeti beállítással.',
+  REVIEW_MISMATCH: 'Ez a döntésfájl másik összevetéshez készült. Ellenőrizd a három változatot és a sorrendjüket.',
+  CONFLICT_MISMATCH: 'A mentett ütközések eltérnek a jelenlegiektől.',
   PARENT_CYCLE: 'A szülői kapcsolatok kört alkotnának.',
   DANGLING_EDGE: 'Egy kapcsolat hiányzó csomópontra mutatna.',
   DUPLICATE_RELATION: 'Ugyanaz a kapcsolat kétszer szerepelne.',
@@ -69,6 +77,13 @@ let review, cursor, choices, past, future, output;
 function start(data, lines, demo) {
   const next = prepare(data, lines);
   review = next;
+  const tooMany = review.cards.length > checkpointLimits.slots;
+  $('session').hidden = !review.cards.length;
+  $('checkpoint').disabled = $('resume').disabled = tooMany;
+  $('hint').textContent = tooMany ? 'Döntésfájl legfeljebb 4096 ütközéshez készíthető.'
+    : demo ? 'A mentett döntéseket a mintaprojekttel később is kipróbálhatod.'
+    : 'A folytatáshoz őrizd meg mindhárom eredeti fájlt is.';
+  $('saved').textContent = '';
   cursor = 0;
   choices = Array(review.cards.length).fill(null);
   past = [];
@@ -85,23 +100,25 @@ function start(data, lines, demo) {
 }
 
 // A reset is a single undoable action. Store only changed slots.
-function act(indices, choice) {
-  const edits = indices.filter(i => choices[i] !== choice).map(i => ({ i, before: choices[i], after: choice }));
-  if (!edits.length) return;
+function act(choice) {
+  const action = changeDecision(choices, cursor, choice);
+  if (!action.edits.length) return;
   future = [];
-  apply({ cursor, edits }, false);
+  if (past.length === checkpointLimits.actions) past.shift();
+  apply(action, false);
 }
 function apply(action, undo) {
   if (!action) return;
-  for (const edit of action.edits) choices[edit.i] = undo ? edit.before : edit.after;
+  $('saved').textContent = '';
+  applyEdits(choices, action, undo);
   (undo ? future : past).push(action);
   cursor = action.cursor;
   render();
 }
 $('undo').onclick = () => apply(past.pop(), true);
 $('redo').onclick = () => apply(future.pop(), false);
-$('clear').onclick = () => act([cursor], null);
-$('reset').onclick = () => act(choices.map((_, i) => i), null);
+$('clear').onclick = () => act(null);
+$('reset').onclick = () => act('reset');
 document.addEventListener('keydown', e => {
   if (document.querySelector('dialog[open]') || !(e.ctrlKey || e.metaKey) || e.altKey) return;
   const key = e.key.toLowerCase();
@@ -155,7 +172,7 @@ function comparison() {
       const button = el('button', selected ? '✓ Kiválasztva' : card.values[i] === undefined
         ? 'Törlés elfogadása' : i === 1 ? 'Saját választása' : 'Másik választása');
       button.setAttribute('aria-pressed', String(selected));
-      button.onclick = () => act([cursor], side);
+      button.onclick = () => act(side);
       box.append(button);
     }
     $('options').append(box);
@@ -232,13 +249,75 @@ $('full').onclick = () => {
   $('json').showModal();
 };
 $('close').onclick = () => $('json').close();
-$('save').onclick = () => {
-  if (!output || choices.includes(null)) return;
+function download(bytes, name) {
   const link = el('a');
-  link.href = URL.createObjectURL(new Blob([output], { type: 'application/json' }));
-  link.download = 'OMI-osszevezetett-projekt.json';
+  link.href = URL.createObjectURL(new Blob([bytes], { type: 'application/json' }));
+  link.download = name;
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+}
+$('save').onclick = () => {
+  if (output && !choices.includes(null)) download(output, 'OMI-osszevezetett-projekt.json');
+};
+$('checkpoint').onclick = () => {
+  try {
+    const bytes = saveCheckpoint(review.context, { choices, cursor, past, future });
+    download(bytes, 'OMI-dontesek.json');
+    $('saved').className = '';
+    $('saved').textContent = 'Döntésfájl letöltése elindítva. Az előzményeket kezeld bizalmasan.';
+  } catch (error) {
+    $('saved').className = 'error';
+    $('saved').textContent = problem(error.message);
+  }
+};
+
+let candidate;
+function clearCandidate() {
+  candidate = undefined;
+  $('accept').disabled = true;
+  $('summary').hidden = true;
+  $('resumeError').textContent = '';
+}
+$('resume').onclick = () => {
+  clearCandidate();
+  $('resumeFile').value = '';
+  $('restore').showModal();
+};
+$('leave').onclick = () => $('restore').close();
+$('restore').onclose = clearCandidate;
+$('resumeFile').onchange = async event => {
+  clearCandidate();
+  const input = event.target;
+  const file = input.files[0];
+  if (!file) return;
+  const current = review;
+  const active = () => $('restore').open && review === current && file === input.files[0];
+  try {
+    if (file.size > checkpointLimits.bytes) throw new Error('CHECKPOINT_LIMIT');
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    if (!active()) return;
+    const next = resumeCheckpoint(review.context, bytes);
+    const proposal = review.preview(next.choices);
+    const decided = next.choices.filter(Boolean).length;
+    $('totals').textContent = decided + ' / ' + next.choices.length + ' döntés · ' +
+      next.past.length + ' visszavonható és ' + next.future.length + ' megismételhető lépés';
+    $('restoredStatus').textContent = !proposal.bytes ? problem(proposal.code) + ' A döntések betöltés után javíthatók.'
+      : decided === next.choices.length ? 'Az előnézet ellenőrzése sikerült. Letöltés előtt nézd át az eredményt.'
+      : 'A nyitott kérdéseket betöltés után folytathatod.';
+    candidate = next;
+    $('summary').hidden = false;
+    $('accept').disabled = false;
+  } catch (error) {
+    if (active()) $('resumeError').textContent = problem(error.code ?? error.message) + ' A döntéseid változatlanok.';
+  }
+};
+$('accept').onclick = () => {
+  if (!candidate) return;
+  ({ cursor, choices, past, future } = candidate);
+  $('restore').close();
+  render();
+  $('saved').className = '';
+  $('saved').textContent = 'A mentett döntések és előzmények betöltve.';
 };
 $('open').onclick = () => {
   $('form').reset();
@@ -253,7 +332,7 @@ $('example').onclick = () => {
 $('form').onsubmit = async event => {
   event.preventDefault();
   $('error').textContent = '';
-  const inputs = Array.from(document.querySelectorAll('input[type=file]'), input => input.files[0]);
+  const inputs = Array.from($('form').querySelectorAll('input[type=file]'), input => input.files[0]);
   const dialog = $('files');
   const controls = dialog.querySelectorAll('input, button');
   dialog.oncancel = e => e.preventDefault();

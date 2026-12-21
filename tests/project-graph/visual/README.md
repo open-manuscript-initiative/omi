@@ -8,13 +8,32 @@ Download the `SPEC-360-visual-review` artifact from a successful [Core model rev
 2. Válassz ütközést a listából. A három kártyán összehasonlíthatod az értékeket. A színes kiemelés az első és utolsó eltérés közötti részt jelöli. Az áthúzás törlést jelez. A sorszámok a közös alapra vonatkoznak.
 3. Válaszd a saját vagy a másik értéket. Ellenőrizd az eredményt az előnézetben. A még nyitott kérdéseknél a másik változat csak ideiglenes. Az előnézet a teljes érintett mezőt mutatja, az automatikus módosításokkal együtt.
 4. A **Döntés törlése** újranyitja az adott kérdést. Az **Alaphelyzet** az összes döntést törli. Mindkét művelet visszavonható a Ctrl+Z billentyűkkel, majd megismételhető a Ctrl+Y vagy a Ctrl+Shift+Z használatával. Macen a Command billentyű is használható. Új döntéskor a korábban visszavont lépések már nem ismételhetők meg.
-5. Ellenőrizd a **Teljes JSON** nézetet. Ha minden kérdést eldöntöttél, és az eredmény érvényes, a **Másolat letöltése** külön fájlt készít. A visszavonás a már letöltött másolatot nem módosítja. Az oldal újratöltése, bezárása vagy új összevetés megnyitása törli az előzményeket.
+5. Ellenőrizd a **Teljes JSON** nézetet. Ha minden kérdést eldöntöttél, és az eredmény érvényes, a **Másolat letöltése** külön fájlt készít. A visszavonás a már letöltött másolatot nem módosítja.
+
+### Félbehagyott összevezetés folytatása
+
+1. Bezárás, újratöltés vagy másik összevetés megnyitása előtt válaszd a **Döntések mentése** gombot. Az `OMI-dontesek.json` fájl az éppen kijelölt kérdést, a döntéseket és legfeljebb 1024 lépést őriz meg. Automatikus mentés nincs.
+2. Őrizd meg a három eredeti fájlt is. A folytatáshoz nyisd meg őket változatlanul, ugyanabban a sorrendben és a forrássorok eredeti beállításával. A mintaprojekthez mentett döntéseket az oldal újranyitásakor rögtön betöltheted.
+3. Válaszd a **Döntések betöltése** gombot, majd a mentett döntésfájlt. Ellenőrizd az összesítést. A **Folytatás** lecseréli az aktuális döntéseket és előzményeket. Ha ezeket is megőriznéd, előbb mentsd el őket külön. Megszakításkor vagy hibás fájl esetén minden marad a régiben.
+4. Nézd át az előnézetet és a nyitott kérdéseket. Hibás kapcsolatokat eredményező döntéseket is elmenthetsz későbbi javításra. Az összevezetett projektet csak a hibák kijavítása után töltheted le.
+
+A döntésfájlt kezeld bizalmasan. A fájl a visszavont döntéseket és az összevetés azonosítására alkalmas lenyomatokat is tartalmazhatja. Az ellenőrzőösszeg segít észlelni a sérülést, de a készítő személyét nem igazolja.
 
 ## Input and trust boundaries
 
 Use three UTF-8 research project JSON envelopes (0.1.0, up to 8 MiB each) with one inline genealogy graph each. The same project and resource IDs must be present in all three. The [item review rules](../README.md#item-level-decisions) apply. Preserve the bytes outside the selected inline payload and UTC update timestamp, including formatting. Graph metadata and the relative order of retained records must remain stable.
 
-The user supplies the common ancestor. Its digest and the other file's digest bind decisions to this local comparison only. They do not authenticate ancestry or establish a remote revision. No storage adapter, import execution, persistent history, server write or live Studio session is involved. Keep the original inputs. Failed loads leave the previous session intact. Invalid combinations clear the proposal and disable download. The full JSON shows the actual candidate text. Download uses the reviewer's original bytes, including any BOM.
+The user supplies the common ancestor. The digests bind decisions to this local comparison only. They do not authenticate ancestry or establish a remote revision. No storage adapter, import execution, browser persistence, server write or live Studio session is involved. Keep the original inputs. Failed loads leave the previous session intact. Invalid combinations clear the proposal and disable project download. The full JSON shows the actual candidate text. Project download uses the reviewer's original bytes, including any BOM.
+
+## Experimental decision file 0.1.0
+
+The [schema](../../../static/schemas/graph-review-checkpoint-0.1.schema.json) and [replay checks](../../../scripts/graph-review-checkpoint.mjs) define a local consumer experiment under SPEC-360 Draft 0.3.0. It leaves project envelopes and the existing item review protocol unchanged. The file carries no project records, field values, file names or credentials. Fingerprints are linkable. Anyone can recompute the checksum, so review restored choices before exporting.
+
+1. Recompute the item review from the three original byte sequences and the same resource selection. The offline adapter uses the SHA-256 digest of the other file for the revision. Require matching `reviewId` and `sourceLines`. Derive the context independently of the checkpoint.
+2. Read at most 512 KiB of UTF-8 JSON with unique member names. Validate against the schema. For all hashes below, use lowercase hexadecimal SHA-256 over UTF-8 bytes of ECMAScript `JSON.stringify` on the indicated array without indentation. Check `checksum` over `[format, version, reviewId, sourceLines, slots, actions, position, cursor]`.
+3. Each slot holds `[fingerprint, initialChoice]`. Hash `[reviewId, group, id, fields, reason]` for every conflict. Require a one-to-one match for the full set of 1–4096 conflicts. Resolve zero-based slot references by fingerprint even if the display order changes.
+4. Starting from the initial choices, replay every `[slot, choice]` in order. A choice of `local` or `remote` selects that side, `null` reopens a question and `reset` clears all choices in one step. The slot on reset records the focus. Reject invalid references and steps with no effect, including in the redo suffix.
+5. Apply only the first `position` actions to the restored view. Keep the rest available for redo and focus `cursor`. A new edit discards redo. Retain at most 1024 actions, folding older decisions into the initial choices. Validate the preview and ask for confirmation before replacing any live decisions. Recompute the merged project from the originals and resolved choices.
 
 ## Reproduce
 
@@ -22,9 +41,11 @@ From the repository root, use Node 24, a current Chrome or Chromium and the Stud
 
 ```sh
 npm ci --ignore-scripts
+node tests/project-graph/checkpoint.mjs ../open-manuscript-studio > checkpoint-review.json
+cmp static/evidence/graph-review-checkpoint-2026-12-21.json checkpoint-review.json
 npm ci --ignore-scripts --prefix tests/project-graph/visual
 node tests/project-graph/visual/build.mjs ../open-manuscript-studio OMI-SPEC-360-osszevezetes.html
 CHROME_BIN="$(command -v google-chrome)" node tests/project-graph/visual/test.mjs ../open-manuscript-studio OMI-SPEC-360-osszevezetes.html
 ```
 
-The build verifies the pinned Studio files, precompiles the existing envelope schema and bundles the item reviewer with small browser adapters. The offline browser tests use synthetic files, compare downloads against the Node reviewer and reopen the bytes using the Studio reader. These UI checks are separate from the dated SPEC-350 assessment. They do not change the conformance status of SPEC-360.
+The build verifies the pinned Studio files, precompiles the envelope and checkpoint schemas and bundles the item reviewer with small browser adapters. The offline browser tests use synthetic files, compare downloads against the Node reviewer and reopen project bytes using the Studio reader. These UI checks are separate from the [31-case SPEC-350 assessment](../../../static/evidence/graph-review-checkpoint-2026-12-21.json). They do not change the conformance status of SPEC-360.

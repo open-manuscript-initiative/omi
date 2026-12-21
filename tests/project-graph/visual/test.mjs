@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
+import { resumeCheckpoint, saveCheckpoint } from '../../../scripts/graph-review-checkpoint.mjs';
 import { chromium } from 'playwright-core';
 import { loadStudio } from '../load-studio.mjs';
 import { reviewGraphItems } from '../../../scripts/review-graph-conflict.mjs';
@@ -58,6 +59,20 @@ try {
     await page.waitForFunction(() => !document.querySelector('#files').open || document.querySelector('#error').textContent);
     assert.equal(await page.isVisible('#files'), reject, await text('#error'));
   }
+  async function checkpoint() {
+    const event = page.waitForEvent('download');
+    await click('#checkpoint');
+    const file = await event;
+    assert.equal(file.suggestedFilename(), 'OMI-dontesek.json');
+    return readFile(await file.path());
+  }
+  async function inspect(buffer, reject = false) {
+    await click('#resume');
+    await page.setInputFiles('#resumeFile', { name: 'review.json', mimeType: 'application/json', buffer });
+    await page.waitForFunction(() => document.querySelector('#resumeError').textContent ||
+      !document.querySelector('#accept').disabled);
+    assert.equal(await page.isDisabled('#accept'), reject, await text('#resumeError'));
+  }
   async function download() {
     const event = page.waitForEvent('download');
     await click('#save');
@@ -102,6 +117,38 @@ try {
   await blocked();
   console.log('PASS sample, highlighting, provisional preview, history and download');
 
+  const savedDemo = await checkpoint();
+  assert.doesNotMatch(savedDemo.toString(), /Fekete|Sárospatak|birthDate|alternateNames/);
+  await page.reload();
+  await inspect(savedDemo);
+  assert.match(await text('#totals'), /0 \/ 3 döntés/);
+  await click('#accept');
+  await blocked();
+  await click('#undo');
+  assert.equal((await download()).toString(), complete);
+  await click('#undo');
+  const pending = await checkpoint();
+  await click('#reset');
+  await inspect(pending);
+  assert.match(await text('#totals'), /2 \/ 3 döntés/);
+  assert.match(await text('#totals'), /2 megismételhető/);
+  await click('#leave');
+  assert.equal(await text('#counter'), '0 / 3');
+  await inspect(pending);
+  await click('#accept');
+  assert.equal(await text('#counter'), '2 / 3');
+  assert.equal(await text('#field'), 'Bizonyosság');
+  await blocked();
+  await click('#redo');
+  assert.equal((await download()).toString(), complete);
+  const tampered = JSON.parse(pending);
+  tampered.actions[0][1] = 'remote';
+  await inspect(encode(tampered), true);
+  assert.match(await text('#resumeError'), /CHECKPOINT_DAMAGED/);
+  await click('#leave');
+  assert.equal((await download()).toString(), complete);
+  console.log('PASS resume after reload, undo and redo across reset, cancellation and damaged checkpoint');
+
   await page.setViewportSize({ width: 360, height: 800 });
   const source = structuredClone(base);
   Object.assign(graph(source).nodes[0], { alternateNames: ['A', 'B', 'C'], source: 'I\nII\nIII',
@@ -126,7 +173,28 @@ try {
   await click('.local button');
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   assert.deepEqual(await download(), expected(versions, ['remote', 'local', 'local'], true));
+  const portable = await checkpoint();
+  const { resourceId, resourceType, schemaVersion, mediaType } = base.resources[0];
+  const selection = { projectId: base.projectId, resourceId, resourceType, schemaVersion, mediaType };
+  const ctx = { ...reviewGraphItems({ base: versions[0], baseSha256: sha(versions[0]), revision: sha(versions[2]),
+    local: { bytes: versions[1], selection }, remote: { bytes: versions[2], selection } }, studio, { sourceLines: true }),
+    sourceLines: true };
+  const resumed = resumeCheckpoint(ctx, portable);
+  assert.deepEqual(resumed.choices, ['remote', 'local', 'local']);
+  const nodeFile = saveCheckpoint(ctx, resumed);
+  assert.deepEqual(Buffer.from(nodeFile), portable);
+  await load(versions, true);
+  await inspect(Buffer.from(nodeFile));
+  await click('#accept');
+  assert.deepEqual(await download(), expected(versions, ['remote', 'local', 'local'], true));
+  await load([versions[0], versions[2], versions[1]], true);
+  await inspect(portable, true);
+  assert.match(await text('#resumeError'), /REVIEW_MISMATCH/);
+  await click('#leave');
   await load(versions);
+  await inspect(portable, true);
+  assert.match(await text('#resumeError'), /SOURCE_MODE_MISMATCH/);
+  await click('#leave');
   assert.equal(await text('#field'), 'Forrás');
   await blocked();
   console.log('PASS mobile, shifted item, citation opt-in, deletion, Gephi type and Node byte parity');
@@ -145,6 +213,7 @@ try {
   await click('#cancel');
   assert.deepEqual(await download(), records[2]);
   await load([records[0], records[0], records[0]]);
+  assert(await page.isHidden('#session'));
   assert.equal(await text('#counter'), '0 / 0');
   assert.deepEqual(await download(), records[0]);
   console.log('PASS record deletion, inert markup, duplicate keys, unchanged and cancelled replacement');
@@ -189,6 +258,13 @@ try {
   assert.match(await text('#status'), /PARENT_CYCLE/);
   assert(await page.isDisabled('#full'));
   assert.equal(await text('#changes'), '');
+  const invalidGraph = await checkpoint();
+  await click('#reset');
+  await inspect(invalidGraph);
+  assert.match(await text('#restoredStatus'), /PARENT_CYCLE/);
+  await click('#accept');
+  assert.match(await text('#status'), /PARENT_CYCLE/);
+  await blocked();
   await click('#undo');
   await blocked();
   await click('.remote button');

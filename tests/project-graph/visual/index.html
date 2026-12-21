@@ -23,6 +23,11 @@
 <aside class="panel"><div class="bar"><h2>Ütközések</h2><strong id="counter"></strong></div>
 <progress id="progress" max="1" value="0" aria-label="Meghozott döntések"></progress>
 <nav aria-label="Ütközések" id="list"></nav>
+<div id="session">
+<button id="checkpoint" type="button">Döntések mentése</button>
+<button id="resume" type="button">Döntések betöltése</button>
+<small id="hint">A folytatáshoz őrizd meg mindhárom eredeti fájlt is.</small>
+<span role="status" id="saved"></span></div>
 </aside>
 <section class="panel comparison" aria-labelledby="field">
 <div class="bar"><div id="entity" class="eyebrow"></div><button id="next">Következő nyitott →</button></div>
@@ -50,6 +55,19 @@
 <p role="alert" id="error"></p>
 <div class="tools"><button id="example" type="button">Mintaprojekt</button><button type="button" id="cancel">Mégse</button><button class="primary" type="submit">Összevetés</button></div>
 </form></dialog>
+<dialog id="restore" aria-labelledby="restoreTitle">
+<h2 id="restoreTitle">Összevetés folytatása</h2>
+<p>Az aktuális összevetéshez tartozó döntésfájlt válaszd ki. Ugyanaz a három fájl, sorrend és forráskezelés szükséges. A döntésfájl az előzményeket is tartalmazza.</p>
+<label>Döntésfájl · legfeljebb 512 KiB<input type="file" id="resumeFile" accept=".json,application/json"></label>
+<p role="alert" id="resumeError"></p>
+<div id="summary" hidden>
+<strong id="totals"></strong>
+<p id="restoredStatus"></p>
+<p>A folytatással a jelenlegi döntéseket és előzményeket lecseréled. Csak megbízható fájlt használj. A projektfájlok változatlanok maradnak.</p>
+</div>
+<div class="tools"><button id="leave">Mégse</button>
+<button class="primary" id="accept" disabled>Folytatás</button></div>
+</dialog>
 <dialog id="json"><div class="bar"><h2>Az előnézet teljes tartalma</h2><button id="close">Bezárás</button></div><p id="notice"></p><pre id="raw"></pre></dialog>
 <script>/* APP */</script>
 <!-- LICENSES -->

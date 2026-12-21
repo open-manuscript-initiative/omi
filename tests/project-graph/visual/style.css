@@ -102,3 +102,13 @@ thead{display:none}table,tbody,tr,td{display:block}tr{padding:10px 0;border-top:
 td,td:last-child{border:0;padding:3px 0;width:100%}td:nth-child(2)::before{content:'Eredeti'}td:nth-child(3)::before{content:'Előnézet'}td::before{font-size:11px;text-transform:uppercase;letter-spacing:.07em}
 }
 [hidden]{display:none!important}
+
+#session{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px;border-top:1px solid var(--line);padding-top:16px}
+#session button{flex:1 1 124px;padding:9px 5px;color:var(--teal);font-size:13px}
+#session small,#saved{width:100%;font-size:13px;color:var(--sub)}
+#saved:empty,#resumeError:empty{display:none}
+#resumeError,#saved.error{color:#953415}
+#summary{padding:14px;background:var(--paper);border-radius:8px;margin-bottom:16px}
+#summary p:last-child{margin-bottom:0}
+#restore .tools{justify-content:flex-end}
+@media(min-width:981px){#session button{flex-basis:100%}}

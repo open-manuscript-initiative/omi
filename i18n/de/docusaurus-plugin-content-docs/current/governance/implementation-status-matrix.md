@@ -12,6 +12,14 @@ Der zuletzt angenommene Bericht zeigt, welche Spezifikationen redaktionell gepr�
 
 <StudioSpecChanges locale="de" />
 
+### SPEC-360 · Graphvergleich fortsetzen
+
+Die [lokale Vergleichsansicht](https://github.com/open-manuscript-initiative/omi/tree/main/tests/project-graph/visual) speichert Entscheidungen und ihren Verlauf in einer eigenen Datei. Öffnen Sie dieselben drei Dateien in derselben Reihenfolge mit demselben Quellenmodus. Prüfen Sie die Zusammenfassung, bevor Sie die aktuellen Entscheidungen ersetzen. Bei geänderten Eingaben wird der gespeicherte Stand abgelehnt. Nur ein vollständiger, geprüfter Graph kann als Projekt exportiert werden.
+
+Am 21. Dezember 2026 bestanden alle 31 synthetischen Testfälle. Die Datei enthält den Entscheidungsverlauf und digitale Fingerabdrücke. Behandeln Sie sie vertraulich. Die Prüfsumme erkennt Schäden, bestätigt aber keine Urheberschaft. Der Test betrifft die lokale Überprüfung im Rahmen des Entwurfs 0.3.0.
+
+<EvidenceLink file="graph-review-checkpoint-2026-12-21.json">Prüfbericht zum Fortsetzen</EvidenceLink> · [Schema der Entscheidungsdatei](https://openmanuscript.org/schemas/graph-review-checkpoint-0.1.schema.json)
+
 ### SPEC-360 · Visueller Vergleich von Graphen
 
 Die [lokale Vergleichsansicht](https://github.com/open-manuscript-initiative/omi/tree/main/tests/project-graph/visual) zeigt die gemeinsame Ausgangsversion und zwei bearbeitete Forschungsprojekte nebeneinander. Die ungarische HTML-Datei aus dem Workflow-Artefakt des Graphtests enthält ein Beispiel und kann drei eigene JSON-Dateien laden. Bei offenen Entscheidungen zeigt die Vorschau vorläufig die andere Version. Entscheidungen lassen sich bis zum nächsten Vergleich oder bis zum Schließen der Seite rückgängig machen und wiederholen. Nur das vollständig geprüfte Ergebnis steht als Kopie zum Download bereit. Der Prototyp schreibt weder in Studio noch in die Cloud.
