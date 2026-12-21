@@ -1,7 +1,7 @@
 {
   "format": 1,
   "from": "82d41af73c1a926bbbe94c3a36a5c58d708e93eb",
-  "through": "aff72b32d19a25f2b6a401ec5494c95210867acf",
+  "through": "8c28f97733a536cec26b111efa651eae78079f13",
   "revisions": [
     {
       "commit": "72bbfcc6ef587c8bdf710d0951b60b347145cbe6",
@@ -12,6 +12,65 @@
     {
       "commit": "aff72b32d19a25f2b6a401ec5494c95210867acf",
       "files": 10,
+      "unmatched": [],
+      "unknown": []
+    },
+    {
+      "commit": "d8afdd25913bb6af74c1c24fb941e755fa1bcc98",
+      "files": 11,
+      "unmatched": [
+        "package.json"
+      ],
+      "unknown": []
+    },
+    {
+      "commit": "e0b2c6c65f56edca34624282a0eb9090ca27d5b5",
+      "files": 22,
+      "unmatched": [],
+      "unknown": []
+    },
+    {
+      "commit": "530337c4ed470ad8ea9971471f5eee4c43ab133d",
+      "files": 12,
+      "unmatched": [
+        "tests/native-network/picker.py",
+        "tests/native-network/test_picker.py"
+      ],
+      "unknown": []
+    },
+    {
+      "commit": "26502926ec8e6e49b88fbbec5360c1288cc4ae07",
+      "files": 8,
+      "unmatched": [],
+      "unknown": []
+    },
+    {
+      "commit": "b550cf814b1210d794b255d66c0881c30edfdd77",
+      "files": 10,
+      "unmatched": [],
+      "unknown": []
+    },
+    {
+      "commit": "925e687f0b4808972316339307d918013c543351",
+      "files": 7,
+      "unmatched": [],
+      "unknown": []
+    },
+    {
+      "commit": "3e6150696c08ba136f34b8f5a8c5644bfd517a6b",
+      "files": 8,
+      "unmatched": [],
+      "unknown": []
+    },
+    {
+      "commit": "ea90b7ebc707dc2e786e60969fbc4588d6fe9adc",
+      "files": 10,
+      "unmatched": [],
+      "unknown": []
+    },
+    {
+      "commit": "8c28f97733a536cec26b111efa651eae78079f13",
+      "files": 11,
       "unmatched": [],
       "unknown": []
     }
@@ -85,7 +144,24 @@
       "version": "0.2.0",
       "url": "/docs/specifications/validation-model/",
       "sourceSha256": "a01879accf4a7c4e89d229055bced9f3800f8cdb899022743ece4c5fdf91ecf7",
-      "hits": []
+      "hits": [
+        {
+          "commit": "e0b2c6c65f56edca34624282a0eb9090ca27d5b5",
+          "paths": [
+            "scripts/generate-schema-validators.mjs",
+            "src/schemas/generated/graphReviewCheckpoint.d.ts",
+            "src/schemas/generated/graphReviewCheckpoint.js",
+            "src/schemas/graph-review-checkpoint-0.1.schema.json",
+            "src/schemas/omi-schema-source.json",
+            "tests/native-csp-validation.test.ts"
+          ],
+          "references": [],
+          "tests": [
+            "tests/native-csp-validation.test.ts"
+          ],
+          "candidates": []
+        }
+      ]
     },
     {
       "identifier": "OMI-SPEC-190",
@@ -99,7 +175,50 @@
       "version": "0.2.0",
       "url": "/docs/specifications/review-model/",
       "sourceSha256": "1a7b471c8f9f51959efdb39357faf744e6015b2b180eadca09d8be760b1d0d67",
-      "hits": []
+      "hits": [
+        {
+          "commit": "e0b2c6c65f56edca34624282a0eb9090ca27d5b5",
+          "paths": [
+            "src/schemas/generated/graphReviewCheckpoint.d.ts",
+            "src/schemas/generated/graphReviewCheckpoint.js",
+            "src/schemas/graph-review-checkpoint-0.1.schema.json",
+            "tests/fixtures/graph-review-checkpoint.json"
+          ],
+          "references": [],
+          "tests": [
+            "tests/fixtures/graph-review-checkpoint.json"
+          ],
+          "candidates": []
+        },
+        {
+          "commit": "b550cf814b1210d794b255d66c0881c30edfdd77",
+          "paths": [
+            "src/modules/genealogy/refreshGraphReview.ts"
+          ],
+          "references": [],
+          "tests": [],
+          "candidates": []
+        },
+        {
+          "commit": "925e687f0b4808972316339307d918013c543351",
+          "paths": [
+            "src/modules/genealogy/refreshGraphReview.ts"
+          ],
+          "references": [],
+          "tests": [],
+          "candidates": []
+        },
+        {
+          "commit": "8c28f97733a536cec26b111efa651eae78079f13",
+          "paths": [
+            "src/modules/genealogy/parseReviewJson.ts",
+            "src/modules/genealogy/refreshGraphReview.ts"
+          ],
+          "references": [],
+          "tests": [],
+          "candidates": []
+        }
+      ]
     },
     {
       "identifier": "OMI-SPEC-210",
@@ -134,7 +253,19 @@
       "version": "0.4.0",
       "url": "/docs/specifications/publishing-model/",
       "sourceSha256": "af983e4ebe799f7e451adb7f28c073d7695ab5569436a23c2bbc6fbc04205963",
-      "hits": []
+      "hits": [
+        {
+          "commit": "e0b2c6c65f56edca34624282a0eb9090ca27d5b5",
+          "paths": [
+            "tests/publication-delivery-currentness.test.ts"
+          ],
+          "references": [],
+          "tests": [
+            "tests/publication-delivery-currentness.test.ts"
+          ],
+          "candidates": []
+        }
+      ]
     },
     {
       "identifier": "OMI-SPEC-240",
@@ -172,6 +303,175 @@
             "tests/mechanics.test.ts"
           ],
           "candidates": []
+        },
+        {
+          "commit": "d8afdd25913bb6af74c1c24fb941e755fa1bcc98",
+          "paths": [
+            "e2e/genealogy.spec.ts",
+            "src/modules/genealogy/GenealogyNetworkPanel.tsx",
+            "src/modules/genealogy/GraphMergePanel.tsx",
+            "src/modules/genealogy/copy.ts",
+            "src/modules/genealogy/genealogy.css",
+            "src/modules/genealogy/mergeGraphList.ts",
+            "src/modules/genealogy/mergeResearchGraph.ts",
+            "src/modules/genealogy/projectCloudSync.ts",
+            "tests/genealogy.test.ts"
+          ],
+          "references": [],
+          "tests": [
+            "e2e/genealogy.spec.ts",
+            "tests/genealogy.test.ts"
+          ],
+          "candidates": []
+        },
+        {
+          "commit": "e0b2c6c65f56edca34624282a0eb9090ca27d5b5",
+          "paths": [
+            "e2e/genealogy.spec.ts",
+            "src/modules/genealogy/GenealogyNetworkPanel.tsx",
+            "src/modules/genealogy/GraphMergeCheckpointControls.tsx",
+            "src/modules/genealogy/GraphMergePanel.tsx",
+            "src/modules/genealogy/copy.ts",
+            "src/modules/genealogy/genealogy.css",
+            "src/modules/genealogy/graphMergeCheckpoint.ts",
+            "src/modules/genealogy/projectCloudSync.ts",
+            "tests/genealogy.test.ts"
+          ],
+          "references": [],
+          "tests": [
+            "e2e/genealogy.spec.ts",
+            "tests/genealogy.test.ts"
+          ],
+          "candidates": []
+        },
+        {
+          "commit": "530337c4ed470ad8ea9971471f5eee4c43ab133d",
+          "paths": [
+            "e2e/genealogy.spec.ts",
+            "src/modules/genealogy/GraphDecisionComparison.tsx",
+            "src/modules/genealogy/GraphMergeCheckpointControls.tsx",
+            "src/modules/genealogy/GraphMergePanel.tsx",
+            "src/modules/genealogy/copy.ts",
+            "src/modules/genealogy/genealogy.css",
+            "src/modules/genealogy/graphMergeCheckpoint.ts",
+            "src/modules/genealogy/graphMergeLabels.ts",
+            "tests/genealogy.test.ts"
+          ],
+          "references": [],
+          "tests": [
+            "e2e/genealogy.spec.ts",
+            "tests/genealogy.test.ts"
+          ],
+          "candidates": []
+        },
+        {
+          "commit": "26502926ec8e6e49b88fbbec5360c1288cc4ae07",
+          "paths": [
+            "e2e/genealogy.spec.ts",
+            "src/modules/genealogy/GraphDecisionComparison.tsx",
+            "src/modules/genealogy/GraphMergeCheckpointControls.tsx",
+            "src/modules/genealogy/copy.ts",
+            "src/modules/genealogy/genealogy.css",
+            "src/modules/genealogy/graphMergeCheckpoint.ts",
+            "tests/genealogy.test.ts"
+          ],
+          "references": [],
+          "tests": [
+            "e2e/genealogy.spec.ts",
+            "tests/genealogy.test.ts"
+          ],
+          "candidates": []
+        },
+        {
+          "commit": "b550cf814b1210d794b255d66c0881c30edfdd77",
+          "paths": [
+            "e2e/genealogy.spec.ts",
+            "src/modules/genealogy/GenealogyNetworkPanel.tsx",
+            "src/modules/genealogy/GraphDecisionComparison.tsx",
+            "src/modules/genealogy/GraphMergeCheckpointControls.tsx",
+            "src/modules/genealogy/GraphMergePanel.tsx",
+            "src/modules/genealogy/copy.ts",
+            "src/modules/genealogy/projectCloudSync.ts",
+            "src/modules/genealogy/refreshGraphReview.ts",
+            "tests/genealogy.test.ts"
+          ],
+          "references": [],
+          "tests": [
+            "e2e/genealogy.spec.ts",
+            "tests/genealogy.test.ts"
+          ],
+          "candidates": []
+        },
+        {
+          "commit": "925e687f0b4808972316339307d918013c543351",
+          "paths": [
+            "e2e/genealogy.spec.ts",
+            "src/modules/genealogy/GraphMergeCheckpointControls.tsx",
+            "src/modules/genealogy/copy.ts",
+            "src/modules/genealogy/genealogy.css",
+            "src/modules/genealogy/refreshGraphReview.ts",
+            "tests/genealogy.test.ts"
+          ],
+          "references": [],
+          "tests": [
+            "e2e/genealogy.spec.ts",
+            "tests/genealogy.test.ts"
+          ],
+          "candidates": []
+        },
+        {
+          "commit": "3e6150696c08ba136f34b8f5a8c5644bfd517a6b",
+          "paths": [
+            "e2e/genealogy.spec.ts",
+            "src/modules/genealogy/GenealogyNetworkPanel.tsx",
+            "src/modules/genealogy/GraphMergeCheckpointControls.tsx",
+            "src/modules/genealogy/GraphMergePanel.tsx",
+            "src/modules/genealogy/copy.ts",
+            "src/modules/genealogy/decisionAutosave.ts",
+            "src/modules/genealogy/graphMergeCheckpoint.ts"
+          ],
+          "references": [],
+          "tests": [
+            "e2e/genealogy.spec.ts"
+          ],
+          "candidates": []
+        },
+        {
+          "commit": "ea90b7ebc707dc2e786e60969fbc4588d6fe9adc",
+          "paths": [
+            "e2e/genealogy.spec.ts",
+            "src/modules/genealogy/GenealogyNetworkPanel.tsx",
+            "src/modules/genealogy/GraphMergeCheckpointControls.tsx",
+            "src/modules/genealogy/copy.ts",
+            "src/modules/genealogy/decisionAutosave.ts",
+            "src/modules/genealogy/genealogy.css",
+            "src/modules/genealogy/projectCloudSync.ts",
+            "src/modules/genealogy/projectReadback.ts"
+          ],
+          "references": [],
+          "tests": [
+            "e2e/genealogy.spec.ts"
+          ],
+          "candidates": []
+        },
+        {
+          "commit": "8c28f97733a536cec26b111efa651eae78079f13",
+          "paths": [
+            "e2e/genealogy.spec.ts",
+            "src/modules/genealogy/GenealogyNetworkPanel.tsx",
+            "src/modules/genealogy/ProjectReceiptCheck.tsx",
+            "src/modules/genealogy/copy.ts",
+            "src/modules/genealogy/genealogy.css",
+            "src/modules/genealogy/parseReviewJson.ts",
+            "src/modules/genealogy/projectCloudSync.ts",
+            "src/modules/genealogy/projectReadback.ts",
+            "src/modules/genealogy/refreshGraphReview.ts"
+          ],
+          "references": [],
+          "tests": [
+            "e2e/genealogy.spec.ts"
+          ],
+          "candidates": []
         }
       ]
     },
@@ -189,6 +489,60 @@
         },
         {
           "commit": "aff72b32d19a25f2b6a401ec5494c95210867acf",
+          "via": [
+            "OMI-SPEC-350"
+          ]
+        },
+        {
+          "commit": "d8afdd25913bb6af74c1c24fb941e755fa1bcc98",
+          "via": [
+            "OMI-SPEC-350"
+          ]
+        },
+        {
+          "commit": "e0b2c6c65f56edca34624282a0eb9090ca27d5b5",
+          "via": [
+            "OMI-SPEC-350"
+          ]
+        },
+        {
+          "commit": "530337c4ed470ad8ea9971471f5eee4c43ab133d",
+          "via": [
+            "OMI-SPEC-350"
+          ]
+        },
+        {
+          "commit": "26502926ec8e6e49b88fbbec5360c1288cc4ae07",
+          "via": [
+            "OMI-SPEC-350"
+          ]
+        },
+        {
+          "commit": "b550cf814b1210d794b255d66c0881c30edfdd77",
+          "via": [
+            "OMI-SPEC-350"
+          ]
+        },
+        {
+          "commit": "925e687f0b4808972316339307d918013c543351",
+          "via": [
+            "OMI-SPEC-350"
+          ]
+        },
+        {
+          "commit": "3e6150696c08ba136f34b8f5a8c5644bfd517a6b",
+          "via": [
+            "OMI-SPEC-350"
+          ]
+        },
+        {
+          "commit": "ea90b7ebc707dc2e786e60969fbc4588d6fe9adc",
+          "via": [
+            "OMI-SPEC-350"
+          ]
+        },
+        {
+          "commit": "8c28f97733a536cec26b111efa651eae78079f13",
           "via": [
             "OMI-SPEC-350"
           ]
@@ -218,6 +572,61 @@
           ],
           "tests": [],
           "candidates": []
+        },
+        {
+          "commit": "d8afdd25913bb6af74c1c24fb941e755fa1bcc98",
+          "via": [
+            "OMI-SPEC-350"
+          ]
+        },
+        {
+          "commit": "e0b2c6c65f56edca34624282a0eb9090ca27d5b5",
+          "via": [
+            "OMI-SPEC-350",
+            "OMI-SPEC-230"
+          ]
+        },
+        {
+          "commit": "530337c4ed470ad8ea9971471f5eee4c43ab133d",
+          "via": [
+            "OMI-SPEC-350"
+          ]
+        },
+        {
+          "commit": "26502926ec8e6e49b88fbbec5360c1288cc4ae07",
+          "via": [
+            "OMI-SPEC-350"
+          ]
+        },
+        {
+          "commit": "b550cf814b1210d794b255d66c0881c30edfdd77",
+          "via": [
+            "OMI-SPEC-350"
+          ]
+        },
+        {
+          "commit": "925e687f0b4808972316339307d918013c543351",
+          "via": [
+            "OMI-SPEC-350"
+          ]
+        },
+        {
+          "commit": "3e6150696c08ba136f34b8f5a8c5644bfd517a6b",
+          "via": [
+            "OMI-SPEC-350"
+          ]
+        },
+        {
+          "commit": "ea90b7ebc707dc2e786e60969fbc4588d6fe9adc",
+          "via": [
+            "OMI-SPEC-350"
+          ]
+        },
+        {
+          "commit": "8c28f97733a536cec26b111efa651eae78079f13",
+          "via": [
+            "OMI-SPEC-350"
+          ]
         }
       ]
     },
@@ -226,21 +635,58 @@
       "version": "0.3.0",
       "url": "/docs/specifications/file-format/",
       "sourceSha256": "362f11580a6c4e28a71c9354f911fce6f60d5c5156dd1712ffaf9cb1ada502fa",
-      "hits": []
+      "hits": [
+        {
+          "commit": "e0b2c6c65f56edca34624282a0eb9090ca27d5b5",
+          "paths": [
+            "scripts/check-omi-schema-source.mjs",
+            "src/schemas/generated/graphReviewCheckpoint.d.ts",
+            "src/schemas/generated/graphReviewCheckpoint.js",
+            "src/schemas/graph-review-checkpoint-0.1.schema.json",
+            "src/schemas/omi-schema-source.json",
+            "tests/omi-file-format.test.ts"
+          ],
+          "references": [],
+          "tests": [
+            "tests/omi-file-format.test.ts"
+          ],
+          "candidates": []
+        }
+      ]
     },
     {
       "identifier": "OMI-SPEC-330",
       "version": "0.2.0",
       "url": "/docs/specifications/container-architecture/",
       "sourceSha256": "ad83f5eea7b1409c0a4121c2d4c586ed457fdc87e297c716e9eef10db9c9ad47",
-      "hits": []
+      "hits": [
+        {
+          "commit": "e0b2c6c65f56edca34624282a0eb9090ca27d5b5",
+          "via": [
+            "OMI-SPEC-320"
+          ]
+        }
+      ]
     },
     {
       "identifier": "OMI-SPEC-340",
       "version": "0.8.0",
       "url": "/docs/specifications/import-export-model/",
       "sourceSha256": "6e34e46085214f2e70a34993f2e4ee64cfee2489447437c898dd2080353813b8",
-      "hits": []
+      "hits": [
+        {
+          "commit": "e0b2c6c65f56edca34624282a0eb9090ca27d5b5",
+          "paths": [
+            "src/services/exportFileDelivery.ts",
+            "tests/export-runtime-smoke.test.ts"
+          ],
+          "references": [],
+          "tests": [
+            "tests/export-runtime-smoke.test.ts"
+          ],
+          "candidates": []
+        }
+      ]
     },
     {
       "identifier": "OMI-SPEC-350",
@@ -279,6 +725,175 @@
             "REQ-CON-040",
             "REQ-CON-041"
           ]
+        },
+        {
+          "commit": "d8afdd25913bb6af74c1c24fb941e755fa1bcc98",
+          "paths": [
+            "e2e/genealogy.spec.ts",
+            "src/modules/genealogy/GenealogyNetworkPanel.tsx",
+            "src/modules/genealogy/GraphMergePanel.tsx",
+            "src/modules/genealogy/copy.ts",
+            "src/modules/genealogy/genealogy.css",
+            "src/modules/genealogy/mergeGraphList.ts",
+            "src/modules/genealogy/mergeResearchGraph.ts",
+            "src/modules/genealogy/projectCloudSync.ts",
+            "tests/genealogy.test.ts"
+          ],
+          "references": [],
+          "tests": [
+            "e2e/genealogy.spec.ts",
+            "tests/genealogy.test.ts"
+          ],
+          "candidates": []
+        },
+        {
+          "commit": "e0b2c6c65f56edca34624282a0eb9090ca27d5b5",
+          "paths": [
+            "e2e/genealogy.spec.ts",
+            "src/modules/genealogy/GenealogyNetworkPanel.tsx",
+            "src/modules/genealogy/GraphMergeCheckpointControls.tsx",
+            "src/modules/genealogy/GraphMergePanel.tsx",
+            "src/modules/genealogy/copy.ts",
+            "src/modules/genealogy/genealogy.css",
+            "src/modules/genealogy/graphMergeCheckpoint.ts",
+            "src/modules/genealogy/projectCloudSync.ts",
+            "tests/genealogy.test.ts"
+          ],
+          "references": [],
+          "tests": [
+            "e2e/genealogy.spec.ts",
+            "tests/genealogy.test.ts"
+          ],
+          "candidates": []
+        },
+        {
+          "commit": "530337c4ed470ad8ea9971471f5eee4c43ab133d",
+          "paths": [
+            "e2e/genealogy.spec.ts",
+            "src/modules/genealogy/GraphDecisionComparison.tsx",
+            "src/modules/genealogy/GraphMergeCheckpointControls.tsx",
+            "src/modules/genealogy/GraphMergePanel.tsx",
+            "src/modules/genealogy/copy.ts",
+            "src/modules/genealogy/genealogy.css",
+            "src/modules/genealogy/graphMergeCheckpoint.ts",
+            "src/modules/genealogy/graphMergeLabels.ts",
+            "tests/genealogy.test.ts"
+          ],
+          "references": [],
+          "tests": [
+            "e2e/genealogy.spec.ts",
+            "tests/genealogy.test.ts"
+          ],
+          "candidates": []
+        },
+        {
+          "commit": "26502926ec8e6e49b88fbbec5360c1288cc4ae07",
+          "paths": [
+            "e2e/genealogy.spec.ts",
+            "src/modules/genealogy/GraphDecisionComparison.tsx",
+            "src/modules/genealogy/GraphMergeCheckpointControls.tsx",
+            "src/modules/genealogy/copy.ts",
+            "src/modules/genealogy/genealogy.css",
+            "src/modules/genealogy/graphMergeCheckpoint.ts",
+            "tests/genealogy.test.ts"
+          ],
+          "references": [],
+          "tests": [
+            "e2e/genealogy.spec.ts",
+            "tests/genealogy.test.ts"
+          ],
+          "candidates": []
+        },
+        {
+          "commit": "b550cf814b1210d794b255d66c0881c30edfdd77",
+          "paths": [
+            "e2e/genealogy.spec.ts",
+            "src/modules/genealogy/GenealogyNetworkPanel.tsx",
+            "src/modules/genealogy/GraphDecisionComparison.tsx",
+            "src/modules/genealogy/GraphMergeCheckpointControls.tsx",
+            "src/modules/genealogy/GraphMergePanel.tsx",
+            "src/modules/genealogy/copy.ts",
+            "src/modules/genealogy/projectCloudSync.ts",
+            "src/modules/genealogy/refreshGraphReview.ts",
+            "tests/genealogy.test.ts"
+          ],
+          "references": [],
+          "tests": [
+            "e2e/genealogy.spec.ts",
+            "tests/genealogy.test.ts"
+          ],
+          "candidates": []
+        },
+        {
+          "commit": "925e687f0b4808972316339307d918013c543351",
+          "paths": [
+            "e2e/genealogy.spec.ts",
+            "src/modules/genealogy/GraphMergeCheckpointControls.tsx",
+            "src/modules/genealogy/copy.ts",
+            "src/modules/genealogy/genealogy.css",
+            "src/modules/genealogy/refreshGraphReview.ts",
+            "tests/genealogy.test.ts"
+          ],
+          "references": [],
+          "tests": [
+            "e2e/genealogy.spec.ts",
+            "tests/genealogy.test.ts"
+          ],
+          "candidates": []
+        },
+        {
+          "commit": "3e6150696c08ba136f34b8f5a8c5644bfd517a6b",
+          "paths": [
+            "e2e/genealogy.spec.ts",
+            "src/modules/genealogy/GenealogyNetworkPanel.tsx",
+            "src/modules/genealogy/GraphMergeCheckpointControls.tsx",
+            "src/modules/genealogy/GraphMergePanel.tsx",
+            "src/modules/genealogy/copy.ts",
+            "src/modules/genealogy/decisionAutosave.ts",
+            "src/modules/genealogy/graphMergeCheckpoint.ts"
+          ],
+          "references": [],
+          "tests": [
+            "e2e/genealogy.spec.ts"
+          ],
+          "candidates": []
+        },
+        {
+          "commit": "ea90b7ebc707dc2e786e60969fbc4588d6fe9adc",
+          "paths": [
+            "e2e/genealogy.spec.ts",
+            "src/modules/genealogy/GenealogyNetworkPanel.tsx",
+            "src/modules/genealogy/GraphMergeCheckpointControls.tsx",
+            "src/modules/genealogy/copy.ts",
+            "src/modules/genealogy/decisionAutosave.ts",
+            "src/modules/genealogy/genealogy.css",
+            "src/modules/genealogy/projectCloudSync.ts",
+            "src/modules/genealogy/projectReadback.ts"
+          ],
+          "references": [],
+          "tests": [
+            "e2e/genealogy.spec.ts"
+          ],
+          "candidates": []
+        },
+        {
+          "commit": "8c28f97733a536cec26b111efa651eae78079f13",
+          "paths": [
+            "e2e/genealogy.spec.ts",
+            "src/modules/genealogy/GenealogyNetworkPanel.tsx",
+            "src/modules/genealogy/ProjectReceiptCheck.tsx",
+            "src/modules/genealogy/copy.ts",
+            "src/modules/genealogy/genealogy.css",
+            "src/modules/genealogy/parseReviewJson.ts",
+            "src/modules/genealogy/projectCloudSync.ts",
+            "src/modules/genealogy/projectReadback.ts",
+            "src/modules/genealogy/refreshGraphReview.ts"
+          ],
+          "references": [],
+          "tests": [
+            "e2e/genealogy.spec.ts"
+          ],
+          "candidates": []
         }
       ]
     },
@@ -313,6 +928,192 @@
             "REQ-PRJ-026",
             "REQ-PRJ-027"
           ]
+        },
+        {
+          "commit": "d8afdd25913bb6af74c1c24fb941e755fa1bcc98",
+          "paths": [
+            "docs/genealogy-networks.md",
+            "e2e/genealogy.spec.ts",
+            "src/modules/genealogy/GenealogyNetworkPanel.tsx",
+            "src/modules/genealogy/GraphMergePanel.tsx",
+            "src/modules/genealogy/copy.ts",
+            "src/modules/genealogy/genealogy.css",
+            "src/modules/genealogy/mergeGraphList.ts",
+            "src/modules/genealogy/mergeResearchGraph.ts",
+            "src/modules/genealogy/projectCloudSync.ts",
+            "tests/genealogy.test.ts"
+          ],
+          "references": [
+            "OMI-SPEC-360"
+          ],
+          "tests": [
+            "e2e/genealogy.spec.ts",
+            "tests/genealogy.test.ts"
+          ],
+          "candidates": []
+        },
+        {
+          "commit": "e0b2c6c65f56edca34624282a0eb9090ca27d5b5",
+          "paths": [
+            "docs/genealogy-networks.md",
+            "e2e/genealogy.spec.ts",
+            "src/modules/genealogy/GenealogyNetworkPanel.tsx",
+            "src/modules/genealogy/GraphMergeCheckpointControls.tsx",
+            "src/modules/genealogy/GraphMergePanel.tsx",
+            "src/modules/genealogy/copy.ts",
+            "src/modules/genealogy/genealogy.css",
+            "src/modules/genealogy/graphMergeCheckpoint.ts",
+            "src/modules/genealogy/projectCloudSync.ts",
+            "tests/genealogy.test.ts"
+          ],
+          "references": [
+            "OMI-SPEC-360"
+          ],
+          "tests": [
+            "e2e/genealogy.spec.ts",
+            "tests/genealogy.test.ts"
+          ],
+          "candidates": []
+        },
+        {
+          "commit": "530337c4ed470ad8ea9971471f5eee4c43ab133d",
+          "paths": [
+            "docs/genealogy-networks.md",
+            "e2e/genealogy.spec.ts",
+            "src/modules/genealogy/GraphDecisionComparison.tsx",
+            "src/modules/genealogy/GraphMergeCheckpointControls.tsx",
+            "src/modules/genealogy/GraphMergePanel.tsx",
+            "src/modules/genealogy/copy.ts",
+            "src/modules/genealogy/genealogy.css",
+            "src/modules/genealogy/graphMergeCheckpoint.ts",
+            "src/modules/genealogy/graphMergeLabels.ts",
+            "tests/genealogy.test.ts"
+          ],
+          "references": [],
+          "tests": [
+            "e2e/genealogy.spec.ts",
+            "tests/genealogy.test.ts"
+          ],
+          "candidates": []
+        },
+        {
+          "commit": "26502926ec8e6e49b88fbbec5360c1288cc4ae07",
+          "paths": [
+            "docs/genealogy-networks.md",
+            "e2e/genealogy.spec.ts",
+            "src/modules/genealogy/GraphDecisionComparison.tsx",
+            "src/modules/genealogy/GraphMergeCheckpointControls.tsx",
+            "src/modules/genealogy/copy.ts",
+            "src/modules/genealogy/genealogy.css",
+            "src/modules/genealogy/graphMergeCheckpoint.ts",
+            "tests/genealogy.test.ts"
+          ],
+          "references": [],
+          "tests": [
+            "e2e/genealogy.spec.ts",
+            "tests/genealogy.test.ts"
+          ],
+          "candidates": []
+        },
+        {
+          "commit": "b550cf814b1210d794b255d66c0881c30edfdd77",
+          "paths": [
+            "docs/genealogy-networks.md",
+            "e2e/genealogy.spec.ts",
+            "src/modules/genealogy/GenealogyNetworkPanel.tsx",
+            "src/modules/genealogy/GraphDecisionComparison.tsx",
+            "src/modules/genealogy/GraphMergeCheckpointControls.tsx",
+            "src/modules/genealogy/GraphMergePanel.tsx",
+            "src/modules/genealogy/copy.ts",
+            "src/modules/genealogy/projectCloudSync.ts",
+            "src/modules/genealogy/refreshGraphReview.ts",
+            "tests/genealogy.test.ts"
+          ],
+          "references": [],
+          "tests": [
+            "e2e/genealogy.spec.ts",
+            "tests/genealogy.test.ts"
+          ],
+          "candidates": []
+        },
+        {
+          "commit": "925e687f0b4808972316339307d918013c543351",
+          "paths": [
+            "docs/genealogy-networks.md",
+            "e2e/genealogy.spec.ts",
+            "src/modules/genealogy/GraphMergeCheckpointControls.tsx",
+            "src/modules/genealogy/copy.ts",
+            "src/modules/genealogy/genealogy.css",
+            "src/modules/genealogy/refreshGraphReview.ts",
+            "tests/genealogy.test.ts"
+          ],
+          "references": [],
+          "tests": [
+            "e2e/genealogy.spec.ts",
+            "tests/genealogy.test.ts"
+          ],
+          "candidates": []
+        },
+        {
+          "commit": "3e6150696c08ba136f34b8f5a8c5644bfd517a6b",
+          "paths": [
+            "docs/genealogy-networks.md",
+            "e2e/genealogy.spec.ts",
+            "src/modules/genealogy/GenealogyNetworkPanel.tsx",
+            "src/modules/genealogy/GraphMergeCheckpointControls.tsx",
+            "src/modules/genealogy/GraphMergePanel.tsx",
+            "src/modules/genealogy/copy.ts",
+            "src/modules/genealogy/decisionAutosave.ts",
+            "src/modules/genealogy/graphMergeCheckpoint.ts"
+          ],
+          "references": [],
+          "tests": [
+            "e2e/genealogy.spec.ts"
+          ],
+          "candidates": []
+        },
+        {
+          "commit": "ea90b7ebc707dc2e786e60969fbc4588d6fe9adc",
+          "paths": [
+            "docs/genealogy-networks.md",
+            "e2e/genealogy.spec.ts",
+            "src/modules/genealogy/GenealogyNetworkPanel.tsx",
+            "src/modules/genealogy/GraphMergeCheckpointControls.tsx",
+            "src/modules/genealogy/copy.ts",
+            "src/modules/genealogy/decisionAutosave.ts",
+            "src/modules/genealogy/genealogy.css",
+            "src/modules/genealogy/projectCloudSync.ts",
+            "src/modules/genealogy/projectReadback.ts",
+            "tests/research-project.test.ts"
+          ],
+          "references": [],
+          "tests": [
+            "e2e/genealogy.spec.ts",
+            "tests/research-project.test.ts"
+          ],
+          "candidates": []
+        },
+        {
+          "commit": "8c28f97733a536cec26b111efa651eae78079f13",
+          "paths": [
+            "docs/genealogy-networks.md",
+            "e2e/genealogy.spec.ts",
+            "src/modules/genealogy/GenealogyNetworkPanel.tsx",
+            "src/modules/genealogy/ProjectReceiptCheck.tsx",
+            "src/modules/genealogy/copy.ts",
+            "src/modules/genealogy/genealogy.css",
+            "src/modules/genealogy/parseReviewJson.ts",
+            "src/modules/genealogy/projectCloudSync.ts",
+            "src/modules/genealogy/projectReadback.ts",
+            "src/modules/genealogy/refreshGraphReview.ts",
+            "tests/research-project.test.ts"
+          ],
+          "references": [],
+          "tests": [
+            "e2e/genealogy.spec.ts",
+            "tests/research-project.test.ts"
+          ],
+          "candidates": []
         }
       ]
     }
