@@ -8,6 +8,7 @@ on:
       - 'tests/provider-evidence.test.mjs'
       - 'static/evidence/project-provider-*.json'
       - 'static/examples/research-project/**'
+      - 'static/examples/project-recovery/**'
       - 'docs/specifications/research-project-model.md'
       - 'scripts/review-inline-edit.mjs'
       - 'scripts/review-research-project.mjs'
@@ -57,6 +58,7 @@ jobs:
             src/modules/mechanics
             src/schemas/generated
             src/services
+      - run: node --test tests/provider-evidence.test.mjs
       - name: Exercise OAuth download paths with synthetic responses
         run: STUDIO_SOURCE=studio node --test tests/project-recovery/providers/oauth.test.mjs
       - name: Exercise two accounts across a Nextcloud container restart

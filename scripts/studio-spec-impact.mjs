@@ -7,6 +7,7 @@ import { evidencePath, supplementPath } from './validate-studio-spec-reconciliat
 import { collectRequirementInventory } from './spec-requirement-inventory.mjs';
 
 const recoveryPin = JSON.parse(await readFile(new URL('../tests/project-recovery/studio.json', import.meta.url), 'utf8'));
+const providerPin = JSON.parse(await readFile(new URL('../tests/project-recovery/providers/studio.json', import.meta.url), 'utf8'));
 export const snapshot = 'static/evidence/studio-spec-sync.json';
 const site = 'https://github.com/open-manuscript-initiative/open-manuscript-studio';
 const registry = new URL('../docs/governance/specification-registry.md', import.meta.url);
@@ -38,7 +39,7 @@ export const routes = {
   '330': /container|archive|zip|packageformat|bundlemanifest/,
   '340': /import|export|docx|jats|idml|odt|epub|roundtrip/,
   '350': /capabilit|conformance|compatibilit|implementationprofile|featureflag|\/modules\/|omispecimpact/,
-  '360': /project|research|codeauthor|codeeditor|\/code\/|\/modules\/|mechanics|genealogy|paleograph/,
+  '360': /server\/src\/cloud\/|cloudstorage|project|research|codeauthor|codeeditor|\/code\/|\/modules\/|mechanics|genealogy|paleograph/,
 };
 
 function sha(value) {
@@ -163,6 +164,11 @@ export function summary(report) {
       'A vizsgált Stúdió-források egyike módosult. A korábbi mérés csak a ' +
       recoveryPin.commit.slice(0, 12) + ' verzióra vonatkozik. ' +
       '[A vizsgálat lépései](https://github.com/open-manuscript-initiative/omi/tree/main/tests/project-recovery)');
+  }
+  if (Object.keys(providerPin.sha256).some(path => paths.has(path))) {
+    lines.push('', '**SPEC-360 · A felhőadapter helyreállítási próbáját meg kell ismételni.**',
+      'A korábbi mérés csak a ' + providerPin.commit.slice(0, 12) + ' verzióra vonatkozik. ' +
+      '[Szolgáltatói próbák](https://github.com/open-manuscript-initiative/omi/tree/main/tests/project-recovery/providers)');
   }
   const gaps = models.filter(m => m.hits.some(h => h.paths?.some(p => /\.(?:tsx?|jsx?|mjs|py|rs|schema\.json)$/.test(p) && !h.tests.includes(p))) &&
     !m.hits.some(h => h.tests?.length));

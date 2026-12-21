@@ -12,6 +12,14 @@ Der zuletzt angenommene Bericht zeigt, welche Spezifikationen redaktionell gepr�
 
 <StudioSpecChanges locale="de" />
 
+### SPEC-360 · Wiederherstellung nach dem Neustart von Nextcloud
+
+Am 21. Dezember 2026 bestand der [WebDAV-Adapter von Studio](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/72bbfcc6ef587c8bdf710d0951b60b347145cbe6/server/src/cloud/providers/webdav/WebDavProvider.ts) alle acht Prüfungen mit einer isolierten Nextcloud-Instanz der Version 33.0.12.2. Nach dem Neustart des Containers erhielten zwei Konten jeweils ihre eigene gleichnamige Datei. Die Prüfung wies eine abgeschnittene Sicherung und ein fremdes Projekt zurück. Der Mechanikadapter öffnete das geprüfte Projekt in einem neuen lokalen Prozess.
+
+Zehn Offline-Tests prüften die Adapter für OneDrive, Dropbox und Google Drive sowie die Konfiguration. Externe Konten wurden noch nicht geprüft. Der Nextcloud-Test deckt Teile von REQ-PRJ-010, 011, 026 und 027 ab. Die Wiederherstellung nach einem Datenträgerverlust bleibt offen.
+
+<EvidenceLink file="project-provider-nextcloud-2026-12-21.json">Nextcloud-Bericht</EvidenceLink> · [Testlauf](https://github.com/open-manuscript-initiative/omi/actions/runs/50738389166) · [Lesetests mit externen Konten](https://github.com/open-manuscript-initiative/omi/tree/main/tests/project-recovery/providers)
+
 ### SPEC-360 · Wiederherstellung im Browser und aus der Cloud
 
 Am 21. Dezember 2026 bestanden [zwei getrennte GitHub-Actions-Jobs](https://github.com/open-manuscript-initiative/omi/actions/runs/50729652418) alle 17 Prüfungen mit Chrome 159 unter Linux. Der erste Job exportierte ein synthetisches Projekt mit 1127 Byte. Der zweite lud es aus dem Artefaktspeicher von GitHub Actions, prüfte Größe und SHA-256 anhand separat übermittelter Angaben und stellte es in einem leeren Profil wieder her. Nach einem weiteren Neustart entsprachen der bearbeitete Balken, der Graph und die unbekannte Ressource der erwarteten Version.

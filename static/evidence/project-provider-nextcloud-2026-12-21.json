@@ -1,0 +1,254 @@
+{
+  "format": "omi-provider-recovery",
+  "version": "0.1.0",
+  "provider": "nextcloud",
+  "mode": "isolated",
+  "completeConformance": false,
+  "studio": "72bbfcc6ef587c8bdf710d0951b60b347145cbe6",
+  "planText": "{\"profile\":\"urn:omi:profile:case-coverage-review:0.2.0\",\"specification\":\"OMI-SPEC-360\",\"version\":\"0.3.0\",\"sourceSha256\":\"8cd43011caf090114db77d861884079158c7fabc82dcc18f431e1c29e86ee4e2\",\"role\":\"project-consumer\",\"scope\":{\"module\":\"org.omi.mechanics\",\"schemaVersion\":\"1\",\"role\":\"project-consumer\",\"operation\":\"provider-recovery\",\"placement\":\"local\",\"evidence\":\"synthetic\",\"environment\":\"nextcloud-isolated-node24\"},\"serverVersion\":\"33.0.12.2\",\"receipt\":{\"size\":1127,\"digest\":\"3ab75980cead50801ba1b3e18298e97ac6327fa4e3ab83331269c7c728a90f80\"},\"inputs\":{\"adapter.mjs\":\"728c4475d738da8419324bc77425926d7b1d8477b8352dc1347ed4f91029a0cd\",\"run.mjs\":\"9799b57d55f8a2e0d1c4aba422033aa705c243c215c37695453ad8622c02daae\",\"studio.json\":\"ce80c11bde634e8fa611a07da520fb9d7a3e9f8ccc200a155b80809c77ef50d2\",\"../studio.json\":\"328969158b68a881d80e096a9bb9ef35ffce4a301f8689d2cf9da52f15711087\",\"../adapter.mjs\":\"59bbf477cbc1acc1ecc7e0eeaf50140d7ddf3f881a42a536d2b527c8b1eb4740\",\"../browser/contract.mjs\":\"d34e6f2de0e2781ba71f9be5593e47bc26498fa6832a26f4e1ed794029b2c4ac\",\"nextcloud.sh\":\"c707afe5c960a74f740610f2675fd094c41624a0d180c05ef31819917142d2e8\"},\"cases\":[{\"id\":\"save-verified-bytes\",\"requirement\":\"REQ-PRJ-010\"},{\"id\":\"other-account-isolated\",\"requirement\":\"REQ-PRJ-011\"},{\"id\":\"read-after-service-restart\",\"requirement\":\"REQ-PRJ-010\"},{\"id\":\"reject-truncated-object\",\"requirement\":\"REQ-PRJ-010\"},{\"id\":\"reject-foreign-project\",\"requirement\":\"REQ-PRJ-027\"},{\"id\":\"provider-readback\",\"requirement\":\"REQ-PRJ-010\"},{\"id\":\"preserve-mixed-project\",\"requirement\":\"REQ-PRJ-026\"},{\"id\":\"cold-reopen\",\"requirement\":\"REQ-PRJ-027\"}]}",
+  "run": {
+    "profile": "urn:omi:profile:case-coverage-review:0.2.0",
+    "build": "studio-72bbfcc6ef587c8bdf710d0951b60b347145cbe6",
+    "scope": {
+      "module": "org.omi.mechanics",
+      "schemaVersion": "1",
+      "role": "project-consumer",
+      "operation": "provider-recovery",
+      "placement": "local",
+      "evidence": "synthetic",
+      "environment": "nextcloud-isolated-node24"
+    },
+    "planSha256": "97fca30e08e86125d22bf14d5cf3ce105680fe7ce53b1cdd7f525aef775e2e24",
+    "results": [
+      {
+        "caseId": "save-verified-bytes",
+        "status": "pass"
+      },
+      {
+        "caseId": "other-account-isolated",
+        "status": "pass"
+      },
+      {
+        "caseId": "read-after-service-restart",
+        "status": "pass"
+      },
+      {
+        "caseId": "reject-truncated-object",
+        "status": "pass"
+      },
+      {
+        "caseId": "reject-foreign-project",
+        "status": "pass"
+      },
+      {
+        "caseId": "provider-readback",
+        "status": "pass"
+      },
+      {
+        "caseId": "preserve-mixed-project",
+        "status": "pass"
+      },
+      {
+        "caseId": "cold-reopen",
+        "status": "pass"
+      }
+    ]
+  },
+  "report": {
+    "profile": "urn:omi:profile:case-coverage-review:0.2.0",
+    "scope": {
+      "module": "org.omi.mechanics",
+      "schemaVersion": "1",
+      "role": "project-consumer",
+      "operation": "provider-recovery",
+      "placement": "local",
+      "evidence": "synthetic",
+      "environment": "nextcloud-isolated-node24"
+    },
+    "specification": "OMI-SPEC-360",
+    "version": "0.3.0",
+    "sourceSha256": "8cd43011caf090114db77d861884079158c7fabc82dcc18f431e1c29e86ee4e2",
+    "role": "project-consumer",
+    "build": "studio-72bbfcc6ef587c8bdf710d0951b60b347145cbe6",
+    "planSha256": "97fca30e08e86125d22bf14d5cf3ce105680fe7ce53b1cdd7f525aef775e2e24",
+    "coverage": "incomplete",
+    "requirements": [
+      {
+        "id": "REQ-PRJ-001",
+        "outcome": "unmapped",
+        "cases": []
+      },
+      {
+        "id": "REQ-PRJ-002",
+        "outcome": "unmapped",
+        "cases": []
+      },
+      {
+        "id": "REQ-PRJ-003",
+        "outcome": "unmapped",
+        "cases": []
+      },
+      {
+        "id": "REQ-PRJ-004",
+        "outcome": "unmapped",
+        "cases": []
+      },
+      {
+        "id": "REQ-PRJ-005",
+        "outcome": "unmapped",
+        "cases": []
+      },
+      {
+        "id": "REQ-PRJ-006",
+        "outcome": "unmapped",
+        "cases": []
+      },
+      {
+        "id": "REQ-PRJ-007",
+        "outcome": "unmapped",
+        "cases": []
+      },
+      {
+        "id": "REQ-PRJ-008",
+        "outcome": "unmapped",
+        "cases": []
+      },
+      {
+        "id": "REQ-PRJ-009",
+        "outcome": "unmapped",
+        "cases": []
+      },
+      {
+        "id": "REQ-PRJ-010",
+        "outcome": "reported-pass",
+        "cases": [
+          {
+            "caseId": "save-verified-bytes",
+            "status": "pass"
+          },
+          {
+            "caseId": "read-after-service-restart",
+            "status": "pass"
+          },
+          {
+            "caseId": "reject-truncated-object",
+            "status": "pass"
+          },
+          {
+            "caseId": "provider-readback",
+            "status": "pass"
+          }
+        ]
+      },
+      {
+        "id": "REQ-PRJ-011",
+        "outcome": "reported-pass",
+        "cases": [
+          {
+            "caseId": "other-account-isolated",
+            "status": "pass"
+          }
+        ]
+      },
+      {
+        "id": "REQ-PRJ-012",
+        "outcome": "unmapped",
+        "cases": []
+      },
+      {
+        "id": "REQ-PRJ-013",
+        "outcome": "unmapped",
+        "cases": []
+      },
+      {
+        "id": "REQ-PRJ-014",
+        "outcome": "unmapped",
+        "cases": []
+      },
+      {
+        "id": "REQ-PRJ-025",
+        "outcome": "unmapped",
+        "cases": []
+      },
+      {
+        "id": "REQ-PRJ-026",
+        "outcome": "reported-pass",
+        "cases": [
+          {
+            "caseId": "preserve-mixed-project",
+            "status": "pass"
+          }
+        ]
+      },
+      {
+        "id": "REQ-PRJ-027",
+        "outcome": "reported-pass",
+        "cases": [
+          {
+            "caseId": "reject-foreign-project",
+            "status": "pass"
+          },
+          {
+            "caseId": "cold-reopen",
+            "status": "pass"
+          }
+        ]
+      },
+      {
+        "id": "REQ-PRJ-015",
+        "outcome": "unmapped",
+        "cases": []
+      },
+      {
+        "id": "REQ-PRJ-016",
+        "outcome": "unmapped",
+        "cases": []
+      },
+      {
+        "id": "REQ-PRJ-017",
+        "outcome": "unmapped",
+        "cases": []
+      },
+      {
+        "id": "REQ-PRJ-018",
+        "outcome": "unmapped",
+        "cases": []
+      },
+      {
+        "id": "REQ-PRJ-019",
+        "outcome": "unmapped",
+        "cases": []
+      },
+      {
+        "id": "REQ-PRJ-020",
+        "outcome": "unmapped",
+        "cases": []
+      },
+      {
+        "id": "REQ-PRJ-021",
+        "outcome": "unmapped",
+        "cases": []
+      },
+      {
+        "id": "REQ-PRJ-022",
+        "outcome": "unmapped",
+        "cases": []
+      },
+      {
+        "id": "REQ-PRJ-023",
+        "outcome": "unmapped",
+        "cases": []
+      },
+      {
+        "id": "REQ-PRJ-024",
+        "outcome": "unmapped",
+        "cases": []
+      }
+    ]
+  },
+  "ci": {
+    "run": "50738389166",
+    "job": "isolated",
+    "sha": "b84a3fdb0809fd61c6f0c734e84aec5746a3ced8"
+  }
+}
