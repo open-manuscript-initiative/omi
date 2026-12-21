@@ -1,0 +1,287 @@
+{
+  "format": "omi-studio-project-recovery",
+  "revision": "0.1.0",
+  "studioCommit": "72bbfcc6ef587c8bdf710d0951b60b347145cbe6",
+  "node": "v24.24.0",
+  "completeConformance": false,
+  "planText": "{\"profile\":\"urn:omi:profile:case-coverage-review:0.2.0\",\"specification\":\"OMI-SPEC-360\",\"version\":\"0.3.0\",\"sourceSha256\":\"8cd43011caf090114db77d861884079158c7fabc82dcc18f431e1c29e86ee4e2\",\"scope\":{\"module\":\"org.omi.mechanics\",\"schemaVersion\":\"1\",\"operation\":\"local-project-recovery\",\"role\":\"project-consumer\",\"environment\":\"node-24-linux-webstorage\",\"placement\":\"local\",\"evidence\":\"synthetic\"},\"role\":\"project-consumer\",\"fixtureSha256\":\"de0978b68f320cdfb0171e1e8f81d28282dea4d69477c05647ecab5a91d20ecf\",\"adapterManifestSha256\":\"328969158b68a881d80e096a9bb9ef35ffce4a301f8689d2cf9da52f15711087\",\"runnerSha256\":\"ecec77a7af1f5c400919201678ab4aed1c66aa94010f494e20a34863f20b173b\",\"workerSha256\":\"59bbf477cbc1acc1ecc7e0eeaf50140d7ddf3f881a42a536d2b527c8b1eb4740\",\"cases\":[{\"id\":\"switch-and-reopen\",\"requirement\":\"REQ-PRJ-027\"},{\"id\":\"same-id-different-account-and-workspace\",\"requirement\":\"REQ-PRJ-011\"},{\"id\":\"inline-edit-and-reopen\",\"requirement\":\"REQ-PRJ-026\"},{\"id\":\"invalid-before-selection\",\"requirement\":\"REQ-PRJ-027\"},{\"id\":\"reject-entry\",\"requirement\":\"REQ-PRJ-027\"},{\"id\":\"reject-selector\",\"requirement\":\"REQ-PRJ-027\"},{\"id\":\"stop-after-entry\",\"requirement\":\"REQ-PRJ-027\"},{\"id\":\"missing-entry\",\"requirement\":\"REQ-PRJ-027\"},{\"id\":\"truncated-entry\",\"requirement\":\"REQ-PRJ-027\"},{\"id\":\"wrong-project\",\"requirement\":\"REQ-PRJ-027\"},{\"id\":\"case-only\",\"requirement\":\"REQ-PRJ-027\"},{\"id\":\"invalid-workspace\",\"requirement\":\"REQ-PRJ-027\"},{\"id\":\"unsupported-resource\",\"requirement\":\"REQ-PRJ-027\"}]}",
+  "run": {
+    "profile": "urn:omi:profile:case-coverage-review:0.2.0",
+    "build": "studio-72bbfcc6ef587c8bdf710d0951b60b347145cbe6",
+    "scope": {
+      "module": "org.omi.mechanics",
+      "schemaVersion": "1",
+      "operation": "local-project-recovery",
+      "role": "project-consumer",
+      "environment": "node-24-linux-webstorage",
+      "placement": "local",
+      "evidence": "synthetic"
+    },
+    "planSha256": "f0652246a12a94f7b83a712b503eec2770fc94c039e4ea147c77e4e67953e9e5",
+    "results": [
+      {
+        "caseId": "switch-and-reopen",
+        "status": "pass"
+      },
+      {
+        "caseId": "same-id-different-account-and-workspace",
+        "status": "pass"
+      },
+      {
+        "caseId": "inline-edit-and-reopen",
+        "status": "pass"
+      },
+      {
+        "caseId": "invalid-before-selection",
+        "status": "pass"
+      },
+      {
+        "caseId": "reject-entry",
+        "status": "pass"
+      },
+      {
+        "caseId": "reject-selector",
+        "status": "pass"
+      },
+      {
+        "caseId": "stop-after-entry",
+        "status": "pass"
+      },
+      {
+        "caseId": "missing-entry",
+        "status": "pass"
+      },
+      {
+        "caseId": "truncated-entry",
+        "status": "pass"
+      },
+      {
+        "caseId": "wrong-project",
+        "status": "pass"
+      },
+      {
+        "caseId": "case-only",
+        "status": "pass"
+      },
+      {
+        "caseId": "invalid-workspace",
+        "status": "pass"
+      },
+      {
+        "caseId": "unsupported-resource",
+        "status": "pass"
+      }
+    ]
+  },
+  "report": {
+    "profile": "urn:omi:profile:case-coverage-review:0.2.0",
+    "scope": {
+      "module": "org.omi.mechanics",
+      "schemaVersion": "1",
+      "operation": "local-project-recovery",
+      "role": "project-consumer",
+      "environment": "node-24-linux-webstorage",
+      "placement": "local",
+      "evidence": "synthetic"
+    },
+    "specification": "OMI-SPEC-360",
+    "version": "0.3.0",
+    "sourceSha256": "8cd43011caf090114db77d861884079158c7fabc82dcc18f431e1c29e86ee4e2",
+    "role": "project-consumer",
+    "build": "studio-72bbfcc6ef587c8bdf710d0951b60b347145cbe6",
+    "planSha256": "f0652246a12a94f7b83a712b503eec2770fc94c039e4ea147c77e4e67953e9e5",
+    "coverage": "incomplete",
+    "requirements": [
+      {
+        "id": "REQ-PRJ-001",
+        "outcome": "unmapped",
+        "cases": []
+      },
+      {
+        "id": "REQ-PRJ-002",
+        "outcome": "unmapped",
+        "cases": []
+      },
+      {
+        "id": "REQ-PRJ-003",
+        "outcome": "unmapped",
+        "cases": []
+      },
+      {
+        "id": "REQ-PRJ-004",
+        "outcome": "unmapped",
+        "cases": []
+      },
+      {
+        "id": "REQ-PRJ-005",
+        "outcome": "unmapped",
+        "cases": []
+      },
+      {
+        "id": "REQ-PRJ-006",
+        "outcome": "unmapped",
+        "cases": []
+      },
+      {
+        "id": "REQ-PRJ-007",
+        "outcome": "unmapped",
+        "cases": []
+      },
+      {
+        "id": "REQ-PRJ-008",
+        "outcome": "unmapped",
+        "cases": []
+      },
+      {
+        "id": "REQ-PRJ-009",
+        "outcome": "unmapped",
+        "cases": []
+      },
+      {
+        "id": "REQ-PRJ-010",
+        "outcome": "unmapped",
+        "cases": []
+      },
+      {
+        "id": "REQ-PRJ-011",
+        "outcome": "reported-pass",
+        "cases": [
+          {
+            "caseId": "same-id-different-account-and-workspace",
+            "status": "pass"
+          }
+        ]
+      },
+      {
+        "id": "REQ-PRJ-012",
+        "outcome": "unmapped",
+        "cases": []
+      },
+      {
+        "id": "REQ-PRJ-013",
+        "outcome": "unmapped",
+        "cases": []
+      },
+      {
+        "id": "REQ-PRJ-014",
+        "outcome": "unmapped",
+        "cases": []
+      },
+      {
+        "id": "REQ-PRJ-025",
+        "outcome": "unmapped",
+        "cases": []
+      },
+      {
+        "id": "REQ-PRJ-026",
+        "outcome": "reported-pass",
+        "cases": [
+          {
+            "caseId": "inline-edit-and-reopen",
+            "status": "pass"
+          }
+        ]
+      },
+      {
+        "id": "REQ-PRJ-027",
+        "outcome": "reported-pass",
+        "cases": [
+          {
+            "caseId": "switch-and-reopen",
+            "status": "pass"
+          },
+          {
+            "caseId": "invalid-before-selection",
+            "status": "pass"
+          },
+          {
+            "caseId": "reject-entry",
+            "status": "pass"
+          },
+          {
+            "caseId": "reject-selector",
+            "status": "pass"
+          },
+          {
+            "caseId": "stop-after-entry",
+            "status": "pass"
+          },
+          {
+            "caseId": "missing-entry",
+            "status": "pass"
+          },
+          {
+            "caseId": "truncated-entry",
+            "status": "pass"
+          },
+          {
+            "caseId": "wrong-project",
+            "status": "pass"
+          },
+          {
+            "caseId": "case-only",
+            "status": "pass"
+          },
+          {
+            "caseId": "invalid-workspace",
+            "status": "pass"
+          },
+          {
+            "caseId": "unsupported-resource",
+            "status": "pass"
+          }
+        ]
+      },
+      {
+        "id": "REQ-PRJ-015",
+        "outcome": "unmapped",
+        "cases": []
+      },
+      {
+        "id": "REQ-PRJ-016",
+        "outcome": "unmapped",
+        "cases": []
+      },
+      {
+        "id": "REQ-PRJ-017",
+        "outcome": "unmapped",
+        "cases": []
+      },
+      {
+        "id": "REQ-PRJ-018",
+        "outcome": "unmapped",
+        "cases": []
+      },
+      {
+        "id": "REQ-PRJ-019",
+        "outcome": "unmapped",
+        "cases": []
+      },
+      {
+        "id": "REQ-PRJ-020",
+        "outcome": "unmapped",
+        "cases": []
+      },
+      {
+        "id": "REQ-PRJ-021",
+        "outcome": "unmapped",
+        "cases": []
+      },
+      {
+        "id": "REQ-PRJ-022",
+        "outcome": "unmapped",
+        "cases": []
+      },
+      {
+        "id": "REQ-PRJ-023",
+        "outcome": "unmapped",
+        "cases": []
+      },
+      {
+        "id": "REQ-PRJ-024",
+        "outcome": "unmapped",
+        "cases": []
+      }
+    ]
+  }
+}

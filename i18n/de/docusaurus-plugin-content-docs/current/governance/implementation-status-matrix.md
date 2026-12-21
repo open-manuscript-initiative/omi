@@ -12,6 +12,12 @@ Der zuletzt angenommene Bericht zeigt, welche Spezifikationen redaktionell gepr�
 
 <StudioSpecChanges locale="de" />
 
+### SPEC-360 · Wiederherstellung nach einem Prozessneustart
+
+Am 21. Dezember 2026 bestand der [Mechanikadapter von Studio](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/72bbfcc6ef587c8bdf710d0951b60b347145cbe6/src/modules/mechanics/project.ts) alle 13 Prüfungen unter Linux mit Node 24 und dateibasiertem Web Storage. Nach einem Prozessabbruch zwischen dem Speichern und der Auswahl eines zweiten Projekts öffnete sich das bisherige Projekt. Eine geänderte Balkenlast ließ den Graphen und die unbekannte Ressource unverändert. Sechs beschädigte oder fehlende Einträge führten zu einer Fehlermeldung, ohne das Ersatzprojekt zu öffnen.
+
+Die Prüfung deckt Teile von REQ-PRJ-011, 026 und 027 ab. Die Bewertung nach SPEC-350 gilt nur für diese Adapterversion und lokale Testdaten. Browser, Cloud und Stromausfälle wurden nicht geprüft. <EvidenceLink file="project-recovery-2026-12-21.json">Prüfbericht</EvidenceLink> · [Anleitung](https://github.com/open-manuscript-initiative/omi/tree/main/tests/project-recovery).
+
 ## Aktuelle Spezifikationsversionen – 20.12.2026
 
 Das aktuelle Register enthält 26 aktive Entwürfe. Frühere Nachweise gelten für die damals geprüften Versionen. [Canonical registry](https://openmanuscript.org/docs/governance/specification-registry/).
