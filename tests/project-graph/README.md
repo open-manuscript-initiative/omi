@@ -6,7 +6,7 @@ an edit. The [reference reviewer](../../scripts/review-graph-conflict.mjs)
 combines records by ID and presents conflicting records for a decision. It
 does not write to storage.
 
-## Reproduce the 40 cases
+## Reproduce the 40 record and 40 field cases
 
 Use Linux, Node 24, the OMI lockfile and a separate Studio checkout at
 [aff72b32](https://github.com/open-manuscript-initiative/open-manuscript-studio/tree/aff72b32d19a25f2b6a401ec5494c95210867acf).
@@ -14,8 +14,9 @@ Run from the OMI root.
 
 ```sh
 npm ci --ignore-scripts
-node tests/project-graph/run.mjs ../open-manuscript-studio > graph-records.json
-cmp static/evidence/project-graph-2026-12-21.json graph-records.json
+node --test tests/project-graph/values.test.mjs
+node tests/project-graph/run.mjs ../open-manuscript-studio > graph-review.json
+cmp static/evidence/project-graph-fields-2026-12-21.json graph-review.json
 ```
 
 The loader checks the four [source digests](studio.json) before importing
@@ -30,7 +31,7 @@ The tests reopen proposals with its project reader, compare both orders for
 independent edits and verify a conditional SQLite save with both originals
 retained. A replay of the accepted proposal must fail.
 
-## Decision procedure
+## Record-level decisions
 
 Pass the [concurrent edit request](../project-concurrency/README.md) to
 `reviewGraphConflict(request, studio)` with the model and project functions
@@ -72,13 +73,71 @@ const next = reviewGraphConflict({ ...request, decision }, studio);
    subject to an atomic check of both `ifMatch` and `remoteSha256`. Any change
    to the reviewed inputs or revision invalidates the previous decision.
 
+## Field-level decisions
+
+Use `reviewGraphFields(request, studio)` from the same module to combine
+independent changes to fields on an existing node or edge. The request uses
+the same snapshots, revision and target selections as the record API. The
+reviewer returns a preview for confirmation. It never writes the project.
+
+| Local edit | Current edit | Result |
+|---|---|---|
+| Correct a birth date | Supply the source for that person | Keep both changes. |
+| Correct a birth date | Supply a different birth date and a source | Choose the date and keep the source. |
+| Remove a position | Change that position | Choose removal or the new position. |
+| Edit an edge's source | Update its certainty | Keep both changes. |
+| Replace the origin of an edge | Replace its destination | Review the relationship as a unit. |
+| Delete an edge | Edit its notes | Decide whether to retain or delete the edge. |
+
+The reviewer compares the exact JSON value of each top-level property against
+the base. Equal changes apply once. An absent value differs from null, false
+and an empty string. Nested values such as alternate names, coordinates, Gephi
+metadata and unknown extensions each remain indivisible. Raw value tokens
+preserve opaque decimal precision. Formatting differences inside a value may
+require review. Record IDs identify the targets and cannot be selected as
+editable fields.
+
+A divergent value returns `FIELD_CHOICE_REQUIRED`. Each conflict identifies
+the collection, record ID, affected fields and reason. Display the corresponding
+values from the retained candidates. Copy the exact ordered `fields` array
+from each conflict into its choice. An empty array denotes a whole-record
+deletion versus an edit. For edges, `from`, `to`, `kind`, `directed`,
+`pedigree` and `familyId` travel together to avoid inventing a relationship.
+The example assumes the only disputed fields are the person's birth date and
+the relationship's source.
+
+```js
+const result = reviewGraphFields(request, studio);
+if (result.code === 'FIELD_CHOICE_REQUIRED') {
+  const decision = {
+    reviewId: result.reviewId,
+    choices: [
+      { group: 'nodes', id: 'a', fields: ['birthDate'], choice: 'local' },
+      { group: 'edges', id: 'cd', fields: ['source'], choice: 'remote' },
+    ],
+  };
+  const reviewed = reviewGraphFields({ ...request, decision }, studio);
+  // Inspect the result again. A choice can invalidate the combined graph.
+}
+```
+
+A decision belongs to one mode, revision and set of snapshots. Missing,
+duplicate, extra or stale choices yield no proposal. Resolving a conflict
+keeps unrelated fields from both sides. The same final graph validation and
+conditional storage requirements apply in both modes. Applications must still
+review whether a citation actually supports the selected date.
+
 ## Boundaries
 
-The [SPEC-350 assessment](../../static/evidence/project-graph-2026-12-21.json)
-covers parts of REQ-PRJ-014, 015, 025 and 026. Coverage remains incomplete.
-The limit is 8 MiB per snapshot. The splice preserves raw selected records
-and opaque values. Differences in record serialization can require a decision.
-Changes to different fields of the same record still count as competing edits.
+The [current SPEC-350 report](../../static/evidence/project-graph-fields-2026-12-21.json)
+binds the two modes to separate operations. It covers parts of REQ-PRJ-014,
+015, 025 and 026. Coverage remains incomplete. The runner compares the original
+40 record outcomes with the [archived record assessment](../../static/evidence/project-graph-2026-12-21.json)
+from [#407](https://github.com/open-manuscript-initiative/omi/tree/8414abd8081906ce7dd760ca1704a04c49ec10ae/tests/project-graph).
+The new source digests belong to the current report only.
+
+The limit is 8 MiB per snapshot. In record mode, changes to different fields
+of one record still require a record decision.
 The model detects directed parent cycles without forbidding ordinary network
 cycles. The experiment does not decide historical truth or establish that
 similarly named people are identical.

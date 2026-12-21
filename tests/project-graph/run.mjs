@@ -1,3 +1,4 @@
+import { registerFieldCases } from './fields.mjs';
 import assert from 'node:assert/strict';
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -220,12 +221,13 @@ add('conditional-save-reopen-reject-replay', '014', () => {
     rmSync(dir, { recursive: true, force: true });
   }
 });
+const split = cases.length;
+registerFieldCases({ add, studio, request, check, both, removeNode, removeEdge, addEdge });
 const inventory = await collectRequirementInventory();
 const model = inventory.find(m => m.identifier === 'OMI-SPEC-360');
 const profile = 'urn:omi:profile:case-coverage-review:0.2.0';
-const scope = { module: resourceType, schemaVersion, operation: 'reconcile-graph-records',
-  role: 'project-consumer', environment: 'node24-linux-studio-graph', placement: 'local', evidence: 'synthetic' };
 const sources = Object.fromEntries([
+  'fields.mjs', '../../scripts/merge-graph-fields.mjs',
   'studio.json', 'load-studio.mjs', 'run.mjs', fixture, '../project-concurrency/store.mjs',
   '../../scripts/review-graph-conflict.mjs', '../../scripts/review-project-conflict.mjs',
   '../../scripts/review-inline-edit.mjs', '../../scripts/review-research-project.mjs',
@@ -233,21 +235,31 @@ const sources = Object.fromEntries([
   '../../static/schemas/research-project-0.1.schema.json',
 ].map(path => [path, sha(read(path))]));
 const build = 'graph-review-' + sha(encode(sources));
-const plan = { profile, specification: model.identifier, version: model.version, sourceSha256: model.sourceSha256,
-  scope, role: scope.role, sources, studio: pin.commit, baseSha256: sha(base),
-  cases: cases.map(({ id, requirement }) => ({ id, requirement })) };
-const results = [];
-for (const { id, run } of cases) {
-  try {
-    run();
-    results.push({ caseId: id, status: 'pass' });
-  } catch (error) {
-    console.error(id, error);
-    process.exitCode = 1;
-    results.push({ caseId: id, status: error instanceof assert.AssertionError ? 'fail' : 'error' });
+function assess(operation, group) {
+  const scope = { module: resourceType, schemaVersion, operation,
+    role: 'project-consumer', environment: 'node24-linux-studio-graph', placement: 'local', evidence: 'synthetic' };
+  const plan = { profile, specification: model.identifier, version: model.version, sourceSha256: model.sourceSha256,
+    scope, role: scope.role, sources, studio: pin.commit, baseSha256: sha(base),
+    cases: group.map(({ id, requirement }) => ({ id, requirement })) };
+  const results = [];
+  for (const { id, run } of group) {
+    try {
+      run();
+      results.push({ caseId: id, status: 'pass' });
+    } catch (error) {
+      console.error(id, error);
+      process.exitCode = 1;
+      results.push({ caseId: id, status: error instanceof assert.AssertionError ? 'fail' : 'error' });
+    }
   }
+  const run = { profile, build, scope, planSha256: sha(encode(plan)), results };
+  const report = reviewCaseCoverage(inventory, encode(plan), encode(run), build, scope);
+  return { planText: JSON.stringify(plan), run, report };
 }
-const run = { profile, build, scope, planSha256: sha(encode(plan)), results };
-const report = reviewCaseCoverage(inventory, encode(plan), encode(run), build, scope);
-console.log(JSON.stringify({ format: 'omi-graph-record-review', version: '0.1.0', completeConformance: false,
-  planText: JSON.stringify(plan), run, report }, null, 2));
+
+const records = assess('reconcile-graph-records', cases.slice(0, split));
+const fields = assess('reconcile-graph-fields', cases.slice(split));
+const prior = JSON.parse(read('../../static/evidence/project-graph-2026-12-21.json'));
+assert.deepEqual(records.run.results, prior.run.results);
+console.log(JSON.stringify({ format: 'omi-graph-review', version: '0.2.0', completeConformance: false,
+  records, fields }, null, 2));

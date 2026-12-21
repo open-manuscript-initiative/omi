@@ -16,6 +16,14 @@ The latest accepted Studio interval highlights specifications for editorial revi
 
 <StudioSpecChanges locale="en" />
 
+### SPEC-360 · Concurrent edits to fields in one graph record
+
+On 21 December 2026 all 40 field cases and 40 record regression cases passed. When one editor changed a birth date and another supplied the source, both values survived a local save and reopening with the Studio reader. Two different birth dates required a decision on that field alone. The review retained independent changes to the same person or relationship.
+
+The reviewer keeps the endpoints, direction, type, pedigree and family ID of a relationship together. It checks the resulting graph again after manual choices. These tests cover the reference code with synthetic data on Linux. Live Studio collaboration requires separate testing.
+
+<EvidenceLink file="project-graph-fields-2026-12-21.json">Record and field assessments</EvidenceLink> · [Field decisions and examples](https://github.com/open-manuscript-initiative/omi/tree/main/tests/project-graph#field-level-decisions)
+
 ### SPEC-360 · Concurrent edits to a single graph
 
 On 21 December 2026 all 40 reference cases passed with the [Studio graph model](https://github.com/open-manuscript-initiative/open-manuscript-studio/tree/aff72b32d19a25f2b6a401ec5494c95210867acf/src/modules/genealogy). The reviewer combined independent node and edge edits by ID and requested a choice for conflicting records. It rejected missing endpoints and ancestry cycles, including those introduced by a manual choice. The Studio reader reopened the combined project after a conditional SQLite save. Both original versions remained available.

@@ -1,12 +1,13 @@
 import { createHash } from 'node:crypto';
 import { parseUniqueJson } from './parse-unique-json-spans.mjs';
+import { mergeGraphFields } from './merge-graph-fields.mjs';
 import { reviewInlineEdit } from './review-inline-edit.mjs';
 import { reviewProjectConflict } from './review-project-conflict.mjs';
 
 const sha = value => createHash('sha256').update(value).digest('hex');
 const stop = (code, outcome = 'conflict') => ({ outcome, code });
 const groups = ['nodes', 'edges'];
-const key = (group, id) => JSON.stringify([group, id]);
+const key = (group, id, fields) => JSON.stringify([group, id, fields]);
 const limit = 8 * 1024 * 1024;
 
 // Only replace whole record arrays and the timestamp. Never round opaque numbers
@@ -71,21 +72,33 @@ function ordered(records, original) {
   return true;
 }
 
-function resolutions(decision, reviewId, conflicts) {
-  if (decision?.reviewId !== reviewId || !Array.isArray(decision.choices) ||
-      decision.choices.length !== conflicts.length) return;
+function resolutions(decision, reviewId, byField) {
   const choices = new Map();
+  if (decision === undefined) return choices;
+  if (decision?.reviewId !== reviewId || !Array.isArray(decision.choices)) return;
   for (const row of decision.choices) {
     if (!['local', 'remote'].includes(row?.choice) || !groups.includes(row.group) ||
         typeof row.id !== 'string') return;
-    choices.set(key(row.group, row.id), row.choice);
+    if (byField) {
+      if (!Array.isArray(row.fields) || !row.fields.every(k => typeof k === 'string')) return;
+    } else if (row.fields !== undefined) return;
+    const k = key(row.group, row.id, row.fields);
+    if (choices.has(k)) return;
+    choices.set(k, row.choice);
   }
-  if (conflicts.every(c => choices.has(key(c.group, c.id)))) return choices;
+  return choices;
 }
 
-// The caller supplies the reviewed Studio graph model and project validator.
-// Retain the three original snapshots. Proposals still require a conditional write.
-export function reviewGraphConflict({ decision, ...request }, studio) {
+// The original record API and field API have separate decision namespaces.
+export function reviewGraphConflict(request, studio) {
+  return review(request, studio, false);
+}
+
+export function reviewGraphFields(request, studio) {
+  return review(request, studio, true);
+}
+
+function review({ decision, ...request }, studio, byField) {
   const { base, local, remote, revision } = request;
   const target = local?.selection;
   if (target?.resourceType !== 'org.omi.genealogy' || target.schemaVersion !== 'omi-research-graph/1' ||
@@ -110,7 +123,14 @@ export function reviewGraphConflict({ decision, ...request }, studio) {
   if (coarse.code !== 'DIVERGENT_PAYLOAD')
     return decision === undefined ? coarse : stop('DECISION_NOT_APPLICABLE', 'invalid');
 
+  const reviewId = sha((byField ? 'graph-fields/1:' : 'graph-records/1:') + coarse.reviewId);
+  const choices = resolutions(decision, reviewId, byField);
+  if (!choices) return stop('DECISION_MISMATCH', 'invalid');
   const conflicts = [];
+  function choose(group, id, reason, fields) {
+    conflicts.push(byField ? { group, id, reason, fields } : { group, id, reason });
+    return choices.get(key(group, id, fields));
+  }
   const merged = { nodes: new Map(), edges: new Map() };
   for (const group of groups) {
     const before = original.records[group], a = left.records[group], b = right.records[group];
@@ -121,22 +141,25 @@ export function reviewGraphConflict({ decision, ...request }, studio) {
         merged[group].set(id, x === old ? y : x);
       } else {
         if (old === undefined) return stop('NEW_ID_COLLISION');
-        conflicts.push({ group, id, reason: x === undefined || y === undefined ? 'delete-edit' : 'edit-edit' });
-        merged[group].set(id, undefined);
+        const deletion = x === undefined || y === undefined;
+        if (byField && !deletion) {
+          merged[group].set(id, mergeGraphFields(group, old, x, y,
+            fields => choose(group, id, 'edit-edit', fields)));
+        } else {
+          const choice = choose(group, id, deletion ? 'delete-edit' : 'edit-edit', byField ? [] : undefined);
+          if (choice) merged[group].set(id, choice === 'local' ? x : y);
+        }
       }
     }
   }
-  const reviewId = sha('graph-records/1:' + coarse.reviewId);
+  // Unresolved records above are provisional. Never emit bytes before every
+  // conflict has exactly one choice for this review and no extras remain.
   if (conflicts.length && decision === undefined)
-    return { ...stop('RECORD_CHOICE_REQUIRED'), reviewId, conflicts };
+    return { ...stop(byField ? 'FIELD_CHOICE_REQUIRED' : 'RECORD_CHOICE_REQUIRED'), reviewId, conflicts };
   if (decision !== undefined) {
     if (!conflicts.length) return stop('DECISION_NOT_APPLICABLE', 'invalid');
-    const choices = resolutions(decision, reviewId, conflicts);
-    if (!choices) return stop('DECISION_MISMATCH', 'invalid');
-    for (const { group, id } of conflicts) {
-      const chosen = choices.get(key(group, id)) === 'local' ? left : right;
-      merged[group].set(id, chosen.records[group].get(id));
-    }
+    if (choices.size !== conflicts.length || conflicts.some(c => !choices.has(key(c.group, c.id, c.fields))))
+      return stop('DECISION_MISMATCH', 'invalid');
   }
 
   // A decision retaining the current records needs no write, even if the
