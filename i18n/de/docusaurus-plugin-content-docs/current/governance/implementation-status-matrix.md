@@ -18,6 +18,8 @@ Die [lokale Vergleichsansicht](https://github.com/open-manuscript-initiative/omi
 
 Am 21. Dezember 2026 bestanden alle 31 synthetischen Testfälle. Die Datei enthält den Entscheidungsverlauf und digitale Fingerabdrücke. Behandeln Sie sie vertraulich. Die Prüfsumme erkennt Schäden, bestätigt aber keine Urheberschaft. Der Test betrifft die lokale Überprüfung im Rahmen des Entwurfs 0.3.0.
 
+Mit **Entscheidungen vergleichen** können zwei Personen ihre Entscheidungen zu denselben drei Versionen abgleichen. Antworten auf offene Fragen lassen sich gemeinsam auswählen. Bereits getroffene Entscheidungen müssen einzeln ausgewählt werden. Jede Übernahme lässt sich separat rückgängig machen. [Entscheidungstabelle](https://github.com/open-manuscript-initiative/omi/blob/main/tests/project-graph/reconciliation.md)
+
 <EvidenceLink file="graph-review-checkpoint-2026-12-21.json">Prüfbericht zum Fortsetzen</EvidenceLink> · [Schema der Entscheidungsdatei](https://openmanuscript.org/schemas/graph-review-checkpoint-0.1.schema.json)
 
 ### SPEC-360 · Visueller Vergleich von Graphen

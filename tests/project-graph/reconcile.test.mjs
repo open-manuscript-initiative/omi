@@ -1,0 +1,62 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { saveCheckpoint, resumeCheckpoint } from '../../scripts/graph-review-checkpoint.mjs';
+import { compareDecisions, takeDecisions } from '../../scripts/reconcile-graph-decisions.mjs';
+
+const context = n => ({ reviewId: 'e'.repeat(64), sourceLines: false,
+  conflicts: Array.from({ length: n }, (_, i) => ({ group: 'nodes', id: String(i), fields: ['label'], reason: 'edit-edit' })) });
+
+test('all pairs of two decisions and all selection subsets obey explicit opt-in', () => {
+  const values = [null, 'local', 'remote'];
+  const pairs = values.flatMap(a => values.map(b => [a, b]));
+  for (const choices of pairs) for (const incoming of pairs) {
+    const { available, disputed, agreed, retained } = compareDecisions(choices, incoming);
+    assert.deepEqual(available, [0, 1].filter(i => !choices[i] && incoming[i]));
+    assert.deepEqual(disputed, [0, 1].filter(i => choices[i] && incoming[i] && incoming[i] !== choices[i]));
+    assert.equal(agreed, choices.filter((v, i) => v && incoming[i] === v).length);
+    assert.equal(retained, choices.filter((v, i) => v && !incoming[i]).length);
+    for (const selection of [[], [0], [1], [1, 0]]) {
+      const current = { choices, past: [], cursor: 0, future: [] };
+      const take = () => takeDecisions(current, incoming, new Set(selection));
+      if (!selection.length || selection.some(i => !incoming[i] || incoming[i] === choices[i])) {
+        assert.throws(take);
+        continue;
+      }
+      const result = take();
+      assert.deepEqual(result.choices, choices.map((v, i) => selection.includes(i) ? incoming[i] : v));
+      assert.equal(result.past.length, selection.length);
+      assert.deepEqual(resumeCheckpoint(context(2), saveCheckpoint(context(2), result)), result);
+    }
+  }
+});
+
+test('restore by key, ignore foreign reset and redo, branch local history without mutating either input', () => {
+  const ctx = context(3);
+  const local = takeDecisions({ choices: [null, null, null], past: [] }, ['local', null, 'remote'], new Set([0, 2]));
+  local.future.push({ cursor: 0, choice: 'reset', edits: [] });
+  const peer = takeDecisions({ choices: [null, null, null], past: [] }, [null, 'remote', 'remote'], new Set([1, 2]));
+  peer.future.push({ cursor: 1, choice: 'reset', edits: [] });
+  const external = resumeCheckpoint(ctx, saveCheckpoint({ ...ctx, conflicts: ctx.conflicts.toReversed() }, peer));
+  const saved = structuredClone([local, external]);
+  const result = takeDecisions(local, external.choices, new Set([1]));
+  assert.deepEqual(result.choices, ['local', 'remote', 'remote']);
+  assert.deepEqual(result.future, []);
+  assert.deepEqual(result.past.slice(0, -1), local.past);
+  assert.deepEqual([local, external], saved);
+});
+
+test('retain exactly the undo window and reject oversized or mismatched proposals atomically', () => {
+  const ctx = context(1025), incoming = Array(1025).fill('local');
+  const indices = new Set(incoming.keys());
+  const current = takeDecisions({ choices: Array(1025).fill(null), past: [] }, incoming, new Set([1024]));
+  incoming[1024] = 'remote';
+  assert.throws(() => takeDecisions(current, incoming, indices), /CHECKPOINT_LIMIT/);
+  indices.delete(1024);
+  const result = takeDecisions(current, incoming, indices);
+  assert.equal(result.past.length, 1024);
+  assert.equal(result.choices[1024], 'local');
+  assert.deepEqual(resumeCheckpoint(ctx, saveCheckpoint(ctx, result)), result);
+  assert.throws(() => compareDecisions(['local'], []));
+  assert.throws(() => compareDecisions(['reset'], [null]));
+  assert.throws(() => takeDecisions(current, incoming, new Set([1025])));
+});

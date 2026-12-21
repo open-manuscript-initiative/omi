@@ -57,15 +57,26 @@
 </form></dialog>
 <dialog id="restore" aria-labelledby="restoreTitle">
 <h2 id="restoreTitle">Összevetés folytatása</h2>
-<p>Az aktuális összevetéshez tartozó döntésfájlt válaszd ki. Ugyanaz a három fájl, sorrend és forráskezelés szükséges. A döntésfájl az előzményeket is tartalmazza.</p>
+<div id="fileChoice"><p>Az aktuális összevetéshez tartozó döntésfájlt válaszd ki. Ugyanaz a három fájl, sorrend és forráskezelés szükséges. A döntésfájl az előzményeket is tartalmazza.</p>
 <label>Döntésfájl · legfeljebb 512 KiB<input type="file" id="resumeFile" accept=".json,application/json"></label>
-<p role="alert" id="resumeError"></p>
+<p role="alert" id="resumeError"></p></div>
 <div id="summary" hidden>
 <strong id="totals"></strong>
 <p id="restoredStatus"></p>
+<button id="compare">Döntések összevetése</button>
 <p>A folytatással a jelenlegi döntéseket és előzményeket lecseréled. Csak megbízható fájlt használj. A projektfájlok változatlanok maradnak.</p>
 </div>
+<div id="selective" hidden>
+
+<p id="breakdown"></p>
+<div class="tools"><button id="fill">Csak a nyitottak kijelölése</button><button id="unpick">Kijelölés törlése</button></div>
+<div id="proposals"></div>
+<div id="pages" class="tools"><button id="previous">Előző</button><span id="page"></span><button id="following">Következő</button></div>
+<p role="status" id="selected"></p>
+<small>Az átvett döntéseket egyenként visszavonhatod. Az eddigi megismételhető lépések törlődnek. Az utolsó 1024 lépés marad visszavonható.</small>
+</div>
 <div class="tools"><button id="leave">Mégse</button>
+<button id="back" hidden>Vissza</button><button class="primary" id="take" disabled hidden>Kijelöltek átvétele</button>
 <button class="primary" id="accept" disabled>Folytatás</button></div>
 </dialog>
 <dialog id="json"><div class="bar"><h2>Az előnézet teljes tartalma</h2><button id="close">Bezárás</button></div><p id="notice"></p><pre id="raw"></pre></dialog>

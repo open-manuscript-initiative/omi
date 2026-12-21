@@ -1,3 +1,4 @@
+import { compareDecisions, takeDecisions } from '../../../scripts/reconcile-graph-decisions.mjs';
 import { changeDecision, applyEdits, checkpointLimits, saveCheckpoint, resumeCheckpoint }
   from '../../../scripts/graph-review-checkpoint.mjs';
 import { prepare, sample, decode, limit } from './review.mjs';
@@ -274,6 +275,9 @@ $('checkpoint').onclick = () => {
 let candidate;
 function clearCandidate() {
   candidate = undefined;
+  selection = decisionDiff = undefined;
+  $('proposals').replaceChildren();
+  displayMode(false);
   $('accept').disabled = true;
   $('summary').hidden = true;
   $('resumeError').textContent = '';
@@ -311,8 +315,88 @@ $('resumeFile').onchange = async event => {
     if (active()) $('resumeError').textContent = problem(error.code ?? error.message) + ' A döntéseid változatlanok.';
   }
 };
+let decisionDiff, page, selection;
+const perPage = 20;
+function displayMode(compare) {
+  $('restoreTitle').textContent = compare ? 'Döntések összevetése' : 'Összevetés folytatása';
+  $('fileChoice').hidden = $('summary').hidden = compare;
+  $('take').hidden = $('back').hidden = !compare;
+  $('restore').scrollTop = 0;
+  $('accept').hidden = compare;
+  $('selective').hidden = !compare;
+}
+$('back').onclick = () => displayMode(false);
+$('compare').onclick = () => {
+  decisionDiff = compareDecisions(choices, candidate.choices);
+  const { available, disputed, agreed, retained } = decisionDiff;
+  $('breakdown').textContent = 'Eltérő: ' + disputed.length + ' · Új válasz: ' + available.length +
+    ' · Azonos: ' + agreed + ' · Csak itt eldöntött: ' + retained;
+  selection = new Set();
+  page = 0;
+  displayMode(true);
+  showRows();
+};
+function showSelection() {
+  const tooMany = selection.size > checkpointLimits.actions;
+  $('take').disabled = !selection.size || tooMany;
+  $('unpick').disabled = !selection.size;
+  $('fill').disabled = !decisionDiff.available.length;
+  let status = 'Kijelölve: ' + selection.size;
+  if (tooMany) status += ' · Egyszerre legfeljebb 1024 döntés vehető át.';
+  else if (selection.size) {
+    const planned = takeDecisions({ choices, past }, candidate.choices, selection);
+    const preview = review.preview(planned.choices);
+    const open = planned.choices.filter(v => !v).length;
+    status += ' · Nyitva marad: ' + open;
+    if (!preview.bytes) {
+      status += ' · ' + problem(preview.code);
+      if (!open) $('take').disabled = true;
+    } else if (!open) status += ' · Érvényes gráf';
+  }
+  $('selected').textContent = status;
+}
+function showRows() {
+  const indices = [...decisionDiff.disputed, ...decisionDiff.available];
+  const size = Math.ceil(indices.length / perPage);
+  $('pages').hidden = size <= 1;
+  $('page').textContent = (page + 1) + ' / ' + size;
+  $('previous').disabled = !page;
+  $('following').disabled = page + 1 >= size;
+  const list = $('proposals');
+  list.replaceChildren();
+  if (!indices.length) list.append(el('p', 'A fájl nem tartalmaz új vagy eltérő döntést.'));
+  for (const i of indices.slice(page * perPage, (page + 1) * perPage)) {
+    const row = review.cards[i];
+    const value = side => side ? sides[side] + ' · ' + display(row.values[side === 'local' ? 1 : 2], row.fields[0]) : 'Nyitott';
+    const item = el('label'), input = el('input');
+    input.type = 'checkbox';
+    input.checked = selection.has(i);
+    input.onchange = () => {
+      if (input.checked) selection.add(i); else selection.delete(i);
+      showSelection();
+    };
+    item.append(input, el('strong', (i + 1) + '. ' + label(row) + ' · ' + title(row)),
+      el('span', 'Jelenleg: ' + value(choices[i])), el('span', 'A fájlban: ' + value(candidate.choices[i]), 'proposed'));
+    list.append(item);
+  }
+  list.scrollTop = 0;
+  showSelection();
+}
+$('fill').onclick = () => { selection = new Set(decisionDiff.available); showRows(); };
+$('unpick').onclick = () => { selection.clear(); showRows(); };
+$('previous').onclick = () => { page--; showRows(); };
+$('following').onclick = () => { page++; showRows(); };
+$('take').onclick = () => {
+  if (!candidate || $('take').disabled || $('selective').hidden) return;
+  const next = takeDecisions({ choices, past }, candidate.choices, selection);
+  ({ cursor, choices, past, future } = next);
+  $('restore').close();
+  render();
+  $('saved').className = '';
+  $('saved').textContent = 'Átvett döntések: ' + selection.size + '. A projektfájlok változatlanok.';
+};
 $('accept').onclick = () => {
-  if (!candidate) return;
+  if (!candidate || $('accept').hidden) return;
   ({ cursor, choices, past, future } = candidate);
   $('restore').close();
   render();

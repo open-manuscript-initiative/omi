@@ -24,6 +24,7 @@ on:
       - 'scripts/review-project-conflict.mjs'
       - 'scripts/review-graph-conflict.mjs'
       - 'scripts/graph-review-checkpoint.mjs'
+      - 'scripts/reconcile-graph-decisions.mjs'
       - 'scripts/graph-checkpoint-schema.mjs'
       - 'static/schemas/graph-review-checkpoint-0.1.schema.json'
       - 'scripts/merge-graph-fields.mjs'
@@ -112,13 +113,28 @@ jobs:
             src/services
       - name: Check all three graph review modes and compare the scoped evidence
         run: |
-          node --test tests/project-graph/values.test.mjs
+          node --test tests/project-graph/values.test.mjs tests/project-graph/reconcile.test.mjs
           node tests/project-graph/run.mjs graph-studio > graph-review.json
           cmp static/evidence/project-graph-items-2026-12-21.json graph-review.json
       - name: Verify graph review checkpoints and reproduce the scoped assessment
         run: |
           node tests/project-graph/checkpoint.mjs graph-studio > checkpoint-review.json
           cmp static/evidence/graph-review-checkpoint-2026-12-21.json checkpoint-review.json
+      - name: Check out the Studio decision exchange implementation
+        uses: actions/checkout@v5
+        with:
+          repository: open-manuscript-initiative/open-manuscript-studio
+          ref: 58f834350e7b5e66159243e1748e745cafc2a49a
+          path: exchange-studio
+          persist-credentials: false
+          sparse-checkout: |
+            src
+            tests
+      - name: Cross-check selective decisions and checkpoint bytes with Studio
+        working-directory: exchange-studio
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          node --experimental-strip-types --import ./tests/register-ts-extension-loader.mjs ../tests/project-graph/studio-exchange.mjs
       - name: Build and exercise the offline visual reviewer in Chrome
         run: |
           npm ci --ignore-scripts --prefix tests/project-graph/visual

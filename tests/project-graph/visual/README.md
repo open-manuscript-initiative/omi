@@ -19,6 +19,16 @@ Download the `SPEC-360-visual-review` artifact from a successful [Core model rev
 
 A döntésfájlt kezeld bizalmasan. A fájl a visszavont döntéseket és az összevetés azonosítására alkalmas lenyomatokat is tartalmazhatja. Az ellenőrzőösszeg segít észlelni a sérülést, de a készítő személyét nem igazolja.
 
+### Két szerkesztő döntéseinek összevetése
+
+1. Nyisd meg az első mentést a **Folytatás** gombbal, vagy maradj az aktuális összevetésben.
+2. A **Döntések betöltése** gombbal válaszd ki a második döntésfájlt. Kattints a **Döntések összevetése** gombra. A két szerkesztőnek azonos sorrendben kell használnia ugyanazt a három változatot.
+3. Az eltérő döntéseknél ellenőrizd a konkrét értékeket. A **Csak a nyitottak kijelölése** minden oldalon az eddig megválaszolatlan kérdésekre kapott válaszokat jelöli ki. Ezután egyenként jelölheted meg, melyik korábbi döntésedet szeretnéd lecserélni.
+4. Ellenőrizd a nyitva maradó kérdések számát és a gráf érvényességét. A **Kijelöltek átvétele** egyszerre legfeljebb 1024 döntést vesz át. Mindegyik külön visszavonható. A másik szerkesztő visszavont lépései kimaradnak.
+5. A közös eredményt a **Döntések mentése** gombbal külön is elmentheted. Az eredeti projektfájlok változatlanok maradnak.
+
+See the [selective decision exchange profile](../reconciliation.md) for the decision table and validation rules.
+
 ## Input and trust boundaries
 
 Use three UTF-8 research project JSON envelopes (0.1.0, up to 8 MiB each) with one inline genealogy graph each. The same project and resource IDs must be present in all three. The [item review rules](../README.md#item-level-decisions) apply. Preserve the bytes outside the selected inline payload and UTC update timestamp, including formatting. Graph metadata and the relative order of retained records must remain stable.

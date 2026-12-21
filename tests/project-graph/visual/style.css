@@ -112,3 +112,21 @@ td,td:last-child{border:0;padding:3px 0;width:100%}td:nth-child(2)::before{conte
 #summary p:last-child{margin-bottom:0}
 #restore .tools{justify-content:flex-end}
 @media(min-width:981px){#session button{flex-basis:100%}}
+#restore:has(#selective:not([hidden])){width:min(720px,94%)}
+#selective .tools{margin:12px 0}
+#proposals{max-height:38dvh;overflow:auto;overscroll-behavior:contain}
+#proposals label{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;border:1px solid var(--line);border-radius:8px;padding:12px;margin:6px 0;cursor:pointer;overflow-wrap:anywhere}
+#proposals label:has(:checked){background:var(--mint);border-color:var(--teal)}
+#proposals input{align-self:start;accent-color:var(--teal)}
+#proposals span{grid-column:2;white-space:pre-wrap;font-weight:400}
+#proposals .proposed{color:var(--teal);font-weight:600}
+#selected{font-weight:600}
+
+#restore:has(#selective:not([hidden])) > .tools{margin-top:16px;flex-wrap:wrap}
+#selective .tools{flex-wrap:wrap}
+#selective #pages{justify-content:space-between}
+@media(max-width:500px){
+  #restore{padding:16px}
+  #selective .tools{gap:6px}
+  #selective .tools button{flex:1}
+}
