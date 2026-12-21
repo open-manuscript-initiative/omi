@@ -213,7 +213,7 @@ The Studio input is pinned separately from the older graph model and validators
 used to reproduce existing assessments.
 
 To reproduce, install the OMI dependencies and run these commands from a
-trusted [Studio checkout at 7e19e75](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/7e19e75b50d5bcc076a148707b4409e2f16fd052)
+trusted [Studio checkout at f871123](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/f87112317400b19bef849db7e5939ff01214552f)
 next to the OMI repository, using Node 24.
 
 ```sh

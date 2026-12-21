@@ -1,3 +1,4 @@
+import { reviewLinkedReceipt, receiptLimit, linkedFileLimit } from '../../../scripts/review-linked-project-receipt.mjs';
 import { watchDecisions } from 'studio-autosave';
 import { recoverDecisions, previousAnswers, compareDecisions, takeDecisions, groupDecisions, takeGroup, maxDecisionFiles } from '../../../scripts/reconcile-graph-decisions.mjs';
 import { changeDecision, applyEdits, checkpointLimits, saveCheckpoint, resumeCheckpoint }
@@ -700,3 +701,53 @@ $('form').onsubmit = async event => {
   }
 };
 start(sample(), false, true);
+
+const receiptDialog = $('receiptDialog');
+const receiptInputs = [$('savedProject'), $('savedReceipt'), $('savedOriginal')];
+const report = $('receiptResult');
+const check = $('receiptCheck');
+const receiptMessages = {
+  RECEIPT_INVALID: 'Az igazolás sérült vagy nem támogatott formátumú.',
+  RESOURCE_LIMIT: 'A kiválasztott fájl túl nagy.',
+  FILE_MISMATCH: 'A fájl mérete vagy lenyomata eltér az igazolásban szereplőtől.',
+  ORIGINAL_MISMATCH: 'Az igazolás illik a mentett fájlhoz, de a külön megőrzött eredeti eltér.',
+  RECEIPT_MATCH: 'A fájl mérete és lenyomata egyezik az igazolással.',
+  ORIGINAL_MATCH: 'A fájl egyezik az igazolással és a külön megőrzött eredetivel is.',
+};
+let receiptRequest = 0;
+function resetReceiptResult() {
+  receiptRequest++;
+  report.textContent = '';
+  report.className = '';
+  check.disabled = !receiptInputs[0].files.length || !receiptInputs[1].files.length;
+}
+for (const input of receiptInputs) input.onchange = resetReceiptResult;
+$('verifyReceipt').onclick = () => receiptDialog.showModal();
+$('receiptClose').onclick = () => receiptDialog.close();
+receiptDialog.onclose = () => {
+  for (const input of receiptInputs) input.value = '';
+  resetReceiptResult();
+};
+check.onclick = async () => {
+  const files = receiptInputs.map(input => input.files[0]);
+  const request = ++receiptRequest;
+  check.disabled = true;
+  report.className = '';
+  report.textContent = 'Ellenőrzés folyamatban…';
+  try {
+    const tooLarge = files.some((file, i) => file && file.size > (i === 1 ? receiptLimit : linkedFileLimit));
+    const data = tooLarge ? [] : await Promise.all(files.map(async file =>
+      file && new Uint8Array(await file.arrayBuffer())));
+    if (request !== receiptRequest || !receiptDialog.open) return;
+    const result = tooLarge ? { code: 'RESOURCE_LIMIT' } : reviewLinkedReceipt(...data);
+    report.className = result.outcome === 'valid-within-scope' ? 'ready' : 'error';
+    report.textContent = receiptMessages[result.code] + (result.sha256
+      ? '\n' + result.sizeBytes + ' bájt · SHA-256\n' + result.sha256 : '');
+  } catch {
+    if (request !== receiptRequest) return;
+    report.className = 'error';
+    report.textContent = 'A fájlok beolvasása nem sikerült.';
+  } finally {
+    if (request === receiptRequest) check.disabled = false;
+  }
+};

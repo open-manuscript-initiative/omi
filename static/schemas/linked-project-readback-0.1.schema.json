@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openmanuscript.org/schemas/linked-project-readback-0.1.schema.json",
+  "title": "OMI-SPEC-360 experimental selected-file readback receipt",
+  "description": "Observation of an exact project write and readback through a selected file handle. No provider, authorship or freshness claim.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["profile", "placement", "sizeBytes", "sha256"],
+  "properties": {
+    "profile": { "const": "urn:omi:profile:linked-project-readback:0.1.0" },
+    "placement": { "const": "selected-file" },
+    "sizeBytes": { "type": "integer", "minimum": 1, "maximum": 67108864 },
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$", "maxLength": 64 }
+  }
+}

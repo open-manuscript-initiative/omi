@@ -2,6 +2,15 @@
 
 Download the `SPEC-360-visual-review` artifact from a successful [Core model review evidence](https://github.com/open-manuscript-initiative/omi/actions/workflows/core-model-review.yml) graph job. Extract the archive and open `OMI-SPEC-360-osszevezetes.html` in a current Chromium browser. The single Hungarian HTML file works offline. It opens a fictional correspondence with three conflicts and two independent edits.
 
+## Mentési igazolás ellenőrzése
+
+1. A Stúdióban a Családfa vagy a Kapcsolati háló nézetben nyisd le az **Ellenőrzött fájlmentés** részt. A **Mentési igazolás letöltése** gombbal mentsd külön az `OMI-project-receipt.json` fájlt.
+2. Itt válaszd a **Mentés ellenőrzése** gombot. Add meg a mentéskor használt projektfájlt és az igazolást. A pontosan megőrzött projektfájlra van szükség. Egy másképp formázott JSON-fájl eltérést jelezhet.
+3. Ha a mentéskor független másolatot is megőriztél, válaszd ki harmadik fájlként. Így az is kiderül, ha a fájl és az igazolás összetartozik, de másik változatra vonatkozik.
+4. Kattints az **Ellenőrzés** gombra. A program megmutatja a bájtok számát, a lenyomatot és az eredményt. A művelet a nyitott összevetést és a helyi döntéseket érintetlenül hagyja.
+
+Az [igazolás](../linked-readback.md) az adott fájl visszaolvasásáról szól. A felhőszolgáltató távoli példányának meglétét külön kell ellenőrizni.
+
 ## Használat
 
 1. A **Fájlok megnyitása** ablakban válaszd ki a közös kiindulópontot, a saját változatodat, majd a másik szerkesztő változatát. A mintát ugyanitt töltheted vissza. A soronkénti összevezetést csak akkor kapcsold be, ha a forrásmezőkben minden sor külön hivatkozás.
@@ -87,4 +96,4 @@ node tests/project-graph/visual/build.mjs ../open-manuscript-studio OMI-SPEC-360
 CHROME_BIN="$(command -v google-chrome)" node tests/project-graph/visual/test.mjs ../open-manuscript-studio OMI-SPEC-360-osszevezetes.html
 ```
 
-The build verifies the pinned Studio files, precompiles the envelope and checkpoint schemas and bundles the item reviewer with small browser adapters. The offline browser tests use synthetic files, compare downloads against the Node reviewer and reopen project bytes using the Studio reader. These UI checks are separate from the [31-case SPEC-350 assessment](../../../static/evidence/graph-review-checkpoint-2026-12-21.json). They do not change the conformance status of SPEC-360.
+The build verifies the pinned Studio files, precompiles the envelope, checkpoint and linked-file receipt schemas and bundles the item reviewer with small browser adapters. The offline browser tests use synthetic files, compare downloads against the Node reviewer and reopen project bytes using the Studio reader. These UI checks are separate from the [31-case SPEC-350 assessment](../../../static/evidence/graph-review-checkpoint-2026-12-21.json). They do not change the conformance status of SPEC-360.

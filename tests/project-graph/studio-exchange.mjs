@@ -1,6 +1,7 @@
 // Run from a trusted Studio checkout with its test loader. See reconciliation.md.
 // This optional integration test runs Studio's adapter and OMI's independent
 // item reviewer over the same three project exports, in both source modes.
+import { reviewLinkedReceipt } from '../../scripts/review-linked-project-receipt.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
@@ -198,3 +199,17 @@ assert.deepEqual([refreshed, refreshFiles], [162, 64]);
 console.log({ refreshed, refreshFiles });
 assert.deepEqual([recovered, exported], [1620, 800]);
 console.log({ recovered, exported });
+
+// Check the exact file representation used by the Studio file adapter.
+const { confirmProjectWrite } = await moduleAt('projectReadback.ts');
+for (const project of [base, local, remote]) {
+  const written = Buffer.from(JSON.stringify(project, null, 2) + '\n');
+  const record = await confirmProjectWrite(written, Buffer.from(written));
+  const receipt = Buffer.from(JSON.stringify(record));
+  assert.equal(reviewLinkedReceipt(written, receipt, written).code, 'ORIGINAL_MATCH');
+  const changed = Buffer.from(written.toString().replace(/\n$/, ' '));
+  assert.equal(await confirmProjectWrite(written, changed), undefined);
+  assert.equal(reviewLinkedReceipt(changed, receipt).code, 'FILE_MISMATCH');
+  assert.equal(reviewLinkedReceipt(written, receipt, changed).code, 'ORIGINAL_MISMATCH');
+}
+console.log('PASS linked-file receipts on all three versions');

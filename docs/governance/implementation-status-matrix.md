@@ -16,6 +16,12 @@ The latest accepted Studio interval highlights specifications for editorial revi
 
 <StudioSpecChanges locale="en" />
 
+### SPEC-360 · Verify a linked project write
+
+Studio compares the selected file byte for byte after writing. **Save write receipt** exports the size and SHA-256 digest. The [offline checker](https://github.com/open-manuscript-initiative/omi/tree/main/tests/project-graph/visual) compares the file with the receipt and optionally an independently kept original. A cache save cannot issue this receipt. A match does not establish remote upload completion.
+
+[Readback profile](https://github.com/open-manuscript-initiative/omi/blob/main/tests/project-graph/linked-readback.md) · [Receipt schema](https://openmanuscript.org/schemas/linked-project-readback-0.1.schema.json)
+
 ### SPEC-360 · Resume a graph review
 
 The [offline reviewer](https://github.com/open-manuscript-initiative/omi/tree/main/tests/project-graph/visual) can save unfinished decisions and their undo history separately from the project. Reopen the same three files in the same order and source mode, inspect the summary and confirm before replacing current decisions. A changed input or different review cannot reuse the checkpoint. Only a complete, validated graph can be exported as a project.
