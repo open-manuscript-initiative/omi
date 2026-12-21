@@ -195,6 +195,57 @@ try {
   await click('#leave');
   console.log('PASS selective decisions, opt-in disagreement, cancellation, save, reopen and undo');
 
+  async function group(buffers, error = false) {
+    await click('#resume');
+    await page.setInputFiles('#resumeFile', buffers.map(buffer => ({
+      name: 'same.json', mimeType: 'application/json', buffer,
+    })));
+    if (error) await page.waitForFunction(() => !!document.querySelector('#resumeError').textContent);
+    else await page.waitForSelector('#selective');
+    assert.equal(await page.isVisible('#selective'), !error);
+    assert(await page.isDisabled('#accept'));
+  }
+  await page.reload();
+  await group([joint, encode(tampered)], true);
+  assert.match(await text('#resumeError'), /CHECKPOINT_DAMAGED/);
+  await click('#leave');
+  await group(Array(9).fill(joint), true);
+  assert.match(await text('#resumeError'), /FILE_COUNT/);
+  await click('#leave');
+  assert.equal(await text('#counter'), '0 / 3');
+  await group([joint, originalReview, originalReview]);
+  assert.equal(await page.locator('#fileNames li').count(), 3);
+  assert.match(await text('#breakdown'), /Egyenként eldöntendő: 2 .*nyitott kérdésre: 1/);
+  assert.match(await text('#proposals'), /Fájl 2, 3 · Nyitott/);
+  assert(await page.isDisabled('#take'));
+  assert(await page.isHidden('#accept'));
+  assert(await page.isHidden('#back'));
+  const selectedButtons = page.locator('#proposals button[aria-pressed=true]');
+  const choice = (i, side) => '#proposals button[data-index="' + i + '"][data-side="' + side + '"]';
+  await click(choice(0, 'remote'));
+  await click(choice(0, 'local'));
+  assert.equal(await selectedButtons.count(), 1);
+  await click('#fill');
+  assert.equal(await selectedButtons.count(), 1);
+  assert.equal(await selectedButtons.getAttribute('data-index'), '2');
+  await click(choice(0, 'local'));
+  await click('#proposals button[data-index="1"]');
+  assert.match(await text('#selected'), /Érvényes gráf/);
+  assert(await page.locator('#restore').evaluate(d => d.scrollWidth <= d.clientWidth + 1));
+  await click('#take');
+  assert.equal((await download()).toString(), complete);
+  const groupFile = await checkpoint();
+  assert.doesNotMatch(groupFile.toString(), /same.json/);
+  assert.deepEqual(JSON.parse(groupFile).actions.map(a => a[0]), [0, 1, 2]);
+  await click('#undo');
+  const beforeCancel = await checkpoint();
+  await group([originalReview, joint]);
+  await click('#leave');
+  assert.deepEqual(await checkpoint(), beforeCancel);
+  await click('#redo');
+  assert.equal((await download()).toString(), complete);
+  console.log('PASS multiple files, no majority override, abstentions, undo, cancellation and atomic rejection');
+
   const source = structuredClone(base);
   Object.assign(graph(source).nodes[0], { alternateNames: ['A', 'B', 'C'], source: 'I\nII\nIII',
     gephi: { attributes: { year: '1652' }, attributeTypes: { year: 'int' } } });
@@ -306,6 +357,22 @@ try {
   assert(combined.nodes.every((node, i) => node.notes === (i === 20 ? 'B' : 'A')));
   console.log('PASS selection across three pages with one manual exception');
 
+  const mixed = await checkpoint();
+  await load(many);
+  await group([mixed, encode(large)]);
+  await click(choice(20, 'remote'));
+  await click('#following');
+  await click('#following');
+  await click('#fill');
+  assert.match(await text('#selected'), /41 .*Nyitva marad: 1/);
+  await click('#previous');
+  await click('#previous');
+  assert.equal(await page.getAttribute(choice(20, 'remote'), 'aria-pressed'), 'false');
+  await click(choice(20, 'remote'));
+  await click('#take');
+  assert.deepEqual(graph(JSON.parse(await download())), combined);
+  console.log('PASS group selection discards an off-page manual choice until explicitly restored');
+
   const edge = (id, from, to) => studio.newGraphEdge(id, from, to, 'parent');
   const tree = structuredClone(base);
   graph(tree).edges.push(edge('ab', 'a', 'b'), edge('bc', 'b', 'c'));
@@ -339,6 +406,13 @@ try {
   await inspect(invalidGraph);
   await click('#compare');
   await page.locator('#proposals input').check();
+  assert.match(await text('#selected'), /PARENT_CYCLE/);
+  assert(await page.isDisabled('#take'));
+  await click('#leave');
+  assert.deepEqual(await download(), expected(sides, ['remote', 'remote'], false));
+  await group([invalidGraph, invalidGraph]);
+  assert(await page.isDisabled('#fill'));
+  await click('#proposals button[data-side=local]');
   assert.match(await text('#selected'), /PARENT_CYCLE/);
   assert(await page.isDisabled('#take'));
   await click('#leave');

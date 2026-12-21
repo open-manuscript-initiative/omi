@@ -1,4 +1,4 @@
-import { compareDecisions, takeDecisions } from '../../../scripts/reconcile-graph-decisions.mjs';
+import { compareDecisions, takeDecisions, groupDecisions, takeGroup, maxDecisionFiles } from '../../../scripts/reconcile-graph-decisions.mjs';
 import { changeDecision, applyEdits, checkpointLimits, saveCheckpoint, resumeCheckpoint }
   from '../../../scripts/graph-review-checkpoint.mjs';
 import { prepare, sample, decode, limit } from './review.mjs';
@@ -51,6 +51,7 @@ function highlight(node, base, current) {
     el('del', a.slice(start, a.length - end).join('')), b.slice(b.length - end).join(''));
 }
 const errors = new Map(Object.entries({
+  FILE_COUNT: 'Legfeljebb 8 döntésfájlt válassz.',
   INVALID_CHECKPOINT: 'A döntésfájl szerkezete vagy verziója nem megfelelő.',
   CHECKPOINT_DAMAGED: 'Az ellenőrzőösszeg eltér. A döntésfájl megváltozott vagy megsérült.',
   CHECKPOINT_LIMIT: 'A döntésfájl túl nagy.',
@@ -275,6 +276,8 @@ $('checkpoint').onclick = () => {
 let candidate;
 function clearCandidate() {
   candidate = undefined;
+  $('fileNames').replaceChildren();
+  $('groupInfo').hidden = true;
   selection = decisionDiff = undefined;
   $('proposals').replaceChildren();
   displayMode(false);
@@ -288,19 +291,46 @@ $('resume').onclick = () => {
   $('restore').showModal();
 };
 $('leave').onclick = () => $('restore').close();
-$('restore').onclose = clearCandidate;
+$('restore').onclose = () => {
+  $('resumeFile').value = '';
+  clearCandidate();
+};
 $('resumeFile').onchange = async event => {
   clearCandidate();
   const input = event.target;
-  const file = input.files[0];
-  if (!file) return;
+  const files = Array.from(input.files);
+  if (!files.length) return;
   const current = review;
-  const active = () => $('restore').open && review === current && file === input.files[0];
+  const active = () => $('restore').open && review === current && files.length === input.files.length &&
+    files.every((file, i) => file === input.files[i]);
   try {
-    if (file.size > checkpointLimits.bytes) throw new Error('CHECKPOINT_LIMIT');
-    const bytes = new Uint8Array(await file.arrayBuffer());
-    if (!active()) return;
-    const next = resumeCheckpoint(review.context, bytes);
+    if (files.length > maxDecisionFiles) throw new Error('FILE_COUNT');
+    if (files.some(file => file.size > checkpointLimits.bytes)) throw new Error('CHECKPOINT_LIMIT');
+    const vectors = [];
+    let next;
+    for (const file of files) {
+      const bytes = new Uint8Array(await file.arrayBuffer());
+      if (!active()) return;
+      next = resumeCheckpoint(review.context, bytes);
+      vectors.push(next.choices);
+    }
+    if (files.length > 1) {
+      const { manual, unanimous } = groupDecisions(choices, vectors);
+      candidate = { vectors };
+      decisionDiff = { disputed: manual, available: [...unanimous.keys()], unanimous };
+      $('fileNames').replaceChildren(...files.map(file => {
+        const name = el('li');
+        name.append(el('bdi', file.name));
+        return name;
+      }));
+      $('breakdown').textContent = 'Egyenként eldöntendő: ' + manual.length +
+        ' · Egyhangú válasz nyitott kérdésre: ' + unanimous.size;
+      selection = new Map();
+      page = 0;
+      displayMode(true);
+      showRows();
+      return;
+    }
     const proposal = review.preview(next.choices);
     const decided = next.choices.filter(Boolean).length;
     $('totals').textContent = decided + ' / ' + next.choices.length + ' döntés · ' +
@@ -320,7 +350,10 @@ const perPage = 20;
 function displayMode(compare) {
   $('restoreTitle').textContent = compare ? 'Döntések összevetése' : 'Összevetés folytatása';
   $('fileChoice').hidden = $('summary').hidden = compare;
-  $('take').hidden = $('back').hidden = !compare;
+  $('take').hidden = !compare;
+  $('back').hidden = !compare || !!candidate?.vectors;
+  $('groupInfo').hidden = !candidate?.vectors;
+  $('fill').textContent = candidate?.vectors ? 'Egyhangú válaszok kijelölése' : 'Csak a nyitottak kijelölése';
   $('restore').scrollTop = 0;
   $('accept').hidden = compare;
   $('selective').hidden = !compare;
@@ -336,6 +369,10 @@ $('compare').onclick = () => {
   displayMode(true);
   showRows();
 };
+function plannedDecisions() {
+  return candidate.vectors ? takeGroup({ choices, past }, candidate.vectors, selection)
+    : takeDecisions({ choices, past }, candidate.choices, selection);
+}
 function showSelection() {
   const tooMany = selection.size > checkpointLimits.actions;
   $('take').disabled = !selection.size || tooMany;
@@ -344,7 +381,7 @@ function showSelection() {
   let status = 'Kijelölve: ' + selection.size;
   if (tooMany) status += ' · Egyszerre legfeljebb 1024 döntés vehető át.';
   else if (selection.size) {
-    const planned = takeDecisions({ choices, past }, candidate.choices, selection);
+    const planned = plannedDecisions();
     const preview = review.preview(planned.choices);
     const open = planned.choices.filter(v => !v).length;
     status += ' · Nyitva marad: ' + open;
@@ -355,6 +392,36 @@ function showSelection() {
   }
   $('selected').textContent = status;
 }
+function syncButtons() {
+  for (const button of $('proposals').querySelectorAll('button[data-side]')) {
+    const chosen = selection.get(Number(button.dataset.index)) === button.dataset.side;
+    button.setAttribute('aria-pressed', String(chosen));
+  }
+}
+function groupRow(i, heading, value) {
+  const box = el('fieldset');
+  box.append(el('legend', heading), el('p', 'Jelenleg: ' + value(choices[i])));
+  for (const side of ['local', 'remote', null]) {
+    const ids = candidate.vectors.flatMap((v, n) => v[i] === side ? [n + 1] : []);
+    if (!ids.length) continue;
+    const caption = 'Fájl ' + ids.join(', ') + ' · ' + value(side);
+    if (!side || side === choices[i]) {
+      box.append(el('small', caption));
+      continue;
+    }
+    const button = el('button', caption);
+    button.dataset.side = side;
+    button.dataset.index = i;
+    button.onclick = () => {
+      if (selection.get(i) === side) selection.delete(i);
+      else selection.set(i, side);
+      syncButtons();
+      showSelection();
+    };
+    box.append(button);
+  }
+  return box;
+}
 function showRows() {
   const indices = [...decisionDiff.disputed, ...decisionDiff.available];
   const size = Math.ceil(indices.length / perPage);
@@ -364,10 +431,15 @@ function showRows() {
   $('following').disabled = page + 1 >= size;
   const list = $('proposals');
   list.replaceChildren();
-  if (!indices.length) list.append(el('p', 'A fájl nem tartalmaz új vagy eltérő döntést.'));
+  if (!indices.length) list.append(el('p', 'Nincs új vagy eltérő válasz.'));
   for (const i of indices.slice(page * perPage, (page + 1) * perPage)) {
     const row = review.cards[i];
     const value = side => side ? sides[side] + ' · ' + display(row.values[side === 'local' ? 1 : 2], row.fields[0]) : 'Nyitott';
+    const heading = (i + 1) + '. ' + label(row) + ' · ' + title(row);
+    if (candidate.vectors) {
+      list.append(groupRow(i, heading, value));
+      continue;
+    }
     const item = el('label'), input = el('input');
     input.type = 'checkbox';
     input.checked = selection.has(i);
@@ -375,20 +447,24 @@ function showRows() {
       if (input.checked) selection.add(i); else selection.delete(i);
       showSelection();
     };
-    item.append(input, el('strong', (i + 1) + '. ' + label(row) + ' · ' + title(row)),
+    item.append(input, el('strong', heading),
       el('span', 'Jelenleg: ' + value(choices[i])), el('span', 'A fájlban: ' + value(candidate.choices[i]), 'proposed'));
     list.append(item);
   }
+  if (candidate.vectors) syncButtons();
   list.scrollTop = 0;
   showSelection();
 }
-$('fill').onclick = () => { selection = new Set(decisionDiff.available); showRows(); };
+$('fill').onclick = () => {
+  selection = candidate.vectors ? new Map(decisionDiff.unanimous) : new Set(decisionDiff.available);
+  showRows();
+};
 $('unpick').onclick = () => { selection.clear(); showRows(); };
 $('previous').onclick = () => { page--; showRows(); };
 $('following').onclick = () => { page++; showRows(); };
 $('take').onclick = () => {
   if (!candidate || $('take').disabled || $('selective').hidden) return;
-  const next = takeDecisions({ choices, past }, candidate.choices, selection);
+  const next = plannedDecisions();
   ({ cursor, choices, past, future } = next);
   $('restore').close();
   render();

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { saveCheckpoint, resumeCheckpoint } from '../../scripts/graph-review-checkpoint.mjs';
-import { compareDecisions, takeDecisions } from '../../scripts/reconcile-graph-decisions.mjs';
+import { compareDecisions, takeDecisions, groupDecisions, takeGroup } from '../../scripts/reconcile-graph-decisions.mjs';
 
 const context = n => ({ reviewId: 'e'.repeat(64), sourceLines: false,
   conflicts: Array.from({ length: n }, (_, i) => ({ group: 'nodes', id: String(i), fields: ['label'], reason: 'edit-edit' })) });
@@ -59,4 +59,38 @@ test('retain exactly the undo window and reject oversized or mismatched proposal
   assert.throws(() => compareDecisions(['local'], []));
   assert.throws(() => compareDecisions(['reset'], [null]));
   assert.throws(() => takeDecisions(current, incoming, new Set([1025])));
+});
+
+test('only explicit unanimity on open slots permits batch selection across 2–8 files', () => {
+  const values = [null, 'local', 'remote'];
+  for (const active of values) for (const a of values) for (const b of values) for (const c of values) {
+    const current = { choices: [active], past: [], future: [] };
+    const vectors = [[a], [b], [c]];
+    const { manual, unanimous } = groupDecisions([active], vectors);
+    const all = !active && a && a === b && b === c;
+    assert.deepEqual([...unanimous], all ? [[0, a]] : []);
+    assert.deepEqual(manual, !all && [a, b, c].some(v => v && v !== active) ? [0] : []);
+    assert.deepEqual(groupDecisions([active], vectors.toReversed()), { manual, unanimous });
+    for (const side of values) {
+      const take = () => takeGroup(current, vectors, new Map([[0, side]]));
+      if (!side || side === active || ![a, b, c].includes(side)) assert.throws(take);
+      else assert.deepEqual(take().choices, [side]);
+    }
+    assert.deepEqual(current, { choices: [active], past: [], future: [] });
+  }
+  assert.equal(groupDecisions([null], Array(8).fill(['remote'])).unanimous.get(0), 'remote');
+  for (const bad of [[], [[null]], Array(9).fill(['local']), [[null], []], [['local'], ['reset']]])
+    assert.throws(() => groupDecisions([null], bad));
+});
+
+test('one unsupported selection invalidates the batch and keeps local redo', () => {
+  const current = { choices: [null, null], past: [], future: [{ cursor: 0 }] };
+  const old = structuredClone(current);
+  const vectors = [['local', null], ['remote', 'local']];
+  assert.throws(() => takeGroup(current, vectors, new Map([[0, 'local'], [1, 'remote']])));
+  assert.deepEqual(current, old);
+  const result = takeGroup(current, vectors, new Map([[1, 'local'], [0, 'remote']]));
+  assert.deepEqual(result.past.map(a => a.cursor), [0, 1]);
+  assert.deepEqual(result.future, []);
+  assert.deepEqual(current, old);
 });

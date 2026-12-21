@@ -27,6 +27,13 @@ A döntésfájlt kezeld bizalmasan. A fájl a visszavont döntéseket és az ös
 4. Ellenőrizd a nyitva maradó kérdések számát és a gráf érvényességét. A **Kijelöltek átvétele** egyszerre legfeljebb 1024 döntést vesz át. Mindegyik külön visszavonható. A másik szerkesztő visszavont lépései kimaradnak.
 5. A közös eredményt a **Döntések mentése** gombbal külön is elmentheted. Az eredeti projektfájlok változatlanok maradnak.
 
+### Több döntésfájl összevetése
+
+1. A **Döntések betöltése** ablakban jelölj ki egyszerre 2–8 döntésfájlt. Az összes fájlnak ugyanahhoz az összevetéshez kell tartoznia. Ha bármelyik hibás vagy nem olvasható, a döntéseid és az előzmények változatlanok maradnak.
+2. A fájlnevek melletti sorszám alapján láthatod, melyik fájlban milyen válasz szerepel. Az **Egyhangú válaszok kijelölése** minden oldalon azokra a nyitott kérdésekre cseréli a kijelölést, amelyekre az összes fájl ugyanazt a választ adta.
+3. Ha valamelyik válasz hiányzik, eltér a többitől vagy felülírná egy korábbi döntésedet, egyenként választhatsz. A többség önmagában nem dönt. A kijelölt értékre újra kattintva megszüntetheted a kijelölést.
+4. Ellenőrizd az eredményt, majd válaszd a **Kijelöltek átvétele** gombot. Minden átvétel külön visszavonható. A közös mentés a fájlneveket és a többi fájl előzményeit nem tartalmazza.
+
 See the [selective decision exchange profile](../reconciliation.md) for the decision table and validation rules.
 
 ## Input and trust boundaries

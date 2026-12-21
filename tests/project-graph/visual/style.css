@@ -130,3 +130,10 @@ td,td:last-child{border:0;padding:3px 0;width:100%}td:nth-child(2)::before{conte
   #selective .tools{gap:6px}
   #selective .tools button{flex:1}
 }
+#fileNames{max-height:12dvh;overflow:auto;overflow-wrap:anywhere;padding-inline-start:2rem}
+#proposals fieldset{display:grid;min-width:0;gap:8px;margin:6px 0;padding:12px;border:1px solid var(--line);border-radius:8px;overflow-wrap:anywhere}
+#proposals legend{font-weight:700;max-width:100%}
+#proposals p{margin:0}
+#proposals button{text-align:start;white-space:pre-wrap;overflow-wrap:anywhere}
+#proposals button[aria-pressed=true]{background:var(--mint);border-color:var(--teal);color:var(--teal)}
+#proposals button[aria-pressed=true]::before{content:'✓ '}

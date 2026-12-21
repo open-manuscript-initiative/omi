@@ -20,6 +20,8 @@ A [helyi összehasonlító nézetben](https://github.com/open-manuscript-initiat
 
 A **Döntések összevetése** funkcióval két szerkesztő ugyanahhoz a három változathoz tartozó döntéseit egyeztetheted. A nyitott kérdésekre adott válaszokat egyszerre kijelölheted. A korábbi döntéseidet csak egyenként, külön kijelöléssel cserélheted le. Minden átvétel külön visszavonható. [Az átvétel szabályai](https://github.com/open-manuscript-initiative/omi/blob/main/tests/project-graph/reconciliation.md)
 
+A **Döntések betöltése** ablakban egyszerre 2–8 fájlt is kiválaszthatsz. Együtt csak azokat a nyitott kérdéseket jelölheted ki, amelyekre minden fájl ugyanazt a választ adta. Hiányzó vagy eltérő válasz és korábbi döntés módosítása esetén egyenként dönthetsz. Hibás fájlnál az eddigi munkád változatlan marad.
+
 <EvidenceLink file="graph-review-checkpoint-2026-12-21.json">A folytatás tesztjelentése</EvidenceLink> · [A döntésfájl sémája](https://openmanuscript.org/schemas/graph-review-checkpoint-0.1.schema.json)
 
 ### SPEC-360 · Gráfváltozatok vizuális összevetése
