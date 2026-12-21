@@ -12,6 +12,12 @@ A legutóbb elfogadott jelentés azokat a specifikációkat emeli ki, amelyeket 
 
 <StudioSpecChanges locale="hu" />
 
+### SPEC-360 · Kapcsolt projektfájl mentésének ellenőrzése
+
+A Stúdió írás után bájtról bájtra ellenőrzi a kiválasztott fájlt. A **Mentési igazolás letöltése** gombbal külön elmentheted a fájl méretét és SHA-256-lenyomatát. Az [offline ellenőrző](https://github.com/open-manuscript-initiative/omi/tree/main/tests/project-graph/visual) a mentett fájlt az igazolással és igény szerint egy külön megőrzött eredetivel is összeveti. A helyi gyorsítótárazásról nem készül ilyen igazolás. Az egyezés nem bizonyítja a felhőbe feltöltés befejezését.
+
+[Visszaolvasási szabályok](https://github.com/open-manuscript-initiative/omi/blob/main/tests/project-graph/linked-readback.md) · [Az igazolás sémája](https://openmanuscript.org/schemas/linked-project-readback-0.1.schema.json)
+
 ### SPEC-360 · Félbehagyott összevezetés folytatása
 
 A [helyi összehasonlító nézetben](https://github.com/open-manuscript-initiative/omi/tree/main/tests/project-graph/visual) a **Döntések mentése** külön fájlba menti a döntéseket és az előzményeket. Nyisd meg ugyanazt a három fájlt azonos sorrendben és azonos forráskezeléssel. A **Döntések betöltése** után ellenőrizd az összesítést, majd válaszd a **Folytatás** gombot. Eltérő változatokhoz a mentés nem használható fel. Projektként csak a teljes, ellenőrzött eredményt töltheted le.

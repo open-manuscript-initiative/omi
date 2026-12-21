@@ -88,6 +88,43 @@ try {
   assert.match(await text('#changes'), /Sárospatak/);
   assert.equal(await page.locator('.pending').count(), 3);
   await blocked();
+  await page.setViewportSize({ width: 360, height: 800 });
+  await click('#verifyReceipt');
+  const projectBytes = Buffer.from(JSON.stringify(base, null, 2) + '\n');
+  const confirmation = encode({
+    profile: 'urn:omi:profile:linked-project-readback:0.1.0',
+    placement: 'selected-file', sizeBytes: projectBytes.length, sha256: sha(projectBytes),
+  });
+  const putFile = (selector, buffer) => page.setInputFiles(selector,
+    { name: 'test.json', mimeType: 'application/json', buffer });
+  await putFile('#savedProject', projectBytes);
+  assert(await page.isDisabled('#receiptCheck'));
+  await putFile('#savedReceipt', confirmation);
+  async function checkReceipt(message) {
+    assert.equal(await text('#receiptResult'), '');
+    await click('#receiptCheck');
+    await page.waitForSelector('#receiptResult.ready, #receiptResult.error');
+    assert.match(await text('#receiptResult'), message);
+    assert(await page.locator('#receiptDialog').evaluate(el => el.scrollWidth <= el.clientWidth + 1));
+  }
+  await checkReceipt(/mérete és lenyomata egyezik/);
+  assert((await text('#receiptResult')).includes(sha(projectBytes)));
+  await putFile('#savedOriginal', encode(base));
+  await checkReceipt(/eredeti eltér/);
+  await putFile('#savedOriginal', projectBytes);
+  await checkReceipt(/eredetivel is/);
+  await putFile('#savedProject', Buffer.from(projectBytes.toString().replace(/\n$/, ' ')));
+  await checkReceipt(/eltér az igazolásban/);
+  await putFile('#savedReceipt', Buffer.from('{}'));
+  await checkReceipt(/sérült/);
+  await click('#receiptClose');
+  await click('#verifyReceipt');
+  assert(await page.isDisabled('#receiptCheck'));
+  assert.equal(await text('#receiptResult'), '');
+  await click('#receiptClose');
+  assert.equal(await text('#counter'), '0 / 3');
+  await page.setViewportSize({ width: 1280, height: 720 });
+  console.log('PASS offline linked-file receipt, original, changed bytes, invalid receipt and mobile layout');
   const original = await text('#changes');
   await click('.local button');
   const first = await text('#changes');

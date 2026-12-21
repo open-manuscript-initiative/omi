@@ -15,6 +15,7 @@
 <main class="wrap">
 <div class="bar title"><div><div class="eyebrow" id="project"></div><h1>Változatok összevetése</h1></div>
 <div class="tools">
+<button id="verifyReceipt">Mentés ellenőrzése</button>
 <button id="undo" title="Visszavonás (Ctrl+Z)"><svg viewBox="0 0 24 24"><path d="M9 5 3 11l6 6M3 11h11q7 0 7 8"/></svg>Visszavonás</button>
 <button id="redo" title="Újra (Ctrl+Y)"><svg viewBox="0 0 24 24"><path d="m15 5 6 6-6 6m6-6H10q-7 0-7 8"/></svg>Újra</button>
 <button id="reset">Alaphelyzet</button>
@@ -109,6 +110,17 @@
 <div class="tools"><button id="leave">Mégse</button>
 <button id="back" hidden>Vissza</button><button class="primary" id="take" disabled hidden>Kijelöltek átvétele</button>
 <button class="primary" id="accept" disabled>Folytatás</button></div>
+</dialog>
+<dialog id="receiptDialog" aria-labelledby="receiptTitle">
+<h2 id="receiptTitle">Mentési igazolás ellenőrzése</h2>
+<p>Az ellenőrzés a fájlokat helyben olvassa. A megnyitott összevetés és a döntések változatlanok maradnak.</p>
+<label>Mentett projektfájl · legfeljebb 64 MiB<input id="savedProject" type="file" accept=".json,application/json"></label>
+<label>Stúdió mentési igazolása · legfeljebb 64 KiB<input id="savedReceipt" type="file" accept=".json,application/json"></label>
+<label>Külön megőrzött eredeti · választható, legfeljebb 64 MiB<input id="savedOriginal" type="file" accept=".json,application/json"></label>
+<p id="receiptResult" role="status"></p>
+<small>Az egyezésből nem állapítható meg a szerző személye, a projekt érvényessége vagy a felhőbe feltöltés sikere.</small>
+<div class="tools"><button id="receiptClose">Bezárás</button>
+<button id="receiptCheck" class="primary" disabled>Ellenőrzés</button></div>
 </dialog>
 <dialog id="json"><div class="bar"><h2>Az előnézet teljes tartalma</h2><button id="close">Bezárás</button></div><p id="notice"></p><pre id="raw"></pre></dialog>
 <script>/* APP */</script>

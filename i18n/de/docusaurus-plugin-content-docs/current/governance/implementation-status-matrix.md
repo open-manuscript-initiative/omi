@@ -12,6 +12,12 @@ Der zuletzt angenommene Bericht zeigt, welche Spezifikationen redaktionell gepr�
 
 <StudioSpecChanges locale="de" />
 
+### SPEC-360 · Speicherung einer verknüpften Projektdatei prüfen
+
+Studio vergleicht die ausgewählte Datei nach dem Schreiben Byte für Byte. **Speicherbeleg sichern** exportiert Dateigröße und SHA-256-Prüfsumme. Die [Offline-Prüfung](https://github.com/open-manuscript-initiative/omi/tree/main/tests/project-graph/visual) vergleicht die Datei mit dem Beleg und auf Wunsch mit einem separat aufbewahrten Original. Ein lokaler Zwischenspeicher erzeugt keinen Beleg. Eine Übereinstimmung bestätigt keinen abgeschlossenen Cloud-Upload.
+
+[Prüfprofil](https://github.com/open-manuscript-initiative/omi/blob/main/tests/project-graph/linked-readback.md) · [Belegschema](https://openmanuscript.org/schemas/linked-project-readback-0.1.schema.json)
+
 ### SPEC-360 · Graphvergleich fortsetzen
 
 Die [lokale Vergleichsansicht](https://github.com/open-manuscript-initiative/omi/tree/main/tests/project-graph/visual) speichert Entscheidungen und ihren Verlauf in einer eigenen Datei. Öffnen Sie dieselben drei Dateien in derselben Reihenfolge mit demselben Quellenmodus. Prüfen Sie die Zusammenfassung, bevor Sie die aktuellen Entscheidungen ersetzen. Bei geänderten Eingaben wird der gespeicherte Stand abgelehnt. Nur ein vollständiger, geprüfter Graph kann als Projekt exportiert werden.

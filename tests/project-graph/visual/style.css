@@ -137,3 +137,7 @@ td,td:last-child{border:0;padding:3px 0;width:100%}td:nth-child(2)::before{conte
 #proposals button{text-align:start;white-space:pre-wrap;overflow-wrap:anywhere}
 #proposals button[aria-pressed=true]{background:var(--mint);border-color:var(--teal);color:var(--teal)}
 #proposals button[aria-pressed=true]::before{content:'✓ '}
+
+#receiptDialog .tools{margin-top:16px;justify-content:flex-end}
+#receiptResult{overflow-wrap:anywhere;white-space:pre-line}
+#receiptResult.ready{color:var(--teal);font-weight:600}

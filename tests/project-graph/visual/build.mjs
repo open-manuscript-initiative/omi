@@ -33,12 +33,15 @@ try {
   const checkpoint = join(temp, 'checkpoint.cjs');
   const checkpointSchema = JSON.parse(read('../../../static/schemas/graph-review-checkpoint-0.1.schema.json'));
   writeFileSync(checkpoint, standalone(ajv, ajv.compile(checkpointSchema)));
+  const receipt = join(temp, 'receipt.cjs');
+  const receiptSchema = JSON.parse(read('../../../static/schemas/linked-project-readback-0.1.schema.json'));
+  writeFileSync(receipt, standalone(ajv, ajv.compile(receiptSchema)));
   const runtime = join(here, 'runtime.mjs');
   const studio = join(temp, 'src/modules/genealogy');
   const autosave = join(studio, 'decisionAutosave.ts');
   const source = readFileSync(join(exchange, 'src/modules/genealogy/decisionAutosave.ts'));
   assert.equal(createHash('sha256').update(source).digest('hex'),
-    '245b3f87582cf87d1d5828ce42cb960366496a3811fba1ac4835a5a914954701', 'decisionAutosave.ts');
+    '8251a81fd28827af4af6690704fdf9feb4cfa56408c7ae9bffcb583f25e3fd5b', 'decisionAutosave.ts');
   writeFileSync(autosave, source);
   const result = await build({
     entryPoints: [join(here, 'app.mjs')], bundle: true, write: false, platform: 'browser',
@@ -48,6 +51,7 @@ try {
       'ajv2020/dist/runtime/ucs2length.js': fileURLToPath(import.meta.resolve('ajv/dist/runtime/ucs2length.js')) },
     plugins: [{ name: 'precompiled-validators', setup(b) {
       b.onResolve({ filter: /\/graph-checkpoint-schema\.mjs$/ }, () => ({ path: checkpoint }));
+      b.onResolve({ filter: /\/linked-receipt-schema\.mjs$/ }, () => ({ path: receipt }));
       b.onLoad({ filter: /review-research-project\.mjs$/ }, ({ path }) => {
         const original = readFileSync(path, 'utf8');
         const start = original.indexOf('const ajv = new Ajv2020');
