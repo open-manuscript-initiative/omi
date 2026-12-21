@@ -6,6 +6,8 @@ an edit. The [reference reviewer](../../scripts/review-graph-conflict.mjs)
 combines records by ID and presents conflicting records for a decision. It
 does not write to storage.
 
+Try the [offline visual comparison](visual/README.md) to review choices, preview the combined graph and undo decisions before downloading a copy.
+
 ## Reproduce the 40 record, 40 field and 46 item cases
 
 Use Linux, Node 24, the OMI lockfile and a separate Studio checkout at

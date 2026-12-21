@@ -16,6 +16,10 @@ The latest accepted Studio interval highlights specifications for editorial revi
 
 <StudioSpecChanges locale="en" />
 
+### SPEC-360 · Visual graph comparison
+
+The [offline reviewer](https://github.com/open-manuscript-initiative/omi/tree/main/tests/project-graph/visual) compares the common base with two edited research projects. Open the Hungarian HTML file from the graph review workflow artifact to try the sample or load three JSON files. Pending choices temporarily show the other version in the preview. You can undo and redo decisions until you start a new review or close the page. Only a complete, validated result can be downloaded as a copy. This prototype does not write to Studio or cloud storage.
+
 ### SPEC-360 · Individual names, sources and graph attributes
 
 On 21 December 2026 all 46 item cases and the 80 earlier record and field cases passed. The reference reviewer combined independent name variants, retained source files with the same name but different IDs and kept each Gephi attribute with its type. In 4,225 additional insertion tests it preserved both editors’ order or requested a decision when the orders conflicted.
