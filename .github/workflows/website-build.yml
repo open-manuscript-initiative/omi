@@ -73,7 +73,17 @@ jobs:
           cache: npm
       - run: npm ci
       - run: node --test tests/spec-status.test.mjs
+      - name: Test result comparison and live-feed safety
+        run: node --test tests/reference-status-comparison.test.mjs tests/studio-ci-status.test.mjs tests/studio-ci-status-deploy.test.mjs
+      - name: Retrieve prior publicly deployed reference snapshot (optional)
+        run: |
+          mkdir -p .generated
+          if ! curl -fsSL --max-time 30 --max-filesize 2097152 'https://openmanuscript.org/evidence/current-spec-status.json' -o .generated/previous-spec-status.json; then
+            rm -f .generated/previous-spec-status.json
+          fi
       - name: Produce version-pinned public reference test results
+        env:
+          OMI_PREVIOUS_SPEC_STATUS: .generated/previous-spec-status.json
         run: node scripts/build-spec-status.mjs .generated/spec-status.json --execute
       - uses: actions/upload-artifact@v4
         with:

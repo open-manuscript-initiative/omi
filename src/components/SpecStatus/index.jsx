@@ -1,6 +1,7 @@
 import React from 'react';
 import { usePluginData } from '@docusaurus/useGlobalData';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
+import {useStudioCiStatus, StudioCiSummary, StudioCiCell, studioCiLabels} from '../StudioCiStatus';
 
 const github = 'https://github.com/open-manuscript-initiative/omi';
 const studio = 'https://github.com/open-manuscript-initiative/open-manuscript-studio';
@@ -62,6 +63,22 @@ function Evidence({ model, t, locale }) {
       {entry.note && <div>{entry.note[locale] || entry.note.en}</div>}
     </li>)}</ul> : <p>{t.noEvidence}</p>;
 }
+function ReferenceChanges({snapshot, model, t, locale}) {
+  const prior = snapshot.referenceComparison;
+  const row = prior?.models?.find(m => m.identifier === model.identifier);
+  if (!prior || !/^[a-f0-9]{40}$/.test(prior.previousCommit)) return null;
+  const labels = studioCiLabels(locale);
+  const title = locale === 'hu' ? 'Változások az előző publikált referenciafuttatáshoz képest' :
+    locale === 'de' ? 'Änderungen gegenüber dem vorherigen veröffentlichten Referenzlauf' : 'Changes since the previous published reference run';
+  if (!row?.changes?.length) return <p><small>{title}: {row?.comparable ? labels.unchanged : labels['not-comparable']} · <a href={github + '/commit/' + prior.previousCommit}>{prior.previousCommit.slice(0,12)}</a></small></p>;
+  return <details><summary>{title}</summary>
+    <p><small><a href={github + '/commit/' + prior.previousCommit}>{prior.previousCommit.slice(0,12)}</a> · {prior.previousGeneratedAt}</small></p>
+    <ul>{row.changes.map(c => <li key={c.path}><strong className={['regression','lost-verification'].includes(c.kind)?'text--danger':undefined}>{labels[c.kind]}</strong>
+      {' · '}{c.path}: {t[c.previousStatus]} → {t[c.status]}
+      <div><small>{t[ c.previousStatus ]}<Counts counts={c.previousCounts} t={t}/> → {t[c.status]}<Counts counts={c.counts} t={t}/></small></div>
+    </li>)}</ul>
+  </details>;
+}
 function Tests({ model, t, commit }) {
   return model.suites.length ? <ul>{model.suites.map(suite =>
     <li key={suite.path}>
@@ -77,6 +94,8 @@ export default function SpecStatus({ permalink }) {
   const route = (permalink || '').replace(/\/?$/, '/');
   const all = /\/docs\/governance\/(specification-registry|implementation-status-matrix)\/$/.test(route);
   const model = snapshot.models.find(m => route.endsWith(m.url));
+  const live = useStudioCiStatus(Boolean(all || model));
+  const liveLabels = studioCiLabels(locale);
   if (!all && !model) return null;
   const localUrl = url => (locale === defaultLocale ? '' : '/' + locale) + url;
   return <section aria-label={t.title} className="margin-bottom--lg" data-omi-spec-status={all ? 'all' : model.identifier}>
@@ -90,18 +109,21 @@ export default function SpecStatus({ permalink }) {
       <a href={github + '/actions/workflows/website-build.yml'}>{t.latest}</a>
       {snapshot.generatedAt && <> · <a href={evidenceUrl + 'current-spec-status.json'}>{t.results}</a></>}
     </small></p>
+    <StudioCiSummary result={live} locale={locale}/>
     {all ? <div style={{overflowX: 'auto'}}><table>
-      <thead><tr><th>{t.spec}</th><th>{t.implementation}</th><th>{t.tests}</th></tr></thead>
+      <thead><tr><th>{t.spec}</th><th>{t.implementation}</th><th>{t.tests}</th><th>{liveLabels.title}</th></tr></thead>
       <tbody>{snapshot.models.map(m => <tr key={m.identifier}>
         <td><a href={localUrl(m.url)}>{m.identifier}</a><br />{m.title}<br /><small>{m.status} {m.version} · {m.requirementCount} {t.requirements}</small></td>
         <td>{t[m.implementation]}{m.changedInLatestInterval && <p><small>{t.changed}</small></p>}
           <details><summary>{t.review}</summary><Evidence model={m} t={t} locale={locale}/></details></td>
-        <td><Tests model={m} t={t} commit={snapshot.commit}/></td>
+        <td><Tests model={m} t={t} commit={snapshot.commit}/><ReferenceChanges snapshot={snapshot} model={m} t={t} locale={locale}/></td>
+        <td><StudioCiCell data={live.data} identifier={m.identifier} locale={locale}/></td>
       </tr>)}</tbody>
     </table></div> : <>
       <p><strong>{model.identifier} · {model.status} {model.version}</strong> · {model.requirementCount} {t.requirements}<br />
         {t.implementation}: <strong>{t[model.implementation]}</strong>{model.changedInLatestInterval && <> · {t.changed}</>}</p>
-      <h3>{t.tests}</h3><Tests model={model} t={t} commit={snapshot.commit}/>
+      <h3>{liveLabels.title}</h3><StudioCiCell data={live.data} identifier={model.identifier} locale={locale}/>
+      <h3>{t.tests}</h3><Tests model={model} t={t} commit={snapshot.commit}/><ReferenceChanges snapshot={snapshot} model={model} t={t} locale={locale}/>
       <details><summary>{t.evidence}</summary><Evidence model={model} t={t} locale={locale}/></details>
     </>}
   </section>;

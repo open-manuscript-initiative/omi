@@ -45,3 +45,42 @@ OMI_SPEC_STATUS_REPORT=.generated/spec-status.json node scripts/build-locales.mj
 All mapped test counts are bounded reference-suite results. Independent
 application interoperability, production execution and complete normative
 coverage still need separate, role- and version-scoped evidence.
+
+## Live Studio observations and automated technical publication
+
+The homepage links the standards, Studio, implementation matrix and
+integration architecture. The live Studio column is intentionally separate
+from the accepted implementation evidence and OMI reference-suite counts.
+
+Studio's `omi-spec-observations.yml` runs one explicitly named bounded suite
+per active SPEC. Each command runs real Studio tests and produces a dated,
+commit-pinned counts artifact. In the public Actions API the step conclusion
+is the directly available suite verdict: success means every reported test
+passed; non-success may indicate an actual test failure, an incomplete suite
+or an execution/setup problem. Individual counts are in the linked CI
+artifact, not reconstructed from the step result. A new suite mapping needs
+review; new/unmapped specifications remain unverified.
+
+The OMI `studio-ci-status.yml` polls the public main-branch runs twice an hour
+(and can be dispatched immediately by Studio using its existing optional
+dispatch token). It accepts only the canonical repository's push/manual main
+runs, pins the run attempt and main commit, and compares an earlier completed
+revision only if the workflow-file identity and suite scope agree. Pending
+or absent current evidence never becomes a pass from an older revision.
+Comparison does not prove a cause or full conformance.
+
+That workflow publishes only the untracked
+`/evidence/studio-ci-status.json` via the existing pinned Plesk SSH identity.
+It validates, atomically replaces and publicly verifies the feed under the
+same deployment lock as full site releases. It neither writes Git refs nor
+changes the Docusaurus managed-file manifest. Failed collection or verification
+preserves the prior feed; the frontend explicitly marks unavailable or stale
+(90 minutes) data. No browser token is used. The existing accepted
+Studio–SPEC synchronization still requires maintainer PR review and merge,
+and normative specification content, versions and lifecycle stay unchanged.
+
+Website builds also optionally read the previous deployed reference snapshot
+and compare matching source fingerprints and named suites. This reports
+status and count changes with the prior OMI commit; it is not a claim that
+test code or coverage itself is unchanged. Earlier invalid, missing, or
+unexecuted results and different source versions remain uncomparable.

@@ -5,6 +5,7 @@ import { readFile, readdir, mkdir, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { collectRequirementInventory } from './spec-requirement-inventory.mjs';
+import { compareReferenceStatus } from './compare-reference-status.mjs';
 import { suitesBySpec } from './spec-status-suites.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -154,10 +155,19 @@ export async function collectStatus({ execute = false } = {}) {
     for (const name of new Set(inventory.flatMap(model => suitesBySpec[model.identifier] || [])))
       results[name] = executeSuite(name);
   }
-  return composeStatus(inventory, documents, results, {
+  const snapshot = composeStatus(inventory, documents, results, {
     commit: getCommit(), generatedAt: execute ? new Date().toISOString() : null,
     run: execute && /^\d+$/.test(process.env.GITHUB_RUN_ID || '') ? process.env.GITHUB_RUN_ID : null,
   });
+  if (execute && process.env.OMI_PREVIOUS_SPEC_STATUS) {
+    try {
+      const previous = JSON.parse(await readFile(process.env.OMI_PREVIOUS_SPEC_STATUS, 'utf8'));
+      snapshot.referenceComparison = compareReferenceStatus(snapshot, previous);
+    } catch {
+      console.warn('Prior deployed reference snapshot unavailable; comparison omitted.');
+    }
+  }
+  return snapshot;
 }
 
 export async function readStatusSnapshot(path) {

@@ -9,6 +9,7 @@ import {getTechnicalTestCopy} from '../i18n/technicalTests.mjs';
 import {getGooglePlayCopy} from '../i18n/googlePlay';
 import {OMI_OFFICIAL_CONTACT_EMAIL} from '../model/officialContact';
 import StudioReleaseStatus from '../components/StudioReleaseStatus';
+import OMIEcosystem from '../components/OMIEcosystem';
 import RecentStudioDevelopments from '../components/RecentStudioDevelopments';
 import status from '../content/studio-status.json';
 import styles from './index.module.css';
@@ -90,6 +91,7 @@ export default function Home() {
             <p className={styles.highlightText}>{t.intro}</p>
           </div>
         </section>
+        <OMIEcosystem />
         <RecentStudioDevelopments />
         <section className={styles.principles}>
           <div className={styles.container}>

@@ -1,0 +1,83 @@
+name: Refresh public Studio CI results
+
+on:
+  schedule:
+    - cron: '5,35 * * * *'
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/studio-ci-status.yml'
+      - 'scripts/collect-studio-ci-status.mjs'
+      - 'scripts/deploy-studio-ci-status.sh'
+      - 'tests/studio-ci-status*.test.mjs'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: studio-ci-status-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: |
+          node --test tests/studio-ci-status.test.mjs tests/studio-ci-status-deploy.test.mjs
+          bash -n scripts/deploy-studio-ci-status.sh
+
+  publish:
+    needs: verify
+    if: github.repository == 'open-manuscript-initiative/omi' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # Also take the production lock server-side; this prevents overlap with
+    # normal website releases and rollbacks.
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Read canonical public Studio Actions results
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/collect-studio-ci-status.mjs .generated/studio-ci-status.json
+      - name: Upload audited technical snapshot
+        uses: actions/upload-artifact@v4
+        with:
+          name: studio-ci-status
+          path: .generated/studio-ci-status.json
+          include-hidden-files: true
+          retention-days: 30
+      - name: Publish only the technical JSON feed
+        shell: bash
+        env:
+          OMI_SITE_SSH_HOST: ${{ secrets.OMI_SITE_SSH_HOST }}
+          OMI_SITE_SSH_USER: ${{ secrets.OMI_SITE_SSH_USER }}
+          OMI_SITE_SSH_PRIVATE_KEY: ${{ secrets.OMI_SITE_SSH_PRIVATE_KEY }}
+          OMI_SITE_SSH_KNOWN_HOSTS: ${{ secrets.OMI_SITE_SSH_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          [[ "$OMI_SITE_SSH_HOST" =~ ^[A-Za-z0-9.-]+$ && "$OMI_SITE_SSH_USER" =~ ^[A-Za-z_][A-Za-z0-9_.-]*$ && "$OMI_SITE_SSH_USER" != root ]]
+          [[ -n "$OMI_SITE_SSH_PRIVATE_KEY" && -n "$OMI_SITE_SSH_KNOWN_HOSTS" ]]
+          umask 077
+          key="$RUNNER_TEMP/omi-studio-feed-key"
+          hosts="$RUNNER_TEMP/omi-studio-feed-known-hosts"
+          trap 'rm -f "$key" "$hosts"' EXIT
+          printf '%s\n' "$OMI_SITE_SSH_PRIVATE_KEY" > "$key"
+          printf '%s\n' "$OMI_SITE_SSH_KNOWN_HOSTS" > "$hosts"
+          remote="$OMI_SITE_SSH_USER@$OMI_SITE_SSH_HOST"
+          options=(-i "$key" -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$hosts" -o ConnectTimeout=20)
+          file=.generated/studio-ci-status.json
+          checksum="$(sha256sum "$file" | cut -d' ' -f1)"
+          ssh -p 22 "${options[@]}" "$remote" 'umask 077; mkdir -p "$HOME/.omi-website-deploy/incoming"; chmod 700 "$HOME/.omi-website-deploy" "$HOME/.omi-website-deploy/incoming"'
+          scp -P 22 "${options[@]}" "$file" "$remote:.omi-website-deploy/incoming/studio-ci-$GITHUB_RUN_ID.json"
+          ssh -p 22 "${options[@]}" "$remote" bash -s -- "$GITHUB_RUN_ID" "$checksum" < scripts/deploy-studio-ci-status.sh
