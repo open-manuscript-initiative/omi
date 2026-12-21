@@ -1,0 +1,502 @@
+{
+  "format": "omi-graph-record-review",
+  "version": "0.1.0",
+  "completeConformance": false,
+  "planText": "{\"profile\":\"urn:omi:profile:case-coverage-review:0.2.0\",\"specification\":\"OMI-SPEC-360\",\"version\":\"0.3.0\",\"sourceSha256\":\"8cd43011caf090114db77d861884079158c7fabc82dcc18f431e1c29e86ee4e2\",\"scope\":{\"module\":\"org.omi.genealogy\",\"schemaVersion\":\"omi-research-graph/1\",\"operation\":\"reconcile-graph-records\",\"role\":\"project-consumer\",\"environment\":\"node24-linux-studio-graph\",\"placement\":\"local\",\"evidence\":\"synthetic\"},\"role\":\"project-consumer\",\"sources\":{\"studio.json\":\"c6f9010486ecf4ce707436215468b426d8a1f11efa67bdacf9bbdb00393495bc\",\"load-studio.mjs\":\"66e464bdec86ee262cea694701f0616b1f8d2ed1580dff1de69a20615b8affb6\",\"run.mjs\":\"7e7069dfa3d25f57eb90f588cf0178d4bf63d20e716240bd2927b46b57a64c0f\",\"../../static/examples/research-project/mechanics-1.json\":\"de0978b68f320cdfb0171e1e8f81d28282dea4d69477c05647ecab5a91d20ecf\",\"../project-concurrency/store.mjs\":\"ed9b28a8feee2beed321d7e31e4f03116fda91ea903a3e41bff4e4b6b8b1080d\",\"../../scripts/review-graph-conflict.mjs\":\"d93a58fba61ff390a2f1c7759578e270f3360f4898ffbf46f9865c31e461ab73\",\"../../scripts/review-project-conflict.mjs\":\"487b84f29160e0248eef3993b349ca2320356e78b6c3ecba9e3a81c18990221f\",\"../../scripts/review-inline-edit.mjs\":\"6a459bdbda0827c64d6ff55669463e01a8f63c4bb2790d9ddf362e68f91f92bc\",\"../../scripts/review-research-project.mjs\":\"3748641511b82d475132580b6ad592280f8261903a6e51f466d29c91120e9f7f\",\"../../scripts/parse-unique-json.mjs\":\"efca6284d0ad749db478a74f6d21c96bd26f41a022bf643f4a7c917091726ac7\",\"../../scripts/parse-unique-json-spans.mjs\":\"ebab4c23a5443667266cf274f93cfee32e6f5618a48e30eb5af35c1369662539\",\"../../static/schemas/research-project-0.1.schema.json\":\"3667ee2f3648642acc064063ca96d787ba9c6800aa4e244a463c092c16bb18d6\"},\"studio\":\"aff72b32d19a25f2b6a401ec5494c95210867acf\",\"baseSha256\":\"a2335d4ed44186d26ffd36e031fc0bb57c14d9d2d59a3a935cb9e9b92f147df9\",\"cases\":[{\"id\":\"different-nodes\",\"requirement\":\"REQ-PRJ-026\"},{\"id\":\"different-edges\",\"requirement\":\"REQ-PRJ-026\"},{\"id\":\"node-and-edge\",\"requirement\":\"REQ-PRJ-026\"},{\"id\":\"node-additions\",\"requirement\":\"REQ-PRJ-026\"},{\"id\":\"edge-additions\",\"requirement\":\"REQ-PRJ-026\"},{\"id\":\"remove-node-and-incident-edge\",\"requirement\":\"REQ-PRJ-026\"},{\"id\":\"remove-edge-retain-node-edit\",\"requirement\":\"REQ-PRJ-026\"},{\"id\":\"same-label-distinct-ids\",\"requirement\":\"REQ-PRJ-026\"},{\"id\":\"shared-change-plus-independent\",\"requirement\":\"REQ-PRJ-026\"},{\"id\":\"metadata-on-record\",\"requirement\":\"REQ-PRJ-026\"},{\"id\":\"opaque-identifiers\",\"requirement\":\"REQ-PRJ-026\"},{\"id\":\"parallel-gephi\",\"requirement\":\"REQ-PRJ-026\"},{\"id\":\"delete-node-new-link\",\"requirement\":\"REQ-PRJ-014\"},{\"id\":\"combined-ancestry-cycle\",\"requirement\":\"REQ-PRJ-014\"},{\"id\":\"combined-endpoint-kind\",\"requirement\":\"REQ-PRJ-014\"},{\"id\":\"duplicate-directed\",\"requirement\":\"REQ-PRJ-014\"},{\"id\":\"duplicate-undirected\",\"requirement\":\"REQ-PRJ-014\"},{\"id\":\"new-id-collision\",\"requirement\":\"REQ-PRJ-014\"},{\"id\":\"graph-import-change\",\"requirement\":\"REQ-PRJ-014\"},{\"id\":\"node-order-change\",\"requirement\":\"REQ-PRJ-014\"},{\"id\":\"same-node\",\"requirement\":\"REQ-PRJ-014\"},{\"id\":\"same-edge\",\"requirement\":\"REQ-PRJ-014\"},{\"id\":\"node-delete-edit\",\"requirement\":\"REQ-PRJ-014\"},{\"id\":\"edge-delete-edit\",\"requirement\":\"REQ-PRJ-014\"},{\"id\":\"resolve-two-records-retain-independent-edits\",\"requirement\":\"REQ-PRJ-014\"},{\"id\":\"stale-revision\",\"requirement\":\"REQ-PRJ-014\"},{\"id\":\"changed-input\",\"requirement\":\"REQ-PRJ-014\"},{\"id\":\"incomplete-choice\",\"requirement\":\"REQ-PRJ-014\"},{\"id\":\"duplicate-choice\",\"requirement\":\"REQ-PRJ-014\"},{\"id\":\"wrong-kind\",\"requirement\":\"REQ-PRJ-014\"},{\"id\":\"resolution-would-orphan-link\",\"requirement\":\"REQ-PRJ-014\"},{\"id\":\"retain-current-no-timestamp-write\",\"requirement\":\"REQ-PRJ-014\"},{\"id\":\"confirm-edge-deletion\",\"requirement\":\"REQ-PRJ-014\"},{\"id\":\"confirm-node-deletion\",\"requirement\":\"REQ-PRJ-014\"},{\"id\":\"resolution-would-close-cycle\",\"requirement\":\"REQ-PRJ-014\"},{\"id\":\"identical-edit\",\"requirement\":\"REQ-PRJ-014\"},{\"id\":\"wrong-graph-target\",\"requirement\":\"REQ-PRJ-025\"},{\"id\":\"duplicate-node-in-input\",\"requirement\":\"REQ-PRJ-015\"},{\"id\":\"precision-and-opaque-resource\",\"requirement\":\"REQ-PRJ-026\"},{\"id\":\"conditional-save-reopen-reject-replay\",\"requirement\":\"REQ-PRJ-014\"}]}",
+  "run": {
+    "profile": "urn:omi:profile:case-coverage-review:0.2.0",
+    "build": "graph-review-44c11af9e34122cacaf7b052e55b7eac683664d90b065c67bc30220a99e609e0",
+    "scope": {
+      "module": "org.omi.genealogy",
+      "schemaVersion": "omi-research-graph/1",
+      "operation": "reconcile-graph-records",
+      "role": "project-consumer",
+      "environment": "node24-linux-studio-graph",
+      "placement": "local",
+      "evidence": "synthetic"
+    },
+    "planSha256": "2afddd4922980b943c99f305047d17c8f67f3b79cb8238c61ebb107c972291db",
+    "results": [
+      {
+        "caseId": "different-nodes",
+        "status": "pass"
+      },
+      {
+        "caseId": "different-edges",
+        "status": "pass"
+      },
+      {
+        "caseId": "node-and-edge",
+        "status": "pass"
+      },
+      {
+        "caseId": "node-additions",
+        "status": "pass"
+      },
+      {
+        "caseId": "edge-additions",
+        "status": "pass"
+      },
+      {
+        "caseId": "remove-node-and-incident-edge",
+        "status": "pass"
+      },
+      {
+        "caseId": "remove-edge-retain-node-edit",
+        "status": "pass"
+      },
+      {
+        "caseId": "same-label-distinct-ids",
+        "status": "pass"
+      },
+      {
+        "caseId": "shared-change-plus-independent",
+        "status": "pass"
+      },
+      {
+        "caseId": "metadata-on-record",
+        "status": "pass"
+      },
+      {
+        "caseId": "opaque-identifiers",
+        "status": "pass"
+      },
+      {
+        "caseId": "parallel-gephi",
+        "status": "pass"
+      },
+      {
+        "caseId": "delete-node-new-link",
+        "status": "pass"
+      },
+      {
+        "caseId": "combined-ancestry-cycle",
+        "status": "pass"
+      },
+      {
+        "caseId": "combined-endpoint-kind",
+        "status": "pass"
+      },
+      {
+        "caseId": "duplicate-directed",
+        "status": "pass"
+      },
+      {
+        "caseId": "duplicate-undirected",
+        "status": "pass"
+      },
+      {
+        "caseId": "new-id-collision",
+        "status": "pass"
+      },
+      {
+        "caseId": "graph-import-change",
+        "status": "pass"
+      },
+      {
+        "caseId": "node-order-change",
+        "status": "pass"
+      },
+      {
+        "caseId": "same-node",
+        "status": "pass"
+      },
+      {
+        "caseId": "same-edge",
+        "status": "pass"
+      },
+      {
+        "caseId": "node-delete-edit",
+        "status": "pass"
+      },
+      {
+        "caseId": "edge-delete-edit",
+        "status": "pass"
+      },
+      {
+        "caseId": "resolve-two-records-retain-independent-edits",
+        "status": "pass"
+      },
+      {
+        "caseId": "stale-revision",
+        "status": "pass"
+      },
+      {
+        "caseId": "changed-input",
+        "status": "pass"
+      },
+      {
+        "caseId": "incomplete-choice",
+        "status": "pass"
+      },
+      {
+        "caseId": "duplicate-choice",
+        "status": "pass"
+      },
+      {
+        "caseId": "wrong-kind",
+        "status": "pass"
+      },
+      {
+        "caseId": "resolution-would-orphan-link",
+        "status": "pass"
+      },
+      {
+        "caseId": "retain-current-no-timestamp-write",
+        "status": "pass"
+      },
+      {
+        "caseId": "confirm-edge-deletion",
+        "status": "pass"
+      },
+      {
+        "caseId": "confirm-node-deletion",
+        "status": "pass"
+      },
+      {
+        "caseId": "resolution-would-close-cycle",
+        "status": "pass"
+      },
+      {
+        "caseId": "identical-edit",
+        "status": "pass"
+      },
+      {
+        "caseId": "wrong-graph-target",
+        "status": "pass"
+      },
+      {
+        "caseId": "duplicate-node-in-input",
+        "status": "pass"
+      },
+      {
+        "caseId": "precision-and-opaque-resource",
+        "status": "pass"
+      },
+      {
+        "caseId": "conditional-save-reopen-reject-replay",
+        "status": "pass"
+      }
+    ]
+  },
+  "report": {
+    "profile": "urn:omi:profile:case-coverage-review:0.2.0",
+    "scope": {
+      "module": "org.omi.genealogy",
+      "schemaVersion": "omi-research-graph/1",
+      "operation": "reconcile-graph-records",
+      "role": "project-consumer",
+      "environment": "node24-linux-studio-graph",
+      "placement": "local",
+      "evidence": "synthetic"
+    },
+    "specification": "OMI-SPEC-360",
+    "version": "0.3.0",
+    "sourceSha256": "8cd43011caf090114db77d861884079158c7fabc82dcc18f431e1c29e86ee4e2",
+    "role": "project-consumer",
+    "build": "graph-review-44c11af9e34122cacaf7b052e55b7eac683664d90b065c67bc30220a99e609e0",
+    "planSha256": "2afddd4922980b943c99f305047d17c8f67f3b79cb8238c61ebb107c972291db",
+    "coverage": "incomplete",
+    "requirements": [
+      {
+        "id": "REQ-PRJ-001",
+        "outcome": "unmapped",
+        "cases": []
+      },
+      {
+        "id": "REQ-PRJ-002",
+        "outcome": "unmapped",
+        "cases": []
+      },
+      {
+        "id": "REQ-PRJ-003",
+        "outcome": "unmapped",
+        "cases": []
+      },
+      {
+        "id": "REQ-PRJ-004",
+        "outcome": "unmapped",
+        "cases": []
+      },
+      {
+        "id": "REQ-PRJ-005",
+        "outcome": "unmapped",
+        "cases": []
+      },
+      {
+        "id": "REQ-PRJ-006",
+        "outcome": "unmapped",
+        "cases": []
+      },
+      {
+        "id": "REQ-PRJ-007",
+        "outcome": "unmapped",
+        "cases": []
+      },
+      {
+        "id": "REQ-PRJ-008",
+        "outcome": "unmapped",
+        "cases": []
+      },
+      {
+        "id": "REQ-PRJ-009",
+        "outcome": "unmapped",
+        "cases": []
+      },
+      {
+        "id": "REQ-PRJ-010",
+        "outcome": "unmapped",
+        "cases": []
+      },
+      {
+        "id": "REQ-PRJ-011",
+        "outcome": "unmapped",
+        "cases": []
+      },
+      {
+        "id": "REQ-PRJ-012",
+        "outcome": "unmapped",
+        "cases": []
+      },
+      {
+        "id": "REQ-PRJ-013",
+        "outcome": "unmapped",
+        "cases": []
+      },
+      {
+        "id": "REQ-PRJ-014",
+        "outcome": "reported-pass",
+        "cases": [
+          {
+            "caseId": "delete-node-new-link",
+            "status": "pass"
+          },
+          {
+            "caseId": "combined-ancestry-cycle",
+            "status": "pass"
+          },
+          {
+            "caseId": "combined-endpoint-kind",
+            "status": "pass"
+          },
+          {
+            "caseId": "duplicate-directed",
+            "status": "pass"
+          },
+          {
+            "caseId": "duplicate-undirected",
+            "status": "pass"
+          },
+          {
+            "caseId": "new-id-collision",
+            "status": "pass"
+          },
+          {
+            "caseId": "graph-import-change",
+            "status": "pass"
+          },
+          {
+            "caseId": "node-order-change",
+            "status": "pass"
+          },
+          {
+            "caseId": "same-node",
+            "status": "pass"
+          },
+          {
+            "caseId": "same-edge",
+            "status": "pass"
+          },
+          {
+            "caseId": "node-delete-edit",
+            "status": "pass"
+          },
+          {
+            "caseId": "edge-delete-edit",
+            "status": "pass"
+          },
+          {
+            "caseId": "resolve-two-records-retain-independent-edits",
+            "status": "pass"
+          },
+          {
+            "caseId": "stale-revision",
+            "status": "pass"
+          },
+          {
+            "caseId": "changed-input",
+            "status": "pass"
+          },
+          {
+            "caseId": "incomplete-choice",
+            "status": "pass"
+          },
+          {
+            "caseId": "duplicate-choice",
+            "status": "pass"
+          },
+          {
+            "caseId": "wrong-kind",
+            "status": "pass"
+          },
+          {
+            "caseId": "resolution-would-orphan-link",
+            "status": "pass"
+          },
+          {
+            "caseId": "retain-current-no-timestamp-write",
+            "status": "pass"
+          },
+          {
+            "caseId": "confirm-edge-deletion",
+            "status": "pass"
+          },
+          {
+            "caseId": "confirm-node-deletion",
+            "status": "pass"
+          },
+          {
+            "caseId": "resolution-would-close-cycle",
+            "status": "pass"
+          },
+          {
+            "caseId": "identical-edit",
+            "status": "pass"
+          },
+          {
+            "caseId": "conditional-save-reopen-reject-replay",
+            "status": "pass"
+          }
+        ]
+      },
+      {
+        "id": "REQ-PRJ-025",
+        "outcome": "reported-pass",
+        "cases": [
+          {
+            "caseId": "wrong-graph-target",
+            "status": "pass"
+          }
+        ]
+      },
+      {
+        "id": "REQ-PRJ-026",
+        "outcome": "reported-pass",
+        "cases": [
+          {
+            "caseId": "different-nodes",
+            "status": "pass"
+          },
+          {
+            "caseId": "different-edges",
+            "status": "pass"
+          },
+          {
+            "caseId": "node-and-edge",
+            "status": "pass"
+          },
+          {
+            "caseId": "node-additions",
+            "status": "pass"
+          },
+          {
+            "caseId": "edge-additions",
+            "status": "pass"
+          },
+          {
+            "caseId": "remove-node-and-incident-edge",
+            "status": "pass"
+          },
+          {
+            "caseId": "remove-edge-retain-node-edit",
+            "status": "pass"
+          },
+          {
+            "caseId": "same-label-distinct-ids",
+            "status": "pass"
+          },
+          {
+            "caseId": "shared-change-plus-independent",
+            "status": "pass"
+          },
+          {
+            "caseId": "metadata-on-record",
+            "status": "pass"
+          },
+          {
+            "caseId": "opaque-identifiers",
+            "status": "pass"
+          },
+          {
+            "caseId": "parallel-gephi",
+            "status": "pass"
+          },
+          {
+            "caseId": "precision-and-opaque-resource",
+            "status": "pass"
+          }
+        ]
+      },
+      {
+        "id": "REQ-PRJ-027",
+        "outcome": "unmapped",
+        "cases": []
+      },
+      {
+        "id": "REQ-PRJ-015",
+        "outcome": "reported-pass",
+        "cases": [
+          {
+            "caseId": "duplicate-node-in-input",
+            "status": "pass"
+          }
+        ]
+      },
+      {
+        "id": "REQ-PRJ-016",
+        "outcome": "unmapped",
+        "cases": []
+      },
+      {
+        "id": "REQ-PRJ-017",
+        "outcome": "unmapped",
+        "cases": []
+      },
+      {
+        "id": "REQ-PRJ-018",
+        "outcome": "unmapped",
+        "cases": []
+      },
+      {
+        "id": "REQ-PRJ-019",
+        "outcome": "unmapped",
+        "cases": []
+      },
+      {
+        "id": "REQ-PRJ-020",
+        "outcome": "unmapped",
+        "cases": []
+      },
+      {
+        "id": "REQ-PRJ-021",
+        "outcome": "unmapped",
+        "cases": []
+      },
+      {
+        "id": "REQ-PRJ-022",
+        "outcome": "unmapped",
+        "cases": []
+      },
+      {
+        "id": "REQ-PRJ-023",
+        "outcome": "unmapped",
+        "cases": []
+      },
+      {
+        "id": "REQ-PRJ-024",
+        "outcome": "unmapped",
+        "cases": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "commit": "aff72b32d19a25f2b6a401ec5494c95210867acf",
+  "sha256": {
+    "src/modules/genealogy/model.ts": "e96149fc4846c30ff3d7f2700152dfc03e4638eb046c2dbfec0ea0246856fe77",
+    "src/modules/genealogy/projectFile.ts": "326c12c9562d3913b0436a368d4e598ff173d47b8c9bea0803d3ceb9d652de20",
+    "src/schemas/generated/researchProject.js": "a0a5dceb2a72b14d7e3c746f0382842b628589c0d94662916a0a04b0a23ce428",
+    "src/services/schemaFormats.ts": "678bb1b259d17e6e073fa2aeb2298b2d3abb6039cbac2ef87d298f50849aec32"
+  }
+}

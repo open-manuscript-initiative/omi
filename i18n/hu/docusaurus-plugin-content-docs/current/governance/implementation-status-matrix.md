@@ -12,6 +12,14 @@ A legutóbb elfogadott jelentés azokat a specifikációkat emeli ki, amelyeket 
 
 <StudioSpecChanges locale="hu" />
 
+### SPEC-360 · Ugyanazon gráf párhuzamos szerkesztése
+
+2026. december 21-én a [Stúdió gráfmodelljével](https://github.com/open-manuscript-initiative/open-manuscript-studio/tree/aff72b32d19a25f2b6a401ec5494c95210867acf/src/modules/genealogy) végzett mind a 40 próba sikerült. Az ellenőrző azonosító alapján egyesítette a csomópontok és kapcsolatok egymástól független módosításait. Az ütköző rekordoknál külön döntést kért. A hiányzó végpontot és a körkörös leszármazást akkor is felismerte, ha a hibát kézi döntés okozta volna. A Stúdió projektolvasója a feltételes SQLite-mentés után újra megnyitotta az egyesített projektet. Mindkét eredeti változat megmaradt.
+
+A mérés Linuxon, mintaadatokkal történt. A Stúdió élő közös szerkesztése és a felhőalapú tárolás külön vizsgálatot igényel.
+
+<EvidenceLink file="project-graph-2026-12-21.json">A gráfvizsgálat jelentése</EvidenceLink> · [Döntési szabályok és a mérés megismétlése](https://github.com/open-manuscript-initiative/omi/tree/main/tests/project-graph)
+
 ### SPEC-360 · Párhuzamos szerkesztés és verzióütközések
 
 2026. december 21-én a referencia-ellenőrző mind a 24 próbán megfelelt. A tartó és a gráf külön módosításaiból mindkét sorrendben azonos közös változatot javasolt. Ha ugyanazt az erőforrást eltérően szerkesztették, a rendszer döntést kért. Egy korábbi verzióra adott jóváhagyást újabb változatra nem fogadott el.

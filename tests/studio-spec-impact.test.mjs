@@ -151,3 +151,11 @@ test('cloud adapter changes request a scoped SPEC-360 rerun', async () => {
   }
   assert.doesNotMatch(summary(await report(['docs/cloud-storage.md'])), /felhőadapter helyreállítási próbáját/);
 });
+
+test('graph model and project reader changes request a scoped SPEC-360 rerun', async () => {
+  for (const path of ['src/modules/genealogy/model.ts', 'src/modules/genealogy/projectFile.ts',
+    'src/schemas/generated/researchProject.js', 'src/services/schemaFormats.ts']) {
+    assert.match(summary(await report([path])), /gráfmódosítások összevezetését/);
+  }
+  assert.doesNotMatch(summary(await report(['docs/genealogy-networks.md'])), /gráfmódosítások összevezetését/);
+});
