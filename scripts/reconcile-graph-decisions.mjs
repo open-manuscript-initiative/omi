@@ -65,3 +65,30 @@ export function takeGroup(current, vectors, selected) {
   }
   return takeDecisions(current, answers, new Set(selected.keys()));
 }
+
+// Call only on live cards computed from the same base and local bytes.
+// Never use this to relax the reviewId check on a saved file.
+export function previousAnswers(before, after, choices) {
+  if (before.length !== choices.length || Math.max(before.length, after.length) > checkpointLimits.slots)
+    throw new Error('CHECKPOINT_LIMIT');
+  const key = card => JSON.stringify([card.group, card.id, card.fields, card.reason]);
+  const answers = new Map();
+  for (const [i, card] of before.entries()) {
+    const id = key(card);
+    if (answers.has(id)) throw new Error('CONFLICT_MISMATCH');
+    if (![null, 'local', 'remote'].includes(choices[i])) throw new Error('INVALID_CHECKPOINT');
+    answers.set(id, { choice: choices[i], values: card.values });
+  }
+  const seen = new Set();
+  const proposed = after.map(card => {
+    const id = key(card);
+    if (seen.has(id)) throw new Error('CONFLICT_MISMATCH');
+    seen.add(id);
+    const old = answers.get(id);
+    if (!old?.choice || old.values.length !== 3 || card.values.length !== 3) return null;
+    // Serialize separately: undefined in a JSON array would turn into null.
+    return card.values.every((v, i) => JSON.stringify(v) === JSON.stringify(old.values[i])) ? old.choice : null;
+  });
+  const eligible = proposed.filter(Boolean).length;
+  return { choices: proposed, eligible, excluded: choices.filter(Boolean).length - eligible };
+}

@@ -373,6 +373,66 @@ try {
   assert.deepEqual(graph(JSON.parse(await download())), combined);
   console.log('PASS group selection discards an off-page manual choice until explicitly restored');
 
+  async function revision(buffer) {
+    await click('#refresh');
+    await page.setInputFiles('#revisionFile', { name: 'new.json', mimeType: 'application/json', buffer });
+    await page.waitForFunction(() => document.querySelector('#revisionError').textContent ||
+      document.querySelector('#revisionSummary').textContent);
+  }
+  const oldFile = await checkpoint();
+  await revision(many[2]);
+  assert.match(await text('#revisionSummary'), /nem módosult/);
+  assert(await page.isDisabled('#revisionAccept'));
+  await click('#revisionCancel');
+  await revision(Buffer.from('{}'));
+  assert(await text('#revisionError'));
+  assert(await page.isDisabled('#revisionAccept'));
+  await click('#revisionCancel');
+  const later = JSON.parse(many[2]);
+  graph(later).nodes[0].notes = 'C';
+  graph(later).nodes[1].notes = 'A';
+  graph(later).nodes[2].source = 'Independent';
+  later.updatedAt = '2026-12-21T11:00:00Z';
+  await revision(encode(later));
+  assert.match(await text('#revisionSummary'), /Ütközések: 41 .*válaszok: 40 .*kérdések: 2/);
+  await click('#revisionCancel');
+  assert.deepEqual(await checkpoint(), oldFile);
+  await revision(encode(later));
+  await click('#revisionAccept');
+  assert.equal(await text('#counter'), '0 / 41');
+  await blocked();
+  assert(await page.isDisabled('#undo'));
+  await inspect(oldFile, true);
+  assert.match(await text('#resumeError'), /REVIEW_MISMATCH/);
+  await click('#leave');
+  await click('#previousAnswers');
+  assert(await page.isHidden('#accept'));
+  assert(await page.isHidden('#back'));
+  assert(await page.isDisabled('#take'));
+  assert.match(await text('#proposals'), /Korábbi válasz/);
+  await click('#fill');
+  assert.match(await text('#selected'), /40 .*Nyitva marad: 1/);
+  await click('#leave');
+  assert.equal(await text('#counter'), '0 / 41');
+  await click('#previousAnswers');
+  await click('#fill');
+  await click('#take');
+  assert.equal(await text('#counter'), '40 / 41');
+  await click('#undo');
+  assert.equal(await text('#counter'), '39 / 41');
+  await click('#redo');
+  await click('#next');
+  await click('.remote button');
+  const refreshed = graph(JSON.parse(await download()));
+  assert.equal(refreshed.nodes[2].source, 'Independent');
+  assert(refreshed.nodes.every((node, i) => node.notes === (i === 0 ? 'C' : i === 20 ? 'B' : 'A')));
+  const newFile = await checkpoint();
+  assert.notEqual(JSON.parse(oldFile).reviewId, JSON.parse(newFile).reviewId);
+  await inspect(newFile);
+  await click('#accept');
+  assert.deepEqual(graph(JSON.parse(await download())), refreshed);
+  console.log('PASS refresh, cancellation, removed and changed questions, identity checks and independent undo');
+
   const edge = (id, from, to) => studio.newGraphEdge(id, from, to, 'parent');
   const tree = structuredClone(base);
   graph(tree).edges.push(edge('ab', 'a', 'b'), edge('bc', 'b', 'c'));

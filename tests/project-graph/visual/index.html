@@ -26,6 +26,8 @@
 <div id="session">
 <button id="checkpoint" type="button">Döntések mentése</button>
 <button id="resume" type="button">Döntések betöltése</button>
+<button id="refresh" type="button">Összevetés frissítése</button>
+<button id="previousAnswers" type="button" hidden>Korábbi válaszok áttekintése</button>
 <small id="hint">A folytatáshoz őrizd meg mindhárom eredeti fájlt is.</small>
 <span role="status" id="saved"></span></div>
 </aside>
@@ -55,6 +57,16 @@
 <p role="alert" id="error"></p>
 <div class="tools"><button id="example" type="button">Mintaprojekt</button><button type="button" id="cancel">Mégse</button><button class="primary" type="submit">Összevetés</button></div>
 </form></dialog>
+<dialog id="revision" aria-labelledby="revisionTitle">
+<h2 id="revisionTitle">Összevetés frissítése</h2>
+<p>A közös alap, a saját változat és a forrássorok beállítása megmarad. Válaszd ki a másik változat friss példányát.</p>
+<label>Újabb projektfájl · legfeljebb 8 MiB<input id="revisionFile" type="file" accept=".json,application/json"></label>
+<p id="revisionSummary" role="status"></p>
+<p id="revisionError" class="error" role="alert"></p>
+<p>Az új összevetésben minden ütközés nyitott lesz. A változatlan kérdésekre adott válaszokat külön átveheted. A teljes előzmény megőrzéséhez előbb mentsd el a döntéseket.</p>
+<div class="tools"><button id="revisionCancel">Mégse</button>
+<button id="revisionAccept" class="primary" disabled>Frissítés</button></div>
+</dialog>
 <dialog id="restore" aria-labelledby="restoreTitle">
 <h2 id="restoreTitle">Összevetés folytatása</h2>
 <div id="fileChoice"><p>Egy fájllal folytathatod a munkát, 2–8 fájllal összevetheted a döntéseket. Ugyanaz a három fájl, sorrend és forráskezelés szükséges. A döntésfájl az előzményeket is tartalmazza.</p>

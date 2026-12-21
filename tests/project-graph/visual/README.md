@@ -34,6 +34,13 @@ A döntésfájlt kezeld bizalmasan. A fájl a visszavont döntéseket és az ös
 3. Ha valamelyik válasz hiányzik, eltér a többitől vagy felülírná egy korábbi döntésedet, egyenként választhatsz. A többség önmagában nem dönt. A kijelölt értékre újra kattintva megszüntetheted a kijelölést.
 4. Ellenőrizd az eredményt, majd válaszd a **Kijelöltek átvétele** gombot. Minden átvétel külön visszavonható. A közös mentés a fájlneveket és a többi fájl előzményeit nem tartalmazza.
 
+### Frissítés, ha a másik változat újra módosult
+
+1. Ha megőriznéd az előzményeket, előbb mentsd el a döntéseket. Az **Összevetés frissítése** ablakban csak a másik fél újabb projektfájlját válaszd ki. A közös alap, a saját változat és a forrássorok beállítása megmarad.
+2. Ellenőrizd az átvehető és a kieső válaszok számát. A **Mégse** gombbal visszatérhetsz az eredeti összevetéshez. A **Frissítés** új összevetést nyit, minden kérdés nyitott lesz.
+3. A **Korábbi válaszok áttekintése** gomb akkor jelenik meg, ha maradt változatlan kérdés korábbi válasszal. Ellenőrizd az értékeket, jelöld ki az átvenni kívánt válaszokat, majd válaszd a **Kijelöltek átvétele** gombot. Minden átvétel külön visszavonható.
+4. Az új és a megváltozott kérdéseket külön döntsd el. A folytatáshoz ments új döntésfájlt. A régi mentéshez továbbra is az eredeti három változat szükséges.
+
 See the [selective decision exchange profile](../reconciliation.md) for the decision table and validation rules.
 
 ## Input and trust boundaries
