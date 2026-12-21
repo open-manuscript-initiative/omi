@@ -22,6 +22,8 @@ on:
       - 'scripts/review-research-project.mjs'
       - 'scripts/review-inline-edit.mjs'
       - 'scripts/review-project-conflict.mjs'
+      - 'scripts/review-graph-conflict.mjs'
+      - 'tests/project-graph/**'
       - 'scripts/parse-unique-json-spans.mjs'
       - 'tests/project-concurrency/**'
       - 'scripts/review-project-archive.mjs'
@@ -80,6 +82,34 @@ on:
 permissions:
   contents: read
 jobs:
+  project-graph:
+    name: SPEC-360 graph record conflicts and Studio readback
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - uses: actions/checkout@v5
+        with:
+          repository: open-manuscript-initiative/open-manuscript-studio
+          ref: aff72b32d19a25f2b6a401ec5494c95210867acf
+          path: graph-studio
+          persist-credentials: false
+          sparse-checkout: |
+            src/modules/genealogy
+            src/schemas/generated
+            src/services
+      - name: Review graph proposals and compare the scoped evidence
+        run: |
+          node tests/project-graph/run.mjs graph-studio > graph-records.json
+          cmp static/evidence/project-graph-2026-12-21.json graph-records.json
+
   project-concurrency:
     name: SPEC-360 concurrent edits and revision conflicts
     runs-on: ubuntu-latest

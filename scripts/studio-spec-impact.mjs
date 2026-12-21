@@ -6,6 +6,7 @@ import { parseArgs } from 'node:util';
 import { evidencePath, supplementPath } from './validate-studio-spec-reconciliation.mjs';
 import { collectRequirementInventory } from './spec-requirement-inventory.mjs';
 
+const graphPin = JSON.parse(await readFile(new URL('../tests/project-graph/studio.json', import.meta.url), 'utf8'));
 const recoveryPin = JSON.parse(await readFile(new URL('../tests/project-recovery/studio.json', import.meta.url), 'utf8'));
 const providerPin = JSON.parse(await readFile(new URL('../tests/project-recovery/providers/studio.json', import.meta.url), 'utf8'));
 export const snapshot = 'static/evidence/studio-spec-sync.json';
@@ -159,6 +160,11 @@ export function summary(report) {
   // Only inspect filenames here. Studio code runs separately at an explicitly pinned revision.
   const paths = new Set([...revisions.flatMap(r => r.unmatched),
     ...models.flatMap(m => m.hits.flatMap(hit => hit.paths ?? []))]);
+  if (Object.keys(graphPin.sha256).some(path => paths.has(path))) {
+    lines.push('', '**SPEC-360 · A gráfmódosítások összevezetését újra kell vizsgálni.**',
+      'A vizsgált Stúdió-források egyike módosult. A mérés a ' + graphPin.commit.slice(0, 12) +
+      ' verzióra vonatkozik. [A vizsgálat lépései](https://github.com/open-manuscript-initiative/omi/tree/main/tests/project-graph)');
+  }
   if (Object.keys(recoveryPin.sha256).some(path => paths.has(path))) {
     lines.push('', '**SPEC-360 · Ismételt helyreállítási vizsgálat szükséges.**',
       'A vizsgált Stúdió-források egyike módosult. A korábbi mérés csak a ' +

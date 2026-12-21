@@ -12,6 +12,14 @@ Der zuletzt angenommene Bericht zeigt, welche Spezifikationen redaktionell gepr�
 
 <StudioSpecChanges locale="de" />
 
+### SPEC-360 · Parallele Bearbeitung desselben Graphen
+
+Am 21. Dezember 2026 bestanden alle 40 Prüfungen mit dem [Graphmodell von Studio](https://github.com/open-manuscript-initiative/open-manuscript-studio/tree/aff72b32d19a25f2b6a401ec5494c95210867acf/src/modules/genealogy). Die Referenzimplementierung führte unabhängige Änderungen an Knoten und Kanten anhand ihrer Kennungen zusammen. Bei Konflikten verlangte sie eine Entscheidung pro Datensatz. Sie erkannte fehlende Endpunkte und Zyklen in der Abstammung auch nach einer manuellen Auswahl. Nach einem bedingten Schreibvorgang in SQLite öffnete der Projektleser von Studio das zusammengeführte Projekt erneut. Beide Ausgangsversionen blieben erhalten.
+
+Die Tests liefen lokal unter Linux mit synthetischen Daten. Die Zusammenarbeit in Studio und die Speicherung in der Cloud erfordern eigene Prüfungen.
+
+<EvidenceLink file="project-graph-2026-12-21.json">Prüfbericht zum Graphmodell</EvidenceLink> · [Entscheidungsregeln und Anleitung](https://github.com/open-manuscript-initiative/omi/tree/main/tests/project-graph)
+
 ### SPEC-360 · Parallele Bearbeitung und Versionskonflikte
 
 Am 21. Dezember 2026 bestand die Referenzimplementierung alle 24 Prüfungen. Getrennte Änderungen am Balken und am Graphen führten in beiden Reihenfolgen zum gleichen Vorschlag. Abweichende Änderungen an derselben Ressource erforderten eine Entscheidung. Eine frühere Freigabe galt nur für die geprüfte Version.

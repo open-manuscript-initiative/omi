@@ -1,0 +1,170 @@
+import { createHash } from 'node:crypto';
+import { parseUniqueJson } from './parse-unique-json-spans.mjs';
+import { reviewInlineEdit } from './review-inline-edit.mjs';
+import { reviewProjectConflict } from './review-project-conflict.mjs';
+
+const sha = value => createHash('sha256').update(value).digest('hex');
+const stop = (code, outcome = 'conflict') => ({ outcome, code });
+const groups = ['nodes', 'edges'];
+const key = (group, id) => JSON.stringify([group, id]);
+const limit = 8 * 1024 * 1024;
+
+// Only replace whole record arrays and the timestamp. Never round opaque numbers
+// or copy an entire local project over a newer revision.
+function inspect(bytes, id, studio) {
+  const text = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+  const bom = bytes[0] === 0xef && bytes[1] === 0xbb && bytes[2] === 0xbf ? '\uFEFF' : '';
+  const project = JSON.parse(text);
+  studio.validateResearchProject(project);
+  const index = project.resources.findIndex(r => r.resourceId === id);
+  const graph = project.resources[index].inline;
+  const prefix = '/resources/' + index + '/inline/';
+  const spans = new Map();
+  parseUniqueJson(text, { maxInputBytes: limit, maxNestingDepth: 64 }, (path, start, end) => {
+    if (path === '/updatedAt') spans.set('time', [start, end]);
+    if (path.startsWith(prefix)) {
+      const field = path.slice(prefix.length);
+      if (/^(nodes|edges)(\/\d+)?$/.test(field)) spans.set(field, [start, end]);
+    }
+  });
+  const token = field => text.slice(...spans.get(field));
+  function replace(values) {
+    const edits = Object.entries(values).map(([field, value]) => [...spans.get(field), value]);
+    let result = text;
+    for (const [start, end, value] of edits.sort((a, b) => b[0] - a[0]))
+      result = result.slice(0, start) + value + result.slice(end);
+    return bom + result;
+  }
+  const records = {};
+  for (const group of groups)
+    records[group] = new Map(graph[group].map((record, i) => [record.id, token(group + '/' + i)]));
+  return { records, graph, replace, timestamp: Date.parse(project.updatedAt), time: token('time'),
+    metadata: replace({ nodes: '[]', edges: '[]', time: 'null' }) };
+}
+
+// Mirror Studio putEdge's duplicate rule, including undirected reverse pairs
+// and parallel Gephi edges. Index by a tuple so user identifiers never collide.
+function graphProblem(graph, studio) {
+  const nodes = new Map(graph.nodes.map(n => [n.id, n]));
+  const seen = new Map();
+  for (const edge of graph.edges) {
+    if (!nodes.has(edge.from) || !nodes.has(edge.to)) return 'DANGLING_EDGE';
+    if (['parent', 'partner'].includes(edge.kind) &&
+        [edge.from, edge.to].some(id => nodes.get(id).kind !== 'person')) return 'INCOMPATIBLE_ENDPOINT';
+    const signature = (a, b, mode) => JSON.stringify(
+      [edge.kind, edge.pedigree, edge.label, edge.familyId, a, b, mode]);
+    const forward = signature(edge.from, edge.to, 'all');
+    const reverse = signature(edge.to, edge.from, 'undirected');
+    const keys = edge.directed ? [forward] : [forward, reverse];
+    if (keys.some(k => seen.has(k) && !(seen.get(k) && edge.gephi))) return 'DUPLICATE_RELATION';
+    seen.set(forward, Boolean(edge.gephi));
+    if (!edge.directed) seen.set(signature(edge.from, edge.to, 'undirected'), Boolean(edge.gephi));
+  }
+  if (studio.hasParentCycle(graph.nodes, graph.edges)) return 'PARENT_CYCLE';
+  if (!studio.isGraphWorkspace(graph)) return 'INVALID_COMBINATION';
+}
+
+function ordered(records, original) {
+  let index = 0;
+  const retained = [...original.keys()].filter(id => records.has(id));
+  for (const id of records.keys()) if (original.has(id) && retained[index++] !== id) return false;
+  return true;
+}
+
+function resolutions(decision, reviewId, conflicts) {
+  if (decision?.reviewId !== reviewId || !Array.isArray(decision.choices) ||
+      decision.choices.length !== conflicts.length) return;
+  const choices = new Map();
+  for (const row of decision.choices) {
+    if (!['local', 'remote'].includes(row?.choice) || !groups.includes(row.group) ||
+        typeof row.id !== 'string') return;
+    choices.set(key(row.group, row.id), row.choice);
+  }
+  if (conflicts.every(c => choices.has(key(c.group, c.id)))) return choices;
+}
+
+// The caller supplies the reviewed Studio graph model and project validator.
+// Retain the three original snapshots. Proposals still require a conditional write.
+export function reviewGraphConflict({ decision, ...request }, studio) {
+  const { base, local, remote, revision } = request;
+  const target = local?.selection;
+  if (target?.resourceType !== 'org.omi.genealogy' || target.schemaVersion !== 'omi-research-graph/1' ||
+      target.resourceId !== remote?.selection?.resourceId) return stop('GRAPH_TARGET_REQUIRED', 'invalid');
+  const coarse = reviewProjectConflict(request);
+  if (!['proposed', 'unchanged'].includes(coarse.outcome) && coarse.code !== 'DIVERGENT_PAYLOAD')
+    return coarse;
+  let original, left, right;
+  try {
+    [original, left, right] = [base, local.bytes, remote.bytes].map(bytes => inspect(bytes, target.resourceId, studio));
+  } catch (error) {
+    if (error instanceof studio.GraphError) return stop('INVALID_GRAPH_INPUT', 'invalid');
+    throw error;
+  }
+  for (const side of [original, left, right]) {
+    const problem = graphProblem(side.graph, studio);
+    if (problem) return stop(problem, 'invalid');
+    if (side.metadata !== original.metadata) return stop('GRAPH_METADATA_CHANGE');
+    if (groups.some(group => !ordered(side.records[group], original.records[group])))
+      return stop('REORDERED_RECORDS');
+  }
+  if (coarse.code !== 'DIVERGENT_PAYLOAD')
+    return decision === undefined ? coarse : stop('DECISION_NOT_APPLICABLE', 'invalid');
+
+  const conflicts = [];
+  const merged = { nodes: new Map(), edges: new Map() };
+  for (const group of groups) {
+    const before = original.records[group], a = left.records[group], b = right.records[group];
+    const additions = new Set([...a.keys(), ...b.keys()].filter(id => !before.has(id)));
+    for (const id of [...before.keys(), ...[...additions].sort()]) {
+      const old = before.get(id), x = a.get(id), y = b.get(id);
+      if (x === y || x === old || y === old) {
+        merged[group].set(id, x === old ? y : x);
+      } else {
+        if (old === undefined) return stop('NEW_ID_COLLISION');
+        conflicts.push({ group, id, reason: x === undefined || y === undefined ? 'delete-edit' : 'edit-edit' });
+        merged[group].set(id, undefined);
+      }
+    }
+  }
+  const reviewId = sha('graph-records/1:' + coarse.reviewId);
+  if (conflicts.length && decision === undefined)
+    return { ...stop('RECORD_CHOICE_REQUIRED'), reviewId, conflicts };
+  if (decision !== undefined) {
+    if (!conflicts.length) return stop('DECISION_NOT_APPLICABLE', 'invalid');
+    const choices = resolutions(decision, reviewId, conflicts);
+    if (!choices) return stop('DECISION_MISMATCH', 'invalid');
+    for (const { group, id } of conflicts) {
+      const chosen = choices.get(key(group, id)) === 'local' ? left : right;
+      merged[group].set(id, chosen.records[group].get(id));
+    }
+  }
+
+  // A decision retaining the current records needs no write, even if the
+  // rejected local version has a later timestamp or different array spacing.
+  if (groups.every(group => {
+    const current = right.records[group];
+    const chosen = [...merged[group]].filter(([, value]) => value !== undefined);
+    return chosen.length === current.size && chosen.every(([id, value]) => current.get(id) === value);
+  })) return { outcome: 'unchanged', code: 'ALREADY_APPLIED' };
+
+  const values = { time: left.timestamp > right.timestamp ? left.time : right.time };
+  const graph = { ...right.graph };
+  for (const group of groups) {
+    const raw = [...merged[group].values()].filter(v => v !== undefined);
+    values[group] = '[' + raw.join(',') + ']';
+    graph[group] = raw.map(value => JSON.parse(value));
+  }
+  const problem = graphProblem(graph, studio);
+  if (problem) return stop(problem);
+  const bytes = Buffer.from(right.replace(values));
+  if (bytes.length > limit) return stop('RESOURCE_LIMIT', 'indeterminate');
+  const check = reviewInlineEdit(remote.bytes, bytes, target);
+  if (check.outcome !== 'valid-within-scope') return check;
+  try {
+    studio.validateResearchProject(JSON.parse(new TextDecoder().decode(bytes)));
+  } catch (error) {
+    if (error instanceof studio.GraphError) return stop('INVALID_COMBINATION');
+    throw error;
+  }
+  return { outcome: 'proposed', code: 'GRAPH_RECONCILED', bytes, ifMatch: revision, remoteSha256: sha(remote.bytes) };
+}

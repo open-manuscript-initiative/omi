@@ -16,6 +16,14 @@ The latest accepted Studio interval highlights specifications for editorial revi
 
 <StudioSpecChanges locale="en" />
 
+### SPEC-360 · Concurrent edits to a single graph
+
+On 21 December 2026 all 40 reference cases passed with the [Studio graph model](https://github.com/open-manuscript-initiative/open-manuscript-studio/tree/aff72b32d19a25f2b6a401ec5494c95210867acf/src/modules/genealogy). The reviewer combined independent node and edge edits by ID and requested a choice for conflicting records. It rejected missing endpoints and ancestry cycles, including those introduced by a manual choice. The Studio reader reopened the combined project after a conditional SQLite save. Both original versions remained available.
+
+The measurement covers synthetic projects on Linux. It excludes live Studio collaboration and hosted storage.
+
+<EvidenceLink file="project-graph-2026-12-21.json">Graph review report</EvidenceLink> · [Decision rules and reproduction](https://github.com/open-manuscript-initiative/omi/tree/main/tests/project-graph)
+
 ### SPEC-360 · Concurrent edits and revision conflicts
 
 On 21 December 2026 the reference reviewer passed 24 cases. A change to the beam and a separate change to the graph produced a combined proposal in either order. Different changes to the same resource required a decision. A decision from a previous revision could not authorize a new proposal.
