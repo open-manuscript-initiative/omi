@@ -1,5 +1,6 @@
 import {mkdir, writeFile} from 'node:fs/promises';
-import {join} from 'node:path';
+import {join, resolve} from 'node:path';
+import {collectStatus, readStatusSnapshot} from './build-spec-status.mjs';
 import {collectRequirementInventory} from './spec-requirement-inventory.mjs';
 import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
@@ -27,6 +28,15 @@ const locales = selectLocales(requested);
 for (const locale of locales) {
   if (!available.includes(locale)) throw new Error(`Unknown website locale: ${locale}`);
 }
+// All shards receive the exact same tested snapshot from CI. A local build
+// executes it once before building any locales.
+const statusFile = resolve(process.env.OMI_SPEC_STATUS_REPORT || join(root, '.generated/spec-status.json'));
+const status = process.env.OMI_SPEC_STATUS_REPORT ? await readStatusSnapshot(statusFile) : await collectStatus({execute: true});
+if (!process.env.OMI_SPEC_STATUS_REPORT) {
+  await mkdir(join(root, '.generated'), {recursive: true});
+  await writeFile(statusFile, JSON.stringify(status, null, 2) + '\n');
+}
+process.env.OMI_SPEC_STATUS_REPORT = statusFile;
 for (const locale of locales) {
   console.log(`Building website locale: ${locale}`);
   const result = spawnSync(process.execPath, [cli, 'build', '--locale', locale], {cwd: root, stdio: 'inherit'});
@@ -40,4 +50,5 @@ if (locales.includes(config.i18n.defaultLocale)) {
   await mkdir(directory, {recursive: true});
   await writeFile(join(directory, 'current-spec-requirements.json'),
     JSON.stringify(await collectRequirementInventory(), null, 2) + '\n');
+  await writeFile(join(directory, 'current-spec-status.json'), JSON.stringify(status, null, 2) + '\n');
 }

@@ -49,7 +49,7 @@ const config = {
     },
   },
 
-  plugins: ['./plugins/documentation-menu/index.js', './plugins/page-keywords/index.js'],
+  plugins: ['./plugins/documentation-menu/index.js', './plugins/page-keywords/index.js', './plugins/spec-status/index.js'],
 
   presets: [[
     'classic',

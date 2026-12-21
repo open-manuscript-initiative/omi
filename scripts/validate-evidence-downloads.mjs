@@ -50,3 +50,23 @@ for (const locale of ['', 'hu']) {
     await readFile(path.join('build', route, 'index.html'));
   }
 }
+
+// Every registered specification must have the same accepted evidence summary
+// in the deployed English, Hungarian and German pages, independent of translation.
+const status = JSON.parse(await readFile(path.join('build', 'evidence', 'current-spec-status.json'), 'utf8'));
+assert.equal(status.format, 'omi-spec-status/1');
+assert.ok(status.generatedAt);
+assert.deepEqual(status.models.map(m => [m.identifier, m.sourceSha256]), inventory.map(m => [m.identifier, m.sourceSha256]));
+if (process.env.GITHUB_SHA) assert.equal(status.commit, process.env.GITHUB_SHA);
+for (const locale of ['', 'hu', 'de']) {
+  for (const [url, id] of [
+    ['/docs/governance/specification-registry/', 'all'],
+    ['/docs/governance/implementation-status-matrix/', 'all'],
+    ...inventory.map(m => [m.url, m.identifier]),
+  ]) {
+    const html = await readFile(path.join('build', locale, url, 'index.html'), 'utf8');
+    assert.ok(new RegExp('data-omi-spec-status=["\\\']?' + id + '(?:["\\\']|[\\s>])').test(html), 'Missing status: ' + locale + url);
+    assert.ok(anchorHrefs(html).includes('https://openmanuscript.org/evidence/current-spec-status.json'), 'Missing status JSON link: ' + locale + url);
+  }
+}
+console.log('Per-specification status panels and JSON verified.');
