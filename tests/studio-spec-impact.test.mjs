@@ -134,3 +134,10 @@ test('reviewed sources contribute candidate requirements separately from diff re
   assert.equal(hits(preview, '200').length, 0);
   assert.equal(hits(preview, '240').length, 1);
 });
+
+test('changes to pinned recovery inputs request new observations even for unclassified files', async () => {
+  for (const path of ['src/modules/mechanics/project.ts', 'src/services/schemaFormats.ts']) {
+    assert.match(summary(await report([path])), /Ismételt helyreállítási vizsgálat szükséges/);
+  }
+  assert.doesNotMatch(summary(await report(['docs/mechanics.hu.md'])), /Ismételt helyreállítási/);
+});

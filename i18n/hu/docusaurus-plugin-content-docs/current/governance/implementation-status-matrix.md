@@ -12,6 +12,12 @@ A legutóbb elfogadott jelentés azokat a specifikációkat emeli ki, amelyeket 
 
 <StudioSpecChanges locale="hu" />
 
+### SPEC-360 · Projekt helyreállítása újraindítás után
+
+2026. december 21-én a [Stúdió mechanikai moduljának projektkezelője](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/72bbfcc6ef587c8bdf710d0951b60b347145cbe6/src/modules/mechanics/project.ts) mind a 13 próbán megfelelt Linuxon, Node 24 alatt, fájlban tárolt adatokkal. Amikor a második projekt mentése és aktívvá tétele között megszakítottuk a folyamatot, újraindításkor a korábbi projekt nyílt meg. A tartó terhelésének módosítása után a családfa és az ismeretlen típusú erőforrás is megmaradt. Hat hibás vagy hiányzó bejegyzésnél a program hibát jelzett, és nem nyitott meg másik projektet.
+
+A vizsgálat a REQ-PRJ-011, 026 és 027 követelmények egy részére terjedt ki. A SPEC-350 szerinti értékelés kizárólag erre a programváltozatra és a helyi próbaadatokra érvényes. A böngészős, a felhős és az áramkimaradás utáni helyreállítás külön vizsgálatot igényel. <EvidenceLink file="project-recovery-2026-12-21.json">Mérési jelentés</EvidenceLink> · [A mérés megismétlése](https://github.com/open-manuscript-initiative/omi/tree/main/tests/project-recovery).
+
 ## Aktuális specifikációverziók – 2026. december 20.
 
 A nyilvántartásban 26 aktív tervezet szerepel. A korábbi vizsgálatok eredményei az akkor ellenőrzött verziókra vonatkoznak. [Canonical registry](https://openmanuscript.org/docs/governance/specification-registry/).
@@ -49,7 +55,7 @@ A nyilvántartásban 26 aktív tervezet szerepel. A korábbi vizsgálatok eredm�
 
 {/* current-draft-versions:end */}
 
-A jegyzékben 795 követelményazonosító szerepel. A SPEC-350 elkülöníti a modul, a művelet és a futtatási környezet mérési eredményeit. A SPEC-360 az egyetlen erőforrásra korlátozott módosítást, az adatmegőrzést és a helyreállítást szabályozza. A [mechanikai modul](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/82d41af73c1a926bbbe94c3a36a5c58d708e93eb/src/modules/mechanics/project.ts) forráskódját vizsgáltuk. Az új követelmények teljesülését külön kell mérni. <EvidenceLink file="module-review-2026-12-20.json">Kiegészítő felülvizsgálat</EvidenceLink>.
+A jegyzékben 795 követelményazonosító szerepel. A SPEC-350 elkülöníti a modul, a művelet és a futtatási környezet mérési eredményeit. A SPEC-360 az egyetlen erőforrásra korlátozott módosítást, az adatmegőrzést és a helyreállítást szabályozza. A [mechanikai modul](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/82d41af73c1a926bbbe94c3a36a5c58d708e93eb/src/modules/mechanics/project.ts) forráskódját vizsgáltuk. Az akkori áttekintés során a programot nem futtattuk. <EvidenceLink file="module-review-2026-12-20.json">Kiegészítő felülvizsgálat</EvidenceLink>.
 
 A [SPEC-311 megfelelőségi tesztjei](/docs/specifications/open-compute-interface/#offline-coverage) már mind a 39 követelménycsoporthoz tartalmaznak futtatható eseteket. Az eredeti tesztcsomag 26 csoportot részben fed le. A további 13 csoporthoz 187 szimulált eset készült. A független együttműködési és üzemi vizsgálatok még hátravannak. [Tesztek követelményenként](https://openmanuscript.org/examples/open-compute/coverage-1.json).
 

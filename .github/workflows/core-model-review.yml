@@ -20,6 +20,10 @@ on:
       - 'scripts/review-case-coverage.mjs'
       - 'scripts/run-research-project-coverage.mjs'
       - 'scripts/review-research-project.mjs'
+      - 'scripts/review-inline-edit.mjs'
+      - 'tests/project-recovery/**'
+      - 'tests/project-recovery.test.mjs'
+      - 'static/schemas/module-assessment-scope-1.schema.json'
       - 'static/examples/research-project/**'
       - 'static/schemas/research-project-0.1.schema.json'
       - 'tests/case-coverage-review.test.mjs'
@@ -69,6 +73,39 @@ on:
 permissions:
   contents: read
 jobs:
+  project-recovery:
+    name: SPEC-360 Studio project recovery
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: node --test tests/project-recovery.test.mjs
+      - uses: actions/checkout@v5
+        with:
+          repository: open-manuscript-initiative/open-manuscript-studio
+          ref: 72bbfcc6ef587c8bdf710d0951b60b347145cbe6
+          path: studio-recovery-source
+          persist-credentials: false
+          sparse-checkout: |
+            src/modules/mechanics
+            src/schemas/generated
+            src/services
+      - name: Exercise restart, isolation, edit preservation and interrupted writes
+        run: node tests/project-recovery/run.mjs studio-recovery-source > recovery.json
+      - uses: actions/upload-artifact@v4
+        if: always() && hashFiles('recovery.json') != ''
+        with:
+          name: spec-360-project-recovery
+          path: recovery.json
+          retention-days: 14
+
   core-model-review:
     runs-on: ubuntu-latest
     steps:

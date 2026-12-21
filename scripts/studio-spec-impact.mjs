@@ -6,6 +6,7 @@ import { parseArgs } from 'node:util';
 import { evidencePath, supplementPath } from './validate-studio-spec-reconciliation.mjs';
 import { collectRequirementInventory } from './spec-requirement-inventory.mjs';
 
+const recoveryPin = JSON.parse(await readFile(new URL('../tests/project-recovery/studio.json', import.meta.url), 'utf8'));
 export const snapshot = 'static/evidence/studio-spec-sync.json';
 const site = 'https://github.com/open-manuscript-initiative/open-manuscript-studio';
 const registry = new URL('../docs/governance/specification-registry.md', import.meta.url);
@@ -154,6 +155,15 @@ export function summary(report) {
     '. Ismeretlen hivatkozások száma ' + revisions.reduce((n, r) => n + r.unknown.length, 0) + '.',
     '', 'A JSON-jelentésben ellenőrizd a besorolást, a követelményeket, a sémákat és a teszteseteket. ' +
     'A találatok szerkesztői vizsgálatot jeleznek. A tesztfájl változása önmagában nem igazol megfelelést.');
+  // Only inspect filenames here. Studio code runs separately at an explicitly pinned revision.
+  const paths = new Set([...revisions.flatMap(r => r.unmatched),
+    ...models.flatMap(m => m.hits.flatMap(hit => hit.paths ?? []))]);
+  if (Object.keys(recoveryPin.sha256).some(path => paths.has(path))) {
+    lines.push('', '**SPEC-360 · Ismételt helyreállítási vizsgálat szükséges.**',
+      'A vizsgált Stúdió-források egyike módosult. A korábbi mérés csak a ' +
+      recoveryPin.commit.slice(0, 12) + ' verzióra vonatkozik. ' +
+      '[A vizsgálat lépései](https://github.com/open-manuscript-initiative/omi/tree/main/tests/project-recovery)');
+  }
   const gaps = models.filter(m => m.hits.some(h => h.paths?.some(p => /\.(?:tsx?|jsx?|mjs|py|rs|schema\.json)$/.test(p) && !h.tests.includes(p))) &&
     !m.hits.some(h => h.tests?.length));
   if (gaps.length) lines.push('', 'Ezekhez a modellekhez találtam kódváltozást kapcsolódó tesztmódosítás nélkül. Ellenőrizd a meglévő tesztek lefedettségét.',

@@ -1,0 +1,13 @@
+{
+  "commit": "72bbfcc6ef587c8bdf710d0951b60b347145cbe6",
+  "sha256": {
+    "src/modules/mechanics/project.ts": "deca8bc731fbe1578a2b365734e2716a3f2ff1ae270a558592eb170558daee2d",
+    "src/modules/mechanics/model.ts": "92aa28d90995084b009ed8b4534b2faf4bbf18fe99ecb047dcf38ac89b6550aa",
+    "src/modules/mechanics/strength.ts": "cb64c2381092bd6a2617ac25829d3a0aaec7a7f017021c7fd8c7e187a711364e",
+    "src/modules/mechanics/statics.ts": "cba324a44677c4a76548a9923e630e6bf7b5932ba977d3664f95e9cc41ace3cf",
+    "src/modules/mechanics/finiteElements.ts": "8dd9ad78002d52c1bf7a40507f427bb1e572cd3b06e330402a02694c2176cb20",
+    "src/modules/mechanics/matrix.ts": "3d9103943d3e8d745eb915073be76acb64a7da8e4b5d6a859a6c548ce874a2ca",
+    "src/services/schemaFormats.ts": "678bb1b259d17e6e073fa2aeb2298b2d3abb6039cbac2ef87d298f50849aec32",
+    "src/schemas/generated/researchProject.js": "a0a5dceb2a72b14d7e3c746f0382842b628589c0d94662916a0a04b0a23ce428"
+  }
+}

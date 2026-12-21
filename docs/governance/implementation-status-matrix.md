@@ -16,6 +16,12 @@ The latest accepted Studio interval highlights specifications for editorial revi
 
 <StudioSpecChanges locale="en" />
 
+### SPEC-360 · Project recovery after a process restart
+
+On 21 December 2026 the [Studio mechanics adapter](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/72bbfcc6ef587c8bdf710d0951b60b347145cbe6/src/modules/mechanics/project.ts) passed 13 cases on Linux with Node 24 and file-backed Web Storage. After a forced stop between writing a second project and selecting it, the previous project reopened. A beam edit preserved the graph and the unknown resource. Six damaged or missing entries produced errors without opening the fallback project.
+
+The cases cover parts of REQ-PRJ-011, 026 and 027. The SPEC-350 assessment applies only to this adapter revision and synthetic local data. Browser, cloud and power-loss recovery remain untested. <EvidenceLink file="project-recovery-2026-12-21.json">Recovery report</EvidenceLink> · [Reproduction steps](https://github.com/open-manuscript-initiative/omi/tree/main/tests/project-recovery).
+
 ## Current specification versions — 2026-12-20
 
 The 26 active Drafts below reflect the current registry. Historical evidence retains its original scope. [Canonical registry](https://openmanuscript.org/docs/governance/specification-registry/).
@@ -53,7 +59,7 @@ The 26 active Drafts below reflect the current registry. Historical evidence ret
 
 {/* current-draft-versions:end */}
 
-The inventory now contains 795 IDs. SPEC-350 separates module, operation and execution evidence. SPEC-360 covers targeted edits, preservation and recovery. The [mechanics adapter](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/82d41af73c1a926bbbe94c3a36a5c58d708e93eb/src/modules/mechanics/project.ts) is a source observation only. The new requirements need separate assessment. <EvidenceLink file="module-review-2026-12-20.json">Review supplement</EvidenceLink>.
+The inventory now contains 795 IDs. SPEC-350 separates module, operation and execution evidence. SPEC-360 covers targeted edits, preservation and recovery. The [mechanics adapter](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/82d41af73c1a926bbbe94c3a36a5c58d708e93eb/src/modules/mechanics/project.ts) is a source observation only. That review did not execute the adapter. <EvidenceLink file="module-review-2026-12-20.json">Review supplement</EvidenceLink>.
 
 [SPEC-311 offline coverage](/docs/specifications/open-compute-interface/#offline-coverage) now includes executable cases for all 39 requirement groups. The original suite covers parts of 26 groups. Another 187 synthetic cases exercise the remaining 13. Independent interoperability and operational tests remain open. [Test index](https://openmanuscript.org/examples/open-compute/coverage-1.json).
 
