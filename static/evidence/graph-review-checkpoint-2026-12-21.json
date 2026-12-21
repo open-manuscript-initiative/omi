@@ -1,0 +1,432 @@
+{
+  "format": "omi-graph-review-checkpoint-assessment",
+  "version": "0.1.0",
+  "completeConformance": false,
+  "planText": "{\"profile\":\"urn:omi:profile:case-coverage-review:0.2.0\",\"specification\":\"OMI-SPEC-360\",\"version\":\"0.3.0\",\"sourceSha256\":\"8cd43011caf090114db77d861884079158c7fabc82dcc18f431e1c29e86ee4e2\",\"scope\":{\"module\":\"org.omi.genealogy\",\"schemaVersion\":\"omi-research-graph/1\",\"operation\":\"resume-graph-review\",\"role\":\"project-consumer\",\"environment\":\"node24-linux-studio-graph\",\"placement\":\"local\",\"evidence\":\"synthetic\"},\"role\":\"project-consumer\",\"sources\":{\"checkpoint.mjs\":\"2121c12579946cbb7845516f48aac5828c41a2370e44df748ca8beae5538dbdd\",\"studio.json\":\"c6f9010486ecf4ce707436215468b426d8a1f11efa67bdacf9bbdb00393495bc\",\"load-studio.mjs\":\"66e464bdec86ee262cea694701f0616b1f8d2ed1580dff1de69a20615b8affb6\",\"../../static/examples/research-project/0.1.json\":\"1afbb86797a479fde38569840f13edef9bb73908d70a7d75297319be9e79c055\",\"../project-concurrency/store.mjs\":\"ed9b28a8feee2beed321d7e31e4f03116fda91ea903a3e41bff4e4b6b8b1080d\",\"../../scripts/graph-review-checkpoint.mjs\":\"cfeb9d8494daf557e78ba8b5bc7eff6a8b029c2b3d7ad8f6037ea1b28d76689d\",\"../../scripts/graph-checkpoint-schema.mjs\":\"0dce2550ed23a213ffbb7638f31b83882898d992f36a2e0153aedabbb0ccd2a4\",\"../../scripts/review-graph-conflict.mjs\":\"01024736ed9106cac95911702c817225710c213e03dd9c18676f303d6160b915\",\"../../scripts/merge-graph-items.mjs\":\"b3f947d9170b21f431c8dfc55ec7115d67a5591945c00fa70decf9f5c2c68879\",\"../../scripts/merge-graph-fields.mjs\":\"77c3520e883e128d4e43f825fab43151773a2712eee6bd4cbca30b398af6f234\",\"../../scripts/review-project-conflict.mjs\":\"487b84f29160e0248eef3993b349ca2320356e78b6c3ecba9e3a81c18990221f\",\"../../scripts/review-inline-edit.mjs\":\"6a459bdbda0827c64d6ff55669463e01a8f63c4bb2790d9ddf362e68f91f92bc\",\"../../scripts/review-research-project.mjs\":\"3748641511b82d475132580b6ad592280f8261903a6e51f466d29c91120e9f7f\",\"../../scripts/parse-unique-json.mjs\":\"efca6284d0ad749db478a74f6d21c96bd26f41a022bf643f4a7c917091726ac7\",\"../../scripts/parse-unique-json-spans.mjs\":\"ebab4c23a5443667266cf274f93cfee32e6f5618a48e30eb5af35c1369662539\",\"../../static/schemas/graph-review-checkpoint-0.1.schema.json\":\"386f95f948e9dc7dc90b874b0dbf6eb42105ba7687db9d1c2fcc46fc7d18f0b8\",\"../../static/schemas/research-project-0.1.schema.json\":\"3667ee2f3648642acc064063ca96d787ba9c6800aa4e244a463c092c16bb18d6\"},\"studio\":\"aff72b32d19a25f2b6a401ec5494c95210867acf\",\"baseSha256\":\"19872f406b0c4a85b03e9c3b36c5aad97b51c2508ce0db32a060012e3c62b8a1\",\"cases\":[{\"id\":\"partial-and-redo\",\"requirement\":\"REQ-PRJ-014\"},{\"id\":\"reset-then-undo\",\"requirement\":\"REQ-PRJ-014\"},{\"id\":\"edit-after-undo\",\"requirement\":\"REQ-PRJ-014\"},{\"id\":\"stable-item-identities\",\"requirement\":\"REQ-PRJ-025\"},{\"id\":\"no-raw-project-data\",\"requirement\":\"REQ-PRJ-022\"},{\"id\":\"revalidate-before-proposing\",\"requirement\":\"REQ-PRJ-026\"},{\"id\":\"new-revision-same-bytes\",\"requirement\":\"REQ-PRJ-014\"},{\"id\":\"swapped-candidates\",\"requirement\":\"REQ-PRJ-014\"},{\"id\":\"changed-local\",\"requirement\":\"REQ-PRJ-014\"},{\"id\":\"changed-remote\",\"requirement\":\"REQ-PRJ-014\"},{\"id\":\"changed-source-mode\",\"requirement\":\"REQ-PRJ-014\"},{\"id\":\"changed-base\",\"requirement\":\"REQ-PRJ-014\"},{\"id\":\"changed-field-path\",\"requirement\":\"REQ-PRJ-025\"},{\"id\":\"unknown-version\",\"requirement\":\"REQ-PRJ-015\"},{\"id\":\"invalid-choice\",\"requirement\":\"REQ-PRJ-015\"},{\"id\":\"duplicate-slot\",\"requirement\":\"REQ-PRJ-015\"},{\"id\":\"missing-slot\",\"requirement\":\"REQ-PRJ-015\"},{\"id\":\"foreign-slot\",\"requirement\":\"REQ-PRJ-015\"},{\"id\":\"bad-undo-boundary\",\"requirement\":\"REQ-PRJ-015\"},{\"id\":\"missing-cursor\",\"requirement\":\"REQ-PRJ-015\"},{\"id\":\"future-out-of-range\",\"requirement\":\"REQ-PRJ-015\"},{\"id\":\"redo-no-op\",\"requirement\":\"REQ-PRJ-015\"},{\"id\":\"empty-reset\",\"requirement\":\"REQ-PRJ-015\"},{\"id\":\"excess-history\",\"requirement\":\"REQ-PRJ-015\"},{\"id\":\"unexpected-property\",\"requirement\":\"REQ-PRJ-015\"},{\"id\":\"damaged\",\"requirement\":\"REQ-PRJ-015\"},{\"id\":\"duplicate-json-key\",\"requirement\":\"REQ-PRJ-015\"},{\"id\":\"invalid-utf8\",\"requirement\":\"REQ-PRJ-015\"},{\"id\":\"truncated\",\"requirement\":\"REQ-PRJ-015\"},{\"id\":\"input-limit\",\"requirement\":\"REQ-PRJ-016\"},{\"id\":\"maximum-window-and-folded-decisions\",\"requirement\":\"REQ-PRJ-016\"}]}",
+  "run": {
+    "profile": "urn:omi:profile:case-coverage-review:0.2.0",
+    "scope": {
+      "module": "org.omi.genealogy",
+      "schemaVersion": "omi-research-graph/1",
+      "operation": "resume-graph-review",
+      "role": "project-consumer",
+      "environment": "node24-linux-studio-graph",
+      "placement": "local",
+      "evidence": "synthetic"
+    },
+    "build": "graph-checkpoint-dd83bab5088e2854cebce5f4ad1b891acf4f14168457934a6328bdde89bc3b4f",
+    "planSha256": "aa1399217f0522b16610e0e83a897e14cc5e71b4d0dd57d92c97b54728177200",
+    "results": [
+      {
+        "caseId": "partial-and-redo",
+        "status": "pass"
+      },
+      {
+        "caseId": "reset-then-undo",
+        "status": "pass"
+      },
+      {
+        "caseId": "edit-after-undo",
+        "status": "pass"
+      },
+      {
+        "caseId": "stable-item-identities",
+        "status": "pass"
+      },
+      {
+        "caseId": "no-raw-project-data",
+        "status": "pass"
+      },
+      {
+        "caseId": "revalidate-before-proposing",
+        "status": "pass"
+      },
+      {
+        "caseId": "new-revision-same-bytes",
+        "status": "pass"
+      },
+      {
+        "caseId": "swapped-candidates",
+        "status": "pass"
+      },
+      {
+        "caseId": "changed-local",
+        "status": "pass"
+      },
+      {
+        "caseId": "changed-remote",
+        "status": "pass"
+      },
+      {
+        "caseId": "changed-source-mode",
+        "status": "pass"
+      },
+      {
+        "caseId": "changed-base",
+        "status": "pass"
+      },
+      {
+        "caseId": "changed-field-path",
+        "status": "pass"
+      },
+      {
+        "caseId": "unknown-version",
+        "status": "pass"
+      },
+      {
+        "caseId": "invalid-choice",
+        "status": "pass"
+      },
+      {
+        "caseId": "duplicate-slot",
+        "status": "pass"
+      },
+      {
+        "caseId": "missing-slot",
+        "status": "pass"
+      },
+      {
+        "caseId": "foreign-slot",
+        "status": "pass"
+      },
+      {
+        "caseId": "bad-undo-boundary",
+        "status": "pass"
+      },
+      {
+        "caseId": "missing-cursor",
+        "status": "pass"
+      },
+      {
+        "caseId": "future-out-of-range",
+        "status": "pass"
+      },
+      {
+        "caseId": "redo-no-op",
+        "status": "pass"
+      },
+      {
+        "caseId": "empty-reset",
+        "status": "pass"
+      },
+      {
+        "caseId": "excess-history",
+        "status": "pass"
+      },
+      {
+        "caseId": "unexpected-property",
+        "status": "pass"
+      },
+      {
+        "caseId": "damaged",
+        "status": "pass"
+      },
+      {
+        "caseId": "duplicate-json-key",
+        "status": "pass"
+      },
+      {
+        "caseId": "invalid-utf8",
+        "status": "pass"
+      },
+      {
+        "caseId": "truncated",
+        "status": "pass"
+      },
+      {
+        "caseId": "input-limit",
+        "status": "pass"
+      },
+      {
+        "caseId": "maximum-window-and-folded-decisions",
+        "status": "pass"
+      }
+    ]
+  },
+  "report": {
+    "profile": "urn:omi:profile:case-coverage-review:0.2.0",
+    "scope": {
+      "module": "org.omi.genealogy",
+      "schemaVersion": "omi-research-graph/1",
+      "operation": "resume-graph-review",
+      "role": "project-consumer",
+      "environment": "node24-linux-studio-graph",
+      "placement": "local",
+      "evidence": "synthetic"
+    },
+    "specification": "OMI-SPEC-360",
+    "version": "0.3.0",
+    "sourceSha256": "8cd43011caf090114db77d861884079158c7fabc82dcc18f431e1c29e86ee4e2",
+    "role": "project-consumer",
+    "build": "graph-checkpoint-dd83bab5088e2854cebce5f4ad1b891acf4f14168457934a6328bdde89bc3b4f",
+    "planSha256": "aa1399217f0522b16610e0e83a897e14cc5e71b4d0dd57d92c97b54728177200",
+    "coverage": "incomplete",
+    "requirements": [
+      {
+        "id": "REQ-PRJ-001",
+        "outcome": "unmapped",
+        "cases": []
+      },
+      {
+        "id": "REQ-PRJ-002",
+        "outcome": "unmapped",
+        "cases": []
+      },
+      {
+        "id": "REQ-PRJ-003",
+        "outcome": "unmapped",
+        "cases": []
+      },
+      {
+        "id": "REQ-PRJ-004",
+        "outcome": "unmapped",
+        "cases": []
+      },
+      {
+        "id": "REQ-PRJ-005",
+        "outcome": "unmapped",
+        "cases": []
+      },
+      {
+        "id": "REQ-PRJ-006",
+        "outcome": "unmapped",
+        "cases": []
+      },
+      {
+        "id": "REQ-PRJ-007",
+        "outcome": "unmapped",
+        "cases": []
+      },
+      {
+        "id": "REQ-PRJ-008",
+        "outcome": "unmapped",
+        "cases": []
+      },
+      {
+        "id": "REQ-PRJ-009",
+        "outcome": "unmapped",
+        "cases": []
+      },
+      {
+        "id": "REQ-PRJ-010",
+        "outcome": "unmapped",
+        "cases": []
+      },
+      {
+        "id": "REQ-PRJ-011",
+        "outcome": "unmapped",
+        "cases": []
+      },
+      {
+        "id": "REQ-PRJ-012",
+        "outcome": "unmapped",
+        "cases": []
+      },
+      {
+        "id": "REQ-PRJ-013",
+        "outcome": "unmapped",
+        "cases": []
+      },
+      {
+        "id": "REQ-PRJ-014",
+        "outcome": "reported-pass",
+        "cases": [
+          {
+            "caseId": "partial-and-redo",
+            "status": "pass"
+          },
+          {
+            "caseId": "reset-then-undo",
+            "status": "pass"
+          },
+          {
+            "caseId": "edit-after-undo",
+            "status": "pass"
+          },
+          {
+            "caseId": "new-revision-same-bytes",
+            "status": "pass"
+          },
+          {
+            "caseId": "swapped-candidates",
+            "status": "pass"
+          },
+          {
+            "caseId": "changed-local",
+            "status": "pass"
+          },
+          {
+            "caseId": "changed-remote",
+            "status": "pass"
+          },
+          {
+            "caseId": "changed-source-mode",
+            "status": "pass"
+          },
+          {
+            "caseId": "changed-base",
+            "status": "pass"
+          }
+        ]
+      },
+      {
+        "id": "REQ-PRJ-025",
+        "outcome": "reported-pass",
+        "cases": [
+          {
+            "caseId": "stable-item-identities",
+            "status": "pass"
+          },
+          {
+            "caseId": "changed-field-path",
+            "status": "pass"
+          }
+        ]
+      },
+      {
+        "id": "REQ-PRJ-026",
+        "outcome": "reported-pass",
+        "cases": [
+          {
+            "caseId": "revalidate-before-proposing",
+            "status": "pass"
+          }
+        ]
+      },
+      {
+        "id": "REQ-PRJ-027",
+        "outcome": "unmapped",
+        "cases": []
+      },
+      {
+        "id": "REQ-PRJ-015",
+        "outcome": "reported-pass",
+        "cases": [
+          {
+            "caseId": "unknown-version",
+            "status": "pass"
+          },
+          {
+            "caseId": "invalid-choice",
+            "status": "pass"
+          },
+          {
+            "caseId": "duplicate-slot",
+            "status": "pass"
+          },
+          {
+            "caseId": "missing-slot",
+            "status": "pass"
+          },
+          {
+            "caseId": "foreign-slot",
+            "status": "pass"
+          },
+          {
+            "caseId": "bad-undo-boundary",
+            "status": "pass"
+          },
+          {
+            "caseId": "missing-cursor",
+            "status": "pass"
+          },
+          {
+            "caseId": "future-out-of-range",
+            "status": "pass"
+          },
+          {
+            "caseId": "redo-no-op",
+            "status": "pass"
+          },
+          {
+            "caseId": "empty-reset",
+            "status": "pass"
+          },
+          {
+            "caseId": "excess-history",
+            "status": "pass"
+          },
+          {
+            "caseId": "unexpected-property",
+            "status": "pass"
+          },
+          {
+            "caseId": "damaged",
+            "status": "pass"
+          },
+          {
+            "caseId": "duplicate-json-key",
+            "status": "pass"
+          },
+          {
+            "caseId": "invalid-utf8",
+            "status": "pass"
+          },
+          {
+            "caseId": "truncated",
+            "status": "pass"
+          }
+        ]
+      },
+      {
+        "id": "REQ-PRJ-016",
+        "outcome": "reported-pass",
+        "cases": [
+          {
+            "caseId": "input-limit",
+            "status": "pass"
+          },
+          {
+            "caseId": "maximum-window-and-folded-decisions",
+            "status": "pass"
+          }
+        ]
+      },
+      {
+        "id": "REQ-PRJ-017",
+        "outcome": "unmapped",
+        "cases": []
+      },
+      {
+        "id": "REQ-PRJ-018",
+        "outcome": "unmapped",
+        "cases": []
+      },
+      {
+        "id": "REQ-PRJ-019",
+        "outcome": "unmapped",
+        "cases": []
+      },
+      {
+        "id": "REQ-PRJ-020",
+        "outcome": "unmapped",
+        "cases": []
+      },
+      {
+        "id": "REQ-PRJ-021",
+        "outcome": "unmapped",
+        "cases": []
+      },
+      {
+        "id": "REQ-PRJ-022",
+        "outcome": "reported-pass",
+        "cases": [
+          {
+            "caseId": "no-raw-project-data",
+            "status": "pass"
+          }
+        ]
+      },
+      {
+        "id": "REQ-PRJ-023",
+        "outcome": "unmapped",
+        "cases": []
+      },
+      {
+        "id": "REQ-PRJ-024",
+        "outcome": "unmapped",
+        "cases": []
+      }
+    ]
+  }
+}

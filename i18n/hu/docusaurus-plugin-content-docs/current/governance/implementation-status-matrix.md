@@ -12,6 +12,14 @@ A legutóbb elfogadott jelentés azokat a specifikációkat emeli ki, amelyeket 
 
 <StudioSpecChanges locale="hu" />
 
+### SPEC-360 · Félbehagyott összevezetés folytatása
+
+A [helyi összehasonlító nézetben](https://github.com/open-manuscript-initiative/omi/tree/main/tests/project-graph/visual) a **Döntések mentése** külön fájlba menti a döntéseket és az előzményeket. Nyisd meg ugyanazt a három fájlt azonos sorrendben és azonos forráskezeléssel. A **Döntések betöltése** után ellenőrizd az összesítést, majd válaszd a **Folytatás** gombot. Eltérő változatokhoz a mentés nem használható fel. Projektként csak a teljes, ellenőrzött eredményt töltheted le.
+
+2026. december 21-én mind a 31 mesterséges teszteset sikerült. A fájl döntési előzményeket és digitális lenyomatokat tartalmaz, ezért kezeld bizalmasan. Az ellenőrzőösszeg jelzi a sérülést, de a készítő személyét nem igazolja. A vizsgálat a 0.3.0 tervezet helyi összevezetési kísérletére vonatkozik.
+
+<EvidenceLink file="graph-review-checkpoint-2026-12-21.json">A folytatás tesztjelentése</EvidenceLink> · [A döntésfájl sémája](https://openmanuscript.org/schemas/graph-review-checkpoint-0.1.schema.json)
+
 ### SPEC-360 · Gráfváltozatok vizuális összevetése
 
 A [helyi összehasonlító nézet](https://github.com/open-manuscript-initiative/omi/tree/main/tests/project-graph/visual) egymás mellett mutatja a közös alapot és a két szerkesztett kutatási projektet. A gráfteszt eredményei közül letölthető magyar HTML-fájlban mintaprojektet vagy három saját JSON-fájlt nyithatsz meg. A nyitott kérdéseknél az előnézet átmenetileg a másik változatot mutatja. Új összevetés indításáig vagy az oldal bezárásáig a döntések visszavonhatók és megismételhetők. Csak a teljes, ellenőrzött eredményt töltheted le külön másolatként. A próbaverzió nem ír a Stúdióba vagy a felhőbe.

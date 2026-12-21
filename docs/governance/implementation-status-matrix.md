@@ -16,6 +16,14 @@ The latest accepted Studio interval highlights specifications for editorial revi
 
 <StudioSpecChanges locale="en" />
 
+### SPEC-360 · Resume a graph review
+
+The [offline reviewer](https://github.com/open-manuscript-initiative/omi/tree/main/tests/project-graph/visual) can save unfinished decisions and their undo history separately from the project. Reopen the same three files in the same order and source mode, inspect the summary and confirm before replacing current decisions. A changed input or different review cannot reuse the checkpoint. Only a complete, validated graph can be exported as a project.
+
+On 21 December 2026 all 31 synthetic checkpoint cases passed. The file contains decision history and fingerprints. Keep it private. The checksum detects damage but cannot identify its author. This experiment covers local review under Draft 0.3.0.
+
+<EvidenceLink file="graph-review-checkpoint-2026-12-21.json">Checkpoint assessment</EvidenceLink> · [Decision file schema](https://openmanuscript.org/schemas/graph-review-checkpoint-0.1.schema.json)
+
 ### SPEC-360 · Visual graph comparison
 
 The [offline reviewer](https://github.com/open-manuscript-initiative/omi/tree/main/tests/project-graph/visual) compares the common base with two edited research projects. Open the Hungarian HTML file from the graph review workflow artifact to try the sample or load three JSON files. Pending choices temporarily show the other version in the preview. You can undo and redo decisions until you start a new review or close the page. Only a complete, validated result can be downloaded as a copy. This prototype does not write to Studio or cloud storage.
