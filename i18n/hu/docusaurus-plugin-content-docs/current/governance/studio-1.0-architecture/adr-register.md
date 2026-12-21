@@ -8,6 +8,14 @@ description: A Studio 1.0 architektúra döntési nyilvántartása és a Phase A
 
 A jelenlegi kiadásjelöltben igazolt fejlesztéseket és a még szükséges átvételt az [aktuális 1.0-s ütemterv](../../roadmap-to-omi-1.0/) ismerteti. Az alábbi dátumozott szakaszok az adott felülvizsgálat eredményeit rögzítik.
 
+## Mechanikai kompatibilitás, projektműveletek és Open Compute – 2026. december 21.
+
+**ADR-008/022/036 — Verzió és célazonosítás.** A [Studio #1590](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/c10baa761c27b2e071c4d84434080a1c42ae47e4) a klasszikus v1 eseteket megőrzi, az öt új szilárdságtani esetet és az ilyen projekt erőforrását v2-ben kezeli. Az ismert, téves v1 mentés átvezetése az eredeti bájtok megőrzésével történik, automatikus visszaminősítés nélkül. A szerkesztés a projekt- és erőforrás-azonosító, típus, médiatípus és verzió együttes ellenőrzésével történik; a többi erőforrás és metaadat megmarad. Az új kijelölés csak sikeres helyi tárolás után aktív. Új erőforrásverzió, több mechanikai erőforrás, archívum vagy direkt felhőtárolás esetén új felülvizsgálat szükséges.
+
+**ADR-039/017/043 — Open Compute.** A [SPEC-311 Draft 0.1.0](https://github.com/open-manuscript-initiative/omi/commit/33f5855637a1f5e546b092d088298b3538dabd2d) aktív, a 39 követelménycsoport a kísérleti PDF-profilokat szabályozza. A nem bizalmas bemenet, jóváhagyás, közvetlen adatút, jogosultság, eredményellenőrzés, törlés és automatikus visszalépés tilalma megmarad. A helyi tudományos kód külön képesség. A szigorú JSON/UTF-8 feldolgozás (032–033) és üzemi izoláció még nem teljesen igazolt.
+
+**ADR-019 — Bizonyíték hatóköre.** A [SPEC-350/360 Draft 0.3.0](https://github.com/open-manuscript-initiative/omi/commit/4a648541679354b0a5a2eee377b8dc7cd20a1f44) modul- és műveletspecifikus bizonyítékot, kötött szerkesztést és helyreállítást igényel. Az [izolált Nextcloud-vizsgálat](https://github.com/open-manuscript-initiative/omi/commit/26a6bbacb571f26ba1e986640bd6bb9d1dc37f62) és a referenciaarchívumok nem teljes Studio-felhőátvitel vagy archívumtámogatás bizonyítékai. A kötelező E02 változatlan.
+
 ## Helyi kódfuttatás és projektátadás – 2026. december 20.
 
 A 041-es számot az eredeti JATS-képátadási döntés tartja meg. A #392-ben ugyanezzel a számmal jelölt kódfuttatási javaslatra az ADR-043 azonosítóval hivatkozzunk.

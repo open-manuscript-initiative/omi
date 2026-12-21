@@ -8,6 +8,12 @@ description: Executive summary of the Open Manuscript Studio 1.0 target architec
 
 The [current 1.0 roadmap](../../roadmap-to-omi-1.0/) lists the evidence for the current candidate and the remaining acceptance work. The dated checkpoints below record the findings at the time of each review.
 
+## Mechanics compatibility, project operations and Open Compute — 2026-12-21
+
+[Studio #1590](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/c10baa761c27b2e071c4d84434080a1c42ae47e4) proposes a loss-preserving repair to the Mechanics v1/v2 compatibility boundary and explicit project/resource selection, completing the immediate code reconciliation with SPEC-360 Draft 0.3.0. Classic case files remain v1; the five expanded strength cases use v2. The portable research envelope remains 0.1.0. Preserve author editing, opaque peer resources, local recovery and original cached bytes. [SPEC-350 Draft 0.3.0](https://github.com/open-manuscript-initiative/omi/commit/4a648541679354b0a5a2eee377b8dc7cd20a1f44) scopes evidence by module, operation and build.
+
+[SPEC-311 Draft 0.1.0](https://github.com/open-manuscript-initiative/omi/commit/33f5855637a1f5e546b092d088298b3538dabd2d) is active, but delegated PDF profiles remain experimental and do not authorize confidential transfers, general remote scientific execution, publication or automatic fallback. Reference provider and [isolated Nextcloud recovery](https://github.com/open-manuscript-initiative/omi/commit/26a6bbacb571f26ba1e986640bd6bb9d1dc37f62) results advance acceptance with explicit limits; no Stable, full project cloud-sync or archive-support claim follows. Parser hardening, independent/device/provider proof and exact-candidate CI remain open. No OMI core/container, API-v1, database or mandatory E02 gate change.
+
 ## Code authoring, local execution and research projects — 2026-12-20
 
 [Studio #1572](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/6ac6728a57b743fa114fe7ae3dfb7161a2af8efb) · [#1574](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/4c5f0f5f53f532ea0c0aa998cbcfc3674c9b04fc) · [#1576](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/6f90f40a95f92f8115b967cefb3f2cc656d72806) · [#1585](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/401c9c248f913a685737056c7f56bb43e403898a) · [#1586](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/727016865c5c60bd612790e7b2288aac3eba2daf)

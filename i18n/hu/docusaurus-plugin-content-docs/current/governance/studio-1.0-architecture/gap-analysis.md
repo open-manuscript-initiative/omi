@@ -8,6 +8,14 @@ description: A jelenlegi Open Manuscript Studio implementáció és az 1.0 céla
 
 A jelenlegi kiadásjelöltben igazolt fejlesztéseket és a még szükséges átvételt az [aktuális 1.0-s ütemterv](../../roadmap-to-omi-1.0/) ismerteti. Az alábbi dátumozott szakaszok az adott felülvizsgálat eredményeit rögzítik.
 
+## Mechanikai kompatibilitás, projektműveletek és Open Compute – 2026. december 21.
+
+**Mechanika — javítandó.** A #1588 öt új vizsgálattípust vezetett be v1 alatt; a korábbi olvasó emiatt vegyes projektet sem tudott megnyitni. A [#1590 javaslat](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/c10baa761c27b2e071c4d84434080a1c42ae47e4) külön v2 profilt, ismert v1 migrációt, eredeti helyi bájtmentést, átlátszatlan erőforrások megőrzését és nyers helyreállítási exportot ad. A projekt és az erőforrás típusát, identitását, médiatípusát és verzióját is ellenőrzi a SPEC-360 REQ-PRJ-025–027 szerint. A többverziós böngészős/eszközös és független átvétel még szükséges.
+
+**Open Compute — pontosítás.** A [SPEC-311 Draft 0.1.0](https://github.com/open-manuscript-initiative/omi/commit/33f5855637a1f5e546b092d088298b3538dabd2d) aktiválódott, de nem Stable. A 187 szintetikus kiegészítő eset és a [helyi HTTPS/Unix-socket mérés](https://github.com/open-manuscript-initiative/omi/actions/runs/50692343308) nem igazolja minden olvasó szigorú kérésfeldolgozását (032–033), a tartós terhelést, független interoperabilitást, fizikai törlést, üzemi izolációt vagy többintézményes jogosultságot.
+
+**Tárolás és bizonyíték — részleges.** A [SPEC-350/360 Draft 0.3.0](https://github.com/open-manuscript-initiative/omi/commit/4a648541679354b0a5a2eee377b8dc7cd20a1f44) szerinti hatókör, identitás és megőrzés ellenőrzendő. Az [izolált Nextcloud újraindítás](https://github.com/open-manuscript-initiative/omi/commit/26a6bbacb571f26ba1e986640bd6bb9d1dc37f62) nyolc sikeres adaptervizsgálata és a további tíz offline vizsgálat nem teljes Studio-projektfelhőszinkron. A referenciaarchívum-vizsgálatok nem igazolják a Studio archívumtámogatását.
+
 ## V3 képprofil, helyi HTR és kiadási átadás — 2026-12-17
 
 **Képhordozhatóság — FORRÁSKÓDBAN ÖSSZHANGBAN / ELLENŐRIZENDŐ.** A [v3](/schemas/studio-image-authoring-3.schema.json) séma és a Studio pontos sémarögzítése bekerült ([OMI #385](https://github.com/open-manuscript-initiative/omi/commit/399018ab2f7d42d2aa43c12c9d6e666aac6021c8) · [Studio #1542](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/9e88a201160cf39eabe673211421e367dec2e485)). A v1/v2 bájtjai változatlanok. Régebbi szerkesztő utasítsa el a nem támogatott aktuális vagy történeti v3 profilt adatvesztés nélkül. Ellenőrizni kell mindhárom verziót, az érvénytelen tónusparamétereket, a vektor/tónus kizárását, az eredeti azonosságát, a semleges visszaállítást és a renderelési útvonalakat. A sémaellenőrzés nem igazol színhűséget.

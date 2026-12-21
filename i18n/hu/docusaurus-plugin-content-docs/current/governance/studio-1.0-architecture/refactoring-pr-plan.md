@@ -8,6 +8,14 @@ description: Függőségtudatos, kis és visszagörgethető pull requestekre bon
 
 A jelenlegi kiadásjelöltben igazolt fejlesztéseket és a még szükséges átvételt az [aktuális 1.0-s ütemterv](../../roadmap-to-omi-1.0/) ismerteti. Az alábbi dátumozott szakaszok az adott felülvizsgálat eredményeit rögzítik.
 
+## Mechanikai kompatibilitás, projektműveletek és Open Compute – 2026. december 21.
+
+1. **ADR-008/022/036:** a [Studio #1590](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/c10baa761c27b2e071c4d84434080a1c42ae47e4) beolvasztása sikeres CI után; klasszikus v1 körút, vegyes v2 projekt, korábbi téves v1 mentés átvezetése és eredeti bájtjainak mentése, ismeretlen verzió, hibás célazonosító, sikertelen tárolás/kijelölés, egyéb erőforrások megőrzése. A tehereset-import és a projekt visszaállítása külön művelet.
+2. **ADR-036/019:** [SPEC-360/350 Draft 0.3.0](https://github.com/open-manuscript-initiative/omi/commit/4a648541679354b0a5a2eee377b8dc7cd20a1f44) REQ-PRJ-025–027 és REQ-CON-039–041 szerinti tesztek hatókörének, verziójának, műveletének és futtatási helyének rögzítése. Az [izolált Nextcloud](https://github.com/open-manuscript-initiative/omi/commit/26a6bbacb571f26ba1e986640bd6bb9d1dc37f62) bizonyítéka külön kezelendő az üzemi fiókoktól, direkt átvitel és Studio-archívum még átvételre vár.
+3. **ADR-039/017/043/019:** a [SPEC-311 0.1.0 Draft](https://github.com/open-manuscript-initiative/omi/commit/33f5855637a1f5e546b092d088298b3538dabd2d) követelményeinek profil szerinti ellenőrzése, szigorú JSON/UTF-8 (032–033), jogosultság, időkorlát, újrajátszás, eredményazonosság, logikai törlés, terhelés és tényleges izoláció. Nincs automatikus másik feldolgozó, bizalmas adat vagy új kötelező E02-vizsgálat.
+
+Állapot: javasolt javítás; a célzott unit- és típusellenőrzés sikeres, a böngészős CI és üzemi/eszközös átvétel külön szükséges.
+
 ## V3 képprofil, helyi HTR és kiadási átadás — 2026-12-17
 
 1. **A02–A06, B01/B05, C14 / ADR-040:** a [v3](/schemas/studio-image-authoring-3.schema.json) regisztrálása; a v1/v2 változatlan megtartása; a kanonikus commit rögzítése ([OMI #385](https://github.com/open-manuscript-initiative/omi/commit/399018ab2f7d42d2aa43c12c9d6e666aac6021c8) · [Studio #1542](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/9e88a201160cf39eabe673211421e367dec2e485)). Maradjanak a vegyes verziójú történet, az ismeretlen profil elutasítása, az eszköz/geometria, a semleges visszaállítás és a raszteres tónus/vektorizálás tesztjei. Nincs konténerváltozás.
