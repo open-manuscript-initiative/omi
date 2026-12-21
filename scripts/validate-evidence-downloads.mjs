@@ -70,3 +70,12 @@ for (const locale of ['', 'hu', 'de']) {
   }
 }
 console.log('Per-specification status panels and JSON verified.');
+
+// Check the ecosystem and live Studio observation surface in the rendered site.
+// The operational JSON is deliberately NOT a managed build artifact.
+for (const locale of ['', 'hu', 'de']) {
+  const home = await readFile(path.join('build', locale, 'index.html'), 'utf8');
+  assert.match(home, /data-omi-ecosystem=(?:"true"|true)/, 'Ecosystem missing: ' + locale);
+  const registry = await readFile(path.join('build', locale, 'docs/governance/specification-registry/index.html'), 'utf8');
+  assert.match(registry, /data-omi-studio-ci=(?:"true"|true)/, 'Studio observation panel missing: ' + locale);
+}

@@ -1,0 +1,43 @@
+.section {
+  max-width: 1050px;
+  width: min(1050px, calc(100% - 2rem));
+  margin: 3rem auto;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 1.25rem;
+  background: var(--ifm-background-surface-color);
+  text-align: center;
+}
+.section h2 { font-size: clamp(1.6rem, 3vw, 2.4rem); margin-bottom: .75rem; }
+.intro { max-width: 720px; margin: 0 auto 1.5rem; color: var(--ifm-color-emphasis-700); }
+.diagram { display: flex; flex-direction: column; align-items: center; gap: .75rem; }
+.spec, .node {
+  color: var(--ifm-font-color-base);
+  background: var(--ifm-background-color);
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: .9rem;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: .4rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.spec { border-color: var(--ifm-color-primary); width: min(100%, 440px); background: var(--ifm-background-surface-color); }
+.spec strong, .node strong { font-size: 1.1rem; color: var(--ifm-color-primary); }
+.spec small, .node small { text-decoration: underline; text-underline-offset: .15em; }
+.spec:hover, a.node:hover { border-color: var(--ifm-color-primary); text-decoration: none; box-shadow: 0 3px 14px #0001; }
+.spec:focus-visible, .node:focus-visible { outline: 3px solid var(--ifm-color-primary); outline-offset: 3px; }
+.connectTop { display: flex; width: min(70%, 440px); justify-content: space-between; font-size: 1.6rem; color: var(--ifm-color-primary); }
+.middle { display: grid; width: 100%; grid-template-columns: minmax(0, 1fr) 2rem minmax(0, 1fr); align-items: stretch; gap: .65rem; }
+.exchangeArrow { align-self: center; font-size: 1.6rem; color: var(--ifm-color-primary); }
+.cycle { color: var(--ifm-color-emphasis-700); font-size: .95rem; max-width: 680px; margin: .25rem auto; }
+.bottom { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .8rem; }
+.links { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; }
+@media (max-width: 680px) {
+  .middle, .bottom { grid-template-columns: minmax(0,1fr); }
+  .connectTop { display: none; }
+  .exchangeArrow { transform: rotate(90deg); }
+}
