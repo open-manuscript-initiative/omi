@@ -1,3 +1,4 @@
+import { registerItemCases } from './items.mjs';
 import { registerFieldCases } from './fields.mjs';
 import assert from 'node:assert/strict';
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
@@ -223,10 +224,13 @@ add('conditional-save-reopen-reject-replay', '014', () => {
 });
 const split = cases.length;
 registerFieldCases({ add, studio, request, check, both, removeNode, removeEdge, addEdge });
+const itemStart = cases.length;
+registerItemCases({ add, studio, request, check, both });
 const inventory = await collectRequirementInventory();
 const model = inventory.find(m => m.identifier === 'OMI-SPEC-360');
 const profile = 'urn:omi:profile:case-coverage-review:0.2.0';
 const sources = Object.fromEntries([
+  'items.mjs', '../../scripts/merge-graph-items.mjs',
   'fields.mjs', '../../scripts/merge-graph-fields.mjs',
   'studio.json', 'load-studio.mjs', 'run.mjs', fixture, '../project-concurrency/store.mjs',
   '../../scripts/review-graph-conflict.mjs', '../../scripts/review-project-conflict.mjs',
@@ -258,8 +262,11 @@ function assess(operation, group) {
 }
 
 const records = assess('reconcile-graph-records', cases.slice(0, split));
-const fields = assess('reconcile-graph-fields', cases.slice(split));
+const fields = assess('reconcile-graph-fields', cases.slice(split, itemStart));
+const items = assess('reconcile-graph-items', cases.slice(itemStart));
 const prior = JSON.parse(read('../../static/evidence/project-graph-2026-12-21.json'));
 assert.deepEqual(records.run.results, prior.run.results);
-console.log(JSON.stringify({ format: 'omi-graph-review', version: '0.2.0', completeConformance: false,
-  records, fields }, null, 2));
+const priorFields = JSON.parse(read('../../static/evidence/project-graph-fields-2026-12-21.json'));
+assert.deepEqual(fields.run.results, priorFields.fields.run.results);
+console.log(JSON.stringify({ format: 'omi-graph-review', version: '0.3.0', completeConformance: false,
+  records, fields, items }, null, 2));

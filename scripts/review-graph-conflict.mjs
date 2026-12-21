@@ -6,13 +6,13 @@ import { reviewProjectConflict } from './review-project-conflict.mjs';
 
 const sha = value => createHash('sha256').update(value).digest('hex');
 const stop = (code, outcome = 'conflict') => ({ outcome, code });
-const groups = ['nodes', 'edges'];
+const recordGroups = ['nodes', 'edges'];
 const key = (group, id, fields) => JSON.stringify([group, id, fields]);
 const limit = 8 * 1024 * 1024;
 
 // Only replace whole record arrays and the timestamp. Never round opaque numbers
 // or copy an entire local project over a newer revision.
-function inspect(bytes, id, studio) {
+function inspect(bytes, id, studio, groups) {
   const text = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
   const bom = bytes[0] === 0xef && bytes[1] === 0xbb && bytes[2] === 0xbf ? '\uFEFF' : '';
   const project = JSON.parse(text);
@@ -25,7 +25,7 @@ function inspect(bytes, id, studio) {
     if (path === '/updatedAt') spans.set('time', [start, end]);
     if (path.startsWith(prefix)) {
       const field = path.slice(prefix.length);
-      if (/^(nodes|edges)(\/\d+)?$/.test(field)) spans.set(field, [start, end]);
+      if (/^(nodes|edges|imports)(\/\d+)?$/.test(field)) spans.set(field, [start, end]);
     }
   });
   const token = field => text.slice(...spans.get(field));
@@ -40,7 +40,7 @@ function inspect(bytes, id, studio) {
   for (const group of groups)
     records[group] = new Map(graph[group].map((record, i) => [record.id, token(group + '/' + i)]));
   return { records, graph, replace, timestamp: Date.parse(project.updatedAt), time: token('time'),
-    metadata: replace({ nodes: '[]', edges: '[]', time: 'null' }) };
+    metadata: replace({ ...Object.fromEntries(groups.map(group => [group, '[]'])), time: 'null' }) };
 }
 
 // Mirror Studio putEdge's duplicate rule, including undirected reverse pairs
@@ -72,7 +72,7 @@ function ordered(records, original) {
   return true;
 }
 
-function resolutions(decision, reviewId, byField) {
+function resolutions(decision, reviewId, byField, groups) {
   const choices = new Map();
   if (decision === undefined) return choices;
   if (decision?.reviewId !== reviewId || !Array.isArray(decision.choices)) return;
@@ -98,7 +98,14 @@ export function reviewGraphFields(request, studio) {
   return review(request, studio, true);
 }
 
-function review({ decision, ...request }, studio, byField) {
+// Source strings are free text unless the caller declares one citation per line.
+export function reviewGraphItems(request, studio, { sourceLines = false } = {}) {
+  if (typeof sourceLines !== 'boolean') return stop('INVALID_SOURCE_MODE', 'invalid');
+  return review(request, studio, true, { sourceLines });
+}
+
+function review({ decision, ...request }, studio, byField, items) {
+  const groups = items ? [...recordGroups, 'imports'] : recordGroups;
   const { base, local, remote, revision } = request;
   const target = local?.selection;
   if (target?.resourceType !== 'org.omi.genealogy' || target.schemaVersion !== 'omi-research-graph/1' ||
@@ -108,7 +115,7 @@ function review({ decision, ...request }, studio, byField) {
     return coarse;
   let original, left, right;
   try {
-    [original, left, right] = [base, local.bytes, remote.bytes].map(bytes => inspect(bytes, target.resourceId, studio));
+    [original, left, right] = [base, local.bytes, remote.bytes].map(bytes => inspect(bytes, target.resourceId, studio, groups));
   } catch (error) {
     if (error instanceof studio.GraphError) return stop('INVALID_GRAPH_INPUT', 'invalid');
     throw error;
@@ -123,15 +130,17 @@ function review({ decision, ...request }, studio, byField) {
   if (coarse.code !== 'DIVERGENT_PAYLOAD')
     return decision === undefined ? coarse : stop('DECISION_NOT_APPLICABLE', 'invalid');
 
-  const reviewId = sha((byField ? 'graph-fields/1:' : 'graph-records/1:') + coarse.reviewId);
-  const choices = resolutions(decision, reviewId, byField);
+  const namespace = items ? 'graph-items/1/' + (items.sourceLines ? 'lines:' : 'text:')
+    : byField ? 'graph-fields/1:' : 'graph-records/1:';
+  const reviewId = sha(namespace + coarse.reviewId);
+  const choices = resolutions(decision, reviewId, byField, groups);
   if (!choices) return stop('DECISION_MISMATCH', 'invalid');
   const conflicts = [];
   function choose(group, id, reason, fields) {
     conflicts.push(byField ? { group, id, reason, fields } : { group, id, reason });
     return choices.get(key(group, id, fields));
   }
-  const merged = { nodes: new Map(), edges: new Map() };
+  const merged = Object.fromEntries(groups.map(group => [group, new Map()]));
   for (const group of groups) {
     const before = original.records[group], a = left.records[group], b = right.records[group];
     const additions = new Set([...a.keys(), ...b.keys()].filter(id => !before.has(id)));
@@ -142,9 +151,9 @@ function review({ decision, ...request }, studio, byField) {
       } else {
         if (old === undefined) return stop('NEW_ID_COLLISION');
         const deletion = x === undefined || y === undefined;
-        if (byField && !deletion) {
+        if (byField && !deletion && group !== 'imports') {
           merged[group].set(id, mergeGraphFields(group, old, x, y,
-            fields => choose(group, id, 'edit-edit', fields)));
+            (fields, reason = 'edit-edit') => choose(group, id, reason, fields), items));
         } else {
           const choice = choose(group, id, deletion ? 'delete-edit' : 'edit-edit', byField ? [] : undefined);
           if (choice) merged[group].set(id, choice === 'local' ? x : y);
@@ -155,7 +164,7 @@ function review({ decision, ...request }, studio, byField) {
   // Unresolved records above are provisional. Never emit bytes before every
   // conflict has exactly one choice for this review and no extras remain.
   if (conflicts.length && decision === undefined)
-    return { ...stop(byField ? 'FIELD_CHOICE_REQUIRED' : 'RECORD_CHOICE_REQUIRED'), reviewId, conflicts };
+    return { ...stop(items ? 'ITEM_CHOICE_REQUIRED' : byField ? 'FIELD_CHOICE_REQUIRED' : 'RECORD_CHOICE_REQUIRED'), reviewId, conflicts };
   if (decision !== undefined) {
     if (!conflicts.length) return stop('DECISION_NOT_APPLICABLE', 'invalid');
     if (choices.size !== conflicts.length || conflicts.some(c => !choices.has(key(c.group, c.id, c.fields))))

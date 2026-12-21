@@ -1,11 +1,12 @@
+import { mergeGephi, mergeList } from './merge-graph-items.mjs';
 import { parseUniqueJson } from './parse-unique-json-spans.mjs';
 
 // These properties together describe which relationship an edge represents.
 // Taking its endpoints from different edits could invent a third relationship.
 const relation = ['from', 'to', 'kind', 'directed', 'pedigree', 'familyId'];
 
-// Compare exact top-level value tokens. Nested collections are atomic, including
-// alternate names, coordinates, Gephi metadata and unknown extensions.
+// Compare exact top-level value tokens. Item review opens only the
+// explicitly supported collections. Field review keeps all of them atomic.
 function fields(raw) {
   const values = new Map();
   parseUniqueJson(raw, { maxInputBytes: 8 * 1024 * 1024, maxNestingDepth: 64 }, (path, start, end) => {
@@ -19,7 +20,7 @@ function fields(raw) {
 
 // Only called for existing records with two different, non-deletion edits.
 // A missing property is distinct from an explicit null, false or empty string.
-export function mergeGraphFields(group, original, local, remote, choose) {
+export function mergeGraphFields(group, original, local, remote, choose, items) {
   const [base, left, right] = [original, local, remote].map(fields);
   const added = new Set([...left.keys(), ...right.keys()].filter(name => !base.has(name)));
   const names = [...base.keys(), ...[...added].sort()];
@@ -30,6 +31,20 @@ export function mergeGraphFields(group, original, local, remote, choose) {
     if (equal(left, right) || equal(left, base)) source = right;
     else if (equal(right, base)) source = left;
     else {
+      if (items && keys.length === 1) {
+        const [name] = keys;
+        const tokens = [base, left, right].map(m => m.get(name));
+        let result;
+        if ((group === 'nodes' && name === 'alternateNames') || (name === 'source' && items.sourceLines)) {
+          result = mergeList(name, tokens, choose);
+        } else if (name === 'gephi' && left.has(name) && right.has(name)) {
+          result = mergeGephi(tokens, choose, fields);
+        }
+        if (result !== undefined) {
+          selected.set(name, result);
+          return;
+        }
+      }
       const choice = choose(keys);
       if (!choice) return; // The caller returns a conflict list without a proposal.
       source = choice === 'local' ? left : right;

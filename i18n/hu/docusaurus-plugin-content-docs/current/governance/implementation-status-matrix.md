@@ -12,6 +12,14 @@ A legutóbb elfogadott jelentés azokat a specifikációkat emeli ki, amelyeket 
 
 <StudioSpecChanges locale="hu" />
 
+### SPEC-360 · Névváltozatok, források és gráfattribútumok elemenkénti összevezetése
+
+2026. december 21-én mind a 46 új és a 80 korábbi rekord- és mezőszintű próba sikerült. A referencia-megvalósítás egyesítette a külön hozzáadott névváltozatokat, megőrizte az azonos nevű, eltérő azonosítójú forrásfájlokat, és együtt kezelte a Gephi-attribútumok értékét és típusát. További 4225 beszúrási próbában mindkét szerkesztő sorrendjét megtartotta, összeegyeztethetetlen sorrend esetén pedig döntést kért.
+
+A forrásszöveg csak külön beállítással kezelhető soronként egy hivatkozásként. Ha az elemek nem párosíthatók egyértelműen, a teljes listáról kell dönteni. A vizsgálat Linuxon, mintaadatokkal, a Stúdió projektolvasójával történt. Az élő közös szerkesztés külön vizsgálatot igényel.
+
+<EvidenceLink file="project-graph-items-2026-12-21.json">A három összevezetési mód vizsgálati jelentése</EvidenceLink> · [Elemenkénti döntések](https://github.com/open-manuscript-initiative/omi/tree/main/tests/project-graph#item-level-decisions)
+
 ### SPEC-360 · Mezőszintű összevezetés a gráfban
 
 2026. december 21-én mind a 40 mezőszintű és a 40 korábbi rekordszintű próba sikerült. Amikor az egyik szerkesztő a születési dátumot javította, a másik pedig a forrást adta meg, a Stúdió projektolvasója helyi mentés után mindkét adatot visszaolvasta. Két eltérő születési dátum esetén csak a dátumról kellett dönteni. A személy vagy kapcsolat többi, egymástól független módosítása megmaradt.
