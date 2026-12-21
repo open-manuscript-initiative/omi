@@ -112,6 +112,17 @@ jobs:
           node --test tests/project-graph/values.test.mjs
           node tests/project-graph/run.mjs graph-studio > graph-review.json
           cmp static/evidence/project-graph-items-2026-12-21.json graph-review.json
+      - name: Build and exercise the offline visual reviewer in Chrome
+        run: |
+          npm ci --ignore-scripts --prefix tests/project-graph/visual
+          node tests/project-graph/visual/build.mjs graph-studio OMI-SPEC-360-osszevezetes.html
+          CHROME_BIN="$(command -v google-chrome)" node tests/project-graph/visual/test.mjs graph-studio OMI-SPEC-360-osszevezetes.html
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SPEC-360-visual-review
+          path: OMI-SPEC-360-osszevezetes.html
+          if-no-files-found: error
+          retention-days: 14
 
   project-concurrency:
     name: SPEC-360 concurrent edits and revision conflicts

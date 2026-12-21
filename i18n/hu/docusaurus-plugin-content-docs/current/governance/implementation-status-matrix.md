@@ -12,6 +12,10 @@ A legutóbb elfogadott jelentés azokat a specifikációkat emeli ki, amelyeket 
 
 <StudioSpecChanges locale="hu" />
 
+### SPEC-360 · Gráfváltozatok vizuális összevetése
+
+A [helyi összehasonlító nézet](https://github.com/open-manuscript-initiative/omi/tree/main/tests/project-graph/visual) egymás mellett mutatja a közös alapot és a két szerkesztett kutatási projektet. A gráfteszt eredményei közül letölthető magyar HTML-fájlban mintaprojektet vagy három saját JSON-fájlt nyithatsz meg. A nyitott kérdéseknél az előnézet átmenetileg a másik változatot mutatja. Új összevetés indításáig vagy az oldal bezárásáig a döntések visszavonhatók és megismételhetők. Csak a teljes, ellenőrzött eredményt töltheted le külön másolatként. A próbaverzió nem ír a Stúdióba vagy a felhőbe.
+
 ### SPEC-360 · Névváltozatok, források és gráfattribútumok elemenkénti összevezetése
 
 2026. december 21-én mind a 46 új és a 80 korábbi rekord- és mezőszintű próba sikerült. A referencia-megvalósítás egyesítette a külön hozzáadott névváltozatokat, megőrizte az azonos nevű, eltérő azonosítójú forrásfájlokat, és együtt kezelte a Gephi-attribútumok értékét és típusát. További 4225 beszúrási próbában mindkét szerkesztő sorrendjét megtartotta, összeegyeztethetetlen sorrend esetén pedig döntést kért.

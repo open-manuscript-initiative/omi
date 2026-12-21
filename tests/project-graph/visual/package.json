@@ -1,0 +1,11 @@
+{
+  "name": "omi-spec-360-visual-review",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "devDependencies": {
+    "@noble/hashes": "2.0.1",
+    "esbuild": "0.28.2",
+    "playwright-core": "1.66.1"
+  }
+}

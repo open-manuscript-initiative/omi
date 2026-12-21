@@ -1,0 +1,272 @@
+import { prepare, sample, decode, limit } from './review.mjs';
+
+const $ = id => document.getElementById(id);
+function el(tag, text, cls) {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  if (cls) node.className = cls;
+  return node;
+}
+const names = new Map(Object.entries({
+  birthDate: 'Születési idő', birthPlace: 'Születési hely', deathDate: 'Halálozás ideje',
+  deathPlace: 'Halálozás helye', label: 'Megnevezés', alternateNames: 'Névváltozatok',
+  givenName: 'Utónév', familyName: 'Családnév', sex: 'Nem', source: 'Forrás', notes: 'Jegyzet',
+  certainty: 'Bizonyosság', startDate: 'Kezdet', endDate: 'Befejezés', place: 'Hely',
+  kind: 'Típus', from: 'Kezdőpont', to: 'Végpont', directed: 'Irányítottság',
+  externalId: 'Külső azonosító', gephi: 'Gephi', familyId: 'Családazonosító', pedigree: 'Leszármazás',
+}));
+const certainty = new Map([['documented', 'Dokumentált'], ['probable', 'Valószínű'], ['uncertain', 'Bizonytalan']]);
+const sides = { base: 'Közös alap', local: 'Saját változat', remote: 'Másik változat' };
+const groups = { nodes: 'Csomópont', edges: 'Kapcsolat', imports: 'Import' };
+const label = row => row.record.label || row.record.fileName || row.id;
+function title({ fields, group }) {
+  const [field, index] = fields;
+  if (!fields.length) return groups[group] + ' egésze';
+  if (fields.length === 1) return names.get(field) ?? field;
+  if (field === 'gephi') return fields.join(' · ');
+  if (field === 'from') return 'Kapcsolat és végpontok';
+  return (field === 'source' ? 'Forrássor' : 'Névváltozat') + ' · ' + (Number(index) + 1) + '.';
+}
+function display(value, field) {
+  if (value === undefined) return '∅ Hiányzik';
+  if (value === '') return '„” (üres)';
+  if (field === 'certainty' && certainty.has(value)) return certainty.get(value);
+  return typeof value === 'string' ? value : JSON.stringify(value, null, 2);
+}
+function highlight(node, base, current) {
+  // Compare Unicode code points so supplementary characters are never split.
+  if (base === current) {
+    node.textContent = current;
+    return;
+  }
+  const a = Array.from(base), b = Array.from(current);
+  let start = 0, end = 0;
+  while (start < Math.min(a.length, b.length) && a[start] === b[start]) start++;
+  while (end < Math.min(a.length, b.length) - start && a.at(-1 - end) === b.at(-1 - end)) end++;
+  const diff = b.slice(start, b.length - end).join('');
+  node.append(b.slice(0, start).join(''), diff ? el('mark', diff) :
+    el('del', a.slice(start, a.length - end).join('')), b.slice(b.length - end).join(''));
+}
+const errors = new Map(Object.entries({
+  PARENT_CYCLE: 'A szülői kapcsolatok kört alkotnának.',
+  DANGLING_EDGE: 'Egy kapcsolat hiányzó csomópontra mutatna.',
+  DUPLICATE_RELATION: 'Ugyanaz a kapcsolat kétszer szerepelne.',
+  INCOMPATIBLE_ENDPOINT: 'A kapcsolat végpontja nem megfelelő típusú.',
+  NEW_ID_COLLISION: 'A két új bejegyzés azonos azonosítót használ.',
+  RESOURCE_LIMIT: 'A fájl meghaladja a feldolgozási korlátot.',
+  GRAPH_TARGET_REQUIRED: 'Egy beágyazott gráfot tartalmazó kutatási projekt szükséges.',
+  UNREVIEWED_BYTES: 'A gráfon és az időbélyegen kívül a fájl tartalma vagy formázása is változott.',
+  PROJECT_MISMATCH: 'Eltérő projektazonosítók.',
+  UNRELATED_CHANGE: 'A gráfon kívül a projekt más része is megváltozott.',
+}));
+function problem(code) {
+  const info = errors.get(code) ?? 'Az összevezetés nem ellenőrizhető.';
+  return /^[A-Z_]+$/.test(code ?? '') ? info + ' (' + code + ')' : info;
+}
+
+let review, cursor, choices, past, future, output;
+
+function start(data, lines, demo) {
+  const next = prepare(data, lines);
+  review = next;
+  cursor = 0;
+  choices = Array(review.cards.length).fill(null);
+  past = [];
+  future = [];
+  $('project').textContent = (demo ? 'Mintaprojekt · ' : '') + review.title + (lines ? ' · Soronkénti források' : '');
+  $('list').replaceChildren();
+  review.cards.forEach((card, i) => {
+    const button = el('button');
+    button.append(el('i'), el('b', title(card)), el('small', label(card)));
+    button.onclick = () => select(i);
+    $('list').append(button);
+  });
+  render();
+}
+
+// A reset is a single undoable action. Store only changed slots.
+function act(indices, choice) {
+  const edits = indices.filter(i => choices[i] !== choice).map(i => ({ i, before: choices[i], after: choice }));
+  if (!edits.length) return;
+  future = [];
+  apply({ cursor, edits }, false);
+}
+function apply(action, undo) {
+  if (!action) return;
+  for (const edit of action.edits) choices[edit.i] = undo ? edit.before : edit.after;
+  (undo ? future : past).push(action);
+  cursor = action.cursor;
+  render();
+}
+$('undo').onclick = () => apply(past.pop(), true);
+$('redo').onclick = () => apply(future.pop(), false);
+$('clear').onclick = () => act([cursor], null);
+$('reset').onclick = () => act(choices.map((_, i) => i), null);
+document.addEventListener('keydown', e => {
+  if (document.querySelector('dialog[open]') || !(e.ctrlKey || e.metaKey) || e.altKey) return;
+  const key = e.key.toLowerCase();
+  if (key !== 'z' && key !== 'y') return;
+  e.preventDefault();
+  $(key === 'y' || e.shiftKey ? 'redo' : 'undo').click();
+});
+function select(i) {
+  cursor = i;
+  comparison();
+}
+function comparison() {
+  const card = review.cards[cursor];
+  const next = choices.indexOf(null, cursor + 1);
+  const target = next === -1 ? choices.indexOf(null) : next;
+  $('next').disabled = target < 0 || target === cursor;
+  $('next').onclick = () => select(target);
+  $('clear').disabled = !choices[cursor];
+  $('options').replaceChildren();
+  if (!card) {
+    $('field').textContent = 'Nincs ütközés';
+    $('feedback').textContent = 'A változatok automatikusan összevezethetők.';
+    $('entity').textContent = '';
+    return;
+  }
+  Array.from($('list').children).forEach((button, i) => {
+    button.setAttribute('aria-current', String(i === cursor));
+    button.classList.toggle('done', !!choices[i]);
+    button.firstChild.textContent = choices[i] ? '✓' : i + 1;
+    button.title = choices[i] ? sides[choices[i]] : 'Nyitott';
+  });
+  const active = $('list').children[cursor];
+  const bounds = $('list').getBoundingClientRect(), rect = active.getBoundingClientRect();
+  if (rect.left < bounds.left || rect.right > bounds.right) $('list').scrollLeft += rect.left - bounds.left - 3;
+  if (rect.top < bounds.top || rect.bottom > bounds.bottom) $('list').scrollTop += rect.top - bounds.top - 3;
+  $('entity').textContent = label(card) + ' · ' + groups[card.group] + ' / ' + card.id;
+  $('field').textContent = title(card);
+  $('feedback').textContent = choices[cursor] ? 'Kiválasztva · ' + sides[choices[cursor]]
+    : card.reason === 'delete-edit' ? 'Az egyik fél törölte, a másik módosította.' : 'Mindkét fél módosította ezt az értéket.';
+  const values = card.values.map(x => display(x, card.fields[0]));
+  if (values[1] === values[2])
+    $('feedback').textContent += ' Az értékek megjelenítve azonosak. Ellenőrizd a JSON-formátumot.';
+  for (const [i, side] of ['base', 'local', 'remote'].entries()) {
+    const selected = choices[cursor] === side;
+    const box = el('div', undefined, 'option ' + side + (selected ? ' selected' : ''));
+    const value = el('div', undefined, 'value' + (values[i].length < 38 ? ' short' : ''));
+    box.append(el('div', sides[side], 'tag'), value);
+    if (!i) value.textContent = values[i];
+    else {
+      highlight(value, values[0], values[i]);
+      const button = el('button', selected ? '✓ Kiválasztva' : card.values[i] === undefined
+        ? 'Törlés elfogadása' : i === 1 ? 'Saját választása' : 'Másik választása');
+      button.setAttribute('aria-pressed', String(selected));
+      button.onclick = () => act([cursor], side);
+      box.append(button);
+    }
+    $('options').append(box);
+  }
+}
+
+function table(iterator) {
+  const grid = el('table'), body = el('tbody'), head = grid.createTHead().insertRow();
+  for (const name of ['Adat', 'Közös alap', 'Összevezetve', 'Döntés']) head.append(el('th', name));
+  grid.append(body);
+  const more = el('button', 'További változások');
+  more.id = 'more';
+  let row = iterator.next();
+  if (row.done) return $('changes').append(el('p', 'A gráf adatai megegyeznek.'));
+  function append() {
+    for (let count = 0; count < 40 && !row.done; count++, row = iterator.next()) {
+      const item = row.value;
+      const { field, old, result, affected } = item;
+      const tr = body.insertRow();
+      const cell = tr.insertCell();
+      cell.append(label(item), el('small', names.get(field) ?? field ?? groups[item.group]));
+      const before = display(old, field), after = display(result, field);
+      const oldCell = tr.insertCell(), newCell = tr.insertCell();
+      oldCell.append(el('div', before));
+      newCell.append(el('div', after));
+      const selected = new Set(affected.map(i => choices[i]));
+      const pending = selected.has(null);
+      const status = pending ? 'Ideiglenes' : !affected.length ? 'Automatikus'
+        : selected.size === 1 ? sides[choices[affected[0]]] : 'Vegyes';
+      tr.insertCell().append(el('span', status, 'badge' + (pending ? ' pending' : '')));
+    }
+    more.hidden = row.done;
+  }
+  more.onclick = append;
+  $('changes').append(grid, more);
+  append();
+}
+
+function render() {
+  output = undefined;
+  $('save').disabled = $('full').disabled = true;
+  $('changes').replaceChildren();
+  $('raw').textContent = '';
+  const count = choices.filter(Boolean).length;
+  const remaining = choices.length - count;
+  $('counter').textContent = count + ' / ' + choices.length;
+  $('progress').max = choices.length || 1;
+  $('progress').value = choices.length ? count : 1;
+  $('undo').disabled = !past.length;
+  $('redo').disabled = !future.length;
+  $('reset').disabled = !count;
+  const focused = document.activeElement.closest('.option');
+  comparison();
+  if (focused) document.querySelector(focused.classList.contains('local') ? '.local button' : '.remote button')?.focus({ preventScroll: true });
+  const status = $('status');
+  try {
+    const proposal = review.preview(choices);
+    if (!proposal.bytes) throw new Error(proposal.code);
+    table(proposal.changes);
+    output = proposal.bytes;
+    $('full').disabled = false;
+    $('save').disabled = !!remaining;
+    status.className = remaining ? '' : 'ready';
+    status.textContent = remaining ? remaining + ' nyitott döntés. Ezeknél átmenetileg a másik változat látszik.'
+      : 'Az összevezetés ellenőrzése sikerült. A másolat letölthető.';
+  } catch (error) {
+    status.className = 'error';
+    status.textContent = problem(error.message) + ' Módosítsd a döntéseket az előnézethez.';
+  }
+}
+$('full').onclick = () => {
+  $('notice').textContent = $('status').textContent;
+  $('raw').textContent = decode(output);
+  $('json').showModal();
+};
+$('close').onclick = () => $('json').close();
+$('save').onclick = () => {
+  if (!output || choices.includes(null)) return;
+  const link = el('a');
+  link.href = URL.createObjectURL(new Blob([output], { type: 'application/json' }));
+  link.download = 'OMI-osszevezetett-projekt.json';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+};
+$('open').onclick = () => {
+  $('form').reset();
+  $('error').textContent = '';
+  $('files').showModal();
+};
+$('cancel').onclick = () => $('files').close();
+$('example').onclick = () => {
+  start(sample(), false, true);
+  $('files').close();
+};
+$('form').onsubmit = async event => {
+  event.preventDefault();
+  $('error').textContent = '';
+  const inputs = Array.from(document.querySelectorAll('input[type=file]'), input => input.files[0]);
+  const dialog = $('files');
+  const controls = dialog.querySelectorAll('input, button');
+  dialog.oncancel = e => e.preventDefault();
+  controls.forEach(n => n.disabled = true);
+  try {
+    if (inputs.some(f => f.size > limit)) throw new Error('RESOURCE_LIMIT');
+    start(await Promise.all(inputs.map(async file => new Uint8Array(await file.arrayBuffer()))), $('lines').checked, false);
+    dialog.close();
+  } catch (error) {
+    $('error').textContent = problem(error.code ?? error.message) + ' A korábbi összevetés maradt megnyitva.';
+  } finally {
+    controls.forEach(n => n.disabled = false);
+    dialog.oncancel = null;
+  }
+};
+start(sample(), false, true);

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>OMI · Gráfváltozatok összevetése</title>
+<style>/* STYLE */</style>
+</head>
+<body>
+<header><div class="wrap bar">
+<div class="brand"><svg width="37" height="37" viewBox="0 0 36 36" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7l12 4v20L3 27zm30 0-12 4v20l12-4zM18 7V2"/></g><circle cx="18" cy="5" r="3" fill="#dbb675"/></svg>Open Manuscript<span>SPEC-360</span></div>
+<button id="open"><svg viewBox="0 0 24 24"><path d="M3 19V5h7l3 3h8v11H3Zm0-8h18"/></svg>Fájlok megnyitása</button>
+</div></header>
+<main class="wrap">
+<div class="bar title"><div><div class="eyebrow" id="project"></div><h1>Változatok összevetése</h1></div>
+<div class="tools">
+<button id="undo" title="Visszavonás (Ctrl+Z)"><svg viewBox="0 0 24 24"><path d="M9 5 3 11l6 6M3 11h11q7 0 7 8"/></svg>Visszavonás</button>
+<button id="redo" title="Újra (Ctrl+Y)"><svg viewBox="0 0 24 24"><path d="m15 5 6 6-6 6m6-6H10q-7 0-7 8"/></svg>Újra</button>
+<button id="reset">Alaphelyzet</button>
+</div></div>
+<div class="layout">
+<aside class="panel"><div class="bar"><h2>Ütközések</h2><strong id="counter"></strong></div>
+<progress id="progress" max="1" value="0" aria-label="Meghozott döntések"></progress>
+<nav aria-label="Ütközések" id="list"></nav>
+</aside>
+<section class="panel comparison" aria-labelledby="field">
+<div class="bar"><div id="entity" class="eyebrow"></div><button id="next">Következő nyitott →</button></div>
+<h2 id="field"></h2>
+<div id="options"></div>
+<div class="bar foot"><span id="feedback" aria-live="polite"></span><button id="clear">Döntés törlése</button></div>
+</section>
+</div>
+<section class="panel preview">
+<div class="bar"><h2>Az összevezetés előnézete</h2>
+<div class="tools"><button id="full">Teljes JSON</button>
+<button id="save" class="primary" disabled><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Másolat letöltése</button></div></div>
+<p id="status" role="status"></p>
+<div id="changes"></div>
+</section>
+<footer>OMI-SPEC-360 · Helyi próbaverzió <span>A fájlok a böngészőben maradnak. Az eredetik nem módosulnak.</span></footer>
+</main>
+<dialog id="files"><form id="form"><h2>Három projektváltozat megnyitása</h2>
+<p>Azonos projektből származó JSON-fájlokat válassz, egyetlen beágyazott gráffal. A közös kiindulópontot te adod meg. Fájlonként legfeljebb 8 MiB.</p>
+<label>Közös alap<input type="file" accept=".json,application/json" required></label>
+<label>Saját változat<input type="file" accept=".json,application/json" required></label>
+<label>Másik változat<input type="file" accept=".json,application/json" required></label>
+<label><input type="checkbox" id="lines"> A forrásmezők minden sora külön hivatkozás.</label>
+<p>Új összevetéskor az eddigi döntések és az előzmények törlődnek.</p>
+<p role="alert" id="error"></p>
+<div class="tools"><button id="example" type="button">Mintaprojekt</button><button type="button" id="cancel">Mégse</button><button class="primary" type="submit">Összevetés</button></div>
+</form></dialog>
+<dialog id="json"><div class="bar"><h2>Az előnézet teljes tartalma</h2><button id="close">Bezárás</button></div><p id="notice"></p><pre id="raw"></pre></dialog>
+<script>/* APP */</script>
+<!-- LICENSES -->
+</body></html>

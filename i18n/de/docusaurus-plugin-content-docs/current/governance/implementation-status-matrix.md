@@ -12,6 +12,10 @@ Der zuletzt angenommene Bericht zeigt, welche Spezifikationen redaktionell gepr�
 
 <StudioSpecChanges locale="de" />
 
+### SPEC-360 · Visueller Vergleich von Graphen
+
+Die [lokale Vergleichsansicht](https://github.com/open-manuscript-initiative/omi/tree/main/tests/project-graph/visual) zeigt die gemeinsame Ausgangsversion und zwei bearbeitete Forschungsprojekte nebeneinander. Die ungarische HTML-Datei aus dem Workflow-Artefakt des Graphtests enthält ein Beispiel und kann drei eigene JSON-Dateien laden. Bei offenen Entscheidungen zeigt die Vorschau vorläufig die andere Version. Entscheidungen lassen sich bis zum nächsten Vergleich oder bis zum Schließen der Seite rückgängig machen und wiederholen. Nur das vollständig geprüfte Ergebnis steht als Kopie zum Download bereit. Der Prototyp schreibt weder in Studio noch in die Cloud.
+
 ### SPEC-360 · Einzelne Namensvarianten, Quellen und Graphattribute
 
 Am 21. Dezember 2026 bestanden alle 46 neuen Prüfungen und die 80 bisherigen Prüfungen auf Datensatz- und Feldebene. Die Referenzimplementierung führte unabhängige Namensvarianten zusammen, behielt gleichnamige Quelldateien mit unterschiedlichen Kennungen und behandelte jedes Gephi-Attribut gemeinsam mit seinem Typ. In 4.225 weiteren Einfügetests behielt sie beide Reihenfolgen bei oder forderte bei Widersprüchen eine Entscheidung an.
