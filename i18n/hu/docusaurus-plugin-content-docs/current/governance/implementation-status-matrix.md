@@ -3,7 +3,14 @@ id: implementation-status-matrix
 title: Megvalósítási állapotmátrix
 ---
 
+import StudioSpecChanges from '@site/src/components/StudioSpecChanges';
 import EvidenceLink from '@site/src/components/EvidenceLink';
+
+## A Stúdió változásainak vizsgálata {/* #studio-changes */}
+
+A legutóbb elfogadott jelentés azokat a specifikációkat emeli ki, amelyeket a Stúdió módosításai miatt érdemes felülvizsgálni. A megváltozott fájlok és tesztek száma önmagában nem igazol megfelelést, és nem módosítja a tervezet állapotát. A fájlok és a besorolatlan hivatkozások a JSON-jelentésben szerepelnek.
+
+<StudioSpecChanges locale="hu" />
 
 ## Aktuális specifikációverziók – 2026. december 20.
 

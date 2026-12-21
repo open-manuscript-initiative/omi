@@ -1,0 +1,123 @@
+name: Studio specification sync
+
+on:
+  schedule:
+    - cron: '17,47 * * * *'
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/studio-spec-sync.yml'
+      - 'scripts/*studio-spec*.mjs'
+      - 'tests/studio-spec-impact.test.mjs'
+      - 'static/evidence/studio-spec-sync.json'
+      - 'docs/governance/specification-registry.md'
+      - 'scripts/spec-requirement-inventory.mjs'
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: studio-spec-sync-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  assess:
+    if: github.event_name == 'pull_request' || (github.repository == 'open-manuscript-initiative/omi' && github.ref == 'refs/heads/main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      digest: ${{ steps.result.outputs.digest }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Test rules and publisher offline
+        if: github.event_name == 'pull_request'
+        run: node --test tests/studio-spec-impact.test.mjs
+      - name: Determine the accepted interval
+        id: interval
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          file=static/evidence/studio-spec-sync.json
+          cursor=$(jq -er .through "$file")
+          if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
+            # Replay only new evidence. Old reports retain their original registry versions.
+            if git diff --quiet HEAD^1 HEAD -- "$file"; then exit 0; fi
+            if git cat-file -e "HEAD^1:$file" 2>/dev/null; then
+              test "$(git show "HEAD^1:$file" | jq -er .through)" = "$(jq -er .from "$file")"
+            fi
+            echo "mode=verify" >> "$GITHUB_OUTPUT"
+            target=$cursor
+          else
+            target=$(gh api repos/open-manuscript-initiative/open-manuscript-studio/commits/main --jq .sha)
+            if [[ "$cursor" == "$target" ]]; then exit 0; fi
+            branch="automation/studio-spec-${cursor:0:16}"
+            pending=$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&base=main&head=open-manuscript-initiative:$branch" --jq '.[0].head.sha // empty')
+            if [[ -n "$pending" && "$GITHUB_EVENT_NAME" == schedule ]]; then
+              last=$(gh api "repos/$GITHUB_REPOSITORY/contents/$file?ref=$pending" -H 'Accept: application/vnd.github.raw+json' | jq -er .through)
+              if [[ "$last" == "$target" ]]; then exit 0; fi
+            fi
+            echo "mode=sync" >> "$GITHUB_OUTPUT"
+          fi
+          [[ "$target" =~ ^[a-f0-9]{40}$ ]]
+          echo "head=$target" >> "$GITHUB_OUTPUT"
+      - name: Read Studio history without checking out or running Studio code
+        if: steps.interval.outputs.head
+        env:
+          TARGET: ${{ steps.interval.outputs.head }}
+          MODE: ${{ steps.interval.outputs.mode }}
+        run: |
+          git clone --quiet --filter=blob:none --single-branch --branch main --no-checkout \
+            https://github.com/open-manuscript-initiative/open-manuscript-studio.git "$RUNNER_TEMP/studio"
+          git -C "$RUNNER_TEMP/studio" merge-base --is-ancestor "$TARGET" origin/main
+          node scripts/studio-spec-impact.mjs --studio "$RUNNER_TEMP/studio" --mode "$MODE" --head "$TARGET"
+      - name: Run OMI suites before proposing a change
+        if: steps.interval.outputs.mode == 'sync'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libxml2-utils poppler-utils
+          npm ci
+          node --test tests/studio-spec-impact.test.mjs
+          npm run test:core-models
+          npm run test:file-format
+          npm run test:publication-review
+      - id: result
+        if: steps.interval.outputs.mode == 'sync'
+        run: echo "digest=$(sha256sum static/evidence/studio-spec-sync.json | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        if: steps.result.outputs.digest
+        with:
+          name: studio-spec-review
+          path: static/evidence/studio-spec-sync.json
+          retention-days: 7
+
+  propose:
+    needs: assess
+    if: github.repository == 'open-manuscript-initiative/omi' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && needs.assess.outputs.digest != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v4
+        with:
+          name: studio-spec-review
+          path: ${{ runner.temp }}/review
+      - name: Open or update the review PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPORT_SHA256: ${{ needs.assess.outputs.digest }}
+        run: node scripts/publish-studio-spec.mjs "$RUNNER_TEMP/review/studio-spec-sync.json"
