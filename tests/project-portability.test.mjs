@@ -36,6 +36,20 @@ test('WebDAV, browser and transfer results cannot substitute for each other', ()
   assert.ok(read('../../../.github/workflows/spec-360-portability.yml').toString().includes('ref: ' + pin.commit));
 });
 
+// The published observations bind the exact plans from run 50729652418.
+// Rebuilding them from today's lockfiles would silently change their environment.
+const archivedDigests = {
+  browser: '19fe0066d08e37c1226ed8d37225200e1a7de38ca2198359c56d33dbc4bfb1dc',
+  webdav: '9fc760f8e0202d335f62dc0aaa0329bd93af2497f81cef33b3c9d3b775b3b6b1',
+  transfer: 'e6b23ca73acb81760e607479899393d8a07648769014e80373025bd31989b85d',
+};
+
+test('new portability plans bind the dependencies actually selected for the run', () => {
+  const plan = JSON.parse(assessment(inventory, 'webdav', 'test', [], 'fixture').planText);
+  assert.equal(plan.python, sha(read('requirements.txt')));
+  assert.equal(plan.dependencies, sha(read('package-lock.json')));
+});
+
 function verifyPair(send, receive) {
   for (const [phase, record, job, names] of [
     ['send', send, 'sender', ['browser', 'webdav']],
@@ -56,7 +70,15 @@ function verifyPair(send, receive) {
     for (const name of names) {
       const transport = { browser: 'profile', webdav: 'loopback-wsgidav', transfer: 'actions-artifact' }[name];
       const results = suites[name].map(([caseId]) => ({ caseId, status: 'pass' }));
-      assert.deepEqual(record.suites[name], assessment(inventory, name, record.chromium, results, transport));
+      const { planText, run, report } = record.suites[name];
+      assert.equal(sha(planText), archivedDigests[name]);
+      const scope = { module: 'org.omi.mechanics', schemaVersion: '1', operation: name + '-project-recovery',
+        role: 'project-consumer', environment: 'chromium-' + record.chromium + '-' + transport,
+        placement: 'local', evidence: 'synthetic' };
+      assert.deepEqual(run.results, results);
+      const reviewed = reviewCaseCoverage(inventory, Buffer.from(planText), bytes(run), 'studio-' + pin.commit, scope);
+      assert.equal(reviewed.coverage, 'incomplete');
+      assert.deepEqual(report, reviewed);
     }
   }
 }
@@ -67,6 +89,7 @@ test('published sender and recipient evidence must describe the same hosted tran
   const recipient = load('receive');
   verifyPair(sender, recipient);
   for (const change of [
+    r => r.suites.transfer.planText += ' ',
     r => r.ci.run = '1',
     r => r.ci.job = 'sender',
     r => r.receipt.size--,

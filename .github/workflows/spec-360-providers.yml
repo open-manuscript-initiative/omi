@@ -1,0 +1,99 @@
+name: SPEC-360 provider recovery
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/spec-360-providers.yml'
+      - 'tests/project-recovery/**'
+      - 'tests/provider-evidence.test.mjs'
+      - 'static/evidence/project-provider-*.json'
+      - 'static/examples/research-project/**'
+      - 'static/examples/project-recovery/**'
+      - 'docs/specifications/research-project-model.md'
+      - 'scripts/review-inline-edit.mjs'
+      - 'scripts/review-research-project.mjs'
+      - 'scripts/review-case-coverage.mjs'
+      - 'package-lock.json'
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      provider:
+        description: Run isolated tests or read a pre-positioned synthetic fixture
+        type: choice
+        required: true
+        default: isolated
+        options: [isolated, nextcloud, onedrive, dropbox, google-drive]
+
+permissions:
+  contents: read
+
+jobs:
+  isolated:
+    name: Nextcloud restart and offline OAuth adapter tests
+    if: github.event_name != 'workflow_dispatch' || inputs.provider == 'isolated'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - &checkout
+        uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - &node
+        uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - &install
+        run: npm ci --ignore-scripts
+      - &studio
+        uses: actions/checkout@v5
+        with:
+          repository: open-manuscript-initiative/open-manuscript-studio
+          ref: 72bbfcc6ef587c8bdf710d0951b60b347145cbe6
+          path: studio
+          persist-credentials: false
+          sparse-checkout: |
+            server/src/cloud
+            src/modules/mechanics
+            src/schemas/generated
+            src/services
+      - run: node --test tests/provider-evidence.test.mjs
+      - name: Exercise OAuth download paths with synthetic responses
+        run: STUDIO_SOURCE=studio node --test tests/project-recovery/providers/oauth.test.mjs
+      - name: Exercise two accounts across a Nextcloud container restart
+        run: bash tests/project-recovery/providers/nextcloud.sh studio provider-report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: spec-360-nextcloud-restart
+          path: provider-report.json
+          if-no-files-found: error
+          retention-days: 14
+
+  external:
+    name: Read-only provider recovery
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.repository == 'open-manuscript-initiative/omi' && inputs.provider != 'isolated'
+    environment: spec-360-${{ inputs.provider }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - *checkout
+      - *node
+      - *install
+      - *studio
+      - name: Verify the selected synthetic backup and reopen it locally
+        env:
+          NODE_ENV: production
+          PROVIDER: ${{ inputs.provider }}
+          ACCESS_TOKEN: ${{ secrets.SPEC360_ACCESS_TOKEN }}
+          OBJECT_ID: ${{ secrets.SPEC360_OBJECT_ID }}
+          DAV_URL: ${{ secrets.SPEC360_DAV_URL }}
+          DAV_USER: ${{ secrets.SPEC360_DAV_USER }}
+          DAV_PASSWORD: ${{ secrets.SPEC360_DAV_PASSWORD }}
+        run: node tests/project-recovery/providers/run.mjs external-read "$PROVIDER" studio
+      - uses: actions/upload-artifact@v4
+        with:
+          name: spec-360-external-recovery
+          path: provider-report.json
+          if-no-files-found: error
+          retention-days: 14

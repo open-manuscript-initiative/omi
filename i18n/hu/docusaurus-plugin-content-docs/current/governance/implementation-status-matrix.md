@@ -12,6 +12,14 @@ A legutóbb elfogadott jelentés azokat a specifikációkat emeli ki, amelyeket 
 
 <StudioSpecChanges locale="hu" />
 
+### SPEC-360 · Helyreállítás a Nextcloud újraindítása után
+
+2026. december 21-én a [Stúdió WebDAV-adaptere](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/72bbfcc6ef587c8bdf710d0951b60b347145cbe6/server/src/cloud/providers/webdav/WebDavProvider.ts) egy elkülönített Nextcloud 33.0.12.2 példányon mind a nyolc próbán megfelelt. A konténer újraindítása után a két fiók az azonos nevű fájlok közül a saját példányát kapta vissza. A helyreállítási ellenőrzés elutasította a csonka mentést és a másik projektet. Az ellenőrzött vegyes projektet a mechanikai modul új helyi folyamatban is megnyitotta.
+
+Tíz offline próba vizsgálta a OneDrive-, Dropbox- és Google Drive-adaptereket, valamint a beállítások ellenőrzését. A külső fiókos mérés még hátravan. A Nextcloud-próba a REQ-PRJ-010, 011, 026 és 027 követelmények egy részére terjedt ki. Lemezvesztés utáni helyreállítást nem vizsgáltunk.
+
+<EvidenceLink file="project-provider-nextcloud-2026-12-21.json">Nextcloud-jelentés</EvidenceLink> · [Futtatás](https://github.com/open-manuscript-initiative/omi/actions/runs/50738389166) · [Külső fiókok csak olvasható vizsgálata](https://github.com/open-manuscript-initiative/omi/tree/main/tests/project-recovery/providers)
+
 ### SPEC-360 · Böngészős és felhős helyreállítás
 
 2026. december 21-én [két külön GitHub-futtatón](https://github.com/open-manuscript-initiative/omi/actions/runs/50729652418), Linuxon, Chrome 159 alatt mind a 17 próba sikerült. Az első futtató egy 1127 bájtos, mesterséges adatokból álló projektet exportált. A második letöltötte a fájlt a GitHub Actions tárhelyéről, összevetette a méretét és az SHA-256-ellenőrzőösszegét a külön kapott adatokkal, majd üres böngészőprofilba állította vissza. Újraindítás után a módosított tartó, a családfa és az ismeretlen típusú erőforrás is megegyezett a várt változattal.
