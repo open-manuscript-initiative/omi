@@ -92,7 +92,7 @@ function Verdict({item,run,t}) {
 export function StudioCiCell({data,identifier,locale}) {
   const t=studioCiLabels(locale);
   const model=data?.models?.find(item=>item.identifier===identifier);
-  if (!model) return <small>{t['not-run']}</small>;
+  if (!model) return <small>{t.unknown}</small>;
   const comparison=model.comparison;
   const alert=['regression','lost-verification'].includes(comparison);
   const scope=Array.isArray(model.current?.scope) ? model.current.scope : [];
