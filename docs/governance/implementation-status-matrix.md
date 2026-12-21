@@ -30,6 +30,8 @@ If the linked project changes during review, **Refresh comparison** reads the ne
 
 After reopening, **Recover earlier decisions** uses a private copy of the earlier remote project and one to eight matching decision files. Keep the original base, local version and source mode. Only unchanged questions are eligible. The optional remote copy contains the entire project.
 
+After the first decision, Studio and the offline reviewer save progress on this device for seven days. Reopen the same versions and source mode in the same profile. **Review autosave** lets you inspect the last completed save and resume or take selected answers. The linked project remains unchanged. Keep a separate decision file if you need a backup.
+
 <EvidenceLink file="graph-review-checkpoint-2026-12-21.json">Checkpoint assessment</EvidenceLink> · [Decision file schema](https://openmanuscript.org/schemas/graph-review-checkpoint-0.1.schema.json)
 
 ### SPEC-360 · Visual graph comparison

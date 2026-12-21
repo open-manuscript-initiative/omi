@@ -24,6 +24,9 @@
 <progress id="progress" max="1" value="0" aria-label="Meghozott döntések"></progress>
 <nav aria-label="Ütközések" id="list"></nav>
 <div id="session">
+<small id="autosave" role="status"></small>
+<button id="inspectLocal" type="button" hidden>Helyi mentés áttekintése</button>
+<button id="deleteLocal" type="button" hidden>Helyi mentés törlése</button>
 <button id="checkpoint" type="button">Döntések mentése</button>
 <button id="resume" type="button">Döntések betöltése</button>
 <button id="saveCopy" type="button">Másik változat mentése</button>
@@ -82,7 +85,7 @@
 <h2 id="restoreTitle">Összevetés folytatása</h2>
 <div id="fileChoice"><p>Egy fájllal folytathatod a munkát, 2–8 fájllal összevetheted a döntéseket. Ugyanaz a három fájl, sorrend és forráskezelés szükséges. A döntésfájl az előzményeket is tartalmazza.</p>
 <label>Döntésfájlok · egyenként legfeljebb 512 KiB<input type="file" multiple id="resumeFile" accept=".json,application/json"></label>
-<p role="alert" id="resumeError"></p></div>
+</div><p role="alert" id="resumeError"></p>
 <div id="summary" hidden>
 <strong id="totals"></strong>
 <p id="restoredStatus"></p>

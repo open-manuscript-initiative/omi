@@ -26,6 +26,8 @@ Unter **Entscheidungen laden** können Sie zwei bis acht Dateien zugleich auswä
 
 Nach dem erneuten Öffnen können Sie über **Frühere Entscheidungen wiederherstellen** Antworten auf unveränderte Fragen aus einer früheren Cloud-Kopie und ein bis acht passenden Entscheidungsdateien übernehmen. Basis, lokale Version und Quellenmodus müssen gleich bleiben. Die separate Kopie enthält das gesamte Projekt und ist vertraulich zu behandeln.
 
+Ab der ersten Entscheidung speichern Studio und das Offline-Werkzeug den Verlauf sieben Tage auf diesem Gerät. Öffnen Sie dieselben Versionen im gleichen Profil und Quellenmodus. Mit **Lokale Sicherung prüfen** können Sie den letzten abgeschlossenen Speichervorgang prüfen und die Arbeit fortsetzen oder einzelne Antworten übernehmen. Das verknüpfte Projekt bleibt unverändert. Bewahren Sie zusätzlich eine Entscheidungsdatei auf.
+
 <EvidenceLink file="graph-review-checkpoint-2026-12-21.json">Prüfbericht zum Fortsetzen</EvidenceLink> · [Schema der Entscheidungsdatei](https://openmanuscript.org/schemas/graph-review-checkpoint-0.1.schema.json)
 
 ### SPEC-360 · Visueller Vergleich von Graphen

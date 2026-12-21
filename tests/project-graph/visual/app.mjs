@@ -1,3 +1,4 @@
+import { watchDecisions } from 'studio-autosave';
 import { recoverDecisions, previousAnswers, compareDecisions, takeDecisions, groupDecisions, takeGroup, maxDecisionFiles } from '../../../scripts/reconcile-graph-decisions.mjs';
 import { changeDecision, applyEdits, checkpointLimits, saveCheckpoint, resumeCheckpoint }
   from '../../../scripts/graph-review-checkpoint.mjs';
@@ -76,11 +77,47 @@ function problem(code) {
 
 let review, cursor, choices, past, future, output, previous;
 
+let localSave;
+function startAutosave(current) {
+  localSave = undefined;
+  $('autosave').textContent = '';
+  $('inspectLocal').hidden = $('deleteLocal').hidden = true;
+  if (!current.cards.length || current.cards.length > checkpointLimits.slots) return;
+  const messages = {
+    checking: 'Helyi mentés keresése…',
+    ready: 'A döntéseket automatikusan mentjük ebben a böngészőben 7 napra.',
+    saving: 'Helyi mentés folyamatban…',
+    saved: 'Döntések mentve 7 napra ezen az eszközön.',
+    pending: 'Van helyi mentés. A helyreállításig vagy törlésig az automatikus mentés szünetel.',
+    changed: 'Másik ablakban változott a mentés. Mentsd fájlba a döntéseket, majd nyisd újra az összevetést.',
+    failed: 'A helyi mentés nem érhető el. Mentsd fájlba a döntéseket.',
+  };
+  localSave = watchDecisions(Promise.resolve({
+    scope: 'offline:' + current.context.reviewId, lines: current.context.sourceLines,
+    encode: state => decode(saveCheckpoint(current.context, state)),
+  }), ({ kind, time }) => {
+    if (review !== current) return;
+    $('autosave').textContent = messages[kind] + (time && ['pending', 'saved'].includes(kind)
+      ? ' ' + new Date(time).toLocaleString('hu-HU') : '');
+    $('inspectLocal').hidden = kind !== 'pending';
+    $('deleteLocal').hidden = kind !== 'pending' && kind !== 'saved';
+  });
+}
+function persist() {
+  if (past.length || future.length || choices.some(Boolean))
+    localSave?.save({ cursor, choices: choices.slice(), past: past.slice(), future: future.slice() });
+}
+$('deleteLocal').onclick = () => {
+  if (confirm('Törlöd a helyi mentést és az előzményeit? A jelenlegi döntéseid megmaradnak. A következő módosítással új mentés indul.'))
+    void localSave.discard();
+};
+
 function start(data, lines, demo) {
   activate(prepare(data, lines), demo);
 }
 function activate(next, demo, suggestions) {
   review = next;
+  startAutosave(review);
   const lines = review.context.sourceLines;
   previous = suggestions;
   $('previousAnswers').hidden = !previous?.eligible;
@@ -135,6 +172,7 @@ document.addEventListener('keydown', e => {
 });
 function select(i) {
   cursor = i;
+  persist();
   comparison();
 }
 function comparison() {
@@ -219,6 +257,7 @@ function table(iterator) {
 }
 
 function render() {
+  persist();
   output = undefined;
   $('save').disabled = $('full').disabled = true;
   $('changes').replaceChildren();
@@ -377,18 +416,36 @@ $('resumeFile').onchange = async event => {
       compareGroup(files, vectors);
       return;
     }
-    const proposal = review.preview(next.choices);
-    const decided = next.choices.filter(Boolean).length;
-    $('totals').textContent = decided + ' / ' + next.choices.length + ' döntés · ' +
-      next.past.length + ' visszavonható és ' + next.future.length + ' megismételhető lépés';
-    $('restoredStatus').textContent = !proposal.bytes ? problem(proposal.code) + ' A döntések betöltés után javíthatók.'
-      : decided === next.choices.length ? 'Az előnézet ellenőrzése sikerült. Letöltés előtt nézd át az eredményt.'
-      : 'A nyitott kérdéseket betöltés után folytathatod.';
-    candidate = next;
-    $('summary').hidden = false;
-    $('accept').disabled = false;
+    summarize(next);
   } catch (error) {
     if (active()) $('resumeError').textContent = problem(error.code ?? error.message) + ' A döntéseid változatlanok.';
+  }
+};
+function summarize(next) {
+  const proposal = review.preview(next.choices);
+  const decided = next.choices.filter(Boolean).length;
+  $('totals').textContent = decided + ' / ' + next.choices.length + ' döntés · ' +
+    next.past.length + ' visszavonható és ' + next.future.length + ' megismételhető lépés';
+  $('restoredStatus').textContent = !proposal.bytes ? problem(proposal.code) + ' A döntések betöltés után javíthatók.'
+    : decided === next.choices.length ? 'Az előnézet ellenőrzése sikerült. Letöltés előtt nézd át az eredményt.'
+    : 'A nyitott kérdéseket betöltés után folytathatod.';
+  candidate = next;
+  $('summary').hidden = false;
+  $('accept').disabled = false;
+}
+$('inspectLocal').onclick = async () => {
+  const active = localSave;
+  clearCandidate();
+  $('restore').showModal();
+  $('restoreTitle').textContent = 'Helyi mentés áttekintése';
+  $('fileChoice').hidden = true;
+  try {
+    const bytes = await active.inspect();
+    if (localSave !== active || !$('restore').open || !$('fileChoice').hidden) return;
+    summarize(resumeCheckpoint(review.context, bytes));
+    candidate.automatic = active;
+  } catch {
+    $('resumeError').textContent = 'A helyi mentés sérült vagy megváltozott. A döntéseid változatlanok.';
   }
 };
 function compareGroup(files, vectors) {
@@ -459,7 +516,9 @@ let decisionDiff, page, selection;
 const perPage = 20;
 function displayMode(compare) {
   $('restoreTitle').textContent = candidate?.previous ? 'Korábbi válaszok áttekintése' : compare ? 'Döntések összevetése' : 'Összevetés folytatása';
-  $('fileChoice').hidden = $('summary').hidden = compare;
+  $('fileChoice').hidden = compare || !!candidate?.automatic;
+  $('summary').hidden = compare;
+  if (!compare && candidate?.automatic) $('restoreTitle').textContent = 'Helyi mentés áttekintése';
   $('take').hidden = !compare;
   $('back').hidden = !compare || !!candidate?.vectors || !!candidate?.previous;
   $('groupInfo').hidden = !candidate?.vectors;
@@ -580,17 +639,31 @@ $('fill').onclick = () => {
 $('unpick').onclick = () => { selection.clear(); showRows(); };
 $('previous').onclick = () => { page--; showRows(); };
 $('following').onclick = () => { page++; showRows(); };
-$('take').onclick = () => {
+async function verifyLocal() {
+  const selected = candidate;
+  if (!selected.automatic) return true;
+  try {
+    await selected.automatic.inspect();
+    if (candidate !== selected || localSave !== selected.automatic || !$('restore').open) return false;
+    localSave.resume();
+    return true;
+  } catch {
+    if (candidate === selected) $('resumeError').textContent = 'A mentés megváltozott vagy nem érhető el. Nyisd újra az összevetést.';
+    return false;
+  }
+}
+$('take').onclick = async () => {
   if (!candidate || $('take').disabled || $('selective').hidden) return;
   const next = plannedDecisions();
+  if (!await verifyLocal()) return;
   ({ cursor, choices, past, future } = next);
   $('restore').close();
   render();
   $('saved').className = '';
   $('saved').textContent = 'Átvett döntések: ' + selection.size + '. A projektfájlok változatlanok.';
 };
-$('accept').onclick = () => {
-  if (!candidate || $('accept').hidden) return;
+$('accept').onclick = async () => {
+  if (!candidate || $('accept').hidden || !await verifyLocal()) return;
   ({ cursor, choices, past, future } = candidate);
   $('restore').close();
   render();

@@ -539,4 +539,95 @@ try {
   assert.deepEqual(requests, []);
   assert.deepEqual(errors, []);
   console.log('PASS cycle blocked, stale preview cleared, undo recovery and offline execution');
+  // Two real pages share the same origin. Only the first writer may commit.
+  const profile = await browser.newContext({ offline: true, viewport: { width: 360, height: 860 } });
+  async function reopen() {
+    const tab = await profile.newPage();
+    tab.setDefaultTimeout(5000);
+    tab.on('pageerror', e => errors.push(e.message));
+    await tab.goto(pathToFileURL(html).href);
+    await tab.waitForFunction(() => !document.querySelector('#autosave').textContent.includes('keresése'));
+    return tab;
+  }
+  async function committed(tab) {
+    await tab.waitForFunction(() => document.querySelector('#autosave').textContent.includes('Döntések mentve'));
+  }
+  const firstTab = await reopen();
+  const secondTab = await reopen();
+  await firstTab.click('.local button');
+  await firstTab.click('#next');
+  await firstTab.click('.remote button');
+  await firstTab.click('#undo');
+  await committed(firstTab);
+  const focus = await firstTab.textContent('#field');
+  await firstTab.close({ runBeforeUnload: false });
+  await secondTab.click('.remote button');
+  await secondTab.waitForFunction(() => document.querySelector('#autosave').textContent.includes('Másik ablakban'));
+  await secondTab.close();
+  const recoveredTab = await reopen();
+  assert.equal(await recoveredTab.textContent('#counter'), '0 / 3');
+  await recoveredTab.click('#inspectLocal');
+  await recoveredTab.waitForSelector('#summary');
+  assert.match(await recoveredTab.textContent('#totals'), /1 \/ 3 döntés.*1 megismételhető/);
+  await recoveredTab.click('#leave');
+  await recoveredTab.click('.remote button');
+  assert.match(await recoveredTab.textContent('#autosave'), /szünetel/);
+  await recoveredTab.click('#inspectLocal');
+  await recoveredTab.click('#accept');
+  await recoveredTab.waitForSelector('#restore', { state: 'hidden' });
+  assert.equal(await recoveredTab.textContent('#field'), focus);
+  await recoveredTab.click('#redo');
+  assert.equal(await recoveredTab.textContent('#counter'), '2 / 3');
+  await committed(recoveredTab);
+  const staleTab = await reopen();
+  await staleTab.click('#inspectLocal');
+  await staleTab.waitForSelector('#summary');
+  await recoveredTab.click('#reset');
+  await committed(recoveredTab);
+  await staleTab.click('#accept');
+  await staleTab.waitForSelector('#resumeError');
+  assert.equal(await staleTab.textContent('#counter'), '0 / 3');
+  assert(await staleTab.isDisabled('#undo'));
+  await staleTab.close();
+  recoveredTab.once('dialog', d => d.accept());
+  await recoveredTab.click('#deleteLocal');
+  await recoveredTab.waitForSelector('#deleteLocal', { state: 'hidden' });
+  await recoveredTab.click('#undo');
+  await committed(recoveredTab);
+  async function alterRow(operation) {
+    return recoveredTab.evaluate(action => new Promise((resolve, reject) => {
+      const request = indexedDB.open('omi-graph-decision-autosaves');
+      request.onsuccess = () => {
+        const db = request.result;
+        const tx = db.transaction('decisions', 'readwrite');
+        const cursor = tx.objectStore('decisions').openCursor();
+        let data;
+        cursor.onsuccess = () => {
+          if (!cursor.result) return;
+          const row = cursor.result.value;
+          data = row.data;
+          if (action === 'expire') row.time -= 8 * 86400000;
+          else row.data = '{}';
+          cursor.result.update(row);
+        };
+        tx.oncomplete = () => { db.close(); resolve(data); };
+        tx.onabort = () => reject(tx.error);
+      };
+    }), operation);
+  }
+  const originalData = await alterRow('corrupt');
+  assert.doesNotMatch(originalData, /Fekete|Sárospatak|birthDate|alternateNames/);
+  assert.equal(JSON.parse(originalData).format, 'omi-graph-review-checkpoint');
+  const corrupt = await reopen();
+  await corrupt.click('#inspectLocal');
+  await corrupt.waitForSelector('#resumeError');
+  assert(await corrupt.isDisabled('#accept'));
+  assert.equal(await corrupt.textContent('#counter'), '0 / 3');
+  await alterRow('expire');
+  const expired = await reopen();
+  assert(await expired.isHidden('#inspectLocal'));
+  assert.equal(await alterRow('expire'), undefined);
+  await profile.close();
+  assert.deepEqual(errors, []);
+  console.log('PASS local autosave, abrupt close, stale tabs, focus, redo, cancellation, deletion, damage and expiry');
 } finally { await browser.close(); }

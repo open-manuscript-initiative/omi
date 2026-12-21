@@ -10,7 +10,7 @@ import addFormats from 'ajv-formats';
 import standalone from 'ajv/dist/standalone/index.js';
 import pin from '../studio.json' with { type: 'json' };
 
-const [checkout, output] = process.argv.slice(2);
+const [checkout, output, exchange = checkout] = process.argv.slice(2);
 if (!checkout || !output) throw new Error('Expected STUDIO_CHECKOUT OUTPUT.html');
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, '../../..');
@@ -35,10 +35,15 @@ try {
   writeFileSync(checkpoint, standalone(ajv, ajv.compile(checkpointSchema)));
   const runtime = join(here, 'runtime.mjs');
   const studio = join(temp, 'src/modules/genealogy');
+  const autosave = join(studio, 'decisionAutosave.ts');
+  const source = readFileSync(join(exchange, 'src/modules/genealogy/decisionAutosave.ts'));
+  assert.equal(createHash('sha256').update(source).digest('hex'),
+    '245b3f87582cf87d1d5828ce42cb960366496a3811fba1ac4835a5a914954701', 'decisionAutosave.ts');
+  writeFileSync(autosave, source);
   const result = await build({
     entryPoints: [join(here, 'app.mjs')], bundle: true, write: false, platform: 'browser',
     format: 'iife', minify: true, inject: [runtime], nodePaths: [join(root, 'node_modules')],
-    alias: { 'node:crypto': runtime, 'node:util': runtime, 'studio-model': join(studio, 'model.ts'),
+    alias: { 'studio-autosave': autosave, 'node:crypto': runtime, 'node:util': runtime, 'studio-model': join(studio, 'model.ts'),
       'studio-file': join(studio, 'projectFile.ts'), 'compiled-envelope': validator,
       'ajv2020/dist/runtime/ucs2length.js': fileURLToPath(import.meta.resolve('ajv/dist/runtime/ucs2length.js')) },
     plugins: [{ name: 'precompiled-validators', setup(b) {
