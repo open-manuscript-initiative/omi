@@ -16,6 +16,14 @@ The latest accepted Studio interval highlights specifications for editorial revi
 
 <StudioSpecChanges locale="en" />
 
+### SPEC-360 · Individual names, sources and graph attributes
+
+On 21 December 2026 all 46 item cases and the 80 earlier record and field cases passed. The reference reviewer combined independent name variants, retained source files with the same name but different IDs and kept each Gephi attribute with its type. In 4,225 additional insertion tests it preserved both editors’ order or requested a decision when the orders conflicted.
+
+A source is free text unless the caller explicitly selects one citation per line. Ambiguous changes to a list require a choice for the list. The tests used synthetic data on Linux and the Studio project reader. Live collaboration requires a separate test.
+
+<EvidenceLink file="project-graph-items-2026-12-21.json">Record, field and item assessments</EvidenceLink> · [Item decisions](https://github.com/open-manuscript-initiative/omi/tree/main/tests/project-graph#item-level-decisions)
+
 ### SPEC-360 · Concurrent edits to fields in one graph record
 
 On 21 December 2026 all 40 field cases and 40 record regression cases passed. When one editor changed a birth date and another supplied the source, both values survived a local save and reopening with the Studio reader. Two different birth dates required a decision on that field alone. The review retained independent changes to the same person or relationship.

@@ -12,6 +12,14 @@ Der zuletzt angenommene Bericht zeigt, welche Spezifikationen redaktionell gepr�
 
 <StudioSpecChanges locale="de" />
 
+### SPEC-360 · Einzelne Namensvarianten, Quellen und Graphattribute
+
+Am 21. Dezember 2026 bestanden alle 46 neuen Prüfungen und die 80 bisherigen Prüfungen auf Datensatz- und Feldebene. Die Referenzimplementierung führte unabhängige Namensvarianten zusammen, behielt gleichnamige Quelldateien mit unterschiedlichen Kennungen und behandelte jedes Gephi-Attribut gemeinsam mit seinem Typ. In 4.225 weiteren Einfügetests behielt sie beide Reihenfolgen bei oder forderte bei Widersprüchen eine Entscheidung an.
+
+Quellenangaben gelten nur bei ausdrücklicher Auswahl als Liste mit einem Eintrag pro Zeile. Bei mehrdeutiger Zuordnung ist eine Entscheidung über die gesamte Liste erforderlich. Die Tests liefen unter Linux mit synthetischen Daten und dem Projektleser von Studio. Die Zusammenarbeit in Echtzeit erfordert eine eigene Prüfung.
+
+<EvidenceLink file="project-graph-items-2026-12-21.json">Prüfbericht zu allen drei Verfahren</EvidenceLink> · [Entscheidungen zu einzelnen Einträgen](https://github.com/open-manuscript-initiative/omi/tree/main/tests/project-graph#item-level-decisions)
+
 ### SPEC-360 · Parallele Änderungen einzelner Felder im selben Datensatz
 
 Am 21. Dezember 2026 bestanden alle 40 Feldprüfungen und alle 40 bisherigen Prüfungen auf Datensatzebene. Bei getrennten Änderungen an Geburtsdatum und Quelle las der Projektleser von Studio nach dem lokalen Speichern beide Angaben wieder ein. Zwei unterschiedliche Geburtsdaten erforderten nur eine Entscheidung über das Datum. Andere unabhängige Änderungen an derselben Person oder Beziehung blieben erhalten.

@@ -23,3 +23,34 @@ test('1,024 three-way field combinations distinguish a missing property from exp
   }
   assert.equal(count, 1024);
 });
+
+test('all pairs of ordered additions preserve both orders or request a decision', () => {
+  function lists(values) {
+    return [[], ...values.flatMap(v => lists(values.filter(x => x !== v)).map(tail => [v, ...tail]))];
+  }
+  const inputs = lists(['A', 'B', 'C', 'D']);
+  const raw = alternateNames => JSON.stringify({ id: 'a', alternateNames });
+  let count = 0;
+  for (const a of inputs) for (const b of inputs) {
+    const compatible = a.filter(v => b.includes(v)).join() === b.filter(v => a.includes(v)).join();
+    const merge = (x, y) => {
+      let asked = false;
+      const result = mergeGraphFields('nodes', raw([]), raw(x), raw(y), path => {
+        assert.deepEqual(path, ['alternateNames']);
+        asked = true;
+        return 'local';
+      }, { sourceLines: false });
+      assert.equal(asked, !compatible);
+      return JSON.parse(result).alternateNames;
+    };
+    const merged = merge(a, b);
+    if (compatible) {
+      assert.deepEqual(merged.filter(v => a.includes(v)), a);
+      assert.deepEqual(merged.filter(v => b.includes(v)), b);
+      assert.equal(merged.length, new Set([...a, ...b]).size);
+      assert.deepEqual(merged, merge(b, a));
+    } else assert.deepEqual(merged, a);
+    count++;
+  }
+  assert.equal(count, 4225);
+});

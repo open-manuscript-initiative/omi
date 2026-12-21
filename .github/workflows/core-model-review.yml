@@ -24,6 +24,7 @@ on:
       - 'scripts/review-project-conflict.mjs'
       - 'scripts/review-graph-conflict.mjs'
       - 'scripts/merge-graph-fields.mjs'
+      - 'scripts/merge-graph-items.mjs'
       - 'tests/project-graph/**'
       - 'scripts/parse-unique-json-spans.mjs'
       - 'tests/project-concurrency/**'
@@ -84,7 +85,7 @@ permissions:
   contents: read
 jobs:
   project-graph:
-    name: SPEC-360 graph records, fields and Studio readback
+    name: SPEC-360 graph records, fields, items and Studio readback
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -106,11 +107,11 @@ jobs:
             src/modules/genealogy
             src/schemas/generated
             src/services
-      - name: Check both graph review modes and compare the scoped evidence
+      - name: Check all three graph review modes and compare the scoped evidence
         run: |
           node --test tests/project-graph/values.test.mjs
           node tests/project-graph/run.mjs graph-studio > graph-review.json
-          cmp static/evidence/project-graph-fields-2026-12-21.json graph-review.json
+          cmp static/evidence/project-graph-items-2026-12-21.json graph-review.json
 
   project-concurrency:
     name: SPEC-360 concurrent edits and revision conflicts
