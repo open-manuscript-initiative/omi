@@ -12,6 +12,14 @@ A legutóbb elfogadott jelentés azokat a specifikációkat emeli ki, amelyeket 
 
 <StudioSpecChanges locale="hu" />
 
+### SPEC-360 · Mezőszintű összevezetés a gráfban
+
+2026. december 21-én mind a 40 mezőszintű és a 40 korábbi rekordszintű próba sikerült. Amikor az egyik szerkesztő a születési dátumot javította, a másik pedig a forrást adta meg, a Stúdió projektolvasója helyi mentés után mindkét adatot visszaolvasta. Két eltérő születési dátum esetén csak a dátumról kellett dönteni. A személy vagy kapcsolat többi, egymástól független módosítása megmaradt.
+
+Az ellenőrző együtt kezeli a kapcsolat végpontjait, irányát, típusát, a leszármazás jellegét és a család azonosítóját. Kézi döntés után újra ellenőrzi a gráfot. A vizsgálat a referencia-megvalósításra terjedt ki Linuxon, mintaadatokkal. A Stúdió élő közös szerkesztése külön vizsgálatot igényel.
+
+<EvidenceLink file="project-graph-fields-2026-12-21.json">A rekordok és mezők vizsgálati jelentése</EvidenceLink> · [Mezőszintű döntések és példák](https://github.com/open-manuscript-initiative/omi/tree/main/tests/project-graph#field-level-decisions)
+
 ### SPEC-360 · Ugyanazon gráf párhuzamos szerkesztése
 
 2026. december 21-én a [Stúdió gráfmodelljével](https://github.com/open-manuscript-initiative/open-manuscript-studio/tree/aff72b32d19a25f2b6a401ec5494c95210867acf/src/modules/genealogy) végzett mind a 40 próba sikerült. Az ellenőrző azonosító alapján egyesítette a csomópontok és kapcsolatok egymástól független módosításait. Az ütköző rekordoknál külön döntést kért. A hiányzó végpontot és a körkörös leszármazást akkor is felismerte, ha a hibát kézi döntés okozta volna. A Stúdió projektolvasója a feltételes SQLite-mentés után újra megnyitotta az egyesített projektet. Mindkét eredeti változat megmaradt.

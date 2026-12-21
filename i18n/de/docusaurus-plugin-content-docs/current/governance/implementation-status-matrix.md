@@ -12,6 +12,14 @@ Der zuletzt angenommene Bericht zeigt, welche Spezifikationen redaktionell gepr�
 
 <StudioSpecChanges locale="de" />
 
+### SPEC-360 · Parallele Änderungen einzelner Felder im selben Datensatz
+
+Am 21. Dezember 2026 bestanden alle 40 Feldprüfungen und alle 40 bisherigen Prüfungen auf Datensatzebene. Bei getrennten Änderungen an Geburtsdatum und Quelle las der Projektleser von Studio nach dem lokalen Speichern beide Angaben wieder ein. Zwei unterschiedliche Geburtsdaten erforderten nur eine Entscheidung über das Datum. Andere unabhängige Änderungen an derselben Person oder Beziehung blieben erhalten.
+
+Die Prüfung behandelt Endpunkte, Richtung, Beziehungstyp, Abstammungsart und Familienkennung als Einheit. Nach manuellen Entscheidungen prüft sie den Graphen erneut. Die Tests liefen lokal unter Linux mit synthetischen Daten. Die Zusammenarbeit in Studio erfordert eigene Prüfungen.
+
+<EvidenceLink file="project-graph-fields-2026-12-21.json">Bericht zu Datensätzen und Feldern</EvidenceLink> · [Entscheidungen und Beispiele](https://github.com/open-manuscript-initiative/omi/tree/main/tests/project-graph#field-level-decisions)
+
 ### SPEC-360 · Parallele Bearbeitung desselben Graphen
 
 Am 21. Dezember 2026 bestanden alle 40 Prüfungen mit dem [Graphmodell von Studio](https://github.com/open-manuscript-initiative/open-manuscript-studio/tree/aff72b32d19a25f2b6a401ec5494c95210867acf/src/modules/genealogy). Die Referenzimplementierung führte unabhängige Änderungen an Knoten und Kanten anhand ihrer Kennungen zusammen. Bei Konflikten verlangte sie eine Entscheidung pro Datensatz. Sie erkannte fehlende Endpunkte und Zyklen in der Abstammung auch nach einer manuellen Auswahl. Nach einem bedingten Schreibvorgang in SQLite öffnete der Projektleser von Studio das zusammengeführte Projekt erneut. Beide Ausgangsversionen blieben erhalten.
