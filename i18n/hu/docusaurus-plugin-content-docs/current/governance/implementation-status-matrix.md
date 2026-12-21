@@ -12,11 +12,25 @@ A legutóbb elfogadott jelentés azokat a specifikációkat emeli ki, amelyeket 
 
 <StudioSpecChanges locale="hu" />
 
+### SPEC-360 · Böngészős és felhős helyreállítás
+
+2026. december 21-én [két külön GitHub-futtatón](https://github.com/open-manuscript-initiative/omi/actions/runs/50729652418), Linuxon, Chrome 159 alatt mind a 17 próba sikerült. Az első futtató egy 1127 bájtos, mesterséges adatokból álló projektet exportált. A második letöltötte a fájlt a GitHub Actions tárhelyéről, összevetette a méretét és az SHA-256-ellenőrzőösszegét a külön kapott adatokkal, majd üres böngészőprofilba állította vissza. Újraindítás után a módosított tartó, a családfa és az ismeretlen típusú erőforrás is megegyezett a várt változattal.
+
+| Vizsgálat | Sikeres | Eredmény |
+|---|---:|---|
+| Böngésző | 5/5 | Az újraindítás, az elkülönített tárolókulcsok, a kvóta kimerülése, a sérült bejegyzés és a teljes export próbája is sikerült. |
+| Helyi WebDAV | 5/5 | Hálózat nélkül megmaradt a helyi példány. Az elavult verzióval kezdeményezett felülírást a kiszolgáló 412-es HTTP-kóddal elutasította, és mindkét változat megmaradt. |
+| Felhős átvitel | 7/7 | A visszaállítás elutasította a csonka, módosított, más projekthez tartozó vagy elavult mentést. Az addigi helyi adatok sértetlenek maradtak. |
+
+A teszt a Stúdió projektkezelőjét külön adatátviteli tesztprogrammal vizsgálta. A REQ-PRJ-010, 011, 013, 014, 026 és 027 követelmények egy részét ellenőrizte. Az eredmény nem terjed ki a külső WebDAV-, OneDrive-, Dropbox- és Google Drive-kapcsolatokra, a teljes kezelőfelületre vagy az áramkimaradás utáni helyreállításra.
+
+<EvidenceLink file="project-portability-send-2026-12-21.json">A küldő jelentése</EvidenceLink> · <EvidenceLink file="project-portability-receive-2026-12-21.json">A fogadó jelentése</EvidenceLink> · [A mérés megismétlése](https://github.com/open-manuscript-initiative/omi/tree/main/tests/project-recovery/browser)
+
 ### SPEC-360 · Projekt helyreállítása újraindítás után
 
 2026. december 21-én a [Stúdió mechanikai moduljának projektkezelője](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/72bbfcc6ef587c8bdf710d0951b60b347145cbe6/src/modules/mechanics/project.ts) mind a 13 próbán megfelelt Linuxon, Node 24 alatt, fájlban tárolt adatokkal. Amikor a második projekt mentése és aktívvá tétele között megszakítottuk a folyamatot, újraindításkor a korábbi projekt nyílt meg. A tartó terhelésének módosítása után a családfa és az ismeretlen típusú erőforrás is megmaradt. Hat hibás vagy hiányzó bejegyzésnél a program hibát jelzett, és nem nyitott meg másik projektet.
 
-A vizsgálat a REQ-PRJ-011, 026 és 027 követelmények egy részére terjedt ki. A SPEC-350 szerinti értékelés kizárólag erre a programváltozatra és a helyi próbaadatokra érvényes. A böngészős, a felhős és az áramkimaradás utáni helyreállítás külön vizsgálatot igényel. <EvidenceLink file="project-recovery-2026-12-21.json">Mérési jelentés</EvidenceLink> · [A mérés megismétlése](https://github.com/open-manuscript-initiative/omi/tree/main/tests/project-recovery).
+A vizsgálat a REQ-PRJ-011, 026 és 027 követelmények egy részére terjedt ki. A SPEC-350 szerinti értékelés kizárólag erre a programváltozatra és a helyi próbaadatokra érvényes. Ez a korábbi folyamatpróba nem terjedt ki a böngészőre, a felhőre és az áramkimaradásra. <EvidenceLink file="project-recovery-2026-12-21.json">Mérési jelentés</EvidenceLink> · [A mérés megismétlése](https://github.com/open-manuscript-initiative/omi/tree/main/tests/project-recovery).
 
 ## Aktuális specifikációverziók – 2026. december 20.
 

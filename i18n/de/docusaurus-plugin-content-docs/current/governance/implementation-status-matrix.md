@@ -12,11 +12,25 @@ Der zuletzt angenommene Bericht zeigt, welche Spezifikationen redaktionell gepr�
 
 <StudioSpecChanges locale="de" />
 
+### SPEC-360 · Wiederherstellung im Browser und aus der Cloud
+
+Am 21. Dezember 2026 bestanden [zwei getrennte GitHub-Actions-Jobs](https://github.com/open-manuscript-initiative/omi/actions/runs/50729652418) alle 17 Prüfungen mit Chrome 159 unter Linux. Der erste Job exportierte ein synthetisches Projekt mit 1127 Byte. Der zweite lud es aus dem Artefaktspeicher von GitHub Actions, prüfte Größe und SHA-256 anhand separat übermittelter Angaben und stellte es in einem leeren Profil wieder her. Nach einem weiteren Neustart entsprachen der bearbeitete Balken, der Graph und die unbekannte Ressource der erwarteten Version.
+
+| Bereich | Bestanden | Ergebnis |
+|---|---:|---|
+| Browser | 5/5 | Neustart, getrennte Speicherschlüssel, erschöpftes Kontingent, beschädigter Eintrag und vollständiger Export. |
+| Lokales WebDAV | 5/5 | Bei getrennter Verbindung blieb die lokale Kopie erhalten. Eine veraltete Schreibanforderung erhielt HTTP 412. Beide Versionen blieben erhalten. |
+| Cloud-Übertragung | 7/7 | Abgeschnittene, veränderte, projektfremde und veraltete Sicherungen wurden vor dem Überschreiben lokaler Daten abgewiesen. |
+
+Die Prüfung mit dem Studio-Adapter und einem separaten Testclient deckt Teile von REQ-PRJ-010, 011, 013, 014, 026 und 027 ab. Sie umfasst weder externe WebDAV-, OneDrive-, Dropbox- oder Google-Drive-Verbindungen noch die gesamte Bedienoberfläche oder Stromausfälle.
+
+<EvidenceLink file="project-portability-send-2026-12-21.json">Senderbericht</EvidenceLink> · <EvidenceLink file="project-portability-receive-2026-12-21.json">Empfängerbericht</EvidenceLink> · [Anleitung](https://github.com/open-manuscript-initiative/omi/tree/main/tests/project-recovery/browser)
+
 ### SPEC-360 · Wiederherstellung nach einem Prozessneustart
 
 Am 21. Dezember 2026 bestand der [Mechanikadapter von Studio](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/72bbfcc6ef587c8bdf710d0951b60b347145cbe6/src/modules/mechanics/project.ts) alle 13 Prüfungen unter Linux mit Node 24 und dateibasiertem Web Storage. Nach einem Prozessabbruch zwischen dem Speichern und der Auswahl eines zweiten Projekts öffnete sich das bisherige Projekt. Eine geänderte Balkenlast ließ den Graphen und die unbekannte Ressource unverändert. Sechs beschädigte oder fehlende Einträge führten zu einer Fehlermeldung, ohne das Ersatzprojekt zu öffnen.
 
-Die Prüfung deckt Teile von REQ-PRJ-011, 026 und 027 ab. Die Bewertung nach SPEC-350 gilt nur für diese Adapterversion und lokale Testdaten. Browser, Cloud und Stromausfälle wurden nicht geprüft. <EvidenceLink file="project-recovery-2026-12-21.json">Prüfbericht</EvidenceLink> · [Anleitung](https://github.com/open-manuscript-initiative/omi/tree/main/tests/project-recovery).
+Die Prüfung deckt Teile von REQ-PRJ-011, 026 und 027 ab. Die Bewertung nach SPEC-350 gilt nur für diese Adapterversion und lokale Testdaten. Diese frühere Prüfung umfasste weder Browser noch Cloud oder Stromausfälle. <EvidenceLink file="project-recovery-2026-12-21.json">Prüfbericht</EvidenceLink> · [Anleitung](https://github.com/open-manuscript-initiative/omi/tree/main/tests/project-recovery).
 
 ## Aktuelle Spezifikationsversionen – 20.12.2026
 

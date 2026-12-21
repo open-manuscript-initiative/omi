@@ -35,3 +35,48 @@ test('WebDAV, browser and transfer results cannot substitute for each other', ()
   }
   assert.ok(read('../../../.github/workflows/spec-360-portability.yml').toString().includes('ref: ' + pin.commit));
 });
+
+function verifyPair(send, receive) {
+  for (const [phase, record, job, names] of [
+    ['send', send, 'sender', ['browser', 'webdav']],
+    ['receive', receive, 'recipient', ['transfer']],
+  ]) {
+    assert.equal(record.phase, phase);
+    assert.equal(record.studio, pin.commit);
+    assert.equal(record.format, 'omi-project-portability');
+    assert.equal(record.completeConformance, false);
+    assert.equal(record.chromium, '159.0.8154.58');
+    assert.equal(record.ci.repository, 'open-manuscript-initiative/omi');
+    assert.equal(record.ci.run, '50729652418');
+    assert.equal(record.ci.job, job);
+    assert.equal(record.ci.attempt, '1');
+    assert.equal(record.ci.sha, 'b15c4e66d1236793e5d2e7757d30d984fce24bdc');
+    assert.deepEqual(record.receipt, receipt(expected));
+    assert.deepEqual(Object.keys(record.suites), names);
+    for (const name of names) {
+      const transport = { browser: 'profile', webdav: 'loopback-wsgidav', transfer: 'actions-artifact' }[name];
+      const results = suites[name].map(([caseId]) => ({ caseId, status: 'pass' }));
+      assert.deepEqual(record.suites[name], assessment(inventory, name, record.chromium, results, transport));
+    }
+  }
+}
+
+test('published sender and recipient evidence must describe the same hosted transfer and complete plans', () => {
+  const load = phase => JSON.parse(read('../../../static/evidence/project-portability-' + phase + '-2026-12-21.json'));
+  const sender = load('send');
+  const recipient = load('receive');
+  verifyPair(sender, recipient);
+  for (const change of [
+    r => r.ci.run = '1',
+    r => r.ci.job = 'sender',
+    r => r.receipt.size--,
+    r => r.suites.transfer.run.scope.environment = 'local-replay',
+    r => r.suites.transfer.run.results.pop(),
+    r => r.suites.transfer.report.coverage = 'all-mapped-cases-passed',
+    r => r.completeConformance = true,
+  ]) {
+    const changed = structuredClone(recipient);
+    change(changed);
+    assert.throws(() => verifyPair(sender, changed));
+  }
+});
