@@ -8,6 +8,12 @@ description: Az Open Manuscript Studio 1.0 célarchitektúrájának, fő kockáz
 
 A jelenlegi kiadásjelöltben igazolt fejlesztéseket és a még szükséges átvételt az [aktuális 1.0-s ütemterv](../../roadmap-to-omi-1.0/) ismerteti. Az alábbi dátumozott szakaszok az adott felülvizsgálat eredményeit rögzítik.
 
+## Mechanikai kompatibilitás, projektműveletek és Open Compute – 2026. december 21.
+
+A [Studio #1590](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/c10baa761c27b2e071c4d84434080a1c42ae47e4) a mechanikai modul klasszikus v1 esetfájljait megőrzi, az új szilárdságtani eseteket v2-re választja szét. A korábbi téves mentés felismerhető és átvezethető, az eredeti helyi adatok, projektidentitás és egyéb erőforrások megmaradnak. A [SPEC-350/360 Draft 0.3.0](https://github.com/open-manuscript-initiative/omi/commit/4a648541679354b0a5a2eee377b8dc7cd20a1f44) az elkülönített modulbizonyítékot és a célazonosításhoz kötött szerkesztést írja elő. A 0.1.0 projektboríték és a szerző szerkesztési szabadsága változatlan.
+
+A [SPEC-311 Draft 0.1.0](https://github.com/open-manuscript-initiative/omi/commit/33f5855637a1f5e546b092d088298b3538dabd2d) aktiválása nem Stable minősítés; a PDF-profilok kísérletiek, bizalmas adat, automatikus visszalépés és új publikálási jogosultság nélkül. Az [izolált Nextcloud-teszt](https://github.com/open-manuscript-initiative/omi/commit/26a6bbacb571f26ba1e986640bd6bb9d1dc37f62) és a referenciafeldolgozói mérések részleges bizonyítékok. Szigorú wire-ellenőrzés, független szolgáltatói/eszközös átvétel és pontos kiadásjelölt CI még szükséges. Nincs alap- vagy konténerséma-, API-v1-, adatbázis- vagy kötelező E02-kapuváltozás.
+
 ## V3 képprofil, helyi HTR és kiadási átadás — 2026-12-17
 
 Az opcionális [v3](/schemas/studio-image-authoring-3.schema.json) képprofil fejlett raszteres tónuskorrekciót ad a v1/v2, az eredeti forrás és a változatlan történet megőrzésével ([OMI #385](https://github.com/open-manuscript-initiative/omi/commit/399018ab2f7d42d2aa43c12c9d6e666aac6021c8) · [Studio #1542](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/9e88a201160cf39eabe673211421e367dec2e485)). A régebbi szerkesztő az ismeretlen profilt szerkesztéskor elutasítja; nyilvános kimenetbe csak a rendíció kerül.
