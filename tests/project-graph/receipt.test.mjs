@@ -15,7 +15,11 @@ test('byte equality and independent original equality are distinct observations'
   assert.equal(reviewLinkedReceipt(file, receipt).code, 'RECEIPT_MATCH');
   assert.equal(reviewLinkedReceipt(file, receipt, file.slice()).code, 'ORIGINAL_MATCH');
   assert.equal(reviewLinkedReceipt(file, receipt, Buffer.from('earlier')).code, 'ORIGINAL_MISMATCH');
-  for (const other of [Buffer.from(file.toString().replace('\n', ' ')), file.subarray(0, -1),
+  // Change exactly one byte while preserving both length and JSON content.
+  const sameSize = Buffer.from(file);
+  assert.equal(sameSize.at(-1), 0x0a);
+  sameSize[sameSize.length - 1] = 0x20;
+  for (const other of [sameSize, file.subarray(0, -1),
     Buffer.concat([Buffer.from([239, 187, 191]), file]), Buffer.from(file.toString().normalize('NFD'))])
     assert.equal(reviewLinkedReceipt(other, receipt).code, 'FILE_MISMATCH');
 });
