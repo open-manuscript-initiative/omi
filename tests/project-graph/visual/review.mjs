@@ -1,3 +1,4 @@
+import { conflictValue } from './conflict-value.mjs';
 import * as model from 'studio-model';
 import * as files from 'studio-file';
 import { Buffer, createHash } from './runtime.mjs';
@@ -55,42 +56,6 @@ function index(bytes) {
     resourceId, resourceType, schemaVersion, mediaType } };
 }
 
-// An item path refers to a base position. Insertions on either side can shift
-// the visible index. The reviewer only offers item choices for unique anchors
-// with at most one replacement between them.
-function item(field, position, base, row) {
-  const list = record => field === 'source' ? (record.source ? record.source.split(/\r?\n/) : []) : record[field];
-  const before = list(base), after = list(row);
-  const anchors = new Map(before.map((v, i) => [v, i]));
-  let start = 0;
-  for (const value of after) {
-    if (!anchors.has(value)) {
-      if (start === position) return value;
-    } else {
-      start = anchors.get(value) + 1;
-      if (start > position) return;
-    }
-  }
-}
-
-function value(fields, base, row) {
-  if (!fields.length || !row) return row;
-  const [field, group, name] = fields;
-  if (fields.length === 1) return own(row, field);
-  if (field !== 'gephi') {
-    if (field === 'source' || field === 'alternateNames')
-      return base === row ? (field === 'source' ? row.source.split(/\r?\n/) : row[field])[group]
-        : item(field, Number(group), base, row);
-    return Object.fromEntries(fields.filter(k => Object.hasOwn(row, k)).map(k => [k, row[k]]));
-  }
-  const part = own(row.gephi, group);
-  if (name === undefined) return part;
-  const v = own(part, name);
-  if (group !== 'attributes') return v;
-  const type = own(row.gephi?.attributeTypes, name);
-  if (v !== undefined || type !== undefined) return { érték: v, típus: type };
-}
-
 export function prepare([base, left, right], sourceLines) {
   const snapshots = [base, left, right].map(index);
   const request = { base, baseSha256: sha(base), revision: sha(right),
@@ -109,7 +74,7 @@ export function prepare([base, left, right], sourceLines) {
     byRecord.get(k).push(i);
     const records = rows(k);
     return { fields, group, id, reason, record: records[0],
-      values: records.map(r => value(fields, records[0], r)) };
+      values: records.map(r => conflictValue(fields, records[0], r)) };
   });
 
   function* changes(bytes) {
@@ -142,5 +107,6 @@ export function prepare([base, left, right], sourceLines) {
     return bytes ? { bytes, changes: changes(bytes) } : { code: result.code };
   }
   return { title: snapshots[0].title, cards, preview,
+    refresh: bytes => prepare([base, left, bytes], sourceLines),
     context: { reviewId: initial.reviewId, conflicts, sourceLines } };
 }

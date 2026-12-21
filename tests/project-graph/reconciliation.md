@@ -81,6 +81,42 @@ atomically. Apply rules 2–5 above to the selected alternatives, including
 the final graph check and local undo order. Keep filenames and file numbers
 out of the exported checkpoint. No reviewer identity is asserted.
 
+## Refresh after the other project file changes
+
+This is a live consumer operation under REQ-PRJ-011, 014, 015, 022, 023,
+025 and 026. Checkpoint loading still requires the exact original review ID.
+A changed input never authorizes replay of an old checkpoint.
+
+1. Keep the original validated base, local version, resource selection and
+   source-line mode fixed. Read and validate the replacement remote version.
+   An unchanged file, failed manual read, incompatible replacement or cancelled
+   refresh preserves the active comparison and redo history. Check the active
+   comparison again before exposing an asynchronous read.
+2. On confirmed replacement, compute the new comparison from those inputs.
+   Start with no decisions and no history. A linked writer detecting a stale
+   version must stop the write. It may show the newer comparison directly.
+3. Consider only active answers from the immediately preceding live comparison.
+   For each answer find a unique new conflict by record group, ID and complete
+   path. Preserve the conflict kind. Require the same three values using
+   separate JSON representations in base, local, remote order. A missing
+   value differs from null and from the empty string. A list item refers to
+   its original base position. Never match by label or displayed ordinal.
+4. Offer a decision only on an exact match, even if the earlier choice selected
+   the side that did not change. Count unmatched earlier answers separately.
+   A changed, new or previously open conflict requires a fresh decision.
+   No chaining of suggestions across versions. A changed local version, base
+   or source mode clears suggestions. Apply the 4096-conflict bound to both
+   reviews. Each Studio panel keeps its suggestions separate.
+5. Apply the selective acceptance rules above, including empty initial
+   selection, explicit replacement of a decision, validation and independent
+   undo. Bind any newly saved checkpoint to the refreshed inputs. Recheck
+   the linked file on acceptance and again before project writes. Refresh
+   does not write a project or establish provider revision guarantees.
+
+The offline reviewer retains the first two input byte sequences and asks for
+the third file again. Studio uses parsed project snapshots and its existing
+serialization rules. Their interoperability tests use Studio export bytes.
+
 ## Reproduction
 
 Run `node --test tests/project-graph/reconcile.test.mjs` after installing the
@@ -98,12 +134,18 @@ result is 176 byte-identical combined files and 472 rejected selections. The
 multiple-file extension adds 13,122 cases (two source modes, nine current
 states, two incoming files with nine states each, and nine possible selections).
 Of these, 2,960 produce byte-identical checkpoints and 10,162 must be rejected.
-An additional three-file test checks partial and split votes. The
-Studio input is pinned separately from the older graph model and validators
+An additional three-file test checks partial and split votes.
+
+Refresh adds 162 combinations of source mode, prior choices and replacement
+values for a label and a source. Each can stay unchanged, change or cease to
+conflict. Of these, 64 offer at least one previous answer. Accepting all such
+answers must yield byte-identical new checkpoints.
+
+The Studio input is pinned separately from the older graph model and validators
 used to reproduce existing assessments.
 
 To reproduce, install the OMI dependencies and run these commands from a
-trusted [Studio checkout at 6d1152a](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/6d1152a04a08d96843a0c3f62055a38b43863ffd)
+trusted [Studio checkout at a599021](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/a59902190dbcada1d05524e0a536890479632eb8)
 next to the OMI repository, using Node 24.
 
 ```sh

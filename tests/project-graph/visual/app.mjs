@@ -1,4 +1,4 @@
-import { compareDecisions, takeDecisions, groupDecisions, takeGroup, maxDecisionFiles } from '../../../scripts/reconcile-graph-decisions.mjs';
+import { previousAnswers, compareDecisions, takeDecisions, groupDecisions, takeGroup, maxDecisionFiles } from '../../../scripts/reconcile-graph-decisions.mjs';
 import { changeDecision, applyEdits, checkpointLimits, saveCheckpoint, resumeCheckpoint }
   from '../../../scripts/graph-review-checkpoint.mjs';
 import { prepare, sample, decode, limit } from './review.mjs';
@@ -74,14 +74,19 @@ function problem(code) {
   return /^[A-Z_]+$/.test(code ?? '') ? info + ' (' + code + ')' : info;
 }
 
-let review, cursor, choices, past, future, output;
+let review, cursor, choices, past, future, output, previous;
 
 function start(data, lines, demo) {
-  const next = prepare(data, lines);
+  activate(prepare(data, lines), demo);
+}
+function activate(next, demo, suggestions) {
   review = next;
+  const lines = review.context.sourceLines;
+  previous = suggestions;
+  $('previousAnswers').hidden = !previous?.eligible;
   const tooMany = review.cards.length > checkpointLimits.slots;
   $('session').hidden = !review.cards.length;
-  $('checkpoint').disabled = $('resume').disabled = tooMany;
+  $('refresh').disabled = $('checkpoint').disabled = $('resume').disabled = tooMany;
   $('hint').textContent = tooMany ? 'Döntésfájl legfeljebb 4096 ütközéshez készíthető.'
     : demo ? 'A mentett döntéseket a mintaprojekttel később is kipróbálhatod.'
     : 'A folytatáshoz őrizd meg mindhárom eredeti fájlt is.';
@@ -273,6 +278,54 @@ $('checkpoint').onclick = () => {
   }
 };
 
+let replacement;
+function clearRevision() {
+  replacement = undefined;
+  $('revisionSummary').textContent = $('revisionError').textContent = '';
+  $('revisionAccept').disabled = true;
+}
+$('refresh').onclick = () => {
+  clearRevision();
+  $('revision').showModal();
+};
+$('revisionCancel').onclick = () => $('revision').close();
+$('revision').onclose = () => {
+  $('revisionFile').value = '';
+  clearRevision();
+};
+$('revisionFile').onchange = async event => {
+  clearRevision();
+  const input = event.target;
+  const file = input.files[0];
+  if (!file) return;
+  const current = review;
+  const active = () => $('revision').open && review === current && input.files[0] === file;
+  try {
+    if (file.size > limit) throw new Error('RESOURCE_LIMIT');
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    if (!active()) return;
+    const next = current.refresh(bytes);
+    if (next.context.reviewId === current.context.reviewId) {
+      $('revisionSummary').textContent = 'A másik változat nem módosult.';
+      return;
+    }
+    const suggestions = previousAnswers(current.cards, next.cards, choices);
+    $('revisionSummary').textContent = 'Ütközések: ' + next.cards.length +
+      ' · Átvehető korábbi válaszok: ' + suggestions.eligible +
+      ' · Módosult vagy megszűnt kérdések: ' + suggestions.excluded;
+    replacement = { next, suggestions, active };
+    $('revisionAccept').disabled = false;
+  } catch (error) {
+    if (active()) $('revisionError').textContent = problem(error.code ?? error.message) +
+      ' A korábbi összevetés maradt megnyitva.';
+  }
+};
+$('revisionAccept').onclick = () => {
+  if (!replacement?.active()) return;
+  activate(replacement.next, false, replacement.suggestions);
+  $('revision').close();
+};
+
 let candidate;
 function clearCandidate() {
   candidate = undefined;
@@ -348,10 +401,10 @@ $('resumeFile').onchange = async event => {
 let decisionDiff, page, selection;
 const perPage = 20;
 function displayMode(compare) {
-  $('restoreTitle').textContent = compare ? 'Döntések összevetése' : 'Összevetés folytatása';
+  $('restoreTitle').textContent = candidate?.previous ? 'Korábbi válaszok áttekintése' : compare ? 'Döntések összevetése' : 'Összevetés folytatása';
   $('fileChoice').hidden = $('summary').hidden = compare;
   $('take').hidden = !compare;
-  $('back').hidden = !compare || !!candidate?.vectors;
+  $('back').hidden = !compare || !!candidate?.vectors || !!candidate?.previous;
   $('groupInfo').hidden = !candidate?.vectors;
   $('fill').textContent = candidate?.vectors ? 'Egyhangú válaszok kijelölése' : 'Csak a nyitottak kijelölése';
   $('restore').scrollTop = 0;
@@ -359,7 +412,15 @@ function displayMode(compare) {
   $('selective').hidden = !compare;
 }
 $('back').onclick = () => displayMode(false);
-$('compare').onclick = () => {
+$('previousAnswers').onclick = () => {
+  if (!previous?.eligible) return;
+  clearCandidate();
+  candidate = { previous: true, choices: previous.choices };
+  compare();
+  $('restore').showModal();
+};
+$('compare').onclick = compare;
+function compare() {
   decisionDiff = compareDecisions(choices, candidate.choices);
   const { available, disputed, agreed, retained } = decisionDiff;
   $('breakdown').textContent = 'Eltérő: ' + disputed.length + ' · Új válasz: ' + available.length +
@@ -368,7 +429,7 @@ $('compare').onclick = () => {
   page = 0;
   displayMode(true);
   showRows();
-};
+}
 function plannedDecisions() {
   return candidate.vectors ? takeGroup({ choices, past }, candidate.vectors, selection)
     : takeDecisions({ choices, past }, candidate.choices, selection);
@@ -448,7 +509,7 @@ function showRows() {
       showSelection();
     };
     item.append(input, el('strong', heading),
-      el('span', 'Jelenleg: ' + value(choices[i])), el('span', 'A fájlban: ' + value(candidate.choices[i]), 'proposed'));
+      el('span', 'Jelenleg: ' + value(choices[i])), el('span', (candidate.previous ? 'Korábbi válasz: ' : 'A fájlban: ') + value(candidate.choices[i]), 'proposed'));
     list.append(item);
   }
   if (candidate.vectors) syncButtons();

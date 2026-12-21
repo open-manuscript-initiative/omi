@@ -26,6 +26,8 @@ Use **Compare decisions** when another reviewer has worked on the same three ver
 
 Choose two to eight files in **Load decisions** to review them together. Bulk selection covers only open questions with the same answer in every file. Missing or conflicting answers and changes to existing choices require individual review. If any file fails verification, the current review stays intact.
 
+If the linked project changes during review, **Refresh comparison** reads the new version. **Review previous answers** offers decisions only where all three values still match. Select them explicitly. A saved decision file still requires its original inputs.
+
 <EvidenceLink file="graph-review-checkpoint-2026-12-21.json">Checkpoint assessment</EvidenceLink> · [Decision file schema](https://openmanuscript.org/schemas/graph-review-checkpoint-0.1.schema.json)
 
 ### SPEC-360 · Visual graph comparison

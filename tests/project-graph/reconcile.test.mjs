@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { saveCheckpoint, resumeCheckpoint } from '../../scripts/graph-review-checkpoint.mjs';
-import { compareDecisions, takeDecisions, groupDecisions, takeGroup } from '../../scripts/reconcile-graph-decisions.mjs';
+import { compareDecisions, takeDecisions, groupDecisions, takeGroup, previousAnswers } from '../../scripts/reconcile-graph-decisions.mjs';
 
 const context = n => ({ reviewId: 'e'.repeat(64), sourceLines: false,
   conflicts: Array.from({ length: n }, (_, i) => ({ group: 'nodes', id: String(i), fields: ['label'], reason: 'edit-edit' })) });
@@ -93,4 +93,25 @@ test('one unsupported selection invalidates the batch and keeps local redo', () 
   assert.deepEqual(result.past.map(a => a.cursor), [0, 1]);
   assert.deepEqual(result.future, []);
   assert.deepEqual(current, old);
+});
+
+test('refresh matches all three values, path, group, ID and reason, including absent values', () => {
+  const item = { group: 'nodes', id: 'a', fields: ['source', '1'], reason: 'delete-edit',
+    values: ['A', undefined, 'B'] };
+  const sibling = { ...item, id: 'b' };
+  const original = [item, sibling];
+  const next = [sibling, { ...item, id: 'new' }, item];
+  assert.deepEqual(previousAnswers(original, next, ['local', 'remote']),
+    { choices: ['remote', null, 'local'], eligible: 2, excluded: 0 });
+  for (const change of [{ id: 'x' }, { group: 'edges' }, { fields: ['source', '2'] },
+    { reason: 'edit-edit' }, { values: ['x', undefined, 'B'] }, { values: ['A', null, 'B'] },
+    { values: ['A', undefined, 'C'] }]) {
+    assert.deepEqual(previousAnswers(original, [{ ...item, ...change }], ['local', null]),
+      { choices: [null], eligible: 0, excluded: 1 });
+  }
+  assert.throws(() => previousAnswers([item, item], next, [null, null]), /CONFLICT_MISMATCH/);
+  assert.throws(() => previousAnswers(original, [item, item], [null, null]), /CONFLICT_MISMATCH/);
+  assert.throws(() => previousAnswers(original, next, ['reset', null]), /INVALID_CHECKPOINT/);
+  assert.throws(() => previousAnswers(original, next, []), /CHECKPOINT_LIMIT/);
+  assert.throws(() => previousAnswers(original, Array(4097).fill(item), [null, null]), /CHECKPOINT_LIMIT/);
 });
