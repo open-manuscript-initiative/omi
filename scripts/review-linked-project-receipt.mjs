@@ -21,8 +21,16 @@ export function reviewLinkedReceipt(file, receipt, original) {
   if (!validate(record)) return invalid;
   const sizeBytes = file.length;
   const sha256 = createHash('sha256').update(file).digest('hex');
-  if (sizeBytes !== record.sizeBytes || sha256 !== record.sha256)
-    return { outcome: 'invalid', code: 'FILE_MISMATCH', sizeBytes, sha256 };
+  if (sizeBytes !== record.sizeBytes || sha256 !== record.sha256) {
+    // A surviving backup never makes a failed primary check successful.
+    let code = 'FILE_MISMATCH';
+    if (original !== undefined) {
+      const matches = original.length === record.sizeBytes &&
+        createHash('sha256').update(original).digest('hex') === record.sha256;
+      code = matches ? 'ORIGINAL_ONLY_MATCH' : 'NEITHER_MATCH';
+    }
+    return { outcome: 'invalid', code, sizeBytes, sha256 };
+  }
   if (original && (sizeBytes !== original.length || !file.every((byte, i) => original[i] === byte)))
     return { outcome: 'invalid', code: 'ORIGINAL_MISMATCH', sizeBytes, sha256 };
   return { outcome: 'valid-within-scope', code: original ? 'ORIGINAL_MATCH' : 'RECEIPT_MATCH', sizeBytes, sha256 };

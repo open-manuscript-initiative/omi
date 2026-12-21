@@ -40,3 +40,16 @@ test('missing or oversized inputs cannot produce a match', () => {
   for (const args of [[file], [undefined, receipt], [file, new Uint8Array(receiptLimit + 1)], [large, receipt], [file, receipt, large]])
     assert.equal(reviewLinkedReceipt(...args).outcome, 'indeterminate');
 });
+
+test('diagnose both copies without upgrading a failed primary or reporting the backup digest as primary', () => {
+  const damaged = Buffer.from(file);
+  damaged[0] = 0;
+  for (const primary of [damaged, Buffer.alloc(0)]) {
+    const observation = { outcome: 'invalid', sizeBytes: primary.length,
+      sha256: createHash('sha256').update(primary).digest('hex') };
+    for (const [original, code] of [[file, 'ORIGINAL_ONLY_MATCH'], [damaged, 'NEITHER_MATCH'],
+      [Buffer.alloc(0), 'NEITHER_MATCH'], [undefined, 'FILE_MISMATCH']])
+      assert.deepEqual(reviewLinkedReceipt(primary, receipt, original), { ...observation, code });
+    assert.equal(reviewLinkedReceipt(primary, Buffer.from('{}'), file).code, 'RECEIPT_INVALID');
+  }
+});

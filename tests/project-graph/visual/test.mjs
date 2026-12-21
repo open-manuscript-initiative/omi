@@ -114,6 +114,11 @@ try {
   await putFile('#savedOriginal', projectBytes);
   await checkReceipt(/eredetivel is/);
   await putFile('#savedProject', Buffer.from(projectBytes.toString().replace(/\n$/, ' ')));
+  await checkReceipt(/Csak a külön megőrzött eredeti/);
+  assert(await page.locator('#receiptResult.error').isVisible());
+  await putFile('#savedOriginal', encode(base));
+  await checkReceipt(/Egyik fájl sem/);
+  await page.setInputFiles('#savedOriginal', []);
   await checkReceipt(/eltér az igazolásban/);
   await putFile('#savedReceipt', Buffer.from('{}'));
   await checkReceipt(/sérült/);

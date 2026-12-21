@@ -201,7 +201,7 @@ assert.deepEqual([recovered, exported], [1620, 800]);
 console.log({ recovered, exported });
 
 // Check the exact file representation used by the Studio file adapter.
-const { confirmProjectWrite } = await moduleAt('projectReadback.ts');
+const { confirmProjectWrite, reviewProjectReceipt } = await moduleAt('projectReadback.ts');
 for (const project of [base, local, remote]) {
   const written = Buffer.from(JSON.stringify(project, null, 2) + '\n');
   const record = await confirmProjectWrite(written, Buffer.from(written));
@@ -211,5 +211,17 @@ for (const project of [base, local, remote]) {
   assert.equal(await confirmProjectWrite(written, changed), undefined);
   assert.equal(reviewLinkedReceipt(changed, receipt).code, 'FILE_MISMATCH');
   assert.equal(reviewLinkedReceipt(written, receipt, changed).code, 'ORIGINAL_MISMATCH');
+  const empty = Buffer.alloc(0);
+  const duplicate = Buffer.from('{"\\u0073izeBytes":1,' + receipt.toString().slice(1));
+  for (const primary of [written, changed, empty]) {
+    for (const original of [undefined, written, changed, empty]) {
+      for (const input of [receipt, duplicate, Buffer.from([255]), Buffer.alloc(65537)]) {
+        const { outcome, ...expected } = reviewLinkedReceipt(primary, input, original);
+        assert.deepEqual(await reviewProjectReceipt(primary, input, original), expected);
+        assert.equal(outcome === 'valid-within-scope', primary === written && input === receipt &&
+          (original === undefined || original === written));
+      }
+    }
+  }
 }
-console.log('PASS linked-file receipts on all three versions');
+console.log('PASS 144 linked-file receipt comparisons across three versions');
