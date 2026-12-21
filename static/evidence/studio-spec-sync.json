@@ -1,11 +1,17 @@
 {
   "format": 1,
-  "from": "e7891ec997327db4bc951d75015a10e368238e9c",
-  "through": "82d41af73c1a926bbbe94c3a36a5c58d708e93eb",
+  "from": "82d41af73c1a926bbbe94c3a36a5c58d708e93eb",
+  "through": "aff72b32d19a25f2b6a401ec5494c95210867acf",
   "revisions": [
     {
-      "commit": "82d41af73c1a926bbbe94c3a36a5c58d708e93eb",
-      "files": 13,
+      "commit": "72bbfcc6ef587c8bdf710d0951b60b347145cbe6",
+      "files": 2,
+      "unmatched": [],
+      "unknown": []
+    },
+    {
+      "commit": "aff72b32d19a25f2b6a401ec5494c95210867acf",
+      "files": 10,
       "unmatched": [],
       "unknown": []
     }
@@ -144,19 +150,20 @@
       "sourceSha256": "22b4847ae049d64117ce163a5291cd0d61ad8094d5a077036da25b45c3d549a5",
       "hits": [
         {
-          "commit": "82d41af73c1a926bbbe94c3a36a5c58d708e93eb",
+          "commit": "72bbfcc6ef587c8bdf710d0951b60b347145cbe6",
+          "via": [
+            "OMI-SPEC-350"
+          ]
+        },
+        {
+          "commit": "aff72b32d19a25f2b6a401ec5494c95210867acf",
           "paths": [
             "e2e/mechanics.spec.ts",
-            "src/modules/mechanics/Diagram.tsx",
-            "src/modules/mechanics/ElasticPanel.tsx",
             "src/modules/mechanics/MechanicsPanel.tsx",
-            "src/modules/mechanics/StrengthDiagram.tsx",
             "src/modules/mechanics/copy.ts",
-            "src/modules/mechanics/finiteElements.ts",
-            "src/modules/mechanics/index.ts",
             "src/modules/mechanics/model.ts",
-            "src/modules/mechanics/statics.ts",
-            "src/modules/mechanics/strength.ts",
+            "src/modules/mechanics/project.ts",
+            "src/modules/researchModuleProjection.ts",
             "tests/mechanics.test.ts"
           ],
           "references": [],
@@ -175,7 +182,13 @@
       "sourceSha256": "43e0541d6c82f8092ee97de24f04444a865300c19503a2312f56d889b55b128c",
       "hits": [
         {
-          "commit": "82d41af73c1a926bbbe94c3a36a5c58d708e93eb",
+          "commit": "72bbfcc6ef587c8bdf710d0951b60b347145cbe6",
+          "via": [
+            "OMI-SPEC-350"
+          ]
+        },
+        {
+          "commit": "aff72b32d19a25f2b6a401ec5494c95210867acf",
           "via": [
             "OMI-SPEC-350"
           ]
@@ -189,10 +202,22 @@
       "sourceSha256": "114f40416c30ed363aa231790d2303479ddca921ca75d560ff6e9a4b6dded7ed",
       "hits": [
         {
-          "commit": "82d41af73c1a926bbbe94c3a36a5c58d708e93eb",
+          "commit": "72bbfcc6ef587c8bdf710d0951b60b347145cbe6",
           "via": [
             "OMI-SPEC-350"
           ]
+        },
+        {
+          "commit": "aff72b32d19a25f2b6a401ec5494c95210867acf",
+          "paths": [
+            "docs/architecture/adr-039-open-compute.md"
+          ],
+          "references": [
+            "OMI-SPEC-311",
+            "REQ-OCI-032"
+          ],
+          "tests": [],
+          "candidates": []
         }
       ]
     },
@@ -224,19 +249,24 @@
       "sourceSha256": "e7dcaf9d1c5a888ca7d04ed7197f144cb7c10bff6e1bc27d9452d26c2d289269",
       "hits": [
         {
-          "commit": "82d41af73c1a926bbbe94c3a36a5c58d708e93eb",
+          "commit": "72bbfcc6ef587c8bdf710d0951b60b347145cbe6",
+          "paths": [
+            ".github/workflows/omi-spec-impact.yml",
+            "docs/omi-spec-conformance.hu.md"
+          ],
+          "references": [],
+          "tests": [],
+          "candidates": []
+        },
+        {
+          "commit": "aff72b32d19a25f2b6a401ec5494c95210867acf",
           "paths": [
             "e2e/mechanics.spec.ts",
-            "src/modules/mechanics/Diagram.tsx",
-            "src/modules/mechanics/ElasticPanel.tsx",
             "src/modules/mechanics/MechanicsPanel.tsx",
-            "src/modules/mechanics/StrengthDiagram.tsx",
             "src/modules/mechanics/copy.ts",
-            "src/modules/mechanics/finiteElements.ts",
-            "src/modules/mechanics/index.ts",
             "src/modules/mechanics/model.ts",
-            "src/modules/mechanics/statics.ts",
-            "src/modules/mechanics/strength.ts",
+            "src/modules/mechanics/project.ts",
+            "src/modules/researchModuleProjection.ts",
             "tests/mechanics.test.ts"
           ],
           "references": [],
@@ -259,23 +289,21 @@
       "sourceSha256": "8cd43011caf090114db77d861884079158c7fabc82dcc18f431e1c29e86ee4e2",
       "hits": [
         {
-          "commit": "82d41af73c1a926bbbe94c3a36a5c58d708e93eb",
+          "commit": "aff72b32d19a25f2b6a401ec5494c95210867acf",
           "paths": [
+            "docs/architecture/adr-036-project-owned-research-data.md",
             "docs/mechanics.hu.md",
             "e2e/mechanics.spec.ts",
-            "src/modules/mechanics/Diagram.tsx",
-            "src/modules/mechanics/ElasticPanel.tsx",
             "src/modules/mechanics/MechanicsPanel.tsx",
-            "src/modules/mechanics/StrengthDiagram.tsx",
             "src/modules/mechanics/copy.ts",
-            "src/modules/mechanics/finiteElements.ts",
-            "src/modules/mechanics/index.ts",
             "src/modules/mechanics/model.ts",
-            "src/modules/mechanics/statics.ts",
-            "src/modules/mechanics/strength.ts",
+            "src/modules/mechanics/project.ts",
+            "src/modules/researchModuleProjection.ts",
             "tests/mechanics.test.ts"
           ],
-          "references": [],
+          "references": [
+            "REQ-PRJ-025"
+          ],
           "tests": [
             "e2e/mechanics.spec.ts",
             "tests/mechanics.test.ts"
