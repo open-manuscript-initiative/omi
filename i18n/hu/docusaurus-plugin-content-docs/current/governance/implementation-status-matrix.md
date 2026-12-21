@@ -12,6 +12,14 @@ A legutóbb elfogadott jelentés azokat a specifikációkat emeli ki, amelyeket 
 
 <StudioSpecChanges locale="hu" />
 
+### SPEC-360 · Párhuzamos szerkesztés és verzióütközések
+
+2026. december 21-én a referencia-ellenőrző mind a 24 próbán megfelelt. A tartó és a gráf külön módosításaiból mindkét sorrendben azonos közös változatot javasolt. Ha ugyanazt az erőforrást eltérően szerkesztették, a rendszer döntést kért. Egy korábbi verzióra adott jóváhagyást újabb változatra nem fogadott el.
+
+Öt SQLite-próbában két szerkesztő ugyanazt a verziót olvasta be, majd egyszerre kapott engedélyt a mentésre. Csak az egyik első mentés lépett érvénybe. Újranyitáskor mindkét változat megmaradt. Egy harmadik mentés után a korábbi javaslat akkor is érvényét vesztette, ha a visszavonás visszaállította a fájl eredeti tartalmát. A mérés Linuxon, helyi mintaadatokkal történt. A Stúdió élő közös szerkesztése és a felhőszolgáltatók külön vizsgálatot igényelnek.
+
+<EvidenceLink file="project-concurrency-2026-12-21.json">A párhuzamos szerkesztés vizsgálati jelentése</EvidenceLink> · [Döntési szabályok és a mérés megismétlése](https://github.com/open-manuscript-initiative/omi/tree/main/tests/project-concurrency)
+
 ### SPEC-360 · Projektarchívumok és helyi mentési visszaigazolások
 
 2026. december 21-én a referenciaolvasó mind a 21 archívumpróbán megfelelt. Az 1703 bájtos mintában a tartó adatai a projektleírásban maradtak, a gráf és az ismeretlen típusú erőforrás külön fájlba került. A projekt és mindhárom erőforrás azonosítója megmaradt. Az olvasó kibontás nélkül felismerte a hiányzó, a jegyzékből kimaradt és a módosított fájlokat.
