@@ -107,6 +107,7 @@ export function prepare([base, left, right], sourceLines) {
     return bytes ? { bytes, changes: changes(bytes) } : { code: result.code };
   }
   return { title: snapshots[0].title, cards, preview,
+    remoteCopy: () => right.slice(),
     refresh: bytes => prepare([base, left, bytes], sourceLines),
     context: { reviewId: initial.reviewId, conflicts, sourceLines } };
 }

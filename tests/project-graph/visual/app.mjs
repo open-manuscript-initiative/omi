@@ -1,4 +1,4 @@
-import { previousAnswers, compareDecisions, takeDecisions, groupDecisions, takeGroup, maxDecisionFiles } from '../../../scripts/reconcile-graph-decisions.mjs';
+import { recoverDecisions, previousAnswers, compareDecisions, takeDecisions, groupDecisions, takeGroup, maxDecisionFiles } from '../../../scripts/reconcile-graph-decisions.mjs';
 import { changeDecision, applyEdits, checkpointLimits, saveCheckpoint, resumeCheckpoint }
   from '../../../scripts/graph-review-checkpoint.mjs';
 import { prepare, sample, decode, limit } from './review.mjs';
@@ -86,7 +86,7 @@ function activate(next, demo, suggestions) {
   $('previousAnswers').hidden = !previous?.eligible;
   const tooMany = review.cards.length > checkpointLimits.slots;
   $('session').hidden = !review.cards.length;
-  $('refresh').disabled = $('checkpoint').disabled = $('resume').disabled = tooMany;
+  $('recover').disabled = $('refresh').disabled = $('checkpoint').disabled = $('resume').disabled = tooMany;
   $('hint').textContent = tooMany ? 'Döntésfájl legfeljebb 4096 ütközéshez készíthető.'
     : demo ? 'A mentett döntéseket a mintaprojekttel később is kipróbálhatod.'
     : 'A folytatáshoz őrizd meg mindhárom eredeti fájlt is.';
@@ -278,6 +278,11 @@ $('checkpoint').onclick = () => {
   }
 };
 
+$('saveCopy').onclick = () => {
+  if (window.confirm('Ez a külön másolat a másik változat teljes tartalmát megőrzi, a bizalmas jegyzetekkel és az importált adatokkal együtt. Biztonságos helyre mented a döntések mellé?'))
+    download(review.remoteCopy(), 'OMI-remote.json');
+};
+
 let replacement;
 function clearRevision() {
   replacement = undefined;
@@ -329,6 +334,7 @@ $('revisionAccept').onclick = () => {
 let candidate;
 function clearCandidate() {
   candidate = undefined;
+  $('recovered').hidden = true;
   $('fileNames').replaceChildren();
   $('groupInfo').hidden = true;
   selection = decisionDiff = undefined;
@@ -368,20 +374,7 @@ $('resumeFile').onchange = async event => {
       vectors.push(next.choices);
     }
     if (files.length > 1) {
-      const { manual, unanimous } = groupDecisions(choices, vectors);
-      candidate = { vectors };
-      decisionDiff = { disputed: manual, available: [...unanimous.keys()], unanimous };
-      $('fileNames').replaceChildren(...files.map(file => {
-        const name = el('li');
-        name.append(el('bdi', file.name));
-        return name;
-      }));
-      $('breakdown').textContent = 'Egyenként eldöntendő: ' + manual.length +
-        ' · Egyhangú válasz nyitott kérdésre: ' + unanimous.size;
-      selection = new Map();
-      page = 0;
-      displayMode(true);
-      showRows();
+      compareGroup(files, vectors);
       return;
     }
     const proposal = review.preview(next.choices);
@@ -396,6 +389,70 @@ $('resumeFile').onchange = async event => {
     $('accept').disabled = false;
   } catch (error) {
     if (active()) $('resumeError').textContent = problem(error.code ?? error.message) + ' A döntéseid változatlanok.';
+  }
+};
+function compareGroup(files, vectors) {
+  const { manual, unanimous } = groupDecisions(choices, vectors);
+  candidate = { vectors };
+  decisionDiff = { disputed: manual, available: [...unanimous.keys()], unanimous };
+  $('fileNames').replaceChildren(...files.map(file => {
+    const name = el('li');
+    name.append(el('bdi', file.name));
+    return name;
+  }));
+  $('breakdown').textContent = 'Egyenként eldöntendő: ' + manual.length +
+    ' · Egyhangú válasz nyitott kérdésre: ' + unanimous.size;
+  selection = new Map();
+  page = 0;
+  displayMode(true);
+  showRows();
+}
+
+const recovery = $('recovery'), copyInput = $('recoveryCopy'), checkpointInput = $('recoveryFiles');
+function resetRecovery() {
+  $('recoveryError').textContent = '';
+  $('recoveryCheck').disabled = !copyInput.files.length || !checkpointInput.files.length;
+}
+$('recover').onclick = () => {
+  resetRecovery();
+  recovery.showModal();
+};
+$('recoveryCancel').onclick = () => recovery.close();
+recovery.onclose = () => {
+  copyInput.value = checkpointInput.value = '';
+  resetRecovery();
+};
+copyInput.onchange = checkpointInput.onchange = resetRecovery;
+$('recoveryCheck').onclick = async () => {
+  const copy = copyInput.files[0], files = Array.from(checkpointInput.files);
+  const current = review;
+  const active = () => recovery.open && review === current && copyInput.files[0] === copy &&
+    checkpointInput.files.length === files.length && files.every((file, i) => checkpointInput.files[i] === file);
+  if (!copy || !files.length) return;
+  $('recoveryCheck').disabled = true;
+  try {
+    if (files.length > maxDecisionFiles) throw new Error('FILE_COUNT');
+    if (copy.size > limit) throw new Error('RESOURCE_LIMIT');
+    if (files.some(file => file.size > checkpointLimits.bytes)) throw new Error('CHECKPOINT_LIMIT');
+    const [remote, ...checkpoints] = await Promise.all([copy, ...files].map(async file =>
+      new Uint8Array(await file.arrayBuffer())));
+    if (!active()) return;
+    const { vectors, eligible, excluded } = recoverDecisions(current, remote, checkpoints);
+    clearCandidate();
+    if (files.length === 1) {
+      candidate = { previous: true, choices: vectors[0] };
+      compare();
+    } else compareGroup(files, vectors);
+    $('recovered').textContent = 'Átvehető korábbi válaszok: ' + eligible +
+      ' · Módosult vagy megszűnt kérdések: ' + excluded;
+    $('recovered').hidden = false;
+    recovery.close();
+    $('restore').showModal();
+  } catch (error) {
+    if (active()) {
+      $('recoveryError').textContent = problem(error.code ?? error.message) + ' A döntéseid változatlanok.';
+      $('recoveryCheck').disabled = false;
+    }
   }
 };
 let decisionDiff, page, selection;

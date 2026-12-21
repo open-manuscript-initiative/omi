@@ -28,6 +28,8 @@ Choose two to eight files in **Load decisions** to review them together. Bulk se
 
 If the linked project changes during review, **Refresh comparison** reads the new version. **Review previous answers** offers decisions only where all three values still match. Select them explicitly. A saved decision file still requires its original inputs.
 
+After reopening, **Recover earlier decisions** uses a private copy of the earlier remote project and one to eight matching decision files. Keep the original base, local version and source mode. Only unchanged questions are eligible. The optional remote copy contains the entire project.
+
 <EvidenceLink file="graph-review-checkpoint-2026-12-21.json">Checkpoint assessment</EvidenceLink> · [Decision file schema](https://openmanuscript.org/schemas/graph-review-checkpoint-0.1.schema.json)
 
 ### SPEC-360 · Visual graph comparison

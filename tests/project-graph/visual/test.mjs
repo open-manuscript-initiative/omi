@@ -380,6 +380,13 @@ try {
       document.querySelector('#revisionSummary').textContent);
   }
   const oldFile = await checkpoint();
+  page.once('dialog', d => d.accept());
+  const copyEvent = page.waitForEvent('download');
+  await click('#saveCopy');
+  const copyDownload = await copyEvent;
+  assert.equal(copyDownload.suggestedFilename(), 'OMI-remote.json');
+  const copyBytes = await readFile(await copyDownload.path());
+  assert.deepEqual(copyBytes, many[2]);
   await revision(many[2]);
   assert.match(await text('#revisionSummary'), /nem módosult/);
   assert(await page.isDisabled('#revisionAccept'));
@@ -432,6 +439,58 @@ try {
   await click('#accept');
   assert.deepEqual(graph(JSON.parse(await download())), refreshed);
   console.log('PASS refresh, cancellation, removed and changed questions, identity checks and independent undo');
+
+  // Reload removes the live suggestions. Rebuild the old comparison
+  // separately without replacing the newly opened remote file.
+  await page.reload();
+  await load([many[0], many[1], encode(later)]);
+  assert(await page.isHidden('#previousAnswers'));
+  await click('.local button');
+  await click('#undo');
+  const untouched = await checkpoint();
+  async function recover(copy, checkpoints, fail = false) {
+    await click('#recover');
+    const input = buffer => ({ name: 'same.json', mimeType: 'application/json', buffer });
+    await page.setInputFiles('#recoveryCopy', input(copy));
+    await page.setInputFiles('#recoveryFiles', checkpoints.map(input));
+    assert(await page.locator('#recovery').evaluate(d => d.scrollWidth <= d.clientWidth + 1));
+    await click('#recoveryCheck');
+    if (fail) {
+      await page.waitForFunction(() => !!document.querySelector('#recoveryError').textContent);
+      assert(await page.isVisible('#recovery'));
+      await click('#recoveryCancel');
+    } else {
+      await page.waitForSelector('#recovered');
+      assert(await page.isHidden('#accept'));
+      assert(await page.isHidden('#back'));
+      assert(await page.isDisabled('#take'));
+    }
+  }
+  await recover(encode(later), [oldFile], true);
+  await recover(copyBytes, [oldFile, newFile], true);
+  await recover(copyBytes, Array(9).fill(oldFile), true);
+  await recover(copyBytes, [oldFile]);
+  assert.match(await text('#recovered'), /válaszok: 40 .*kérdések: 2/);
+  await click('#fill');
+  assert.match(await text('#selected'), /40 .*Nyitva marad: 1/);
+  await click('#leave');
+  assert.deepEqual(await checkpoint(), untouched);
+  assert(!(await page.isDisabled('#redo')));
+  await recover(copyBytes, [oldFile, encode(large)]);
+  assert.match(await text('#recovered'), /válaszok: 40 .*kérdések: 2/);
+  await click('#fill');
+  assert.match(await text('#selected'), /39 .*Nyitva marad: 2/);
+  await click(choice(19, 'remote'));
+  await click('#take');
+  assert(await page.isDisabled('#redo'));
+  await click('#undo');
+  assert.equal(await text('#counter'), '39 / 41');
+  await click('#redo');
+  await click('#next');
+  await click('.remote button');
+  assert.deepEqual(await checkpoint(), newFile);
+  assert.deepEqual(graph(JSON.parse(await download())), refreshed);
+  console.log('PASS restart with a separate remote copy, single and group recovery, rollback and byte parity');
 
   const edge = (id, from, to) => studio.newGraphEdge(id, from, to, 'parent');
   const tree = structuredClone(base);

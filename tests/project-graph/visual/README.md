@@ -41,6 +41,13 @@ A döntésfájlt kezeld bizalmasan. A fájl a visszavont döntéseket és az ös
 3. A **Korábbi válaszok áttekintése** gomb akkor jelenik meg, ha maradt változatlan kérdés korábbi válasszal. Ellenőrizd az értékeket, jelöld ki az átvenni kívánt válaszokat, majd válaszd a **Kijelöltek átvétele** gombot. Minden átvétel külön visszavonható.
 4. Az új és a megváltozott kérdéseket külön döntsd el. A folytatáshoz ments új döntésfájlt. A régi mentéshez továbbra is az eredeti három változat szükséges.
 
+### Korábbi döntések helyreállítása újranyitás után
+
+1. Bezárás előtt mentsd el a döntéseket. Ha a másik változatot később felülírhatják, a **Másik változat mentése** gombbal ments külön példányt is. Az `OMI-remote.json` a teljes projektet, a bizalmas jegyzeteket és az importált adatokat is tartalmazhatja. Biztonságos helyen őrizd meg.
+2. Újranyitáskor töltsd be az eredeti közös alapot, az eredeti saját változatot és a másik változat friss példányát. A forrássorokat ugyanúgy kezeld, mint korábban.
+3. A **Korábbi döntések helyreállítása** ablakban válaszd ki a másik változat korábbi példányát és az ahhoz tartozó 1–8 döntésfájlt. A **Fájlok ellenőrzése** gombbal ellenőrizheted az összetartozásukat. Egyetlen hibás fájl esetén a teljes betöltés leáll.
+4. A számláló minden kérdést egyszer vesz figyelembe. Válaszd ki az átvenni kívánt válaszokat. Az eltérő vagy hiányzó válaszokat egyenként ellenőrizd. Az átvétel visszavonható, az eredeti előzményeket nem tölti be. A további munkához ments új döntésfájlt.
+
 See the [selective decision exchange profile](../reconciliation.md) for the decision table and validation rules.
 
 ## Input and trust boundaries
