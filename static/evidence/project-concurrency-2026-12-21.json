@@ -1,0 +1,594 @@
+{
+  "format": "omi-project-concurrency",
+  "version": "0.1.0",
+  "completeConformance": false,
+  "assessments": [
+    {
+      "planText": "{\"profile\":\"urn:omi:profile:case-coverage-review:0.2.0\",\"specification\":\"OMI-SPEC-360\",\"version\":\"0.3.0\",\"sourceSha256\":\"8cd43011caf090114db77d861884079158c7fabc82dcc18f431e1c29e86ee4e2\",\"scope\":{\"module\":\"org.omi.research-project\",\"schemaVersion\":\"0.1.0\",\"operation\":\"review-concurrent-inline-edits\",\"role\":\"project-consumer\",\"environment\":\"node24-linux-sqlite\",\"placement\":\"local\",\"evidence\":\"synthetic\"},\"role\":\"project-consumer\",\"sources\":{\"run.mjs\":\"1ec86121ef21ea7eea133f3d955d85bb5991f959c8e181ae9fe0db51559cf042\",\"race.mjs\":\"fdd4a5e55f57b4f7539d7b915fb5a1e5dade3de9f4252ce4c95004a3b95d43a0\",\"store.mjs\":\"ed9b28a8feee2beed321d7e31e4f03116fda91ea903a3e41bff4e4b6b8b1080d\",\"../../static/examples/research-project/mechanics-1.json\":\"de0978b68f320cdfb0171e1e8f81d28282dea4d69477c05647ecab5a91d20ecf\",\"../../scripts/review-project-conflict.mjs\":\"487b84f29160e0248eef3993b349ca2320356e78b6c3ecba9e3a81c18990221f\",\"../../scripts/review-inline-edit.mjs\":\"6a459bdbda0827c64d6ff55669463e01a8f63c4bb2790d9ddf362e68f91f92bc\",\"../../scripts/review-research-project.mjs\":\"3748641511b82d475132580b6ad592280f8261903a6e51f466d29c91120e9f7f\",\"../../scripts/parse-unique-json.mjs\":\"efca6284d0ad749db478a74f6d21c96bd26f41a022bf643f4a7c917091726ac7\",\"../../scripts/parse-unique-json-spans.mjs\":\"ebab4c23a5443667266cf274f93cfee32e6f5618a48e30eb5af35c1369662539\",\"../../static/schemas/research-project-0.1.schema.json\":\"3667ee2f3648642acc064063ca96d787ba9c6800aa4e244a463c092c16bb18d6\"},\"cases\":[{\"id\":\"disjoint\",\"requirement\":\"REQ-PRJ-026\"},{\"id\":\"reversed\",\"requirement\":\"REQ-PRJ-026\"},{\"id\":\"same-change\",\"requirement\":\"REQ-PRJ-014\"},{\"id\":\"local-no-op\",\"requirement\":\"REQ-PRJ-014\"},{\"id\":\"remote-no-op\",\"requirement\":\"REQ-PRJ-014\"},{\"id\":\"same-beam\",\"requirement\":\"REQ-PRJ-014\"},{\"id\":\"same-graph\",\"requirement\":\"REQ-PRJ-014\"},{\"id\":\"choose-local\",\"requirement\":\"REQ-PRJ-014\"},{\"id\":\"choose-remote\",\"requirement\":\"REQ-PRJ-014\"},{\"id\":\"stale-decision-token\",\"requirement\":\"REQ-PRJ-014\"},{\"id\":\"stale-decision-bytes\",\"requirement\":\"REQ-PRJ-014\"},{\"id\":\"mismatched-choice\",\"requirement\":\"REQ-PRJ-014\"},{\"id\":\"missing-revision\",\"requirement\":\"REQ-PRJ-014\"},{\"id\":\"untrusted-base\",\"requirement\":\"REQ-PRJ-014\"},{\"id\":\"foreign-project\",\"requirement\":\"REQ-PRJ-025\"},{\"id\":\"wrong-selection\",\"requirement\":\"REQ-PRJ-025\"},{\"id\":\"unsupported-target\",\"requirement\":\"REQ-PRJ-025\"},{\"id\":\"metadata-edit\",\"requirement\":\"REQ-PRJ-026\"},{\"id\":\"opaque-change\",\"requirement\":\"REQ-PRJ-026\"},{\"id\":\"backwards-clock\",\"requirement\":\"REQ-PRJ-026\"},{\"id\":\"duplicate-key\",\"requirement\":\"REQ-PRJ-015\"},{\"id\":\"truncation\",\"requirement\":\"REQ-PRJ-015\"},{\"id\":\"decimal-preserved\",\"requirement\":\"REQ-PRJ-026\"},{\"id\":\"decimal-rounded\",\"requirement\":\"REQ-PRJ-026\"}]}",
+      "run": {
+        "profile": "urn:omi:profile:case-coverage-review:0.2.0",
+        "build": "project-conflict-902367e2f5760523abced5635c9115f7e1ede47090dbe7a399c6bd4d1e6a9832",
+        "scope": {
+          "module": "org.omi.research-project",
+          "schemaVersion": "0.1.0",
+          "operation": "review-concurrent-inline-edits",
+          "role": "project-consumer",
+          "environment": "node24-linux-sqlite",
+          "placement": "local",
+          "evidence": "synthetic"
+        },
+        "planSha256": "2c2a5bb79dd17d25aff0186007973f26093e725c8ac88054e22395cdaa68d9b3",
+        "results": [
+          {
+            "caseId": "disjoint",
+            "status": "pass"
+          },
+          {
+            "caseId": "reversed",
+            "status": "pass"
+          },
+          {
+            "caseId": "same-change",
+            "status": "pass"
+          },
+          {
+            "caseId": "local-no-op",
+            "status": "pass"
+          },
+          {
+            "caseId": "remote-no-op",
+            "status": "pass"
+          },
+          {
+            "caseId": "same-beam",
+            "status": "pass"
+          },
+          {
+            "caseId": "same-graph",
+            "status": "pass"
+          },
+          {
+            "caseId": "choose-local",
+            "status": "pass"
+          },
+          {
+            "caseId": "choose-remote",
+            "status": "pass"
+          },
+          {
+            "caseId": "stale-decision-token",
+            "status": "pass"
+          },
+          {
+            "caseId": "stale-decision-bytes",
+            "status": "pass"
+          },
+          {
+            "caseId": "mismatched-choice",
+            "status": "pass"
+          },
+          {
+            "caseId": "missing-revision",
+            "status": "pass"
+          },
+          {
+            "caseId": "untrusted-base",
+            "status": "pass"
+          },
+          {
+            "caseId": "foreign-project",
+            "status": "pass"
+          },
+          {
+            "caseId": "wrong-selection",
+            "status": "pass"
+          },
+          {
+            "caseId": "unsupported-target",
+            "status": "pass"
+          },
+          {
+            "caseId": "metadata-edit",
+            "status": "pass"
+          },
+          {
+            "caseId": "opaque-change",
+            "status": "pass"
+          },
+          {
+            "caseId": "backwards-clock",
+            "status": "pass"
+          },
+          {
+            "caseId": "duplicate-key",
+            "status": "pass"
+          },
+          {
+            "caseId": "truncation",
+            "status": "pass"
+          },
+          {
+            "caseId": "decimal-preserved",
+            "status": "pass"
+          },
+          {
+            "caseId": "decimal-rounded",
+            "status": "pass"
+          }
+        ]
+      },
+      "report": {
+        "profile": "urn:omi:profile:case-coverage-review:0.2.0",
+        "scope": {
+          "module": "org.omi.research-project",
+          "schemaVersion": "0.1.0",
+          "operation": "review-concurrent-inline-edits",
+          "role": "project-consumer",
+          "environment": "node24-linux-sqlite",
+          "placement": "local",
+          "evidence": "synthetic"
+        },
+        "specification": "OMI-SPEC-360",
+        "version": "0.3.0",
+        "sourceSha256": "8cd43011caf090114db77d861884079158c7fabc82dcc18f431e1c29e86ee4e2",
+        "role": "project-consumer",
+        "build": "project-conflict-902367e2f5760523abced5635c9115f7e1ede47090dbe7a399c6bd4d1e6a9832",
+        "planSha256": "2c2a5bb79dd17d25aff0186007973f26093e725c8ac88054e22395cdaa68d9b3",
+        "coverage": "incomplete",
+        "requirements": [
+          {
+            "id": "REQ-PRJ-001",
+            "outcome": "unmapped",
+            "cases": []
+          },
+          {
+            "id": "REQ-PRJ-002",
+            "outcome": "unmapped",
+            "cases": []
+          },
+          {
+            "id": "REQ-PRJ-003",
+            "outcome": "unmapped",
+            "cases": []
+          },
+          {
+            "id": "REQ-PRJ-004",
+            "outcome": "unmapped",
+            "cases": []
+          },
+          {
+            "id": "REQ-PRJ-005",
+            "outcome": "unmapped",
+            "cases": []
+          },
+          {
+            "id": "REQ-PRJ-006",
+            "outcome": "unmapped",
+            "cases": []
+          },
+          {
+            "id": "REQ-PRJ-007",
+            "outcome": "unmapped",
+            "cases": []
+          },
+          {
+            "id": "REQ-PRJ-008",
+            "outcome": "unmapped",
+            "cases": []
+          },
+          {
+            "id": "REQ-PRJ-009",
+            "outcome": "unmapped",
+            "cases": []
+          },
+          {
+            "id": "REQ-PRJ-010",
+            "outcome": "unmapped",
+            "cases": []
+          },
+          {
+            "id": "REQ-PRJ-011",
+            "outcome": "unmapped",
+            "cases": []
+          },
+          {
+            "id": "REQ-PRJ-012",
+            "outcome": "unmapped",
+            "cases": []
+          },
+          {
+            "id": "REQ-PRJ-013",
+            "outcome": "unmapped",
+            "cases": []
+          },
+          {
+            "id": "REQ-PRJ-014",
+            "outcome": "reported-pass",
+            "cases": [
+              {
+                "caseId": "same-change",
+                "status": "pass"
+              },
+              {
+                "caseId": "local-no-op",
+                "status": "pass"
+              },
+              {
+                "caseId": "remote-no-op",
+                "status": "pass"
+              },
+              {
+                "caseId": "same-beam",
+                "status": "pass"
+              },
+              {
+                "caseId": "same-graph",
+                "status": "pass"
+              },
+              {
+                "caseId": "choose-local",
+                "status": "pass"
+              },
+              {
+                "caseId": "choose-remote",
+                "status": "pass"
+              },
+              {
+                "caseId": "stale-decision-token",
+                "status": "pass"
+              },
+              {
+                "caseId": "stale-decision-bytes",
+                "status": "pass"
+              },
+              {
+                "caseId": "mismatched-choice",
+                "status": "pass"
+              },
+              {
+                "caseId": "missing-revision",
+                "status": "pass"
+              },
+              {
+                "caseId": "untrusted-base",
+                "status": "pass"
+              }
+            ]
+          },
+          {
+            "id": "REQ-PRJ-025",
+            "outcome": "reported-pass",
+            "cases": [
+              {
+                "caseId": "foreign-project",
+                "status": "pass"
+              },
+              {
+                "caseId": "wrong-selection",
+                "status": "pass"
+              },
+              {
+                "caseId": "unsupported-target",
+                "status": "pass"
+              }
+            ]
+          },
+          {
+            "id": "REQ-PRJ-026",
+            "outcome": "reported-pass",
+            "cases": [
+              {
+                "caseId": "disjoint",
+                "status": "pass"
+              },
+              {
+                "caseId": "reversed",
+                "status": "pass"
+              },
+              {
+                "caseId": "metadata-edit",
+                "status": "pass"
+              },
+              {
+                "caseId": "opaque-change",
+                "status": "pass"
+              },
+              {
+                "caseId": "backwards-clock",
+                "status": "pass"
+              },
+              {
+                "caseId": "decimal-preserved",
+                "status": "pass"
+              },
+              {
+                "caseId": "decimal-rounded",
+                "status": "pass"
+              }
+            ]
+          },
+          {
+            "id": "REQ-PRJ-027",
+            "outcome": "unmapped",
+            "cases": []
+          },
+          {
+            "id": "REQ-PRJ-015",
+            "outcome": "reported-pass",
+            "cases": [
+              {
+                "caseId": "duplicate-key",
+                "status": "pass"
+              },
+              {
+                "caseId": "truncation",
+                "status": "pass"
+              }
+            ]
+          },
+          {
+            "id": "REQ-PRJ-016",
+            "outcome": "unmapped",
+            "cases": []
+          },
+          {
+            "id": "REQ-PRJ-017",
+            "outcome": "unmapped",
+            "cases": []
+          },
+          {
+            "id": "REQ-PRJ-018",
+            "outcome": "unmapped",
+            "cases": []
+          },
+          {
+            "id": "REQ-PRJ-019",
+            "outcome": "unmapped",
+            "cases": []
+          },
+          {
+            "id": "REQ-PRJ-020",
+            "outcome": "unmapped",
+            "cases": []
+          },
+          {
+            "id": "REQ-PRJ-021",
+            "outcome": "unmapped",
+            "cases": []
+          },
+          {
+            "id": "REQ-PRJ-022",
+            "outcome": "unmapped",
+            "cases": []
+          },
+          {
+            "id": "REQ-PRJ-023",
+            "outcome": "unmapped",
+            "cases": []
+          },
+          {
+            "id": "REQ-PRJ-024",
+            "outcome": "unmapped",
+            "cases": []
+          }
+        ]
+      }
+    },
+    {
+      "planText": "{\"profile\":\"urn:omi:profile:case-coverage-review:0.2.0\",\"specification\":\"OMI-SPEC-360\",\"version\":\"0.3.0\",\"sourceSha256\":\"8cd43011caf090114db77d861884079158c7fabc82dcc18f431e1c29e86ee4e2\",\"scope\":{\"module\":\"org.omi.research-project\",\"schemaVersion\":\"0.1.0\",\"operation\":\"conditional-write-and-retention\",\"role\":\"storage-adapter\",\"environment\":\"node24-linux-sqlite\",\"placement\":\"local\",\"evidence\":\"synthetic\"},\"role\":\"storage-adapter\",\"sources\":{\"run.mjs\":\"1ec86121ef21ea7eea133f3d955d85bb5991f959c8e181ae9fe0db51559cf042\",\"race.mjs\":\"fdd4a5e55f57b4f7539d7b915fb5a1e5dade3de9f4252ce4c95004a3b95d43a0\",\"store.mjs\":\"ed9b28a8feee2beed321d7e31e4f03116fda91ea903a3e41bff4e4b6b8b1080d\",\"../../static/examples/research-project/mechanics-1.json\":\"de0978b68f320cdfb0171e1e8f81d28282dea4d69477c05647ecab5a91d20ecf\",\"../../scripts/review-project-conflict.mjs\":\"487b84f29160e0248eef3993b349ca2320356e78b6c3ecba9e3a81c18990221f\",\"../../scripts/review-inline-edit.mjs\":\"6a459bdbda0827c64d6ff55669463e01a8f63c4bb2790d9ddf362e68f91f92bc\",\"../../scripts/review-research-project.mjs\":\"3748641511b82d475132580b6ad592280f8261903a6e51f466d29c91120e9f7f\",\"../../scripts/parse-unique-json.mjs\":\"efca6284d0ad749db478a74f6d21c96bd26f41a022bf643f4a7c917091726ac7\",\"../../scripts/parse-unique-json-spans.mjs\":\"ebab4c23a5443667266cf274f93cfee32e6f5618a48e30eb5af35c1369662539\",\"../../static/schemas/research-project-0.1.schema.json\":\"3667ee2f3648642acc064063ca96d787ba9c6800aa4e244a463c092c16bb18d6\"},\"cases\":[{\"id\":\"two-writers-disjoint\",\"requirement\":\"REQ-PRJ-014\"},{\"id\":\"two-writers-divergent\",\"requirement\":\"REQ-PRJ-014\"},{\"id\":\"third-write-before-approval\",\"requirement\":\"REQ-PRJ-014\"},{\"id\":\"explicit-choice-after-conflict\",\"requirement\":\"REQ-PRJ-014\"},{\"id\":\"same-bytes-new-revision\",\"requirement\":\"REQ-PRJ-014\"}]}",
+      "run": {
+        "profile": "urn:omi:profile:case-coverage-review:0.2.0",
+        "build": "project-conflict-902367e2f5760523abced5635c9115f7e1ede47090dbe7a399c6bd4d1e6a9832",
+        "scope": {
+          "module": "org.omi.research-project",
+          "schemaVersion": "0.1.0",
+          "operation": "conditional-write-and-retention",
+          "role": "storage-adapter",
+          "environment": "node24-linux-sqlite",
+          "placement": "local",
+          "evidence": "synthetic"
+        },
+        "planSha256": "87f3adb706ccf2f1b58a66950cd9bfacee37b01f636f559e49ebe716fba39b4a",
+        "results": [
+          {
+            "caseId": "two-writers-disjoint",
+            "status": "pass"
+          },
+          {
+            "caseId": "two-writers-divergent",
+            "status": "pass"
+          },
+          {
+            "caseId": "third-write-before-approval",
+            "status": "pass"
+          },
+          {
+            "caseId": "explicit-choice-after-conflict",
+            "status": "pass"
+          },
+          {
+            "caseId": "same-bytes-new-revision",
+            "status": "pass"
+          }
+        ]
+      },
+      "report": {
+        "profile": "urn:omi:profile:case-coverage-review:0.2.0",
+        "scope": {
+          "module": "org.omi.research-project",
+          "schemaVersion": "0.1.0",
+          "operation": "conditional-write-and-retention",
+          "role": "storage-adapter",
+          "environment": "node24-linux-sqlite",
+          "placement": "local",
+          "evidence": "synthetic"
+        },
+        "specification": "OMI-SPEC-360",
+        "version": "0.3.0",
+        "sourceSha256": "8cd43011caf090114db77d861884079158c7fabc82dcc18f431e1c29e86ee4e2",
+        "role": "storage-adapter",
+        "build": "project-conflict-902367e2f5760523abced5635c9115f7e1ede47090dbe7a399c6bd4d1e6a9832",
+        "planSha256": "87f3adb706ccf2f1b58a66950cd9bfacee37b01f636f559e49ebe716fba39b4a",
+        "coverage": "incomplete",
+        "requirements": [
+          {
+            "id": "REQ-PRJ-001",
+            "outcome": "unmapped",
+            "cases": []
+          },
+          {
+            "id": "REQ-PRJ-002",
+            "outcome": "unmapped",
+            "cases": []
+          },
+          {
+            "id": "REQ-PRJ-003",
+            "outcome": "unmapped",
+            "cases": []
+          },
+          {
+            "id": "REQ-PRJ-004",
+            "outcome": "unmapped",
+            "cases": []
+          },
+          {
+            "id": "REQ-PRJ-005",
+            "outcome": "unmapped",
+            "cases": []
+          },
+          {
+            "id": "REQ-PRJ-006",
+            "outcome": "unmapped",
+            "cases": []
+          },
+          {
+            "id": "REQ-PRJ-007",
+            "outcome": "unmapped",
+            "cases": []
+          },
+          {
+            "id": "REQ-PRJ-008",
+            "outcome": "unmapped",
+            "cases": []
+          },
+          {
+            "id": "REQ-PRJ-009",
+            "outcome": "unmapped",
+            "cases": []
+          },
+          {
+            "id": "REQ-PRJ-010",
+            "outcome": "unmapped",
+            "cases": []
+          },
+          {
+            "id": "REQ-PRJ-011",
+            "outcome": "unmapped",
+            "cases": []
+          },
+          {
+            "id": "REQ-PRJ-012",
+            "outcome": "unmapped",
+            "cases": []
+          },
+          {
+            "id": "REQ-PRJ-013",
+            "outcome": "unmapped",
+            "cases": []
+          },
+          {
+            "id": "REQ-PRJ-014",
+            "outcome": "reported-pass",
+            "cases": [
+              {
+                "caseId": "two-writers-disjoint",
+                "status": "pass"
+              },
+              {
+                "caseId": "two-writers-divergent",
+                "status": "pass"
+              },
+              {
+                "caseId": "third-write-before-approval",
+                "status": "pass"
+              },
+              {
+                "caseId": "explicit-choice-after-conflict",
+                "status": "pass"
+              },
+              {
+                "caseId": "same-bytes-new-revision",
+                "status": "pass"
+              }
+            ]
+          },
+          {
+            "id": "REQ-PRJ-025",
+            "outcome": "unmapped",
+            "cases": []
+          },
+          {
+            "id": "REQ-PRJ-026",
+            "outcome": "unmapped",
+            "cases": []
+          },
+          {
+            "id": "REQ-PRJ-027",
+            "outcome": "unmapped",
+            "cases": []
+          },
+          {
+            "id": "REQ-PRJ-015",
+            "outcome": "unmapped",
+            "cases": []
+          },
+          {
+            "id": "REQ-PRJ-016",
+            "outcome": "unmapped",
+            "cases": []
+          },
+          {
+            "id": "REQ-PRJ-017",
+            "outcome": "unmapped",
+            "cases": []
+          },
+          {
+            "id": "REQ-PRJ-018",
+            "outcome": "unmapped",
+            "cases": []
+          },
+          {
+            "id": "REQ-PRJ-019",
+            "outcome": "unmapped",
+            "cases": []
+          },
+          {
+            "id": "REQ-PRJ-020",
+            "outcome": "unmapped",
+            "cases": []
+          },
+          {
+            "id": "REQ-PRJ-021",
+            "outcome": "unmapped",
+            "cases": []
+          },
+          {
+            "id": "REQ-PRJ-022",
+            "outcome": "unmapped",
+            "cases": []
+          },
+          {
+            "id": "REQ-PRJ-023",
+            "outcome": "unmapped",
+            "cases": []
+          },
+          {
+            "id": "REQ-PRJ-024",
+            "outcome": "unmapped",
+            "cases": []
+          }
+        ]
+      }
+    }
+  ]
+}
