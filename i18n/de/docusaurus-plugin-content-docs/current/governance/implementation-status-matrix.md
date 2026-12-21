@@ -24,6 +24,8 @@ Unter **Entscheidungen laden** können Sie zwei bis acht Dateien zugleich auswä
 
 Ändert sich die verknüpfte Datei während des Vergleichs, liest **Vergleich aktualisieren** die neue Version ein. **Frühere Antworten prüfen** bietet nur Entscheidungen an, bei denen alle drei Werte unverändert sind. Bestätigen Sie die Übernahme ausdrücklich. Eine gespeicherte Entscheidungsdatei erfordert weiterhin die ursprünglichen Versionen.
 
+Nach dem erneuten Öffnen können Sie über **Frühere Entscheidungen wiederherstellen** Antworten auf unveränderte Fragen aus einer früheren Cloud-Kopie und ein bis acht passenden Entscheidungsdateien übernehmen. Basis, lokale Version und Quellenmodus müssen gleich bleiben. Die separate Kopie enthält das gesamte Projekt und ist vertraulich zu behandeln.
+
 <EvidenceLink file="graph-review-checkpoint-2026-12-21.json">Prüfbericht zum Fortsetzen</EvidenceLink> · [Schema der Entscheidungsdatei](https://openmanuscript.org/schemas/graph-review-checkpoint-0.1.schema.json)
 
 ### SPEC-360 · Visueller Vergleich von Graphen

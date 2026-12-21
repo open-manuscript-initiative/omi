@@ -117,6 +117,41 @@ The offline reviewer retains the first two input byte sequences and asks for
 the third file again. Studio uses parsed project snapshots and its existing
 serialization rules. Their interoperability tests use Studio export bytes.
 
+## Recover earlier answers after reopening
+
+This optional consumer operation reconstructs the earlier comparison using a
+separate remote project copy. It works after a restart without previous live
+state. It uses the same Draft and file versions as live refresh. A checkpoint
+alone never establishes the values of an earlier conflict.
+
+1. With explicit confirmation, allow the user to export the remote snapshot
+   used for the current review. Use the snapshot already being displayed.
+   Do not fetch a later version, replace a linked project, or put project data
+   in a checkpoint. Disclose that the separate copy includes private content
+   and raw imports. The offline tool preserves the original bytes. Studio
+   serializes the parsed snapshot with its normal two-space export, falling
+   back to compact JSON for Studio-only recovery if necessary to fit 8 MiB.
+2. Start from the current validated comparison. Accept an earlier remote copy
+   (up to 8 MiB) and one to eight earlier checkpoints (up to 512 KiB each).
+   Validate the old project and reconstruct the earlier review using the
+   current base, local version, selection and source mode. Apply the same
+   target, graph and 4096-conflict limits as for live refresh.
+3. Independently validate every checkpoint against this reconstructed review,
+   including its review identity, slot mapping and entire redo suffix. Any
+   failure rejects the set. Do not retry with swapped sides, infer a base
+   from the earlier copy or rewrite a review ID. Keep the current review,
+   decisions, undo, redo and linked file intact.
+4. Map only active answers for unchanged conflicts by the live refresh rules.
+   Count distinct previously answered questions offered and excluded across
+   the whole set. An unanswered question does not count as an exclusion.
+   Preserve omissions and disagreements between files. Apply normal selective
+   acceptance, including explicit replacement of existing answers and checks
+   against further changes to linked storage. Offer no full-history restore.
+5. Saving creates an ordinary checkpoint for the current comparison. Original
+   project copies, file names and foreign histories stay outside the new file.
+   The earlier snapshot alone is neither a verified revision nor a source of
+   reviewer identity. The old base and local version must still be available.
+
 ## Reproduction
 
 Run `node --test tests/project-graph/reconcile.test.mjs` after installing the
@@ -141,11 +176,17 @@ values for a label and a source. Each can stay unchanged, change or cease to
 conflict. Of these, 64 offer at least one previous answer. Accepting all such
 answers must yield byte-identical new checkpoints.
 
+Recovery adds 1,620 cases using the same two source modes and nine remote
+replacements with one or two original decision files. The two implementations
+must offer the same answer vectors and distinct question counts. In all 800
+cases with eligible answers the test selects a supplied side for each question,
+compares exported checkpoint bytes and reopens them under the new review ID.
+
 The Studio input is pinned separately from the older graph model and validators
 used to reproduce existing assessments.
 
 To reproduce, install the OMI dependencies and run these commands from a
-trusted [Studio checkout at a599021](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/a59902190dbcada1d05524e0a536890479632eb8)
+trusted [Studio checkout at 99adfab](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/99adfab90335bbc207f9259dc555bef4d0998fae)
 next to the OMI repository, using Node 24.
 
 ```sh

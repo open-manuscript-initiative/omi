@@ -24,6 +24,8 @@ A **Döntések betöltése** ablakban egyszerre 2–8 fájlt is kiválaszthatsz.
 
 Ha közben módosul a kapcsolt projekt, az **Összevetés frissítése** gombbal beolvashatod az új változatot. A **Korábbi válaszok áttekintése** csak akkor ajánl fel egy döntést, ha az adott kérdésnél mindhárom érték változatlan. Az átvételt külön jóvá kell hagynod. A régi döntésfájlhoz továbbra is az eredeti változatok kellenek.
 
+Újranyitás után a **Korábbi döntések helyreállítása** funkcióval a másik változat korábbi példányából és 1–8 hozzá tartozó döntésfájlból visszanyerheted a változatlan kérdésekre adott válaszokat. A közös alapot, a saját változatot és a forrássorok beállítását őrizd meg. A külön másolat a teljes projektet tartalmazza, ezért kezeld bizalmasan.
+
 <EvidenceLink file="graph-review-checkpoint-2026-12-21.json">A folytatás tesztjelentése</EvidenceLink> · [A döntésfájl sémája](https://openmanuscript.org/schemas/graph-review-checkpoint-0.1.schema.json)
 
 ### SPEC-360 · Gráfváltozatok vizuális összevetése

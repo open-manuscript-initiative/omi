@@ -1,4 +1,4 @@
-import { applyEdits, changeDecision, checkpointLimits } from './graph-review-checkpoint.mjs';
+import { applyEdits, changeDecision, checkpointLimits, resumeCheckpoint } from './graph-review-checkpoint.mjs';
 
 // Both vectors must already be in the trusted review's order. resumeCheckpoint
 // performs that mapping before any external choice can reach this operation.
@@ -91,4 +91,17 @@ export function previousAnswers(before, after, choices) {
   });
   const eligible = proposed.filter(Boolean).length;
   return { choices: proposed, eligible, excluded: choices.filter(Boolean).length - eligible };
+}
+
+// Rebuild the old review with the current base, local bytes and source mode.
+// Never validate the old checkpoints against a substituted current review ID.
+export function recoverDecisions(current, remoteBytes, checkpoints) {
+  if (!checkpoints.length || checkpoints.length > maxDecisionFiles) throw new Error('FILE_COUNT');
+  const earlier = current.refresh(remoteBytes);
+  if (!earlier.cards.length) throw new Error('REVIEW_MISMATCH');
+  const original = checkpoints.map(bytes => resumeCheckpoint(earlier.context, bytes).choices);
+  const vectors = original.map(answers => previousAnswers(earlier.cards, current.cards, answers).choices);
+  const count = rows => rows[0].reduce((n, _, i) => n + Number(rows.some(row => row[i])), 0);
+  const eligible = count(vectors);
+  return { vectors, eligible, excluded: count(original) - eligible };
 }

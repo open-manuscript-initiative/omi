@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { saveCheckpoint, resumeCheckpoint } from '../../scripts/graph-review-checkpoint.mjs';
-import { compareDecisions, takeDecisions, groupDecisions, takeGroup, previousAnswers } from '../../scripts/reconcile-graph-decisions.mjs';
+import { compareDecisions, takeDecisions, groupDecisions, takeGroup, previousAnswers, recoverDecisions } from '../../scripts/reconcile-graph-decisions.mjs';
 
 const context = n => ({ reviewId: 'e'.repeat(64), sourceLines: false,
   conflicts: Array.from({ length: n }, (_, i) => ({ group: 'nodes', id: String(i), fields: ['label'], reason: 'edit-edit' })) });
@@ -114,4 +114,26 @@ test('refresh matches all three values, path, group, ID and reason, including ab
   assert.throws(() => previousAnswers(original, next, ['reset', null]), /INVALID_CHECKPOINT/);
   assert.throws(() => previousAnswers(original, next, []), /CHECKPOINT_LIMIT/);
   assert.throws(() => previousAnswers(original, Array(4097).fill(item), [null, null]), /CHECKPOINT_LIMIT/);
+});
+
+test('recovery validates the entire earlier set, deduplicates questions and ignores inactive answers', () => {
+  const prior = context(3);
+  const old = prior.conflicts.map(c => ({ ...c, values: ['A', 'B', 'C'] }));
+  const current = {
+    refresh: () => ({ context: prior, cards: old }),
+    cards: [old[2], { ...old[1], values: ['A', 'B', 'D'] }, old[0]],
+  };
+  const state = { cursor: 0, choices: ['local', 'remote', null], past: [],
+    future: [{ cursor: 2, choice: 'local', edits: [] }] };
+  const first = saveCheckpoint(prior, state);
+  const second = saveCheckpoint({ ...prior, conflicts: prior.conflicts.toReversed() },
+    { ...state, choices: ['remote', null, 'local'], future: [] });
+  assert.deepEqual(recoverDecisions(current, null, [first, second]),
+    { vectors: [[null, null, 'local'], ['remote', null, 'local']], eligible: 2, excluded: 1 });
+  assert.equal(recoverDecisions(current, null, Array(8).fill(first)).eligible, 1);
+  const foreign = saveCheckpoint({ ...prior, reviewId: 'b'.repeat(64) }, state);
+  assert.throws(() => recoverDecisions(current, null, [first, foreign]), /REVIEW_MISMATCH/);
+  assert.throws(() => recoverDecisions(current, null, [first, new Uint8Array(524289)]), /CHECKPOINT_LIMIT/);
+  for (const files of [[], Array(9).fill(first)])
+    assert.throws(() => recoverDecisions(current, null, files), /FILE_COUNT/);
 });

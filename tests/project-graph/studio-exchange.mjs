@@ -6,14 +6,14 @@ import { createHash } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
 import * as ref from '../../scripts/graph-review-checkpoint.mjs';
-import { compareDecisions, takeDecisions, groupDecisions, takeGroup, previousAnswers } from '../../scripts/reconcile-graph-decisions.mjs';
+import { compareDecisions, takeDecisions, groupDecisions, takeGroup, previousAnswers, recoverDecisions } from '../../scripts/reconcile-graph-decisions.mjs';
 import { reviewGraphItems } from '../../scripts/review-graph-conflict.mjs';
 import { conflictValue } from './visual/conflict-value.mjs';
 import { loadStudio } from './load-studio.mjs';
 const root = pathToFileURL(resolve('src/modules/genealogy') + '/');
 const moduleAt = (file) => import(new URL(file, root).href);
 const C = await moduleAt('graphMergeCheckpoint.ts');
-const { previousAnswers: studioPrevious } = await moduleAt('refreshGraphReview.ts');
+const { previousAnswers: studioPrevious, recoverDecisions: studioRecover, comparisonCopy } = await moduleAt('refreshGraphReview.ts');
 const { reviewGraphMerge } = await moduleAt('mergeResearchGraph.ts');
 const { createGraphWorkspace, newGraphNode } = await moduleAt('model.ts');
 const { createResearchProjectFile } = await moduleAt('projectFile.ts');
@@ -33,7 +33,9 @@ const [x, y, z] = [base, local, remote].map((p) => Buffer.from(JSON.stringify(p,
 const { resourceId, resourceType, schemaVersion, mediaType } = base.resources[0];
 const selection = { projectId: base.projectId, resourceId, resourceType, schemaVersion, mediaType };
 let groupPass = 0, groupBlocked = 0;
-let refreshed = 0, refreshFiles = 0;
+let refreshed = 0, refreshFiles = 0, recovered = 0, exported = 0;
+const copy = new File([comparisonCopy(remote)], 'old.json');
+assert.deepEqual(Buffer.from(await copy.arrayBuffer()), z);
 function cards(conflicts, right) {
   return conflicts.map(c => {
     const rows = [base, local, right].map(project =>
@@ -71,7 +73,8 @@ for (const sourceLines of [true, false]) {
       values.map(async (b) => {
         const decisions = { ...C.emptyDecisions(), initial: [a, b] };
         const checkpoint = Buffer.from(await C.saveDecisions(ctx, decisions));
-        return { d: await C.loadDecisions(ctx, checkpoint), r: ref.resumeCheckpoint(reference, checkpoint) };
+        return { d: await C.loadDecisions(ctx, checkpoint), r: ref.resumeCheckpoint(reference, checkpoint),
+          checkpoint, file: new File([checkpoint], 'same.json') };
       }),
     ),
   );
@@ -91,6 +94,35 @@ for (const sourceLines of [true, false]) {
     const newCards = cards(updated.conflicts ?? [], latest);
     const fresh = { ...ctx, remote: latest, conflicts: reviewGraphMerge(base, local, latest, [], sourceLines).conflicts };
     assert.equal(newCards.length, fresh.conflicts.length);
+    const current = {
+      cards: newCards,
+      refresh: earlier => {
+        assert.deepEqual(earlier, z);
+        return { cards: oldCards, context: reference };
+      },
+    };
+    for (const first of cases) for (const second of [null, ...cases]) {
+      const group = second ? [first, second] : [first];
+      const offer = recoverDecisions(current, z, group.map(c => c.checkpoint));
+      const actual = await studioRecover(fresh, copy, group.map(c => c.file));
+      assert.deepEqual(actual, offer);
+      recovered++;
+      if (!offer.eligible) continue;
+      const selected = new Map();
+      for (const vector of offer.vectors) vector.forEach((value, i) => {
+        if (value && !selected.has(i)) selected.set(i, value);
+      });
+      const blank = { choices: newCards.map(() => null), past: [] };
+      const indices = new Set(selected.keys());
+      const plan = second ? takeGroup(blank, offer.vectors, selected)
+        : takeDecisions(blank, offer.vectors[0], indices);
+      const state = second ? C.takeGroup(C.emptyDecisions(), actual.vectors, selected)
+        : C.takeDecisions(C.emptyDecisions(), { ...C.emptyDecisions(), initial: actual.vectors[0] }, indices);
+      const file = ref.saveCheckpoint({ ...updated, sourceLines }, plan);
+      assert.equal(await C.saveDecisions(fresh, state), Buffer.from(file).toString());
+      assert.deepEqual(await C.loadDecisions(fresh, file), state);
+      exported++;
+    }
     for (const { r } of cases) {
       const offer = previousAnswers(oldCards, newCards, r.choices);
       const actual = studioPrevious(base, local, remote, latest, r.choices, sourceLines);
@@ -164,3 +196,5 @@ assert.deepEqual([groupPass, groupBlocked], [2960, 10162]);
 console.log({ groupPass, groupBlocked, total: groupPass + groupBlocked });
 assert.deepEqual([refreshed, refreshFiles], [162, 64]);
 console.log({ refreshed, refreshFiles });
+assert.deepEqual([recovered, exported], [1620, 800]);
+console.log({ recovered, exported });
