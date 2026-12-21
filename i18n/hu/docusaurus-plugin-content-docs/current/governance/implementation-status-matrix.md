@@ -26,6 +26,8 @@ Ha közben módosul a kapcsolt projekt, az **Összevetés frissítése** gombbal
 
 Újranyitás után a **Korábbi döntések helyreállítása** funkcióval a másik változat korábbi példányából és 1–8 hozzá tartozó döntésfájlból visszanyerheted a változatlan kérdésekre adott válaszokat. A közös alapot, a saját változatot és a forrássorok beállítását őrizd meg. A külön másolat a teljes projektet tartalmazza, ezért kezeld bizalmasan.
 
+Az első döntéstől a Stúdió és az offline összevető hét napra menti az előzményeket ezen az eszközön. Váratlan bezárás után ugyanabban a profilban nyisd meg ugyanazokat a változatokat azonos forráskezeléssel. A **Helyi mentés áttekintése** gombbal ellenőrizheted az utolsó befejezett mentést, majd folytathatod a munkát vagy átveheted a kiválasztott válaszokat. A kapcsolt projekt változatlan marad. Biztonsági másolatként őrizz meg külön döntésfájlt.
+
 <EvidenceLink file="graph-review-checkpoint-2026-12-21.json">A folytatás tesztjelentése</EvidenceLink> · [A döntésfájl sémája](https://openmanuscript.org/schemas/graph-review-checkpoint-0.1.schema.json)
 
 ### SPEC-360 · Gráfváltozatok vizuális összevetése

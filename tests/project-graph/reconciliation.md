@@ -152,6 +152,33 @@ alone never establishes the values of an earlier conflict.
    The earlier snapshot alone is neither a verified revision nor a source of
    reviewer identity. The old base and local version must still be available.
 
+## Device recovery after an unexpected close
+
+1. Keep at most one local checkpoint per exact comparison and source mode in
+   each storage scope. Studio additionally separates accounts, workspaces and
+   the tree and network panels. The offline tool uses the browser profile and
+   origin and its own namespace. Scope identifiers are opaque. The only other
+   stored values are a write time and revision token. Keep the profile private.
+2. Start saving with the first decision. Include focus changes, undo, redo,
+   resets and accepted imports. Serialize writes and coalesce queued edits.
+   Report success only when the transaction completes. An interrupted write
+   may leave the last committed checkpoint. Never rely on a shutdown event.
+3. On reopening, leave the review unanswered and suspend writes if a saved
+   copy exists. Check the full checkpoint against the reconstructed review.
+   Show progress, history and graph status. Offer full resume or selective
+   acceptance. Require explicit confirmation. Check the stored revision and
+   data again before acceptance. Studio also verifies the linked copy twice.
+   Do not synchronize, apply the merge or change the project on recovery.
+4. Cancel preserves both versions. Require confirmation to delete a save.
+   After deletion the next edit starts a new save. Check the previously read
+   revision in the same transaction as each write or deletion. A stale window
+   must stop writing and warn the user. An unavailable store must leave the
+   manual decision file workflow usable.
+5. Reject copies seven days after the last write and remove expired entries
+   on opening a supported comparison. Profile cleanup or eviction can remove
+   them sooner. Keep manual backups for portability, changed inputs or longer
+   retention. These local checks make no provider durability claim.
+
 ## Reproduction
 
 Run `node --test tests/project-graph/reconcile.test.mjs` after installing the
@@ -186,7 +213,7 @@ The Studio input is pinned separately from the older graph model and validators
 used to reproduce existing assessments.
 
 To reproduce, install the OMI dependencies and run these commands from a
-trusted [Studio checkout at 99adfab](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/99adfab90335bbc207f9259dc555bef4d0998fae)
+trusted [Studio checkout at 7e19e75](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/7e19e75b50d5bcc076a148707b4409e2f16fd052)
 next to the OMI repository, using Node 24.
 
 ```sh

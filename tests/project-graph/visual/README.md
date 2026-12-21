@@ -10,9 +10,17 @@ Download the `SPEC-360-visual-review` artifact from a successful [Core model rev
 4. A **Döntés törlése** újranyitja az adott kérdést. Az **Alaphelyzet** az összes döntést törli. Mindkét művelet visszavonható a Ctrl+Z billentyűkkel, majd megismételhető a Ctrl+Y vagy a Ctrl+Shift+Z használatával. Macen a Command billentyű is használható. Új döntéskor a korábban visszavont lépések már nem ismételhetők meg.
 5. Ellenőrizd a **Teljes JSON** nézetet. Ha minden kérdést eldöntöttél, és az eredmény érvényes, a **Másolat letöltése** külön fájlt készít. A visszavonás a már letöltött másolatot nem módosítja.
 
-### Félbehagyott összevezetés folytatása
+### Automatikus helyi mentés és helyreállítás
 
-1. Bezárás, újratöltés vagy másik összevetés megnyitása előtt válaszd a **Döntések mentése** gombot. Az `OMI-dontesek.json` fájl az éppen kijelölt kérdést, a döntéseket és legfeljebb 1024 lépést őriz meg. Automatikus mentés nincs.
+Az első döntéstől kezdve a program a böngésző helyi tárába menti a válaszokat, a kijelölt kérdést és az előzményeket. Figyeld a mentés állapotát. Váratlan bezárás után az utolsó befejezett mentés állítható helyre. Ugyanabban a böngészőprofilban nyisd meg ezt a HTML-fájlt, majd ugyanazt a három fájlt azonos sorrendben és forráskezeléssel. A mintaprojekt azonnal elérhető.
+
+A **Helyi mentés áttekintése** gombbal ellenőrizd a döntéseket. A **Folytatás** az előzményeket is visszaállítja. A **Döntések összevetése** ablakban egyenként választhatsz. A korábbi mentés átvételéig vagy törléséig az automatikus mentés szünetel. A **Helyi mentés törlése** után a következő szerkesztés új mentést indít.
+
+A mentés az utolsó írástól számított hét napig használható. A lejárt példányokat a program a következő összevetés megnyitásakor törli. A böngésző tárhelyének ürítése, a privát mód vagy a helyi HTML-fájlokra vonatkozó korlátozások miatt a mentés korábban is elveszhet. Megosztott gépen a böngészőprofilhoz hozzáférők a mentéshez is hozzáférhetnek.
+
+### Külön döntésfájl megőrzése és betöltése
+
+1. Bezárás, újratöltés vagy másik összevetés megnyitása előtt válaszd a **Döntések mentése** gombot. Az `OMI-dontesek.json` fájl az éppen kijelölt kérdést, a döntéseket és legfeljebb 1024 lépést őriz meg.
 2. Őrizd meg a három eredeti fájlt is. A folytatáshoz nyisd meg őket változatlanul, ugyanabban a sorrendben és a forrássorok eredeti beállításával. A mintaprojekthez mentett döntéseket az oldal újranyitásakor rögtön betöltheted.
 3. Válaszd a **Döntések betöltése** gombot, majd a mentett döntésfájlt. Ellenőrizd az összesítést. A **Folytatás** lecseréli az aktuális döntéseket és előzményeket. Ha ezeket is megőriznéd, előbb mentsd el őket külön. Megszakításkor vagy hibás fájl esetén minden marad a régiben.
 4. Nézd át az előnézetet és a nyitott kérdéseket. Hibás kapcsolatokat eredményező döntéseket is elmenthetsz későbbi javításra. Az összevezetett projektet csak a hibák kijavítása után töltheted le.
@@ -54,7 +62,7 @@ See the [selective decision exchange profile](../reconciliation.md) for the deci
 
 Use three UTF-8 research project JSON envelopes (0.1.0, up to 8 MiB each) with one inline genealogy graph each. The same project and resource IDs must be present in all three. The [item review rules](../README.md#item-level-decisions) apply. Preserve the bytes outside the selected inline payload and UTC update timestamp, including formatting. Graph metadata and the relative order of retained records must remain stable.
 
-The user supplies the common ancestor. The digests bind decisions to this local comparison only. They do not authenticate ancestry or establish a remote revision. No storage adapter, import execution, browser persistence, server write or live Studio session is involved. Keep the original inputs. Failed loads leave the previous session intact. Invalid combinations clear the proposal and disable project download. The full JSON shows the actual candidate text. Project download uses the reviewer's original bytes, including any BOM.
+The user supplies the common ancestor. The digests bind decisions to this local comparison only. They do not authenticate ancestry or establish a remote revision. Only the decision checkpoint and local storage metadata persist in IndexedDB. No project upload, import execution, server write or live Studio session is involved. Keep the original inputs. Failed loads leave the previous session intact. Invalid combinations clear the proposal and disable project download. The full JSON shows the actual candidate text. Project download uses the reviewer's original bytes, including any BOM.
 
 ## Experimental decision file 0.1.0
 
@@ -68,14 +76,14 @@ The [schema](../../../static/schemas/graph-review-checkpoint-0.1.schema.json) an
 
 ## Reproduce
 
-From the repository root, use Node 24, a current Chrome or Chromium and the Studio checkout specified in [studio.json](../studio.json).
+From the repository root, use Node 24, a current Chrome or Chromium and the Studio checkout specified in [studio.json](../studio.json). For the shared device store, use a second checkout in `../exchange-studio` at the [decision exchange revision](../reconciliation.md#reproduction).
 
 ```sh
 npm ci --ignore-scripts
 node tests/project-graph/checkpoint.mjs ../open-manuscript-studio > checkpoint-review.json
 cmp static/evidence/graph-review-checkpoint-2026-12-21.json checkpoint-review.json
 npm ci --ignore-scripts --prefix tests/project-graph/visual
-node tests/project-graph/visual/build.mjs ../open-manuscript-studio OMI-SPEC-360-osszevezetes.html
+node tests/project-graph/visual/build.mjs ../open-manuscript-studio OMI-SPEC-360-osszevezetes.html ../exchange-studio
 CHROME_BIN="$(command -v google-chrome)" node tests/project-graph/visual/test.mjs ../open-manuscript-studio OMI-SPEC-360-osszevezetes.html
 ```
 

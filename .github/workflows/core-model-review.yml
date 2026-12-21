@@ -124,7 +124,7 @@ jobs:
         uses: actions/checkout@v5
         with:
           repository: open-manuscript-initiative/open-manuscript-studio
-          ref: 99adfab90335bbc207f9259dc555bef4d0998fae
+          ref: 7e19e75b50d5bcc076a148707b4409e2f16fd052
           path: exchange-studio
           persist-credentials: false
           sparse-checkout: |
@@ -138,7 +138,7 @@ jobs:
       - name: Build and exercise the offline visual reviewer in Chrome
         run: |
           npm ci --ignore-scripts --prefix tests/project-graph/visual
-          node tests/project-graph/visual/build.mjs graph-studio OMI-SPEC-360-osszevezetes.html
+          node tests/project-graph/visual/build.mjs graph-studio OMI-SPEC-360-osszevezetes.html exchange-studio
           CHROME_BIN="$(command -v google-chrome)" node tests/project-graph/visual/test.mjs graph-studio OMI-SPEC-360-osszevezetes.html
       - uses: actions/upload-artifact@v4
         with:
