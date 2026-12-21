@@ -16,6 +16,14 @@ The latest accepted Studio interval highlights specifications for editorial revi
 
 <StudioSpecChanges locale="en" />
 
+### SPEC-360 · Project archives and local save receipts
+
+On 21 December 2026 the reference reader passed 21 archive checks. The 1,703-byte sample kept the beam inline and stored the graph and an unknown resource as separate files. The project ID and all three resource IDs survived. The reader detected missing, undeclared and changed files without extracting them.
+
+All 11 local readback checks passed. A separate process wrote and synchronized the file. The consumer compared the receipt and reopened bytes with the original. It rejected an older revision even when paired with its own matching receipt. These results cover a restricted ZIP profile on Linux. Studio archive support, cloud saves and recovery after power loss remain unverified.
+
+<EvidenceLink file="project-archive-2026-12-21.json">Archive and receipt report</EvidenceLink> · [Profile and reproduction](https://github.com/open-manuscript-initiative/omi/tree/main/tests/project-archive)
+
 ### SPEC-360 · Nextcloud restart
 
 On 21 December 2026 the [Studio WebDAV adapter](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/72bbfcc6ef587c8bdf710d0951b60b347145cbe6/server/src/cloud/providers/webdav/WebDavProvider.ts) passed eight checks against an isolated Nextcloud 33.0.12.2 instance. After a container restart, two accounts retrieved distinct objects with the same name. The recovery check rejected a truncated backup and a different project. The mechanics adapter reopened the verified mixed project in a new local process.

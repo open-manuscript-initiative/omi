@@ -21,6 +21,10 @@ on:
       - 'scripts/run-research-project-coverage.mjs'
       - 'scripts/review-research-project.mjs'
       - 'scripts/review-inline-edit.mjs'
+      - 'scripts/review-project-archive.mjs'
+      - 'scripts/read-project-members.py'
+      - 'scripts/container-archive-review.py'
+      - 'tests/project-archive/**'
       - 'tests/project-recovery/**'
       - 'tests/project-recovery.test.mjs'
       - 'static/schemas/module-assessment-scope-1.schema.json'
@@ -73,6 +77,29 @@ on:
 permissions:
   contents: read
 jobs:
+  project-archive:
+    name: SPEC-360 archive integrity and local readback
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci --ignore-scripts
+      - run: python3 -B -m unittest discover -s tests -p container_archive_review_test.py
+      - run: node --test tests/project-archive/limits.test.mjs
+      - name: Reproduce both scoped assessments and compare the published evidence
+        run: |
+          node tests/project-archive/run.mjs > archive-review.json
+          cmp static/evidence/project-archive-2026-12-21.json archive-review.json
+
   project-recovery:
     name: SPEC-360 Studio project recovery
     runs-on: ubuntu-latest
