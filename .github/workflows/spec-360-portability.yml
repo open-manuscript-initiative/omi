@@ -1,0 +1,119 @@
+name: SPEC-360 browser and cloud recovery
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/spec-360-portability.yml'
+      - 'tests/project-recovery/**'
+      - 'tests/project-portability.test.mjs'
+      - 'static/examples/research-project/**'
+      - 'static/evidence/project-portability-*.json'
+      - 'static/schemas/research-project-*.json'
+      - 'static/schemas/module-assessment-*.json'
+      - 'docs/specifications/research-project-model.md'
+      - 'scripts/review-inline-edit.mjs'
+      - 'scripts/review-research-project.mjs'
+      - 'scripts/review-case-coverage.mjs'
+      - 'scripts/spec-requirement-inventory.mjs'
+      - 'scripts/parse-unique-json.mjs'
+      - 'package-lock.json'
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sender:
+    name: Browser persistence and WebDAV conflict handling
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    outputs:
+      digest: ${{ steps.receipt.outputs.digest }}
+      bytes: ${{ steps.receipt.outputs.bytes }}
+      object: ${{ steps.receipt.outputs.object }}
+    steps:
+      - &checkout
+        uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - &node
+        uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            tests/project-recovery/browser/package-lock.json
+      - &python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - &install
+        name: Install the test harness
+        run: |
+          npm ci --ignore-scripts
+          npm ci --ignore-scripts --prefix tests/project-recovery/browser
+          python3 -m pip install --no-deps -r tests/project-recovery/browser/requirements.txt
+          echo "CHROME_BIN=$(command -v google-chrome)" >> "$GITHUB_ENV"
+      - &studio
+        uses: actions/checkout@v5
+        with:
+          repository: open-manuscript-initiative/open-manuscript-studio
+          ref: 72bbfcc6ef587c8bdf710d0951b60b347145cbe6
+          path: studio
+          persist-credentials: false
+          sparse-checkout: |
+            src/modules/mechanics
+            src/schemas/generated
+            src/services
+      - name: Save and export a synthetic project in a persistent profile
+        run: node tests/project-recovery/browser/run.mjs send studio out
+      - id: receipt
+        name: Pass the expected digest and size separately
+        run: |
+          echo "object=spec-360-project-$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+          echo "digest=$(sha256sum out/project.json | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+          echo "bytes=$(stat -c%s out/project.json)" >> "$GITHUB_OUTPUT"
+      - id: upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: spec-360-project-${{ github.run_attempt }}
+          path: out/project.json
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: spec-360-send-${{ github.run_attempt }}
+          path: out/send.json
+          if-no-files-found: error
+          retention-days: 14
+
+  recipient:
+    name: Restore cloud artifact on a fresh runner
+    needs: sender
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - *checkout
+      - *node
+      - *python
+      - *install
+      - *studio
+      - name: Download only the sender's project, without its profile or report
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ needs.sender.outputs.object }}
+          path: incoming
+      - name: Verify the transfer and reopen the project in an empty profile
+        env:
+          SIZE: ${{ needs.sender.outputs.bytes }}
+          DIGEST: ${{ needs.sender.outputs.digest }}
+        run: node tests/project-recovery/browser/run.mjs receive studio out incoming/project.json "$DIGEST" "$SIZE"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: spec-360-receive-${{ github.run_attempt }}
+          path: out/receive.json
+          if-no-files-found: error
+          retention-days: 14

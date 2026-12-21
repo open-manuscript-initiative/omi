@@ -16,11 +16,25 @@ The latest accepted Studio interval highlights specifications for editorial revi
 
 <StudioSpecChanges locale="en" />
 
+### SPEC-360 · Browser and cloud recovery
+
+On 21 December 2026 two [GitHub Actions jobs](https://github.com/open-manuscript-initiative/omi/actions/runs/50729652418) ran 17 cases with Chrome 159 on Linux. All passed. The first job exported a synthetic 1,127-byte project. The second downloaded it from GitHub Actions artifact storage, checked its size and SHA-256 against a separate receipt, and restored it in an empty profile. After another restart the edited beam, graph and unknown resource matched the expected revision.
+
+| Scope | Passed | Observation |
+|---|---:|---|
+| Browser | 5/5 | Restart, separate storage keys, exhausted quota, corrupt entry and complete export. |
+| Local WebDAV | 5/5 | A disconnected write kept the local copy. A stale conditional write returned HTTP 412 and both revisions survived. |
+| Cloud transfer | 7/7 | Rejected truncated, modified, foreign and stale backups before replacing local data. |
+
+The Studio adapter ran with a reference transport. This covers parts of REQ-PRJ-010, 011, 013, 014, 026 and 027. It does not certify hosted WebDAV, OneDrive, Dropbox, Google Drive, the full Studio UI or recovery from power loss.
+
+<EvidenceLink file="project-portability-send-2026-12-21.json">Sender report</EvidenceLink> · <EvidenceLink file="project-portability-receive-2026-12-21.json">Recipient report</EvidenceLink> · [Reproduction steps](https://github.com/open-manuscript-initiative/omi/tree/main/tests/project-recovery/browser)
+
 ### SPEC-360 · Project recovery after a process restart
 
 On 21 December 2026 the [Studio mechanics adapter](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/72bbfcc6ef587c8bdf710d0951b60b347145cbe6/src/modules/mechanics/project.ts) passed 13 cases on Linux with Node 24 and file-backed Web Storage. After a forced stop between writing a second project and selecting it, the previous project reopened. A beam edit preserved the graph and the unknown resource. Six damaged or missing entries produced errors without opening the fallback project.
 
-The cases cover parts of REQ-PRJ-011, 026 and 027. The SPEC-350 assessment applies only to this adapter revision and synthetic local data. Browser, cloud and power-loss recovery remain untested. <EvidenceLink file="project-recovery-2026-12-21.json">Recovery report</EvidenceLink> · [Reproduction steps](https://github.com/open-manuscript-initiative/omi/tree/main/tests/project-recovery).
+The cases cover parts of REQ-PRJ-011, 026 and 027. The SPEC-350 assessment applies only to this adapter revision and synthetic local data. The earlier process test excluded browsers, cloud storage and power loss. <EvidenceLink file="project-recovery-2026-12-21.json">Recovery report</EvidenceLink> · [Reproduction steps](https://github.com/open-manuscript-initiative/omi/tree/main/tests/project-recovery).
 
 ## Current specification versions — 2026-12-20
 
