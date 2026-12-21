@@ -182,8 +182,15 @@ export async function readStatusSnapshot(path) {
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const output = resolve(process.argv[2] || '.generated/spec-status.json');
-  const snapshot = await collectStatus({execute: process.argv.includes('--execute')});
-  await mkdir(dirname(output), {recursive: true});
-  await writeFile(output, JSON.stringify(snapshot, null, 2) + '\n');
+  if (process.argv[2] === '--plugin-json') {
+    // Read-only, native-ESM bridge for Docusaurus's synchronous plugin loader.
+    // CI snapshots still pass the full checkout and result validation.
+    const snapshot = process.argv[3] ? await readStatusSnapshot(process.argv[3]) : await collectStatus();
+    process.stdout.write(JSON.stringify(snapshot) + '\n');
+  } else {
+    const output = resolve(process.argv[2] || '.generated/spec-status.json');
+    const snapshot = await collectStatus({execute: process.argv.includes('--execute')});
+    await mkdir(dirname(output), {recursive: true});
+    await writeFile(output, JSON.stringify(snapshot, null, 2) + '\n');
+  }
 }

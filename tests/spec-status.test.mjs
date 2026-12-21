@@ -1,6 +1,11 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { spawnSync } from 'node:child_process';
+import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
+import { mkdtemp, writeFile, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { collectRequirementInventory } from '../scripts/spec-requirement-inventory.mjs';
 import { composeStatus, collectStatus, interpretTap } from '../scripts/build-spec-status.mjs';
 import { suitesBySpec } from '../scripts/spec-status-suites.mjs';
@@ -82,4 +87,32 @@ test('historic case counts cannot become full coverage and separate shared suite
   const graph = report.models.find(m => m.identifier === 'OMI-SPEC-360');
   assert.ok(graph.evidence.some(e => e.kind === 'scoped-observation' && e.cases?.pass > 0));
   assert.notEqual(graph.implementation, 'complete');
+});
+
+
+// Match the website's synchronous plugin loader rather than a native import,
+// which would not catch top-level await in a transitive CLI import.
+test('Docusaurus jiti loader reads native ESM status and validates CI snapshots', async () => {
+  const require = createRequire(import.meta.url);
+  const jiti = require('jiti');
+  const load = (jiti.createJiti || jiti)(fileURLToPath(import.meta.url), {interopDefault: true});
+  const factory = load(fileURLToPath(new URL('../plugins/spec-status/index.js', import.meta.url)));
+  const plugin = (factory.default || factory)({siteDir: fileURLToPath(new URL('../', import.meta.url))});
+  const expected = await collectStatus();
+  const old = process.env.OMI_SPEC_STATUS_REPORT;
+  const dir = await mkdtemp(join(tmpdir(), 'omi-status-test-'));
+  const file = join(dir, 'snapshot.json');
+  try {
+    delete process.env.OMI_SPEC_STATUS_REPORT;
+    assert.deepEqual(await plugin.loadContent(), expected);
+    await writeFile(file, JSON.stringify(expected));
+    process.env.OMI_SPEC_STATUS_REPORT = file;
+    assert.deepEqual(await plugin.loadContent(), expected);
+    await writeFile(file, JSON.stringify({...expected, commit: 'f'.repeat(40)}));
+    await assert.rejects(() => plugin.loadContent(), /AssertionError/);
+  } finally {
+    if (old === undefined) delete process.env.OMI_SPEC_STATUS_REPORT;
+    else process.env.OMI_SPEC_STATUS_REPORT = old;
+    await rm(dir, {recursive: true, force: true});
+  }
 });
