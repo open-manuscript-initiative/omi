@@ -9,6 +9,10 @@ Download the `SPEC-360-visual-review` artifact from a successful [Core model rev
 3. Ha a mentéskor független másolatot is megőriztél, válaszd ki harmadik fájlként. Így az is kiderül, ha a fájl és az igazolás összetartozik, de másik változatra vonatkozik.
 4. Kattints az **Ellenőrzés** gombra. A program megmutatja a bájtok számát, a lenyomatot és az eredményt. A művelet a nyitott összevetést és a helyi döntéseket érintetlenül hagyja.
 
+Ha csak a külön megőrzött eredeti egyezik az igazolással, tedd félre azt a példányt. A program ilyenkor is hibát jelez a vizsgált projektfájlra. A kijelzett méret és lenyomat mindig ehhez a projektfájlhoz tartozik. Eltérést későbbi szerkesztés is okozhat. Az ellenőrzés egyik példányt sem írja felül.
+
+A Stúdióban a **Mentési igazolás ellenőrzése** résznél közvetlenül a kapcsolt fájlt is újraolvashatod. A kapcsolat nélkül kiválasztott fájlokat a Stúdió nem importálja.
+
 Az [igazolás](../linked-readback.md) az adott fájl visszaolvasásáról szól. A felhőszolgáltató távoli példányának meglétét külön kell ellenőrizni.
 
 ## Használat

@@ -709,6 +709,8 @@ const check = $('receiptCheck');
 const receiptMessages = {
   RECEIPT_INVALID: 'Az igazolás sérült vagy nem támogatott formátumú.',
   RESOURCE_LIMIT: 'A kiválasztott fájl túl nagy.',
+  ORIGINAL_ONLY_MATCH: 'Csak a külön megőrzött eredeti egyezik az igazolással. Helyreállítás előtt tedd félre ezt a példányt.',
+  NEITHER_MATCH: 'Egyik fájl sem egyezik az igazolással.',
   FILE_MISMATCH: 'A fájl mérete vagy lenyomata eltér az igazolásban szereplőtől.',
   ORIGINAL_MISMATCH: 'Az igazolás illik a mentett fájlhoz, de a külön megőrzött eredeti eltér.',
   RECEIPT_MATCH: 'A fájl mérete és lenyomata egyezik az igazolással.',
@@ -742,7 +744,7 @@ check.onclick = async () => {
     const result = tooLarge ? { code: 'RESOURCE_LIMIT' } : reviewLinkedReceipt(...data);
     report.className = result.outcome === 'valid-within-scope' ? 'ready' : 'error';
     report.textContent = receiptMessages[result.code] + (result.sha256
-      ? '\n' + result.sizeBytes + ' bájt · SHA-256\n' + result.sha256 : '');
+      ? '\nMentett projektfájl · ' + result.sizeBytes + ' bájt · SHA-256\n' + result.sha256 : '');
   } catch {
     if (request !== receiptRequest) return;
     report.className = 'error';

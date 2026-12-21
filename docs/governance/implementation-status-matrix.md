@@ -20,6 +20,8 @@ The latest accepted Studio interval highlights specifications for editorial revi
 
 Studio compares the selected file byte for byte after writing. **Save write receipt** exports the size and SHA-256 digest. The [offline checker](https://github.com/open-manuscript-initiative/omi/tree/main/tests/project-graph/visual) compares the file with the receipt and optionally an independently kept original. A cache save cannot issue this receipt. A match does not establish remote upload completion.
 
+Use **Check a saved receipt** in Studio to read the linked file again or select a separate file without importing it. Both checkers identify a matching backup even if the primary file is damaged. They leave both copies and pending decisions untouched.
+
 [Readback profile](https://github.com/open-manuscript-initiative/omi/blob/main/tests/project-graph/linked-readback.md) · [Receipt schema](https://openmanuscript.org/schemas/linked-project-readback-0.1.schema.json)
 
 ### SPEC-360 · Resume a graph review

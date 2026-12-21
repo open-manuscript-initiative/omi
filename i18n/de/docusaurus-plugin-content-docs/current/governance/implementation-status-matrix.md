@@ -16,6 +16,8 @@ Der zuletzt angenommene Bericht zeigt, welche Spezifikationen redaktionell gepr�
 
 Studio vergleicht die ausgewählte Datei nach dem Schreiben Byte für Byte. **Speicherbeleg sichern** exportiert Dateigröße und SHA-256-Prüfsumme. Die [Offline-Prüfung](https://github.com/open-manuscript-initiative/omi/tree/main/tests/project-graph/visual) vergleicht die Datei mit dem Beleg und auf Wunsch mit einem separat aufbewahrten Original. Ein lokaler Zwischenspeicher erzeugt keinen Beleg. Eine Übereinstimmung bestätigt keinen abgeschlossenen Cloud-Upload.
 
+Mit **Gespeicherten Beleg prüfen** liest Studio die verknüpfte Datei erneut oder prüft eine andere Datei ohne Import. Beide Prüfwerkzeuge erkennen eine passende Sicherung auch bei beschädigter Projektdatei. Dateien und offene Entscheidungen bleiben unverändert.
+
 [Prüfprofil](https://github.com/open-manuscript-initiative/omi/blob/main/tests/project-graph/linked-readback.md) · [Belegschema](https://openmanuscript.org/schemas/linked-project-readback-0.1.schema.json)
 
 ### SPEC-360 · Graphvergleich fortsetzen

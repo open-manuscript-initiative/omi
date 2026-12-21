@@ -50,6 +50,35 @@ provider revision or upload completion claim. A simultaneous update between
 the final check and a write remains possible on APIs without atomic conditional
 writes. This profile does not establish device power-loss durability.
 
+### Recovery comparison
+
+A consumer offering recovery diagnostics MUST check the optional independent
+copy even when the primary is truncated, empty or has a different digest.
+Check the input bounds and receipt first. If the primary matches, compare
+the two files byte for byte. Otherwise compare the independent copy's size
+and SHA-256 to the same receipt. The record format remains 0.1.0.
+
+| Primary | Independent copy | Code | Outcome |
+|---|---|---|---|
+| Matches | Absent | `RECEIPT_MATCH` | valid-within-scope |
+| Matches | Identical | `ORIGINAL_MATCH` | valid-within-scope |
+| Matches | Different | `ORIGINAL_MISMATCH` | invalid |
+| Differs | Absent | `FILE_MISMATCH` | invalid |
+| Differs | Matches receipt | `ORIGINAL_ONLY_MATCH` | invalid |
+| Differs | Differs from receipt | `NEITHER_MATCH` | invalid |
+
+The final two cases refine the former three-input `FILE_MISMATCH` diagnostic.
+The reported size and digest always describe the primary. A matching backup
+can help identify a candidate for recovery. The primary still fails. A
+difference can also be a newer intentional change. Neither version is
+automatically preferred, imported, written back or granted a write receipt.
+
+A consumer MUST discard obsolete results when inputs change. When reading
+a linked file, check its current bytes on every request and invalidate the
+result when the binding or observed revision changes. A result concerns
+only that read. Unreadable inputs cannot imply a mismatch or a match.
+Interactive checks leave pending merge decisions intact.
+
 ## Reproduction
 
 From the OMI root, install the locked dependencies and run

@@ -16,6 +16,8 @@ A legutóbb elfogadott jelentés azokat a specifikációkat emeli ki, amelyeket 
 
 A Stúdió írás után bájtról bájtra ellenőrzi a kiválasztott fájlt. A **Mentési igazolás letöltése** gombbal külön elmentheted a fájl méretét és SHA-256-lenyomatát. Az [offline ellenőrző](https://github.com/open-manuscript-initiative/omi/tree/main/tests/project-graph/visual) a mentett fájlt az igazolással és igény szerint egy külön megőrzött eredetivel is összeveti. A helyi gyorsítótárazásról nem készül ilyen igazolás. Az egyezés nem bizonyítja a felhőbe feltöltés befejezését.
 
+A Stúdióban a **Mentési igazolás ellenőrzése** résznél újraolvashatod a kapcsolt fájlt, vagy importálás nélkül választhatsz másikat. Mindkét ellenőrző jelzi, ha csak a külön megőrzött példány egyezik az igazolással. A fájlok és a függőben lévő döntések változatlanok maradnak.
+
 [Visszaolvasási szabályok](https://github.com/open-manuscript-initiative/omi/blob/main/tests/project-graph/linked-readback.md) · [Az igazolás sémája](https://openmanuscript.org/schemas/linked-project-readback-0.1.schema.json)
 
 ### SPEC-360 · Félbehagyott összevezetés folytatása

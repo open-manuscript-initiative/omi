@@ -209,11 +209,16 @@ must offer the same answer vectors and distinct question counts. In all 800
 cases with eligible answers the test selects a supplied side for each question,
 compares exported checkpoint bytes and reopens them under the new review ID.
 
+The [readback comparison](linked-readback.md#recovery-comparison) covers
+144 combinations across three versions, three primary files, four independent
+copy choices and four receipt inputs. Both implementations must agree on
+the code and observed primary size and fingerprint where available.
+
 The Studio input is pinned separately from the older graph model and validators
 used to reproduce existing assessments.
 
 To reproduce, install the OMI dependencies and run these commands from a
-trusted [Studio checkout at f871123](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/f87112317400b19bef849db7e5939ff01214552f)
+trusted [Studio checkout at 69a3012](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/69a3012749def0851ccd65b9c50817d62c8aacbf)
 next to the OMI repository, using Node 24.
 
 ```sh
