@@ -16,6 +16,14 @@ The latest accepted Studio interval highlights specifications for editorial revi
 
 <StudioSpecChanges locale="en" />
 
+### SPEC-360 · Concurrent edits and revision conflicts
+
+On 21 December 2026 the reference reviewer passed 24 cases. A change to the beam and a separate change to the graph produced a combined proposal in either order. Different changes to the same resource required a decision. A decision from a previous revision could not authorize a new proposal.
+
+Five SQLite tests released two writers after both had read the same revision. Only one initial write succeeded. Both candidates survived reopening. A third write invalidated an earlier proposal even when a subsequent undo restored the original bytes. The exercise used local synthetic data on Linux. Studio collaboration and hosted storage require separate tests.
+
+<EvidenceLink file="project-concurrency-2026-12-21.json">Concurrent editing report</EvidenceLink> · [Decision rules and reproduction](https://github.com/open-manuscript-initiative/omi/tree/main/tests/project-concurrency)
+
 ### SPEC-360 · Project archives and local save receipts
 
 On 21 December 2026 the reference reader passed 21 archive checks. The 1,703-byte sample kept the beam inline and stored the graph and an unknown resource as separate files. The project ID and all three resource IDs survived. The reader detected missing, undeclared and changed files without extracting them.

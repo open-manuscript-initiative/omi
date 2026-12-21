@@ -12,6 +12,14 @@ Der zuletzt angenommene Bericht zeigt, welche Spezifikationen redaktionell gepr�
 
 <StudioSpecChanges locale="de" />
 
+### SPEC-360 · Parallele Bearbeitung und Versionskonflikte
+
+Am 21. Dezember 2026 bestand die Referenzimplementierung alle 24 Prüfungen. Getrennte Änderungen am Balken und am Graphen führten in beiden Reihenfolgen zum gleichen Vorschlag. Abweichende Änderungen an derselben Ressource erforderten eine Entscheidung. Eine frühere Freigabe galt nur für die geprüfte Version.
+
+In fünf SQLite-Tests lasen zwei Clients dieselbe Version, bevor beide gleichzeitig schreiben durften. Nur der erste Schreibvorgang änderte die aktive Version. Beide Entwürfe blieben nach dem erneuten Öffnen erhalten. Eine dritte Änderung machte einen älteren Vorschlag auch dann ungültig, wenn ein späteres Rückgängigmachen den ursprünglichen Inhalt wiederherstellte. Die Tests liefen lokal unter Linux mit synthetischen Daten. Die Zusammenarbeit in Studio und die Speicherung in der Cloud erfordern eigene Prüfungen.
+
+<EvidenceLink file="project-concurrency-2026-12-21.json">Bericht zur parallelen Bearbeitung</EvidenceLink> · [Entscheidungsregeln und Anleitung](https://github.com/open-manuscript-initiative/omi/tree/main/tests/project-concurrency)
+
 ### SPEC-360 · Projektarchive und lokale Speicherbestätigungen
 
 Am 21. Dezember 2026 bestand der Referenzleser alle 21 Archivprüfungen. Im 1.703 Byte großen Beispiel blieben die Balkendaten in der Projektbeschreibung. Der Graph und eine unbekannte Ressource lagen als separate Dateien vor. Die Projektkennung und alle drei Ressourcenkennungen blieben erhalten. Der Leser erkannte fehlende, nicht aufgeführte und veränderte Dateien ohne Entpacken auf die Festplatte.

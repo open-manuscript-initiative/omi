@@ -21,6 +21,9 @@ on:
       - 'scripts/run-research-project-coverage.mjs'
       - 'scripts/review-research-project.mjs'
       - 'scripts/review-inline-edit.mjs'
+      - 'scripts/review-project-conflict.mjs'
+      - 'scripts/parse-unique-json-spans.mjs'
+      - 'tests/project-concurrency/**'
       - 'scripts/review-project-archive.mjs'
       - 'scripts/read-project-members.py'
       - 'scripts/container-archive-review.py'
@@ -77,6 +80,24 @@ on:
 permissions:
   contents: read
 jobs:
+  project-concurrency:
+    name: SPEC-360 concurrent edits and revision conflicts
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Race independent writers and reproduce the two scoped assessments
+        run: |
+          node tests/project-concurrency/run.mjs > concurrent-edits.json
+          cmp static/evidence/project-concurrency-2026-12-21.json concurrent-edits.json
+
   project-archive:
     name: SPEC-360 archive integrity and local readback
     runs-on: ubuntu-latest
