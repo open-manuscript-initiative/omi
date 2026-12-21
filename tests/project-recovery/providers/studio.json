@@ -1,0 +1,11 @@
+{
+  "commit": "72bbfcc6ef587c8bdf710d0951b60b347145cbe6",
+  "sha256": {
+    "server/src/cloud/errors/CloudStorageError.ts": "9c2f4835a39ac5130d9162265e38405e55e678b441eb272b397d8da40703b63d",
+    "server/src/cloud/providers/oauth/OAuthCloudProvider.ts": "682b53b477dc0a78d971ef723d20dfa259b8666f4d7661e888cc404c8b90cd40",
+    "server/src/cloud/providers/webdav/WebDavProvider.ts": "0ae8a6fcc55050abf6ee0b1113df2ae0b06ed5e9e0223b6e1f42a14273958d2d",
+    "server/src/cloud/security/remoteUrl.ts": "b6d8e63d24bd25cd4bd88825f332dd64077cd75e9c9aa56fcfa38ac8171c4f04",
+    "server/src/cloud/security/connectionPinnedHttp.ts": "07e237c98dee20bf4c818cd995aa4d41ebc52a721ceb0eadbd65364edf1e5307",
+    "server/src/cloud/security/publicAddress.ts": "91c292eed0b79c7ef13f9ef0a58b0d212d643bb835ce9159f53fab06384ab39b"
+  }
+}

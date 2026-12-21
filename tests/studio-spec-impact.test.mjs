@@ -141,3 +141,13 @@ test('changes to pinned recovery inputs request new observations even for unclas
   }
   assert.doesNotMatch(summary(await report(['docs/mechanics.hu.md'])), /Ismételt helyreállítási/);
 });
+
+test('cloud adapter changes request a scoped SPEC-360 rerun', async () => {
+  for (const path of ['server/src/cloud/providers/oauth/OAuthCloudProvider.ts',
+    'server/src/cloud/security/connectionPinnedHttp.ts']) {
+    const r = await report([path]);
+    assert.deepEqual(hits(r, '360')[0].paths, [path]);
+    assert.match(summary(r), /felhőadapter helyreállítási próbáját/);
+  }
+  assert.doesNotMatch(summary(await report(['docs/cloud-storage.md'])), /felhőadapter helyreállítási próbáját/);
+});

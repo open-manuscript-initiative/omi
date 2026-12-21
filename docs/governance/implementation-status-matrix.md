@@ -16,6 +16,14 @@ The latest accepted Studio interval highlights specifications for editorial revi
 
 <StudioSpecChanges locale="en" />
 
+### SPEC-360 · Nextcloud restart
+
+On 21 December 2026 the [Studio WebDAV adapter](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/72bbfcc6ef587c8bdf710d0951b60b347145cbe6/server/src/cloud/providers/webdav/WebDavProvider.ts) passed eight checks against an isolated Nextcloud 33.0.12.2 instance. After a container restart, two accounts retrieved distinct objects with the same name. The recovery check rejected a truncated backup and a different project. The mechanics adapter reopened the verified mixed project in a new local process.
+
+Ten offline tests exercised the OneDrive, Dropbox and Google Drive adapter paths and configuration checks. External accounts remain unverified. The isolated run covers parts of REQ-PRJ-010, 011, 026 and 027. It does not establish recovery after disk loss.
+
+<EvidenceLink file="project-provider-nextcloud-2026-12-21.json">Nextcloud report</EvidenceLink> · [Run](https://github.com/open-manuscript-initiative/omi/actions/runs/50738389166) · [Read-only external tests](https://github.com/open-manuscript-initiative/omi/tree/main/tests/project-recovery/providers)
+
 ### SPEC-360 · Browser and cloud recovery
 
 On 21 December 2026 two [GitHub Actions jobs](https://github.com/open-manuscript-initiative/omi/actions/runs/50729652418) ran 17 cases with Chrome 159 on Linux. All passed. The first job exported a synthetic 1,127-byte project. The second downloaded it from GitHub Actions artifact storage, checked its size and SHA-256 against a separate receipt, and restored it in an empty profile. After another restart the edited beam, graph and unknown resource matched the expected revision.
