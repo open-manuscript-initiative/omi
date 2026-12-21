@@ -150,6 +150,51 @@ try {
   console.log('PASS resume after reload, undo and redo across reset, cancellation and damaged checkpoint');
 
   await page.setViewportSize({ width: 360, height: 800 });
+  // The incoming file has a different first choice, an answer to the
+  // second question and no third choice. Its redo contains a reset.
+  await page.reload();
+  await click('.remote button');
+  await click('#next');
+  await click('#next');
+  await click('.local button');
+  const originalReview = await checkpoint();
+  await inspect(pending);
+  await click('#compare');
+  assert.match(await text('#breakdown'), /Eltérő: 1 .*Új válasz: 1 .*Csak itt eldöntött: 1/);
+  assert.equal(await page.locator('#proposals input').count(), 2);
+  assert(await page.isDisabled('#take'));
+  await click('#fill');
+  assert.deepEqual(await page.locator('#proposals input').evaluateAll(nodes => nodes.map(n => n.checked)), [false, true]);
+  assert(await page.locator('#restore').evaluate(d => d.scrollWidth <= d.clientWidth + 1));
+  await click('#leave');
+  assert.deepEqual(await checkpoint(), originalReview);
+  await inspect(pending);
+  await click('#compare');
+  await click('#fill');
+  await page.locator('#proposals input').first().check();
+  await click('#take');
+  assert.equal((await download()).toString(), complete);
+  assert(await page.isDisabled('#redo'));
+  const joint = await checkpoint();
+  await page.reload();
+  await inspect(joint);
+  await click('#accept');
+  await click('#undo');
+  await blocked();
+  await click('#undo');
+  assert.equal(await text('#counter'), '2 / 3');
+  assert.equal(await page.getAttribute('.remote button', 'aria-pressed'), 'true');
+  await click('#redo');
+  await click('#redo');
+  assert.equal((await download()).toString(), complete);
+  await inspect(pending);
+  await click('#compare');
+  assert.equal(await page.locator('#proposals input').count(), 0);
+  assert(await page.isDisabled('#take'));
+  await click('#back');
+  await click('#leave');
+  console.log('PASS selective decisions, opt-in disagreement, cancellation, save, reopen and undo');
+
   const source = structuredClone(base);
   Object.assign(graph(source).nodes[0], { alternateNames: ['A', 'B', 'C'], source: 'I\nII\nIII',
     gephi: { attributes: { year: '1652' }, attributeTypes: { year: 'int' } } });
@@ -239,6 +284,28 @@ try {
   assert(automatic.nodes.every(n => n.notes === 'A'));
   console.log('PASS exact decimals, pagination and automatic merge');
 
+  const many = inputs(batch, g => g.nodes.forEach(n => n.notes = 'A'), g => g.nodes.forEach(n => n.notes = 'B'));
+  await load(many);
+  const large = JSON.parse(await checkpoint());
+  large.slots.forEach(slot => slot[1] = 'local');
+  large.checksum = sha(JSON.stringify([large.format, large.version, large.reviewId, large.sourceLines,
+    large.slots, large.actions, large.position, large.cursor]));
+  await inspect(encode(large));
+  await click('#compare');
+  await click('#fill');
+  await click('#following');
+  await page.locator('#proposals input').first().uncheck();
+  await click('#following');
+  assert.equal(await page.locator('#proposals input').count(), 2);
+  assert.match(await text('#selected'), /41 .*Nyitva marad: 1/);
+  await click('#take');
+  await blocked();
+  await click('#next');
+  await click('.remote button');
+  const combined = graph(JSON.parse(await download()));
+  assert(combined.nodes.every((node, i) => node.notes === (i === 20 ? 'B' : 'A')));
+  console.log('PASS selection across three pages with one manual exception');
+
   const edge = (id, from, to) => studio.newGraphEdge(id, from, to, 'parent');
   const tree = structuredClone(base);
   graph(tree).edges.push(edge('ab', 'a', 'b'), edge('bc', 'b', 'c'));
@@ -268,6 +335,13 @@ try {
   await click('#undo');
   await blocked();
   await click('.remote button');
+  assert.deepEqual(await download(), expected(sides, ['remote', 'remote'], false));
+  await inspect(invalidGraph);
+  await click('#compare');
+  await page.locator('#proposals input').check();
+  assert.match(await text('#selected'), /PARENT_CYCLE/);
+  assert(await page.isDisabled('#take'));
+  await click('#leave');
   assert.deepEqual(await download(), expected(sides, ['remote', 'remote'], false));
   assert.deepEqual(requests, []);
   assert.deepEqual(errors, []);

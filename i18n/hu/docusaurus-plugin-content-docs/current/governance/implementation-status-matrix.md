@@ -18,6 +18,8 @@ A [helyi összehasonlító nézetben](https://github.com/open-manuscript-initiat
 
 2026. december 21-én mind a 31 mesterséges teszteset sikerült. A fájl döntési előzményeket és digitális lenyomatokat tartalmaz, ezért kezeld bizalmasan. Az ellenőrzőösszeg jelzi a sérülést, de a készítő személyét nem igazolja. A vizsgálat a 0.3.0 tervezet helyi összevezetési kísérletére vonatkozik.
 
+A **Döntések összevetése** funkcióval két szerkesztő ugyanahhoz a három változathoz tartozó döntéseit egyeztetheted. A nyitott kérdésekre adott válaszokat egyszerre kijelölheted. A korábbi döntéseidet csak egyenként, külön kijelöléssel cserélheted le. Minden átvétel külön visszavonható. [Az átvétel szabályai](https://github.com/open-manuscript-initiative/omi/blob/main/tests/project-graph/reconciliation.md)
+
 <EvidenceLink file="graph-review-checkpoint-2026-12-21.json">A folytatás tesztjelentése</EvidenceLink> · [A döntésfájl sémája](https://openmanuscript.org/schemas/graph-review-checkpoint-0.1.schema.json)
 
 ### SPEC-360 · Gráfváltozatok vizuális összevetése

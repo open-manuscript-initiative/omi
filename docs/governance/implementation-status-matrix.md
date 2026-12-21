@@ -22,6 +22,8 @@ The [offline reviewer](https://github.com/open-manuscript-initiative/omi/tree/ma
 
 On 21 December 2026 all 31 synthetic checkpoint cases passed. The file contains decision history and fingerprints. Keep it private. The checksum detects damage but cannot identify its author. This experiment covers local review under Draft 0.3.0.
 
+Use **Compare decisions** when another reviewer has worked on the same three versions. Select answers to open questions together. Changing an existing answer requires selecting it individually. Each accepted choice can be undone separately. [Decision table](https://github.com/open-manuscript-initiative/omi/blob/main/tests/project-graph/reconciliation.md)
+
 <EvidenceLink file="graph-review-checkpoint-2026-12-21.json">Checkpoint assessment</EvidenceLink> · [Decision file schema](https://openmanuscript.org/schemas/graph-review-checkpoint-0.1.schema.json)
 
 ### SPEC-360 · Visual graph comparison
