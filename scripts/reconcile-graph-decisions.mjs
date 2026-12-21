@@ -34,3 +34,34 @@ export function takeDecisions(current, incoming, selected) {
   }
   return { cursor: indices.at(-1), choices, past, future: [] };
 }
+
+export const maxDecisionFiles = 8;
+
+// Each vector is the remapped active state of a validated checkpoint.
+// No vote weights or implied answers for missing values.
+export function groupDecisions(current, vectors) {
+  if (vectors.length < 2 || vectors.length > maxDecisionFiles) throw new Error('FILE_COUNT');
+  const manual = [], unanimous = new Map();
+  const candidates = new Set();
+  for (const vector of vectors) {
+    const { available, disputed } = compareDecisions(current, vector);
+    for (const index of [...available, ...disputed]) candidates.add(index);
+  }
+  for (const index of [...candidates].sort((a, b) => a - b)) {
+    const first = vectors[0][index];
+    if (current[index] === null && first && vectors.every(v => v[index] === first)) unanimous.set(index, first);
+    else manual.push(index);
+  }
+  return { manual, unanimous };
+}
+
+export function takeGroup(current, vectors, selected) {
+  groupDecisions(current.choices, vectors);
+  const answers = Array(current.choices.length).fill(null);
+  for (const [i, side] of selected) {
+    if (!['local', 'remote'].includes(side) || !vectors.some(v => v[i] === side))
+      throw new Error('CONFLICT_MISMATCH');
+    answers[i] = side;
+  }
+  return takeDecisions(current, answers, new Set(selected.keys()));
+}

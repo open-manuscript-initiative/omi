@@ -24,6 +24,8 @@ On 21 December 2026 all 31 synthetic checkpoint cases passed. The file contains 
 
 Use **Compare decisions** when another reviewer has worked on the same three versions. Select answers to open questions together. Changing an existing answer requires selecting it individually. Each accepted choice can be undone separately. [Decision table](https://github.com/open-manuscript-initiative/omi/blob/main/tests/project-graph/reconciliation.md)
 
+Choose two to eight files in **Load decisions** to review them together. Bulk selection covers only open questions with the same answer in every file. Missing or conflicting answers and changes to existing choices require individual review. If any file fails verification, the current review stays intact.
+
 <EvidenceLink file="graph-review-checkpoint-2026-12-21.json">Checkpoint assessment</EvidenceLink> · [Decision file schema](https://openmanuscript.org/schemas/graph-review-checkpoint-0.1.schema.json)
 
 ### SPEC-360 · Visual graph comparison

@@ -6,7 +6,7 @@ import { createHash } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
 import * as ref from '../../scripts/graph-review-checkpoint.mjs';
-import { compareDecisions, takeDecisions } from '../../scripts/reconcile-graph-decisions.mjs';
+import { compareDecisions, takeDecisions, groupDecisions, takeGroup } from '../../scripts/reconcile-graph-decisions.mjs';
 import { reviewGraphItems } from '../../scripts/review-graph-conflict.mjs';
 import { loadStudio } from './load-studio.mjs';
 const root = pathToFileURL(resolve('src/modules/genealogy') + '/');
@@ -30,6 +30,7 @@ const sha = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const [x, y, z] = [base, local, remote].map((p) => Buffer.from(JSON.stringify(p, null, 2)));
 const { resourceId, resourceType, schemaVersion, mediaType } = base.resources[0];
 const selection = { projectId: base.projectId, resourceId, resourceType, schemaVersion, mediaType };
+let groupPass = 0, groupBlocked = 0;
 let pass = 0,
   blocked = 0;
 for (const sourceLines of [true, false]) {
@@ -87,6 +88,34 @@ for (const sourceLines of [true, false]) {
         pass++;
       }
     }
+  // Compare all current decisions, two incoming files, and choices of
+  // skip/local/remote per row, including requests unsupported by both files.
+  for (const a of cases) for (const b of cases) for (const c of cases) {
+    const vectors = [b.r.choices, c.r.choices];
+    const { manual, unanimous } = C.groupDecisions(a.d, vectors);
+    assert.deepEqual({ manual, unanimous }, groupDecisions(a.r.choices, vectors));
+    for (const x of values) for (const y of values) {
+      const selection = new Map();
+      if (y) selection.set(1, y);
+      if (x) selection.set(0, x);
+      const valid = selection.size && [...selection].every(([i, side]) =>
+        side !== a.r.choices[i] && vectors.some(v => v[i] === side));
+      if (!valid) {
+        assert.throws(() => C.takeGroup(a.d, vectors, selection));
+        assert.throws(() => takeGroup(a.r, vectors, selection));
+        groupBlocked++;
+        continue;
+      }
+      const d = C.takeGroup(a.d, vectors, selection);
+      const r = takeGroup(a.r, vectors, selection);
+      const file = ref.saveCheckpoint(reference, r);
+      assert.equal(await C.saveDecisions(ctx, d), Buffer.from(file).toString());
+      assert.deepEqual(d, await C.loadDecisions(ctx, file));
+      groupPass++;
+    }
+  }
 }
 assert.deepEqual([pass, blocked], [176, 472]);
 console.log({ pass, blocked, total: pass + blocked });
+assert.deepEqual([groupPass, groupBlocked], [2960, 10162]);
+console.log({ groupPass, groupBlocked, total: groupPass + groupBlocked });

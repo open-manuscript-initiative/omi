@@ -20,6 +20,8 @@ Am 21. Dezember 2026 bestanden alle 31 synthetischen Testfälle. Die Datei enth�
 
 Mit **Entscheidungen vergleichen** können zwei Personen ihre Entscheidungen zu denselben drei Versionen abgleichen. Antworten auf offene Fragen lassen sich gemeinsam auswählen. Bereits getroffene Entscheidungen müssen einzeln ausgewählt werden. Jede Übernahme lässt sich separat rückgängig machen. [Entscheidungstabelle](https://github.com/open-manuscript-initiative/omi/blob/main/tests/project-graph/reconciliation.md)
 
+Unter **Entscheidungen laden** können Sie zwei bis acht Dateien zugleich auswählen. Gemeinsam lassen sich nur offene Fragen mit derselben Antwort in allen Dateien auswählen. Fehlende oder abweichende Antworten und Änderungen früherer Entscheidungen prüfen Sie einzeln. Bei einer fehlerhaften Datei bleiben Ihre Entscheidungen erhalten.
+
 <EvidenceLink file="graph-review-checkpoint-2026-12-21.json">Prüfbericht zum Fortsetzen</EvidenceLink> · [Schema der Entscheidungsdatei](https://openmanuscript.org/schemas/graph-review-checkpoint-0.1.schema.json)
 
 ### SPEC-360 · Visueller Vergleich von Graphen

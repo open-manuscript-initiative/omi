@@ -124,7 +124,7 @@ jobs:
         uses: actions/checkout@v5
         with:
           repository: open-manuscript-initiative/open-manuscript-studio
-          ref: 58f834350e7b5e66159243e1748e745cafc2a49a
+          ref: 6d1152a04a08d96843a0c3f62055a38b43863ffd
           path: exchange-studio
           persist-credentials: false
           sparse-checkout: |

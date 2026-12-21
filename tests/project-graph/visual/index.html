@@ -57,8 +57,8 @@
 </form></dialog>
 <dialog id="restore" aria-labelledby="restoreTitle">
 <h2 id="restoreTitle">Összevetés folytatása</h2>
-<div id="fileChoice"><p>Az aktuális összevetéshez tartozó döntésfájlt válaszd ki. Ugyanaz a három fájl, sorrend és forráskezelés szükséges. A döntésfájl az előzményeket is tartalmazza.</p>
-<label>Döntésfájl · legfeljebb 512 KiB<input type="file" id="resumeFile" accept=".json,application/json"></label>
+<div id="fileChoice"><p>Egy fájllal folytathatod a munkát, 2–8 fájllal összevetheted a döntéseket. Ugyanaz a három fájl, sorrend és forráskezelés szükséges. A döntésfájl az előzményeket is tartalmazza.</p>
+<label>Döntésfájlok · egyenként legfeljebb 512 KiB<input type="file" multiple id="resumeFile" accept=".json,application/json"></label>
 <p role="alert" id="resumeError"></p></div>
 <div id="summary" hidden>
 <strong id="totals"></strong>
@@ -69,6 +69,10 @@
 <div id="selective" hidden>
 
 <p id="breakdown"></p>
+<div id="groupInfo" hidden>
+<small>Együtt csak az összes fájlban azonos válaszokat jelölheted ki. A sorszámok az alábbi fájlokra utalnak.</small>
+<ol id="fileNames"></ol>
+</div>
 <div class="tools"><button id="fill">Csak a nyitottak kijelölése</button><button id="unpick">Kijelölés törlése</button></div>
 <div id="proposals"></div>
 <div id="pages" class="tools"><button id="previous">Előző</button><span id="page"></span><button id="following">Következő</button></div>
