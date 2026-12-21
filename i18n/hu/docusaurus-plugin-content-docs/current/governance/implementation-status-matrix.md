@@ -12,6 +12,14 @@ A legutóbb elfogadott jelentés azokat a specifikációkat emeli ki, amelyeket 
 
 <StudioSpecChanges locale="hu" />
 
+### SPEC-360 · Projektarchívumok és helyi mentési visszaigazolások
+
+2026. december 21-én a referenciaolvasó mind a 21 archívumpróbán megfelelt. Az 1703 bájtos mintában a tartó adatai a projektleírásban maradtak, a gráf és az ismeretlen típusú erőforrás külön fájlba került. A projekt és mindhárom erőforrás azonosítója megmaradt. Az olvasó kibontás nélkül felismerte a hiányzó, a jegyzékből kimaradt és a módosított fájlokat.
+
+A helyi mentés visszaolvasásának mind a 11 próbája sikerült. Külön folyamat írta lemezre a fájlt. Az olvasó az eredeti csomaggal vetette össze a visszaigazolást és a visszaolvasott adatokat. A régebbi változatot a hozzá tartozó helyes visszaigazolással együtt is elutasította. A mérés egy korlátozott ZIP-profilra vonatkozik Linuxon. A Stúdió archívumkezelése, a felhőbe mentés és az áramkimaradás utáni helyreállítás külön vizsgálatot igényel.
+
+<EvidenceLink file="project-archive-2026-12-21.json">Az archívumok és a mentések vizsgálati jelentése</EvidenceLink> · [A profil és a mérés megismétlése](https://github.com/open-manuscript-initiative/omi/tree/main/tests/project-archive)
+
 ### SPEC-360 · Helyreállítás a Nextcloud újraindítása után
 
 2026. december 21-én a [Stúdió WebDAV-adaptere](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/72bbfcc6ef587c8bdf710d0951b60b347145cbe6/server/src/cloud/providers/webdav/WebDavProvider.ts) egy elkülönített Nextcloud 33.0.12.2 példányon mind a nyolc próbán megfelelt. A konténer újraindítása után a két fiók az azonos nevű fájlok közül a saját példányát kapta vissza. A helyreállítási ellenőrzés elutasította a csonka mentést és a másik projektet. Az ellenőrzött vegyes projektet a mechanikai modul új helyi folyamatban is megnyitotta.

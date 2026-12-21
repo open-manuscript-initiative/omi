@@ -12,6 +12,14 @@ Der zuletzt angenommene Bericht zeigt, welche Spezifikationen redaktionell gepr�
 
 <StudioSpecChanges locale="de" />
 
+### SPEC-360 · Projektarchive und lokale Speicherbestätigungen
+
+Am 21. Dezember 2026 bestand der Referenzleser alle 21 Archivprüfungen. Im 1.703 Byte großen Beispiel blieben die Balkendaten in der Projektbeschreibung. Der Graph und eine unbekannte Ressource lagen als separate Dateien vor. Die Projektkennung und alle drei Ressourcenkennungen blieben erhalten. Der Leser erkannte fehlende, nicht aufgeführte und veränderte Dateien ohne Entpacken auf die Festplatte.
+
+Alle elf Prüfungen zum erneuten Lesen der lokalen Datei waren erfolgreich. Ein eigener Prozess schrieb und synchronisierte die Datei. Der Leser verglich die Bestätigung und die erneut gelesenen Daten mit dem Original. Er wies eine ältere Version auch mit ihrer eigenen passenden Bestätigung zurück. Das Ergebnis gilt für ein eingeschränktes ZIP-Profil unter Linux. Die Archivunterstützung in Studio, das Speichern in der Cloud und die Wiederherstellung nach Stromausfall bleiben offen.
+
+<EvidenceLink file="project-archive-2026-12-21.json">Prüfbericht zu Archiven und Speicherbestätigungen</EvidenceLink> · [Profil und Anleitung](https://github.com/open-manuscript-initiative/omi/tree/main/tests/project-archive)
+
 ### SPEC-360 · Wiederherstellung nach dem Neustart von Nextcloud
 
 Am 21. Dezember 2026 bestand der [WebDAV-Adapter von Studio](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/72bbfcc6ef587c8bdf710d0951b60b347145cbe6/server/src/cloud/providers/webdav/WebDavProvider.ts) alle acht Prüfungen mit einer isolierten Nextcloud-Instanz der Version 33.0.12.2. Nach dem Neustart des Containers erhielten zwei Konten jeweils ihre eigene gleichnamige Datei. Die Prüfung wies eine abgeschnittene Sicherung und ein fremdes Projekt zurück. Der Mechanikadapter öffnete das geprüfte Projekt in einem neuen lokalen Prozess.

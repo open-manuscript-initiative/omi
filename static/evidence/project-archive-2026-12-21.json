@@ -1,0 +1,699 @@
+{
+  "format": "omi-project-archive-review",
+  "version": "0.1.0",
+  "completeConformance": false,
+  "original": {
+    "outcome": "valid-within-scope",
+    "code": "PROJECT_ARCHIVE_VERIFIED",
+    "identity": {
+      "projectId": "urn:example:mechanics:1",
+      "resourceIds": [
+        "beam-set",
+        "urn:uuid:47e047d9-e0be-4f27-9309-ef3becb74e37",
+        "urn:uuid:edb74d28-a6bc-472d-b9be-f403c5bd41c8"
+      ]
+    },
+    "sizeBytes": 1703,
+    "sha256": "d770ca74152ac946fb69bf623119bd68f809ed1e5228968fef6a14459853c6d5"
+  },
+  "assessments": [
+    {
+      "planText": "{\"profile\":\"urn:omi:profile:case-coverage-review:0.2.0\",\"specification\":\"OMI-SPEC-360\",\"version\":\"0.3.0\",\"sourceSha256\":\"8cd43011caf090114db77d861884079158c7fabc82dcc18f431e1c29e86ee4e2\",\"scope\":{\"module\":\"org.omi.research-project\",\"schemaVersion\":\"0.1.0\",\"operation\":\"archive-read\",\"role\":\"project-consumer\",\"environment\":\"node24-python312-linux\",\"placement\":\"local\",\"evidence\":\"synthetic\"},\"role\":\"project-consumer\",\"sources\":{\"run.mjs\":\"5ff641fd16d06a0e8cb52d91e3bc0b5322f67df7066be4e134d85caf5c720aa8\",\"fixtures.py\":\"a7dc94876ffc6a203faa836b4d93fa5afdec06c665f7fcf344c09648564aacc4\",\"store.py\":\"4991c8b9912691ed02bb6ec4871bf83be3a730e68cfaaaa87d6d7d4506f358ed\",\"../../static/examples/research-project/mechanics-1.json\":\"de0978b68f320cdfb0171e1e8f81d28282dea4d69477c05647ecab5a91d20ecf\",\"../../scripts/read-project-members.py\":\"1ba92dddf8e688b9c6914ac03efbbbd872f9f7d584155221b0abb244eed5c84e\",\"../../scripts/container-archive-review.py\":\"2c0974e1a2d4c0ae5dbdf444b1f5e1982bf4351121db8c1d3b9ed4422b2479cc\",\"../../scripts/review-project-archive.mjs\":\"501734d94c3be38e3b8e02f44539076ceb9fb947e1c44681420025a994ea6d4c\",\"../../scripts/review-research-project.mjs\":\"3748641511b82d475132580b6ad592280f8261903a6e51f466d29c91120e9f7f\",\"../../scripts/parse-unique-json.mjs\":\"efca6284d0ad749db478a74f6d21c96bd26f41a022bf643f4a7c917091726ac7\",\"../../static/schemas/research-project-0.1.schema.json\":\"3667ee2f3648642acc064063ca96d787ba9c6800aa4e244a463c092c16bb18d6\"},\"cases\":[{\"id\":\"mixed\",\"requirement\":\"REQ-PRJ-007\",\"code\":\"PROJECT_ARCHIVE_VERIFIED\",\"outcome\":\"valid-within-scope\"},{\"id\":\"inline\",\"requirement\":\"REQ-PRJ-005\",\"code\":\"PROJECT_ARCHIVE_VERIFIED\",\"outcome\":\"valid-within-scope\"},{\"id\":\"shared\",\"requirement\":\"REQ-PRJ-007\",\"code\":\"PROJECT_ARCHIVE_VERIFIED\",\"outcome\":\"valid-within-scope\"},{\"id\":\"missing-envelope\",\"requirement\":\"REQ-PRJ-004\",\"code\":\"PROJECT_ENVELOPE_MISSING\",\"outcome\":\"invalid\"},{\"id\":\"missing-member\",\"requirement\":\"REQ-PRJ-007\",\"code\":\"MEMBER_MISSING\",\"outcome\":\"invalid\"},{\"id\":\"undeclared\",\"requirement\":\"REQ-PRJ-016\",\"code\":\"UNDECLARED_MEMBER\",\"outcome\":\"invalid\"},{\"id\":\"wrong-size\",\"requirement\":\"REQ-PRJ-007\",\"code\":\"MEMBER_SIZE_MISMATCH\",\"outcome\":\"invalid\"},{\"id\":\"wrong-digest\",\"requirement\":\"REQ-PRJ-007\",\"code\":\"MEMBER_DIGEST_MISMATCH\",\"outcome\":\"invalid\"},{\"id\":\"traversal\",\"requirement\":\"REQ-PRJ-016\",\"code\":\"PATH_UNSAFE\",\"outcome\":\"invalid\"},{\"id\":\"alias\",\"requirement\":\"REQ-PRJ-016\",\"code\":\"PATH_COLLISION\",\"outcome\":\"invalid\"},{\"id\":\"link\",\"requirement\":\"REQ-PRJ-016\",\"code\":\"ZIP_MEMBER_TYPE_UNSAFE\",\"outcome\":\"invalid\"},{\"id\":\"file-as-directory\",\"requirement\":\"REQ-PRJ-016\",\"code\":\"PATH_FILE_DIRECTORY_CONFLICT\",\"outcome\":\"invalid\"},{\"id\":\"compressed\",\"requirement\":\"REQ-PRJ-016\",\"code\":\"ZIP_ENTRY_UNSUPPORTED\",\"outcome\":\"invalid\"},{\"id\":\"header\",\"requirement\":\"REQ-PRJ-016\",\"code\":\"ZIP_LOCAL_CENTRAL_MISMATCH\",\"outcome\":\"invalid\"},{\"id\":\"crc\",\"requirement\":\"REQ-PRJ-015\",\"code\":\"ZIP_CRC_MISMATCH\",\"outcome\":\"invalid\"},{\"id\":\"truncated\",\"requirement\":\"REQ-PRJ-015\",\"code\":\"ZIP_TRUNCATED\",\"outcome\":\"invalid\"},{\"id\":\"duplicate-key\",\"requirement\":\"REQ-PRJ-015\",\"code\":\"DUPLICATE_KEY\",\"outcome\":\"invalid\"},{\"id\":\"unsupported\",\"requirement\":\"REQ-PRJ-018\",\"code\":\"UNSUPPORTED_VERSION\",\"outcome\":\"indeterminate\"},{\"id\":\"duplicate-id\",\"requirement\":\"REQ-PRJ-006\",\"code\":\"DUPLICATE_RESOURCE_ID\",\"outcome\":\"invalid\"},{\"id\":\"recursive\",\"requirement\":\"REQ-PRJ-016\",\"code\":\"ENVELOPE_AS_RESOURCE\",\"outcome\":\"invalid\"},{\"id\":\"too-many\",\"requirement\":\"REQ-PRJ-016\",\"code\":\"RESOURCE_LIMIT\",\"outcome\":\"indeterminate\"}]}",
+      "run": {
+        "profile": "urn:omi:profile:case-coverage-review:0.2.0",
+        "build": "archive-review-8b1a18fcc99f09666ef324f877af1423a5320c798fee644f2110d4ca7fdc4d67",
+        "scope": {
+          "module": "org.omi.research-project",
+          "schemaVersion": "0.1.0",
+          "operation": "archive-read",
+          "role": "project-consumer",
+          "environment": "node24-python312-linux",
+          "placement": "local",
+          "evidence": "synthetic"
+        },
+        "planSha256": "176c1634c1cc0c54882e89c77cffe527d1d5b1c17086c86f35b3e56d577dbf77",
+        "results": [
+          {
+            "caseId": "mixed",
+            "status": "pass",
+            "code": "PROJECT_ARCHIVE_VERIFIED",
+            "outcome": "valid-within-scope"
+          },
+          {
+            "caseId": "inline",
+            "status": "pass",
+            "code": "PROJECT_ARCHIVE_VERIFIED",
+            "outcome": "valid-within-scope"
+          },
+          {
+            "caseId": "shared",
+            "status": "pass",
+            "code": "PROJECT_ARCHIVE_VERIFIED",
+            "outcome": "valid-within-scope"
+          },
+          {
+            "caseId": "missing-envelope",
+            "status": "pass",
+            "code": "PROJECT_ENVELOPE_MISSING",
+            "outcome": "invalid"
+          },
+          {
+            "caseId": "missing-member",
+            "status": "pass",
+            "code": "MEMBER_MISSING",
+            "outcome": "invalid"
+          },
+          {
+            "caseId": "undeclared",
+            "status": "pass",
+            "code": "UNDECLARED_MEMBER",
+            "outcome": "invalid"
+          },
+          {
+            "caseId": "wrong-size",
+            "status": "pass",
+            "code": "MEMBER_SIZE_MISMATCH",
+            "outcome": "invalid"
+          },
+          {
+            "caseId": "wrong-digest",
+            "status": "pass",
+            "code": "MEMBER_DIGEST_MISMATCH",
+            "outcome": "invalid"
+          },
+          {
+            "caseId": "traversal",
+            "status": "pass",
+            "code": "PATH_UNSAFE",
+            "outcome": "invalid"
+          },
+          {
+            "caseId": "alias",
+            "status": "pass",
+            "code": "PATH_COLLISION",
+            "outcome": "invalid"
+          },
+          {
+            "caseId": "link",
+            "status": "pass",
+            "code": "ZIP_MEMBER_TYPE_UNSAFE",
+            "outcome": "invalid"
+          },
+          {
+            "caseId": "file-as-directory",
+            "status": "pass",
+            "code": "PATH_FILE_DIRECTORY_CONFLICT",
+            "outcome": "invalid"
+          },
+          {
+            "caseId": "compressed",
+            "status": "pass",
+            "code": "ZIP_ENTRY_UNSUPPORTED",
+            "outcome": "invalid"
+          },
+          {
+            "caseId": "header",
+            "status": "pass",
+            "code": "ZIP_LOCAL_CENTRAL_MISMATCH",
+            "outcome": "invalid"
+          },
+          {
+            "caseId": "crc",
+            "status": "pass",
+            "code": "ZIP_CRC_MISMATCH",
+            "outcome": "invalid"
+          },
+          {
+            "caseId": "truncated",
+            "status": "pass",
+            "code": "ZIP_TRUNCATED",
+            "outcome": "invalid"
+          },
+          {
+            "caseId": "duplicate-key",
+            "status": "pass",
+            "code": "DUPLICATE_KEY",
+            "outcome": "invalid"
+          },
+          {
+            "caseId": "unsupported",
+            "status": "pass",
+            "code": "UNSUPPORTED_VERSION",
+            "outcome": "indeterminate"
+          },
+          {
+            "caseId": "duplicate-id",
+            "status": "pass",
+            "code": "DUPLICATE_RESOURCE_ID",
+            "outcome": "invalid"
+          },
+          {
+            "caseId": "recursive",
+            "status": "pass",
+            "code": "ENVELOPE_AS_RESOURCE",
+            "outcome": "invalid"
+          },
+          {
+            "caseId": "too-many",
+            "status": "pass",
+            "code": "RESOURCE_LIMIT",
+            "outcome": "indeterminate"
+          }
+        ]
+      },
+      "report": {
+        "profile": "urn:omi:profile:case-coverage-review:0.2.0",
+        "scope": {
+          "module": "org.omi.research-project",
+          "schemaVersion": "0.1.0",
+          "operation": "archive-read",
+          "role": "project-consumer",
+          "environment": "node24-python312-linux",
+          "placement": "local",
+          "evidence": "synthetic"
+        },
+        "specification": "OMI-SPEC-360",
+        "version": "0.3.0",
+        "sourceSha256": "8cd43011caf090114db77d861884079158c7fabc82dcc18f431e1c29e86ee4e2",
+        "role": "project-consumer",
+        "build": "archive-review-8b1a18fcc99f09666ef324f877af1423a5320c798fee644f2110d4ca7fdc4d67",
+        "planSha256": "176c1634c1cc0c54882e89c77cffe527d1d5b1c17086c86f35b3e56d577dbf77",
+        "coverage": "incomplete",
+        "requirements": [
+          {
+            "id": "REQ-PRJ-001",
+            "outcome": "unmapped",
+            "cases": []
+          },
+          {
+            "id": "REQ-PRJ-002",
+            "outcome": "unmapped",
+            "cases": []
+          },
+          {
+            "id": "REQ-PRJ-003",
+            "outcome": "unmapped",
+            "cases": []
+          },
+          {
+            "id": "REQ-PRJ-004",
+            "outcome": "reported-pass",
+            "cases": [
+              {
+                "caseId": "missing-envelope",
+                "status": "pass"
+              }
+            ]
+          },
+          {
+            "id": "REQ-PRJ-005",
+            "outcome": "reported-pass",
+            "cases": [
+              {
+                "caseId": "inline",
+                "status": "pass"
+              }
+            ]
+          },
+          {
+            "id": "REQ-PRJ-006",
+            "outcome": "reported-pass",
+            "cases": [
+              {
+                "caseId": "duplicate-id",
+                "status": "pass"
+              }
+            ]
+          },
+          {
+            "id": "REQ-PRJ-007",
+            "outcome": "reported-pass",
+            "cases": [
+              {
+                "caseId": "mixed",
+                "status": "pass"
+              },
+              {
+                "caseId": "shared",
+                "status": "pass"
+              },
+              {
+                "caseId": "missing-member",
+                "status": "pass"
+              },
+              {
+                "caseId": "wrong-size",
+                "status": "pass"
+              },
+              {
+                "caseId": "wrong-digest",
+                "status": "pass"
+              }
+            ]
+          },
+          {
+            "id": "REQ-PRJ-008",
+            "outcome": "unmapped",
+            "cases": []
+          },
+          {
+            "id": "REQ-PRJ-009",
+            "outcome": "unmapped",
+            "cases": []
+          },
+          {
+            "id": "REQ-PRJ-010",
+            "outcome": "unmapped",
+            "cases": []
+          },
+          {
+            "id": "REQ-PRJ-011",
+            "outcome": "unmapped",
+            "cases": []
+          },
+          {
+            "id": "REQ-PRJ-012",
+            "outcome": "unmapped",
+            "cases": []
+          },
+          {
+            "id": "REQ-PRJ-013",
+            "outcome": "unmapped",
+            "cases": []
+          },
+          {
+            "id": "REQ-PRJ-014",
+            "outcome": "unmapped",
+            "cases": []
+          },
+          {
+            "id": "REQ-PRJ-025",
+            "outcome": "unmapped",
+            "cases": []
+          },
+          {
+            "id": "REQ-PRJ-026",
+            "outcome": "unmapped",
+            "cases": []
+          },
+          {
+            "id": "REQ-PRJ-027",
+            "outcome": "unmapped",
+            "cases": []
+          },
+          {
+            "id": "REQ-PRJ-015",
+            "outcome": "reported-pass",
+            "cases": [
+              {
+                "caseId": "crc",
+                "status": "pass"
+              },
+              {
+                "caseId": "truncated",
+                "status": "pass"
+              },
+              {
+                "caseId": "duplicate-key",
+                "status": "pass"
+              }
+            ]
+          },
+          {
+            "id": "REQ-PRJ-016",
+            "outcome": "reported-pass",
+            "cases": [
+              {
+                "caseId": "undeclared",
+                "status": "pass"
+              },
+              {
+                "caseId": "traversal",
+                "status": "pass"
+              },
+              {
+                "caseId": "alias",
+                "status": "pass"
+              },
+              {
+                "caseId": "link",
+                "status": "pass"
+              },
+              {
+                "caseId": "file-as-directory",
+                "status": "pass"
+              },
+              {
+                "caseId": "compressed",
+                "status": "pass"
+              },
+              {
+                "caseId": "header",
+                "status": "pass"
+              },
+              {
+                "caseId": "recursive",
+                "status": "pass"
+              },
+              {
+                "caseId": "too-many",
+                "status": "pass"
+              }
+            ]
+          },
+          {
+            "id": "REQ-PRJ-017",
+            "outcome": "unmapped",
+            "cases": []
+          },
+          {
+            "id": "REQ-PRJ-018",
+            "outcome": "reported-pass",
+            "cases": [
+              {
+                "caseId": "unsupported",
+                "status": "pass"
+              }
+            ]
+          },
+          {
+            "id": "REQ-PRJ-019",
+            "outcome": "unmapped",
+            "cases": []
+          },
+          {
+            "id": "REQ-PRJ-020",
+            "outcome": "unmapped",
+            "cases": []
+          },
+          {
+            "id": "REQ-PRJ-021",
+            "outcome": "unmapped",
+            "cases": []
+          },
+          {
+            "id": "REQ-PRJ-022",
+            "outcome": "unmapped",
+            "cases": []
+          },
+          {
+            "id": "REQ-PRJ-023",
+            "outcome": "unmapped",
+            "cases": []
+          },
+          {
+            "id": "REQ-PRJ-024",
+            "outcome": "unmapped",
+            "cases": []
+          }
+        ]
+      }
+    },
+    {
+      "planText": "{\"profile\":\"urn:omi:profile:case-coverage-review:0.2.0\",\"specification\":\"OMI-SPEC-360\",\"version\":\"0.3.0\",\"sourceSha256\":\"8cd43011caf090114db77d861884079158c7fabc82dcc18f431e1c29e86ee4e2\",\"scope\":{\"module\":\"org.omi.research-project\",\"schemaVersion\":\"0.1.0\",\"operation\":\"local-archive-readback\",\"role\":\"project-consumer\",\"environment\":\"node24-python312-linux\",\"placement\":\"local\",\"evidence\":\"synthetic\"},\"role\":\"project-consumer\",\"sources\":{\"run.mjs\":\"5ff641fd16d06a0e8cb52d91e3bc0b5322f67df7066be4e134d85caf5c720aa8\",\"fixtures.py\":\"a7dc94876ffc6a203faa836b4d93fa5afdec06c665f7fcf344c09648564aacc4\",\"store.py\":\"4991c8b9912691ed02bb6ec4871bf83be3a730e68cfaaaa87d6d7d4506f358ed\",\"../../static/examples/research-project/mechanics-1.json\":\"de0978b68f320cdfb0171e1e8f81d28282dea4d69477c05647ecab5a91d20ecf\",\"../../scripts/read-project-members.py\":\"1ba92dddf8e688b9c6914ac03efbbbd872f9f7d584155221b0abb244eed5c84e\",\"../../scripts/container-archive-review.py\":\"2c0974e1a2d4c0ae5dbdf444b1f5e1982bf4351121db8c1d3b9ed4422b2479cc\",\"../../scripts/review-project-archive.mjs\":\"501734d94c3be38e3b8e02f44539076ceb9fb947e1c44681420025a994ea6d4c\",\"../../scripts/review-research-project.mjs\":\"3748641511b82d475132580b6ad592280f8261903a6e51f466d29c91120e9f7f\",\"../../scripts/parse-unique-json.mjs\":\"efca6284d0ad749db478a74f6d21c96bd26f41a022bf643f4a7c917091726ac7\",\"../../static/schemas/research-project-0.1.schema.json\":\"3667ee2f3648642acc064063ca96d787ba9c6800aa4e244a463c092c16bb18d6\"},\"cases\":[{\"id\":\"local-reopen\",\"requirement\":\"REQ-PRJ-010\",\"code\":\"LOCAL_READBACK_VERIFIED\",\"outcome\":\"valid-within-scope\"},{\"id\":\"foreign\",\"requirement\":\"REQ-PRJ-010\",\"code\":\"IDENTITY_MISMATCH\",\"outcome\":\"invalid\"},{\"id\":\"other-id\",\"requirement\":\"REQ-PRJ-010\",\"code\":\"IDENTITY_MISMATCH\",\"outcome\":\"invalid\"},{\"id\":\"stale\",\"requirement\":\"REQ-PRJ-010\",\"code\":\"REVISION_MISMATCH\",\"outcome\":\"invalid\"},{\"id\":\"truncated-restore\",\"requirement\":\"REQ-PRJ-010\",\"code\":\"ZIP_TRUNCATED\",\"outcome\":\"invalid\"},{\"id\":\"missing-receipt\",\"requirement\":\"REQ-PRJ-010\",\"code\":\"RECEIPT_UNAVAILABLE\",\"outcome\":\"indeterminate\"},{\"id\":\"duplicate-receipt-key\",\"requirement\":\"REQ-PRJ-010\",\"code\":\"RECEIPT_INVALID\",\"outcome\":\"invalid\"},{\"id\":\"wrong-placement\",\"requirement\":\"REQ-PRJ-010\",\"code\":\"RECEIPT_MISMATCH\",\"outcome\":\"invalid\"},{\"id\":\"receipt-size\",\"requirement\":\"REQ-PRJ-010\",\"code\":\"RECEIPT_MISMATCH\",\"outcome\":\"invalid\"},{\"id\":\"receipt-digest\",\"requirement\":\"REQ-PRJ-010\",\"code\":\"RECEIPT_MISMATCH\",\"outcome\":\"invalid\"},{\"id\":\"substituted-pair\",\"requirement\":\"REQ-PRJ-010\",\"code\":\"RECEIPT_MISMATCH\",\"outcome\":\"invalid\"}]}",
+      "run": {
+        "profile": "urn:omi:profile:case-coverage-review:0.2.0",
+        "build": "archive-review-8b1a18fcc99f09666ef324f877af1423a5320c798fee644f2110d4ca7fdc4d67",
+        "scope": {
+          "module": "org.omi.research-project",
+          "schemaVersion": "0.1.0",
+          "operation": "local-archive-readback",
+          "role": "project-consumer",
+          "environment": "node24-python312-linux",
+          "placement": "local",
+          "evidence": "synthetic"
+        },
+        "planSha256": "90a31afd2f535a33d38c2938a3630592965c73416a05b7ed6b8c17aebe5a9006",
+        "results": [
+          {
+            "caseId": "local-reopen",
+            "status": "pass",
+            "code": "LOCAL_READBACK_VERIFIED",
+            "outcome": "valid-within-scope"
+          },
+          {
+            "caseId": "foreign",
+            "status": "pass",
+            "code": "IDENTITY_MISMATCH",
+            "outcome": "invalid"
+          },
+          {
+            "caseId": "other-id",
+            "status": "pass",
+            "code": "IDENTITY_MISMATCH",
+            "outcome": "invalid"
+          },
+          {
+            "caseId": "stale",
+            "status": "pass",
+            "code": "REVISION_MISMATCH",
+            "outcome": "invalid"
+          },
+          {
+            "caseId": "truncated-restore",
+            "status": "pass",
+            "code": "ZIP_TRUNCATED",
+            "outcome": "invalid"
+          },
+          {
+            "caseId": "missing-receipt",
+            "status": "pass",
+            "code": "RECEIPT_UNAVAILABLE",
+            "outcome": "indeterminate"
+          },
+          {
+            "caseId": "duplicate-receipt-key",
+            "status": "pass",
+            "code": "RECEIPT_INVALID",
+            "outcome": "invalid"
+          },
+          {
+            "caseId": "wrong-placement",
+            "status": "pass",
+            "code": "RECEIPT_MISMATCH",
+            "outcome": "invalid"
+          },
+          {
+            "caseId": "receipt-size",
+            "status": "pass",
+            "code": "RECEIPT_MISMATCH",
+            "outcome": "invalid"
+          },
+          {
+            "caseId": "receipt-digest",
+            "status": "pass",
+            "code": "RECEIPT_MISMATCH",
+            "outcome": "invalid"
+          },
+          {
+            "caseId": "substituted-pair",
+            "status": "pass",
+            "code": "RECEIPT_MISMATCH",
+            "outcome": "invalid"
+          }
+        ]
+      },
+      "report": {
+        "profile": "urn:omi:profile:case-coverage-review:0.2.0",
+        "scope": {
+          "module": "org.omi.research-project",
+          "schemaVersion": "0.1.0",
+          "operation": "local-archive-readback",
+          "role": "project-consumer",
+          "environment": "node24-python312-linux",
+          "placement": "local",
+          "evidence": "synthetic"
+        },
+        "specification": "OMI-SPEC-360",
+        "version": "0.3.0",
+        "sourceSha256": "8cd43011caf090114db77d861884079158c7fabc82dcc18f431e1c29e86ee4e2",
+        "role": "project-consumer",
+        "build": "archive-review-8b1a18fcc99f09666ef324f877af1423a5320c798fee644f2110d4ca7fdc4d67",
+        "planSha256": "90a31afd2f535a33d38c2938a3630592965c73416a05b7ed6b8c17aebe5a9006",
+        "coverage": "incomplete",
+        "requirements": [
+          {
+            "id": "REQ-PRJ-001",
+            "outcome": "unmapped",
+            "cases": []
+          },
+          {
+            "id": "REQ-PRJ-002",
+            "outcome": "unmapped",
+            "cases": []
+          },
+          {
+            "id": "REQ-PRJ-003",
+            "outcome": "unmapped",
+            "cases": []
+          },
+          {
+            "id": "REQ-PRJ-004",
+            "outcome": "unmapped",
+            "cases": []
+          },
+          {
+            "id": "REQ-PRJ-005",
+            "outcome": "unmapped",
+            "cases": []
+          },
+          {
+            "id": "REQ-PRJ-006",
+            "outcome": "unmapped",
+            "cases": []
+          },
+          {
+            "id": "REQ-PRJ-007",
+            "outcome": "unmapped",
+            "cases": []
+          },
+          {
+            "id": "REQ-PRJ-008",
+            "outcome": "unmapped",
+            "cases": []
+          },
+          {
+            "id": "REQ-PRJ-009",
+            "outcome": "unmapped",
+            "cases": []
+          },
+          {
+            "id": "REQ-PRJ-010",
+            "outcome": "reported-pass",
+            "cases": [
+              {
+                "caseId": "local-reopen",
+                "status": "pass"
+              },
+              {
+                "caseId": "foreign",
+                "status": "pass"
+              },
+              {
+                "caseId": "other-id",
+                "status": "pass"
+              },
+              {
+                "caseId": "stale",
+                "status": "pass"
+              },
+              {
+                "caseId": "truncated-restore",
+                "status": "pass"
+              },
+              {
+                "caseId": "missing-receipt",
+                "status": "pass"
+              },
+              {
+                "caseId": "duplicate-receipt-key",
+                "status": "pass"
+              },
+              {
+                "caseId": "wrong-placement",
+                "status": "pass"
+              },
+              {
+                "caseId": "receipt-size",
+                "status": "pass"
+              },
+              {
+                "caseId": "receipt-digest",
+                "status": "pass"
+              },
+              {
+                "caseId": "substituted-pair",
+                "status": "pass"
+              }
+            ]
+          },
+          {
+            "id": "REQ-PRJ-011",
+            "outcome": "unmapped",
+            "cases": []
+          },
+          {
+            "id": "REQ-PRJ-012",
+            "outcome": "unmapped",
+            "cases": []
+          },
+          {
+            "id": "REQ-PRJ-013",
+            "outcome": "unmapped",
+            "cases": []
+          },
+          {
+            "id": "REQ-PRJ-014",
+            "outcome": "unmapped",
+            "cases": []
+          },
+          {
+            "id": "REQ-PRJ-025",
+            "outcome": "unmapped",
+            "cases": []
+          },
+          {
+            "id": "REQ-PRJ-026",
+            "outcome": "unmapped",
+            "cases": []
+          },
+          {
+            "id": "REQ-PRJ-027",
+            "outcome": "unmapped",
+            "cases": []
+          },
+          {
+            "id": "REQ-PRJ-015",
+            "outcome": "unmapped",
+            "cases": []
+          },
+          {
+            "id": "REQ-PRJ-016",
+            "outcome": "unmapped",
+            "cases": []
+          },
+          {
+            "id": "REQ-PRJ-017",
+            "outcome": "unmapped",
+            "cases": []
+          },
+          {
+            "id": "REQ-PRJ-018",
+            "outcome": "unmapped",
+            "cases": []
+          },
+          {
+            "id": "REQ-PRJ-019",
+            "outcome": "unmapped",
+            "cases": []
+          },
+          {
+            "id": "REQ-PRJ-020",
+            "outcome": "unmapped",
+            "cases": []
+          },
+          {
+            "id": "REQ-PRJ-021",
+            "outcome": "unmapped",
+            "cases": []
+          },
+          {
+            "id": "REQ-PRJ-022",
+            "outcome": "unmapped",
+            "cases": []
+          },
+          {
+            "id": "REQ-PRJ-023",
+            "outcome": "unmapped",
+            "cases": []
+          },
+          {
+            "id": "REQ-PRJ-024",
+            "outcome": "unmapped",
+            "cases": []
+          }
+        ]
+      }
+    }
+  ]
+}
