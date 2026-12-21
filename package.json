@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "scripts": {
-    "check:website": "npm run test:dependency-security && npm run test:i18n && npm run test:release-metadata && npm run test:react-runtime && npm run test:core-models && npm run test:roadmap && npm run test:pkp-support && npm run test:sustainability && npm run test:sitemap",
+    "check:website": "npm run test:dependency-security && npm run test:i18n && npm run test:release-metadata && npm run test:react-runtime && npm run test:core-models && npm run test:roadmap && npm run test:pkp-support && npm run test:sustainability && npm run test:sitemap && npm run test:spec-status",
     "docusaurus": "docusaurus",
     "start": "docusaurus start",
     "build": "npm run check:website && npm run test:file-format && node scripts/build-locales.mjs && node scripts/build-sitemap-index.mjs",
@@ -32,7 +32,8 @@
     "test:pkp-support": "node --test tests/pkp-support.test.mjs",
     "test:sitemap": "python3 -B -m unittest discover -s tests -p sitemap_index_test.py",
     "test:server-directory": "node --experimental-strip-types --test tests/server-directory.test.mjs",
-    "test:sustainability": "node --test tests/sustainability-model.test.mjs"
+    "test:sustainability": "node --test tests/sustainability-model.test.mjs",
+    "test:spec-status": "node --test tests/spec-status.test.mjs"
   },
   "dependencies": {
     "@docusaurus/core": "3.10.2",

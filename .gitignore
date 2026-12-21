@@ -143,3 +143,6 @@ site/
 
 .Trashes/
 .fseventsd/
+
+# Per-SPEC website snapshot (regenerated each build)
+/.generated/

@@ -1,0 +1,31 @@
+// Named, bounded reference suites. A shared suite is executed only once and
+// its whole-suite result is shown as shared, never as a requirement percentage.
+const core = ['core-review'];
+export const suitesBySpec = Object.freeze({
+  'OMI-SPEC-000': core,
+  'OMI-SPEC-100': core,
+  'OMI-SPEC-110': ['anchor-snapshot-review'],
+  'OMI-SPEC-120': core,
+  'OMI-SPEC-130': ['annotation-snapshot-review'],
+  'OMI-SPEC-140': core,
+  'OMI-SPEC-150': ['identity-snapshot-review'],
+  'OMI-SPEC-160': ['revision-graph-review'],
+  'OMI-SPEC-170': ['translation-snapshot-review', 'translation-split-review'],
+  'OMI-SPEC-180': ['validation-report-review'],
+  'OMI-SPEC-190': ['permission-decision-review'],
+  'OMI-SPEC-200': ['review-workflow-snapshot', 'editorial-decision-review'],
+  'OMI-SPEC-210': ['citation-snapshot-review', 'citation-library-comparison'],
+  'OMI-SPEC-220': ['bibliographic-snapshot-review', 'citation-library-comparison'],
+  'OMI-SPEC-221': ['reference-library-review', 'citation-library-comparison'],
+  'OMI-SPEC-225': ['source-derivation-review'],
+  'OMI-SPEC-230': ['publication-release-review', 'pkp-pdf-delivery-review'],
+  'OMI-SPEC-240': ['rendering-profile-review', 'pdf-page-box-review'],
+  'OMI-SPEC-300': ['plugin-activation-review'],
+  'OMI-SPEC-310': ['api-operation-review'],
+  'OMI-SPEC-311': ['compute-review', 'compute-conformance'],
+  'OMI-SPEC-320': ['file-format-conformance', 'file-format-migration-review'],
+  'OMI-SPEC-330': ['container-profile'],
+  'OMI-SPEC-340': ['exchange-review', 'exchange-semantic-comparison'],
+  'OMI-SPEC-350': ['case-coverage-review', 'module-coverage'],
+  'OMI-SPEC-360': ['research-project', 'project-edit', 'project-recovery', 'project-portability', 'provider-evidence'],
+});
