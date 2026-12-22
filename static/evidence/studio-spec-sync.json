@@ -1,7 +1,7 @@
 {
   "format": 1,
   "from": "82d41af73c1a926bbbe94c3a36a5c58d708e93eb",
-  "through": "c79a797a134ec63d8095edaaecba2f88ac0288cb",
+  "through": "0c8c26ee1ef4eb66149af19744e8e46cc999083c",
   "revisions": [
     {
       "commit": "72bbfcc6ef587c8bdf710d0951b60b347145cbe6",
@@ -82,6 +82,33 @@
         "scripts/run-omi-spec-observation.mjs",
         "tests/omi-spec-observation.test.mjs"
       ],
+      "unknown": []
+    },
+    {
+      "commit": "38c9c6d93e58614556d62cfcb47d4e16ffae0b7c",
+      "files": 2,
+      "unmatched": [
+        "server/package-lock.json",
+        "server/package.json"
+      ],
+      "unknown": []
+    },
+    {
+      "commit": "f4fa2c854bee08ba8588d446f7846f0e26b91c7a",
+      "files": 13,
+      "unmatched": [],
+      "unknown": []
+    },
+    {
+      "commit": "26f226f5dc44f669b1944f11fe8c219aaa2eb419",
+      "files": 8,
+      "unmatched": [],
+      "unknown": []
+    },
+    {
+      "commit": "0c8c26ee1ef4eb66149af19744e8e46cc999083c",
+      "files": 12,
+      "unmatched": [],
       "unknown": []
     }
   ],
@@ -345,6 +372,25 @@
           ],
           "tests": [],
           "candidates": []
+        },
+        {
+          "commit": "f4fa2c854bee08ba8588d446f7846f0e26b91c7a",
+          "paths": [
+            "src/modules/researchPublication/review.ts"
+          ],
+          "references": [],
+          "tests": [],
+          "candidates": []
+        },
+        {
+          "commit": "0c8c26ee1ef4eb66149af19744e8e46cc999083c",
+          "paths": [
+            "src/modules/genealogy/parseReviewJson.ts",
+            "src/modules/researchPublication/review.ts"
+          ],
+          "references": [],
+          "tests": [],
+          "candidates": []
         }
       ]
     },
@@ -441,6 +487,41 @@
           ],
           "tests": [],
           "candidates": []
+        },
+        {
+          "commit": "f4fa2c854bee08ba8588d446f7846f0e26b91c7a",
+          "paths": [
+            "docs/research-publication.md",
+            "src/modules/researchPublication/ResearchPublicationPanel.tsx",
+            "src/modules/researchPublication/copy.ts",
+            "src/modules/researchPublication/publication.css",
+            "src/modules/researchPublication/review.ts",
+            "tests/research-publication.test.ts"
+          ],
+          "references": [],
+          "tests": [
+            "tests/research-publication.test.ts"
+          ],
+          "candidates": []
+        },
+        {
+          "commit": "26f226f5dc44f669b1944f11fe8c219aaa2eb419",
+          "via": [
+            "OMI-SPEC-240"
+          ]
+        },
+        {
+          "commit": "0c8c26ee1ef4eb66149af19744e8e46cc999083c",
+          "paths": [
+            "docs/research-publication.md",
+            "src/modules/researchPublication/review.ts",
+            "tests/research-publication.test.ts"
+          ],
+          "references": [],
+          "tests": [
+            "tests/research-publication.test.ts"
+          ],
+          "candidates": []
         }
       ]
     },
@@ -456,6 +537,22 @@
           "references": [
             "OMI-SPEC-240"
           ],
+          "tests": [],
+          "candidates": []
+        },
+        {
+          "commit": "26f226f5dc44f669b1944f11fe8c219aaa2eb419",
+          "paths": [
+            ".github/workflows/press-production.yml",
+            ".github/workflows/press-vector-fidelity.yml",
+            "docs/testing/pdf-vector-fidelity.hu.md",
+            "scripts/pdf-vector-fidelity/check_visual.py",
+            "scripts/pdf-vector-fidelity/raster.py",
+            "scripts/pdf-vector-fidelity/requirements.txt",
+            "scripts/pdf-vector-fidelity/run.ts",
+            "scripts/pdf-vector-fidelity/test_check_visual.py"
+          ],
+          "references": [],
           "tests": [],
           "candidates": []
         }
@@ -668,6 +765,41 @@
           ],
           "tests": [],
           "candidates": []
+        },
+        {
+          "commit": "f4fa2c854bee08ba8588d446f7846f0e26b91c7a",
+          "paths": [
+            "e2e/mechanics.spec.ts",
+            "src/modules/genealogy/GenealogyNetworkPanel.tsx",
+            "src/modules/genealogy/projectCloudSync.ts",
+            "src/modules/mechanics/MechanicsPanel.tsx",
+            "src/modules/researchPublication/ResearchPublicationPanel.tsx",
+            "src/modules/researchPublication/copy.ts",
+            "src/modules/researchPublication/publication.css",
+            "src/modules/researchPublication/review.ts"
+          ],
+          "references": [],
+          "tests": [
+            "e2e/mechanics.spec.ts"
+          ],
+          "candidates": []
+        },
+        {
+          "commit": "0c8c26ee1ef4eb66149af19744e8e46cc999083c",
+          "paths": [
+            "e2e/genealogy.spec.ts",
+            "src/modules/genealogy/GenealogyNetworkPanel.tsx",
+            "src/modules/genealogy/copy.ts",
+            "src/modules/genealogy/parseReviewJson.ts",
+            "src/modules/genealogy/projectCloudSync.ts",
+            "src/modules/genealogy/projectFile.ts",
+            "src/modules/researchPublication/review.ts"
+          ],
+          "references": [],
+          "tests": [
+            "e2e/genealogy.spec.ts"
+          ],
+          "candidates": []
         }
       ]
     },
@@ -751,6 +883,18 @@
           ],
           "tests": [],
           "candidates": []
+        },
+        {
+          "commit": "f4fa2c854bee08ba8588d446f7846f0e26b91c7a",
+          "via": [
+            "OMI-SPEC-350"
+          ]
+        },
+        {
+          "commit": "0c8c26ee1ef4eb66149af19744e8e46cc999083c",
+          "via": [
+            "OMI-SPEC-350"
+          ]
         }
       ]
     },
@@ -841,6 +985,26 @@
           ],
           "tests": [],
           "candidates": []
+        },
+        {
+          "commit": "f4fa2c854bee08ba8588d446f7846f0e26b91c7a",
+          "via": [
+            "OMI-SPEC-350",
+            "OMI-SPEC-230"
+          ]
+        },
+        {
+          "commit": "26f226f5dc44f669b1944f11fe8c219aaa2eb419",
+          "via": [
+            "OMI-SPEC-240"
+          ]
+        },
+        {
+          "commit": "0c8c26ee1ef4eb66149af19744e8e46cc999083c",
+          "via": [
+            "OMI-SPEC-350",
+            "OMI-SPEC-230"
+          ]
         }
       ]
     },
@@ -1144,6 +1308,41 @@
           ],
           "tests": [],
           "candidates": []
+        },
+        {
+          "commit": "f4fa2c854bee08ba8588d446f7846f0e26b91c7a",
+          "paths": [
+            "e2e/mechanics.spec.ts",
+            "src/modules/genealogy/GenealogyNetworkPanel.tsx",
+            "src/modules/genealogy/projectCloudSync.ts",
+            "src/modules/mechanics/MechanicsPanel.tsx",
+            "src/modules/researchPublication/ResearchPublicationPanel.tsx",
+            "src/modules/researchPublication/copy.ts",
+            "src/modules/researchPublication/publication.css",
+            "src/modules/researchPublication/review.ts"
+          ],
+          "references": [],
+          "tests": [
+            "e2e/mechanics.spec.ts"
+          ],
+          "candidates": []
+        },
+        {
+          "commit": "0c8c26ee1ef4eb66149af19744e8e46cc999083c",
+          "paths": [
+            "e2e/genealogy.spec.ts",
+            "src/modules/genealogy/GenealogyNetworkPanel.tsx",
+            "src/modules/genealogy/copy.ts",
+            "src/modules/genealogy/parseReviewJson.ts",
+            "src/modules/genealogy/projectCloudSync.ts",
+            "src/modules/genealogy/projectFile.ts",
+            "src/modules/researchPublication/review.ts"
+          ],
+          "references": [],
+          "tests": [
+            "e2e/genealogy.spec.ts"
+          ],
+          "candidates": []
         }
       ]
     },
@@ -1372,6 +1571,58 @@
             "OMI-SPEC-360"
           ],
           "tests": [],
+          "candidates": []
+        },
+        {
+          "commit": "f4fa2c854bee08ba8588d446f7846f0e26b91c7a",
+          "paths": [
+            "docs/genealogy-networks.md",
+            "docs/research-publication.md",
+            "e2e/genealogy-network.spec.ts",
+            "e2e/mechanics.spec.ts",
+            "src/modules/genealogy/GenealogyNetworkPanel.tsx",
+            "src/modules/genealogy/projectCloudSync.ts",
+            "src/modules/mechanics/MechanicsPanel.tsx",
+            "src/modules/researchPublication/ResearchPublicationPanel.tsx",
+            "src/modules/researchPublication/copy.ts",
+            "src/modules/researchPublication/publication.css",
+            "src/modules/researchPublication/review.ts",
+            "tests/research-project.test.ts",
+            "tests/research-publication.test.ts"
+          ],
+          "references": [
+            "OMI-SPEC-360"
+          ],
+          "tests": [
+            "e2e/genealogy-network.spec.ts",
+            "e2e/mechanics.spec.ts",
+            "tests/research-project.test.ts",
+            "tests/research-publication.test.ts"
+          ],
+          "candidates": []
+        },
+        {
+          "commit": "0c8c26ee1ef4eb66149af19744e8e46cc999083c",
+          "paths": [
+            "docs/architecture/adr-036-project-owned-research-data.md",
+            "docs/genealogy-networks.md",
+            "docs/research-publication.md",
+            "e2e/genealogy.spec.ts",
+            "src/modules/genealogy/GenealogyNetworkPanel.tsx",
+            "src/modules/genealogy/copy.ts",
+            "src/modules/genealogy/parseReviewJson.ts",
+            "src/modules/genealogy/projectCloudSync.ts",
+            "src/modules/genealogy/projectFile.ts",
+            "src/modules/researchPublication/review.ts",
+            "tests/research-project.test.ts",
+            "tests/research-publication.test.ts"
+          ],
+          "references": [],
+          "tests": [
+            "e2e/genealogy.spec.ts",
+            "tests/research-project.test.ts",
+            "tests/research-publication.test.ts"
+          ],
           "candidates": []
         }
       ]
