@@ -1,3 +1,4 @@
+import { reviewStudioPublication } from '../scripts/review-studio-publication.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
@@ -345,4 +346,20 @@ test('REQ-PRJ-022: numeric bindings use escaped exact column IDs, not ambiguous 
   const altered = Buffer.from(b.toString().replace('[6,0]', '[6.00000000000000001,0]'));
   assert.equal(reviewProjectResourcePublication(source, altered,
     encode(decisionFor(source, altered, tableScope, selection))).code, 'NUMERIC_LEXEME_MISMATCH');
+});
+
+test('SPEC-360: the Studio wrapper delegates both graph and table projections to independent checks', () => {
+  for (const type of ['graph', 'table']) {
+    function verify(options) {
+      const [source, output, decision] = scenario({ type, ...options });
+      const evidence = encode({ format: 'omi-private-publication-review', version: '0.1.0',
+        sourceText: source.toString(), decisionText: decision.toString() });
+      return reviewStudioPublication(output, evidence);
+    }
+    assert.deepEqual(verify({}), { outcome: 'valid-within-scope', code: 'MATCH' });
+    // The scenario recomputes the digest after injecting data. A hash-only
+    // verifier would incorrectly accept this unreviewed content.
+    assert.equal(verify({ changeOutput: output => { output.projection.private = 'SYNTHETIC'; } }).code, 'PROJECTION_MISMATCH');
+    assert.equal(verify({ changeDecision: d => { d.audience = 'internal'; } }).code, 'PUBLICATION_NOT_APPROVED');
+  }
 });

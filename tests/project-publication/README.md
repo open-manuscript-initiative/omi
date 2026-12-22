@@ -16,6 +16,32 @@ node --test tests/project-publication.test.mjs
 The same suite runs under `npm run test:core-models` and is associated with
 SPEC-360 by the website's per-specification reference suite map.
 
+## Check a Studio export locally
+
+After `npm ci`, run this command from the repository root with the two
+original files from one review. Keep both outside the repository. The
+private evidence contains the entire review source. Never upload it to CI,
+include it in a report or publish it alongside the public JSON.
+
+```sh
+node scripts/review-studio-publication.mjs public.json PRIVATE-research-review.json
+```
+
+The adapter accepts the Studio `omi-private-publication-review` 0.1.0 envelope.
+It passes the exact UTF-8 contents of `sourceText` and `decisionText` and the
+unmodified public bytes to the metadata or resource verifier selected by
+the decision profile. Only the outcome and a diagnostic code go to stdout.
+Exit 0 means valid within the selected scope, 1 means invalid, and 2 means
+indeterminate (for example unavailable files or exceeded limits).
+
+The adapter reads regular files and caps the private envelope at twice the
+combined 8 MiB source and 128 KiB decision budgets plus 1 KiB for wrapping.
+The public input limit is 256 KiB. Metadata has narrower limits of 64 KiB for
+output and 8 KiB for the decision. A match concerns only the recorded snapshot.
+It cannot establish that the current project still matches, authenticate the
+reviewer or grant permission to publish. Compare against a separately trusted
+current source when assessing freshness.
+
 ## Detached review contract
 
 Supply three independent byte arrays to
@@ -216,7 +242,7 @@ Studio implementation or overall conformance.
 The merged [Studio workflow](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/1729138333566a06146d439180ebd09cf0796353)
 produces the experimental metadata and resource artifacts with a separate
 private source/decision file after explicit preview and approval.
-[Studio #1604](https://github.com/open-manuscript-initiative/open-manuscript-studio/pull/1604) proposes checking the reference resource
+[Studio #1604](https://github.com/open-manuscript-initiative/open-manuscript-studio/pull/1604) checks the reference resource
 profile's identifier bounds before preview; the general project remains
 editable even when a narrower publication profile cannot be used.
 The Studio producer and these reference tests are separate source-level

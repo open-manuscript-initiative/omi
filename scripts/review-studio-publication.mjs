@@ -1,0 +1,74 @@
+import { constants, closeSync, fstatSync, openSync, readSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
+import { parseUniqueJson } from './parse-unique-json.mjs';
+import { profile as metadata, reviewProjectPublication } from './review-project-publication.mjs';
+import { profile as resource, reviewProjectResourcePublication } from './review-project-resource-publication.mjs';
+
+const sourceLimit = 8 * 1024 * 1024;
+const decisionLimit = 128 * 1024;
+const publicLimit = 256 * 1024;
+const privateLimit = 2 * (sourceLimit + decisionLimit) + 1024;
+const unknown = code => ({ outcome: 'indeterminate', code });
+const invalid = code => ({ outcome: 'invalid', code });
+
+// Read only the detached pair. Never resolve a path from the project or
+// serialize either inner document again. Preserve numeric spellings and hashes.
+export function reviewStudioPublication(output, evidence) {
+  if (!(output instanceof Uint8Array) || !(evidence instanceof Uint8Array)) return unknown('MISSING_INPUT');
+  if (output.byteLength > publicLimit || evidence.byteLength > privateLimit) return unknown('RESOURCE_LIMIT');
+  try {
+    const text = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(evidence);
+    const record = parseUniqueJson(text, { maxInputBytes: privateLimit, maxNestingDepth: 2,
+      maxObjectMembers: 4, maxStringLength: sourceLimit });
+    if (!record || typeof record !== 'object' || Array.isArray(record) || Object.keys(record).length !== 4
+        || record.format !== 'omi-private-publication-review' || record.version !== '0.1.0'
+        || typeof record.sourceText !== 'string' || typeof record.decisionText !== 'string')
+      return invalid('INVALID_EVIDENCE');
+    const source = Buffer.from(record.sourceText, 'utf8');
+    const decision = Buffer.from(record.decisionText, 'utf8');
+    if (source.length > sourceLimit || decision.length > decisionLimit) return unknown('RESOURCE_LIMIT');
+    const parsed = parseUniqueJson(decision, { maxInputBytes: decisionLimit, maxNestingDepth: 64 });
+    if (parsed?.profile === metadata) return reviewProjectPublication(source, output, decision);
+    if (parsed?.profile === resource) return reviewProjectResourcePublication(source, output, decision);
+    return invalid('UNSUPPORTED_PROFILE');
+  } catch (error) {
+    return error.code === 'RESOURCE_LIMIT' ? unknown('RESOURCE_LIMIT') : invalid('INVALID_EVIDENCE');
+  }
+}
+
+// Only regular files. Cap reads even when a file changes after the size check.
+function readBounded(path, limit) {
+  const fd = openSync(path, constants.O_RDONLY | constants.O_NONBLOCK);
+  try {
+    const stat = fstatSync(fd);
+    if (!stat.isFile()) throw Error();
+    if (stat.size > limit) return;
+    const bytes = Buffer.alloc(stat.size + 1);
+    let used = 0;
+    while (used < bytes.length) {
+      const count = readSync(fd, bytes, used, bytes.length - used, null);
+      if (!count) break;
+      used += count;
+    }
+    if (used !== stat.size) throw Error();
+    return bytes.subarray(0, used);
+  } finally { closeSync(fd); }
+}
+
+function run(args) {
+  if (args.length !== 2) return unknown('EXPECTED_PUBLIC_AND_PRIVATE_FILES');
+  try {
+    const output = readBounded(args[0], publicLimit);
+    const evidence = readBounded(args[1], privateLimit);
+    return output && evidence ? reviewStudioPublication(output, evidence) : unknown('RESOURCE_LIMIT');
+  } catch {
+    // No filenames, input text, hashes or exception messages in logs.
+    return unknown('INPUT_UNAVAILABLE');
+  }
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const result = run(process.argv.slice(2));
+  console.log(JSON.stringify(result));
+  process.exitCode = result.outcome === 'valid-within-scope' ? 0 : result.outcome === 'invalid' ? 1 : 2;
+}
