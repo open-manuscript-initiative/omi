@@ -1,0 +1,348 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import test from 'node:test';
+import { profile, reviewProjectResourcePublication } from '../scripts/review-project-resource-publication.mjs';
+
+const encode = value => Buffer.from(JSON.stringify(value));
+const hash = bytes => createHash('sha256').update(bytes).digest('hex');
+const original = JSON.parse(readFileSync(new URL('../static/examples/research-project/0.1.json', import.meta.url)));
+const privateNode = (id, kind, label) => ({
+  id, kind, label, givenName: '', familyName: '', sex: 'U', birthDate: '', birthPlace: '',
+  deathDate: '', deathPlace: '', notes: 'SYNTHETIC PRIVATE NOTE', source: 'private archival item',
+  externalId: 'private external key', alternateNames: ['private alternate name'],
+});
+const privateEdge = (id, from, to, kind, label, extra = {}) => ({
+  id, from, to, kind, label, directed: true, pedigree: 'unspecified', certainty: 'probable',
+  startDate: '', endDate: '', place: '', source: 'private archival item',
+  notes: 'SYNTHETIC PRIVATE EDGE NOTE', familyId: 'private family key', ...extra,
+});
+const graphScope = {
+  resourceId: 'urn:uuid:47e047d9-e0be-4f27-9309-ef3becb74e37',
+  resourceType: 'org.omi.genealogy', schemaVersion: 'omi-research-graph/1', mediaType: 'application/json',
+};
+const tableScope = {
+  resourceId: 'private-table-id', resourceType: 'org.example.result-table',
+  schemaVersion: '1', mediaType: 'application/json',
+};
+function fixture() {
+  const project = structuredClone(original);
+  Object.assign(project.resources[0].inline, {
+    projectId: project.projectId,
+    nodes: [
+      privateNode('person-private-A', 'person', 'Kiss Ágnes'),
+      privateNode('person-private-B', 'person', 'Kiss Márton'),
+      privateNode('institution-private-C', 'organization', 'Kollégium'),
+      privateNode('person-private-D', 'person', 'Unselected name'),
+    ],
+    edges: [
+      privateEdge('parent-private-1', 'person-private-A', 'person-private-B', 'parent', 'szülő',
+        { pedigree: 'adopted', certainty: 'uncertain' }),
+      privateEdge('membership-private-2', 'person-private-B', 'institution-private-C', 'membership', 'tagság',
+        { certainty: 'documented' }),
+      privateEdge('unselected-private-3', 'person-private-A', 'institution-private-C', 'patronage', 'unselected edge'),
+      privateEdge('unselected-private-4', 'person-private-D', 'institution-private-C', 'membership', 'unselected endpoint'),
+    ],
+    imports: [{ id: 'private-import-id', fileName: 'private-file.ged', format: 'gedcom', originalText: 'SYNTHETIC ORIGINAL IMPORT' }],
+  });
+  project.resources.push({ ...tableScope, inline: {
+    columns: [
+      { id: 'internal-x', label: 'Távolság', unit: 'm' },
+      { id: 'internal-y', label: 'Számított érték', unit: 'kN' },
+      { id: 'internal-note', label: 'Private notes', unit: '' },
+    ],
+    rows: [
+      { id: 'internal-r1', values: { 'internal-x': 0, 'internal-y': 6, 'internal-note': 'private cell' } },
+      { id: 'internal-r2', values: { 'internal-x': 3, 'internal-y': -6, 'internal-note': 'private cell' } },
+      { id: 'internal-r3', values: { 'internal-x': 6, 'internal-y': null, 'internal-note': 'private cell' } },
+      { id: 'internal-r4', values: { 'internal-x': 8, 'internal-y': 100, 'internal-note': 'private case' } },
+    ],
+    sourceCode: 'SYNTHETIC PRIVATE SOURCE CODE',
+    runHistory: [{ privateInput: 'SYNTHETIC PRIVATE INPUT' }],
+    providerUrl: 'https://storage.invalid/private?token=SYNTHETIC',
+  } });
+  return project;
+}
+const graphSelection = () => ({
+  kind: 'graph',
+  nodes: [
+    { id: 'person-private-B', includeLabel: false },
+    { id: 'person-private-A', includeLabel: true },
+    { id: 'institution-private-C', includeLabel: true },
+  ],
+  edges: [
+    { id: 'membership-private-2', includeLabel: true },
+    { id: 'parent-private-1', includeLabel: false },
+  ],
+});
+const tableSelection = () => ({
+  kind: 'result-table', columns: ['internal-y', 'internal-x'], rows: ['internal-r2', 'internal-r1', 'internal-r3'],
+});
+const graphExpected = () => ({
+  kind: 'graph',
+  nodes: [
+    { id: 'n1', kind: 'person' },
+    { id: 'n2', kind: 'person', label: 'Kiss Ágnes' },
+    { id: 'n3', kind: 'organization', label: 'Kollégium' },
+  ],
+  edges: [
+    { id: 'e1', from: 'n1', to: 'n3', kind: 'membership', directed: true,
+      pedigree: 'unspecified', certainty: 'documented', label: 'tagság' },
+    { id: 'e2', from: 'n2', to: 'n1', kind: 'parent', directed: true,
+      pedigree: 'adopted', certainty: 'uncertain' },
+  ],
+});
+const tableExpected = () => ({
+  kind: 'result-table',
+  columns: [{ label: 'Számított érték', unit: 'kN' }, { label: 'Távolság', unit: 'm' }],
+  rows: [[-6, 3], [6, 0], [null, 6]],
+});
+function decisionFor(source, output, resource, selection) {
+  return {
+    profile, projectId: JSON.parse(source).projectId, sourceSha256: hash(source), outputSha256: hash(output),
+    audience: 'public', disposition: 'approve', resource: structuredClone(resource), selection: structuredClone(selection),
+  };
+}
+function scenario({ type = 'graph', changeSource = () => {}, changeOutput = () => {}, changeDecision = () => {} } = {}) {
+  const source = fixture();
+  changeSource(source);
+  const output = {
+    format: 'omi-public-project-resource', version: '0.1.0',
+    projection: type === 'graph' ? graphExpected() : tableExpected(),
+  };
+  changeOutput(output);
+  const a = encode(source);
+  const b = encode(output);
+  const decision = decisionFor(a, b, type === 'graph' ? graphScope : tableScope,
+    type === 'graph' ? graphSelection() : tableSelection());
+  changeDecision(decision);
+  return [a, b, encode(decision)];
+}
+const evaluate = options => reviewProjectResourcePublication(...scenario(options));
+const rejected = (options, code) => assert.deepEqual(evaluate(options), { outcome: 'invalid', code });
+const graph = project => project.resources[0].inline;
+const table = project => project.resources[2].inline;
+
+test('REQ-PRJ-021/022: a reviewed graph slice is separate, retains semantics and uses local identifiers', () => {
+  const inputs = scenario();
+  const copies = inputs.map(bytes => Buffer.from(bytes));
+  assert.deepEqual(reviewProjectResourcePublication(...inputs), { outcome: 'valid-within-scope', code: 'MATCH' });
+  assert.deepEqual(inputs, copies);
+  assert.deepEqual(JSON.parse(inputs[1]).projection, graphExpected());
+  for (const hidden of ['person-private', 'membership-private', 'urn:uuid:', 'Kiss Márton', 'Unselected name',
+    'SYNTHETIC', 'private archival item', 'private family key', 'unselected edge', 'szülő'])
+    assert.ok(!inputs[1].includes(hidden), hidden);
+});
+
+test('REQ-PRJ-021/022: select result rows and columns, retain exact values and units, omit inputs and history', () => {
+  const inputs = scenario({ type: 'table' });
+  assert.equal(reviewProjectResourcePublication(...inputs).code, 'MATCH');
+  assert.deepEqual(JSON.parse(inputs[1]).projection, tableExpected());
+  for (const hidden of ['internal-', 'private-table-id', 'private cell', 'private case',
+    'SYNTHETIC', 'sourceCode', 'runHistory', 'providerUrl', 'Private notes'])
+    assert.ok(!inputs[1].includes(hidden), hidden);
+});
+
+test('REQ-PRJ-021: approval is explicit and bound to the current source, exact output, and audience', () => {
+  for (const disposition of ['reject', 'defer', 'pending', null]) {
+    rejected({ changeDecision: d => d.disposition = disposition }, 'PUBLICATION_NOT_APPROVED');
+  }
+  rejected({ changeDecision: d => d.audience = 'institution' }, 'PUBLICATION_NOT_APPROVED');
+  rejected({ changeDecision: d => delete d.disposition }, 'INVALID_DECISION');
+  rejected({ changeDecision: d => d.projectId = 'different private project' }, 'STALE_OR_DIFFERENT_SOURCE');
+  for (const type of ['graph', 'table']) {
+    const [source, output, approval] = scenario({ type });
+    const updated = JSON.parse(source);
+    updated.resources[1].inline.unrecognized.push('new private value');
+    assert.equal(reviewProjectResourcePublication(encode(updated), output, approval).code, 'STALE_OR_DIFFERENT_SOURCE');
+    assert.equal(reviewProjectResourcePublication(source, Buffer.concat([output, Buffer.from('\n')]), approval).code,
+      'OUTPUT_DIGEST_MISMATCH');
+  }
+});
+
+test('REQ-PRJ-025/021: the resource ID, type, schema version, and media type must all match', () => {
+  for (const key of Object.keys(graphScope))
+    rejected({ changeDecision: d => d.resource[key] = 'other' }, 'RESOURCE_MISMATCH');
+  rejected({ changeDecision: d => d.resource.title = 'Synthetic Ő project' }, 'INVALID_RESOURCE_SELECTION');
+  rejected({ changeDecision: d => d.selection.kind = 'result-table' }, 'UNSUPPORTED_RESOURCE');
+  rejected({ changeDecision: d => {
+    d.resource = { resourceId: original.resources[1].resourceId, resourceType: 'org.example.future',
+      schemaVersion: '2', mediaType: 'application/json' };
+  } }, 'UNSUPPORTED_RESOURCE');
+});
+
+test('REQ-PRJ-022: graph record identity is explicit, never a label or implicit endpoint', () => {
+  rejected({ changeDecision: d => d.selection.nodes[0].id = 'Kiss Márton' }, 'SOURCE_RECORD_MISSING');
+  rejected({ changeDecision: d => d.selection.edges[0].id = 'tagság' }, 'SOURCE_RECORD_MISSING');
+  rejected({ changeDecision: d => d.selection.nodes.pop() }, 'UNAPPROVED_ENDPOINT');
+  rejected({ changeDecision: d => d.selection.edges.push({ id: 'unselected-private-4', includeLabel: false }) },
+    'UNAPPROVED_ENDPOINT');
+  rejected({ changeDecision: d => d.selection.nodes.push(d.selection.nodes[0]) }, 'UNSUPPORTED_SELECTION');
+  rejected({ changeDecision: d => d.selection.edges.push(d.selection.edges[0]) }, 'UNSUPPORTED_SELECTION');
+  rejected({ changeDecision: d => delete d.selection.nodes[0].includeLabel }, 'UNSUPPORTED_SELECTION');
+});
+
+test('REQ-PRJ-022: no unapproved node, edge, label, source ID, or private value in the output', () => {
+  for (const changeOutput of [
+    o => o.projection.nodes[0].label = 'Kiss Márton',
+    o => o.projection.nodes[0].id = 'person-private-B',
+    o => o.projection.nodes[0].notes = 'SYNTHETIC PRIVATE NOTE',
+    o => o.projection.nodes.push({ id: 'n4', kind: 'person' }),
+    o => o.projection.edges.push({ id: 'e3', from: 'n2', to: 'n3', kind: 'patronage' }),
+    o => o.projection.edges[1].label = 'szülő',
+    o => o.projection.edges[0].source = 'private archival item',
+    o => o.projection.imports = ['SYNTHETIC ORIGINAL IMPORT'],
+    o => o.projectId = original.projectId,
+  ]) rejected({ changeOutput }, 'PROJECTION_MISMATCH');
+});
+
+test('REQ-PRJ-022: relationship direction, endpoint, pedigree and uncertainty survive the slice faithfully', () => {
+  for (const changeOutput of [
+    o => o.projection.edges[1].directed = false,
+    o => o.projection.edges[1].pedigree = 'birth',
+    o => o.projection.edges[1].certainty = 'documented',
+    o => o.projection.edges[1].to = 'n3',
+    o => o.projection.edges[1].kind = 'other',
+    o => o.projection.nodes[1].kind = 'place',
+    o => o.projection.edges.reverse(),
+  ]) rejected({ changeOutput }, 'PROJECTION_MISMATCH');
+});
+
+test('REQ-PRJ-022: a graph with no selected edges does not disclose implicit relationships', () => {
+  assert.equal(evaluate({
+    changeDecision: d => d.selection.edges = [],
+    changeOutput: o => o.projection.edges = [],
+  }).code, 'MATCH');
+  rejected({ changeDecision: d => d.selection.edges = [] }, 'PROJECTION_MISMATCH');
+});
+
+test('REQ-PRJ-021: ambiguous node/edge identity, invalid endpoint and parent cycle fail closed', () => {
+  for (const changeSource of [
+    p => graph(p).nodes.push(graph(p).nodes[0]),
+    p => graph(p).edges.push(graph(p).edges[0]),
+    p => graph(p).edges[0].to = 'missing',
+    p => graph(p).edges[0].directed = false,
+    p => graph(p).edges[0].certainty = 'certain',
+    p => graph(p).nodes[0].kind = 'organization',
+    p => graph(p).edges.push(privateEdge('cycle', 'person-private-B', 'person-private-A', 'parent', 'cycle')),
+    p => graph(p).projectId = 'other',
+  ]) rejected({ changeSource }, 'INVALID_GRAPH_SOURCE');
+});
+
+test('REQ-PRJ-022: labels are opt-in and selected recognizable URL forms are refused', () => {
+  const changeSource = p => graph(p).nodes[0].label = 'https://storage.invalid/private?token=SYNTHETIC';
+  rejected({ changeSource }, 'UNSUPPORTED_PUBLIC_VALUE');
+  assert.equal(evaluate({ changeSource,
+    changeDecision: d => d.selection.nodes[1].includeLabel = false,
+    changeOutput: o => delete o.projection.nodes[1].label,
+  }).code, 'MATCH');
+  rejected({ changeSource: p => graph(p).edges[1].label = '//storage.invalid/private' }, 'UNSUPPORTED_PUBLIC_VALUE');
+});
+
+test('REQ-PRJ-022: table selection cannot use names, indices, missing, or repeated rows and columns', () => {
+  for (const changeDecision of [
+    d => d.selection.columns = ['Számított érték'],
+    d => d.selection.rows = ['0'],
+  ]) rejected({ type: 'table', changeDecision }, 'SOURCE_RECORD_MISSING');
+  for (const changeDecision of [
+    d => d.selection.columns.push(d.selection.columns[0]),
+    d => d.selection.rows.push(d.selection.rows[0]),
+    d => d.selection.columns = [],
+    d => d.selection.rows = [],
+    d => d.selection.rows = [0],
+  ]) rejected({ type: 'table', changeDecision }, 'UNSUPPORTED_SELECTION');
+});
+
+test('REQ-PRJ-022: preserve table units, order, null, numeric types and every explicit selected cell', () => {
+  for (const changeOutput of [
+    o => o.projection.columns[0].unit = 'N',
+    o => o.projection.columns[0].label = 'other',
+    o => o.projection.columns.reverse(),
+    o => o.projection.rows.reverse(),
+    o => o.projection.rows[0][0] = 6,
+    o => o.projection.rows[1][0] = '6',
+    o => o.projection.rows[2][0] = 0,
+    o => o.projection.rows.push([100, 8]),
+    o => o.projection.rows[1].push('private cell'),
+    o => o.projection.rows[0].pop(),
+    o => o.projection.sourceCode = 'SYNTHETIC PRIVATE SOURCE CODE',
+    o => o.projection.columns[0].id = 'internal-y',
+  ]) rejected({ type: 'table', changeOutput }, 'PROJECTION_MISMATCH');
+});
+
+test('REQ-PRJ-022: duplicate table row/column identities and missing selected cells fail', () => {
+  rejected({ type: 'table', changeSource: p => table(p).rows.push(table(p).rows[0]) }, 'INVALID_TABLE_SOURCE');
+  rejected({ type: 'table', changeSource: p => table(p).columns.push(table(p).columns[0]) }, 'INVALID_TABLE_SOURCE');
+  rejected({ type: 'table', changeSource: p => delete table(p).rows[0].values['internal-y'] }, 'SOURCE_CELL_MISSING');
+  rejected({ type: 'table', changeSource: p => table(p).rows[0].values = [] }, 'INVALID_TABLE_SOURCE');
+});
+
+test('REQ-PRJ-022: reject nested objects, recognizable URLs and overlong public table cells', () => {
+  for (const value of [
+    { private: 'SYNTHETIC' }, ['private'], 'mailto:private@example.invalid',
+    'www.storage.invalid/private', 'https://storage.invalid/?token=SYNTHETIC', 'x'.repeat(501),
+  ]) rejected({ type: 'table', changeSource: p => table(p).rows[0].values['internal-y'] = value },
+    'UNSUPPORTED_PUBLIC_VALUE');
+  rejected({ type: 'table', changeSource: p => table(p).columns[1].unit = 'file:///private' },
+    'UNSUPPORTED_PUBLIC_VALUE');
+});
+
+test('REQ-PRJ-021: corrupted, unsupported or external-member projects cannot establish a public result', () => {
+  rejected({ changeSource: p => p.resources.push(p.resources[0]) }, 'DUPLICATE_RESOURCE_ID');
+  rejected({ changeSource: p => delete p.createdAt }, 'ENVELOPE_SCHEMA_INVALID');
+  assert.deepEqual(evaluate({ changeSource: p => p.version = '9.0.0' }),
+    { outcome: 'indeterminate', code: 'UNSUPPORTED_VERSION' });
+  assert.deepEqual(evaluate({ changeSource: p => {
+    delete p.resources[1].inline;
+    Object.assign(p.resources[1], { path: 'resources/private.txt', sizeBytes: 0, sha256: '0'.repeat(64) });
+  } }), { outcome: 'indeterminate', code: 'MEMBER_UNAVAILABLE' });
+});
+
+test('REQ-PRJ-021: invalid JSON, duplicate keys, invalid UTF-8, unavailable and oversized bytes do not pass', () => {
+  const inputs = scenario();
+  for (const index of [0, 1, 2]) {
+    for (const bytes of [Buffer.from('{"id":"a","id":"b"}'), Buffer.from([0xff]), Buffer.from('{')]) {
+      const bad = inputs.slice();
+      bad[index] = bytes;
+      assert.equal(reviewProjectResourcePublication(...bad).outcome, 'invalid');
+    }
+    const missing = inputs.slice();
+    missing[index] = null;
+    assert.equal(reviewProjectResourcePublication(...missing).code, 'MISSING_INPUT');
+    const tooLarge = inputs.slice();
+    tooLarge[index] = Buffer.alloc([8 * 1024 * 1024 + 1, 256 * 1024 + 1, 128 * 1024 + 1][index]);
+    assert.deepEqual(reviewProjectResourcePublication(...tooLarge), { outcome: 'indeterminate', code: 'RESOURCE_LIMIT' });
+  }
+});
+
+test('REQ-PRJ-022: numeric token fidelity rejects values lost to binary floating-point rounding', () => {
+  const [a, b] = scenario({ type: 'table' });
+  const aExact = Buffer.from(a.toString().replace('"internal-y":6,', '"internal-y":6.00000000000000001,'));
+  const bExact = Buffer.from(b.toString().replace('[6,0]', '[6.00000000000000001,0]'));
+  assert.notDeepEqual(a, aExact);
+  assert.notDeepEqual(b, bExact);
+  assert.deepEqual(JSON.parse(a), JSON.parse(aExact));
+  assert.deepEqual(JSON.parse(b), JSON.parse(bExact));
+  for (const [source, output] of [[aExact, b], [a, bExact]]) {
+    const approval = encode(decisionFor(source, output, tableScope, tableSelection()));
+    assert.equal(reviewProjectResourcePublication(source, output, approval).code, 'NUMERIC_LEXEME_MISMATCH');
+  }
+  const exactApproval = encode(decisionFor(aExact, bExact, tableScope, tableSelection()));
+  assert.equal(reviewProjectResourcePublication(aExact, bExact, exactApproval).code, 'MATCH');
+
+  const source = Buffer.from(a.toString().replace('"internal-y":6,', '"internal-y":6e0,'));
+  const approval = encode(decisionFor(source, b, tableScope, tableSelection()));
+  assert.equal(reviewProjectResourcePublication(source, b, approval).code, 'NUMERIC_LEXEME_MISMATCH');
+});
+
+test('REQ-PRJ-022: numeric bindings use escaped exact column IDs, not ambiguous JSON paths', () => {
+  const [a, b] = scenario({ type: 'table' });
+  const source = Buffer.from(a.toString().replaceAll('internal-y', 'column/~y'));
+  const selection = tableSelection();
+  selection.columns[0] = 'column/~y';
+  assert.equal(reviewProjectResourcePublication(source, b, encode(decisionFor(source, b, tableScope, selection))).code,
+    'MATCH');
+  const altered = Buffer.from(b.toString().replace('[6,0]', '[6.00000000000000001,0]'));
+  assert.equal(reviewProjectResourcePublication(source, altered,
+    encode(decisionFor(source, altered, tableScope, selection))).code, 'NUMERIC_LEXEME_MISMATCH');
+});

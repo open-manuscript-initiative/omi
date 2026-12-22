@@ -71,3 +71,139 @@ The cases exercise explicit approval, project and byte binding, an allowlist,
 source validation, metadata value preservation, privacy exclusions, duplicate
 JSON members, invalid UTF-8 and bounds. Every expected negative case must
 produce its specified rejection (or indeterminate result where applicable).
+
+## Reviewed resource projections (experimental)
+
+The separate `reviewProjectResourcePublication(sourceBytes, outputBytes,
+decisionBytes)` profile extends the same detached comparison to bounded
+research graph slices and result tables. It tests a subset of REQ-PRJ-021/022
+and the explicit resource identity principle of REQ-PRJ-025. It does not
+change the normative SPEC-360 Draft 0.3.0 or the portable envelope. Run:
+
+```sh
+node --test tests/project-resource-publication.test.mjs tests/project-publication.test.mjs
+```
+
+The resource suite is also included in the website's per-SPEC reference results
+and core-model CI. Only the exact public artifact, not the private project or
+decision, is a candidate for publication after separate trusted review and
+authorization.
+
+### Approval and output
+
+The decision has exactly these keys: `profile` (the value
+`urn:omi:profile:project-resource-publication-review:0.1.0`), `projectId`,
+`sourceSha256`, `outputSha256`, `audience` (public), `disposition` (approve),
+`resource` (exact `resourceId`, `resourceType`, `schemaVersion`, `mediaType`)
+and `selection`. The two digests bind exact current private project bytes
+and the reviewed output bytes. A new review is required even if only private
+source data changes. Missing, stale, unsupported or malformed inputs cannot
+establish a pass. External members are not fetched or opened.
+
+The output has exactly the root members `format` (omi-public-project-resource),
+`version` (0.1.0) and `projection`. The projector derives an expected value
+for comparison, not a document to publish automatically. Explicit selection
+order determines output order. All other fields and records are excluded,
+and unknown output members fail the comparison even with an otherwise matching
+approval. Diagnostic outcomes contain fixed codes, not private field values.
+
+### Family tree / relationship network
+
+The supported input descriptor is `org.omi.genealogy`,
+`omi-research-graph/1`, `application/json`, using the corresponding inline
+graph model (see [Studio model at c79a797](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/c79a797a134ec63d8095edaaecba2f88ac0288cb/src/modules/genealogy/model.ts)).
+The selection is an object containing `kind: "graph"`, `nodes` and `edges`
+arrays. Each selection entry contains an exact private record `id` and
+`includeLabel` boolean. Only expressly selected nodes and edges are present
+in the result. A selected edge with an unselected endpoint is rejected, not
+silently included or removed.
+
+For example, the independent public output for two selected nodes and a
+reviewed parent relationship can be:
+
+```json
+{
+  "format": "omi-public-project-resource",
+  "version": "0.1.0",
+  "projection": {
+    "kind": "graph",
+    "nodes": [
+      {"id": "n1", "kind": "person"},
+      {"id": "n2", "kind": "person", "label": "Synthetic name"}
+    ],
+    "edges": [
+      {"id": "e1", "from": "n1", "to": "n2", "kind": "parent",
+       "directed": true, "pedigree": "adopted", "certainty": "uncertain"}
+    ]
+  }
+}
+```
+
+Node type, edge type, endpoints, direction, pedigree and uncertainty must be
+preserved. The reference checks unique source IDs, valid endpoints, parent
+cycles and the supported relationship types; it refuses self-loops in this
+narrow subset. It does not validate every private graph field or assess
+historical claims. The output uses projection-local node/edge IDs allocated
+in approved order, rather than copying the original IDs. No full resource,
+original imports, notes, source references, places, dates, family IDs,
+alternate names, coordinates or unknown extensions are automatically included.
+Labels require separate opt-in for each record. This is data minimization,
+not anonymization: topology, type and labels can still identify people.
+
+### Result tables and chart data
+
+To test a provider-neutral result snapshot without pretending that Studio's
+manuscript code-authoring result is already a portable project resource, the
+examples define a **synthetic, experimental** resource type
+`org.example.result-table`, schema version `1`, media type
+`application/json`. Its inline object contains `columns` (unique `id`,
+`label`, `unit`) and `rows` (unique `id`, `values` object keyed by column
+ID). Other private fields are opaque and excluded. This is not a registered
+OMI resource type or a currently supported Studio import/export contract.
+
+The decision selection is `kind: "result-table"` plus unique nonempty
+`columns` and `rows` arrays of exact private IDs. An output projection contains
+only `kind: "result-table"`, the selected column labels and units in approved
+order, and the corresponding rectangular row-major cells. Private row and
+column IDs, source code, run history, provider bindings and unselected cells
+are excluded. Missing cells are rejected; an explicitly stored JSON null is
+preserved and is not converted to zero. Scalar text, boolean, null and finite
+numbers can be retained; nested objects are refused. Recognizable URL forms
+and control characters in selected text are refused. Numeric JSON tokens must
+also match the exact source cell spelling, so rounding of differing decimals
+or normalizing the source exponent cannot pass even if the parsed JavaScript
+values compare equal. This preserves the source's numeric representation,
+not the scientific validity of the original result, or the precision of every
+subsequent JSON consumer.
+
+For example, a reviewed table suitable for a separate chart consumer:
+
+```json
+{
+  "format": "omi-public-project-resource",
+  "version": "0.1.0",
+  "projection": {
+    "kind": "result-table",
+    "columns": [{"label": "x", "unit": "s"}, {"label": "y", "unit": "m"}],
+    "rows": [[0, 1.25], [2, null]]
+  }
+}
+```
+
+The reference checker does not run code, derive or validate solver results,
+certify a calculation, render a graph/chart, attest execution provenance, or
+make a Studio publication workflow. A public scientific result needs its
+appropriate methodology, provenance and human review independently.
+
+### Bounds and remaining work
+
+Inputs are bounded to 8 MiB project bytes, 256 KiB output bytes, 128 KiB decision
+bytes and 64 JSON nesting levels. Source graph bounds are 10,000 nodes and
+30,000 edges, with at most 1,000 selected nodes and 2,000 selected edges.
+Source result tables have at most 64 columns and 1,000 rows, with at most
+24 selected columns and 500 selected rows. Graph labels have at most 1,000
+code points, table headings 200, units 64, and text cells 500. The same
+limits on credentials and human authority as in the metadata profile apply:
+recognizable URL checks are not a comprehensive private-data detector.
+A successful result is scoped, synthetic reference evidence, not proof of
+Studio implementation or overall conformance.

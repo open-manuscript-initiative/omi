@@ -1,0 +1,233 @@
+import { createHash } from 'node:crypto';
+import { isDeepStrictEqual } from 'node:util';
+import { parseUniqueJson } from './parse-unique-json-spans.mjs';
+import { reviewResearchProject } from './review-research-project.mjs';
+
+export const profile = 'urn:omi:profile:project-resource-publication-review:0.1.0';
+const sourceLimit = 8 * 1024 * 1024;
+const publicLimit = 256 * 1024;
+const decisionLimit = 128 * 1024;
+const nodeKinds = new Set(['person', 'organization', 'place', 'event']);
+const edgeKinds = new Set(['parent', 'partner', 'kinship', 'godparent', 'patronage',
+  'correspondence', 'teacher', 'membership', 'employment', 'other']);
+const pedigrees = new Set(['unspecified', 'birth', 'adopted', 'foster', 'other']);
+const certainties = new Set(['documented', 'probable', 'uncertain']);
+const hash = bytes => createHash('sha256').update(bytes).digest('hex');
+const digest = value => typeof value === 'string' && value.length === 64 && /^[a-f0-9]{64}$/.test(value);
+const object = value => value !== null && typeof value === 'object' && !Array.isArray(value);
+const exact = (value, names) => object(value) && Object.keys(value).length === names.length
+  && names.every(key => Object.hasOwn(value, key));
+const ref = value => typeof value === 'string' && value.length > 0 && value.length <= 256;
+const text = (value, max) => typeof value === 'string' && Array.from(value).length <= max
+  && !/[\u0000-\u001f\u007f]/u.test(value)
+  && !/[:][\/]{2}|(?:^|\s)\/\/|\b(?:www\.|mailto:|file:|data:)/iu.test(value);
+const result = (outcome, code) => ({ outcome, code });
+const invalid = code => result('invalid', code);
+const unknown = code => result('indeterminate', code);
+const match = () => result('valid-within-scope', 'MATCH');
+const own = (value, key) => Object.hasOwn(value, key);
+const pointerKey = key => key.replaceAll('~', '~0').replaceAll('/', '~1');
+// Capture only numeric cell tokens, without copying private text or other
+// values. Exact number spelling prevents silent rounding or exponent changes.
+const cellPaths = [
+  /^\/resources\/\d+\/inline\/rows\/\d+\/values\/[^/]+$/,
+  /^\/projection\/rows\/\d+\/\d+$/,
+];
+
+function indexRows(rows, limit) {
+  if (!Array.isArray(rows) || rows.length > limit) return null;
+  const indexed = new Map();
+  for (const row of rows) {
+    if (!object(row) || !own(row, 'id') || !ref(row.id) || indexed.has(row.id)) return null;
+    indexed.set(row.id, row);
+  }
+  return indexed;
+}
+function selectedIds(ids, limit, allowEmpty = false) {
+  return Array.isArray(ids) && ids.length <= limit && (allowEmpty || ids.length > 0)
+    && ids.every(ref) && new Set(ids).size === ids.length;
+}
+function selectedGraphRecords(records, limit, allowEmpty = false) {
+  return Array.isArray(records) && records.every(record =>
+    exact(record, ['id', 'includeLabel']) && ref(record.id) && typeof record.includeLabel === 'boolean')
+    && selectedIds(records.map(record => record.id), limit, allowEmpty);
+}
+
+// No implicit edge selection. Each endpoint must be explicitly present, and
+// generated projection-local IDs are independent of the private graph IDs.
+function graphProjection(payload, selection, projectId) {
+  if (!exact(selection, ['kind', 'nodes', 'edges'])
+    || !selectedGraphRecords(selection.nodes, 1000) || !selectedGraphRecords(selection.edges, 2000, true))
+    return invalid('UNSUPPORTED_SELECTION');
+  if (payload.schema !== 'omi-research-graph/1'
+    || (own(payload, 'projectId') && payload.projectId !== projectId) || !Array.isArray(payload.imports))
+    return invalid('INVALID_GRAPH_SOURCE');
+  const nodes = indexRows(payload.nodes, 10000);
+  const edges = indexRows(payload.edges, 30000);
+  if (!nodes || !edges) return invalid('INVALID_GRAPH_SOURCE');
+  // Validate source identity and graph closure, not every private field.
+  for (const node of nodes.values()) {
+    if (!nodeKinds.has(node.kind) || typeof node.label !== 'string') return invalid('INVALID_GRAPH_SOURCE');
+  }
+  const parents = new Map([...nodes.keys()].map(id => [id, []]));
+  const indegree = new Map([...nodes.keys()].map(id => [id, 0]));
+  for (const edge of edges.values()) {
+    if (!nodes.has(edge.from) || !nodes.has(edge.to) || edge.from === edge.to
+      || !edgeKinds.has(edge.kind) || typeof edge.directed !== 'boolean'
+      || !pedigrees.has(edge.pedigree) || !certainties.has(edge.certainty) || typeof edge.label !== 'string'
+      || (['parent', 'partner'].includes(edge.kind) &&
+        (nodes.get(edge.from).kind !== 'person' || nodes.get(edge.to).kind !== 'person'))
+      || (edge.kind === 'parent' && !edge.directed)) return invalid('INVALID_GRAPH_SOURCE');
+    if (edge.kind === 'parent') {
+      parents.get(edge.from).push(edge.to);
+      indegree.set(edge.to, indegree.get(edge.to) + 1);
+    }
+  }
+  const queue = [...indegree.keys()].filter(id => indegree.get(id) === 0);
+  for (let i = 0; i < queue.length; i++) {
+    for (const child of parents.get(queue[i])) {
+      indegree.set(child, indegree.get(child) - 1);
+      if (indegree.get(child) === 0) queue.push(child);
+    }
+  }
+  if (queue.length !== nodes.size) return invalid('INVALID_GRAPH_SOURCE');
+
+  const localIds = new Map();
+  const publicNodes = [];
+  for (const chosen of selection.nodes) {
+    if (!nodes.has(chosen.id)) return invalid('SOURCE_RECORD_MISSING');
+    const node = nodes.get(chosen.id);
+    const id = 'n' + (publicNodes.length + 1);
+    localIds.set(chosen.id, id);
+    if (chosen.includeLabel && !text(node.label, 1000)) return invalid('UNSUPPORTED_PUBLIC_VALUE');
+    publicNodes.push({ id, kind: node.kind, ...(chosen.includeLabel ? { label: node.label } : {}) });
+  }
+  const publicEdges = [];
+  for (const chosen of selection.edges) {
+    if (!edges.has(chosen.id)) return invalid('SOURCE_RECORD_MISSING');
+    const edge = edges.get(chosen.id);
+    if (!localIds.has(edge.from) || !localIds.has(edge.to)) return invalid('UNAPPROVED_ENDPOINT');
+    if (chosen.includeLabel && !text(edge.label, 1000)) return invalid('UNSUPPORTED_PUBLIC_VALUE');
+    publicEdges.push({
+      id: 'e' + (publicEdges.length + 1), from: localIds.get(edge.from), to: localIds.get(edge.to),
+      kind: edge.kind, directed: edge.directed, pedigree: edge.pedigree, certainty: edge.certainty,
+      ...(chosen.includeLabel ? { label: edge.label } : {}),
+    });
+  }
+  return { projection: { kind: 'graph', nodes: publicNodes, edges: publicEdges } };
+}
+
+// Experimental result-snapshot resource, not a Studio writer contract.
+// Units and labels belong to selected columns; rows are explicit stable IDs.
+function tableProjection(payload, selection) {
+  if (!exact(selection, ['kind', 'columns', 'rows'])
+    || !selectedIds(selection.columns, 24) || !selectedIds(selection.rows, 500))
+    return invalid('UNSUPPORTED_SELECTION');
+  const columns = indexRows(payload.columns, 64);
+  const rows = indexRows(payload.rows, 1000);
+  if (!columns || !rows || ![...rows.values()].every(row => object(row.values)))
+    return invalid('INVALID_TABLE_SOURCE');
+  const publicColumns = [];
+  for (const id of selection.columns) {
+    if (!columns.has(id)) return invalid('SOURCE_RECORD_MISSING');
+    const column = columns.get(id);
+    if (!text(column.label, 200) || !column.label.trim() || !text(column.unit, 64))
+      return invalid('UNSUPPORTED_PUBLIC_VALUE');
+    publicColumns.push({ label: column.label, unit: column.unit });
+  }
+  const publicRows = [];
+  const numericBindings = [];
+  const rowIndices = new Map(payload.rows.map((row, index) => [row.id, index]));
+  for (const id of selection.rows) {
+    if (!rows.has(id)) return invalid('SOURCE_RECORD_MISSING');
+    const row = rows.get(id);
+    const values = [];
+    for (const columnId of selection.columns) {
+      if (!own(row.values, columnId)) return invalid('SOURCE_CELL_MISSING');
+      const value = row.values[columnId];
+      if (!(value === null || typeof value === 'boolean' || (typeof value === 'number' && Number.isFinite(value))
+        || text(value, 500))) return invalid('UNSUPPORTED_PUBLIC_VALUE');
+      if (typeof value === 'number') numericBindings.push([
+        '/inline/rows/' + rowIndices.get(id) + '/values/' + pointerKey(columnId),
+        '/projection/rows/' + publicRows.length + '/' + values.length,
+      ]);
+      values.push(value);
+    }
+    publicRows.push(values);
+  }
+  return { projection: { kind: 'result-table', columns: publicColumns, rows: publicRows }, numericBindings };
+}
+
+/**
+ * Compare independently supplied artifact bytes with an explicit, independently
+ * supplied editorial decision and the current private project bytes. No IO,
+ * execution, publication, credential retrieval or authentication occurs.
+ */
+export function reviewProjectResourcePublication(sourceBytes, outputBytes, decisionBytes) {
+  const inputs = [
+    [sourceBytes, sourceLimit], [outputBytes, publicLimit], [decisionBytes, decisionLimit],
+  ];
+  if (inputs.some(([bytes]) => !(bytes instanceof Uint8Array))) return unknown('MISSING_INPUT');
+  if (inputs.some(([bytes, limit]) => bytes.byteLength > limit)) return unknown('RESOURCE_LIMIT');
+  let source, output, decision;
+  const numericTokens = [new Map(), new Map()];
+  try {
+    [source, output, decision] = inputs.map(([bytes, maxInputBytes], index) => {
+      // The decoder and span parser share the same UTF-8 string.
+      let decoded;
+      try { decoded = new TextDecoder('utf-8', { fatal: true }).decode(bytes); }
+      catch { throw Object.assign(new Error('Invalid UTF-8'), { code: 'INVALID_UTF8' }); }
+      return parseUniqueJson(decoded, { maxInputBytes, maxNestingDepth: 64 }, index < 2
+        ? (path, start, end) => {
+          if (cellPaths[index].test(path) && /[-0-9]/.test(decoded[start]))
+            numericTokens[index].set(path, decoded.slice(start, end));
+        } : undefined);
+    });
+  } catch (error) {
+    const code = error.code ?? 'INVALID_JSON';
+    return ['RESOURCE_LIMIT', 'UNSAFE_INTEGER'].includes(code) ? unknown(code) : invalid(code);
+  }
+  const review = reviewResearchProject(sourceBytes);
+  if (review.outcome !== 'valid-within-scope') return result(review.outcome, review.diagnostics[0].code);
+  if (!exact(decision, ['profile', 'projectId', 'sourceSha256', 'outputSha256',
+    'audience', 'disposition', 'resource', 'selection'])
+    || decision.profile !== profile || !ref(decision.projectId)
+    || !digest(decision.sourceSha256) || !digest(decision.outputSha256))
+    return invalid('INVALID_DECISION');
+  if (decision.audience !== 'public' || decision.disposition !== 'approve')
+    return invalid('PUBLICATION_NOT_APPROVED');
+  if (decision.projectId !== source.projectId || decision.sourceSha256 !== hash(sourceBytes))
+    return invalid('STALE_OR_DIFFERENT_SOURCE');
+  if (decision.outputSha256 !== hash(outputBytes)) return invalid('OUTPUT_DIGEST_MISMATCH');
+  const scope = decision.resource;
+  if (!exact(scope, ['resourceId', 'resourceType', 'schemaVersion', 'mediaType'])
+    || !Object.values(scope).every(ref) || !object(decision.selection))
+    return invalid('INVALID_RESOURCE_SELECTION');
+  const resourceIndex = source.resources.findIndex(resource => resource.resourceId === scope.resourceId);
+  const selected = source.resources[resourceIndex];
+  if (!selected || !['resourceType', 'schemaVersion', 'mediaType'].every(key => selected[key] === scope[key]))
+    return invalid('RESOURCE_MISMATCH');
+  if (!own(selected, 'inline') || !object(selected.inline) || selected.mediaType !== 'application/json')
+    return invalid('UNSUPPORTED_RESOURCE');
+
+  let derived;
+  if (decision.selection.kind === 'graph' && selected.resourceType === 'org.omi.genealogy'
+    && selected.schemaVersion === 'omi-research-graph/1')
+    derived = graphProjection(selected.inline, decision.selection, source.projectId);
+  else if (decision.selection.kind === 'result-table' && selected.resourceType === 'org.example.result-table'
+    && selected.schemaVersion === '1')
+    derived = tableProjection(selected.inline, decision.selection);
+  else return invalid('UNSUPPORTED_RESOURCE');
+  if (!derived.projection) return derived;
+
+  const expected = { format: 'omi-public-project-resource', version: '0.1.0', projection: derived.projection };
+  // Exact parsed-value match includes object membership and every array order.
+  // Unknown extensions, private IDs, omitted records, and extra fields cannot pass.
+  if (!isDeepStrictEqual(output, expected)) return invalid('PROJECTION_MISMATCH');
+  for (const [sourcePath, outputPath] of derived.numericBindings ?? []) {
+    const original = numericTokens[0].get('/resources/' + resourceIndex + sourcePath);
+    if (original === undefined || original !== numericTokens[1].get(outputPath))
+      return invalid('NUMERIC_LEXEME_MISMATCH');
+  }
+  return match();
+}

@@ -27,5 +27,5 @@ export const suitesBySpec = Object.freeze({
   'OMI-SPEC-330': ['container-profile'],
   'OMI-SPEC-340': ['exchange-review', 'exchange-semantic-comparison'],
   'OMI-SPEC-350': ['case-coverage-review', 'module-coverage'],
-  'OMI-SPEC-360': ['research-project', 'project-edit', 'project-publication', 'project-recovery', 'project-portability', 'provider-evidence'],
+  'OMI-SPEC-360': ['research-project', 'project-edit', 'project-publication', 'project-resource-publication', 'project-recovery', 'project-portability', 'provider-evidence'],
 });
