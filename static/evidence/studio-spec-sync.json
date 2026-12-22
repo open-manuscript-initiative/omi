@@ -1,7 +1,7 @@
 {
   "format": 1,
   "from": "82d41af73c1a926bbbe94c3a36a5c58d708e93eb",
-  "through": "6402ef307794515efa59a9fa1df87fac341132fa",
+  "through": "6ca487e410b45b36c90a69cbe13f0212570950d7",
   "revisions": [
     {
       "commit": "72bbfcc6ef587c8bdf710d0951b60b347145cbe6",
@@ -136,6 +136,12 @@
       "files": 4,
       "unmatched": [],
       "unknown": []
+    },
+    {
+      "commit": "6ca487e410b45b36c90a69cbe13f0212570950d7",
+      "files": 11,
+      "unmatched": [],
+      "unknown": []
     }
   ],
   "models": [
@@ -170,6 +176,15 @@
           ],
           "tests": [],
           "candidates": []
+        },
+        {
+          "commit": "6ca487e410b45b36c90a69cbe13f0212570950d7",
+          "paths": [
+            "src/model/resultComparison.ts"
+          ],
+          "references": [],
+          "tests": [],
+          "candidates": []
         }
       ]
     },
@@ -187,6 +202,12 @@
           ],
           "tests": [],
           "candidates": []
+        },
+        {
+          "commit": "6ca487e410b45b36c90a69cbe13f0212570950d7",
+          "via": [
+            "OMI-SPEC-100"
+          ]
         }
       ]
     },
@@ -221,6 +242,12 @@
           ],
           "tests": [],
           "candidates": []
+        },
+        {
+          "commit": "6ca487e410b45b36c90a69cbe13f0212570950d7",
+          "via": [
+            "OMI-SPEC-100"
+          ]
         }
       ]
     },
@@ -272,6 +299,12 @@
           ],
           "tests": [],
           "candidates": []
+        },
+        {
+          "commit": "6ca487e410b45b36c90a69cbe13f0212570950d7",
+          "via": [
+            "OMI-SPEC-100"
+          ]
         }
       ]
     },
@@ -289,6 +322,12 @@
           ],
           "tests": [],
           "candidates": []
+        },
+        {
+          "commit": "6ca487e410b45b36c90a69cbe13f0212570950d7",
+          "via": [
+            "OMI-SPEC-100"
+          ]
         }
       ]
     },
@@ -322,6 +361,12 @@
           ],
           "tests": [],
           "candidates": []
+        },
+        {
+          "commit": "6ca487e410b45b36c90a69cbe13f0212570950d7",
+          "via": [
+            "OMI-SPEC-100"
+          ]
         }
       ]
     },
@@ -339,6 +384,12 @@
           ],
           "tests": [],
           "candidates": []
+        },
+        {
+          "commit": "6ca487e410b45b36c90a69cbe13f0212570950d7",
+          "via": [
+            "OMI-SPEC-100"
+          ]
         }
       ]
     },
@@ -618,6 +669,24 @@
           "via": [
             "OMI-SPEC-240"
           ]
+        },
+        {
+          "commit": "6ca487e410b45b36c90a69cbe13f0212570950d7",
+          "paths": [
+            "docs/research-publication.md",
+            "src/modules/researchPublication/KeyComparisonPanel.tsx",
+            "src/modules/researchPublication/ResearchPublicationPanel.tsx",
+            "src/modules/researchPublication/copy.ts",
+            "src/modules/researchPublication/keyComparison.ts",
+            "src/modules/researchPublication/outputDifference.ts",
+            "src/modules/researchPublication/publication.css",
+            "tests/research-publication.test.ts"
+          ],
+          "references": [],
+          "tests": [
+            "tests/research-publication.test.ts"
+          ],
+          "candidates": []
         }
       ]
     },
@@ -665,6 +734,12 @@
             "tests/press-ci-container.test.sh"
           ],
           "candidates": []
+        },
+        {
+          "commit": "6ca487e410b45b36c90a69cbe13f0212570950d7",
+          "via": [
+            "OMI-SPEC-100"
+          ]
         }
       ]
     },
@@ -934,6 +1009,20 @@
           "references": [],
           "tests": [],
           "candidates": []
+        },
+        {
+          "commit": "6ca487e410b45b36c90a69cbe13f0212570950d7",
+          "paths": [
+            "src/modules/researchPublication/KeyComparisonPanel.tsx",
+            "src/modules/researchPublication/ResearchPublicationPanel.tsx",
+            "src/modules/researchPublication/copy.ts",
+            "src/modules/researchPublication/keyComparison.ts",
+            "src/modules/researchPublication/outputDifference.ts",
+            "src/modules/researchPublication/publication.css"
+          ],
+          "references": [],
+          "tests": [],
+          "candidates": []
         }
       ]
     },
@@ -1039,6 +1128,13 @@
         {
           "commit": "921973edb82098148862ce63d223d8919042e9d8",
           "via": [
+            "OMI-SPEC-350"
+          ]
+        },
+        {
+          "commit": "6ca487e410b45b36c90a69cbe13f0212570950d7",
+          "via": [
+            "OMI-SPEC-100",
             "OMI-SPEC-350"
           ]
         }
@@ -1177,6 +1273,13 @@
           "via": [
             "OMI-SPEC-240"
           ]
+        },
+        {
+          "commit": "6ca487e410b45b36c90a69cbe13f0212570950d7",
+          "via": [
+            "OMI-SPEC-350",
+            "OMI-SPEC-230"
+          ]
         }
       ]
     },
@@ -1210,6 +1313,12 @@
           ],
           "tests": [],
           "candidates": []
+        },
+        {
+          "commit": "6ca487e410b45b36c90a69cbe13f0212570950d7",
+          "via": [
+            "OMI-SPEC-100"
+          ]
         }
       ]
     },
@@ -1274,6 +1383,12 @@
           ],
           "tests": [],
           "candidates": []
+        },
+        {
+          "commit": "6ca487e410b45b36c90a69cbe13f0212570950d7",
+          "via": [
+            "OMI-SPEC-100"
+          ]
         }
       ]
     },
@@ -1547,6 +1662,20 @@
             "src/modules/researchPublication/copy.ts",
             "src/modules/researchPublication/outputDifference.ts",
             "src/modules/researchPublication/review.ts"
+          ],
+          "references": [],
+          "tests": [],
+          "candidates": []
+        },
+        {
+          "commit": "6ca487e410b45b36c90a69cbe13f0212570950d7",
+          "paths": [
+            "src/modules/researchPublication/KeyComparisonPanel.tsx",
+            "src/modules/researchPublication/ResearchPublicationPanel.tsx",
+            "src/modules/researchPublication/copy.ts",
+            "src/modules/researchPublication/keyComparison.ts",
+            "src/modules/researchPublication/outputDifference.ts",
+            "src/modules/researchPublication/publication.css"
           ],
           "references": [],
           "tests": [],
@@ -1907,6 +2036,27 @@
           "via": [
             "OMI-SPEC-330"
           ]
+        },
+        {
+          "commit": "6ca487e410b45b36c90a69cbe13f0212570950d7",
+          "paths": [
+            "docs/code-editor.hu.md",
+            "docs/research-publication.md",
+            "e2e/code-editor.spec.ts",
+            "src/modules/researchPublication/KeyComparisonPanel.tsx",
+            "src/modules/researchPublication/ResearchPublicationPanel.tsx",
+            "src/modules/researchPublication/copy.ts",
+            "src/modules/researchPublication/keyComparison.ts",
+            "src/modules/researchPublication/outputDifference.ts",
+            "src/modules/researchPublication/publication.css",
+            "tests/research-publication.test.ts"
+          ],
+          "references": [],
+          "tests": [
+            "e2e/code-editor.spec.ts",
+            "tests/research-publication.test.ts"
+          ],
+          "candidates": []
         }
       ]
     }
