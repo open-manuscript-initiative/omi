@@ -31,7 +31,7 @@ keywords:
 | Used by | Studio genealogy/network and mechanics inline adapters (partial) |
 | Schemas | [Draft envelope schema](https://openmanuscript.org/schemas/research-project-0.1.schema.json) |
 | Profiles | Research Project Core (proposed) |
-| Implementation status | Bounded inline JSON, project-scoped caches, linked-file review and experimental local publication projections. See section 20 for scope and limits. |
+| Implementation status | Inline JSON and project-scoped caches. See section 20 for the scope of each adapter. |
 | Issue tracker | OMI specification issues |
 
 ## 1. Abstract
@@ -442,91 +442,6 @@ Its single-resource restriction is narrower than the general model. The adapter
 selects by resource type within that subset. Explicit operation binding and
 durable recovery across independent consumers still require separate testing.
 
-The subsequent [Studio #1590](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/c10baa761c27b2e071c4d84434080a1c42ae47e4)
-repair distinguishes resource v1/classic cases from v2 strength cases, checks
-explicit project/resource/type/media/version bindings and preserves unknown peers.
-The 0.1.0 envelope stays unchanged. Provider transfer, archive and independent
-acceptance remain separate.
-
-### 20.3 Linked graph conflict review, checkpoints and receipts (2026-12-22)
-
-This is an informative implementation checkpoint, not a normative amendment
-to Draft 0.3.0. [Studio graph review](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/32a30d18417408a3cac2c57ccf9b9ddb329cbd90)
-adapts the [reference graph review](https://github.com/open-manuscript-initiative/omi/tree/6755afe3e3d05e7460464925f5f95f7222405a6c/tests/project-graph)
-for one supported inline genealogy resource. It compares a verified common
-base with device and selected-file versions; independent changes can combine,
-disputed values require review, and a complete proposal must pass validation
-before explicit application. It rereads file revisions before writing and
-does not silently infer ancestry. Incompatible identity, opaque-peer changes
-or absent common base require explicit whole-copy resolution.
-
-The separate [graph review checkpoint 0.1.0](/schemas/graph-review-checkpoint-0.1.schema.json)
-is experimental auxiliary JSON, pinned in Studio at
-[184e2fa](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/184e2fabcd19e827056f54133e0b6e4225ae5de5).
-It carries comparison/conflict fingerprints, choice slots and undo/redo history
-(4,096 conflicts, 1,024 retained actions, 512 KiB). It is private, not a
-project resource, signature or authorization. Import requires the same three
-snapshots and source mode; only explicitly chosen unchanged answers can be
-transferred to a refreshed comparison. A separately saved earlier remote
-snapshot contains the full private project. [Device autosave](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/7e19e75b50d5bcc076a148707b4409e2f16fd052)
-uses account/workspace, panel, exact comparison and mode scope, revision-checked
-transactions, seven-day retention with cleanup on eligible review, and
-explicit resume/delete. It is not automatically applied or a durable copy.
-
-[Linked-file readback](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/f87112317400b19bef849db7e5939ff01214552f)
-issues a separate [experimental receipt](/schemas/linked-project-readback-0.1.schema.json)
-only after an exact-byte write/readback match. The receipt includes selected-file
-placement, size and digest; it can be checked against an independently retained
-copy without restoring anything. A cache write or read-only open is not a
-receipt. It cannot certify provider upload, durability, freshness or
-authorship. The browser/native OS-file adapter has no atomic provider
-compare-and-swap; independent live-provider acceptance remains open. Parsed
-JSON semantics, not original formatting or arbitrary decimal lexemes, are
-supported by Studio. [Proposed Studio #1604](https://github.com/open-manuscript-initiative/open-manuscript-studio/pull/1604) requires
-canonical, unambiguous linked reads/writes, rejects duplicate members and
-unsafe/non-finite numbers, permits explicit unlink recovery and preserves
-the manual legacy migration path. This tests parts of REQ-PRJ-010, 011, 014,
-015, 019 and 025–027 only; it creates no new requirement or capability claim.
-
-### 20.4 Reviewed public projection (2026-12-22)
-
-The experimental [metadata](https://github.com/open-manuscript-initiative/omi/commit/996ffffa4cfd13101a9afa6a508d2f2f12ae63d0)
-and [graph/result-table](https://github.com/open-manuscript-initiative/omi/commit/ff4a8cd2c453963557ce81a54cdeb7e7d1fcff8f)
-reference reviewers compare exact private source, review decision and public
-artifact bytes. [Studio #1601](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/1729138333566a06146d439180ebd09cf0796353)
-implements local previews and separate explicit approvals. The public
-`omi-public-project-metadata` and `omi-public-project-resource` JSON forms
-are experimental 0.1.0 outputs, not changes to the envelope or general
-import formats. The private decisions use the respective
-`urn:omi:profile:project-metadata-publication-review:0.1.0` and
-`urn:omi:profile:project-resource-publication-review:0.1.0` identifiers.
-
-Selection is empty initially. Metadata is limited to title, description,
-language and keywords; graph selection includes explicit records/labels and
-edges with selected endpoints using local projection IDs; result tables
-contain selected headings, units and cells with numeric tokens preserved
-within the supported subset. The mechanics source adds a temporary
-`org.example.result-table` snapshot for review only, not a durable resource.
-The exact source and output SHA-256, project/resource selection and public
-audience are bound to approval. Changing the source or selection invalidates
-approval. The full source and decision may be saved separately as **private**
-review evidence after warning; they are excluded from public artifacts.
-Existing full exports and manuscript contributions require their own decisions.
-
-The reference check supports a limited subset of REQ-PRJ-021/022/025 and
-does not verify a reviewer's identity, disclosure authority, anonymization,
-scientific validity, live hosting or external publication. Free text and graph
-topology may still identify people; URL/secret heuristics are not comprehensive.
-An independent review must use the exact three byte arrays, not reconstruct
-them from reformatted JSON. The reference profile's identifier bounds are
-narrower in some Unicode cases than the envelope; Studio #1604 aligns them
-for resource projection only. Searchable publication bundle, hosting/index,
-authority and update/withdrawal workflow remain separate work. See the
-[experimental review documentation](https://github.com/open-manuscript-initiative/omi/tree/main/tests/project-publication)
-and [Studio workflow](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/main/docs/research-publication.md).
-No normative format or version change, independent conformance or Stable
-claim follows from these informative observations.
-
 ## 21. Unresolved issues
 
 - Archive/container-member profile and independent cross-implementation acceptance beyond the inline golden.
@@ -536,8 +451,9 @@ claim follows from these informative observations.
   manuscripts.
 - Direct transfer capability matrix for OneDrive, Dropbox, Nextcloud/WebDAV,
   and native synchronized folders.
-- General/versioned merge operations beyond the bounded experimental graph review; atomic provider writes and independent concurrent-client acceptance.
-- Publication manifest, static/searchable bundle, search index, access controls, and update/withdrawal workflow beyond experimental reviewed JSON projection.
+- Merge operations for concurrent graph edits.
+- Static publication manifest, search index, access controls, and update
+  workflow.
 - Size and security limits based on representative research projects.
 
 ## 22. Change history
