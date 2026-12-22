@@ -1,3 +1,9 @@
+import { spawnSync } from 'node:child_process';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { reviewStudioPublication } from '../scripts/review-studio-publication.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
@@ -158,4 +164,53 @@ test('REQ-PRJ-021: malformed, ambiguous, oversized or unavailable inputs cannot 
     tooLarge[index] = Buffer.alloc([8 * 1024 * 1024 + 1, 64 * 1024 + 1, 8 * 1024 + 1][index]);
     assert.deepEqual(reviewProjectPublication(...tooLarge), { outcome: 'indeterminate', code: 'RESOURCE_LIMIT' });
   }
+});
+
+function studioPair(options) {
+  const [source, output, decision] = scenario(options);
+  const record = { format: 'omi-private-publication-review', version: '0.1.0',
+    sourceText: source.toString(), decisionText: decision.toString() };
+  return [output, encode(record)];
+}
+
+test('SPEC-360: Studio evidence preserves exact metadata bindings and rejects ambiguous files', () => {
+  const [output, evidence] = studioPair();
+  assert.deepEqual(reviewStudioPublication(output, evidence), { outcome: 'valid-within-scope', code: 'MATCH' });
+  assert.equal(reviewStudioPublication(Buffer.concat([output, Buffer.from('\n')]), evidence).code, 'OUTPUT_DIGEST_MISMATCH');
+  const record = JSON.parse(evidence);
+  assert.equal(reviewStudioPublication(output, encode({ ...record, sourceText: record.sourceText + ' ' })).code,
+    'STALE_OR_DIFFERENT_SOURCE');
+  assert.equal(reviewStudioPublication(...studioPair({ changeDecision: d => { d.disposition = 'reject'; } })).code,
+    'PUBLICATION_NOT_APPROVED');
+  assert.equal(reviewStudioPublication(...studioPair({ changeDecision: d => { d.profile = 'unknown'; } })).code,
+    'UNSUPPORTED_PROFILE');
+  for (const other of [Buffer.from([255]), output, encode({ ...record, version: '2' }), encode({ ...record, extra: true }),
+    Buffer.from('{"format":"duplicate",' + evidence.toString().slice(1)),
+    encode({ ...record, decisionText: '{"profile":"duplicate",' + record.decisionText.slice(1) }),
+    encode({ ...record, sourceText: '{"title":"duplicate",' + record.sourceText.slice(1) })]) {
+    assert.notEqual(reviewStudioPublication(output, other).outcome, 'valid-within-scope');
+  }
+  assert.equal(reviewStudioPublication(output, Buffer.alloc(17 * 1024 * 1024)).code, 'RESOURCE_LIMIT');
+  assert.equal(reviewStudioPublication(undefined, evidence).outcome, 'indeterminate');
+});
+
+test('SPEC-360: the offline Studio verifier emits only a result and distinct exit codes', t => {
+  const directory = mkdtempSync(join(tmpdir(), 'omi-private-review-'));
+  t.after(() => rmSync(directory, { recursive: true, force: true }));
+  const cli = fileURLToPath(new URL('../scripts/review-studio-publication.mjs', import.meta.url));
+  const [output, evidence] = studioPair();
+  const pub = join(directory, 'public.json'), privateFile = join(directory, 'private.json');
+  writeFileSync(pub, output);
+  writeFileSync(privateFile, evidence);
+  function check(args, status, result) {
+    const run = spawnSync(process.execPath, [cli, ...args], { encoding: 'utf8' });
+    assert.equal(run.status, status);
+    assert.equal(run.stderr, '');
+    assert.equal(run.stdout, JSON.stringify(result) + '\n');
+  }
+  check([pub, privateFile], 0, { outcome: 'valid-within-scope', code: 'MATCH' });
+  writeFileSync(pub, Buffer.concat([output, Buffer.from(' ')]));
+  check([pub, privateFile], 1, { outcome: 'invalid', code: 'OUTPUT_DIGEST_MISMATCH' });
+  check([pub, join(directory, 'missing-private.json')], 2, { outcome: 'indeterminate', code: 'INPUT_UNAVAILABLE' });
+  check([pub], 2, { outcome: 'indeterminate', code: 'EXPECTED_PUBLIC_AND_PRIVATE_FILES' });
 });
