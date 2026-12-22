@@ -22,6 +22,8 @@ on:
       - 'scripts/review-research-project.mjs'
       - 'scripts/review-inline-edit.mjs'
       - 'scripts/review-project-publication.mjs'
+      - 'scripts/review-project-resource-publication.mjs'
+      - 'tests/project-resource-publication.test.mjs'
       - 'tests/project-publication.test.mjs'
       - 'tests/project-publication/**'
       - 'scripts/review-project-conflict.mjs'
