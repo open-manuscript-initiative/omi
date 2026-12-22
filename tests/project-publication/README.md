@@ -159,7 +159,10 @@ examples define a **synthetic, experimental** resource type
 `application/json`. Its inline object contains `columns` (unique `id`,
 `label`, `unit`) and `rows` (unique `id`, `values` object keyed by column
 ID). Other private fields are opaque and excluded. This is not a registered
-OMI resource type or a currently supported Studio import/export contract.
+OMI resource type or a general Studio project import/export contract. Studio
+[uses this type](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/1729138333566a06146d439180ebd09cf0796353) for a temporary
+mechanics result snapshot in private review evidence only; it is not persisted
+as a durable resource.
 
 The decision selection is `kind: "result-table"` plus unique nonempty
 `columns` and `rows` arrays of exact private IDs. An output projection contains
@@ -207,3 +210,17 @@ limits on credentials and human authority as in the metadata profile apply:
 recognizable URL checks are not a comprehensive private-data detector.
 A successful result is scoped, synthetic reference evidence, not proof of
 Studio implementation or overall conformance.
+
+## Studio implementation checkpoint — 2026-12-22
+
+The merged [Studio workflow](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/1729138333566a06146d439180ebd09cf0796353)
+produces the experimental metadata and resource artifacts with a separate
+private source/decision file after explicit preview and approval.
+[Studio #1604](https://github.com/open-manuscript-initiative/open-manuscript-studio/pull/1604) proposes checking the reference resource
+profile's identifier bounds before preview; the general project remains
+editable even when a narrower publication profile cannot be used.
+The Studio producer and these reference tests are separate source-level
+results; they do not certify every actual producer output. Cross-check exact
+source/decision/artifact bytes for each supported selection and candidate,
+with stale and private-data negative cases. Do not copy the full source or
+decision into public artifacts or logs. Review and readback are not authority.
