@@ -185,9 +185,9 @@ test('SPEC-360: Studio evidence preserves exact metadata bindings and rejects am
   assert.equal(reviewStudioPublication(...studioPair({ changeDecision: d => { d.profile = 'unknown'; } })).code,
     'UNSUPPORTED_PROFILE');
   for (const other of [Buffer.from([255]), output, encode({ ...record, version: '2' }), encode({ ...record, extra: true }),
-    Buffer.from(evidence.toString().replace('{', '{"format":"duplicate",')),
-    encode({ ...record, decisionText: record.decisionText.replace('{', '{"profile":"duplicate",') }),
-    encode({ ...record, sourceText: record.sourceText.replace('{', '{"title":"duplicate",') })]) {
+    Buffer.from('{"format":"duplicate",' + evidence.toString().slice(1)),
+    encode({ ...record, decisionText: '{"profile":"duplicate",' + record.decisionText.slice(1) }),
+    encode({ ...record, sourceText: '{"title":"duplicate",' + record.sourceText.slice(1) })]) {
     assert.notEqual(reviewStudioPublication(output, other).outcome, 'valid-within-scope');
   }
   assert.equal(reviewStudioPublication(output, Buffer.alloc(17 * 1024 * 1024)).code, 'RESOURCE_LIMIT');

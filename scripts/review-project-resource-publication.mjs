@@ -158,6 +158,41 @@ function tableProjection(payload, selection) {
   return { projection: { kind: 'result-table', columns: publicColumns, rows: publicRows }, numericBindings };
 }
 
+// The chart uses the same explicit row/column selection as a result table.
+// The first column holds labels. Keep the original axis and series order.
+function chartProjection(payload, selection) {
+  const checked = tableProjection(payload, selection);
+  if (!checked.projection) return checked;
+  const { columns, rows } = checked.projection;
+  const type = payload.chartType;
+  const ordered = (records, ids) => {
+    const chosen = new Set(ids);
+    return isDeepStrictEqual(records.filter(item => chosen.has(item.id)).map(item => item.id), ids);
+  };
+  if (!['bar', 'horizontal-bar', 'stacked-bar', 'stacked-100', 'line', 'area', 'pie', 'donut', 'scatter', 'radar'].includes(type)
+      || columns.length < 2 || selection.columns[0] !== payload.columns[0].id
+      || !ordered(payload.columns, selection.columns) || !ordered(payload.rows, selection.rows))
+    return invalid('INVALID_CHART_SELECTION');
+  const pie = type === 'pie' || type === 'donut';
+  if ((pie && columns.length !== 2) || (type === 'scatter' && columns.length !== 3))
+    return invalid('INVALID_CHART_DIMENSIONS');
+  let positive = false;
+  for (const [label, ...series] of rows) {
+    if (typeof label !== 'string') return invalid('INVALID_CHART_LABEL');
+    for (const cell of series) {
+      // Exact Studio cell strings, including decimal punctuation, survive
+      // projection. Numeric interpretation is solely for plottability.
+      if (typeof cell !== 'string' || !/^[+-]?(?:\d+(?:\.\d*)?|\.\d+|\d+,\d{1,2})(?:[eE][+-]?\d+)?$/.test(cell.trim())
+          || (cell.includes(',') && /[Ee]/.test(cell))) return invalid('INVALID_CHART_VALUE');
+      const value = Number(cell.trim().replaceAll(',', '.'));
+      if (!Number.isFinite(value) || (pie && value < 0)) return invalid('INVALID_CHART_VALUE');
+      if (value > 0) positive = true;
+    }
+  }
+  if (pie && !positive) return invalid('INVALID_CHART_VALUE');
+  return { projection: { kind: 'result-chart', chartType: type, columns, rows } };
+}
+
 /**
  * Compare independently supplied artifact bytes with an explicit, independently
  * supplied editorial decision and the current private project bytes. No IO,
@@ -217,6 +252,9 @@ export function reviewProjectResourcePublication(sourceBytes, outputBytes, decis
   else if (decision.selection.kind === 'result-table' && selected.resourceType === 'org.example.result-table'
     && selected.schemaVersion === '1')
     derived = tableProjection(selected.inline, decision.selection);
+  else if (decision.selection.kind === 'result-table' && selected.resourceType === 'org.example.result-chart'
+    && selected.schemaVersion === '1')
+    derived = chartProjection(selected.inline, decision.selection);
   else return invalid('UNSUPPORTED_RESOURCE');
   if (!derived.projection) return derived;
 

@@ -224,6 +224,30 @@ certify a calculation, render a graph/chart, attest execution provenance, or
 make a Studio publication workflow. A public scientific result needs its
 appropriate methodology, provenance and human review independently.
 
+### Code editor tables and charts
+
+This experimental extension uses the existing resource decision and
+`result-table` selection for both matrices. Code tables use the same
+`org.example.result-table` resource as other tables. Chart snapshots use
+`org.example.result-chart`, schema version `1`, media type `application/json`.
+Their inline matrix additionally declares `chartType`. Public chart projections
+contain exactly `kind: "result-chart"`, `chartType`, `columns` and `rows`.
+The resource identity and both digests bind this choice.
+
+The first selected column must be the source label column. Chart rows and
+series preserve source order. The supported types are bar, horizontal-bar,
+stacked-bar, stacked-100, line, area, pie, donut, scatter and radar. Scatter
+requires X and Y following the label. Pie and donut require one nonnegative
+series with at least one positive value. Cell strings retain their spelling.
+Numeric series must be finite decimal literals, including optional exponents
+with decimal points or a decimal comma with one or two fractional digits and
+no exponent. Missing values cannot stand for numeric zero.
+
+The Studio snapshot carries a run digest and the complete private cell
+matrix. The verifier checks the data projection without executing code or
+evaluating a formula. It cannot certify the program, chart rendering,
+authenticity of the run, or freshness relative to an open editor.
+
 ### Bounds and remaining work
 
 Inputs are bounded to 8 MiB project bytes, 256 KiB output bytes, 128 KiB decision

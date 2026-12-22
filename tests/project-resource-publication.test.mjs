@@ -363,3 +363,50 @@ test('SPEC-360: the Studio wrapper delegates both graph and table projections to
     assert.equal(verify({ changeDecision: d => { d.audience = 'internal'; } }).code, 'PUBLICATION_NOT_APPROVED');
   }
 });
+
+function codeChart(type, change = () => {}) {
+  const scope = { ...tableScope, resourceType: 'org.example.result-chart' };
+  const selection = { kind: 'result-table', columns: ['label', 'x'], rows: ['r1', 'r2'] };
+  if (type === 'scatter') selection.columns.push('y');
+  const data = { chartType: type,
+    columns: ['label', 'x', 'y'].map(id => ({ id, label: id.toUpperCase(), unit: '' })),
+    rows: [
+      { id: 'r1', values: { label: 'A', x: '1,25', y: '3' } },
+      { id: 'r2', values: { label: 'B', x: '2', y: '4' } },
+      { id: 'r3', values: { label: 'private label', x: '7', y: '8' } },
+    ],
+  };
+  const projection = { kind: 'result-chart', chartType: type,
+    columns: selection.columns.map(id => ({ label: id.toUpperCase(), unit: '' })),
+    rows: type === 'scatter' ? [['A', '1,25', '3'], ['B', '2', '4']] : [['A', '1,25'], ['B', '2']] };
+  change(data, projection, selection);
+  const source = encode({ ...original, resources: [{ ...scope, inline: data }] });
+  const output = encode({ format: 'omi-public-project-resource', version: '0.1.0', projection });
+  const decision = encode(decisionFor(source, output, scope, selection));
+  return reviewStudioPublication(output, encode({ format: 'omi-private-publication-review', version: '0.1.0',
+    sourceText: source.toString(), decisionText: decision.toString() }));
+}
+
+test('SPEC-360: reviewed charts preserve selected cell strings, type, labels and axes', () => {
+  for (const type of ['bar', 'horizontal-bar', 'stacked-bar', 'stacked-100', 'line', 'area', 'pie', 'donut', 'scatter', 'radar'])
+    assert.deepEqual(codeChart(type), { outcome: 'valid-within-scope', code: 'MATCH' });
+  // Recomputed digests cannot authorize changed semantics or extra data.
+  for (const alter of [
+    p => { p.chartType = 'bar'; }, p => { p.rows[0][1] = '1.25'; },
+    p => { p.rows[0][0] = 'private label'; }, p => { p.source = 'private program'; },
+    p => { p.kind = 'result-table'; }, p => { p.rows.reverse(); },
+  ]) assert.equal(codeChart('line', (_, p) => alter(p)).code, 'PROJECTION_MISMATCH');
+});
+
+test('SPEC-360: unsupported series, reordering and invalid sectors fail independently of the digest', () => {
+  assert.equal(codeChart('unknown').code, 'INVALID_CHART_SELECTION');
+  assert.equal(codeChart('line', (_, p, s) => { s.rows.reverse(); p.rows.reverse(); }).code, 'INVALID_CHART_SELECTION');
+  assert.equal(codeChart('line', (_, p, s) => { s.columns.shift(); }).code, 'INVALID_CHART_SELECTION');
+  assert.equal(codeChart('scatter', (_, p, s) => { s.columns.pop(); }).code, 'INVALID_CHART_DIMENSIONS');
+  for (const bad of ['', 'NaN', '1e999', '-1', '0', null, false]) {
+    const checked = codeChart('donut', (data, p) => {
+      for (let i = 0; i < 2; i++) data.rows[i].values.x = p.rows[i][1] = bad;
+    });
+    assert.equal(checked.code, 'INVALID_CHART_VALUE');
+  }
+});
