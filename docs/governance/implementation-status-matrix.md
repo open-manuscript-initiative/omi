@@ -16,6 +16,12 @@ The latest accepted Studio interval highlights specifications for editorial revi
 
 <StudioSpecChanges locale="en" />
 
+### SPEC-360 · Reviewed public research projections
+
+The [Studio workflow](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/1729138333566a06146d439180ebd09cf0796353) produces independent JSON from explicitly selected metadata, graph records/edges and mechanics result-table cells. Review and approve the exact artifact, bound to the exact source; any change invalidates that decision. Private source and decision evidence is a separate opt-in file, never part of the public output. The [metadata](https://github.com/open-manuscript-initiative/omi/commit/996ffffa4cfd13101a9afa6a508d2f2f12ae63d0) and [resource](https://github.com/open-manuscript-initiative/omi/commit/ff4a8cd2c453963557ce81a54cdeb7e7d1fcff8f) reference profiles are experimental 0.1.0. The source implementation and synthetic reference checks are scoped evidence, not proof of permission, anonymity, remote publishing, a search index or complete SPEC-360 conformance.
+
+[Studio #1604](https://github.com/open-manuscript-initiative/open-manuscript-studio/pull/1604) proposes rejecting noncanonical or ambiguous linked files before write and aligning resource projection identifier limits, without restricting author editing or explicit legacy import. Browser/native and independent provider/consumer acceptance remain separate.
+
 ### SPEC-360 · Verify a linked project write
 
 Studio compares the selected file byte for byte after writing. **Save write receipt** exports the size and SHA-256 digest. The [offline checker](https://github.com/open-manuscript-initiative/omi/tree/main/tests/project-graph/visual) compares the file with the receipt and optionally an independently kept original. A cache save cannot issue this receipt. A match does not establish remote upload completion.

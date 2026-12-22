@@ -12,6 +12,12 @@ A legutóbb elfogadott jelentés azokat a specifikációkat emeli ki, amelyeket 
 
 <StudioSpecChanges locale="hu" />
 
+### SPEC-360 · Felülvizsgált nyilvános kutatási vetületek
+
+A [Studio munkafolyamata](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/1729138333566a06146d439180ebd09cf0796353) külön JSON-t hoz létre a kifejezetten kiválasztott metaadatokból, gráfrekordokból/élekből és a mechanikai eredménytábla celláiból. A jóváhagyás a pontos forrás és kimenet bájtjaihoz kötött, változáskor érvénytelen. A privát forrás és döntés külön, kifejezett mentéssel tárolható, nem része a nyilvános fájlnak. A [metaadat](https://github.com/open-manuscript-initiative/omi/commit/996ffffa4cfd13101a9afa6a508d2f2f12ae63d0) és [erőforrás](https://github.com/open-manuscript-initiative/omi/commit/ff4a8cd2c453963557ce81a54cdeb7e7d1fcff8f) referenciaprofilok kísérleti 0.1.0 verziójúak. A kód és a szintetikus tesztek korlátozott bizonyítékok, nem igazolnak közzétételi jogosultságot, anonimitást, távoli publikálást, keresőindexet vagy teljes SPEC-360 megfelelést.
+
+A [Studio #1604](https://github.com/open-manuscript-initiative/open-manuscript-studio/pull/1604) javasolja a nem kanonikus vagy kétértelmű kapcsolt fájlok írás előtti elutasítását és a vetület azonosítókorlátjának egységesítését a szerzői szerkesztés és a régi formátumok kifejezett importjának megőrzésével. A böngészős/natív és a független szolgáltatói/fogyasztói átvétel külön feladat.
+
 ### SPEC-360 · Kapcsolt projektfájl mentésének ellenőrzése
 
 A Stúdió írás után bájtról bájtra ellenőrzi a kiválasztott fájlt. A **Mentési igazolás letöltése** gombbal külön elmentheted a fájl méretét és SHA-256-lenyomatát. Az [offline ellenőrző](https://github.com/open-manuscript-initiative/omi/tree/main/tests/project-graph/visual) a mentett fájlt az igazolással és igény szerint egy külön megőrzött eredetivel is összeveti. A helyi gyorsítótárazásról nem készül ilyen igazolás. Az egyezés nem bizonyítja a felhőbe feltöltés befejezését.

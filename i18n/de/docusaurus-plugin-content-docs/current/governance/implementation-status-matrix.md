@@ -12,6 +12,12 @@ Der zuletzt angenommene Bericht zeigt, welche Spezifikationen redaktionell gepr�
 
 <StudioSpecChanges locale="de" />
 
+### SPEC-360 · Geprüfte öffentliche Forschungsprojektionen
+
+Der [Studio-Ablauf](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/1729138333566a06146d439180ebd09cf0796353) erzeugt separate JSON-Dateien aus ausdrücklich ausgewählten Metadaten, Graphdatensätzen/Kanten und Zellen mechanischer Ergebnistabellen. Die Freigabe bindet die exakten Quell- und Ausgabebytes; Änderungen machen sie ungültig. Private Quelle und Entscheidung werden nur ausdrücklich in einer separaten Datei gespeichert und gehören nicht in die öffentliche Ausgabe. Die Referenzprofile für [Metadaten](https://github.com/open-manuscript-initiative/omi/commit/996ffffa4cfd13101a9afa6a508d2f2f12ae63d0) und [Ressourcen](https://github.com/open-manuscript-initiative/omi/commit/ff4a8cd2c453963557ce81a54cdeb7e7d1fcff8f) sind experimentell (0.1.0). Quellcode und synthetische Prüfungen sind begrenzte Nachweise, keine Veröffentlichungsberechtigung, Anonymitätsgarantie, externe Publikation, Suchindexierung oder vollständige SPEC-360-Konformität.
+
+[Studio #1604](https://github.com/open-manuscript-initiative/open-manuscript-studio/pull/1604) schlägt vor, nichtkanonische oder mehrdeutige verknüpfte Dateien vor dem Schreiben abzulehnen und die Identifikatorgrenzen der Projektion an das Referenzprofil anzugleichen. Die Bearbeitung und der ausdrückliche Altformatimport bleiben möglich. Browser-, native, unabhängige Provider- und Verbrauchertests bleiben getrennte Abnahmeschritte.
+
 ### SPEC-360 · Speicherung einer verknüpften Projektdatei prüfen
 
 Studio vergleicht die ausgewählte Datei nach dem Schreiben Byte für Byte. **Speicherbeleg sichern** exportiert Dateigröße und SHA-256-Prüfsumme. Die [Offline-Prüfung](https://github.com/open-manuscript-initiative/omi/tree/main/tests/project-graph/visual) vergleicht die Datei mit dem Beleg und auf Wunsch mit einem separat aufbewahrten Original. Ein lokaler Zwischenspeicher erzeugt keinen Beleg. Eine Übereinstimmung bestätigt keinen abgeschlossenen Cloud-Upload.
