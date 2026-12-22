@@ -63,3 +63,41 @@ test('selector names cannot introduce raw CSS rule boundaries', () => {
   const escaped = '.note\\{a\\;b\\}';
   assert.equal(stringify(parse(escaped)), escaped);
 });
+
+test('all HTML parser consumers resolve the patched parse5 implementation', () => {
+  const require = createRequire(import.meta.url);
+  const parser = require.resolve('parse5');
+  for (const consumer of ['cheerio', 'hast-util-raw', 'parse5-htmlparser2-tree-adapter']) {
+    assert.equal(createRequire(require.resolve(consumer)).resolve('parse5'), parser, consumer);
+  }
+  const lock = require('../package-lock.json');
+  const instances = Object.entries(lock.packages).filter(([path]) => /(?:^|\/)node_modules\/parse5$/.test(path));
+  assert.equal(instances.length, 1);
+  assert.equal(instances[0][1].version, '8.1.1');
+});
+
+test('patched HTML parser handles malformed Unicode without crashing and preserves valid astral characters', () => {
+  const require = createRequire(import.meta.url);
+  const { parse, parseFragment, serialize } = require('parse5');
+  const malformed = String.fromCharCode(0xdc00, 0xdc00);
+  const normal = '<p>Árvíztűrő &amp; 🔎</p>';
+  assert.doesNotThrow(() => parse('<p>' + malformed + '</p>'));
+  assert.doesNotThrow(() => parseFragment('<p>' + malformed + '</p>'));
+  assert.equal(serialize(parseFragment(normal)), normal);
+});
+
+test('Cheerio adapter and raw HAST processing work with the patched parser', async () => {
+  const require = createRequire(import.meta.url);
+  const { load } = require('cheerio');
+  const { raw } = await import('hast-util-raw');
+  const markup = '<p id="sample">Árvíztűrő &amp; 🔎</p>';
+  const malformed = String.fromCharCode(0xdc00, 0xdc00);
+  assert.equal(load(markup)('#sample').text(), 'Árvíztűrő & 🔎');
+  assert.doesNotThrow(() => load('<p>' + malformed + '</p>'));
+  const root = value => ({ type: 'root', children: [{ type: 'raw', value }] });
+  const result = raw(root(markup));
+  assert.equal(result.children[0].tagName, 'p');
+  assert.equal(result.children[0].properties.id, 'sample');
+  assert.equal(result.children[0].children[0].value, 'Árvíztűrő & 🔎');
+  assert.doesNotThrow(() => raw(root('<p>' + malformed + '</p>')));
+});
