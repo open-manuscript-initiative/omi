@@ -111,3 +111,18 @@ export function compareReviewedMetadata(source, approved, decision, candidate) {
   return { outcome: 'compared-within-scope', code: 'PUBLIC_METADATA_COMPARISON',
     exactBytes: Buffer.from(approved).equals(candidate), approvalGranted: false, added, removed, modified };
 }
+
+// Called after the detached pair and current envelope pass review. Only
+// fixed profile names leave this function, never the projected values.
+export function metadataSourceImpact(project, decision, approved) {
+  const values = {};
+  for (const field of decision.fields) {
+    if (!fields.has(field) || !Object.hasOwn(project, field) || !allowedValue(field, project[field])) return;
+    values[field] = project[field];
+  }
+  const candidate = { format: 'omi-public-project-metadata', version: '0.1.0', metadata: values };
+  if (Buffer.byteLength(JSON.stringify(candidate, null, 2)) > publicLimit) return;
+  const modified = [...fields].filter(field => Object.hasOwn(values, field) &&
+    !isDeepStrictEqual(approved.metadata[field], values[field]));
+  return modified.length ? { kind: 'metadata', modified } : { kind: 'unchanged' };
+}

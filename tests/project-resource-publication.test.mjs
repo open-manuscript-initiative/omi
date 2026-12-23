@@ -1,4 +1,4 @@
-import { checkSourceFingerprint, checkStudioSourceFingerprint, checkCurrentStudioSource, reviewStudioPublication } from '../scripts/review-studio-publication.mjs';
+import { compareStudioSourceImpact, checkSourceFingerprint, checkStudioSourceFingerprint, checkCurrentStudioSource, reviewStudioPublication } from '../scripts/review-studio-publication.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync, mkdtempSync, writeFileSync, rmSync } from 'node:fs';
@@ -883,4 +883,104 @@ test('SPEC-360: shared fingerprint failures give the same bounded reason in both
   const bad = Buffer.from('WITHHELD');
   assert.deepEqual(checkStudioSourceFingerprint(Buffer.from(output + ' '), Buffer.from(evidence), bad),
     { outcome: 'invalid', code: 'OUTPUT_DIGEST_MISMATCH' });
+});
+
+test('SPEC-360: shared project edits affect only the recorded graph or metadata projection', () => {
+  const cases = JSON.parse(readFileSync(new URL('./project-publication/source-impact.json', import.meta.url), 'utf8'));
+  for (const sample of cases) for (const kind of ['graph', 'metadata']) {
+    const pair = studioPairs.find(item => item.name === kind);
+    const project = JSON.parse(JSON.parse(pair.evidence).sourceText);
+    const resource = project.resources[0], data = resource.inline, node = data.nodes[0];
+    switch (sample.edit) {
+      case 'private-note': node.notes = 'REVISED PRIVATE'; break;
+      case 'timestamp': project.updatedAt = '2026-12-23T12:00:00.000Z'; break;
+      case 'unselected-description': project.description = 'WITHHELD'; break;
+      case 'selected-label': node.label = 'PRIVATE LABEL'; break;
+      case 'selected-title': project.title = data.title = 'PRIVATE TITLE'; break;
+      case 'title-and-label': project.title = data.title = node.label = 'PRIVATE'; break;
+      case 'new-resource-id': resource.resourceId = 'synthetic-replacement'; break;
+      case 'new-record-id': node.id = 'synthetic-replacement'; break;
+      case 'unsafe-label': node.label = 'https://private.invalid'; break;
+      case 'unsafe-title': project.title = data.title = 'https://private.invalid'; break;
+      default: assert.fail('unknown synthetic edit');
+    }
+    const output = Buffer.from(pair.output), evidence = Buffer.from(pair.evidence);
+    const current = Buffer.from(JSON.stringify(project, null, 2));
+    const result = compareStudioSourceImpact(output, evidence, current);
+    assert.equal(checkCurrentStudioSource(output, evidence, current).code, 'CURRENT_SOURCE_MISMATCH');
+    if (sample[kind] === 'unavailable') {
+      assert.deepEqual(result, { outcome: 'indeterminate', code: 'SELECTION_UNAVAILABLE' }, sample.edit);
+      continue;
+    }
+    assert.equal(result.code, 'SOURCE_IMPACT', sample.edit);
+    assert.equal(result.sourceChanged, true);
+    assert.equal(result.approvalGranted, false);
+    assert.equal(result.impact.kind, sample[kind], sample.edit);
+    if (result.impact.kind === 'metadata') assert.deepEqual(result.impact.modified, ['title']);
+    if (result.impact.kind === 'graph')
+      assert.deepEqual(result.impact.nodes.positions, [{ position: 0, fields: ['labelChanged'] }]);
+    assert.doesNotMatch(JSON.stringify(result), /PRIVATE|WITHHELD|synthetic|Őrmező|[a-f0-9]{64}/u);
+  }
+});
+
+test('SPEC-360: graph impact follows the selection order, flags relationships and refuses a missing endpoint', () => {
+  const [source, output, decision] = scenario();
+  const evidence = encode({ format: 'omi-private-publication-review', version: '0.1.0',
+    sourceText: source.toString(), decisionText: decision.toString() });
+  const project = JSON.parse(source);
+  const check = () => compareStudioSourceImpact(output, evidence, encode(project));
+  assert.equal(check().sourceChanged, false);
+  const { nodes, edges } = graph(project);
+  nodes[1].label = 'REVISED PRIVATE';
+  nodes.reverse();
+  edges[0].label = 'WITHHELD';
+  assert.deepEqual(check().impact, { kind: 'unchanged' });
+  edges[0].certainty = 'documented';
+  assert.deepEqual(check().impact.edges.positions, [{ position: 1, fields: ['certainty'] }]);
+  edges[0].from = 'person-private-D';
+  assert.equal(check().code, 'SELECTION_UNAVAILABLE');
+});
+
+test('SPEC-360: source impact requires a verified pair, same project and supported current source', () => {
+  for (const { name, output, evidence } of studioPairs) {
+    const record = JSON.parse(evidence), current = Buffer.from(record.sourceText);
+    const check = bytes => compareStudioSourceImpact(Buffer.from(output), Buffer.from(evidence), bytes);
+    if (!['graph', 'metadata'].includes(name)) {
+      assert.equal(check(current).code, 'UNSUPPORTED_COMPARISON');
+      continue;
+    }
+    const project = JSON.parse(current);
+    project.projectId = 'different-project';
+    assert.equal(check(encode(project)).code, 'DIFFERENT_PROJECT');
+    assert.equal(check(Buffer.alloc(8 * 1024 * 1024 + 1)).code, 'RESOURCE_LIMIT');
+    assert.equal(check().code, 'MISSING_CURRENT_SOURCE');
+    assert.equal(check(Buffer.from('{"version":"0.1.0",' + record.sourceText.slice(1))).code, 'DUPLICATE_KEY');
+    assert.equal(compareStudioSourceImpact(Buffer.from(output + ' '), Buffer.from(evidence), current).code, 'OUTPUT_DIGEST_MISMATCH');
+    record.decisionText = record.decisionText.replace('approve', 'reject');
+    assert.equal(compareStudioSourceImpact(Buffer.from(output), encode(record), current).code, 'PUBLICATION_NOT_APPROVED');
+  }
+});
+
+test('SPEC-360: --source-impact only reports changes and never writes an updated decision', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'omi-impact-'));
+  try {
+    const cli = fileURLToPath(new URL('../scripts/review-studio-publication.mjs', import.meta.url));
+    const { output, evidence } = studioPairs[1];
+    const current = JSON.parse(evidence).sourceText.replace('Őrmező', 'PRIVATE EDIT');
+    const contents = [output, evidence, current];
+    const paths = ['public.json', 'evidence.json', 'current.json'].map(file => join(dir, file));
+    paths.forEach((path, i) => writeFileSync(path, contents[i]));
+    const run = args => spawnSync(process.execPath, [cli, '--source-impact', ...args], { encoding: 'utf8' });
+    const result = run(paths);
+    assert.equal(result.status, 0);
+    assert.equal(result.stderr, '');
+    assert.equal(JSON.parse(result.stdout).approvalGranted, false);
+    assert.match(result.stdout, /labelChanged/);
+    assert.doesNotMatch(result.stdout, /omi-impact-|PRIVATE|WITHHELD|synthetic|Őrmező|[a-f0-9]{64}/u);
+    assert.equal(run(paths.slice(0, 2)).status, 2);
+    assert.equal(run([...paths, '0']).status, 2);
+    assert.equal(run([paths[0], paths[1], dir]).status, 2);
+    assert.deepEqual(paths.map(path => readFileSync(path, 'utf8')), contents);
+    assert.equal(run([paths[0], paths[1], paths[0]]).status, 1);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
 });
