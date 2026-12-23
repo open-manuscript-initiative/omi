@@ -176,6 +176,16 @@ function chartProjection(payload, selection) {
   const pie = type === 'pie' || type === 'donut';
   if ((pie && columns.length !== 2) || (type === 'scatter' && columns.length !== 3))
     return invalid('INVALID_CHART_DIMENSIONS');
+  const issue = chartRowIssue(type, rows);
+  if (issue) return issue;
+  return { projection: { kind: 'result-chart', chartType: type, columns, rows } };
+}
+
+// Reuse the projection rules before pairing saved chart rows. The caller
+// checks column identity and dimensions against the reviewed baseline.
+function chartRowIssue(type, rows) {
+  if (!rows.length) return invalid('EMPTY_CHART');
+  const pie = type === 'pie' || type === 'donut';
   let positive = false;
   for (const [label, ...series] of rows) {
     if (typeof label !== 'string') return invalid('INVALID_CHART_LABEL');
@@ -190,7 +200,7 @@ function chartProjection(payload, selection) {
     }
   }
   if (pie && !positive) return invalid('INVALID_CHART_VALUE');
-  return { projection: { kind: 'result-chart', chartType: type, columns, rows } };
+  return null;
 }
 
 /**
@@ -294,7 +304,7 @@ export function compareReviewedProjectResourcePublication(sourceBytes, approvedB
   try { before = parse(approvedBytes); after = parse(candidateBytes); }
   catch { return invalid('INVALID_CANDIDATE'); }
   const a = before.value.projection;
-  const b = after.value.projection;
+  const b = after.value?.projection;
   if (!['result-table', 'result-chart'].includes(a.kind)) return unknown('UNSUPPORTED_COMPARISON');
   const names = a.kind === 'result-chart' ? ['kind', 'chartType', 'columns', 'rows'] : ['kind', 'columns', 'rows'];
   if (!exact(after.value, ['format', 'version', 'projection'])
@@ -306,6 +316,10 @@ export function compareReviewedProjectResourcePublication(sourceBytes, approvedB
     Array.isArray(row) && row.length === a.columns.length && row.every(value =>
       value === null || typeof value === 'boolean' || (typeof value === 'number' && Number.isFinite(value)) || text(value, 500))))
     return invalid('INVALID_CANDIDATE_ROWS');
+  if (a.kind === 'result-chart') {
+    const issue = chartRowIssue(a.chartType, b.rows);
+    if (issue) return issue;
+  }
   if (!Array.isArray(keyColumns) || !keyColumns.length || new Set(keyColumns).size !== keyColumns.length
     || keyColumns.some(i => !Number.isInteger(i) || i < 0 || i >= a.columns.length))
     return invalid('INVALID_KEY_COLUMNS');

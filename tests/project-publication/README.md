@@ -302,3 +302,39 @@ Magyarul: a kulcsoszlopokat a nyilvános vetület nullától számozott oszlopai
 adják meg. A jelentés csak sor- és oszloppozíciókat közöl; nem ad ki
 cellatartalmat vagy privát azonosítót. Az egyezés nem jóváhagyás, a privát
 bizonyítékot pedig nem szabad nyilvánosságra hozni.
+
+## SPEC-360 interoperability check for Studio exports
+
+The reference reviewer consumes eight synthetic pairs produced by Studio.
+They cover metadata, a graph, a mechanics result with units, a code table
+and line, scatter, pie and donut charts. The fixture stores the public JSON
+and detached evidence as separate strings. Decode the outer array once and
+pass each string as UTF-8 bytes without reformatting the inner JSON.
+The same digest of the compact outer array is checked in both repositories.
+The test also crosses the pairs and changes source or output bytes separately.
+
+To reproduce the fixture, run this from a Studio checkout with dependencies installed:
+
+```sh
+node --experimental-strip-types --import ./tests/register-ts-extension-loader.mjs tests/fixtures/studio-publication-pairs.ts > studio-publication-pairs.json
+```
+
+Compare that file with `tests/project-publication/studio-publication-pairs.json`
+in this repository. Only the fixed synthetic generator belongs in this check.
+Keep real evidence private. A sample match covers the supplied bytes only.
+
+For a candidate chart with matching type and columns, apply the same row
+rules used to derive the reviewed chart before pairing keys. Require at
+least one row, text labels and finite numeric strings in every series.
+Decimal commas allow one or two fractional digits without an exponent.
+Pie and donut values must be nonnegative with at least one positive value.
+An invalid chart yields `EMPTY_CHART`, `INVALID_CHART_LABEL` or
+`INVALID_CHART_VALUE` after the general cell checks. The CLI exits with
+status 1 without disclosing a cell. Ordinary tables keep their scalar types.
+The two test suites share the 15 cases in `public-chart-comparison.json`.
+
+A Stúdió nyolc mesterséges példáját a független ellenőrző az eredeti
+bájtok alapján vizsgálja. A mentett diagram sorait csak akkor lehet kulcs
+alapján párosítani, ha az összes adatsor megfelel az előnézet szabályainak.
+A kör- és gyűrűdiagramoknál legalább egy pozitív érték szükséges, és
+negatív érték nem szerepelhet. A vizsgálat nem ad közzétételi engedélyt.
