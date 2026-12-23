@@ -491,3 +491,41 @@ test('SPEC-360: compare chart rows without converting decimal strings or grantin
     assert.equal(reviewStudioPublication(approved,evidence,encode(file),[0]).code,'INCOMPATIBLE_PUBLIC_PROJECTION');
   });
 });
+
+const studioPairs = JSON.parse(readFileSync(new URL('./project-publication/studio-publication-pairs.json', import.meta.url), 'utf8'));
+
+test('REQ-PRJ-021/022: verify exact Studio export pairs independently and refuse altered or crossed files', () => {
+  assert.deepEqual(studioPairs.map(pair => pair.name), ['metadata', 'graph', 'mechanics', 'table', 'line', 'scatter', 'pie', 'donut']);
+  assert.equal(hash(encode(studioPairs)), '373c6a5728a17ec28574b4fc3b8204bacab2c5f4f3f32dc76554869bb0027f94');
+  for (const [i, pair] of studioPairs.entries()) {
+    const output = Buffer.from(pair.output), evidence = Buffer.from(pair.evidence);
+    assert.deepEqual(reviewStudioPublication(output, evidence), { outcome: 'valid-within-scope', code: 'MATCH' }, pair.name);
+    assert.doesNotMatch(pair.output, /WITHHELD|synthetic-|sourceSha256/);
+    assert.equal(reviewStudioPublication(Buffer.from(pair.output + ' '), evidence).code, 'OUTPUT_DIGEST_MISMATCH');
+    const other = studioPairs[(i + 1) % studioPairs.length];
+    assert.equal(reviewStudioPublication(output, Buffer.from(other.evidence)).code, 'OUTPUT_DIGEST_MISMATCH');
+    const stale = JSON.parse(pair.evidence);
+    stale.sourceText += ' ';
+    assert.equal(reviewStudioPublication(output, encode(stale)).code, 'STALE_OR_DIFFERENT_SOURCE');
+  }
+});
+
+test('SPEC-360: compare only plottable candidate rows against the actual Studio chart pairs', () => {
+  const cases = JSON.parse(readFileSync(new URL('./project-publication/public-chart-comparison.json', import.meta.url), 'utf8'));
+  for (const sample of cases) {
+    const pair = studioPairs.find(item => item.name === sample.chart);
+    const file = JSON.parse(pair.output);
+    file.projection.rows = sample.rows;
+    const result = reviewStudioPublication(Buffer.from(pair.output), Buffer.from(pair.evidence), encode(file), [0]);
+    if (sample.code) {
+      assert.deepEqual(result, { outcome: 'invalid', code: sample.code });
+    } else {
+      assert.equal(result.code, 'PUBLIC_ROW_COMPARISON');
+      assert.equal(result.approvalGranted, false);
+    }
+    assert.doesNotMatch(JSON.stringify(result), /UNTRUSTED|WITHHELD/);
+  }
+  const pair = studioPairs.find(item => item.name === 'line');
+  assert.deepEqual(reviewStudioPublication(Buffer.from(pair.output), Buffer.from(pair.evidence), encode(null), [0]),
+    { outcome: 'invalid', code: 'INCOMPATIBLE_PUBLIC_PROJECTION' });
+});
