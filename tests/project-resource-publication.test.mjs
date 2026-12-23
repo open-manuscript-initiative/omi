@@ -1,4 +1,4 @@
-import { reviewStudioPublication } from '../scripts/review-studio-publication.mjs';
+import { checkCurrentStudioSource, reviewStudioPublication } from '../scripts/review-studio-publication.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync, mkdtempSync, writeFileSync, rmSync } from 'node:fs';
@@ -654,4 +654,68 @@ test('SPEC-360: count all graph changes while limiting details to ten positions 
     assert.deepEqual(group.positions[9], { position: 9, fields: ['labelAdded'] });
   }
   assert.doesNotMatch(JSON.stringify(report), /UNTRUSTED|WITHHELD|person-|link-/);
+});
+
+test('SPEC-360: a current source check independently verifies all eight pairs and never restores approval', () => {
+  for (const { name, output, evidence } of studioPairs) {
+    const publicFile = Buffer.from(output), privateFile = Buffer.from(evidence);
+    const { sourceText, decisionText } = JSON.parse(evidence);
+    const current = Buffer.from(sourceText);
+    const match = checkCurrentStudioSource(publicFile, privateFile, new Uint8Array(current));
+    assert.deepEqual(match, { outcome: 'valid-within-scope', code: 'CURRENT_SOURCE_MATCH', approvalGranted: false }, name);
+    const different = Buffer.from(current);
+    different[different.length - 1] = 32;
+    for (const candidate of [different, Buffer.alloc(0), Buffer.from(sourceText + '\n'), Buffer.from('\ufeff' + sourceText),
+      encode(JSON.parse(sourceText)), Buffer.from([255]), privateFile, publicFile])
+      assert.deepEqual(checkCurrentStudioSource(publicFile, privateFile, candidate),
+        { outcome: 'invalid', code: 'CURRENT_SOURCE_MISMATCH' }, name);
+    const rejected = encode({ ...JSON.parse(evidence), decisionText: JSON.stringify({ ...JSON.parse(decisionText), disposition: 'reject' }) });
+    assert.equal(checkCurrentStudioSource(publicFile, rejected, current).code, 'PUBLICATION_NOT_APPROVED');
+    assert.equal(checkCurrentStudioSource(Buffer.from(output + ' '), privateFile, current).code, 'OUTPUT_DIGEST_MISMATCH');
+    assert.equal(checkCurrentStudioSource(publicFile, privateFile).code, 'MISSING_CURRENT_SOURCE');
+    assert.equal(checkCurrentStudioSource(publicFile, privateFile, Buffer.alloc(8 * 1024 * 1024 + 1)).code, 'RESOURCE_LIMIT');
+    assert.equal(reviewStudioPublication(publicFile, privateFile).code, 'MATCH');
+  }
+});
+
+test('REQ-PRJ-021/022: a private note edit invalidates freshness without changing the saved projection', () => {
+  for (const name of ['graph', 'metadata']) {
+    const pair = studioPairs.find(entry => entry.name === name);
+    const project = JSON.parse(JSON.parse(pair.evidence).sourceText);
+    project.resources[0].inline.nodes[0].notes = 'UNTRUSTED';
+    const current = Buffer.from(JSON.stringify(project, null, 2));
+    const output = Buffer.from(pair.output), evidence = Buffer.from(pair.evidence);
+    assert.equal(reviewStudioPublication(output, evidence).code, 'MATCH');
+    assert.deepEqual(checkCurrentStudioSource(output, evidence, current), { outcome: 'invalid', code: 'CURRENT_SOURCE_MISMATCH' });
+  }
+});
+
+test('SPEC-360: --check-current requires a third regular file and reports no paths, digests or data', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'omi-current-private-'));
+  try {
+    const pair = studioPairs.find(entry => entry.name === 'graph');
+    const files = ['approved.json', 'private.json', 'current.json'].map(name => join(dir, name));
+    const contents = [pair.output, pair.evidence, JSON.parse(pair.evidence).sourceText];
+    contents.forEach((value, i) => writeFileSync(files[i], value));
+    const cli = fileURLToPath(new URL('../scripts/review-studio-publication.mjs', import.meta.url));
+    function check(args, status, code) {
+      const result = spawnSync(process.execPath, [cli, '--check-current', ...args], { encoding: 'utf8' });
+      assert.equal(result.status, status);
+      assert.equal(result.stderr, '');
+      const report = JSON.parse(result.stdout);
+      assert.equal(report.code, code);
+      assert.doesNotMatch(result.stdout, /omi-current-private-|WITHHELD|synthetic|Őrmező|[a-f0-9]{64}/iu);
+      if (status === 0) assert.equal(report.approvalGranted, false);
+    }
+    check(files, 0, 'CURRENT_SOURCE_MATCH');
+    assert.deepEqual(files.map(file => readFileSync(file, 'utf8')), contents);
+    check(files.slice(0, 2), 2, 'EXPECTED_PUBLIC_PRIVATE_AND_CURRENT_FILES');
+    check([...files, '0'], 2, 'EXPECTED_PUBLIC_PRIVATE_AND_CURRENT_FILES');
+    check([...files.slice(0, 2), join(dir, 'missing')], 2, 'INPUT_UNAVAILABLE');
+    check([...files.slice(0, 2), dir], 2, 'INPUT_UNAVAILABLE');
+    writeFileSync(files[2], contents[2] + '\n');
+    check(files, 1, 'CURRENT_SOURCE_MISMATCH');
+    writeFileSync(files[2], Buffer.alloc(8 * 1024 * 1024 + 1));
+    check(files, 2, 'RESOURCE_LIMIT');
+  } finally { rmSync(dir, { recursive: true, force: true }); }
 });

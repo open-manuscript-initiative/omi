@@ -14,6 +14,18 @@ const invalid = code => ({ outcome: 'invalid', code });
 // Read only the detached pair. Never resolve a path from the project or
 // serialize either inner document again. Preserve numeric spellings and hashes.
 export function reviewStudioPublication(output, evidence, candidate = undefined, keyColumns = undefined) {
+  return reviewInputs(output, evidence, candidate, keyColumns);
+}
+
+// A third, independently supplied private snapshot is mandatory in this
+// mode. Never fall back to checking the historical pair if it is missing.
+export function checkCurrentStudioSource(output, evidence, currentSource) {
+  if (!(currentSource instanceof Uint8Array)) return unknown('MISSING_CURRENT_SOURCE');
+  if (currentSource.byteLength > sourceLimit) return unknown('RESOURCE_LIMIT');
+  return reviewInputs(output, evidence, undefined, undefined, currentSource);
+}
+
+function reviewInputs(output, evidence, candidate, keyColumns, currentSource) {
   if (!(output instanceof Uint8Array) || !(evidence instanceof Uint8Array)) return unknown('MISSING_INPUT');
   if (output.byteLength > publicLimit || evidence.byteLength > privateLimit) return unknown('RESOURCE_LIMIT');
   try {
@@ -36,9 +48,14 @@ export function reviewStudioPublication(output, evidence, candidate = undefined,
       if (parsed?.profile !== resource) return invalid('UNSUPPORTED_COMPARISON');
       return compareReviewedProjectResourcePublication(source, output, decision, candidate, keyColumns);
     }
-    if (parsed?.profile === metadata) return reviewProjectPublication(source, output, decision);
-    if (parsed?.profile === resource) return reviewProjectResourcePublication(source, output, decision);
-    return invalid('UNSUPPORTED_PROFILE');
+    const review = parsed?.profile === metadata ? reviewProjectPublication(source, output, decision)
+      : parsed?.profile === resource ? reviewProjectResourcePublication(source, output, decision)
+        : invalid('UNSUPPORTED_PROFILE');
+    if (currentSource === undefined || review.code !== 'MATCH') return review;
+    // Exact equality also binds omitted fields and extensions. The verified
+    // snapshot is already validated, so the third file need not be parsed.
+    if (!source.equals(currentSource)) return invalid('CURRENT_SOURCE_MISMATCH');
+    return { outcome: 'valid-within-scope', code: 'CURRENT_SOURCE_MATCH', approvalGranted: false };
   } catch (error) {
     return error.code === 'RESOURCE_LIMIT' ? unknown('RESOURCE_LIMIT') : invalid('INVALID_EVIDENCE');
   }
@@ -65,12 +82,19 @@ function readBounded(path, limit) {
 
 function run(args) {
   const comparison = args[0] === '--compare';
-  if (comparison ? ![4, 5].includes(args.length) : args.length !== 2) return unknown('EXPECTED_PUBLIC_AND_PRIVATE_FILES');
+  const current = args[0] === '--check-current';
+  if (current && args.length !== 4) return unknown('EXPECTED_PUBLIC_PRIVATE_AND_CURRENT_FILES');
+  if (!current && (comparison ? ![4, 5].includes(args.length) : args.length !== 2))
+    return unknown('EXPECTED_PUBLIC_AND_PRIVATE_FILES');
   try {
-    const paths = comparison ? args.slice(1) : args;
+    const paths = comparison || current ? args.slice(1) : args;
     const output = readBounded(paths[0], publicLimit);
     const evidence = readBounded(paths[1], privateLimit);
     if (!output || !evidence) return unknown('RESOURCE_LIMIT');
+    if (current) {
+      const snapshot = readBounded(paths[2], sourceLimit);
+      return snapshot ? checkCurrentStudioSource(output, evidence, snapshot) : unknown('RESOURCE_LIMIT');
+    }
     if (!comparison) return reviewStudioPublication(output, evidence);
     if (paths[3] !== undefined && !/^\d+(,\d+)*$/.test(paths[3])) return invalid('INVALID_KEY_COLUMNS');
     const candidate = readBounded(paths[2], publicLimit);

@@ -42,6 +42,65 @@ It cannot establish that the current project still matches, authenticate the
 reviewer or grant permission to publish. Compare against a separately trusted
 current source when assessing freshness.
 
+## Current-source check and fresh review
+
+This experimental reference check for SPEC-360 Draft 0.3.0 separates a
+historical pair match from a match against a supplied current source. It
+exercises the explicit review and privacy boundaries of REQ-PRJ-021/022.
+It adds no field to the envelope or decision.
+
+```sh
+node scripts/review-studio-publication.mjs --check-current public.json PRIVATE-review.json PRIVATE-current-source.json
+```
+
+The API is `checkCurrentStudioSource(output, evidence, currentSource)`.
+Supply three byte arrays. The CLI reads bounded regular files. Keep both
+private inputs outside public repositories, logs and publication bundles.
+
+1. Obtain the current review source independently from the active workspace.
+   Use the same profile and serialization as the original producer. Graph
+   and metadata sources represent the complete validated project. A mechanics
+   result includes an ephemeral table. Code output uses the current run's
+   bound result envelope, including its creation time.
+2. The reviewer verifies the original pair, including the decision, selected
+   projection, source and public output bytes. A rejected or malformed review
+   cannot pass by supplying an identical third file.
+3. Compare the third input with the verified source bytes exactly, up to 8 MiB.
+   There is no whitespace, BOM or newline normalization. Any change to an
+   omitted note, unselected record or opaque extension also breaks equality.
+
+| Condition | CLI result |
+| --- | --- |
+| Valid pair and identical current snapshot | Exit 0, `CURRENT_SOURCE_MATCH`, `approvalGranted: false` |
+| Valid pair and different current bytes | Exit 1, `CURRENT_SOURCE_MISMATCH` |
+| Invalid pair | Existing profile error, without a current match |
+| Missing, unreadable or oversized current input | Exit 2, indeterminate. No fallback to a two-file review. |
+
+The result exposes no private content or identifier. The caller is responsible
+for the third input's origin and freshness. Extracting it from the historical
+evidence merely compares the snapshot with itself. This check grants no
+publication authority, runs no project code and cannot observe later edits.
+
+### Producer and consumer interoperability cases
+
+The independent tests use all eight synthetic Studio pairs. The Studio
+workflow checks the loaded source again when the user requests a new review.
+
+| Case | Expected behavior |
+| --- | --- |
+| Exact match and fresh source | Copy editable choices only. No previous preview or approval. |
+| Graph labels previously selected | Preserve entity and relationship order. Require fresh opt-in for each label. |
+| Metadata fields previously selected | Keep the ordered field names and obtain their values from the current source. |
+| Private edit after a successful check | Refuse reuse, including when the public projection would be unchanged. |
+| Different source kind, project or resource descriptor | Refuse reuse without looking up a replacement by name. |
+| Only the candidate comparison succeeds | No selection reuse or publication approval. |
+
+Az új ellenőrzés a korábbi fájlpárt és a külön beszerzett aktuális
+forrást is vizsgálja. Egy kihagyott privát jegyzet módosítása is
+megszünteti az egyezést. A Stúdió az új ellenőrzésbe csak a kijelölést
+viszi át. A nevek és a kapcsolatok feliratainak közlését ismét ki kell
+választani, az új előnézetet pedig külön jóvá kell hagyni.
+
 ## Detached review contract
 
 Supply three independent byte arrays to
