@@ -742,7 +742,7 @@ test('SPEC-360: private fingerprints match all eight Studio sources without appr
     assert.notEqual(changed, sourceText);
     assert.equal(Buffer.byteLength(changed), Buffer.byteLength(sourceText));
     assert.deepEqual(checkStudioSourceFingerprint(publicFile, privateFile, sourceFingerprint(changed)),
-      { outcome: 'invalid', code: 'SOURCE_FINGERPRINT_MISMATCH' });
+      { outcome: 'invalid', code: 'SOURCE_FINGERPRINT_MISMATCH', reason: 'SOURCE_DIGEST_DIFFERS' });
   }
   // The graph and metadata exports bind the same private snapshot.
   assert.equal(files[0], files[1]);
@@ -754,11 +754,14 @@ test('SPEC-360: only exact fingerprint bytes pass, with no fallback or disclosur
   const bytes = sourceFingerprint(sourceText), value = JSON.parse(bytes);
   const check = file => checkStudioSourceFingerprint(Buffer.from(pair.output), Buffer.from(pair.evidence), file);
   assert.notEqual(value.sourceBytes, sourceText.length);
-  for (const bad of [Buffer.alloc(0), Buffer.from([255]), encode({ ...value, sourceBytes: sourceText.length }),
+  const mismatch = reason => ({ outcome: 'invalid', code: 'SOURCE_FINGERPRINT_MISMATCH', reason });
+  assert.deepEqual(check(encode({ ...value, sourceBytes: sourceText.length })), mismatch('SOURCE_LENGTH_DIFFERS'));
+  for (const bad of [Buffer.from(bytes + '\n'), Buffer.from('\ufeff' + bytes)])
+    assert.deepEqual(check(bad), mismatch('NONCANONICAL_FINGERPRINT'));
+  for (const bad of [Buffer.alloc(0), Buffer.from([255]), Buffer.alloc(256),
     encode({ ...value, sourceSha256: value.sourceSha256.toUpperCase() }), encode({ ...value, version: '1' }),
-    encode({ ...value, private: 'WITHHELD' }), Buffer.from('{"version":"0.1.0",' + bytes.toString().slice(1)),
-    Buffer.from(bytes + '\n'), Buffer.from('\ufeff' + bytes), Buffer.alloc(256)]) {
-    assert.deepEqual(check(bad), { outcome: 'invalid', code: 'SOURCE_FINGERPRINT_MISMATCH' });
+    encode({ ...value, private: 'WITHHELD' }), Buffer.from('{"version":"0.1.0",' + bytes.toString().slice(1))]) {
+    assert.deepEqual(check(bad), mismatch('INVALID_FINGERPRINT'));
   }
   assert.equal(check(undefined).code, 'MISSING_SOURCE_FINGERPRINT');
   assert.equal(check(Buffer.alloc(257)).code, 'RESOURCE_LIMIT');
@@ -772,12 +775,13 @@ test('SPEC-360: --check-fingerprint requires a private third file and emits only
     const contents = [pair.output, pair.evidence, sourceFingerprint(JSON.parse(pair.evidence).sourceText).toString()];
     contents.forEach((value, i) => writeFileSync(files[i], value));
     const cli = fileURLToPath(new URL('../scripts/review-studio-publication.mjs', import.meta.url));
-    function check(args, status, code) {
+    function check(args, status, code, reason) {
       const result = spawnSync(process.execPath, [cli, '--check-fingerprint', ...args], { encoding: 'utf8' });
       assert.equal(result.status, status);
       assert.equal(result.stderr, '');
       const report = JSON.parse(result.stdout);
       assert.equal(report.code, code);
+      assert.equal(report.reason, reason);
       assert.doesNotMatch(result.stdout, /omi-fingerprint-|WITHHELD|synthetic|Őrmező|sourceBytes|[a-f0-9]{64}/iu);
       if (status === 0) assert.equal(report.approvalGranted, false);
     }
@@ -787,7 +791,7 @@ test('SPEC-360: --check-fingerprint requires a private third file and emits only
     check([...files, '0'], 2, 'EXPECTED_PUBLIC_PRIVATE_AND_FINGERPRINT_FILES');
     check([...files.slice(0, 2), dir], 2, 'INPUT_UNAVAILABLE');
     writeFileSync(files[2], contents[2] + ' ');
-    check(files, 1, 'SOURCE_FINGERPRINT_MISMATCH');
+    check(files, 1, 'SOURCE_FINGERPRINT_MISMATCH', 'NONCANONICAL_FINGERPRINT');
     writeFileSync(files[2], Buffer.alloc(257));
     check(files, 2, 'RESOURCE_LIMIT');
   } finally { rmSync(dir, { recursive: true, force: true }); }
@@ -799,13 +803,14 @@ test('SPEC-360: a source-only fingerprint check never claims to verify a publica
     const bytes = Buffer.from(sourceText), file = sourceFingerprint(sourceText);
     assert.deepEqual(checkSourceFingerprint(new Uint8Array(bytes), new Uint8Array(file)),
       { outcome: 'valid-within-scope', code: 'SOURCE_ONLY_FINGERPRINT_MATCH', publicationChecked: false, approvalGranted: false }, name);
-    for (const other of [sourceText + '\n', sourceText.replace('WITHHELD', 'REDACTED')]) {
-      assert.equal(checkSourceFingerprint(Buffer.from(other), file).code, 'SOURCE_FINGERPRINT_MISMATCH');
-    }
-    for (const other of [Buffer.alloc(0), Buffer.alloc(256), Buffer.from(file + '\n'), Buffer.from('\ufeff' + file),
-      encode({ ...JSON.parse(file), private: 'WITHHELD' }), Buffer.from([255])]) {
-      assert.deepEqual(checkSourceFingerprint(bytes, other), { outcome: 'invalid', code: 'SOURCE_FINGERPRINT_MISMATCH' });
-    }
+    const mismatch = reason => ({ outcome: 'invalid', code: 'SOURCE_FINGERPRINT_MISMATCH', reason });
+    assert.deepEqual(checkSourceFingerprint(Buffer.from(sourceText + '\n'), file), mismatch('SOURCE_LENGTH_DIFFERS'));
+    const edited = Buffer.from(sourceText.replace('WITHHELD', 'REDACTED'));
+    assert.deepEqual(checkSourceFingerprint(edited, file), mismatch('SOURCE_DIGEST_DIFFERS'));
+    for (const other of [Buffer.from(file + '\n'), Buffer.from('\ufeff' + file)])
+      assert.deepEqual(checkSourceFingerprint(bytes, other), mismatch('NONCANONICAL_FINGERPRINT'));
+    for (const other of [Buffer.alloc(0), Buffer.alloc(256), encode({ ...JSON.parse(file), private: 'WITHHELD' }), Buffer.from([255])])
+      assert.deepEqual(checkSourceFingerprint(bytes, other), mismatch('INVALID_FINGERPRINT'));
   }
 });
 
@@ -843,11 +848,13 @@ test('SPEC-360: --check-source-fingerprint accepts only two bounded local inputs
     const source = join(dir, 'source.json'), file = join(dir, 'fingerprint.json');
     writeFileSync(source, sourceText);
     writeFileSync(file, sourceFingerprint(sourceText));
-    function check(args, status, code) {
+    function check(args, status, code, reason) {
       const result = spawnSync(process.execPath, [cli, '--check-source-fingerprint', ...args], { encoding: 'utf8' });
       assert.equal(result.status, status);
       assert.equal(result.stderr, '');
-      assert.equal(JSON.parse(result.stdout).code, code);
+      const report = JSON.parse(result.stdout);
+      assert.equal(report.code, code);
+      assert.equal(report.reason, reason);
       assert.doesNotMatch(result.stdout, /omi-source-only-|WITHHELD|synthetic|Őrmező|sourceBytes|[a-f0-9]{64}/iu);
     }
     check([source, file], 0, 'SOURCE_ONLY_FINGERPRINT_MATCH');
@@ -855,9 +862,25 @@ test('SPEC-360: --check-source-fingerprint accepts only two bounded local inputs
     check([source, file, file], 2, 'EXPECTED_SOURCE_AND_FINGERPRINT_FILES');
     check([source, dir], 2, 'INPUT_UNAVAILABLE');
     writeFileSync(file, sourceFingerprint(sourceText + ' '));
-    check([source, file], 1, 'SOURCE_FINGERPRINT_MISMATCH');
+    check([source, file], 1, 'SOURCE_FINGERPRINT_MISMATCH', 'SOURCE_LENGTH_DIFFERS');
     writeFileSync(file, Buffer.alloc(257));
     check([source, file], 2, 'RESOURCE_LIMIT');
     assert.equal(readFileSync(source, 'utf8'), sourceText);
   } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('SPEC-360: shared fingerprint failures give the same bounded reason in both modes', () => {
+  const cases = JSON.parse(readFileSync(new URL('./project-publication/fingerprint-mismatches.json', import.meta.url), 'utf8'));
+  assert.equal(hash(JSON.stringify(cases)), '84f8d49027f48f49324133d1e8e7c04dcf4025ec9718cff0984dd4739ef7a7db');
+  const { output, evidence } = studioPairs.find(pair => pair.name === 'graph');
+  const source = Buffer.from(JSON.parse(evidence).sourceText);
+  for (const { name, file, reason } of cases) {
+    const expected = { outcome: 'invalid', code: 'SOURCE_FINGERPRINT_MISMATCH', reason };
+    const bytes = new Uint8Array(Buffer.from(file));
+    assert.deepEqual(checkSourceFingerprint(source, bytes), expected, name);
+    assert.deepEqual(checkStudioSourceFingerprint(Buffer.from(output), Buffer.from(evidence), bytes), expected, name);
+  }
+  const bad = Buffer.from('WITHHELD');
+  assert.deepEqual(checkStudioSourceFingerprint(Buffer.from(output + ' '), Buffer.from(evidence), bad),
+    { outcome: 'invalid', code: 'OUTPUT_DIGEST_MISMATCH' });
 });

@@ -36,11 +36,29 @@ export function checkStudioSourceFingerprint(output, evidence, fingerprint) {
   return reviewInputs(output, evidence, undefined, undefined, { fingerprint });
 }
 
-function matchesFingerprint(sourceBytes, sourceSha256, fingerprint) {
-  const expected = Buffer.from(JSON.stringify({
+function fingerprintBytes(sourceBytes, sourceSha256) {
+  return Buffer.from(JSON.stringify({
     format: 'omi-private-source-fingerprint', version: '0.1.0', sourceBytes, sourceSha256,
   }));
-  return expected.equals(fingerprint);
+}
+
+// Parse only after exact comparison has failed. Never relax the byte check
+// or put any part of the untrusted file into diagnostics.
+function fingerprintReason(fingerprint, expectedLength) {
+  try {
+    const value = parseUniqueJson(fingerprint, { maxInputBytes: fingerprintLimit, maxNestingDepth: 2, maxObjectMembers: 4 });
+    if (!value || typeof value !== 'object' || Array.isArray(value) || Object.keys(value).length !== 4 ||
+        value.format !== 'omi-private-source-fingerprint' || value.version !== '0.1.0' ||
+        !Number.isInteger(value.sourceBytes) || value.sourceBytes < 1 || value.sourceBytes > sourceLimit ||
+        typeof value.sourceSha256 !== 'string' || !/^[a-f0-9]{64}$/.test(value.sourceSha256)) return 'INVALID_FINGERPRINT';
+    if (!fingerprintBytes(value.sourceBytes, value.sourceSha256).equals(fingerprint)) return 'NONCANONICAL_FINGERPRINT';
+    return value.sourceBytes !== expectedLength ? 'SOURCE_LENGTH_DIFFERS' : 'SOURCE_DIGEST_DIFFERS';
+  } catch { return 'INVALID_FINGERPRINT'; }
+}
+
+function fingerprintMismatch(sourceBytes, sourceSha256, fingerprint) {
+  if (fingerprintBytes(sourceBytes, sourceSha256).equals(fingerprint)) return;
+  return { ...invalid('SOURCE_FINGERPRINT_MISMATCH'), reason: fingerprintReason(fingerprint, sourceBytes) };
 }
 
 // Check a standalone private project snapshot without a publication pair.
@@ -53,7 +71,8 @@ export function checkSourceFingerprint(source, fingerprint) {
   if (review.outcome !== 'valid-within-scope')
     return { outcome: review.outcome, code: review.diagnostics[0].code };
   const digest = createHash('sha256').update(source).digest('hex');
-  if (!matchesFingerprint(source.byteLength, digest, fingerprint)) return invalid('SOURCE_FINGERPRINT_MISMATCH');
+  const mismatch = fingerprintMismatch(source.byteLength, digest, fingerprint);
+  if (mismatch) return mismatch;
   return { outcome: 'valid-within-scope', code: 'SOURCE_ONLY_FINGERPRINT_MATCH',
     publicationChecked: false, approvalGranted: false };
 }
@@ -88,8 +107,8 @@ function reviewInputs(output, evidence, candidate, keyColumns, current) {
     if (current.fingerprint) {
       // Both reviewers already recomputed and checked sourceSha256 over
       // these source bytes. Compare the entire compact wire representation.
-      if (!matchesFingerprint(source.byteLength, parsed.sourceSha256, current.fingerprint))
-        return invalid('SOURCE_FINGERPRINT_MISMATCH');
+      const mismatch = fingerprintMismatch(source.byteLength, parsed.sourceSha256, current.fingerprint);
+      if (mismatch) return mismatch;
       return { outcome: 'valid-within-scope', code: 'SOURCE_FINGERPRINT_MATCH', approvalGranted: false };
     }
     // Exact equality also binds omitted fields and extensions. The verified
