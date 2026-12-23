@@ -117,12 +117,12 @@ export default function SpecStatus({ permalink }) {
         <td>{t[m.implementation]}{m.changedInLatestInterval && <p><small>{t.changed}</small></p>}
           <details><summary>{t.review}</summary><Evidence model={m} t={t} locale={locale}/></details></td>
         <td><Tests model={m} t={t} commit={snapshot.commit}/><ReferenceChanges snapshot={snapshot} model={m} t={t} locale={locale}/></td>
-        <td><StudioCiCell data={live.data} identifier={m.identifier} locale={locale}/></td>
+        <td><StudioCiCell pageCommit={snapshot.commit} data={live.data} identifier={m.identifier} locale={locale}/></td>
       </tr>)}</tbody>
     </table></div> : <>
       <p><strong>{model.identifier} · {model.status} {model.version}</strong> · {model.requirementCount} {t.requirements}<br />
         {t.implementation}: <strong>{t[model.implementation]}</strong>{model.changedInLatestInterval && <> · {t.changed}</>}</p>
-      <h3>{liveLabels.title}</h3><StudioCiCell data={live.data} identifier={model.identifier} locale={locale}/>
+      <h3>{liveLabels.title}</h3><StudioCiCell pageCommit={snapshot.commit} data={live.data} identifier={model.identifier} locale={locale}/>
       <h3>{t.tests}</h3><Tests model={model} t={t} commit={snapshot.commit}/><ReferenceChanges snapshot={snapshot} model={model} t={t} locale={locale}/>
       <details><summary>{t.evidence}</summary><Evidence model={model} t={t} locale={locale}/></details>
     </>}

@@ -22,7 +22,9 @@ A hálózatokhoz GEXF 1.2/1.3 és GraphML is importálható. Nézd át az előn�
 
 ## Hordozható projekt és szinkronizálás
 
-A hordozható kutatási projektfájl mentésével és megnyitásával az egész szerkeszthető adathalmaz átvihető. A fájl a kísérleti **OMI-SPEC-360 Draft 0.1.0** keretet használja. A projektazonosság és a projekthez tartozó helyi adatok elkülönülnek a kézirattól. A régi gráf-JSON előnézet után importálható.
+A hordozható kutatási projektfájl mentésével és megnyitásával az egész szerkeszthető adathalmaz átvihető. A fájl az **OMI-SPEC-360 0.3.0** tervezetben leírt **0.1.0** projektformátumot használja. A projektazonosság és a projekthez tartozó helyi adatok elkülönülnek a kézirattól. A régi gráf-JSON előnézet után importálható.
+
+A helyi ellenőrzéshez az exportpanelen válassza az **Aktuális ellenőrzési forrás mentése** műveletet. A titkosítatlan `PRIVATE-current-source.json` a kihagyott adatokat is tartalmazza. A nyilvános fájloktól elkülönítve tárolja. Mentése nem ad közzétételi engedélyt.
 
 A **Projekt felhőfájlja** szinkronizált mappában vagy az operációs rendszer fájlszolgáltatójánál lévő projektfájlt kapcsol össze. Mindegyik eszközön ugyanazt a fájlt nyisd meg. A megnyitott modul rövid késleltetéssel ment, és rendszeresen ellenőrzi a külső változásokat; a szolgáltató továbbítása késhet. Ha mindkét példány módosult, az automatikus írás megáll, és választani kell a megtartandó változatról. Az egyidejű szerkesztést kerüld, mert ez a fájlkapcsolat nem végez atomi szolgáltatói verzióellenőrzést. Ez külön működik az OAuth-alapú kéziratmentéstől és a közös szerveradatbázistól.
 

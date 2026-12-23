@@ -58,6 +58,9 @@ Supply three byte arrays. The CLI reads bounded regular files. Keep both
 private inputs outside public repositories, logs and publication bundles.
 
 1. Obtain the current review source independently from the active workspace.
+   In Studio expand **Offline source check** and choose **Save private review
+   source**. This optional, unencrypted file contains omitted data. Keep
+   it private. A fingerprint alone cannot be used for `--source-impact`.
    Use the same profile and serialization as the original producer. Graph
    and metadata sources represent the complete validated project. A mechanics
    result includes an ephemeral table. Code output uses the current run's
@@ -613,3 +616,16 @@ bájtok alapján vizsgálja. A mentett diagram sorait csak akkor lehet kulcs
 alapján párosítani, ha az összes adatsor megfelel az előnézet szabályainak.
 A kör- és gyűrűdiagramoknál legalább egy pozitív érték szükséges, és
 negatív érték nem szerepelhet. A vizsgálat nem ad közzétételi engedélyt.
+
+### Cross-repository check
+
+The Core model review workflow regenerates all eight pairs from Studio
+main, checks the six shared fixture files byte for byte and runs the OMI
+reader tests on the identical collection. A difference stops the job
+without printing file contents. The run summary identifies both checkouts.
+
+In the opposite direction Studio tests its producer against a fixed OMI
+revision on each main push and pull request. The synthetic cases include
+private current bytes captured before approval, mismatches and rejected
+reviews. See [the reporting rules](../../scripts/spec-status.md). Keep
+real projects and review files out of both workflows.

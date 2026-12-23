@@ -22,6 +22,7 @@ on:
       - 'scripts/review-research-project.mjs'
       - 'scripts/review-inline-edit.mjs'
       - 'scripts/review-project-publication.mjs'
+      - 'scripts/review-studio-publication.mjs'
       - 'scripts/review-project-resource-publication.mjs'
       - 'tests/project-resource-publication.test.mjs'
       - 'tests/project-publication.test.mjs'
@@ -96,6 +97,39 @@ on:
 permissions:
   contents: read
 jobs:
+  publication-exchange:
+    name: SPEC-350/360 Studio producer and OMI publication reader
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          path: omi
+          persist-credentials: false
+      - uses: actions/checkout@v5
+        with:
+          repository: open-manuscript-initiative/open-manuscript-studio
+          ref: main
+          path: studio
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Reproduce reviewed pairs with the current Studio producer
+        run: |
+          set -euo pipefail
+          echo "Studio $(git -C studio rev-parse HEAD) / OMI $(git -C omi rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
+          npm ci --prefix studio --ignore-scripts --no-audit --no-fund
+          npm ci --prefix omi --ignore-scripts --no-audit --no-fund
+          for name in public-row-comparison public-chart-comparison public-record-comparison fingerprint-mismatches source-impact result-source-impact; do
+            cmp -s "studio/tests/fixtures/$name.json" "omi/tests/project-publication/$name.json" || { echo "::error::Fixture drift in $name"; exit 1; }
+          done
+          (cd studio && node --experimental-strip-types --import ./tests/register-ts-extension-loader.mjs tests/fixtures/studio-publication-pairs.ts) |
+            cmp -s - omi/tests/project-publication/studio-publication-pairs.json || { echo "::error::Studio publication bytes differ"; exit 1; }
+      - name: Verify the byte-identical pairs and negative cases
+        working-directory: omi
+        run: node --test tests/project-publication.test.mjs tests/project-resource-publication.test.mjs
+
   project-graph:
     name: SPEC-360 graph records, fields, items and Studio readback
     runs-on: ubuntu-latest

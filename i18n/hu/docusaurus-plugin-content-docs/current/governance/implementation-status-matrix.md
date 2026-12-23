@@ -12,11 +12,11 @@ A legutóbb elfogadott jelentés azokat a specifikációkat emeli ki, amelyeket 
 
 <StudioSpecChanges locale="hu" />
 
-### SPEC-360 · Felülvizsgált nyilvános kutatási vetületek
+### SPEC-350 és SPEC-360 · Közzétételi ellenőrzések
 
-A [Studio munkafolyamata](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/1729138333566a06146d439180ebd09cf0796353) külön JSON-t hoz létre a kifejezetten kiválasztott metaadatokból, gráfrekordokból/élekből és a mechanikai eredménytábla celláiból. A jóváhagyás a pontos forrás és kimenet bájtjaihoz kötött, változáskor érvénytelen. A privát forrás és döntés külön, kifejezett mentéssel tárolható, nem része a nyilvános fájlnak. A [metaadat](https://github.com/open-manuscript-initiative/omi/commit/996ffffa4cfd13101a9afa6a508d2f2f12ae63d0) és [erőforrás](https://github.com/open-manuscript-initiative/omi/commit/ff4a8cd2c453963557ce81a54cdeb7e7d1fcff8f) referenciaprofilok kísérleti 0.1.0 verziójúak. A kód és a szintetikus tesztek korlátozott bizonyítékok, nem igazolnak közzétételi jogosultságot, anonimitást, távoli publikálást, keresőindexet vagy teljes SPEC-360 megfelelést.
+A [Stúdió #1625](https://github.com/open-manuscript-initiative/open-manuscript-studio/pull/1625) és az [OMI #436](https://github.com/open-manuscript-initiative/omi/pull/436) a metaadatok, gráfok, mechanikai és kódfuttatási eredménytáblák, valamint diagramok exportját ellenőrzi. Egy kihagyott adat módosítása is érvényteleníti a jóváhagyást. Külön helyi vizsgálat jelzi, érinti-e a változás a kijelölt adatokat. A mechanikai modul a 0.1.0-s projektformátumon belül az 1-es és a 2-es erőforrás-verziót is kezeli.
 
-A [Studio #1604](https://github.com/open-manuscript-initiative/open-manuscript-studio/pull/1604) javasolja a nem kanonikus vagy kétértelmű kapcsolt fájlok írás előtti elutasítását és a vetület azonosítókorlátjának egységesítését a szerzői szerkesztés és a régi formátumok kifejezett importjának megőrzésével. A böngészős/natív és a független szolgáltatói/fogyasztói átvétel külön feladat.
+A SPEC-350 és a SPEC-360 sorában külön látható a Stúdió saját tesztje és a két tár közös exportellenőrzése. A futás hivatkozásán érhetők el a mesterséges tesztesetek eredményei. A legutóbb elfogadott szerkesztői jelentés korábbi változatra is vonatkozhat. A sikeres teszt nem ad közzétételi engedélyt és nem igazol teljes megfelelést.
 
 ### SPEC-360 · Kapcsolt projektfájl mentésének ellenőrzése
 
