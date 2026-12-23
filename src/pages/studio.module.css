@@ -92,6 +92,16 @@
   box-shadow: 0 6px 24px rgb(0 0 0 / 6%);
 }
 
+.storeBadge {
+  width: 100%;
+  max-width: 423px;
+}
+
+.storeBadge::part(img) {
+  width: 100%;
+  height: auto;
+}
+
 .card h3 {
   margin-bottom: 0.75rem;
 }

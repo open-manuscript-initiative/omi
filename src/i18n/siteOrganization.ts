@@ -27,7 +27,7 @@ export const siteOrganization = {
     store: 'Microsoft Store',
     storeVersion: 'See the Store',
     storeDetail:
-      'Distribution is available. The website does not claim that the older confirmed package is the version currently offered.',
+      'Install Studio for Windows from the Microsoft Store. The Store manages updates and lists the current version.',
     plugins: 'Publishing integrations',
     ojs: 'OJS plugin',
     omp: 'OMP plugin — Preview',
@@ -121,7 +121,7 @@ export const siteOrganization = {
     downloadIntro:
       'Open the hosted Studio or choose a distribution channel. Build candidates, permanent downloads and Store releases are listed separately.',
     buildArchive: 'Signed Android build archive (ZIP)',
-    storeButton: 'Find Studio in Microsoft Store',
+    storeButton: 'View Studio in Microsoft Store',
     desktopTitle: 'Permanent desktop downloads',
     candidateBuilds: 'Desktop test packages on GitHub',
     candidateDetail: 'Sign in to GitHub to download a ZIP archive for your platform. Linux and macOS are in Preview.',
@@ -160,7 +160,7 @@ export const siteOrganization = {
     store: 'Microsoft Store',
     storeVersion: 'A Store-ban ellenőrizhető',
     storeDetail:
-      'Az áruházi terjesztés elérhető. A korábban igazolt csomagverziót nem tüntetjük fel a jelenleg kínált verzióként.',
+      'A Stúdió Windows-verzióját a Microsoft Store-ból telepítheted. Az áruház kezeli a frissítéseket, és ott láthatod az aktuális verziót.',
     plugins: 'Publikációs rendszerkapcsolatok',
     ojs: 'OJS-bővítmény',
     omp: 'OMP-bővítmény — Preview',
@@ -254,7 +254,7 @@ export const siteOrganization = {
     downloadIntro:
       'Nyisd meg a webes Stúdiót, vagy válassz a tesztcsomagok, a tartósan elérhető letöltések és az áruházi kiadások közül.',
     buildArchive: 'Aláírt APK letöltése (ZIP)',
-    storeButton: 'Stúdió keresése a Microsoft Store-ban',
+    storeButton: 'A Stúdió adatlapja a Microsoft Store-ban',
     desktopTitle: 'Állandó asztali letöltések',
     candidateBuilds: 'Asztali tesztcsomagok a GitHubon',
     candidateDetail: 'A ZIP-csomag letöltéséhez jelentkezz be a GitHubra. A Linux- és a macOS-változat előzetes kiadás.',
@@ -293,7 +293,7 @@ export const siteOrganization = {
     store: 'Microsoft Store',
     storeVersion: 'Im Store prüfen',
     storeDetail:
-      'Die Store-Verteilung ist verfügbar. Die ältere bestätigte Paketversion wird nicht als derzeit angeboten dargestellt.',
+      'Installieren Sie Studio für Windows aus dem Microsoft Store. Der Store verwaltet Updates und zeigt die aktuelle Version an.',
     plugins: 'Publikationsintegrationen',
     ojs: 'OJS-Plugin',
     omp: 'OMP-Plugin — Preview',
@@ -387,7 +387,7 @@ export const siteOrganization = {
     downloadIntro:
       'Gehostetes Studio öffnen oder einen Vertriebskanal wählen. Build-Kandidaten, dauerhafte Downloads und Store-Releases werden getrennt ausgewiesen.',
     buildArchive: 'Signiertes Android-Buildarchiv (ZIP)',
-    storeButton: 'Studio im Microsoft Store suchen',
+    storeButton: 'Studio im Microsoft Store ansehen',
     desktopTitle: 'Dauerhafte Desktop-Downloads',
     candidateBuilds: 'Desktop-Testpakete auf GitHub',
     candidateDetail: 'Melden Sie sich bei GitHub an, um das ZIP-Archiv für Ihre Plattform herunterzuladen. Linux und macOS sind Vorabversionen.',

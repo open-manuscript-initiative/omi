@@ -34,6 +34,34 @@ const downloads = {
   linuxDeb: `${RELEASE_BASE}/Open-Manuscript-Studio-Linux-x64.deb`,
 };
 
+function MicrosoftStoreBadge({locale}: {locale: string}) {
+  const attributes = {
+    productid: status.windowsStore.productId,
+    productname: 'Open Manuscript Studio',
+    'window-mode': 'direct',
+    theme: 'auto',
+    size: 'large',
+    language: locale === 'pt' ? 'pt-pt' : locale,
+    animation: 'on',
+  };
+  return (
+    <>
+      <script async type="module" src="https://get.microsoft.com/badge/ms-store-badge.bundled.js" />
+      {React.createElement('ms-store-badge', {
+        ...attributes,
+        className: styles.storeBadge,
+        // On return visits React can set properties, but the badge observes attributes.
+        ref: (badge: HTMLElement | null) => {
+          if (!badge) return;
+          for (const [name, value] of Object.entries(attributes)) {
+            if (badge.getAttribute(name) !== value) badge.setAttribute(name, value);
+          }
+        },
+      })}
+    </>
+  );
+}
+
 export default function StudioDownloads() {
   const {i18n} = useDocusaurusContext();
   const t = getPublicPageCopy(i18n.currentLocale).studio;
@@ -126,9 +154,8 @@ export default function StudioDownloads() {
                 <small>{c.internalDetail} · <time dateTime={status.googlePlay.internal.uploadedAt}>{status.googlePlay.internal.uploadedAt}</time></small>
               </DownloadCard>
               <DownloadCard title={c.store} description={c.storeDetail}>
-                <DownloadButton href={status.windowsStore.url}>
-                  {c.storeButton}
-                </DownloadButton>
+                <MicrosoftStoreBadge locale={i18n.currentLocale} />
+                <Link to={status.windowsStore.url}>{c.storeButton}</Link>
                 <Link to="/docs/governance/code-signing-policy">
                   Code signing policy
                 </Link>

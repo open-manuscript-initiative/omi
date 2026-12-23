@@ -55,7 +55,8 @@
     }
   },
   "windowsStore": {
-    "url": "https://apps.microsoft.com/search?query=Open%20Manuscript%20Studio",
+    "productId": "9n3m18z50vm5",
+    "url": "https://apps.microsoft.com/detail/9n3m18z50vm5",
     "lastConfirmedVersion": "1.0.0.0",
     "lastConfirmedAt": "2026-11-10"
   },
