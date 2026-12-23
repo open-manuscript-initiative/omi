@@ -6,6 +6,7 @@ const validSha = value => typeof value === 'string' && /^[a-f0-9]{40}$/.test(val
 const validId = value => Number.isSafeInteger(value) && value > 0;
 const labels = {
   en: {
+    meaning: 'Can OMI tell whether an edit to a family tree changes a published name or only a private note?', details: 'What was tested and which versions were used?',
     exchange: 'Studio and OMI publication check', otherBuild: 'Different OMI revision from this page', exchangeHint: '63 synthetic checks on eight export pairs and six shared fixture files. This is a partial self-assessment.',
     title: 'Live Studio test observations', current: 'Current Studio main', previous: 'Previous completed revision', checked: 'Observed (UTC)',
     unavailable: 'Public Studio observations are not available yet.', stale: 'The feed has not been refreshed recently; results may be stale.',
@@ -16,6 +17,7 @@ const labels = {
     json: 'Live JSON', workflow: 'Studio CI runs', noPrevious: 'No previous observation',
   },
   hu: {
+    meaning: 'Felismeri-e az OMI, hogy egy családfa javításakor egy közölt név változott meg, vagy csak egy privát jegyzet?', details: 'Mit vizsgáltunk, és melyik verziókkal?',
     exchange: 'A Stúdió és az OMI közös exportellenőrzése', otherBuild: 'Az oldalon szereplőtől eltérő OMI-verzió', exchangeHint: '63 ellenőrzés nyolc mesterséges exportpárral és hat közös mintafájllal. Részleges önértékelés.',
     title: 'Élő Stúdió-teszteredmények', current: 'A Stúdió aktuális főági revíziója', previous: 'Előző befejezett revízió', checked: 'Megfigyelés ideje (UTC)',
     unavailable: 'Még nincs elérhető nyilvános Stúdió-tesztjelentés.', stale: 'A jelentés régen frissült; az eredmények elavulhattak.',
@@ -26,6 +28,7 @@ const labels = {
     json: 'Élő JSON', workflow: 'Stúdió CI-futtatások', noPrevious: 'Nincs korábbi megfigyelés',
   },
   de: {
+    meaning: 'Erkennt OMI, ob eine Änderung am Stammbaum einen veröffentlichten Namen oder nur eine private Notiz betrifft?', details: 'Was wurde mit welchen Versionen geprüft?',
     exchange: 'Gemeinsame Exportprüfung von Studio und OMI', otherBuild: 'Andere OMI-Revision als auf dieser Seite', exchangeHint: '63 Prüfungen mit acht synthetischen Exportpaaren und sechs gemeinsamen Beispieldateien. Teilweise Selbstbewertung.',
     title: 'Aktuelle Studio-Testergebnisse', current: 'Aktuelle Studio-Hauptrevision', previous: 'Vorherige abgeschlossene Revision', checked: 'Beobachtet (UTC)',
     unavailable: 'Noch keine öffentlichen Studio-Testergebnisse verfügbar.', stale: 'Der Feed wurde länger nicht aktualisiert; Ergebnisse könnten veraltet sein.',
@@ -94,21 +97,25 @@ function Verdict({item,run,t}) {
 }
 function Exchange({data, t, pageCommit}) {
   const result = data.publicationExchange;
-  const row = (item, run) => {
-    const pinned = validSha(item?.omiCommit) && validSha(run?.commit) && validId(run?.id) && validId(item?.jobId);
-    if (!item || (item.status === 'passed' && !pinned)) return t['not-run'];
-    const other = pinned && validSha(pageCommit) && pageCommit !== item.omiCommit;
-    return <>
-      <Verdict item={item} run={run} t={t}/>
-      {pinned && <small> · Studio <Run run={run}/> · OMI <a href={'https://github.com/open-manuscript-initiative/omi/commit/'+item.omiCommit}>{item.omiCommit.slice(0,12)}</a></small>}
-      {other && <div><small>{t.otherBuild}</small></div>}
-    </>;
-  };
+  const pinned = (item, run) => validSha(item?.omiCommit) && validSha(run?.commit) &&
+    validId(run?.id) && validId(run?.attempt) && validId(item?.jobId);
+  const verdict = (item, run) => !item || (item.status === 'passed' && !pinned(item, run))
+    ? t['not-run'] : <Verdict item={item} run={run} t={t}/>;
+  const versions = (item, run) => pinned(item, run) && <small>
+    Studio <Run run={run}/> · OMI <a href={'https://github.com/open-manuscript-initiative/omi/commit/'+item.omiCommit}>{item.omiCommit.slice(0,12)}</a>
+  </small>;
+  const current = result?.current;
+  const other = pinned(current, data.currentRun) && validSha(pageCommit) && pageCommit !== current.omiCommit;
   return <div data-omi-publication-exchange="true">
     <strong>{t.exchange}</strong>
-    <div>{row(result?.current, data.currentRun)}</div>
-    <details><summary>{t.exchangeHint}</summary>
-      <small>{t.previous} · {row(result?.previous, data.previousRun)}</small>
+    <div>{t.meaning}</div>
+    <div>{verdict(current, data.currentRun)}</div>
+    {other && <div><small>{t.otherBuild}</small></div>}
+    <details><summary>{t.details}</summary>
+      <p><small>{t.exchangeHint}</small></p>
+      {versions(current, data.currentRun)}
+      <div>{t.previous} · {verdict(result?.previous, data.previousRun)}</div>
+      {versions(result?.previous, data.previousRun)}
     </details>
   </div>;
 }
