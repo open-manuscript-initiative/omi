@@ -269,3 +269,77 @@ export function reviewProjectResourcePublication(sourceBytes, outputBytes, decis
   }
   return match();
 }
+
+/**
+ * Compare a saved table/chart with an independently reviewed snapshot.
+ * Only positions and counts are returned, never data values or private IDs.
+ * Matching keys do not confer approval; even an exact file match requires
+ * fresh approval before reusing a selection in another workflow.
+ */
+export function compareReviewedProjectResourcePublication(sourceBytes, approvedBytes, decisionBytes, candidateBytes, keyColumns) {
+  const review = reviewProjectResourcePublication(sourceBytes, approvedBytes, decisionBytes);
+  if (review.code !== 'MATCH') return { outcome: 'indeterminate', code: 'BASELINE_NOT_VERIFIED' };
+  if (!(candidateBytes instanceof Uint8Array) || candidateBytes.byteLength > publicLimit)
+    return unknown('CANDIDATE_RESOURCE_LIMIT');
+  const parse = bytes => {
+    const raw = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+    const numbers = new Map();
+    const value = parseUniqueJson(raw, { maxInputBytes: publicLimit, maxNestingDepth: 64 }, (path, start, end) => {
+      if (/^\/projection\/rows\/\d+\/\d+$/.test(path) && /[-0-9]/.test(raw[start]))
+        numbers.set(path, raw.slice(start, end));
+    });
+    return { value, numbers };
+  };
+  let before, after;
+  try { before = parse(approvedBytes); after = parse(candidateBytes); }
+  catch { return invalid('INVALID_CANDIDATE'); }
+  const a = before.value.projection;
+  const b = after.value.projection;
+  if (!['result-table', 'result-chart'].includes(a.kind)) return unknown('UNSUPPORTED_COMPARISON');
+  const names = a.kind === 'result-chart' ? ['kind', 'chartType', 'columns', 'rows'] : ['kind', 'columns', 'rows'];
+  if (!exact(after.value, ['format', 'version', 'projection'])
+    || after.value.format !== before.value.format || after.value.version !== before.value.version
+    || !exact(b, names) || b.kind !== a.kind || b.chartType !== a.chartType
+    || !isDeepStrictEqual(a.columns, b.columns))
+    return invalid('INCOMPATIBLE_PUBLIC_PROJECTION');
+  if (!Array.isArray(b.rows) || b.rows.length > 500 || !b.rows.every(row =>
+    Array.isArray(row) && row.length === a.columns.length && row.every(value =>
+      value === null || typeof value === 'boolean' || (typeof value === 'number' && Number.isFinite(value)) || text(value, 500))))
+    return invalid('INVALID_CANDIDATE_ROWS');
+  if (!Array.isArray(keyColumns) || !keyColumns.length || new Set(keyColumns).size !== keyColumns.length
+    || keyColumns.some(i => !Number.isInteger(i) || i < 0 || i >= a.columns.length))
+    return invalid('INVALID_KEY_COLUMNS');
+  // Number lexemes are kept distinct even when JS numbers round to the same value.
+  const comparable = (parsed, row, col) => {
+    const value = parsed.value.projection.rows[row][col];
+    return typeof value === 'number' ? ['number', parsed.numbers.get('/projection/rows/' + row + '/' + col)] : [typeof value, value];
+  };
+  const makeIndex = parsed => {
+    const index = new Map();
+    for (let r = 0; r < parsed.value.projection.rows.length; r++) {
+      const row = parsed.value.projection.rows[r];
+      if (keyColumns.some(c => row[c] === null || (typeof row[c] === 'string' && !row[c].trim()))) return null;
+      const key = JSON.stringify(keyColumns.map(c => comparable(parsed, r, c)));
+      if (index.has(key)) return null;
+      index.set(key, r);
+    }
+    return index;
+  };
+  const left = makeIndex(before), right = makeIndex(after);
+  if (!left || !right) return unknown('AMBIGUOUS_OR_EMPTY_KEY');
+  const added = [], removed = [], reordered = [], modified = [];
+  for (const [key, r] of right) if (!left.has(key)) added.push(r);
+  for (const [key, r] of left) {
+    if (!right.has(key)) { removed.push(r); continue; }
+    const s = right.get(key);
+    if (r !== s) reordered.push({ before: r, after: s });
+    const columns = a.columns.map((_, c) => c).filter(c =>
+      !isDeepStrictEqual(comparable(before, r, c), comparable(after, s, c)));
+    if (columns.length) modified.push({ before: r, after: s, columns });
+  }
+  return {
+    outcome: 'compared-within-scope', code: 'PUBLIC_ROW_COMPARISON',
+    exactBytes: Buffer.from(approvedBytes).equals(candidateBytes),
+    approvalGranted: false, added, removed, reordered, modified,
+  };
+}

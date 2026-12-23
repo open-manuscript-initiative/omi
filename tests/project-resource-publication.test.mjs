@@ -1,9 +1,13 @@
 import { reviewStudioPublication } from '../scripts/review-studio-publication.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { readFileSync, mkdtempSync, writeFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { spawnSync } from 'node:child_process';
 import test from 'node:test';
-import { profile, reviewProjectResourcePublication } from '../scripts/review-project-resource-publication.mjs';
+import { profile, reviewProjectResourcePublication, compareReviewedProjectResourcePublication } from '../scripts/review-project-resource-publication.mjs';
 
 const encode = value => Buffer.from(JSON.stringify(value));
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -364,7 +368,7 @@ test('SPEC-360: the Studio wrapper delegates both graph and table projections to
   }
 });
 
-function codeChart(type, change = () => {}) {
+function codeChart(type, change = () => {}, compare = undefined) {
   const scope = { ...tableScope, resourceType: 'org.example.result-chart' };
   const selection = { kind: 'result-table', columns: ['label', 'x'], rows: ['r1', 'r2'] };
   if (type === 'scatter') selection.columns.push('y');
@@ -383,8 +387,9 @@ function codeChart(type, change = () => {}) {
   const source = encode({ ...original, resources: [{ ...scope, inline: data }] });
   const output = encode({ format: 'omi-public-project-resource', version: '0.1.0', projection });
   const decision = encode(decisionFor(source, output, scope, selection));
-  return reviewStudioPublication(output, encode({ format: 'omi-private-publication-review', version: '0.1.0',
-    sourceText: source.toString(), decisionText: decision.toString() }));
+  const evidence = encode({ format: 'omi-private-publication-review', version: '0.1.0',
+    sourceText: source.toString(), decisionText: decision.toString() });
+  return compare ? compare(output, evidence) : reviewStudioPublication(output, evidence);
 }
 
 test('SPEC-360: reviewed charts preserve selected cell strings, type, labels and axes', () => {
@@ -409,4 +414,72 @@ test('SPEC-360: unsupported series, reordering and invalid sectors fail independ
     });
     assert.equal(checked.code, 'INVALID_CHART_VALUE');
   }
+});
+
+test('REQ-PRJ-021/022: composite-key comparison separates changed public rows from positional changes', () => {
+  const source = fixture();
+  const resource = table(source);
+  resource.columns = [{id:'site',label:'Site',unit:''},{id:'year',label:'Year',unit:''},{id:'count',label:'Count',unit:''},{id:'private',label:'Private',unit:''}];
+  resource.rows = [
+    {id:'a',values:{site:'A',year:2025,count:2,private:'WITHHELD'}},
+    {id:'b',values:{site:'A',year:2026,count:3,private:'WITHHELD'}},
+    {id:'c',values:{site:'B',year:2025,count:5,private:'WITHHELD'}},
+  ];
+  const selection = {kind:'result-table', columns:['site','year','count'], rows:['a','b','c']};
+  const sourceBytes = encode(source);
+  const approved = {format:'omi-public-project-resource',version:'0.1.0',projection:{
+    kind:'result-table',columns:resource.columns.slice(0,3).map(({label,unit})=>({label,unit})),rows:[['A',2025,2],['A',2026,3],['B',2025,5]]}};
+  const approvedBytes = encode(approved);
+  const decision = encode(decisionFor(sourceBytes, approvedBytes, tableScope, selection));
+  assert.equal(reviewProjectResourcePublication(sourceBytes, approvedBytes, decision).code,'MATCH');
+  const candidate = structuredClone(approved);
+  candidate.projection.rows = [['B',2025,8],['A',2025,2],['C',2026,1]];
+  const compare = (data, keys=[0,1], baseline=approvedBytes) =>
+    compareReviewedProjectResourcePublication(sourceBytes, baseline, decision, encode(data), keys);
+  assert.deepEqual(compare(candidate), {outcome:'compared-within-scope',code:'PUBLIC_ROW_COMPARISON',exactBytes:false,
+    approvalGranted:false,added:[2],removed:[1],reordered:[{before:0,after:1},{before:2,after:0}],modified:[{before:2,after:0,columns:[2]}]});
+  assert.equal(compare(approved).exactBytes,true);
+  assert.equal(compare(approved).approvalGranted,false);
+  assert.equal(compare(candidate,[0]).code,'AMBIGUOUS_OR_EMPTY_KEY');
+  candidate.projection.rows.push(['A',2025,10]);
+  assert.equal(compare(candidate).code,'AMBIGUOUS_OR_EMPTY_KEY');
+  candidate.projection.rows.pop();
+  candidate.projection.rows[0][0]=null;
+  assert.equal(compare(candidate).code,'AMBIGUOUS_OR_EMPTY_KEY');
+  candidate.projection.rows[0][0]='B';
+  candidate.projection.private='WITHHELD';
+  const refused = compare(candidate);
+  assert.equal(refused.code,'INCOMPATIBLE_PUBLIC_PROJECTION');
+  assert.ok(!JSON.stringify(refused).includes('WITHHELD'));
+  assert.equal(compare(approved,[0,1],Buffer.concat([approvedBytes,Buffer.from('\n')])).code,'BASELINE_NOT_VERIFIED');
+  assert.equal(compare(approved,[0,0]).code,'INVALID_KEY_COLUMNS');
+  const alteredNumbers = Buffer.from(approvedBytes.toString().replace('["A",2025,2]', '["A",2025,2.00000000000000001]'));
+  const lexical = compareReviewedProjectResourcePublication(sourceBytes,approvedBytes,decision,alteredNumbers,[0,1]);
+  assert.deepEqual(lexical.modified,[{before:0,after:0,columns:[2]}]);
+  const evidence = encode({format:'omi-private-publication-review',version:'0.1.0',
+    sourceText:sourceBytes.toString(),decisionText:decision.toString()});
+  const dir = mkdtempSync(join(tmpdir(),'omi-pub-comparison-'));
+  try {
+    const files = ['approved.json','private.json','candidate.json'].map(name=>join(dir,name));
+    [approvedBytes,evidence,alteredNumbers].forEach((bytes,i)=>writeFileSync(files[i],bytes));
+    const cli = spawnSync(process.execPath,[fileURLToPath(new URL('../scripts/review-studio-publication.mjs',import.meta.url)),
+      '--compare',...files,'0,1'],{encoding:'utf8'});
+    assert.equal(cli.status,0,cli.stderr);
+    assert.deepEqual(JSON.parse(cli.stdout),lexical);
+    assert.ok(!cli.stdout.includes('WITHHELD'));
+    assert.deepEqual(files.map(f=>readFileSync(f)),[approvedBytes,evidence,alteredNumbers]);
+  } finally { rmSync(dir,{recursive:true,force:true}); }
+});
+
+test('SPEC-360: compare chart rows without converting decimal strings or granting approval', () => {
+  codeChart('line', () => {}, (approved, evidence) => {
+    const file = JSON.parse(approved);
+    file.projection.rows = [['B','2'],['A','1.25']];
+    const difference = reviewStudioPublication(approved,evidence,encode(file),[0]);
+    assert.deepEqual(difference.reordered,[{before:0,after:1},{before:1,after:0}]);
+    assert.deepEqual(difference.modified,[{before:0,after:1,columns:[1]}]);
+    assert.equal(difference.approvalGranted,false);
+    file.projection.chartType = 'bar';
+    assert.equal(reviewStudioPublication(approved,evidence,encode(file),[0]).code,'INCOMPATIBLE_PUBLIC_PROJECTION');
+  });
 });
