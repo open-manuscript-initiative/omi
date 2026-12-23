@@ -438,6 +438,14 @@ test('REQ-PRJ-021/022: composite-key comparison separates changed public rows fr
     compareReviewedProjectResourcePublication(sourceBytes, baseline, decision, encode(data), keys);
   assert.deepEqual(compare(candidate), {outcome:'compared-within-scope',code:'PUBLIC_ROW_COMPARISON',exactBytes:false,
     approvalGranted:false,added:[2],removed:[1],reordered:[{before:0,after:1},{before:2,after:0}],modified:[{before:2,after:0,columns:[2]}]});
+  const parity = JSON.parse(readFileSync(new URL('./project-publication/public-row-comparison.json', import.meta.url), 'utf8'));
+  assert.deepEqual(approved.projection, parity.approved);
+  for (const sample of parity.cases) {
+    const bytes = Buffer.from(approvedBytes.toString().replace(JSON.stringify(parity.approved.rows), sample.rows));
+    const compared = compareReviewedProjectResourcePublication(sourceBytes, approvedBytes, decision, bytes, parity.keyColumns);
+    assert.deepEqual(compared, {outcome:'compared-within-scope',code:'PUBLIC_ROW_COMPARISON',exactBytes:false,
+      approvalGranted:false,added:sample.added,removed:sample.removed,reordered:sample.reordered,modified:sample.modified},sample.name);
+  }
   assert.equal(compare(approved).exactBytes,true);
   assert.equal(compare(approved).approvalGranted,false);
   assert.equal(compare(candidate,[0]).code,'AMBIGUOUS_OR_EMPTY_KEY');

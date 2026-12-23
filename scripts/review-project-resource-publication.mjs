@@ -327,12 +327,18 @@ export function compareReviewedProjectResourcePublication(sourceBytes, approvedB
   };
   const left = makeIndex(before), right = makeIndex(after);
   if (!left || !right) return unknown('AMBIGUOUS_OR_EMPTY_KEY');
+  // Compare the ranks of shared keys, not their absolute row positions.
+  // Inserting or removing a row alone does not reorder the remaining rows.
+  const leftCommon = [...left.keys()].filter(key => right.has(key));
+  const rightCommon = [...right.keys()].filter(key => left.has(key));
+  const rightRanks = new Map(rightCommon.map((key, rank) => [key, rank]));
+  const leftRanks = new Map(leftCommon.map((key, rank) => [key, rank]));
   const added = [], removed = [], reordered = [], modified = [];
   for (const [key, r] of right) if (!left.has(key)) added.push(r);
   for (const [key, r] of left) {
     if (!right.has(key)) { removed.push(r); continue; }
     const s = right.get(key);
-    if (r !== s) reordered.push({ before: r, after: s });
+    if (leftRanks.get(key) !== rightRanks.get(key)) reordered.push({ before: r, after: s });
     const columns = a.columns.map((_, c) => c).filter(c =>
       !isDeepStrictEqual(comparable(before, r, c), comparable(after, s, c)));
     if (columns.length) modified.push({ before: r, after: s, columns });
