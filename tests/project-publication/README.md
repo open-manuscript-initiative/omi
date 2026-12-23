@@ -290,6 +290,10 @@ different column metadata, invalid JSON or a candidate outside the bounded
 shape stop the comparison. The report lists zero-based added/removed row
 positions, moved positions and changed cell coordinates, never cell values.
 Numeric tokens are compared exactly rather than via rounded numbers.
+Reordering means a changed relative rank among keys present in both files;
+insertions and deletions alone do not reorder shared keys. Studio displays
+one-based positions; the CLI and the synthetic `public-row-comparison.json`
+fixture use zero-based positions. Both implementations exercise the same cases.
 A completed comparison is not approval, a schema or chart rendering
 certificate, or permission to publish the candidate. A matching file still
 requires a new review before a selection may be reused. No file is changed.
