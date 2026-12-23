@@ -1,6 +1,7 @@
 import React from 'react';
 import Head from '@docusaurus/Head';
 import Link from '@docusaurus/Link';
+import {usePluginData} from '@docusaurus/useGlobalData';
 import Layout from '@theme/Layout';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import {getPublicPageCopy} from '../i18n/publicPages';
@@ -16,6 +17,10 @@ import styles from './index.module.css';
 export default function Home() {
   const {i18n} = useDocusaurusContext();
   const t = getPublicPageCopy(i18n.currentLocale).home;
+  const labels = usePluginData('omi-documentation-menu') as Record<string, string>;
+  const whyOmi = i18n.currentLocale === 'en'
+    ? 'Why do we need OMI?'
+    : labels['sidebar.tutorialSidebar.doc.Why do we need OMI?'];
   const c = getSiteOrganization(i18n.currentLocale);
   const technicalTests = getTechnicalTestCopy(i18n.currentLocale);
   const play = getGooglePlayCopy(i18n.currentLocale);
@@ -65,7 +70,10 @@ export default function Home() {
           <h1>Open Manuscript Initiative</h1>
           <p className={styles.kicker}>{t.kicker}</p>
           <p className={styles.tagline}>{t.tagline}</p>
-          <p className={styles.heroDescription}>{t.description}</p>
+          <p className={styles.heroDescription}>
+            {t.description}
+            {whyOmi && <> <Link to="/docs/why-omi"><strong>{whyOmi}</strong></Link></>}
+          </p>
           <div className={styles.buttons}>
             <Link className="button button--primary button--lg" to="/studio">
               {c.downloads}
