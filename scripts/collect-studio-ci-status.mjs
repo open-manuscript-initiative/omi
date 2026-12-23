@@ -77,9 +77,16 @@ export function publicationExchange(run, jobs) {
     return { ...absent, status: 'unknown' };
   const checks = (job.steps || []).filter(step => step.name === 'Verify 63 synthetic publication checks');
   const status = stepStatus(job);
-  if (status !== 'passed') return { status, jobId: job.id, omiCommit };
   const verified = checks.length === 1 && stepStatus(checks[0]) === 'passed';
-  return { status: verified ? 'passed' : 'unknown', jobId: job.id, omiCommit };
+  const result = { status: status === 'passed' && !verified ? 'unknown' : status, jobId: job.id, omiCommit };
+  // Older runs have no row-order evidence. Neither the parent job nor a
+  // similarly named suite is sufficient to fill in this optional observation.
+  const order = (job.steps || []).filter(step => step.name === 'Compare selected row order with OMI v1');
+  if (order.length) {
+    const observed = order.length === 1 ? stepStatus(order[0]) : 'unknown';
+    result.rowOrderV1 = observed === 'passed' && result.status !== 'passed' ? 'unknown' : observed;
+  }
+  return result;
 }
 
 export function composeStudioReport(inventory, main, current, previous, currentJobs, previousJobs, currentSource, previousSource, observedAt) {

@@ -446,6 +446,16 @@ function mechanicsBinding(project, table) {
   return { binding, caseId: table.sourceCaseId };
 }
 
+// Compare complete selected rows, preserving duplicate counts and number
+// spellings. These temporary tuples never leave the comparison.
+function equalRowContents(baseline, before, projection, after) {
+  const tuples = (rows, numbers) => rows.map((row, r) =>
+    JSON.stringify(row.map((value, c) => typeof value === 'number'
+      ? ['number', numbers.get('/projection/rows/' + r + '/' + c)] : value))).sort();
+  return baseline.rows.length === projection.rows.length &&
+    isDeepStrictEqual(tuples(baseline.rows, before), tuples(projection.rows, after));
+}
+
 // Only compare the recorded slots. Studio row IDs can be positional, so
 // never infer record identity or return labels, keys or cell values.
 export function resultSourceImpact(source, decision, approved, current) {
@@ -488,7 +498,9 @@ export function resultSourceImpact(source, decision, approved, current) {
     changedCells++;
     if (positions.length < 10) positions.push({ row: r, column: c });
   }));
-  return chartTypeChanged || headings.length || changedCells
-    ? { kind: 'matrix', chartTypeChanged, headings, changedCells, positions }
-    : { kind: 'unchanged' };
+  if (!chartTypeChanged && !headings.length && !changedCells) return { kind: 'unchanged' };
+  const orderOnly = !chartTypeChanged && !headings.length &&
+    equalRowContents(baseline, approved.numbers, projection, numbers);
+  return { kind: 'matrix', chartTypeChanged, headings, changedCells, positions,
+    ...(orderOnly ? { rowOrderOnly: true } : {}) };
 }

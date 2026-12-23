@@ -374,6 +374,23 @@ A producer that needs byte fidelity must retain original bytes or refuse.
 Envelope `0.1.0` and existing resource versions stay unchanged. Older consumers
 can read the envelope but need new evidence to claim these edit guarantees.
 
+### 17.3 Distinguishing a sort from an edit
+
+An author sorts a table by year. The editor sees different values at many
+positions, even though each selected row still occurs exactly as often as
+before. A second example swaps the years but leaves the names in place.
+This changes which year belongs to each name. Comparing each column in
+isolation would miss the error.
+
+The experimental `--source-impact` check reports `rowOrderOnly: true` only
+for a changed matrix with equal complete selected rows, including duplicate
+counts, cell types and exact numeric tokens. Headings, units and chart type
+must also agree. Omitted fields are outside this comparison. The check
+preserves the positional differences and never infers record identity.
+A line chart can tell a different story after a sort. Review it again.
+Neither outcome carries forward approval under REQ-PRJ-021 or establishes
+that a projection is safe to publish under REQ-PRJ-022.
+
 ## 18. Normative references
 
 - OMI-SPEC-120 Scholarly Object Model.
