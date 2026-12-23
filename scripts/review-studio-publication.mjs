@@ -2,7 +2,7 @@ import { constants, closeSync, fstatSync, openSync, readSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { parseUniqueJson } from './parse-unique-json.mjs';
 import { profile as metadata, reviewProjectPublication } from './review-project-publication.mjs';
-import { profile as resource, reviewProjectResourcePublication } from './review-project-resource-publication.mjs';
+import { profile as resource, reviewProjectResourcePublication, compareReviewedProjectResourcePublication } from './review-project-resource-publication.mjs';
 
 const sourceLimit = 8 * 1024 * 1024;
 const decisionLimit = 128 * 1024;
@@ -13,7 +13,7 @@ const invalid = code => ({ outcome: 'invalid', code });
 
 // Read only the detached pair. Never resolve a path from the project or
 // serialize either inner document again. Preserve numeric spellings and hashes.
-export function reviewStudioPublication(output, evidence) {
+export function reviewStudioPublication(output, evidence, candidate = undefined, keyColumns = undefined) {
   if (!(output instanceof Uint8Array) || !(evidence instanceof Uint8Array)) return unknown('MISSING_INPUT');
   if (output.byteLength > publicLimit || evidence.byteLength > privateLimit) return unknown('RESOURCE_LIMIT');
   try {
@@ -28,6 +28,10 @@ export function reviewStudioPublication(output, evidence) {
     const decision = Buffer.from(record.decisionText, 'utf8');
     if (source.length > sourceLimit || decision.length > decisionLimit) return unknown('RESOURCE_LIMIT');
     const parsed = parseUniqueJson(decision, { maxInputBytes: decisionLimit, maxNestingDepth: 64 });
+    if (candidate !== undefined) {
+      if (parsed?.profile !== resource) return invalid('UNSUPPORTED_COMPARISON');
+      return compareReviewedProjectResourcePublication(source, output, decision, candidate, keyColumns);
+    }
     if (parsed?.profile === metadata) return reviewProjectPublication(source, output, decision);
     if (parsed?.profile === resource) return reviewProjectResourcePublication(source, output, decision);
     return invalid('UNSUPPORTED_PROFILE');
@@ -56,11 +60,17 @@ function readBounded(path, limit) {
 }
 
 function run(args) {
-  if (args.length !== 2) return unknown('EXPECTED_PUBLIC_AND_PRIVATE_FILES');
+  const comparison = args[0] === '--compare';
+  if (comparison ? args.length !== 5 : args.length !== 2) return unknown('EXPECTED_PUBLIC_AND_PRIVATE_FILES');
   try {
-    const output = readBounded(args[0], publicLimit);
-    const evidence = readBounded(args[1], privateLimit);
-    return output && evidence ? reviewStudioPublication(output, evidence) : unknown('RESOURCE_LIMIT');
+    const paths = comparison ? args.slice(1) : args;
+    const output = readBounded(paths[0], publicLimit);
+    const evidence = readBounded(paths[1], privateLimit);
+    if (!output || !evidence) return unknown('RESOURCE_LIMIT');
+    if (!comparison) return reviewStudioPublication(output, evidence);
+    if (!/^\d+(,\d+)*$/.test(paths[3])) return invalid('INVALID_KEY_COLUMNS');
+    const candidate = readBounded(paths[2], publicLimit);
+    return candidate ? reviewStudioPublication(output, evidence, candidate, paths[3].split(',').map(Number)) : unknown('RESOURCE_LIMIT');
   } catch {
     // No filenames, input text, hashes or exception messages in logs.
     return unknown('INPUT_UNAVAILABLE');
@@ -70,5 +80,5 @@ function run(args) {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const result = run(process.argv.slice(2));
   console.log(JSON.stringify(result));
-  process.exitCode = result.outcome === 'valid-within-scope' ? 0 : result.outcome === 'invalid' ? 1 : 2;
+  process.exitCode = ['valid-within-scope', 'compared-within-scope'].includes(result.outcome) ? 0 : result.outcome === 'invalid' ? 1 : 2;
 }

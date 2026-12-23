@@ -274,3 +274,27 @@ results; they do not certify every actual producer output. Cross-check exact
 source/decision/artifact bytes for each supported selection and candidate,
 with stale and private-data negative cases. Do not copy the full source or
 decision into public artifacts or logs. Review and readback are not authority.
+
+## Bounded public table/chart comparison
+
+After independently verifying the original public artifact against its
+private review, compare it with another saved public JSON locally:
+
+```sh
+node scripts/review-studio-publication.mjs --compare APPROVED.json PRIVATE-review.json CANDIDATE.json 0,1
+```
+
+The final argument is an explicit comma-separated list of zero-based public
+column positions (a composite key in this example). Duplicate or empty keys,
+different column metadata, invalid JSON or a candidate outside the bounded
+shape stop the comparison. The report lists zero-based added/removed row
+positions, moved positions and changed cell coordinates, never cell values.
+Numeric tokens are compared exactly rather than via rounded numbers.
+A completed comparison is not approval, a schema or chart rendering
+certificate, or permission to publish the candidate. A matching file still
+requires a new review before a selection may be reused. No file is changed.
+
+Magyarul: a kulcsoszlopokat a nyilvános vetület nullától számozott oszlopai
+adják meg. A jelentés csak sor- és oszloppozíciókat közöl; nem ad ki
+cellatartalmat vagy privát azonosítót. Az egyezés nem jóváhagyás, a privát
+bizonyítékot pedig nem szabad nyilvánosságra hozni.
