@@ -129,6 +129,41 @@ Azonos források összekapcsolhatók vele, ezért tartsa a privát fájlok
 között. Az egyezés önmagában nem igazolja a forrás frissességét vagy a
 közzétételi jogosultságot.
 
+### Check only the current source
+
+Use this experimental SPEC-360 check when there is no public export or
+review decision. Supply the complete current review source and a separately
+saved private fingerprint. Keep both inputs on the local device.
+
+```sh
+node scripts/review-studio-publication.mjs --check-source-fingerprint PRIVATE-current-source.json PRIVATE-source-fingerprint.json
+```
+
+The API is `checkSourceFingerprint(source, fingerprint)`. The first byte
+array must contain a supported project envelope (up to 8 MiB). Validate
+it before comparing the fingerprint. No package member is fetched. A
+missing external member gives an indeterminate result. Hash the original
+source bytes, including any final newline, and check the same compact
+fingerprint representation and 256-byte limit as `--check-fingerprint`.
+
+| Input or result | Scope |
+| --- | --- |
+| `SOURCE_ONLY_FINGERPRINT_MATCH` (0) | The supplied project bytes match. Both `publicationChecked` and `approvalGranted` are false. |
+| `SOURCE_FINGERPRINT_MISMATCH` (1) | Different bytes or a noncanonical fingerprint. An invalid project fails its own validation first. |
+| Indeterminate (2) | Missing, unreadable, unsupported, incomplete or oversized inputs cannot establish a match. |
+
+The scope is the project envelope and its exact bytes. This check cannot
+validate a public projection, restore a selection, certify calculations or
+establish who supplied either file. Studio can perform the same comparison
+against the open review source without writing a complete project copy.
+For an older code result, preserve the original envelope timestamp by
+verifying the pair in Studio and requiring the fingerprint there.
+
+A `--check-source-fingerprint` kapcsolóval közzététel előtt is összevethető
+az aktuális forrás és a korábban mentett lenyomat. A nyilvános fájl és
+a jóváhagyás ellenőrzéséhez használja a háromfájlos `--check-fingerprint`
+parancsot. A forrás egyezése önmagában nem ad közzétételi engedélyt.
+
 ### Producer and consumer interoperability cases
 
 The independent tests use all eight synthetic Studio pairs. The Studio

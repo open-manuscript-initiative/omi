@@ -1,5 +1,7 @@
+import { createHash } from 'node:crypto';
 import { constants, closeSync, fstatSync, openSync, readSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
+import { reviewResearchProject } from './review-research-project.mjs';
 import { parseUniqueJson } from './parse-unique-json.mjs';
 import { profile as metadata, reviewProjectPublication, compareReviewedMetadata } from './review-project-publication.mjs';
 import { profile as resource, reviewProjectResourcePublication, compareReviewedGraph, compareReviewedProjectResourcePublication } from './review-project-resource-publication.mjs';
@@ -34,6 +36,28 @@ export function checkStudioSourceFingerprint(output, evidence, fingerprint) {
   return reviewInputs(output, evidence, undefined, undefined, { fingerprint });
 }
 
+function matchesFingerprint(sourceBytes, sourceSha256, fingerprint) {
+  const expected = Buffer.from(JSON.stringify({
+    format: 'omi-private-source-fingerprint', version: '0.1.0', sourceBytes, sourceSha256,
+  }));
+  return expected.equals(fingerprint);
+}
+
+// Check a standalone private project snapshot without a publication pair.
+// Never interpret the fingerprint as a project, approval or signed assertion.
+export function checkSourceFingerprint(source, fingerprint) {
+  if (!(source instanceof Uint8Array)) return unknown('MISSING_CURRENT_SOURCE');
+  if (!(fingerprint instanceof Uint8Array)) return unknown('MISSING_SOURCE_FINGERPRINT');
+  if (source.byteLength > sourceLimit || fingerprint.byteLength > fingerprintLimit) return unknown('RESOURCE_LIMIT');
+  const review = reviewResearchProject(source);
+  if (review.outcome !== 'valid-within-scope')
+    return { outcome: review.outcome, code: review.diagnostics[0].code };
+  const digest = createHash('sha256').update(source).digest('hex');
+  if (!matchesFingerprint(source.byteLength, digest, fingerprint)) return invalid('SOURCE_FINGERPRINT_MISMATCH');
+  return { outcome: 'valid-within-scope', code: 'SOURCE_ONLY_FINGERPRINT_MATCH',
+    publicationChecked: false, approvalGranted: false };
+}
+
 function reviewInputs(output, evidence, candidate, keyColumns, current) {
   if (!(output instanceof Uint8Array) || !(evidence instanceof Uint8Array)) return unknown('MISSING_INPUT');
   if (output.byteLength > publicLimit || evidence.byteLength > privateLimit) return unknown('RESOURCE_LIMIT');
@@ -64,11 +88,8 @@ function reviewInputs(output, evidence, candidate, keyColumns, current) {
     if (current.fingerprint) {
       // Both reviewers already recomputed and checked sourceSha256 over
       // these source bytes. Compare the entire compact wire representation.
-      const expected = Buffer.from(JSON.stringify({
-        format: 'omi-private-source-fingerprint', version: '0.1.0',
-        sourceBytes: source.byteLength, sourceSha256: parsed.sourceSha256,
-      }));
-      if (!expected.equals(current.fingerprint)) return invalid('SOURCE_FINGERPRINT_MISMATCH');
+      if (!matchesFingerprint(source.byteLength, parsed.sourceSha256, current.fingerprint))
+        return invalid('SOURCE_FINGERPRINT_MISMATCH');
       return { outcome: 'valid-within-scope', code: 'SOURCE_FINGERPRINT_MATCH', approvalGranted: false };
     }
     // Exact equality also binds omitted fields and extensions. The verified
@@ -100,14 +121,20 @@ function readBounded(path, limit) {
 }
 
 function run(args) {
-  const comparison = args[0] === '--compare';
-  const current = args[0] === '--check-current';
-  const fingerprint = args[0] === '--check-fingerprint';
-  if (fingerprint && args.length !== 4) return unknown('EXPECTED_PUBLIC_PRIVATE_AND_FINGERPRINT_FILES');
-  if (current && args.length !== 4) return unknown('EXPECTED_PUBLIC_PRIVATE_AND_CURRENT_FILES');
-  if (!current && !fingerprint && (comparison ? ![4, 5].includes(args.length) : args.length !== 2))
-    return unknown('EXPECTED_PUBLIC_AND_PRIVATE_FILES');
   try {
+    if (args[0] === '--check-source-fingerprint') {
+      if (args.length !== 3) return unknown('EXPECTED_SOURCE_AND_FINGERPRINT_FILES');
+      const source = readBounded(args[1], sourceLimit);
+      const file = readBounded(args[2], fingerprintLimit);
+      return source && file ? checkSourceFingerprint(source, file) : unknown('RESOURCE_LIMIT');
+    }
+    const comparison = args[0] === '--compare';
+    const current = args[0] === '--check-current';
+    const fingerprint = args[0] === '--check-fingerprint';
+    if (fingerprint && args.length !== 4) return unknown('EXPECTED_PUBLIC_PRIVATE_AND_FINGERPRINT_FILES');
+    if (current && args.length !== 4) return unknown('EXPECTED_PUBLIC_PRIVATE_AND_CURRENT_FILES');
+    if (!current && !fingerprint && (comparison ? ![4, 5].includes(args.length) : args.length !== 2))
+      return unknown('EXPECTED_PUBLIC_AND_PRIVATE_FILES');
     const paths = comparison || current || fingerprint ? args.slice(1) : args;
     const output = readBounded(paths[0], publicLimit);
     const evidence = readBounded(paths[1], privateLimit);
