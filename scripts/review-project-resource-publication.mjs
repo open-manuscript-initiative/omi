@@ -34,6 +34,22 @@ const cellPaths = [
   /^\/projection\/rows\/\d+\/\d+$/,
 ];
 
+// Keep the same bounded numeric token reader for verification, saved-file
+// comparison and comparison against a new source revision.
+export function readPublicationInput(bytes, kind) {
+  const source = kind === 'source';
+  const maxInputBytes = source ? sourceLimit : publicLimit;
+  const paths = cellPaths[source ? 0 : 1];
+  const numbers = new Map();
+  let raw;
+  try { raw = new TextDecoder('utf-8', { fatal: true }).decode(bytes); }
+  catch { throw Object.assign(new Error('Invalid UTF-8'), { code: 'INVALID_UTF8' }); }
+  const value = parseUniqueJson(raw, { maxInputBytes, maxNestingDepth: 64 }, (path, start, end) => {
+    if (paths.test(path) && /[-0-9]/.test(raw[start])) numbers.set(path, raw.slice(start, end));
+  });
+  return { value, numbers };
+}
+
 function indexRows(rows, limit) {
   if (!Array.isArray(rows) || rows.length > limit) return null;
   const indexed = new Map();
@@ -215,19 +231,11 @@ export function reviewProjectResourcePublication(sourceBytes, outputBytes, decis
   if (inputs.some(([bytes]) => !(bytes instanceof Uint8Array))) return unknown('MISSING_INPUT');
   if (inputs.some(([bytes, limit]) => bytes.byteLength > limit)) return unknown('RESOURCE_LIMIT');
   let source, output, decision;
-  const numericTokens = [new Map(), new Map()];
+  let sourceNumbers, outputNumbers;
   try {
-    [source, output, decision] = inputs.map(([bytes, maxInputBytes], index) => {
-      // The decoder and span parser share the same UTF-8 string.
-      let decoded;
-      try { decoded = new TextDecoder('utf-8', { fatal: true }).decode(bytes); }
-      catch { throw Object.assign(new Error('Invalid UTF-8'), { code: 'INVALID_UTF8' }); }
-      return parseUniqueJson(decoded, { maxInputBytes, maxNestingDepth: 64 }, index < 2
-        ? (path, start, end) => {
-          if (cellPaths[index].test(path) && /[-0-9]/.test(decoded[start]))
-            numericTokens[index].set(path, decoded.slice(start, end));
-        } : undefined);
-    });
+    ({ value: source, numbers: sourceNumbers } = readPublicationInput(sourceBytes, 'source'));
+    ({ value: output, numbers: outputNumbers } = readPublicationInput(outputBytes, 'output'));
+    decision = parseUniqueJson(decisionBytes, { maxInputBytes: decisionLimit, maxNestingDepth: 64 });
   } catch (error) {
     const code = error.code ?? 'INVALID_JSON';
     return ['RESOURCE_LIMIT', 'UNSAFE_INTEGER'].includes(code) ? unknown(code) : invalid(code);
@@ -273,8 +281,8 @@ export function reviewProjectResourcePublication(sourceBytes, outputBytes, decis
   // Unknown extensions, private IDs, omitted records, and extra fields cannot pass.
   if (!isDeepStrictEqual(output, expected)) return invalid('PROJECTION_MISMATCH');
   for (const [sourcePath, outputPath] of derived.numericBindings ?? []) {
-    const original = numericTokens[0].get('/resources/' + resourceIndex + sourcePath);
-    if (original === undefined || original !== numericTokens[1].get(outputPath))
+    const original = sourceNumbers.get('/resources/' + resourceIndex + sourcePath);
+    if (original === undefined || original !== outputNumbers.get(outputPath))
       return invalid('NUMERIC_LEXEME_MISMATCH');
   }
   return match();
@@ -291,17 +299,11 @@ export function compareReviewedProjectResourcePublication(sourceBytes, approvedB
   if (review.code !== 'MATCH') return { outcome: 'indeterminate', code: 'BASELINE_NOT_VERIFIED' };
   if (!(candidateBytes instanceof Uint8Array) || candidateBytes.byteLength > publicLimit)
     return unknown('CANDIDATE_RESOURCE_LIMIT');
-  const parse = bytes => {
-    const raw = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
-    const numbers = new Map();
-    const value = parseUniqueJson(raw, { maxInputBytes: publicLimit, maxNestingDepth: 64 }, (path, start, end) => {
-      if (/^\/projection\/rows\/\d+\/\d+$/.test(path) && /[-0-9]/.test(raw[start]))
-        numbers.set(path, raw.slice(start, end));
-    });
-    return { value, numbers };
-  };
   let before, after;
-  try { before = parse(approvedBytes); after = parse(candidateBytes); }
+  try {
+    before = readPublicationInput(approvedBytes, 'output');
+    after = readPublicationInput(candidateBytes, 'output');
+  }
   catch { return invalid('INVALID_CANDIDATE'); }
   const a = before.value.projection;
   const b = after.value?.projection;
@@ -432,4 +434,61 @@ export function graphSourceImpact(project, decision, approved) {
   if (Buffer.byteLength(JSON.stringify(candidate, null, 2)) > publicLimit) return;
   const { nodes, edges } = graphChanges(approved.projection, projection);
   return nodes.changed || edges.changed ? { kind: 'graph', nodes, edges } : { kind: 'unchanged' };
+}
+
+function mechanicsBinding(project, table) {
+  const binding = table?.sourceResource;
+  if (!object(binding) || binding.projectId !== project.projectId ||
+      binding.resourceType !== 'org.omi.mechanics' || !ref(table.sourceCaseId)) return;
+  const resource = project.resources.find(item => item.resourceId === binding.resourceId);
+  if (!resource || !['resourceType', 'schemaVersion', 'mediaType'].every(key => resource[key] === binding[key])
+      || resource.inline?.selected !== table.sourceCaseId) return;
+  return { binding, caseId: table.sourceCaseId };
+}
+
+// Only compare the recorded slots. Studio row IDs can be positional, so
+// never infer record identity or return labels, keys or cell values.
+export function resultSourceImpact(source, decision, approved, current) {
+  const scope = decision.resource;
+  const project = current.value;
+  const index = project.resources.findIndex(item => item.resourceId === scope.resourceId);
+  const resource = project.resources[index];
+  if (!resource || !object(resource.inline) ||
+      !['resourceType', 'schemaVersion', 'mediaType'].every(key => resource[key] === scope[key])) return;
+  if (scope.resourceId === 'urn:omi:temporary:reviewed-result-table') {
+    const original = parseUniqueJson(source, { maxInputBytes: sourceLimit, maxNestingDepth: 64 });
+    const earlier = original.resources.find(item => item.resourceId === scope.resourceId);
+    const binding = mechanicsBinding(original, earlier.inline);
+    if (!binding || !isDeepStrictEqual(binding, mechanicsBinding(project, resource.inline))) return;
+  }
+  const baseline = approved.value.projection;
+  const derive = baseline.kind === 'result-chart' ? chartProjection : tableProjection;
+  const { projection, numericBindings } = derive(resource.inline, decision.selection);
+  if (!projection) return;
+  const candidate = { format: 'omi-public-project-resource', version: '0.1.0', projection };
+  let size = Buffer.byteLength(JSON.stringify(candidate, null, 2));
+  const numbers = new Map();
+  for (const [path, target] of numericBindings ?? []) {
+    const token = current.numbers.get('/resources/' + index + path);
+    if (token === undefined) return;
+    size += token.length - JSON.stringify(Number(token)).length;
+    numbers.set(target, token);
+  }
+  if (size > publicLimit) return;
+  const chartTypeChanged = baseline.chartType !== projection.chartType;
+  const headings = [];
+  projection.columns.forEach((column, i) => {
+    if (!isDeepStrictEqual(column, baseline.columns[i])) headings.push(i);
+  });
+  const positions = [];
+  let changedCells = 0;
+  projection.rows.forEach((row, r) => row.forEach((value, c) => {
+    const path = '/projection/rows/' + r + '/' + c;
+    if (Object.is(value, baseline.rows[r][c]) && numbers.get(path) === approved.numbers.get(path)) return;
+    changedCells++;
+    if (positions.length < 10) positions.push({ row: r, column: c });
+  }));
+  return chartTypeChanged || headings.length || changedCells
+    ? { kind: 'matrix', chartTypeChanged, headings, changedCells, positions }
+    : { kind: 'unchanged' };
 }
