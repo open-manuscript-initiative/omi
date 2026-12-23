@@ -529,3 +529,129 @@ test('SPEC-360: compare only plottable candidate rows against the actual Studio 
   assert.deepEqual(reviewStudioPublication(Buffer.from(pair.output), Buffer.from(pair.evidence), encode(null), [0]),
     { outcome: 'invalid', code: 'INCOMPATIBLE_PUBLIC_PROJECTION' });
 });
+
+test('SPEC-360: shared public graph and metadata cases use original Studio bytes and fixed categories', () => {
+  const cases = JSON.parse(readFileSync(new URL('./project-publication/public-record-comparison.json', import.meta.url), 'utf8'));
+  for (const kind of ['graph', 'metadata']) {
+    const pair = studioPairs.find(item => item.name === kind);
+    const approved = Buffer.from(pair.output), evidence = Buffer.from(pair.evidence);
+    const compare = candidate => reviewStudioPublication(approved, evidence, candidate);
+    const code = kind === 'graph' ? 'PUBLIC_GRAPH_COMPARISON' : 'PUBLIC_METADATA_COMPARISON';
+    for (const { value, changes } of cases[kind]) {
+      const file = JSON.parse(pair.output);
+      file[kind === 'metadata' ? 'metadata' : 'projection'] = value;
+      const report = compare(encode(file));
+      if (changes) assert.deepEqual(report, {
+        outcome: 'compared-within-scope', code, exactBytes: false, approvalGranted: false, ...changes,
+      });
+      else assert.equal(report.outcome, 'invalid');
+      assert.doesNotMatch(JSON.stringify(report), /UNTRUSTED|privateField|private-id|WITHHELD/);
+    }
+    const identical = compare(approved);
+    assert.equal(identical.code, code);
+    assert.equal(identical.approvalGranted, false);
+    assert.equal(identical.exactBytes, true);
+    assert.deepEqual(compare(Buffer.from(pair.output + ' ')), { ...identical, exactBytes: false });
+    assert.equal(reviewStudioPublication(Buffer.from(pair.output + ' '), evidence, approved).code, 'BASELINE_NOT_VERIFIED');
+    const changed = JSON.parse(pair.evidence);
+    changed.sourceText += ' ';
+    assert.equal(reviewStudioPublication(approved, encode(changed), approved).code, 'BASELINE_NOT_VERIFIED');
+    assert.equal(compare(Buffer.alloc((kind === 'metadata' ? 64 : 256) * 1024 + 1)).code, 'CANDIDATE_RESOURCE_LIMIT');
+    const envelope = JSON.parse(pair.output);
+    for (const bad of [encode({ ...envelope, version: '0.2.0' }), encode({ ...envelope, notes: 1 })])
+      assert.deepEqual(compare(bad), { outcome: 'invalid', code: 'INCOMPATIBLE_PUBLIC_PROJECTION' });
+    // Duplicate member names cannot be represented by a JavaScript object.
+    const duplicate = '{"vers\\u0069on":"0.1.0",' + JSON.stringify(envelope).slice(1);
+    for (const bad of [Buffer.from([255]), Buffer.from(duplicate)])
+      assert.deepEqual(compare(bad), { outcome: 'invalid', code: 'INVALID_CANDIDATE' });
+    assert.equal(compare(encode(null)).code, 'INCOMPATIBLE_PUBLIC_PROJECTION');
+  }
+});
+
+test('SPEC-360: graph comparison separates label exposure, changed relationships and count differences', () => {
+  const [source, approved, decision] = scenario();
+  const evidence = encode({ format: 'omi-private-publication-review', version: '0.1.0',
+    sourceText: source.toString(), decisionText: decision.toString() });
+  const file = JSON.parse(approved);
+  const { nodes, edges } = file.projection;
+  const compare = () => reviewStudioPublication(approved, evidence, encode(file));
+  nodes[0].label = 'UNTRUSTED';
+  delete nodes[1].label;
+  nodes[2].label = 'WITHHELD';
+  Object.assign(edges[0], { kind: 'other', directed: false });
+  delete edges[0].label;
+  Object.assign(edges[1], { from: 'n1', to: 'n2', pedigree: 'birth', certainty: 'probable', label: 'UNTRUSTED' });
+  assert.deepEqual(compare(), { outcome: 'compared-within-scope', code: 'PUBLIC_GRAPH_COMPARISON',
+    exactBytes: false, approvalGranted: false,
+    nodes: { before: 3, after: 3, changed: 3, positions: [
+      { position: 0, fields: ['labelAdded'] }, { position: 1, fields: ['labelRemoved'] }, { position: 2, fields: ['labelChanged'] }] },
+    edges: { before: 2, after: 2, changed: 2, positions: [
+      { position: 0, fields: ['kind', 'directed', 'labelRemoved'] },
+      { position: 1, fields: ['from', 'to', 'pedigree', 'certainty', 'labelAdded'] }] },
+  });
+  edges.pop();
+  assert.equal(compare().edges.after, 1);
+  edges[0].id = 'e2';
+  assert.equal(compare().code, 'INCOMPATIBLE_PUBLIC_PROJECTION');
+  edges[0].id = 'e1';
+  edges[0].to = edges[0].from;
+  assert.equal(compare().code, 'INCOMPATIBLE_PUBLIC_PROJECTION');
+  file.projection.nodes = Array.from({ length: 1001 }, (_, i) => ({ id: 'n' + (i + 1), kind: 'person' }));
+  file.projection.edges = [];
+  assert.equal(compare().code, 'INCOMPATIBLE_PUBLIC_PROJECTION');
+});
+
+test('SPEC-360: keyless CLI compares graphs and metadata without logging values or rewriting either file', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'omi-public-records-'));
+  try {
+    const files = ['approved.json', 'private.json', 'candidate.json'].map(name => join(dir, name));
+    const cli = fileURLToPath(new URL('../scripts/review-studio-publication.mjs', import.meta.url));
+    for (const name of ['graph', 'metadata']) {
+      const pair = studioPairs.find(item => item.name === name);
+      const file = JSON.parse(pair.output);
+      if (name === 'graph') file.projection.nodes[0].label = 'UNTRUSTED';
+      else file.metadata.title = 'UNTRUSTED';
+      const inputs = [Buffer.from(pair.output), Buffer.from(pair.evidence), encode(file)];
+      inputs.forEach((value, i) => writeFileSync(files[i], value));
+      const result = spawnSync(process.execPath, [cli, '--compare', ...files], { encoding: 'utf8' });
+      assert.equal(result.status, 0, result.stderr);
+      assert.deepEqual(JSON.parse(result.stdout), reviewStudioPublication(...inputs));
+      assert.doesNotMatch(result.stdout, /UNTRUSTED|WITHHELD|synthetic-|sourceSha256/);
+      assert.deepEqual(files.map(file => readFileSync(file)), inputs);
+    }
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('SPEC-360: count all graph changes while limiting details to ten positions per list', () => {
+  const count = 15;
+  const [source, approved, decision] = scenario({
+    changeSource(project) {
+      const graph = project.resources[0].inline;
+      graph.nodes = Array.from({ length: count }, (_, i) => privateNode('person-' + i, 'person', 'WITHHELD'));
+      graph.edges = graph.nodes.slice(1).map((node, i) => privateEdge('link-' + i, 'person-0', node.id, 'parent', 'WITHHELD'));
+    },
+    changeOutput(file) {
+      file.projection.nodes = Array.from({ length: count }, (_, i) => ({ id: 'n' + (i + 1), kind: 'person' }));
+      file.projection.edges = file.projection.nodes.slice(1).map((node, i) => ({
+        id: 'e' + (i + 1), from: 'n1', to: node.id, kind: 'parent', directed: true, pedigree: 'unspecified', certainty: 'probable',
+      }));
+    },
+    changeDecision(record) {
+      const choices = (prefix, length) => Array.from({ length }, (_, i) => ({ id: prefix + i, includeLabel: false }));
+      record.selection = { kind: 'graph', nodes: choices('person-', count), edges: choices('link-', count - 1) };
+    },
+  });
+  const evidence = encode({ format: 'omi-private-publication-review', version: '0.1.0',
+    sourceText: source.toString(), decisionText: decision.toString() });
+  const file = JSON.parse(approved);
+  for (const entry of [...file.projection.nodes, ...file.projection.edges]) entry.label = 'UNTRUSTED';
+  const report = reviewStudioPublication(approved, evidence, encode(file));
+  assert.equal(report.code, 'PUBLIC_GRAPH_COMPARISON');
+  assert.equal(report.nodes.changed, count);
+  assert.equal(report.edges.changed, count - 1);
+  for (const group of [report.nodes, report.edges]) {
+    assert.equal(group.positions.length, 10);
+    assert.deepEqual(group.positions[9], { position: 9, fields: ['labelAdded'] });
+  }
+  assert.doesNotMatch(JSON.stringify(report), /UNTRUSTED|WITHHELD|person-|link-/);
+});

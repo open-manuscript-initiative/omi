@@ -87,3 +87,27 @@ export function reviewProjectPublication(sourceBytes, outputBytes, decisionBytes
   }
   return result('valid-within-scope', 'MATCH');
 }
+
+// Compare only after independently establishing the original decision. Names
+// come from the fixed profile, never from untrusted object keys.
+export function compareReviewedMetadata(source, approved, decision, candidate) {
+  if (reviewProjectPublication(source, approved, decision).code !== 'MATCH') return unknown('BASELINE_NOT_VERIFIED');
+  if (!(candidate instanceof Uint8Array) || candidate.byteLength > publicLimit) return unknown('CANDIDATE_RESOURCE_LIMIT');
+  let file;
+  try { file = parseUniqueJson(candidate, { maxInputBytes: publicLimit, maxNestingDepth: 64 }); }
+  catch { return invalid('INVALID_CANDIDATE'); }
+  const baseline = parseUniqueJson(approved, { maxInputBytes: publicLimit, maxNestingDepth: 64 });
+  if (!exact(file, ['format', 'version', 'metadata']) || file.format !== baseline.format || file.version !== baseline.version ||
+      !object(file.metadata) || !Object.keys(file.metadata).length ||
+      !Object.entries(file.metadata).every(([name, value]) => allowedValue(name, value)))
+    return invalid('INCOMPATIBLE_PUBLIC_PROJECTION');
+  const added = [], removed = [], modified = [];
+  for (const name of fields) {
+    const before = Object.hasOwn(baseline.metadata, name), after = Object.hasOwn(file.metadata, name);
+    if (!before && after) added.push(name);
+    else if (before && !after) removed.push(name);
+    else if (before && !isDeepStrictEqual(baseline.metadata[name], file.metadata[name])) modified.push(name);
+  }
+  return { outcome: 'compared-within-scope', code: 'PUBLIC_METADATA_COMPARISON',
+    exactBytes: Buffer.from(approved).equals(candidate), approvalGranted: false, added, removed, modified };
+}

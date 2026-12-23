@@ -275,6 +275,49 @@ source/decision/artifact bytes for each supported selection and candidate,
 with stale and private-data negative cases. Do not copy the full source or
 decision into public artifacts or logs. Review and readback are not authority.
 
+## Comparing public graph and metadata exports
+
+This experimental check covers comparison after explicit review under
+REQ-PRJ-021 and REQ-PRJ-022. It adds no field to the project or decision.
+Use the original public file and its private evidence as the trusted pair.
+Supply a separate public candidate. Graphs and metadata take no key argument.
+
+```sh
+node scripts/review-studio-publication.mjs --compare APPROVED.json PRIVATE-review.json CANDIDATE.json
+```
+
+The reviewer verifies the baseline before reporting any differences. It
+requires the same format, version and public projection kind. The metadata
+limit is 64 KiB and the graph limit is 256 KiB. Unknown fields, duplicate
+JSON members, invalid text, unsupported graph records and broken relationships
+prevent comparison. A stale baseline returns `BASELINE_NOT_VERIFIED`.
+
+| Report | Interpretation |
+| --- | --- |
+| `PUBLIC_METADATA_COMPARISON` | `added`, `removed` and `modified` list approved profile field names only. Keyword array order matters. |
+| `PUBLIC_GRAPH_COMPARISON` | `nodes` and `edges` give original and candidate counts, the number of changed overlapping positions and the first ten changes per list. |
+| `exactBytes` | False even for formatting-only differences. A completed comparison always sets `approvalGranted` to false. |
+
+Graph positions are zero-based in the CLI and one-based in Studio. Local
+IDs follow the order of the export. Comparing positions cannot establish
+that they refer to the same person. A single insertion may shift several
+positions. Changes distinguish record kind, endpoints, directionality,
+parentage, certainty and label addition, removal or modification. The
+report does not copy values, labels, private identifiers or supplied key
+names. New records beyond the overlap affect counts only.
+
+Exit 0 means the comparison ran, including when files differ. Exit 1
+signals invalid input and exit 2 signals an indeterminate result. No input
+is written. The 24 shared cases in `public-record-comparison.json` use the
+original synthetic Studio metadata and graph pairs. Independent tests cover
+edge changes, stale evidence, byte limits and CLI behavior.
+
+A családfák és kapcsolathálók összevetése a nyilvános listákban elfoglalt
+helyeket vizsgálja. A sorszámokból nem lehet személyazonosságra következtetni.
+A metaadatoknál a jelentés az új, a hiányzó és a módosult mezők nevét
+sorolja fel. A fájlok tartalma és a privát azonosítók nem kerülnek a
+jelentésbe. A sikeres összevetés nem ad közzétételi engedélyt.
+
 ## Bounded public table/chart comparison
 
 After independently verifying the original public artifact against its
