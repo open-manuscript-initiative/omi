@@ -363,3 +363,55 @@ export function compareReviewedProjectResourcePublication(sourceBytes, approvedB
     approvalGranted: false, added, removed, reordered, modified,
   };
 }
+
+// Re-project a proposed public graph using only its public records. This
+// reuses closure, relationship and parent cycle checks. Exact equality with
+// the result also enforces local positional IDs and excludes extra members.
+function isPublicGraph(graph) {
+  if (!exact(graph, ['kind', 'nodes', 'edges']) || graph.kind !== 'graph' ||
+      !Array.isArray(graph.nodes) || !graph.nodes.length || graph.nodes.length > 1000 ||
+      !Array.isArray(graph.edges) || graph.edges.length > 2000 ||
+      !graph.nodes.every(object) || !graph.edges.every(object)) return false;
+  const records = items => items.map(item => ({ label: '', ...item }));
+  const choices = items => items.map(item => ({ id: item.id, includeLabel: own(item, 'label') }));
+  const checked = graphProjection({
+    schema: 'omi-research-graph/1', imports: [], nodes: records(graph.nodes), edges: records(graph.edges),
+  }, { kind: 'graph', nodes: choices(graph.nodes), edges: choices(graph.edges) });
+  return isDeepStrictEqual(checked.projection, graph);
+}
+
+function graphPositions(before, after, keys) {
+  let changed = 0;
+  const positions = [];
+  for (let position = 0; position < Math.min(before.length, after.length); position++) {
+    const a = before[position], b = after[position];
+    const fields = keys.filter(key => a[key] !== b[key]);
+    if (a.label !== b.label)
+      fields.push(!own(a, 'label') ? 'labelAdded' : !own(b, 'label') ? 'labelRemoved' : 'labelChanged');
+    if (!fields.length) continue;
+    changed++;
+    if (positions.length < 10) positions.push({ position, fields });
+  }
+  return { before: before.length, after: after.length, changed, positions };
+}
+
+// n1/e1 are local to a single projection. Do not infer identity or match
+// labels between exports. Report only public positions and fixed categories.
+export function compareReviewedGraph(source, approved, decision, candidate) {
+  if (reviewProjectResourcePublication(source, approved, decision).code !== 'MATCH') return unknown('BASELINE_NOT_VERIFIED');
+  if (!(candidate instanceof Uint8Array) || candidate.byteLength > publicLimit) return unknown('CANDIDATE_RESOURCE_LIMIT');
+  const options = { maxInputBytes: publicLimit, maxNestingDepth: 64 };
+  const baseline = parseUniqueJson(approved, options);
+  const a = baseline.projection;
+  if (a.kind !== 'graph') return unknown('UNSUPPORTED_COMPARISON');
+  let file;
+  try { file = parseUniqueJson(candidate, options); }
+  catch { return invalid('INVALID_CANDIDATE'); }
+  if (!exact(file, ['format', 'version', 'projection']) || file.format !== baseline.format ||
+      file.version !== baseline.version || !isPublicGraph(file.projection)) return invalid('INCOMPATIBLE_PUBLIC_PROJECTION');
+  const b = file.projection;
+  return { outcome: 'compared-within-scope', code: 'PUBLIC_GRAPH_COMPARISON',
+    exactBytes: Buffer.from(approved).equals(candidate), approvalGranted: false,
+    nodes: graphPositions(a.nodes, b.nodes, ['kind']),
+    edges: graphPositions(a.edges, b.edges, ['kind', 'from', 'to', 'directed', 'pedigree', 'certainty']) };
+}

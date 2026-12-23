@@ -1,8 +1,8 @@
 import { constants, closeSync, fstatSync, openSync, readSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { parseUniqueJson } from './parse-unique-json.mjs';
-import { profile as metadata, reviewProjectPublication } from './review-project-publication.mjs';
-import { profile as resource, reviewProjectResourcePublication, compareReviewedProjectResourcePublication } from './review-project-resource-publication.mjs';
+import { profile as metadata, reviewProjectPublication, compareReviewedMetadata } from './review-project-publication.mjs';
+import { profile as resource, reviewProjectResourcePublication, compareReviewedGraph, compareReviewedProjectResourcePublication } from './review-project-resource-publication.mjs';
 
 const sourceLimit = 8 * 1024 * 1024;
 const decisionLimit = 128 * 1024;
@@ -29,6 +29,10 @@ export function reviewStudioPublication(output, evidence, candidate = undefined,
     if (source.length > sourceLimit || decision.length > decisionLimit) return unknown('RESOURCE_LIMIT');
     const parsed = parseUniqueJson(decision, { maxInputBytes: decisionLimit, maxNestingDepth: 64 });
     if (candidate !== undefined) {
+      if (parsed?.profile === metadata && keyColumns === undefined)
+        return compareReviewedMetadata(source, output, decision, candidate);
+      if (parsed?.profile === resource && parsed.selection?.kind === 'graph' && keyColumns === undefined)
+        return compareReviewedGraph(source, output, decision, candidate);
       if (parsed?.profile !== resource) return invalid('UNSUPPORTED_COMPARISON');
       return compareReviewedProjectResourcePublication(source, output, decision, candidate, keyColumns);
     }
@@ -61,16 +65,16 @@ function readBounded(path, limit) {
 
 function run(args) {
   const comparison = args[0] === '--compare';
-  if (comparison ? args.length !== 5 : args.length !== 2) return unknown('EXPECTED_PUBLIC_AND_PRIVATE_FILES');
+  if (comparison ? ![4, 5].includes(args.length) : args.length !== 2) return unknown('EXPECTED_PUBLIC_AND_PRIVATE_FILES');
   try {
     const paths = comparison ? args.slice(1) : args;
     const output = readBounded(paths[0], publicLimit);
     const evidence = readBounded(paths[1], privateLimit);
     if (!output || !evidence) return unknown('RESOURCE_LIMIT');
     if (!comparison) return reviewStudioPublication(output, evidence);
-    if (!/^\d+(,\d+)*$/.test(paths[3])) return invalid('INVALID_KEY_COLUMNS');
+    if (paths[3] !== undefined && !/^\d+(,\d+)*$/.test(paths[3])) return invalid('INVALID_KEY_COLUMNS');
     const candidate = readBounded(paths[2], publicLimit);
-    return candidate ? reviewStudioPublication(output, evidence, candidate, paths[3].split(',').map(Number)) : unknown('RESOURCE_LIMIT');
+    return candidate ? reviewStudioPublication(output, evidence, candidate, paths[3]?.split(',').map(Number)) : unknown('RESOURCE_LIMIT');
   } catch {
     // No filenames, input text, hashes or exception messages in logs.
     return unknown('INPUT_UNAVAILABLE');
