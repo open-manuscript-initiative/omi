@@ -206,7 +206,7 @@ node scripts/review-studio-publication.mjs --source-impact public.json PRIVATE-r
 `compareStudioSourceImpact(output, evidence, currentSource)` accepts three
 byte arrays. The checker verifies the historical pair first. It then
 validates the current envelope, requires the same project ID and compares
-only the reviewed metadata fields or graph selection. Graph comparison
+only the reviewed metadata fields, graph records or result cells. Graph comparison
 requires the original resource descriptor and follows the recorded order,
 IDs and label choices. It never substitutes a record by name or adds a
 missing endpoint. No code runs and no external resource is fetched.
@@ -215,7 +215,7 @@ missing endpoint. No code runs and no external resource is fetched.
 | --- | --- |
 | Exit 0, `SOURCE_IMPACT` | Comparison completed. `sourceChanged` reports a byte difference in the full source. `approvalGranted` is always false. |
 | Exit 1, invalid | The review or input failed validation, or the project ID differs (`DIFFERENT_PROJECT`). |
-| Exit 2, indeterminate | Includes missing input, unsupported table/chart comparisons and selections that cannot be reconstructed safely (`SELECTION_UNAVAILABLE`). |
+| Exit 2, indeterminate | Includes missing input and selections that cannot be reconstructed safely (`SELECTION_UNAVAILABLE`). |
 
 With `impact.kind` equal to `unchanged`, a private note, omitted field or
 serialization may still have changed. A `metadata` report lists modified
@@ -225,10 +225,34 @@ selection only. Reports omit names, private identifiers and field values.
 Use `--check-current` for exact equality. Any source edit still fails that
 check. Both implementations exercise the edits in `source-impact.json`.
 
+For result tables and charts, supply the current review snapshot including
+the inline result. The project ID and resource descriptor must match.
+For a Studio mechanics snapshot, the source resource and selected case
+must also match. The checker reads the supplied cells without evaluating
+the project. A different code run binding yields `DIFFERENT_PROJECT`.
+
+A `matrix` impact reports the changed cell count, up to ten zero-based
+row and column positions, the indices of columns whose label or unit
+changed, and whether the chart type changed. The comparison preserves
+cell types, numeric token spelling and exact strings. A missing selected
+cell, incompatible chart dimensions or invalid series yields
+`SELECTION_UNAVAILABLE`. Changes to omitted cells alone leave the
+projection unchanged.
+
+The original row and column selections determine the positions. Studio
+can assign IDs by position, so moving a row can change several cells.
+Use `--compare` with two public outputs and explicit key columns for
+key-based matching. The 14 shared edits in `result-source-impact.json`
+use zero-based source coordinates with headings at row zero. Expected
+positions count only selected data rows and columns, starting at zero.
+
 A `--source-impact` megmutatja, érinti-e a projekt módosítása a kijelölt
 nyilvános adatokat. Egy kihagyott jegyzet változása esetén a kivonat
 változatlan maradhat. Az új forrás közzétételéhez ilyenkor is új
-ellenőrzés és jóváhagyás szükséges.
+ellenőrzés és jóváhagyás szükséges. A táblázatok és diagramok esetén
+a jelentés a módosult cellák számát, az első tíz helyét, a megváltozott
+fejlécű vagy mértékegységű oszlopok sorszámát és a diagramtípus
+változását jelzi. A cellaértékeket nem tartalmazza.
 
 ### Producer and consumer interoperability cases
 

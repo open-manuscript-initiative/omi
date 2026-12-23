@@ -4,7 +4,7 @@ import { pathToFileURL } from 'node:url';
 import { reviewResearchProject } from './review-research-project.mjs';
 import { parseUniqueJson } from './parse-unique-json.mjs';
 import { profile as metadata, reviewProjectPublication, metadataSourceImpact, compareReviewedMetadata } from './review-project-publication.mjs';
-import { profile as resource, reviewProjectResourcePublication, graphSourceImpact, compareReviewedGraph, compareReviewedProjectResourcePublication } from './review-project-resource-publication.mjs';
+import { profile as resource, reviewProjectResourcePublication, graphSourceImpact, readPublicationInput, resultSourceImpact, compareReviewedGraph, compareReviewedProjectResourcePublication } from './review-project-resource-publication.mjs';
 
 const sourceLimit = 8 * 1024 * 1024;
 const fingerprintLimit = 256;
@@ -85,15 +85,21 @@ export function compareStudioSourceImpact(output, evidence, currentSource) {
 }
 
 function sourceImpact(source, output, decision, current) {
-  if (decision.profile !== metadata && decision.selection.kind !== 'graph') return unknown('UNSUPPORTED_COMPARISON');
   const review = reviewResearchProject(current);
   if (review.outcome !== 'valid-within-scope') return { outcome: review.outcome, code: review.diagnostics[0].code };
-  const project = parseUniqueJson(current, { maxInputBytes: sourceLimit, maxNestingDepth: 64 });
-  if (project.projectId !== decision.projectId) return invalid('DIFFERENT_PROJECT');
-  const approved = parseUniqueJson(output, { maxInputBytes: publicLimit, maxNestingDepth: 64 });
-  const impact = decision.profile === metadata
-    ? metadataSourceImpact(project, decision, approved)
-    : graphSourceImpact(project, decision, approved);
+  let impact;
+  if (decision.profile === resource && decision.selection.kind === 'result-table') {
+    const next = readPublicationInput(current, 'source');
+    if (next.value.projectId !== decision.projectId) return invalid('DIFFERENT_PROJECT');
+    impact = resultSourceImpact(source, decision, readPublicationInput(output, 'output'), next);
+  } else {
+    const project = parseUniqueJson(current, { maxInputBytes: sourceLimit, maxNestingDepth: 64 });
+    if (project.projectId !== decision.projectId) return invalid('DIFFERENT_PROJECT');
+    const approved = parseUniqueJson(output, { maxInputBytes: publicLimit, maxNestingDepth: 64 });
+    impact = decision.profile === metadata
+      ? metadataSourceImpact(project, decision, approved)
+      : graphSourceImpact(project, decision, approved);
+  }
   if (!impact) return unknown('SELECTION_UNAVAILABLE');
   return { outcome: 'compared-within-scope', code: 'SOURCE_IMPACT', sourceChanged: !source.equals(current),
     impact, approvalGranted: false };

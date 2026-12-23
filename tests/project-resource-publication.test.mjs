@@ -945,10 +945,8 @@ test('SPEC-360: source impact requires a verified pair, same project and support
   for (const { name, output, evidence } of studioPairs) {
     const record = JSON.parse(evidence), current = Buffer.from(record.sourceText);
     const check = bytes => compareStudioSourceImpact(Buffer.from(output), Buffer.from(evidence), bytes);
-    if (!['graph', 'metadata'].includes(name)) {
-      assert.equal(check(current).code, 'UNSUPPORTED_COMPARISON');
-      continue;
-    }
+    assert.deepEqual(check(current), { outcome: 'compared-within-scope', code: 'SOURCE_IMPACT',
+      sourceChanged: false, approvalGranted: false, impact: { kind: 'unchanged' } }, name);
     const project = JSON.parse(current);
     project.projectId = 'different-project';
     assert.equal(check(encode(project)).code, 'DIFFERENT_PROJECT');
@@ -983,4 +981,79 @@ test('SPEC-360: --source-impact only reports changes and never writes an updated
     assert.deepEqual(paths.map(path => readFileSync(path, 'utf8')), contents);
     assert.equal(run([paths[0], paths[1], paths[0]]).status, 1);
   } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('SPEC-360: shared result edits report only selected positions, headings and type changes', () => {
+  const cases = JSON.parse(readFileSync(new URL('./project-publication/result-source-impact.json', import.meta.url), 'utf8'));
+  for (const sample of cases) {
+    const pair = studioPairs.find(item => item.name === sample.pair);
+    const project = JSON.parse(JSON.parse(pair.evidence).sourceText);
+    const data = project.resources[0].inline;
+    for (const [r, c, value] of sample.edits) {
+      if (r === 0) data.columns[c].label = value;
+      else data.rows[r - 1].values[data.columns[c].id] = value;
+    }
+    if (sample.chartType) data.chartType = sample.chartType;
+    if (sample.removeLast) data.rows.pop();
+    const inputs = [Buffer.from(pair.output), Buffer.from(pair.evidence), Buffer.from(JSON.stringify(project, null, 2))];
+    const result = compareStudioSourceImpact(...inputs);
+    assert.equal(checkCurrentStudioSource(...inputs).code, 'CURRENT_SOURCE_MISMATCH');
+    if (sample.kind === 'unavailable') {
+      assert.deepEqual(result, { outcome: 'indeterminate', code: 'SELECTION_UNAVAILABLE' });
+      continue;
+    }
+    const positions = (sample.positions ?? []).map(([row, column]) => ({ row, column }));
+    const impact = sample.kind === 'unchanged' ? { kind: 'unchanged' } : { kind: 'matrix',
+      chartTypeChanged: !!sample.chartTypeChanged, headings: sample.headings ?? [], changedCells: positions.length, positions };
+    assert.deepEqual(result, { outcome: 'compared-within-scope', code: 'SOURCE_IMPACT', sourceChanged: true,
+      approvalGranted: false, impact }, sample.pair);
+  }
+});
+
+test('SPEC-360: mechanics impact binds the case and compares exact numeric tokens and units', () => {
+  const { output, evidence } = studioPairs.find(item => item.name === 'mechanics');
+  const raw = JSON.parse(evidence).sourceText;
+  const check = bytes => compareStudioSourceImpact(Buffer.from(output), Buffer.from(evidence), Buffer.from(bytes));
+  for (const token of ['-10.0', '-1e1', '-10.00000000000000001']) {
+    assert.deepEqual(check(raw.replace('"column-2": -10', '"column-2": ' + token)).impact.positions, [{ row: 0, column: 1 }]);
+  }
+  const project = JSON.parse(raw);
+  const data = project.resources[1].inline;
+  data.columns[0].unit = 'PRIVATE UNIT';
+  data.rows[0].values['column-3'] = 1;
+  assert.deepEqual(check(encode(project)).impact, { kind: 'matrix', chartTypeChanged: false,
+    headings: [0], changedCells: 0, positions: [] });
+  project.resources[0].inline.selected = data.sourceCaseId = 'another-case';
+  assert.equal(check(encode(project)).code, 'SELECTION_UNAVAILABLE');
+  project.resources[0].inline.selected = data.sourceCaseId = 'synthetic-case';
+  data.sourceResource.resourceId = 'different-resource';
+  assert.equal(check(encode(project)).code, 'SELECTION_UNAVAILABLE');
+});
+
+test('SPEC-360: matrix impact limits positions, rejects descriptor changes and never accepts a bad pair', () => {
+  const { output, evidence } = studioPairs.find(item => item.name === 'scatter');
+  const record = JSON.parse(evidence);
+  const project = JSON.parse(record.sourceText);
+  const resource = project.resources[0], data = resource.inline;
+  const before = JSON.parse(output), decision = JSON.parse(record.decisionText);
+  for (let i = 3; i <= 6; i++) {
+    const id = 'row-' + i;
+    data.rows.push({ ...data.rows[0], id });
+    decision.selection.rows.push(id);
+    before.projection.rows.push(before.projection.rows[0]);
+  }
+  const approved = encode(before);
+  record.sourceText = JSON.stringify(project);
+  record.decisionText = JSON.stringify({ ...decision, sourceSha256: hash(encode(project)), outputSha256: hash(approved) });
+  const check = () => compareStudioSourceImpact(approved, encode(record), encode(project));
+  data.rows.forEach(row => { row.values = { ...row.values, 'column-2': '16', 'column-3': '7' }; });
+  assert.equal(check().impact.changedCells, 12);
+  assert.equal(check().impact.positions.length, 10);
+  data.rows.reverse();
+  assert.equal(check().code, 'SELECTION_UNAVAILABLE');
+  data.rows.reverse();
+  resource.schemaVersion = '2';
+  assert.equal(check().code, 'SELECTION_UNAVAILABLE');
+  record.decisionText = record.decisionText.replace('approve', 'reject');
+  assert.equal(check().code, 'PUBLICATION_NOT_APPROVED');
 });
