@@ -194,6 +194,42 @@ a különböző bájthosszt és az azonos hossz mellett eltérő lenyomatot.
 Az eredeti fájlok ellenőrzéséig az eltérés oka nem állapítható meg
 biztosan. A jelentés nem tartalmaz privát adatokat vagy lenyomatértékeket.
 
+### How a project edit affects selected public data
+
+Use the complete current project from the workspace (up to 8 MiB). Keep
+the current source and the review evidence private.
+
+```sh
+node scripts/review-studio-publication.mjs --source-impact public.json PRIVATE-review.json PRIVATE-current-source.json
+```
+
+`compareStudioSourceImpact(output, evidence, currentSource)` accepts three
+byte arrays. The checker verifies the historical pair first. It then
+validates the current envelope, requires the same project ID and compares
+only the reviewed metadata fields or graph selection. Graph comparison
+requires the original resource descriptor and follows the recorded order,
+IDs and label choices. It never substitutes a record by name or adds a
+missing endpoint. No code runs and no external resource is fetched.
+
+| Result | Meaning |
+| --- | --- |
+| Exit 0, `SOURCE_IMPACT` | Comparison completed. `sourceChanged` reports a byte difference in the full source. `approvalGranted` is always false. |
+| Exit 1, invalid | The review or input failed validation, or the project ID differs (`DIFFERENT_PROJECT`). |
+| Exit 2, indeterminate | Includes missing input, unsupported table/chart comparisons and selections that cannot be reconstructed safely (`SELECTION_UNAVAILABLE`). |
+
+With `impact.kind` equal to `unchanged`, a private note, omitted field or
+serialization may still have changed. A `metadata` report lists modified
+field names. A `graph` report counts changes and gives the first ten
+changed positions per list, starting at zero. Positions belong to this
+selection only. Reports omit names, private identifiers and field values.
+Use `--check-current` for exact equality. Any source edit still fails that
+check. Both implementations exercise the edits in `source-impact.json`.
+
+A `--source-impact` megmutatja, érinti-e a projekt módosítása a kijelölt
+nyilvános adatokat. Egy kihagyott jegyzet változása esetén a kivonat
+változatlan maradhat. Az új forrás közzétételéhez ilyenkor is új
+ellenőrzés és jóváhagyás szükséges.
+
 ### Producer and consumer interoperability cases
 
 The independent tests use all eight synthetic Studio pairs. The Studio

@@ -411,7 +411,25 @@ export function compareReviewedGraph(source, approved, decision, candidate) {
       file.version !== baseline.version || !isPublicGraph(file.projection)) return invalid('INCOMPATIBLE_PUBLIC_PROJECTION');
   const b = file.projection;
   return { outcome: 'compared-within-scope', code: 'PUBLIC_GRAPH_COMPARISON',
-    exactBytes: Buffer.from(approved).equals(candidate), approvalGranted: false,
-    nodes: graphPositions(a.nodes, b.nodes, ['kind']),
+    exactBytes: Buffer.from(approved).equals(candidate), approvalGranted: false, ...graphChanges(a, b) };
+}
+
+function graphChanges(a, b) {
+  return { nodes: graphPositions(a.nodes, b.nodes, ['kind']),
     edges: graphPositions(a.edges, b.edges, ['kind', 'from', 'to', 'directed', 'pedigree', 'certainty']) };
+}
+
+// Reuse only the verified selection and descriptor to measure impact.
+// Never resolve a missing record by label or silently add an endpoint.
+export function graphSourceImpact(project, decision, approved) {
+  const scope = decision.resource;
+  const resource = project.resources.find(item => item.resourceId === scope.resourceId);
+  if (!resource || !object(resource.inline) ||
+      !['resourceType', 'schemaVersion', 'mediaType'].every(key => resource[key] === scope[key])) return;
+  const { projection } = graphProjection(resource.inline, decision.selection, project.projectId);
+  if (!projection) return;
+  const candidate = { format: 'omi-public-project-resource', version: '0.1.0', projection };
+  if (Buffer.byteLength(JSON.stringify(candidate, null, 2)) > publicLimit) return;
+  const { nodes, edges } = graphChanges(approved.projection, projection);
+  return nodes.changed || edges.changed ? { kind: 'graph', nodes, edges } : { kind: 'unchanged' };
 }

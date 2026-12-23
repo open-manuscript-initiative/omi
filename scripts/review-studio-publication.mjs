@@ -3,8 +3,8 @@ import { constants, closeSync, fstatSync, openSync, readSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { reviewResearchProject } from './review-research-project.mjs';
 import { parseUniqueJson } from './parse-unique-json.mjs';
-import { profile as metadata, reviewProjectPublication, compareReviewedMetadata } from './review-project-publication.mjs';
-import { profile as resource, reviewProjectResourcePublication, compareReviewedGraph, compareReviewedProjectResourcePublication } from './review-project-resource-publication.mjs';
+import { profile as metadata, reviewProjectPublication, metadataSourceImpact, compareReviewedMetadata } from './review-project-publication.mjs';
+import { profile as resource, reviewProjectResourcePublication, graphSourceImpact, compareReviewedGraph, compareReviewedProjectResourcePublication } from './review-project-resource-publication.mjs';
 
 const sourceLimit = 8 * 1024 * 1024;
 const fingerprintLimit = 256;
@@ -77,6 +77,28 @@ export function checkSourceFingerprint(source, fingerprint) {
     publicationChecked: false, approvalGranted: false };
 }
 
+// Impact is a comparison only. Never rewrite a decision for a new revision.
+export function compareStudioSourceImpact(output, evidence, currentSource) {
+  if (!(currentSource instanceof Uint8Array)) return unknown('MISSING_CURRENT_SOURCE');
+  if (currentSource.byteLength > sourceLimit) return unknown('RESOURCE_LIMIT');
+  return reviewInputs(output, evidence, undefined, undefined, { impact: currentSource });
+}
+
+function sourceImpact(source, output, decision, current) {
+  if (decision.profile !== metadata && decision.selection.kind !== 'graph') return unknown('UNSUPPORTED_COMPARISON');
+  const review = reviewResearchProject(current);
+  if (review.outcome !== 'valid-within-scope') return { outcome: review.outcome, code: review.diagnostics[0].code };
+  const project = parseUniqueJson(current, { maxInputBytes: sourceLimit, maxNestingDepth: 64 });
+  if (project.projectId !== decision.projectId) return invalid('DIFFERENT_PROJECT');
+  const approved = parseUniqueJson(output, { maxInputBytes: publicLimit, maxNestingDepth: 64 });
+  const impact = decision.profile === metadata
+    ? metadataSourceImpact(project, decision, approved)
+    : graphSourceImpact(project, decision, approved);
+  if (!impact) return unknown('SELECTION_UNAVAILABLE');
+  return { outcome: 'compared-within-scope', code: 'SOURCE_IMPACT', sourceChanged: !source.equals(current),
+    impact, approvalGranted: false };
+}
+
 function reviewInputs(output, evidence, candidate, keyColumns, current) {
   if (!(output instanceof Uint8Array) || !(evidence instanceof Uint8Array)) return unknown('MISSING_INPUT');
   if (output.byteLength > publicLimit || evidence.byteLength > privateLimit) return unknown('RESOURCE_LIMIT');
@@ -104,6 +126,7 @@ function reviewInputs(output, evidence, candidate, keyColumns, current) {
       : parsed?.profile === resource ? reviewProjectResourcePublication(source, output, decision)
         : invalid('UNSUPPORTED_PROFILE');
     if (!current || review.code !== 'MATCH') return review;
+    if (current.impact) return sourceImpact(source, output, parsed, current.impact);
     if (current.fingerprint) {
       // Both reviewers already recomputed and checked sourceSha256 over
       // these source bytes. Compare the entire compact wire representation.
@@ -148,7 +171,8 @@ function run(args) {
       return source && file ? checkSourceFingerprint(source, file) : unknown('RESOURCE_LIMIT');
     }
     const comparison = args[0] === '--compare';
-    const current = args[0] === '--check-current';
+    const impact = args[0] === '--source-impact';
+    const current = impact || args[0] === '--check-current';
     const fingerprint = args[0] === '--check-fingerprint';
     if (fingerprint && args.length !== 4) return unknown('EXPECTED_PUBLIC_PRIVATE_AND_FINGERPRINT_FILES');
     if (current && args.length !== 4) return unknown('EXPECTED_PUBLIC_PRIVATE_AND_CURRENT_FILES');
@@ -164,7 +188,8 @@ function run(args) {
     }
     if (current) {
       const snapshot = readBounded(paths[2], sourceLimit);
-      return snapshot ? checkCurrentStudioSource(output, evidence, snapshot) : unknown('RESOURCE_LIMIT');
+      if (!snapshot) return unknown('RESOURCE_LIMIT');
+      return impact ? compareStudioSourceImpact(output, evidence, snapshot) : checkCurrentStudioSource(output, evidence, snapshot);
     }
     if (!comparison) return reviewStudioPublication(output, evidence);
     if (paths[3] !== undefined && !/^\d+(,\d+)*$/.test(paths[3])) return invalid('INVALID_KEY_COLUMNS');
