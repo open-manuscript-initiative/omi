@@ -81,6 +81,54 @@ for the third input's origin and freshness. Extracting it from the historical
 evidence merely compares the snapshot with itself. This check grants no
 publication authority, runs no project code and cannot observe later edits.
 
+### Compact private source fingerprint
+
+For an offline check without saving another complete private project,
+open the relevant review in Studio. Expand **Offline source check** and
+choose **Save private source fingerprint**. Use the resulting file locally.
+
+```sh
+node scripts/review-studio-publication.mjs --check-fingerprint public.json PRIVATE-review.json PRIVATE-source-fingerprint.json
+```
+
+The experimental API is
+`checkStudioSourceFingerprint(output, evidence, fingerprint)`. All three
+inputs are byte arrays. The original pair must pass its normal review,
+including independent recomputation of the source and output digests.
+The third file is limited to 256 bytes. It must equal the compact UTF-8
+serialization below, with the displayed member order, no BOM, whitespace
+or final newline. The values shown are for the synthetic graph fixture.
+
+```json
+{"format":"omi-private-source-fingerprint","version":"0.1.0","sourceBytes":1084,"sourceSha256":"df9a89ebd965cb49d0b292c5b283e154e920e7a5f2f8203adecce835476d62da"}
+```
+
+Count the UTF-8 bytes of the complete review source before escaping it for
+storage in the evidence. Compute SHA-256 on those same bytes and encode as
+64 lowercase hexadecimal digits. A graph and its metadata may intentionally
+share one fingerprint. Each public artifact still requires its own valid
+decision and evidence.
+
+| Result | Meaning |
+| --- | --- |
+| Exit 0, `SOURCE_FINGERPRINT_MATCH` | Verified pair and matching fingerprint. `approvalGranted` is false. |
+| Exit 1, `SOURCE_FINGERPRINT_MISMATCH` | Different fingerprint or noncanonical file. Verify the source and file format. |
+| Exit 1, profile error | Invalid pair. No fingerprint can repair a failed review. |
+| Exit 2 | Indeterminate, including missing, unreadable or oversized inputs. |
+
+A fingerprint can link copies of a private source. Keep it private.
+Anyone with the old evidence can reconstruct the fingerprint. Its origin
+and freshness must be checked separately. For direct comparison of all
+bytes, use `--check-current` with an independently obtained complete source.
+The two commands accept different inputs and never fall back to each other.
+
+Nyissa meg a Stúdióban **A forrás ellenőrzése internetkapcsolat nélkül**
+részt, majd válassza a **Privát forráslenyomat mentése** gombot. A fájl a teljes
+ellenőrzött forrás UTF-8-bájthosszát és SHA-256-lenyomatát tartalmazza.
+Azonos források összekapcsolhatók vele, ezért tartsa a privát fájlok
+között. Az egyezés önmagában nem igazolja a forrás frissességét vagy a
+közzétételi jogosultságot.
+
 ### Producer and consumer interoperability cases
 
 The independent tests use all eight synthetic Studio pairs. The Studio
