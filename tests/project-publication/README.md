@@ -30,7 +30,7 @@ node scripts/review-studio-publication.mjs public.json PRIVATE-research-review.j
 The adapter accepts the Studio `omi-private-publication-review` 0.1.0 envelope.
 It passes the exact UTF-8 contents of `sourceText` and `decisionText` and the
 unmodified public bytes to the metadata or resource verifier selected by
-the decision profile. Only the outcome and a diagnostic code go to stdout.
+the decision profile. Only the outcome, fixed diagnostic codes and applicable scope flags go to stdout.
 Exit 0 means valid within the selected scope, 1 means invalid, and 2 means
 indeterminate (for example unavailable files or exceeded limits).
 
@@ -163,6 +163,36 @@ A `--check-source-fingerprint` kapcsolóval közzététel előtt is összevethet
 az aktuális forrás és a korábban mentett lenyomat. A nyilvános fájl és
 a jóváhagyás ellenőrzéséhez használja a háromfájlos `--check-fingerprint`
 parancsot. A forrás egyezése önmagában nem ad közzétételi engedélyt.
+
+### Diagnosing a fingerprint mismatch
+
+Both fingerprint commands keep exit 1 and the code `SOURCE_FINGERPRINT_MISMATCH`.
+The optional `reason` field explains a failed byte comparison. Consumers
+should continue to handle the same code from older reviewers without a
+reason. The original source or pair must pass verification first.
+
+| Reason, in evaluation order | Interpretation |
+| --- | --- |
+| `INVALID_FINGERPRINT` | Invalid UTF-8 or JSON, duplicate, missing or extra keys, unsupported format or version, invalid byte count or digest. |
+| `NONCANONICAL_FINGERPRINT` | The decoded fields are supported but their encoding differs from the compact format. Examples include a BOM, newline, reordered keys or alternate number spelling. |
+| `SOURCE_LENGTH_DIFFERS` | The recorded UTF-8 byte count differs from the source length. This takes precedence over a different digest. |
+| `SOURCE_DIGEST_DIFFERS` | The byte counts agree and the SHA-256 digests differ. Even an edit to a withheld note can produce this result. |
+
+A valid byte count is an integer from 1 through 8,388,608. A digest is
+exactly 64 lowercase hexadecimal digits. Parsing only explains failure.
+Never rewrite a file and accept the rewritten bytes. Formatting errors
+can coexist with source changes. The reason cannot identify which file
+changed or why. No lengths, digests, paths or private values are returned.
+The existing 256-byte limit and indeterminate outcomes still apply.
+
+The shared `fingerprint-mismatches.json` cases target the synthetic graph
+in `studio-publication-pairs.json`. Decode the outer array once and pass
+each `file` string as exact UTF-8 bytes to both checks.
+
+A `reason` mező külön jelzi a hibás szerkezetet, az eltérő formázást,
+a különböző bájthosszt és az azonos hossz mellett eltérő lenyomatot.
+Az eredeti fájlok ellenőrzéséig az eltérés oka nem állapítható meg
+biztosan. A jelentés nem tartalmaz privát adatokat vagy lenyomatértékeket.
 
 ### Producer and consumer interoperability cases
 
