@@ -557,9 +557,14 @@ test('SPEC-360: shared public graph and metadata cases use original Studio bytes
     changed.sourceText += ' ';
     assert.equal(reviewStudioPublication(approved, encode(changed), approved).code, 'BASELINE_NOT_VERIFIED');
     assert.equal(compare(Buffer.alloc((kind === 'metadata' ? 64 : 256) * 1024 + 1)).code, 'CANDIDATE_RESOURCE_LIMIT');
-    for (const bad of [Buffer.from('null'), Buffer.from([255]), Buffer.from(pair.output.replace('0.1.0', '0.2.0')),
-      Buffer.from(pair.output.replace('"version"', '"vers\\u0069on":"0.1.0","version"')),
-      Buffer.from(pair.output.replace('{', '{"notes":1,'))]) assert.equal(compare(bad).outcome, 'invalid');
+    const envelope = JSON.parse(pair.output);
+    for (const bad of [encode({ ...envelope, version: '0.2.0' }), encode({ ...envelope, notes: 1 })])
+      assert.deepEqual(compare(bad), { outcome: 'invalid', code: 'INCOMPATIBLE_PUBLIC_PROJECTION' });
+    // Duplicate member names cannot be represented by a JavaScript object.
+    const duplicate = '{"vers\\u0069on":"0.1.0",' + JSON.stringify(envelope).slice(1);
+    for (const bad of [Buffer.from([255]), Buffer.from(duplicate)])
+      assert.deepEqual(compare(bad), { outcome: 'invalid', code: 'INVALID_CANDIDATE' });
+    assert.equal(compare(encode(null)).code, 'INCOMPATIBLE_PUBLIC_PROJECTION');
   }
 });
 
