@@ -12,11 +12,11 @@ Der zuletzt angenommene Bericht zeigt, welche Spezifikationen redaktionell gepr�
 
 <StudioSpecChanges locale="de" />
 
-### SPEC-360 · Geprüfte öffentliche Forschungsprojektionen
+### SPEC-350 und SPEC-360 · Prüfungen zur Veröffentlichung
 
-Der [Studio-Ablauf](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/1729138333566a06146d439180ebd09cf0796353) erzeugt separate JSON-Dateien aus ausdrücklich ausgewählten Metadaten, Graphdatensätzen/Kanten und Zellen mechanischer Ergebnistabellen. Die Freigabe bindet die exakten Quell- und Ausgabebytes; Änderungen machen sie ungültig. Private Quelle und Entscheidung werden nur ausdrücklich in einer separaten Datei gespeichert und gehören nicht in die öffentliche Ausgabe. Die Referenzprofile für [Metadaten](https://github.com/open-manuscript-initiative/omi/commit/996ffffa4cfd13101a9afa6a508d2f2f12ae63d0) und [Ressourcen](https://github.com/open-manuscript-initiative/omi/commit/ff4a8cd2c453963557ce81a54cdeb7e7d1fcff8f) sind experimentell (0.1.0). Quellcode und synthetische Prüfungen sind begrenzte Nachweise, keine Veröffentlichungsberechtigung, Anonymitätsgarantie, externe Publikation, Suchindexierung oder vollständige SPEC-360-Konformität.
+[Studio #1625](https://github.com/open-manuscript-initiative/open-manuscript-studio/pull/1625) und [OMI #436](https://github.com/open-manuscript-initiative/omi/pull/436) prüfen Metadaten, Graphen, Mechanik- und Code-Ergebnistabellen sowie Diagramme. Auch Änderungen an ausgelassenen Daten machen die Freigabe ungültig. Ein lokaler Vergleich zeigt, ob die Auswahl betroffen ist. Der Mechanikadapter unterstützt die Ressourcenversionen 1 und 2 im Projektformat 0.1.0.
 
-[Studio #1604](https://github.com/open-manuscript-initiative/open-manuscript-studio/pull/1604) schlägt vor, nichtkanonische oder mehrdeutige verknüpfte Dateien vor dem Schreiben abzulehnen und die Identifikatorgrenzen der Projektion an das Referenzprofil anzugleichen. Die Bearbeitung und der ausdrückliche Altformatimport bleiben möglich. Browser-, native, unabhängige Provider- und Verbrauchertests bleiben getrennte Abnahmeschritte.
+Die Zeilen für SPEC-350 und SPEC-360 zeigen Studio-Tests und die gemeinsame Exportprüfung getrennt. Der verlinkte Lauf enthält die Ergebnisse der synthetischen Testfälle. Die letzte redaktionelle Prüfung kann sich auf einen älteren Stand beziehen. Die Ergebnisse erteilen keine Freigabe und belegen keine vollständige Konformität.
 
 ### SPEC-360 · Speicherung einer verknüpften Projektdatei prüfen
 

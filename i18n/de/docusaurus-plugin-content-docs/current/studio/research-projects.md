@@ -22,7 +22,9 @@ Netzwerke unterstützen auch GEXF 1.2/1.3 und GraphML. Prüfen Sie Vorschau und 
 
 ## Portable Projekte und Synchronisierung
 
-Die portable Forschungsprojektdatei überträgt den bearbeitbaren Datensatz zwischen Geräten und verwendet die experimentelle **OMI-SPEC-360 Draft 0.1.0**-Hülle. Projektidentität und projektbezogene lokale Daten bleiben vom Manuskript getrennt. Älteres Graph-JSON lässt sich nach Vorschau importieren.
+Die portable Forschungsprojektdatei überträgt den bearbeitbaren Datensatz zwischen Geräten und verwendet das Projektformat **0.1.0** gemäß **OMI-SPEC-360 Draft 0.3.0**. Projektidentität und projektbezogene lokale Daten bleiben vom Manuskript getrennt. Älteres Graph-JSON lässt sich nach Vorschau importieren.
+
+Wählen Sie für die lokale Überprüfung im Exportbereich **Private Prüfquelle speichern**. Die unverschlüsselte Datei `PRIVATE-current-source.json` enthält auch ausgelassene Daten. Bewahren Sie sie getrennt von öffentlichen Dateien auf. Das Speichern erteilt keine Freigabe.
 
 **Projekt-Cloud-Datei** verbindet eine Datei in einem synchronisierten Ordner oder Betriebssystem-Dateianbieter. Auf jedem Gerät dieselbe Datei öffnen. Bei geöffnetem Modul werden Änderungen verzögert geschrieben und externe Änderungen regelmäßig geprüft. Die Übertragung des Anbieters kann sich verzögern. Bei beidseitigen Änderungen pausiert automatisches Schreiben bis zur Auswahl der zu behaltenden Fassung. Gleichzeitiges Bearbeiten vermeiden: Der Adapter bietet keine atomare Anbieter-Revisionsprüfung. Dies ist getrennt von OAuth-Manuskriptsicherungen und einer gemeinsamen Serverdatenbank.
 

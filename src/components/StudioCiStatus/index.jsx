@@ -6,6 +6,7 @@ const validSha = value => typeof value === 'string' && /^[a-f0-9]{40}$/.test(val
 const validId = value => Number.isSafeInteger(value) && value > 0;
 const labels = {
   en: {
+    exchange: 'Studio and OMI publication check', otherBuild: 'Different OMI revision from this page', exchangeHint: '63 synthetic checks on eight export pairs and six shared fixture files. This is a partial self-assessment.',
     title: 'Live Studio test observations', current: 'Current Studio main', previous: 'Previous completed revision', checked: 'Observed (UTC)',
     unavailable: 'Public Studio observations are not available yet.', stale: 'The feed has not been refreshed recently; results may be stale.',
     scope: 'Bounded Studio suite verdicts; not full specification conformance. The linked CI run contains the test-count artifact.',
@@ -15,6 +16,7 @@ const labels = {
     json: 'Live JSON', workflow: 'Studio CI runs', noPrevious: 'No previous observation',
   },
   hu: {
+    exchange: 'A Stúdió és az OMI közös exportellenőrzése', otherBuild: 'Az oldalon szereplőtől eltérő OMI-verzió', exchangeHint: '63 ellenőrzés nyolc mesterséges exportpárral és hat közös mintafájllal. Részleges önértékelés.',
     title: 'Élő Stúdió-teszteredmények', current: 'A Stúdió aktuális főági revíziója', previous: 'Előző befejezett revízió', checked: 'Megfigyelés ideje (UTC)',
     unavailable: 'Még nincs elérhető nyilvános Stúdió-tesztjelentés.', stale: 'A jelentés régen frissült; az eredmények elavulhattak.',
     scope: 'Korlátozott Stúdió-tesztcsomagok eredményei, nem teljes SPEC-megfelelőség. A hivatkozott CI-futtatás letölthető esetszámokat tartalmaz.',
@@ -24,6 +26,7 @@ const labels = {
     json: 'Élő JSON', workflow: 'Stúdió CI-futtatások', noPrevious: 'Nincs korábbi megfigyelés',
   },
   de: {
+    exchange: 'Gemeinsame Exportprüfung von Studio und OMI', otherBuild: 'Andere OMI-Revision als auf dieser Seite', exchangeHint: '63 Prüfungen mit acht synthetischen Exportpaaren und sechs gemeinsamen Beispieldateien. Teilweise Selbstbewertung.',
     title: 'Aktuelle Studio-Testergebnisse', current: 'Aktuelle Studio-Hauptrevision', previous: 'Vorherige abgeschlossene Revision', checked: 'Beobachtet (UTC)',
     unavailable: 'Noch keine öffentlichen Studio-Testergebnisse verfügbar.', stale: 'Der Feed wurde länger nicht aktualisiert; Ergebnisse könnten veraltet sein.',
     scope: 'Begrenzte Studio-Testsuiten, keine vollständige Spezifikationskonformität. Der verlinkte CI-Lauf enthält das Testzahlen-Artefakt.',
@@ -89,7 +92,28 @@ function Verdict({item,run,t}) {
   return validId(run?.id) && validId(item?.jobId) ?
     <a href={studio + '/actions/runs/' + run.id + '/job/' + item.jobId}>{value}</a> : <span>{value}</span>;
 }
-export function StudioCiCell({data,identifier,locale}) {
+function Exchange({data, t, pageCommit}) {
+  const result = data.publicationExchange;
+  const row = (item, run) => {
+    const pinned = validSha(item?.omiCommit) && validSha(run?.commit) && validId(run?.id) && validId(item?.jobId);
+    if (!item || (item.status === 'passed' && !pinned)) return t['not-run'];
+    const other = pinned && validSha(pageCommit) && pageCommit !== item.omiCommit;
+    return <>
+      <Verdict item={item} run={run} t={t}/>
+      {pinned && <small> · Studio <Run run={run}/> · OMI <a href={'https://github.com/open-manuscript-initiative/omi/commit/'+item.omiCommit}>{item.omiCommit.slice(0,12)}</a></small>}
+      {other && <div><small>{t.otherBuild}</small></div>}
+    </>;
+  };
+  return <div data-omi-publication-exchange="true">
+    <strong>{t.exchange}</strong>
+    <div>{row(result?.current, data.currentRun)}</div>
+    <details><summary>{t.exchangeHint}</summary>
+      <small>{t.previous} · {row(result?.previous, data.previousRun)}</small>
+    </details>
+  </div>;
+}
+
+export function StudioCiCell({data,identifier,locale,pageCommit}) {
   const t=studioCiLabels(locale);
   const model=data?.models?.find(item=>item.identifier===identifier);
   if (!model) return <small>{t.unknown}</small>;
@@ -104,5 +128,6 @@ export function StudioCiCell({data,identifier,locale}) {
     </details>}
     <small>{t.previous}: {model.previous?<Verdict item={model.previous} run={data.previousRun} t={t}/>:t.noPrevious}</small>
     <div><strong className={alert?'text--danger':undefined}>{t[comparison] || t['not-comparable']}</strong></div>
+    {['OMI-SPEC-350','OMI-SPEC-360'].includes(identifier) && <Exchange data={data} t={t} pageCommit={pageCommit}/>}
   </div>;
 }

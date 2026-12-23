@@ -57,6 +57,31 @@ export function observations(jobs) {
   return seen;
 }
 
+// A distinct job measures this Studio revision against exactly one OMI
+// revision. Never promote a local suite verdict to a cross-repository pass.
+export function publicationExchange(run, jobs) {
+  const absent = { status: run && run.status !== 'completed' ? 'pending' : 'not-run', jobId: null, omiCommit: null };
+  if (!run) return absent;
+  const prefix = 'SPEC-350/360 publication exchange v1 @ ';
+  const found = jobs.filter(job => typeof job.name === 'string' && job.name.startsWith(prefix));
+  if (!found.length) {
+    const resolver = jobs.find(job => job.name === 'Resolve OMI publication reference' && id(job.id));
+    if (resolver && ['failure', 'timed_out', 'cancelled'].includes(resolver.conclusion))
+      return { ...absent, status: stepStatus(resolver), jobId: resolver.id };
+    return absent;
+  }
+  const job = found[0];
+  const omiCommit = job.name.slice(prefix.length);
+  if (found.length !== 1 || !sha(omiCommit) || !id(job.id) || job.head_sha !== run.head_sha ||
+      job.run_id !== run.id || job.run_attempt !== run.run_attempt)
+    return { ...absent, status: 'unknown' };
+  const checks = (job.steps || []).filter(step => step.name === 'Verify 63 synthetic publication checks');
+  const status = stepStatus(job);
+  if (status !== 'passed') return { status, jobId: job.id, omiCommit };
+  const verified = checks.length === 1 && stepStatus(checks[0]) === 'passed';
+  return { status: verified ? 'passed' : 'unknown', jobId: job.id, omiCommit };
+}
+
 export function composeStudioReport(inventory, main, current, previous, currentJobs, previousJobs, currentSource, previousSource, observedAt) {
   if (!sha(main)) throw new Error('Invalid Studio main revision');
   if (current && (!validRun(current) || current.head_sha !== main)) throw new Error('Current run is not Studio main');
@@ -69,6 +94,10 @@ export function composeStudioReport(inventory, main, current, previous, currentJ
   return {
     format: 'omi-studio-ci-status/1', observedAt, studioMain: main,
     currentRun, previousRun, scope: 'bounded Studio test command conclusions (not normative conformance)',
+    publicationExchange: {
+      current: publicationExchange(current, currentJobs),
+      previous: publicationExchange(previous, previousJobs),
+    },
     models: inventory.map(({identifier}) => {
       const latest = now.get(identifier) || {scope: [], status: current && current.status !== 'completed' ? 'pending' : 'not-run', jobId: null};
       const prior = before.get(identifier) || null;

@@ -39,3 +39,34 @@ test('unrelated or duplicate job metadata cannot supply a result', () => {
   assert.throws(() => observations([...job('success'), ...job('failure')]), /Duplicate/);
   assert.throws(() => report(run(20, prior), null, job('success'), []), /not Studio main/);
 });
+
+const exchange = (extras = {}) => ({
+  id: 701, run_id: 20, run_attempt: 1, head_sha: main, status: 'completed', conclusion: 'success',
+  name: 'SPEC-350/360 publication exchange v1 @ ' + prior,
+  steps: [{ name: 'Verify 63 synthetic publication checks', status: 'completed', conclusion: 'success' }],
+  ...extras,
+});
+test('exchange results bind both revisions and stay separate from Studio suite and implementation status', () => {
+  const previous = exchange({ id: 702, run_id: 10, head_sha: prior, conclusion: 'failure' });
+  const result = report(run(20, main), run(10, prior), [exchange()], [previous]);
+  assert.deepEqual(result.publicationExchange.current, { status: 'passed', jobId: 701, omiCommit: prior });
+  assert.equal(result.publicationExchange.previous.status, 'non-success');
+  assert.equal(result.models[0].current.status, 'not-run');
+  assert.equal(result.models[0].implementation, undefined);
+  const missing = report(null, run(10, prior), [], [previous]);
+  assert.equal(missing.publicationExchange.current.status, 'not-run');
+});
+test('a partial, malformed, duplicate or wrong-attempt exchange cannot supply a pass', () => {
+  const status = jobs => report(run(20, main), null, jobs, []).publicationExchange.current.status;
+  for (const change of [{ run_attempt: 2 }, { run_id: 10 }, { head_sha: prior }, { steps: [] },
+    { steps: [...exchange().steps, ...exchange().steps] },
+    { steps: [{ ...exchange().steps[0], conclusion: 'skipped' }] },
+    { name: 'SPEC-350/360 publication exchange v1 @ main' }])
+    assert.equal(status([exchange(change)]), 'unknown');
+  assert.equal(status([exchange(), exchange()]), 'unknown');
+  assert.equal(status([exchange({ status: 'in_progress' })]), 'pending');
+  assert.equal(status([exchange({ conclusion: 'cancelled' })]), 'cancelled');
+  assert.equal(status([exchange({ conclusion: 'failure' })]), 'non-success');
+  assert.equal(status([exchange({ name: 'Resolve OMI publication reference', conclusion: 'failure' })]), 'non-success');
+  assert.equal(status(job('success', 'OMI-SPEC-360 | research-project')), 'not-run');
+});

@@ -84,3 +84,22 @@ and compare matching source fingerprints and named suites. This reports
 status and count changes with the prior OMI commit; it is not a claim that
 test code or coverage itself is unchanged. Earlier invalid, missing, or
 unexecuted results and different source versions remain uncomparable.
+
+## SPEC-350 and SPEC-360 publication exchange
+
+The live Studio feed carries an optional `publicationExchange` with
+`current` and `previous` observations. The main-branch run selection and
+attempt-specific jobs API are the same as for the local Studio suites.
+Only one job named `SPEC-350/360 publication exchange v1 @ <40-hex OMI SHA>`
+can supply a result. Its head, run and attempt must match. A pass requires
+both job success and the successful `Verify 63 synthetic publication checks`
+step. An incomplete job, missing step or different revision cannot silently
+reuse a previous pass. Changes to this contract require a new profile name.
+
+The website links the exact run and both commits. It flags a different
+website build, and reports unavailable or stale feeds separately. The
+Studio job retains its case report for 30 days. The exchange is scoped
+implementation evidence for REQ-PRJ-021/022 using the reporting principles
+of REQ-CON-013–017 and 025. It does not update the accepted editorial
+cursor, certify conformance or change a Draft. The reciprocal OMI job
+is reported in Core model review and does not replace the Studio result.

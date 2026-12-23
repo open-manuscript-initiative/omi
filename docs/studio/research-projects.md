@@ -22,7 +22,9 @@ Network import also supports GEXF 1.2/1.3 and GraphML. Review the import preview
 
 ## Portable projects and synchronization
 
-Save/open the portable research-project file to move the editable dataset between devices. It uses the experimental **OMI-SPEC-360 Draft 0.1.0** envelope. Project identity and project-owned local caches remain separate from the manuscript. Legacy graph JSON can be imported with an explicit preview.
+Save/open the portable research-project file to move the editable dataset between devices. The project uses envelope version **0.1.0** as described in **OMI-SPEC-360 Draft 0.3.0**. Project identity and project-owned local caches remain separate from the manuscript. Legacy graph JSON can be imported with an explicit preview.
+
+For local verification, open **Offline source check** in the export panel and choose **Save private review source**. The unencrypted `PRIVATE-current-source.json` includes omitted data. Store it separately from public exports. Saving it grants no approval.
 
 **Project cloud file** links one project file in a synchronized folder or OS file provider. Open the same file on each device. While the module is open, edits are written after a short delay and the file is polled for remote changes. Provider propagation may be delayed. If both sides change, automatic writes pause for a choice of which copy to keep. Avoid simultaneous editing: the file adapter has no atomic provider revision check. This is separate from OAuth manuscript cloud backups and a shared server database.
 
