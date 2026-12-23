@@ -1,4 +1,4 @@
-import { checkCurrentStudioSource, reviewStudioPublication } from '../scripts/review-studio-publication.mjs';
+import { checkStudioSourceFingerprint, checkCurrentStudioSource, reviewStudioPublication } from '../scripts/review-studio-publication.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync, mkdtempSync, writeFileSync, rmSync } from 'node:fs';
@@ -716,6 +716,79 @@ test('SPEC-360: --check-current requires a third regular file and reports no pat
     writeFileSync(files[2], contents[2] + '\n');
     check(files, 1, 'CURRENT_SOURCE_MISMATCH');
     writeFileSync(files[2], Buffer.alloc(8 * 1024 * 1024 + 1));
+    check(files, 2, 'RESOURCE_LIMIT');
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+function sourceFingerprint(text) {
+  return encode({ format: 'omi-private-source-fingerprint', version: '0.1.0',
+    sourceBytes: Buffer.byteLength(text), sourceSha256: hash(text) });
+}
+
+test('SPEC-360: private fingerprints match all eight Studio sources without approving any projection', () => {
+  const files = [];
+  for (const { name, output, evidence } of studioPairs) {
+    const { sourceText, decisionText } = JSON.parse(evidence);
+    const fingerprint = sourceFingerprint(sourceText);
+    const publicFile = Buffer.from(output), privateFile = Buffer.from(evidence);
+    files.push(fingerprint.toString());
+    assert.deepEqual(checkStudioSourceFingerprint(publicFile, privateFile, new Uint8Array(fingerprint)),
+      { outcome: 'valid-within-scope', code: 'SOURCE_FINGERPRINT_MATCH', approvalGranted: false }, name);
+    assert.equal(checkCurrentStudioSource(publicFile, privateFile, fingerprint).code, 'CURRENT_SOURCE_MISMATCH');
+    assert.equal(checkStudioSourceFingerprint(Buffer.from(output + ' '), privateFile, fingerprint).code, 'OUTPUT_DIGEST_MISMATCH');
+    const rejected = encode({ ...JSON.parse(evidence), decisionText: JSON.stringify({ ...JSON.parse(decisionText), disposition: 'reject' }) });
+    assert.equal(checkStudioSourceFingerprint(publicFile, rejected, fingerprint).code, 'PUBLICATION_NOT_APPROVED');
+    const changed = sourceText.replace('WITHHELD', 'REDACTED');
+    assert.notEqual(changed, sourceText);
+    assert.equal(Buffer.byteLength(changed), Buffer.byteLength(sourceText));
+    assert.deepEqual(checkStudioSourceFingerprint(publicFile, privateFile, sourceFingerprint(changed)),
+      { outcome: 'invalid', code: 'SOURCE_FINGERPRINT_MISMATCH' });
+  }
+  // The graph and metadata exports bind the same private snapshot.
+  assert.equal(files[0], files[1]);
+  assert.equal(hash(JSON.stringify(files)), '09ccf477cffbeae0fa03178fa4087068efbf9faf684e00decc60bc1fa73f556f');
+});
+
+test('SPEC-360: only exact fingerprint bytes pass, with no fallback or disclosure', () => {
+  const pair = studioPairs[0], { sourceText } = JSON.parse(pair.evidence);
+  const bytes = sourceFingerprint(sourceText), value = JSON.parse(bytes);
+  const check = file => checkStudioSourceFingerprint(Buffer.from(pair.output), Buffer.from(pair.evidence), file);
+  assert.notEqual(value.sourceBytes, sourceText.length);
+  for (const bad of [Buffer.alloc(0), Buffer.from([255]), encode({ ...value, sourceBytes: sourceText.length }),
+    encode({ ...value, sourceSha256: value.sourceSha256.toUpperCase() }), encode({ ...value, version: '1' }),
+    encode({ ...value, private: 'WITHHELD' }), Buffer.from('{"version":"0.1.0",' + bytes.toString().slice(1)),
+    Buffer.from(bytes + '\n'), Buffer.from('\ufeff' + bytes), Buffer.alloc(256)]) {
+    assert.deepEqual(check(bad), { outcome: 'invalid', code: 'SOURCE_FINGERPRINT_MISMATCH' });
+  }
+  assert.equal(check(undefined).code, 'MISSING_SOURCE_FINGERPRINT');
+  assert.equal(check(Buffer.alloc(257)).code, 'RESOURCE_LIMIT');
+});
+
+test('SPEC-360: --check-fingerprint requires a private third file and emits only a bounded status', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'omi-fingerprint-'));
+  try {
+    const pair = studioPairs[0];
+    const files = ['approved.json', 'private.json', 'fingerprint.json'].map(name => join(dir, name));
+    const contents = [pair.output, pair.evidence, sourceFingerprint(JSON.parse(pair.evidence).sourceText).toString()];
+    contents.forEach((value, i) => writeFileSync(files[i], value));
+    const cli = fileURLToPath(new URL('../scripts/review-studio-publication.mjs', import.meta.url));
+    function check(args, status, code) {
+      const result = spawnSync(process.execPath, [cli, '--check-fingerprint', ...args], { encoding: 'utf8' });
+      assert.equal(result.status, status);
+      assert.equal(result.stderr, '');
+      const report = JSON.parse(result.stdout);
+      assert.equal(report.code, code);
+      assert.doesNotMatch(result.stdout, /omi-fingerprint-|WITHHELD|synthetic|Őrmező|sourceBytes|[a-f0-9]{64}/iu);
+      if (status === 0) assert.equal(report.approvalGranted, false);
+    }
+    check(files, 0, 'SOURCE_FINGERPRINT_MATCH');
+    assert.deepEqual(files.map(file => readFileSync(file, 'utf8')), contents);
+    check(files.slice(0, 2), 2, 'EXPECTED_PUBLIC_PRIVATE_AND_FINGERPRINT_FILES');
+    check([...files, '0'], 2, 'EXPECTED_PUBLIC_PRIVATE_AND_FINGERPRINT_FILES');
+    check([...files.slice(0, 2), dir], 2, 'INPUT_UNAVAILABLE');
+    writeFileSync(files[2], contents[2] + ' ');
+    check(files, 1, 'SOURCE_FINGERPRINT_MISMATCH');
+    writeFileSync(files[2], Buffer.alloc(257));
     check(files, 2, 'RESOURCE_LIMIT');
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
