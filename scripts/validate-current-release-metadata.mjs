@@ -83,6 +83,12 @@ assert.ok(
   'An older Store confirmation must not become the current Store version',
 );
 assert.match(status.windowsStore.lastConfirmedAt, date);
+assert.equal(status.windowsStore.productId, '9n3m18z50vm5');
+assert.equal(
+  status.windowsStore.url,
+  `https://apps.microsoft.com/detail/${status.windowsStore.productId}`,
+  'The Store badge and its direct link must identify the same Studio listing',
+);
 for (const platform of ['ojs', 'omp']) {
   const plugin = status.plugins[platform];
   assert.match(plugin.version, semver);
