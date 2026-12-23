@@ -53,6 +53,9 @@
   "sidebar.tutorialSidebar.category.Governance.link.generated-index.description": {
     "message": "Az OMI-specifikációk felhatalmazását, ütemtervét, érettségét, verziózását, szerzőségét, azonosságát és karbantartását szabályozó irányelvek."
   },
+  "sidebar.tutorialSidebar.doc.Why do we need OMI?": {
+    "message": "Miért van szükség az OMI-ra?"
+  },
   "sidebar.tutorialSidebar.doc.Vision": {
     "message": "Jövőkép"
   },

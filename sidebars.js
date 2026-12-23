@@ -12,6 +12,7 @@ const sidebars = {
       type: 'category', label: 'Introduction', collapsible: true, collapsed: false,
       link: {type: 'generated-index', title: 'Introduction', description: 'The purpose, vision, and high-level architecture of the Open Manuscript Initiative.', slug: '/category/introduction'},
       items: [
+        {type: 'doc', id: 'why-omi', label: 'Why do we need OMI?'},
         {type: 'doc', id: 'vision', label: 'Vision'},
         {type: 'doc', id: 'contribute', label: 'Contribute'},
         {type: 'doc', id: 'foundations/architecture-map', label: 'Architecture Overview'},

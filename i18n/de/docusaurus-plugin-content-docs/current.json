@@ -53,6 +53,9 @@
   "sidebar.tutorialSidebar.category.Governance.link.generated-index.description": {
     "message": "Richtlinien zu Autorität, Fahrplan, Reifegrad, Versionierung, Autorschaft, Identität und Pflege der OMI-Spezifikationen."
   },
+  "sidebar.tutorialSidebar.doc.Why do we need OMI?": {
+    "message": "Warum brauchen wir OMI?"
+  },
   "sidebar.tutorialSidebar.doc.Vision": {
     "message": "Vision"
   },
