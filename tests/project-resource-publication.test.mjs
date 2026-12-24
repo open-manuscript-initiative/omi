@@ -1057,3 +1057,45 @@ test('SPEC-360: matrix impact limits positions, rejects descriptor changes and n
   record.decisionText = record.decisionText.replace('approve', 'reject');
   assert.equal(check().code, 'PUBLICATION_NOT_APPROVED');
 });
+
+test('SPEC-350/360: row-order-v1 distinguishes complete row permutations from selected edits', () => {
+  const cases = JSON.parse(readFileSync(new URL('./project-publication/row-order-v1.json', import.meta.url), 'utf8'));
+  assert.equal(cases.length, 10);
+  for (const sample of cases) {
+    const { output, evidence } = studioPairs.find(p => p.name === sample.pair);
+    const project = JSON.parse(JSON.parse(evidence).sourceText);
+    const data = project.resources[0].inline;
+    const [a, b] = data.rows;
+    [a.values, b.values] = [b.values, a.values];
+    for (const [r, c, value] of sample.edits) {
+      if (r === 0) data.columns[c].label = value;
+      else data.rows[r - 1].values[data.columns[c].id] = value;
+    }
+    if (sample.chartType) data.chartType = sample.chartType;
+    const result = compareStudioSourceImpact(Buffer.from(output), Buffer.from(evidence), encode(project));
+    assert.equal(result.code, 'SOURCE_IMPACT');
+    assert.equal(result.approvalGranted, false);
+    assert.equal(result.sourceChanged, true);
+    assert.equal(result.impact.kind, 'matrix');
+    assert.equal(result.impact.rowOrderOnly, sample.orderOnly ? true : undefined);
+    assert.ok(result.impact.changedCells > 0);
+    assert.doesNotMatch(JSON.stringify(result), /PRIVATE|WITHHELD|synthetic|Place|002\.00|1,25/);
+  }
+});
+
+test('SPEC-360: numeric tokens, types and units are significant even after a row swap', () => {
+  const [source, output, decision] = scenario({ type: 'table' });
+  const evidence = encode({ format: 'omi-private-publication-review', version: '0.1.0',
+    sourceText: source.toString(), decisionText: decision.toString() });
+  const current = JSON.parse(source);
+  const data = table(current);
+  const [a, b] = data.rows;
+  [a.values, b.values] = [b.values, a.values];
+  const check = (text = JSON.stringify(current)) =>
+    compareStudioSourceImpact(output, evidence, Buffer.from(text)).impact;
+  assert.equal(check().rowOrderOnly, true);
+  for (const token of ['-6.0', '"-6"', '-6.00000000000000001'])
+    assert.equal(check(JSON.stringify(current).replace('"internal-y":-6', '"internal-y":' + token)).rowOrderOnly, undefined);
+  data.columns[0].unit = 'mm';
+  assert.equal(check().rowOrderOnly, undefined);
+});

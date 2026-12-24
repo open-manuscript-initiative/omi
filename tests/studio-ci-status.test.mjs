@@ -70,3 +70,20 @@ test('a partial, malformed, duplicate or wrong-attempt exchange cannot supply a 
   assert.equal(status([exchange({ name: 'Resolve OMI publication reference', conclusion: 'failure' })]), 'non-success');
   assert.equal(status(job('success', 'OMI-SPEC-360 | research-project')), 'not-run');
 });
+
+test('SPEC-350: row-order-v1 needs its own successful observation on the same exchange', () => {
+  const base = exchange().steps[0];
+  const order = { ...base, name: 'Compare selected row order with OMI v1' };
+  const read = (steps, extra = {}) => report(run(20, main), null, [exchange({ steps, ...extra })], [])
+    .publicationExchange.current.rowOrderV1;
+  assert.equal(read([base]), undefined);
+  assert.equal(read([base, order]), 'passed');
+  assert.equal(read([order]), 'unknown');
+  assert.equal(read([base, order, order]), 'unknown');
+  assert.equal(read([base, { ...order, name: order.name + '0' }]), undefined);
+  assert.equal(read([base, order], { run_attempt: 2 }), undefined);
+  assert.equal(read([base, order], { head_sha: prior }), undefined);
+  assert.equal(read([base, order], { conclusion: 'failure' }), 'unknown');
+  assert.equal(read([base, { ...order, conclusion: 'skipped' }]), 'skipped');
+  assert.equal(read([base, { ...order, conclusion: 'failure' }], { conclusion: 'failure' }), 'non-success');
+});
