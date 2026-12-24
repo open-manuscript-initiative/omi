@@ -121,7 +121,7 @@ jobs:
           echo "Studio $(git -C studio rev-parse HEAD) / OMI $(git -C omi rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
           npm ci --prefix studio --ignore-scripts --no-audit --no-fund
           npm ci --prefix omi --ignore-scripts --no-audit --no-fund
-          for name in public-row-comparison public-chart-comparison public-record-comparison fingerprint-mismatches source-impact result-source-impact; do
+          for name in public-row-comparison public-chart-comparison public-record-comparison fingerprint-mismatches source-impact result-source-impact row-order-v1; do
             cmp -s "studio/tests/fixtures/$name.json" "omi/tests/project-publication/$name.json" || { echo "::error::Fixture drift in $name"; exit 1; }
           done
           (cd studio && node --experimental-strip-types --import ./tests/register-ts-extension-loader.mjs tests/fixtures/studio-publication-pairs.ts) |
@@ -129,6 +129,12 @@ jobs:
       - name: Verify the byte-identical pairs and negative cases
         working-directory: omi
         run: node --test tests/project-publication.test.mjs tests/project-resource-publication.test.mjs
+
+      - name: Compare selected row order with Studio and OMI v1
+        working-directory: studio
+        env:
+          OMI_COMPARE_ROW_ORDER: '1'
+        run: node --test --experimental-strip-types --import ./tests/register-ts-extension-loader.mjs tests/research-publication.test.ts
 
   project-graph:
     name: SPEC-360 graph records, fields, items and Studio readback
