@@ -1,7 +1,7 @@
 {
   "format": 1,
   "from": "82d41af73c1a926bbbe94c3a36a5c58d708e93eb",
-  "through": "c30bca50e0084eb46a016b443e1d52cb66a991f8",
+  "through": "b5a4b49bb262f9a9aca0b12c5b9029d82e0fb087",
   "revisions": [
     {
       "commit": "72bbfcc6ef587c8bdf710d0951b60b347145cbe6",
@@ -321,6 +321,23 @@
         "tests/code-tools.test.mjs"
       ],
       "unknown": []
+    },
+    {
+      "commit": "b5a4b49bb262f9a9aca0b12c5b9029d82e0fb087",
+      "files": 36,
+      "unmatched": [
+        ".github/workflows/ci.yml",
+        "e2e/code-checks.spec.ts",
+        "scripts/code-tools/Dockerfile",
+        "scripts/code-tools/README.md",
+        "scripts/code-tools/bridge.mjs",
+        "scripts/code-tools/guest.mjs",
+        "scripts/code-tools/lsp.mjs",
+        "scripts/code-tools/servers.json",
+        "scripts/code-tools/smoke.mjs",
+        "src/i18n/codeTools.ts"
+      ],
+      "unknown": []
     }
   ],
   "models": [
@@ -387,6 +404,15 @@
           "references": [],
           "tests": [],
           "candidates": []
+        },
+        {
+          "commit": "b5a4b49bb262f9a9aca0b12c5b9029d82e0fb087",
+          "paths": [
+            "src/model/projectPackages.ts"
+          ],
+          "references": [],
+          "tests": [],
+          "candidates": []
         }
       ]
     },
@@ -422,6 +448,13 @@
           "via": [
             "OMI-SPEC-100"
           ]
+        },
+        {
+          "commit": "b5a4b49bb262f9a9aca0b12c5b9029d82e0fb087",
+          "via": [
+            "OMI-SPEC-100",
+            "OMI-SPEC-120"
+          ]
         }
       ]
     },
@@ -437,6 +470,15 @@
           "references": [
             "OMI-SPEC-120"
           ],
+          "tests": [],
+          "candidates": []
+        },
+        {
+          "commit": "b5a4b49bb262f9a9aca0b12c5b9029d82e0fb087",
+          "paths": [
+            "scripts/code-tools/project-lsp/semantic.mjs"
+          ],
+          "references": [],
           "tests": [],
           "candidates": []
         }
@@ -474,6 +516,13 @@
           "via": [
             "OMI-SPEC-100"
           ]
+        },
+        {
+          "commit": "b5a4b49bb262f9a9aca0b12c5b9029d82e0fb087",
+          "via": [
+            "OMI-SPEC-100",
+            "OMI-SPEC-120"
+          ]
         }
       ]
     },
@@ -491,6 +540,12 @@
           ],
           "tests": [],
           "candidates": []
+        },
+        {
+          "commit": "b5a4b49bb262f9a9aca0b12c5b9029d82e0fb087",
+          "via": [
+            "OMI-SPEC-120"
+          ]
         }
       ]
     },
@@ -508,6 +563,12 @@
           ],
           "tests": [],
           "candidates": []
+        },
+        {
+          "commit": "b5a4b49bb262f9a9aca0b12c5b9029d82e0fb087",
+          "via": [
+            "OMI-SPEC-120"
+          ]
         }
       ]
     },
@@ -555,6 +616,13 @@
           "via": [
             "OMI-SPEC-100"
           ]
+        },
+        {
+          "commit": "b5a4b49bb262f9a9aca0b12c5b9029d82e0fb087",
+          "via": [
+            "OMI-SPEC-100",
+            "OMI-SPEC-120"
+          ]
         }
       ]
     },
@@ -596,6 +664,13 @@
           "commit": "c30bca50e0084eb46a016b443e1d52cb66a991f8",
           "via": [
             "OMI-SPEC-100"
+          ]
+        },
+        {
+          "commit": "b5a4b49bb262f9a9aca0b12c5b9029d82e0fb087",
+          "via": [
+            "OMI-SPEC-100",
+            "OMI-SPEC-120"
           ]
         }
       ]
@@ -648,6 +723,13 @@
           "via": [
             "OMI-SPEC-100"
           ]
+        },
+        {
+          "commit": "b5a4b49bb262f9a9aca0b12c5b9029d82e0fb087",
+          "via": [
+            "OMI-SPEC-100",
+            "OMI-SPEC-120"
+          ]
         }
       ]
     },
@@ -689,6 +771,13 @@
           "commit": "c30bca50e0084eb46a016b443e1d52cb66a991f8",
           "via": [
             "OMI-SPEC-100"
+          ]
+        },
+        {
+          "commit": "b5a4b49bb262f9a9aca0b12c5b9029d82e0fb087",
+          "via": [
+            "OMI-SPEC-100",
+            "OMI-SPEC-120"
           ]
         }
       ]
@@ -897,6 +986,12 @@
           ],
           "tests": [],
           "candidates": []
+        },
+        {
+          "commit": "b5a4b49bb262f9a9aca0b12c5b9029d82e0fb087",
+          "via": [
+            "OMI-SPEC-120"
+          ]
         }
       ]
     },
@@ -914,6 +1009,12 @@
           ],
           "tests": [],
           "candidates": []
+        },
+        {
+          "commit": "b5a4b49bb262f9a9aca0b12c5b9029d82e0fb087",
+          "via": [
+            "OMI-SPEC-120"
+          ]
         }
       ]
     },
@@ -948,6 +1049,12 @@
           ],
           "tests": [],
           "candidates": []
+        },
+        {
+          "commit": "b5a4b49bb262f9a9aca0b12c5b9029d82e0fb087",
+          "via": [
+            "OMI-SPEC-120"
+          ]
         }
       ]
     },
@@ -1315,6 +1422,12 @@
           "via": [
             "OMI-SPEC-100"
           ]
+        },
+        {
+          "commit": "b5a4b49bb262f9a9aca0b12c5b9029d82e0fb087",
+          "via": [
+            "OMI-SPEC-100"
+          ]
         }
       ]
     },
@@ -1414,6 +1527,12 @@
         },
         {
           "commit": "c30bca50e0084eb46a016b443e1d52cb66a991f8",
+          "via": [
+            "OMI-SPEC-100"
+          ]
+        },
+        {
+          "commit": "b5a4b49bb262f9a9aca0b12c5b9029d82e0fb087",
           "via": [
             "OMI-SPEC-100"
           ]
@@ -2108,6 +2227,12 @@
           "via": [
             "OMI-SPEC-100"
           ]
+        },
+        {
+          "commit": "b5a4b49bb262f9a9aca0b12c5b9029d82e0fb087",
+          "via": [
+            "OMI-SPEC-100"
+          ]
         }
       ]
     },
@@ -2409,6 +2534,18 @@
             "tests/local-code-execution.test.ts"
           ],
           "candidates": []
+        },
+        {
+          "commit": "b5a4b49bb262f9a9aca0b12c5b9029d82e0fb087",
+          "paths": [
+            "src/components/code/runtime/toolchain.ts",
+            "tests/local-code-execution.test.ts"
+          ],
+          "references": [],
+          "tests": [
+            "tests/local-code-execution.test.ts"
+          ],
+          "candidates": []
         }
       ]
     },
@@ -2466,6 +2603,13 @@
           "commit": "c30bca50e0084eb46a016b443e1d52cb66a991f8",
           "via": [
             "OMI-SPEC-100"
+          ]
+        },
+        {
+          "commit": "b5a4b49bb262f9a9aca0b12c5b9029d82e0fb087",
+          "via": [
+            "OMI-SPEC-100",
+            "OMI-SPEC-120"
           ]
         }
       ]
@@ -2546,6 +2690,12 @@
         },
         {
           "commit": "c30bca50e0084eb46a016b443e1d52cb66a991f8",
+          "via": [
+            "OMI-SPEC-100"
+          ]
+        },
+        {
+          "commit": "b5a4b49bb262f9a9aca0b12c5b9029d82e0fb087",
           "via": [
             "OMI-SPEC-100"
           ]
@@ -3723,6 +3873,41 @@
           ],
           "references": [],
           "tests": [],
+          "candidates": []
+        },
+        {
+          "commit": "b5a4b49bb262f9a9aca0b12c5b9029d82e0fb087",
+          "paths": [
+            "scripts/code-tools/project-lsp/compiler.mjs",
+            "scripts/code-tools/project-lsp/compiler/.gitignore",
+            "scripts/code-tools/project-lsp/compiler/Types.cs",
+            "scripts/code-tools/project-lsp/compiler/Types.java",
+            "scripts/code-tools/project-lsp/compiler/build.mjs",
+            "scripts/code-tools/project-lsp/examples.mjs",
+            "scripts/code-tools/project-lsp/index.mjs",
+            "scripts/code-tools/project-lsp/languages.mjs",
+            "scripts/code-tools/project-lsp/observe.mjs",
+            "scripts/code-tools/project-lsp/package-lock.json",
+            "scripts/code-tools/project-lsp/package.json",
+            "scripts/code-tools/project-lsp/packages.d.mts",
+            "scripts/code-tools/project-lsp/packages.mjs",
+            "scripts/code-tools/project-lsp/project.test.mjs",
+            "scripts/code-tools/project-lsp/resolve.mjs",
+            "scripts/code-tools/project-lsp/semantic.mjs",
+            "scripts/code-tools/project-lsp/server.mjs",
+            "scripts/code-tools/project-lsp/sql.mjs",
+            "scripts/code-tools/project-lsp/type-rules.mjs",
+            "src/components/code/CodeEditor.tsx",
+            "src/components/code/ToolchainPanel.tsx",
+            "src/components/code/checks/complete.ts",
+            "src/components/code/checks/runtimeCompletion.ts",
+            "src/components/code/runtime/toolchain.ts",
+            "src/model/projectPackages.ts"
+          ],
+          "references": [],
+          "tests": [
+            "scripts/code-tools/project-lsp/project.test.mjs"
+          ],
           "candidates": []
         }
       ]
