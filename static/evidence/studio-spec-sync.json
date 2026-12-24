@@ -1,7 +1,7 @@
 {
   "format": 1,
   "from": "82d41af73c1a926bbbe94c3a36a5c58d708e93eb",
-  "through": "92eeef8ddafd6ec5cff397026ddac510c88e465b",
+  "through": "c30bca50e0084eb46a016b443e1d52cb66a991f8",
   "revisions": [
     {
       "commit": "72bbfcc6ef587c8bdf710d0951b60b347145cbe6",
@@ -280,6 +280,47 @@
         "tests/fixtures/row-order-v1.json"
       ],
       "unknown": []
+    },
+    {
+      "commit": "5aa718e9b30855df33336cf99ffb681bceceffaa",
+      "files": 58,
+      "unmatched": [
+        ".github/workflows/ci.yml",
+        "e2e/code-checks.spec.ts",
+        "package.json",
+        "scripts/code-tools/Dockerfile",
+        "scripts/code-tools/README.md",
+        "scripts/code-tools/bridge.mjs",
+        "scripts/code-tools/guest.mjs",
+        "scripts/code-tools/lsp.mjs",
+        "scripts/code-tools/servers.json",
+        "scripts/code-tools/smoke.mjs",
+        "src/i18n/codeTools.ts",
+        "src/i18n/development.ts",
+        "src/i18n/sourceSearch.ts",
+        "tests/code-checks.test.ts",
+        "tests/code-tools.test.mjs",
+        "tests/native-network/picker.py",
+        "tests/native-network/test_picker.py"
+      ],
+      "unknown": []
+    },
+    {
+      "commit": "c30bca50e0084eb46a016b443e1d52cb66a991f8",
+      "files": 16,
+      "unmatched": [
+        "e2e/code-checks.spec.ts",
+        "scripts/code-tools/Dockerfile",
+        "scripts/code-tools/README.md",
+        "scripts/code-tools/guest.mjs",
+        "scripts/code-tools/lsp.mjs",
+        "scripts/code-tools/runners.mjs",
+        "scripts/code-tools/servers.json",
+        "scripts/code-tools/smoke.mjs",
+        "src/i18n/codeTools.ts",
+        "tests/code-tools.test.mjs"
+      ],
+      "unknown": []
     }
   ],
   "models": [
@@ -323,6 +364,29 @@
           "references": [],
           "tests": [],
           "candidates": []
+        },
+        {
+          "commit": "5aa718e9b30855df33336cf99ffb681bceceffaa",
+          "paths": [
+            "src/model/projectRegex.ts",
+            "src/model/projectSearch.ts",
+            "src/model/projectSearchNavigation.ts",
+            "src/model/projectSearchPresets.ts",
+            "src/model/projectSearchScope.ts",
+            "src/model/runRecord.ts"
+          ],
+          "references": [],
+          "tests": [],
+          "candidates": []
+        },
+        {
+          "commit": "c30bca50e0084eb46a016b443e1d52cb66a991f8",
+          "paths": [
+            "src/model/runRecord.ts"
+          ],
+          "references": [],
+          "tests": [],
+          "candidates": []
         }
       ]
     },
@@ -343,6 +407,18 @@
         },
         {
           "commit": "6ca487e410b45b36c90a69cbe13f0212570950d7",
+          "via": [
+            "OMI-SPEC-100"
+          ]
+        },
+        {
+          "commit": "5aa718e9b30855df33336cf99ffb681bceceffaa",
+          "via": [
+            "OMI-SPEC-100"
+          ]
+        },
+        {
+          "commit": "c30bca50e0084eb46a016b443e1d52cb66a991f8",
           "via": [
             "OMI-SPEC-100"
           ]
@@ -383,6 +459,18 @@
         },
         {
           "commit": "6ca487e410b45b36c90a69cbe13f0212570950d7",
+          "via": [
+            "OMI-SPEC-100"
+          ]
+        },
+        {
+          "commit": "5aa718e9b30855df33336cf99ffb681bceceffaa",
+          "via": [
+            "OMI-SPEC-100"
+          ]
+        },
+        {
+          "commit": "c30bca50e0084eb46a016b443e1d52cb66a991f8",
           "via": [
             "OMI-SPEC-100"
           ]
@@ -452,6 +540,21 @@
           "references": [],
           "tests": [],
           "candidates": []
+        },
+        {
+          "commit": "5aa718e9b30855df33336cf99ffb681bceceffaa",
+          "paths": [
+            "src/components/code/LineHistory.tsx"
+          ],
+          "references": [],
+          "tests": [],
+          "candidates": []
+        },
+        {
+          "commit": "c30bca50e0084eb46a016b443e1d52cb66a991f8",
+          "via": [
+            "OMI-SPEC-100"
+          ]
         }
       ]
     },
@@ -480,6 +583,19 @@
           "commit": "dd173b01d66d6cfe39ae6f422850abfd2a00ec16",
           "via": [
             "OMI-SPEC-160"
+          ]
+        },
+        {
+          "commit": "5aa718e9b30855df33336cf99ffb681bceceffaa",
+          "via": [
+            "OMI-SPEC-100",
+            "OMI-SPEC-160"
+          ]
+        },
+        {
+          "commit": "c30bca50e0084eb46a016b443e1d52cb66a991f8",
+          "via": [
+            "OMI-SPEC-100"
           ]
         }
       ]
@@ -520,6 +636,18 @@
           "via": [
             "OMI-SPEC-100"
           ]
+        },
+        {
+          "commit": "5aa718e9b30855df33336cf99ffb681bceceffaa",
+          "via": [
+            "OMI-SPEC-100"
+          ]
+        },
+        {
+          "commit": "c30bca50e0084eb46a016b443e1d52cb66a991f8",
+          "via": [
+            "OMI-SPEC-100"
+          ]
         }
       ]
     },
@@ -548,6 +676,19 @@
           "commit": "dd173b01d66d6cfe39ae6f422850abfd2a00ec16",
           "via": [
             "OMI-SPEC-160"
+          ]
+        },
+        {
+          "commit": "5aa718e9b30855df33336cf99ffb681bceceffaa",
+          "via": [
+            "OMI-SPEC-100",
+            "OMI-SPEC-160"
+          ]
+        },
+        {
+          "commit": "c30bca50e0084eb46a016b443e1d52cb66a991f8",
+          "via": [
+            "OMI-SPEC-100"
           ]
         }
       ]
@@ -733,6 +874,12 @@
           "references": [],
           "tests": [],
           "candidates": []
+        },
+        {
+          "commit": "5aa718e9b30855df33336cf99ffb681bceceffaa",
+          "via": [
+            "OMI-SPEC-160"
+          ]
         }
       ]
     },
@@ -1156,6 +1303,18 @@
             "tests/research-publication.test.ts"
           ],
           "candidates": []
+        },
+        {
+          "commit": "5aa718e9b30855df33336cf99ffb681bceceffaa",
+          "via": [
+            "OMI-SPEC-100"
+          ]
+        },
+        {
+          "commit": "c30bca50e0084eb46a016b443e1d52cb66a991f8",
+          "via": [
+            "OMI-SPEC-100"
+          ]
         }
       ]
     },
@@ -1246,6 +1405,18 @@
             "tests/fixtures/fingerprint-mismatches.json"
           ],
           "candidates": []
+        },
+        {
+          "commit": "5aa718e9b30855df33336cf99ffb681bceceffaa",
+          "via": [
+            "OMI-SPEC-100"
+          ]
+        },
+        {
+          "commit": "c30bca50e0084eb46a016b443e1d52cb66a991f8",
+          "via": [
+            "OMI-SPEC-100"
+          ]
         }
       ]
     },
@@ -1922,6 +2093,21 @@
           "via": [
             "OMI-SPEC-350"
           ]
+        },
+        {
+          "commit": "5aa718e9b30855df33336cf99ffb681bceceffaa",
+          "paths": [
+            "src/integrations/github/client.ts"
+          ],
+          "references": [],
+          "tests": [],
+          "candidates": []
+        },
+        {
+          "commit": "c30bca50e0084eb46a016b443e1d52cb66a991f8",
+          "via": [
+            "OMI-SPEC-100"
+          ]
         }
       ]
     },
@@ -2192,6 +2378,37 @@
             "OMI-SPEC-350",
             "OMI-SPEC-230"
           ]
+        },
+        {
+          "commit": "5aa718e9b30855df33336cf99ffb681bceceffaa",
+          "paths": [
+            "src/components/code/checks/dataSymbols.worker.ts",
+            "src/components/code/runtime/execute.ts",
+            "src/components/code/runtime/liveRun.ts",
+            "src/components/code/runtime/localRun.ts",
+            "src/components/code/runtime/protocol.ts",
+            "src/components/code/runtime/rStatistics.ts",
+            "src/components/code/runtime/sqlPlan.ts",
+            "src/components/code/runtime/toolchain.ts",
+            "tests/local-code-execution.test.ts"
+          ],
+          "references": [],
+          "tests": [
+            "tests/local-code-execution.test.ts"
+          ],
+          "candidates": []
+        },
+        {
+          "commit": "c30bca50e0084eb46a016b443e1d52cb66a991f8",
+          "paths": [
+            "src/components/code/runtime/toolchain.ts",
+            "tests/local-code-execution.test.ts"
+          ],
+          "references": [],
+          "tests": [
+            "tests/local-code-execution.test.ts"
+          ],
+          "candidates": []
         }
       ]
     },
@@ -2236,6 +2453,19 @@
           "commit": "dd173b01d66d6cfe39ae6f422850abfd2a00ec16",
           "via": [
             "OMI-SPEC-160"
+          ]
+        },
+        {
+          "commit": "5aa718e9b30855df33336cf99ffb681bceceffaa",
+          "via": [
+            "OMI-SPEC-100",
+            "OMI-SPEC-160"
+          ]
+        },
+        {
+          "commit": "c30bca50e0084eb46a016b443e1d52cb66a991f8",
+          "via": [
+            "OMI-SPEC-100"
           ]
         }
       ]
@@ -2304,6 +2534,18 @@
         },
         {
           "commit": "6ca487e410b45b36c90a69cbe13f0212570950d7",
+          "via": [
+            "OMI-SPEC-100"
+          ]
+        },
+        {
+          "commit": "5aa718e9b30855df33336cf99ffb681bceceffaa",
+          "via": [
+            "OMI-SPEC-100"
+          ]
+        },
+        {
+          "commit": "c30bca50e0084eb46a016b443e1d52cb66a991f8",
           "via": [
             "OMI-SPEC-100"
           ]
@@ -3420,6 +3662,67 @@
           "tests": [
             "tests/research-publication.test.ts"
           ],
+          "candidates": []
+        },
+        {
+          "commit": "5aa718e9b30855df33336cf99ffb681bceceffaa",
+          "paths": [
+            "e2e/project-github.spec.ts",
+            "src/components/code/BookmarkPanel.tsx",
+            "src/components/code/CodeEditor.css",
+            "src/components/code/CodeEditor.tsx",
+            "src/components/code/LineHistory.tsx",
+            "src/components/code/ProjectGitHub.tsx",
+            "src/components/code/SplitEditor.tsx",
+            "src/components/code/ToolchainPanel.tsx",
+            "src/components/code/bookmarks.ts",
+            "src/components/code/checks/ProjectGuidePanel.tsx",
+            "src/components/code/checks/ProjectTests.tsx",
+            "src/components/code/checks/SearchPresets.tsx",
+            "src/components/code/checks/SourceSearch.tsx",
+            "src/components/code/checks/SqlPlan.tsx",
+            "src/components/code/checks/TracePanel.tsx",
+            "src/components/code/checks/complete.ts",
+            "src/components/code/checks/dataSymbols.ts",
+            "src/components/code/checks/dataSymbols.worker.ts",
+            "src/components/code/checks/projectCases.ts",
+            "src/components/code/checks/projectGuide.ts",
+            "src/components/code/checks/rSyntax.ts",
+            "src/components/code/checks/useCodeChecks.tsx",
+            "src/components/code/checks/usePattern.ts",
+            "src/components/code/runtime/execute.ts",
+            "src/components/code/runtime/liveRun.ts",
+            "src/components/code/runtime/localRun.ts",
+            "src/components/code/runtime/protocol.ts",
+            "src/components/code/runtime/rStatistics.ts",
+            "src/components/code/runtime/sqlPlan.ts",
+            "src/components/code/runtime/toolchain.ts",
+            "src/components/code/useCodeEditor.tsx",
+            "src/components/code/useLocalRun.tsx",
+            "src/model/projectRegex.ts",
+            "src/model/projectSearch.ts",
+            "src/model/projectSearchNavigation.ts",
+            "src/model/projectSearchPresets.ts",
+            "src/model/projectSearchScope.ts",
+            "tests/code-editor.test.ts"
+          ],
+          "references": [],
+          "tests": [
+            "e2e/project-github.spec.ts",
+            "tests/code-editor.test.ts"
+          ],
+          "candidates": []
+        },
+        {
+          "commit": "c30bca50e0084eb46a016b443e1d52cb66a991f8",
+          "paths": [
+            "src/components/code/ToolchainPanel.tsx",
+            "src/components/code/runtime/toolchain.ts",
+            "src/components/code/useLocalRun.tsx",
+            "src/i18n/codeEditor.ts"
+          ],
+          "references": [],
+          "tests": [],
           "candidates": []
         }
       ]
