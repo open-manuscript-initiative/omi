@@ -103,3 +103,21 @@ implementation evidence for REQ-PRJ-021/022 using the reporting principles
 of REQ-CON-013–017 and 025. It does not update the accepted editorial
 cursor, certify conformance or change a Draft. The reciprocal OMI job
 is reported in Core model review and does not replace the Studio result.
+
+### Evidence for a selected-row comparison
+
+The experimental `row-order-v1` observation concerns one SPEC-360 operation.
+It compares Studio's local source-impact check with the OMI reader using
+synthetic result tables and charts (resource schema version 1). The ten
+cases in `tests/project-publication/row-order-v1.json` start from the named
+Studio pairs, exchange the two rows' values, then apply zero-based edits
+including the header at row zero. The chart type may also change.
+
+The collector binds `Compare selected row order with OMI v1` to the Studio commit, workflow run,
+attempt, job and OMI revision of the publication exchange. A pass requires
+the baseline exchange and the distinct v1 step to succeed. The optional\n`rowOrderV1` field is absent from legacy observations. A prior run,
+missing step or skipped comparison supplies no pass. The website presents
+this observation separately so a successful baseline cannot stand in for
+it. This is partial self-assessment under REQ-CON-025 and 039–041. It does
+not establish full requirement coverage, independent certification, author
+consent or the behaviour of a particular device.

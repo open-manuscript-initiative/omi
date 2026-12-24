@@ -341,24 +341,6 @@ records separately. A modified plan digest invalidates the earlier binding.
 Both profiles account for submitted cases only. They leave the runner’s
 identity, observation provenance and physical testing to separate assessment.
 
-### 17.3 Evidence for a selected-row comparison
-
-The experimental `row-order-v1` observation concerns one SPEC-360 operation.
-It compares Studio's local source-impact check with the OMI reader using
-synthetic result tables and charts (resource schema version 1). The ten
-cases in `tests/project-publication/row-order-v1.json` start from the named
-Studio pairs, exchange the two rows' values, then apply zero-based edits
-including the header at row zero. The chart type may also change.
-
-The collector binds the named step to the Studio commit, workflow run,
-attempt, job and OMI revision of the publication exchange. A pass requires
-the baseline exchange and the distinct v1 step to succeed. A prior run,
-missing step or skipped comparison supplies no pass. The website presents
-this observation separately so a successful baseline cannot stand in for
-it. This is partial self-assessment under REQ-CON-025 and 039–041. It does
-not establish full requirement coverage, independent certification, author
-consent or the behaviour of a particular device.
-
 ## 18. Normative references
 
 - [OMI-SPEC-000 — Core Principles](https://openmanuscript.org/docs/foundations/core-principles/)
