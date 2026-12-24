@@ -1,7 +1,7 @@
 {
   "format": 1,
   "from": "82d41af73c1a926bbbe94c3a36a5c58d708e93eb",
-  "through": "19b6b78b4ad1ebe8dd8bdfd0da907301a90a511c",
+  "through": "92eeef8ddafd6ec5cff397026ddac510c88e465b",
   "revisions": [
     {
       "commit": "72bbfcc6ef587c8bdf710d0951b60b347145cbe6",
@@ -246,6 +246,39 @@
       "commit": "19b6b78b4ad1ebe8dd8bdfd0da907301a90a511c",
       "files": 7,
       "unmatched": [],
+      "unknown": []
+    },
+    {
+      "commit": "83c04321c6578cf9cdb121b08c056bdc8e86bd0c",
+      "files": 7,
+      "unmatched": [
+        "tests/fixtures/source-impact.json"
+      ],
+      "unknown": []
+    },
+    {
+      "commit": "5612cca0bab75bd4ff564954d28fc269b2b84a46",
+      "files": 7,
+      "unmatched": [
+        "tests/fixtures/result-source-impact.json"
+      ],
+      "unknown": []
+    },
+    {
+      "commit": "bfc24f70d58cdedc834431e46c689dd80436f7cb",
+      "files": 9,
+      "unmatched": [
+        ".github/workflows/omi-spec-observations.yml"
+      ],
+      "unknown": []
+    },
+    {
+      "commit": "92eeef8ddafd6ec5cff397026ddac510c88e465b",
+      "files": 8,
+      "unmatched": [
+        ".github/workflows/omi-spec-observations.yml",
+        "tests/fixtures/row-order-v1.json"
+      ],
       "unknown": []
     }
   ],
@@ -673,6 +706,33 @@
           "references": [],
           "tests": [],
           "candidates": []
+        },
+        {
+          "commit": "83c04321c6578cf9cdb121b08c056bdc8e86bd0c",
+          "paths": [
+            "src/modules/researchPublication/review.ts"
+          ],
+          "references": [],
+          "tests": [],
+          "candidates": []
+        },
+        {
+          "commit": "5612cca0bab75bd4ff564954d28fc269b2b84a46",
+          "paths": [
+            "src/modules/researchPublication/review.ts"
+          ],
+          "references": [],
+          "tests": [],
+          "candidates": []
+        },
+        {
+          "commit": "bfc24f70d58cdedc834431e46c689dd80436f7cb",
+          "paths": [
+            "src/modules/researchPublication/review.ts"
+          ],
+          "references": [],
+          "tests": [],
+          "candidates": []
         }
       ]
     },
@@ -1024,6 +1084,71 @@
             "src/modules/researchPublication/ResearchPublicationPanel.tsx",
             "src/modules/researchPublication/copy.ts",
             "src/modules/researchPublication/review.ts",
+            "tests/research-publication.test.ts"
+          ],
+          "references": [],
+          "tests": [
+            "tests/research-publication.test.ts"
+          ],
+          "candidates": []
+        },
+        {
+          "commit": "83c04321c6578cf9cdb121b08c056bdc8e86bd0c",
+          "paths": [
+            "docs/research-publication.md",
+            "src/modules/researchPublication/ResearchPublicationPanel.tsx",
+            "src/modules/researchPublication/copy.ts",
+            "src/modules/researchPublication/review.ts",
+            "tests/research-publication.test.ts"
+          ],
+          "references": [],
+          "tests": [
+            "tests/research-publication.test.ts"
+          ],
+          "candidates": []
+        },
+        {
+          "commit": "5612cca0bab75bd4ff564954d28fc269b2b84a46",
+          "paths": [
+            "docs/research-publication.md",
+            "src/modules/researchPublication/ResearchPublicationPanel.tsx",
+            "src/modules/researchPublication/copy.ts",
+            "src/modules/researchPublication/outputDifference.ts",
+            "src/modules/researchPublication/review.ts",
+            "tests/research-publication.test.ts"
+          ],
+          "references": [],
+          "tests": [
+            "tests/research-publication.test.ts"
+          ],
+          "candidates": []
+        },
+        {
+          "commit": "bfc24f70d58cdedc834431e46c689dd80436f7cb",
+          "paths": [
+            "docs/research-publication.md",
+            "scripts/check-publication-exchange.mjs",
+            "src/modules/researchPublication/ResearchPublicationPanel.tsx",
+            "src/modules/researchPublication/copy.ts",
+            "src/modules/researchPublication/review.ts",
+            "tests/fixtures/studio-publication-pairs.ts",
+            "tests/research-publication.test.ts"
+          ],
+          "references": [],
+          "tests": [
+            "tests/fixtures/studio-publication-pairs.ts",
+            "tests/research-publication.test.ts"
+          ],
+          "candidates": []
+        },
+        {
+          "commit": "92eeef8ddafd6ec5cff397026ddac510c88e465b",
+          "paths": [
+            "docs/research-publication.md",
+            "src/modules/researchPublication/DifferenceSummary.tsx",
+            "src/modules/researchPublication/ResearchPublicationPanel.tsx",
+            "src/modules/researchPublication/copy.ts",
+            "src/modules/researchPublication/outputDifference.ts",
             "tests/research-publication.test.ts"
           ],
           "references": [],
@@ -1538,6 +1663,52 @@
           "references": [],
           "tests": [],
           "candidates": []
+        },
+        {
+          "commit": "83c04321c6578cf9cdb121b08c056bdc8e86bd0c",
+          "paths": [
+            "src/modules/researchPublication/ResearchPublicationPanel.tsx",
+            "src/modules/researchPublication/copy.ts",
+            "src/modules/researchPublication/review.ts"
+          ],
+          "references": [],
+          "tests": [],
+          "candidates": []
+        },
+        {
+          "commit": "5612cca0bab75bd4ff564954d28fc269b2b84a46",
+          "paths": [
+            "src/modules/researchPublication/ResearchPublicationPanel.tsx",
+            "src/modules/researchPublication/copy.ts",
+            "src/modules/researchPublication/outputDifference.ts",
+            "src/modules/researchPublication/review.ts"
+          ],
+          "references": [],
+          "tests": [],
+          "candidates": []
+        },
+        {
+          "commit": "bfc24f70d58cdedc834431e46c689dd80436f7cb",
+          "paths": [
+            "src/modules/researchPublication/ResearchPublicationPanel.tsx",
+            "src/modules/researchPublication/copy.ts",
+            "src/modules/researchPublication/review.ts"
+          ],
+          "references": [],
+          "tests": [],
+          "candidates": []
+        },
+        {
+          "commit": "92eeef8ddafd6ec5cff397026ddac510c88e465b",
+          "paths": [
+            "src/modules/researchPublication/DifferenceSummary.tsx",
+            "src/modules/researchPublication/ResearchPublicationPanel.tsx",
+            "src/modules/researchPublication/copy.ts",
+            "src/modules/researchPublication/outputDifference.ts"
+          ],
+          "references": [],
+          "tests": [],
+          "candidates": []
         }
       ]
     },
@@ -1724,6 +1895,30 @@
         },
         {
           "commit": "19b6b78b4ad1ebe8dd8bdfd0da907301a90a511c",
+          "via": [
+            "OMI-SPEC-350"
+          ]
+        },
+        {
+          "commit": "83c04321c6578cf9cdb121b08c056bdc8e86bd0c",
+          "via": [
+            "OMI-SPEC-350"
+          ]
+        },
+        {
+          "commit": "5612cca0bab75bd4ff564954d28fc269b2b84a46",
+          "via": [
+            "OMI-SPEC-350"
+          ]
+        },
+        {
+          "commit": "bfc24f70d58cdedc834431e46c689dd80436f7cb",
+          "via": [
+            "OMI-SPEC-350"
+          ]
+        },
+        {
+          "commit": "92eeef8ddafd6ec5cff397026ddac510c88e465b",
           "via": [
             "OMI-SPEC-350"
           ]
@@ -1967,6 +2162,34 @@
           "via": [
             "OMI-SPEC-350",
             "OMI-SPEC-240",
+            "OMI-SPEC-230"
+          ]
+        },
+        {
+          "commit": "83c04321c6578cf9cdb121b08c056bdc8e86bd0c",
+          "via": [
+            "OMI-SPEC-350",
+            "OMI-SPEC-230"
+          ]
+        },
+        {
+          "commit": "5612cca0bab75bd4ff564954d28fc269b2b84a46",
+          "via": [
+            "OMI-SPEC-350",
+            "OMI-SPEC-230"
+          ]
+        },
+        {
+          "commit": "bfc24f70d58cdedc834431e46c689dd80436f7cb",
+          "via": [
+            "OMI-SPEC-350",
+            "OMI-SPEC-230"
+          ]
+        },
+        {
+          "commit": "92eeef8ddafd6ec5cff397026ddac510c88e465b",
+          "via": [
+            "OMI-SPEC-350",
             "OMI-SPEC-230"
           ]
         }
@@ -2506,6 +2729,52 @@
             "src/modules/researchPublication/ResearchPublicationPanel.tsx",
             "src/modules/researchPublication/copy.ts",
             "src/modules/researchPublication/review.ts"
+          ],
+          "references": [],
+          "tests": [],
+          "candidates": []
+        },
+        {
+          "commit": "83c04321c6578cf9cdb121b08c056bdc8e86bd0c",
+          "paths": [
+            "src/modules/researchPublication/ResearchPublicationPanel.tsx",
+            "src/modules/researchPublication/copy.ts",
+            "src/modules/researchPublication/review.ts"
+          ],
+          "references": [],
+          "tests": [],
+          "candidates": []
+        },
+        {
+          "commit": "5612cca0bab75bd4ff564954d28fc269b2b84a46",
+          "paths": [
+            "src/modules/researchPublication/ResearchPublicationPanel.tsx",
+            "src/modules/researchPublication/copy.ts",
+            "src/modules/researchPublication/outputDifference.ts",
+            "src/modules/researchPublication/review.ts"
+          ],
+          "references": [],
+          "tests": [],
+          "candidates": []
+        },
+        {
+          "commit": "bfc24f70d58cdedc834431e46c689dd80436f7cb",
+          "paths": [
+            "src/modules/researchPublication/ResearchPublicationPanel.tsx",
+            "src/modules/researchPublication/copy.ts",
+            "src/modules/researchPublication/review.ts"
+          ],
+          "references": [],
+          "tests": [],
+          "candidates": []
+        },
+        {
+          "commit": "92eeef8ddafd6ec5cff397026ddac510c88e465b",
+          "paths": [
+            "src/modules/researchPublication/DifferenceSummary.tsx",
+            "src/modules/researchPublication/ResearchPublicationPanel.tsx",
+            "src/modules/researchPublication/copy.ts",
+            "src/modules/researchPublication/outputDifference.ts"
           ],
           "references": [],
           "tests": [],
@@ -3080,6 +3349,75 @@
           "references": [],
           "tests": [
             "e2e/genealogy-network.spec.ts",
+            "tests/research-publication.test.ts"
+          ],
+          "candidates": []
+        },
+        {
+          "commit": "83c04321c6578cf9cdb121b08c056bdc8e86bd0c",
+          "paths": [
+            "docs/research-publication.md",
+            "e2e/genealogy-network.spec.ts",
+            "src/modules/researchPublication/ResearchPublicationPanel.tsx",
+            "src/modules/researchPublication/copy.ts",
+            "src/modules/researchPublication/review.ts",
+            "tests/research-publication.test.ts"
+          ],
+          "references": [],
+          "tests": [
+            "e2e/genealogy-network.spec.ts",
+            "tests/research-publication.test.ts"
+          ],
+          "candidates": []
+        },
+        {
+          "commit": "5612cca0bab75bd4ff564954d28fc269b2b84a46",
+          "paths": [
+            "docs/research-publication.md",
+            "src/modules/researchPublication/ResearchPublicationPanel.tsx",
+            "src/modules/researchPublication/copy.ts",
+            "src/modules/researchPublication/outputDifference.ts",
+            "src/modules/researchPublication/review.ts",
+            "tests/research-publication.test.ts"
+          ],
+          "references": [],
+          "tests": [
+            "tests/research-publication.test.ts"
+          ],
+          "candidates": []
+        },
+        {
+          "commit": "bfc24f70d58cdedc834431e46c689dd80436f7cb",
+          "paths": [
+            "docs/research-publication.md",
+            "e2e/genealogy-network.spec.ts",
+            "src/modules/researchPublication/ResearchPublicationPanel.tsx",
+            "src/modules/researchPublication/copy.ts",
+            "src/modules/researchPublication/review.ts",
+            "tests/research-publication.test.ts"
+          ],
+          "references": [
+            "REQ-PRJ-021",
+            "REQ-PRJ-022"
+          ],
+          "tests": [
+            "e2e/genealogy-network.spec.ts",
+            "tests/research-publication.test.ts"
+          ],
+          "candidates": []
+        },
+        {
+          "commit": "92eeef8ddafd6ec5cff397026ddac510c88e465b",
+          "paths": [
+            "docs/research-publication.md",
+            "src/modules/researchPublication/DifferenceSummary.tsx",
+            "src/modules/researchPublication/ResearchPublicationPanel.tsx",
+            "src/modules/researchPublication/copy.ts",
+            "src/modules/researchPublication/outputDifference.ts",
+            "tests/research-publication.test.ts"
+          ],
+          "references": [],
+          "tests": [
             "tests/research-publication.test.ts"
           ],
           "candidates": []
