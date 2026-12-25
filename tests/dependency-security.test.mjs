@@ -64,6 +64,61 @@ test('selector names cannot introduce raw CSS rule boundaries', () => {
   assert.equal(stringify(parse(escaped)), escaped);
 });
 
+test('only patched DOM and PostCSS selector parsers are locked, including nested copies', () => {
+  const require = createRequire(import.meta.url);
+  const { packages } = require('../package-lock.json');
+  for (const [name, version] of [['domutils', '4.1.2'], ['postcss-selector-parser', '7.2.1']]) {
+    const versions = Object.entries(packages)
+      .filter(([path, pkg]) => !pkg.link && (pkg.name ?? path.split('/').at(-1)) === name)
+      .map(([, pkg]) => pkg.version);
+    assert.deepEqual(versions, [version], name);
+  }
+});
+
+test('PostCSS preserves escaped class names and selector lists', () => {
+  const require = createRequire(import.meta.url);
+  const selector = 'article > .cikk\\:hu:is(.note, .summary)';
+  assert.equal(require('postcss-selector-parser')().processSync(selector), selector);
+});
+
+test('Cheerio and RenderKid selectors use the patched traversal with compatible DOM guards', () => {
+  const require = createRequire(import.meta.url);
+  const adapter = require('domutils');
+  const upstream = createRequire(require.resolve('domutils'))('domutils');
+  assert.equal(adapter.findAll, upstream.findAll);
+  for (const source of [require, createRequire(require.resolve('renderkid'))]) {
+    const { parseDocument } = source('htmlparser2');
+    const { selectAll } = source('css-select');
+    const doc = parseDocument('<div><p>one</p><p><strong>kettő</strong></p></div>');
+    const result = selectAll('div > p:nth-child(2) strong', doc);
+    assert.deepEqual(result.map(adapter.textContent), ['kettő']);
+    for (const consumer of ['htmlparser2', 'css-select']) {
+      assert.equal(createRequire(source.resolve(consumer)).resolve('domutils'), require.resolve('domutils'));
+    }
+  }
+});
+
+test('nested sections preserve text, selection order and ancestor filtering', () => {
+  const { parseDocument, DomUtils } = createRequire(import.meta.url)('htmlparser2');
+  const depth = 512;
+  const { children } = parseDocument('<section>'.repeat(depth) +
+    '<p id="a">A</p><p id="b">B</p>' + '</section>'.repeat(depth));
+  const [a, b] = DomUtils.findAll(element => element.name === 'p', children);
+  assert.equal(DomUtils.getElementById('b', children), b);
+  assert.equal(DomUtils.textContent(children), 'AB');
+  assert.deepEqual(DomUtils.uniqueSort([b, a, b]).map(DomUtils.textContent), ['A', 'B']);
+  assert.deepEqual(DomUtils.removeSubsets([b, children[0], a, children[0]]), children);
+});
+
+test('nested RSS items do not duplicate media across feed entries', () => {
+  const { parseFeed } = createRequire(import.meta.url)('htmlparser2');
+  const feed = parseFeed('<rss><channel><item><title>A</title>' +
+    '<item><media:content url="cover.jpg"/></item></item>' +
+    '<item><title>B</title></item></channel></rss>');
+  assert.deepEqual(feed.items.map(item => item.title), ['A', 'B']);
+  assert.deepEqual(feed.items.flatMap(item => item.media.map(media => media.url)), ['cover.jpg']);
+});
+
 test('all HTML parser consumers resolve the patched parse5 implementation', () => {
   const require = createRequire(import.meta.url);
   const parser = require.resolve('parse5');
