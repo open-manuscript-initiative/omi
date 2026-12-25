@@ -1,7 +1,7 @@
 {
   "format": 1,
   "from": "82d41af73c1a926bbbe94c3a36a5c58d708e93eb",
-  "through": "b43ec723089beb009dffff6bf5c9f317bfdfcab1",
+  "through": "ecd35173323641c33ee6c10f1e7412bc5fb6ef0a",
   "revisions": [
     {
       "commit": "72bbfcc6ef587c8bdf710d0951b60b347145cbe6",
@@ -396,6 +396,24 @@
         "src/i18n/codeChecks.ts",
         "src/i18n/codeTools.ts",
         "tests/code-checks.test.ts"
+      ],
+      "unknown": []
+    },
+    {
+      "commit": "1813b67201041674d6cac66d93807dc6378bcc2e",
+      "files": 1,
+      "unmatched": [
+        "src-tauri/Cargo.lock"
+      ],
+      "unknown": []
+    },
+    {
+      "commit": "ecd35173323641c33ee6c10f1e7412bc5fb6ef0a",
+      "files": 10,
+      "unmatched": [
+        "package.json",
+        "scripts/code-tools/README.md",
+        "scripts/code-tools/smoke.mjs"
       ],
       "unknown": []
     }
@@ -2829,6 +2847,18 @@
             "tests/local-code-execution.test.ts"
           ],
           "candidates": []
+        },
+        {
+          "commit": "ecd35173323641c33ee6c10f1e7412bc5fb6ef0a",
+          "paths": [
+            "src/components/code/runtime/importSamples.ts",
+            "tests/local-code-execution.test.ts"
+          ],
+          "references": [],
+          "tests": [
+            "tests/local-code-execution.test.ts"
+          ],
+          "candidates": []
         }
       ]
     },
@@ -3030,6 +3060,21 @@
           ],
           "references": [],
           "tests": [],
+          "candidates": []
+        },
+        {
+          "commit": "ecd35173323641c33ee6c10f1e7412bc5fb6ef0a",
+          "paths": [
+            "scripts/code-tools/importExamples.mjs",
+            "scripts/code-tools/observeImports.mjs",
+            "src/components/code/checks/importDiscovery.ts",
+            "src/components/code/runtime/importSamples.ts",
+            "tests/native-imports.test.ts"
+          ],
+          "references": [],
+          "tests": [
+            "tests/native-imports.test.ts"
+          ],
           "candidates": []
         }
       ]
@@ -3512,6 +3557,12 @@
         },
         {
           "commit": "b43ec723089beb009dffff6bf5c9f317bfdfcab1",
+          "via": [
+            "OMI-SPEC-340"
+          ]
+        },
+        {
+          "commit": "ecd35173323641c33ee6c10f1e7412bc5fb6ef0a",
           "via": [
             "OMI-SPEC-340"
           ]
@@ -4369,6 +4420,17 @@
           "tests": [
             "scripts/code-tools/project-lsp/project.test.mjs"
           ],
+          "candidates": []
+        },
+        {
+          "commit": "ecd35173323641c33ee6c10f1e7412bc5fb6ef0a",
+          "paths": [
+            "docs/code-editor.hu.md",
+            "src/components/code/checks/importDiscovery.ts",
+            "src/components/code/runtime/importSamples.ts"
+          ],
+          "references": [],
+          "tests": [],
           "candidates": []
         }
       ]
