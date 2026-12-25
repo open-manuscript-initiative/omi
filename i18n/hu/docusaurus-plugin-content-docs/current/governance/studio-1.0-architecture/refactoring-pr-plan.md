@@ -8,6 +8,14 @@ description: Függőségtudatos, kis és visszagörgethető pull requestekre bon
 
 A jelenlegi kiadásjelöltben igazolt fejlesztéseket és a még szükséges átvételt az [aktuális 1.0-s ütemterv](../../roadmap-to-omi-1.0/) ismerteti. Az alábbi dátumozott szakaszok az adott felülvizsgálat eredményeit rögzítik.
 
+## Párosított helyi eszközkészlet, futtatókörnyezet-azonosítás és kiadási bizonyíték — 2026. december 25.
+
+1. **ADR-043/016/017:** [Studio #1628](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/5aa718e9b30855df33336cf99ffb681bceceffaa)–[Studio #1632](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/59c7f6714328f6bef56911bf5d6dc451ba64aeac) választható helyi Preview képességek összehangolása. CI után egyesítendő [Studio #1633](https://github.com/open-manuscript-initiative/open-manuscript-studio/pull/1633) ([javasolt commit](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/3baf232c63e7a0766e226e94de7e851f8ee1f39e)). A helyi image-azonosítót hídmunkamenetenként rögzíteni kell, elutasítani az eltérő/hiányzó válaszazonosságot, az azonosítót a meglévő futási rekordba menteni, megtartani a régi rekordokat és a szerző szerkesztési jogát. Tesztelendő a címkecsere, hiányzó image, vendégazonosító-hamisítás, a régi párosítás/rekord, a böngészős futtatók függetlensége, megszakítás, kijelölt források és elavult szerkesztés elutasítása.
+
+2. **ADR-019:** maradjon a kötelező Build összesítés és az új Java/.NET stdio lépés; külön kell valódi Docker smoke tesztet futtatni egyetlen rögzített image-azonosítóval, valamint dokumentálni a natív/böngészős párosítást, izolációt, erőforráskorlátokat és hibából helyreállást a Stable minősítés előtt. Nincs új kötelező workflow-osztály vagy meglévő kapu gyengítése.
+
+3. **ADR-042:** maradjon a rögzített API-n átmeneti felhasználói tokennel végzett, csak olvasható előzmény/ágtávolság-lekérdezés. Megőrzendő a kifejezett forráscsere és jogosultsági határ.
+
 ## Privát ellenőrzési forrás cseréje és független publikációs diagnosztika – 2026. december 24.
 
 1. **ADR-008/009/022/036:** [Studio #1621](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/e41acaa468a739c4f8835bbe1af8d3a658113622) / [Studio #1626](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/bfc24f70d58cdedc834431e46c689dd80436f7cb) maradjon külön, kifejezett privát mentés, kiválasztás vagy jóváhagyás előfeltétele és nyilvános repositoryba/szolgáltatóhoz átvitel nélkül. Tesztelendő a forrás/lenyomat korlátja, figyelmeztetés/megszakítás, célhelyvédő és elavult kötött forrás elutasítása. Kódfuttatási visszaépítés ugyanarra a kötésre és rögzített időre korlátozandó.

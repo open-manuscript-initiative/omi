@@ -8,6 +8,14 @@ description: Dependency-aware plan of small, testable, reversible pull requests 
 
 The [current 1.0 roadmap](../../roadmap-to-omi-1.0/) lists the evidence for the current candidate and the remaining acceptance work. The dated checkpoints below record the findings at the time of each review.
 
+## Paired local toolchain, runtime identity and release evidence — 2026-12-25
+
+1. **ADR-043/016/017:** reconcile [Studio #1628](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/5aa718e9b30855df33336cf99ffb681bceceffaa)–[Studio #1632](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/59c7f6714328f6bef56911bf5d6dc451ba64aeac) as optional local Preview capabilities. Merge [Studio #1633](https://github.com/open-manuscript-initiative/open-manuscript-studio/pull/1633) ([proposed commit](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/3baf232c63e7a0766e226e94de7e851f8ee1f39e)) after CI. Pin the local image ID per bridge session, reject different/missing response identity, record the ID in the existing runtime string, retain old records and author editing. Test tag replacement, missing image, guest spoofing, legacy pairing/records, browser engine independence, cancellation, selected files and stale edit rejection.
+
+2. **ADR-019:** retain the existing required Build aggregate and its new Java/.NET stdio step; separately run the real Docker smoke using one fixed image ID and record native/browser pairing, isolation, resource limits and failure recovery before any Stable promotion. No new required workflow class or downgrade of current release gates.
+
+3. **ADR-042:** retain read-only history/branch distance with fixed API and transient user token. Maintain explicit source exchange/authorization boundaries.
+
 ## Private review-source exchange and independent publication diagnostics — 2026-12-24
 
 1. **ADR-008/009/022/036:** keep [Studio #1621](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/e41acaa468a739c4f8835bbe1af8d3a658113622) / [Studio #1626](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/bfc24f70d58cdedc834431e46c689dd80436f7cb) as distinct explicit private deliveries, with no selection or approval prerequisite and no transfer to a public repository or service. Test source/fingerprint limits, warning/cancellation, destination guard and stale bound-source rejection. Keep code-run replay scoped to the same binding and recorded time.
