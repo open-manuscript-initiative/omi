@@ -1,7 +1,7 @@
 {
   "format": 1,
   "from": "82d41af73c1a926bbbe94c3a36a5c58d708e93eb",
-  "through": "ecd35173323641c33ee6c10f1e7412bc5fb6ef0a",
+  "through": "0bc5a691dd86f880133ce9b12afff3a495cfe832",
   "revisions": [
     {
       "commit": "72bbfcc6ef587c8bdf710d0951b60b347145cbe6",
@@ -416,6 +416,15 @@
         "scripts/code-tools/smoke.mjs"
       ],
       "unknown": []
+    },
+    {
+      "commit": "0bc5a691dd86f880133ce9b12afff3a495cfe832",
+      "files": 12,
+      "unmatched": [
+        "e2e/code-checks.spec.ts",
+        "tests/code-checks.test.ts"
+      ],
+      "unknown": []
     }
   ],
   "models": [
@@ -507,6 +516,15 @@
           "references": [],
           "tests": [],
           "candidates": []
+        },
+        {
+          "commit": "0bc5a691dd86f880133ce9b12afff3a495cfe832",
+          "paths": [
+            "src/model/codeFiles.ts"
+          ],
+          "references": [],
+          "tests": [],
+          "candidates": []
         }
       ]
     },
@@ -558,6 +576,12 @@
         },
         {
           "commit": "7275440fcb389d7e515f9c0a049bbac1db0f5bcf",
+          "via": [
+            "OMI-SPEC-100"
+          ]
+        },
+        {
+          "commit": "0bc5a691dd86f880133ce9b12afff3a495cfe832",
           "via": [
             "OMI-SPEC-100"
           ]
@@ -647,6 +671,12 @@
         },
         {
           "commit": "7275440fcb389d7e515f9c0a049bbac1db0f5bcf",
+          "via": [
+            "OMI-SPEC-100"
+          ]
+        },
+        {
+          "commit": "0bc5a691dd86f880133ce9b12afff3a495cfe832",
           "via": [
             "OMI-SPEC-100"
           ]
@@ -774,6 +804,12 @@
           "via": [
             "OMI-SPEC-100"
           ]
+        },
+        {
+          "commit": "0bc5a691dd86f880133ce9b12afff3a495cfe832",
+          "via": [
+            "OMI-SPEC-100"
+          ]
         }
       ]
     },
@@ -832,6 +868,12 @@
         },
         {
           "commit": "7275440fcb389d7e515f9c0a049bbac1db0f5bcf",
+          "via": [
+            "OMI-SPEC-100"
+          ]
+        },
+        {
+          "commit": "0bc5a691dd86f880133ce9b12afff3a495cfe832",
           "via": [
             "OMI-SPEC-100"
           ]
@@ -905,6 +947,12 @@
           "via": [
             "OMI-SPEC-100"
           ]
+        },
+        {
+          "commit": "0bc5a691dd86f880133ce9b12afff3a495cfe832",
+          "via": [
+            "OMI-SPEC-100"
+          ]
         }
       ]
     },
@@ -963,6 +1011,12 @@
         },
         {
           "commit": "7275440fcb389d7e515f9c0a049bbac1db0f5bcf",
+          "via": [
+            "OMI-SPEC-100"
+          ]
+        },
+        {
+          "commit": "0bc5a691dd86f880133ce9b12afff3a495cfe832",
           "via": [
             "OMI-SPEC-100"
           ]
@@ -1657,6 +1711,12 @@
           "via": [
             "OMI-SPEC-240"
           ]
+        },
+        {
+          "commit": "0bc5a691dd86f880133ce9b12afff3a495cfe832",
+          "via": [
+            "OMI-SPEC-100"
+          ]
         }
       ]
     },
@@ -1780,6 +1840,12 @@
           "references": [],
           "tests": [],
           "candidates": []
+        },
+        {
+          "commit": "0bc5a691dd86f880133ce9b12afff3a495cfe832",
+          "via": [
+            "OMI-SPEC-100"
+          ]
         }
       ]
     },
@@ -2483,6 +2549,12 @@
           "via": [
             "OMI-SPEC-100"
           ]
+        },
+        {
+          "commit": "0bc5a691dd86f880133ce9b12afff3a495cfe832",
+          "via": [
+            "OMI-SPEC-100"
+          ]
         }
       ]
     },
@@ -2859,6 +2931,16 @@
             "tests/local-code-execution.test.ts"
           ],
           "candidates": []
+        },
+        {
+          "commit": "0bc5a691dd86f880133ce9b12afff3a495cfe832",
+          "paths": [
+            "src/components/code/checks/webSymbols.worker.ts",
+            "src/components/code/checks/workerSession.ts"
+          ],
+          "references": [],
+          "tests": [],
+          "candidates": []
         }
       ]
     },
@@ -2933,6 +3015,12 @@
         },
         {
           "commit": "7275440fcb389d7e515f9c0a049bbac1db0f5bcf",
+          "via": [
+            "OMI-SPEC-100"
+          ]
+        },
+        {
+          "commit": "0bc5a691dd86f880133ce9b12afff3a495cfe832",
           "via": [
             "OMI-SPEC-100"
           ]
@@ -3075,6 +3163,15 @@
           "tests": [
             "tests/native-imports.test.ts"
           ],
+          "candidates": []
+        },
+        {
+          "commit": "0bc5a691dd86f880133ce9b12afff3a495cfe832",
+          "paths": [
+            "src/components/code/checks/localImports.ts"
+          ],
+          "references": [],
+          "tests": [],
           "candidates": []
         }
       ]
@@ -3563,6 +3660,12 @@
         },
         {
           "commit": "ecd35173323641c33ee6c10f1e7412bc5fb6ef0a",
+          "via": [
+            "OMI-SPEC-340"
+          ]
+        },
+        {
+          "commit": "0bc5a691dd86f880133ce9b12afff3a495cfe832",
           "via": [
             "OMI-SPEC-340"
           ]
@@ -4428,6 +4531,23 @@
             "docs/code-editor.hu.md",
             "src/components/code/checks/importDiscovery.ts",
             "src/components/code/runtime/importSamples.ts"
+          ],
+          "references": [],
+          "tests": [],
+          "candidates": []
+        },
+        {
+          "commit": "0bc5a691dd86f880133ce9b12afff3a495cfe832",
+          "paths": [
+            "docs/code-editor.hu.md",
+            "src/components/code/CodeEditor.tsx",
+            "src/components/code/checks/complete.ts",
+            "src/components/code/checks/dependencies.ts",
+            "src/components/code/checks/localImports.ts",
+            "src/components/code/checks/symbols.ts",
+            "src/components/code/checks/webSymbols.ts",
+            "src/components/code/checks/webSymbols.worker.ts",
+            "src/components/code/checks/workerSession.ts"
           ],
           "references": [],
           "tests": [],
