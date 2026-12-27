@@ -56,6 +56,10 @@
   "windowsStore": {
     "productId": "9n3m18z50vm5",
     "url": "https://apps.microsoft.com/detail/9n3m18z50vm5",
+    "production": {
+      "version": "1.0.14.0",
+      "checkedAt": "2026-12-27"
+    },
     "package": {
       "version": "1.0.14.0",
       "buildUrl": "https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/52039822834",

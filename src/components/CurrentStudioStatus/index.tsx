@@ -62,12 +62,11 @@ export default function CurrentStudioStatus() {
       status.desktop.releaseUrl,
       c.desktopDetail,
     ],
-    [c.store, c.storeVersion, status.windowsStore.url, c.storeDetail],
     [
-      c.storePackage,
-      status.windowsStore.package.version,
-      status.windowsStore.package.buildUrl,
-      `${c.submitted} · ${status.windowsStore.package.submittedAt}`,
+      c.store,
+      status.windowsStore.production.version,
+      status.windowsStore.url,
+      `${c.storeDetail} (${status.windowsStore.production.checkedAt})`,
     ],
     [
       c.server,

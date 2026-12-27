@@ -25,9 +25,7 @@ export const siteOrganization = {
     desktopDetail:
       'Latest permanent GitHub release. Linux and macOS remain Preview; direct Windows installers are unsigned.',
     store: 'Microsoft Store',
-    storeVersion: 'See the Store',
-    storeDetail:
-      'Install Studio for Windows from the Microsoft Store. The Store manages updates and lists the current version.',
+    storeDetail: 'Studio is available for Windows 10 and 11 (x64). The Microsoft Store manages updates.',
     plugins: 'Publishing integrations',
     ojs: 'OJS plugin',
     omp: 'OMP plugin — Preview',
@@ -59,8 +57,7 @@ export const siteOrganization = {
     pkpResult: 'All eight OJS and OMP integration jobs passed for 3.5.0-4, -5, -6 and -7. OMP retains Preview status.',
     readinessResult: 'The workflow generated release evidence. It skipped the strict readiness check for this revision.',
     testResults: 'Technical test results',
-    storePackage: 'Windows x64 · Store package (MSIX)',
-    submitted: 'Submitted to Microsoft',
+    storePackage: 'MSIX build and checks',
     server: 'Self-hosted server',
     releaseNotes: 'Release notes',
     standards: 'OMI standards on the path to 1.0',
@@ -166,9 +163,7 @@ export const siteOrganization = {
     desktopDetail:
       'A legutóbbi állandó GitHub-kiadás. A Linux és a macOS Preview; a közvetlen Windows-telepítők nincsenek kódaláírva.',
     store: 'Microsoft Store',
-    storeVersion: 'A Store-ban ellenőrizhető',
-    storeDetail:
-      'A Stúdió Windows-verzióját a Microsoft Store-ból telepítheted. Az áruház kezeli a frissítéseket, és ott láthatod az aktuális verziót.',
+    storeDetail: 'A Stúdió elérhető a Windows 10 és 11 x64-es változatára. A frissítéseket a Microsoft Store kezeli.',
     plugins: 'Publikációs rendszerkapcsolatok',
     ojs: 'OJS-bővítmény',
     omp: 'OMP-bővítmény — Preview',
@@ -200,8 +195,7 @@ export const siteOrganization = {
     pkpResult: 'Mind a nyolc integrációs teszt sikerült az OJS és az OMP 3.5.0-4, -5, -6 és -7 verzióival. Az OMP támogatási szintje továbbra is Preview.',
     readinessResult: 'A munkafolyamat elkészítette a kiadási jelentést. Ennél a forrásváltozatnál a szigorú kiadási ellenőrzés kimaradt.',
     testResults: 'Műszaki teszteredmények',
-    storePackage: 'Windows x64 · áruházi csomag (MSIX)',
-    submitted: 'Beküldve a Microsoftnak',
+    storePackage: 'Az MSIX-csomag összeállítása és ellenőrzése',
     server: 'Saját szerver',
     releaseNotes: 'Kiadási jegyzetek',
     standards: 'Az OMI-szabványok útja az 1.0-ig',
@@ -307,9 +301,7 @@ export const siteOrganization = {
     desktopDetail:
       'Letztes dauerhaftes GitHub-Release. Linux und macOS bleiben Preview; direkte Windows-Installer sind nicht codesigniert.',
     store: 'Microsoft Store',
-    storeVersion: 'Im Store prüfen',
-    storeDetail:
-      'Installieren Sie Studio für Windows aus dem Microsoft Store. Der Store verwaltet Updates und zeigt die aktuelle Version an.',
+    storeDetail: 'Studio ist für Windows 10 und 11 (x64) verfügbar. Der Microsoft Store verwaltet die Updates.',
     plugins: 'Publikationsintegrationen',
     ojs: 'OJS-Plugin',
     omp: 'OMP-Plugin — Preview',
@@ -341,8 +333,7 @@ export const siteOrganization = {
     pkpResult: 'Alle acht Integrationstests für OJS und OMP in den Versionen 3.5.0-4, -5, -6 und -7 waren erfolgreich. OMP bleibt in der Vorschau.',
     readinessResult: 'Der Workflow hat die Freigabeunterlagen erstellt. Die strenge Freigabeprüfung wurde für diese Revision übersprungen.',
     testResults: 'Technische Testergebnisse',
-    storePackage: 'Windows x64 · Store-Paket (MSIX)',
-    submitted: 'Bei Microsoft eingereicht',
+    storePackage: 'MSIX-Build und Prüfungen',
     server: 'Eigener Server',
     releaseNotes: 'Versionshinweise',
     standards: 'OMI-Spezifikationen auf dem Weg zu 1.0',

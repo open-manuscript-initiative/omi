@@ -144,9 +144,12 @@ export default function StudioDownloads() {
                 </Link>
                 <small>{c.internalDetail} · <time dateTime={status.googlePlay.internal.uploadedAt}>{status.googlePlay.internal.uploadedAt}</time></small>
               </DownloadCard>
-              <DownloadCard title={c.store} description={c.storeDetail}>
+              <DownloadCard
+                title={`${c.store} · ${status.windowsStore.production.version}`}
+                description={c.storeDetail}>
                 <MicrosoftStoreBadge locale={i18n.currentLocale} />
                 <Link to={status.windowsStore.url}>{c.storeButton}</Link>
+                <small>{c.checked}: <time dateTime={status.windowsStore.production.checkedAt}>{status.windowsStore.production.checkedAt}</time></small>
                 <Link to={status.windowsStore.package.buildUrl}>{c.storePackage} · {status.windowsStore.package.version}</Link>
                 <Link to="/docs/governance/code-signing-policy">
                   Code signing policy

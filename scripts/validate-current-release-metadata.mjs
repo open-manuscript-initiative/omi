@@ -61,7 +61,7 @@ assert.ok(Number.isSafeInteger(marketCount) && marketCount > 0);
 for (const channel of [production, internal]) assert.match(channel.version, semver);
 for (const path of ['src/pages/studio.tsx', 'src/components/CurrentStudioStatus/index.tsx']) {
   const page = await read(path);
-  for (const field of ['windowsStore.package.version', 'ios.webkitUrl', 'candidateReview.containers'])
+  for (const field of ['windowsStore.production.version', 'windowsStore.production.checkedAt', 'windowsStore.url', 'ios.webkitUrl', 'candidateReview.containers'])
     assert.ok(page.includes('status.' + field), path + ': missing ' + field);
   for (const track of ['production', 'internal']) {
     for (const field of ['version', 'versionCode'])
@@ -86,10 +86,16 @@ assert.ok(
   !Object.hasOwn(status.windowsStore, 'version'),
   'Track the submitted MSIX separately from the live Store listing',
 );
+const storeRelease = status.windowsStore.production;
+assert.match(storeRelease.version, /^\d+\.\d+\.\d+\.0$/);
+assert.match(storeRelease.checkedAt, date);
+assert.ok(storeRelease.checkedAt <= status.checkedAt);
 const msix = status.windowsStore.package;
 assert.match(msix.version, /^\d+\.\d+\.\d+\.0$/);
 assert.match(msix.submittedAt, date);
 assert.ok(msix.submittedAt <= status.checkedAt);
+if (storeRelease.version === msix.version)
+  assert.ok(msix.submittedAt <= storeRelease.checkedAt, 'Verify the Store release after submission');
 assert.match(msix.buildUrl, build);
 assert.notEqual(msix.buildUrl, review.native);
 for (const key of ['packaging', 'receiver', 'native'])
@@ -141,8 +147,8 @@ for (const [name, content] of [
   );
 }
 assert.ok(
-  detailed.includes('c.storeVersion'),
-  'Store must link to the current listing rather than claim a historic version',
+  (await read('src/pages/index.tsx')).includes('to={status.windowsStore.url}'),
+  'The homepage must link to the verified Store listing',
 );
 for (const path of ['src/pages/index.tsx', 'src/pages/studio.tsx']) {
   const page = await read(path);

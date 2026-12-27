@@ -16,7 +16,7 @@ Studio **1.0.0-rc.15** shares LaTeX drafts between the source view and the code 
 
 Use [current status](https://openmanuscript.org/status) and [downloads](https://openmanuscript.org/studio) to choose a channel. The [web app](https://studio.openmanuscript.org) runs build 5646. [Google Play](https://play.google.com/store/apps/details?id=org.openmanuscript.studio) distributes RC15 (7382). The separate GitHub APK uses code 7000.
 
-For Windows, use the [Microsoft Store](https://apps.microsoft.com/detail/9n3m18z50vm5). The RC15 Store package is MSIX 1.0.14.0. [Temporary RC15 builds](https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/52001377862) cover Windows x64, Linux x64 and macOS on Intel and Apple Silicon. The [permanent GitHub installers](https://github.com/open-manuscript-initiative/open-manuscript-studio/releases/tag/v0.3.0-beta.13) remain at 0.3.0-beta.13. iOS and iPadOS are experimental. The portable format remains `OMI-SPEC-320@0.3.0`.
+The [Microsoft Store](https://apps.microsoft.com/detail/9n3m18z50vm5) distributes RC15 for Windows x64 (MSIX 1.0.14.0). [Temporary RC15 builds](https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/52001377862) cover Windows x64, Linux x64 and macOS on Intel and Apple Silicon. The [permanent GitHub installers](https://github.com/open-manuscript-initiative/open-manuscript-studio/releases/tag/v0.3.0-beta.13) remain at 0.3.0-beta.13. iOS and iPadOS are experimental. The portable format remains `OMI-SPEC-320@0.3.0`.
 
 ### Studio capabilities
 
