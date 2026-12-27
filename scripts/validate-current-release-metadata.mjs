@@ -18,6 +18,10 @@ assert.equal(
   'Recheck the roadmap evidence when the Studio source revision changes',
 );
 const review = status.candidateReview;
+// The current candidate's ordinary evidence must not imply strict acceptance.
+// Changing these statuses requires reviewing the exact candidate and its evidence.
+assert.equal(review.strictReadiness, 'skipped');
+assert.equal(review.e02Acceptance, 'not-verified');
 const build = /^https:\/\/github\.com\/open-manuscript-initiative\/open-manuscript-studio\/actions\/runs\/\d+$/;
 const job = /^https:\/\/github\.com\/open-manuscript-initiative\/open-manuscript-studio\/actions\/runs\/\d+\/job\/\d+$/;
 for (const key of ['readiness', 'native', 'pkp', 'localTools', 'press', 'spec320', 'codeql'])

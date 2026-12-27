@@ -21,3 +21,28 @@ test('experimental LaTeX profile admits both existing map versions and bounded k
   ]) assert.equal(validate(value),false);
   assert.ok(validate({...subject,value:{...subject.value,futureField:{opaque:true}}}));
 });
+
+test('profile 2 retains profile 1 and adds bounded, repairable LaTeX fields', async () => {
+  const ajv = new Ajv2020({strict:true});
+  ajv.addSchema(await json('../static/schemas/studio-latex-authoring-1.schema.json'));
+  const validate = ajv.compile(await json('../static/schemas/studio-latex-authoring-2.schema.json'));
+  for (const value of [
+    await json('../static/examples/studio-latex-authoring/1.json'),
+    await json('../static/examples/studio-latex-authoring/2.json'),
+    {kind:'explicitNumber',value:0},
+    {kind:'nestedFootnote',value:{number:null}},
+    {kind:'displayMath',value:{index:1}},
+    {kind:'noteCitation',value:{index:0,omiLatexTargets:[null,{key:'missing',id:'stale-record'}]}},
+    {kind:'citationCommand',value:'textcite'},
+    {kind:'crossReferenceCommand',value:'Cref'},
+    {kind:'crossReferenceMembers',value:[{crossReferenceId:'stale',anchorId:'missing'}]},
+  ]) assert.ok(validate(value), JSON.stringify(validate.errors));
+  for (const value of [
+    {kind:'records',value:['bad']},
+    {kind:'explicitNumber',value:2147483648},
+    {kind:'nestedFootnote',value:{number:-1}},
+    {kind:'noteCitation',value:{index:0,omiLatexTargets:[{key:'missing'}]}},
+    {kind:'crossReferenceCommand',value:'unknown'},
+    {kind:'crossReferenceMembers',value:[{crossReferenceId:'x'}]},
+  ]) assert.equal(validate(value),false);
+});

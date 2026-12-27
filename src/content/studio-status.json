@@ -94,7 +94,9 @@
     "localTools": "https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/52001377845",
     "press": "https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/52001377801",
     "spec320": "https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/52001378003",
-    "codeql": "https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/52001377877"
+    "codeql": "https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/52001377877",
+    "strictReadiness": "skipped",
+    "e02Acceptance": "not-verified"
   },
   "ios": {
     "marketingVersion": "1.0.0",
