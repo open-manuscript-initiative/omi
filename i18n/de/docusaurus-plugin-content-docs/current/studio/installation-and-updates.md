@@ -8,6 +8,8 @@ description: Wählen Sie das passende Paket und die Oberflächensprachen und beh
 
 Prüfen Sie auf der [Downloadseite](/studio) die [Version für Ihre Plattform](/status). Für einen Release Candidate melden Sie sich bei GitHub an und wählen vor dem Ablaufdatum unter **Desktop-Testpakete auf GitHub** Ihr System. Die dauerhaft verfügbaren Installer stehen in einem eigenen Abschnitt. Sichern Sie vor dem Update Manuskripte, Forschungsprojekte, Originalscans und lokal trainierte Handschriftmodelle.
 
+Aktualisieren Sie Installationen aus dem [Microsoft Store](https://apps.microsoft.com/detail/9n3m18z50vm5) direkt im Store. Die EXE- und MSI-Anleitungen gelten für direkte Downloads. Wählen Sie unter Linux das x64-AppImage oder das DEB-Paket und unter macOS das passende DMG für Apple Silicon oder Intel. Beachten Sie den [Teststand für iPhone und iPad](/docs/foundations/ios-ipados-studio).
+
 ## Oberflächensprachen unter Windows auswählen
 
 1. Suchen Sie im interaktiven EXE-Installationsprogramm nach Name oder Sprachcode. Wählen Sie die Sprachen per Mausklick oder Leertaste aus. Löschen Sie die Suche, um die gesamte Auswahl zu sehen.

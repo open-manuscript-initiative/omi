@@ -18,19 +18,16 @@ keywords:
 
 # Open Manuscript Studio v systémech iOS a iPadOS
 
-**20. listopadu 2026 — RC2:** Web Studio a podepsaný kandidát Android APK používají `1.0.0-rc.2`. Trvalé desktopové soubory zůstávají `0.3.0-beta.13`. Linux/macOS: Preview; iOS/iPadOS: experimentální. [Aktuální verze a důkazy](/docs/studio/releases/1.0.0-rc.2).
+[Aktuální verze a dostupnost](/status).
 
 Open Manuscript Studio využívá stejné jádro aplikace React/TypeScript, model rukopisů OMI a nativní architekturu prostředí Tauri 2 na zařízeních iPhone a iPad, stejně jako na ostatních podporovaných platformách. Verze pro iOS/iPadOS tedy není samostatnou odnoží produktu a nezavádí žádný formát rukopisů specifický pro Apple.
 
 ## Aktuální stav
 
-Cílová platforma iOS/iPadOS se posunula od plánování zaměřeného výhradně na architekturu k **ověřenému nativnímu sestavovacímu cíli**.
+**Experimentální.** [Testy WebKit](https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/52001377815) proběhly úspěšně pro iPhone a iPad na výšku a pro iPad na šířku. V Linuxu ověřují přihlášení, úpravu rukopisu a vodorovné přetékání stránky. Nativní sestavení pro simulátor probíhá samostatně v macOS podle plánu nebo na vyžádání. Vydání v App Storu vyžaduje další ověření podpisů a testy na zařízení.
 
 Aktuální stav vývoje:
 
-- Generování projektu Tauri pro iOS proběhlo v CI úspěšně;
-- aplikace se úspěšně zkompiluje pro simulátor zařízení iPhone/iPad s procesorem Apple Silicon;
-- artefakt simulační aplikace je vytvořen pomocí akcí typu „GitHub“;
 - Jsou nakonfigurovány směry orientace zařízení iPhone a iPad a metadata pro multitasking na iPadu;
 - Bylo implementováno otevírání a ukládání nativních souborů pomocí nástroje pro výběr souborů a dokumentů;
 - předávání ověřovacích údajů v nativním mobilním prostředí je sdílené s Androidem;
@@ -45,8 +42,8 @@ Metadata balíčku v App Storu pro iOS používají zkrácenou verzi a číslo s
 | Identifikátor balíčku | `org.openmanuscript.studio` |
 | Minimální požadavky na platformu | iOS/iPadOS 14.0 |
 | Zkrácená verze v App Store | `1.0.0` |
-| Číslo sestavení v App Store | `39` |
-| Řada produktů Studio | `1.0.0-rc.14` |
+| Číslo sestavení v App Store | `40` |
+| Řada produktů Studio | `1.0.0-rc.15` |
 
 Zkrácené označení verzí/číslování sestavení společnosti Apple představuje metadata balíčku. Nemění verzi schématu OMI ani nevytváří samostatnou řadu dokumentů o kompatibilitě s iOS.
 
@@ -153,7 +150,7 @@ Jedná se o hranici mezi distribucí a konfigurací, nikoli o změnu v principec
 
 ## Ověření sestavení
 
-Repozitář obsahuje pracovní postup pro testování simulátoru iOS v prostředí Smoke, který běží na systému macOS. Jeho účelem je ověřit, že podpora iOS zůstává skutečně kompilovatelným cílem, a nejde pouze o tvrzení o neotestované konfiguraci.
+Při žádosti o sloučení se spustí testy rozhraní WebKit. Samostatná úloha v macOS vygeneruje projekt Tauri/Xcode a sestaví aplikaci pro simulátor Apple Silicon. Podepsaná verze pro zařízení vyžaduje přihlašovací údaje Apple Developer.
 
 Proces vytváření kouře probíhá v následujícím pořadí:
 

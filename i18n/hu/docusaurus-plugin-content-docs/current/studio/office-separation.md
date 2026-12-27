@@ -23,16 +23,7 @@ Az önálló EuroOffice-ban elkészült fájlt **kifejezett művelettel** kell D
 
 ## A verziók egymástól függetlenek
 
-| Csatorna | 2026. november 23-án igazolt állapot |
-| --- | --- |
-| Stúdió fejlesztői forráskód | `1.0.0-rc.2` |
-| Legutóbbi nyilvános, közvetlen GitHub-telepítők | `0.3.0-beta.13` |
-| Microsoft Store – utoljára igazolt verzió | `1.0.0.0` |
-| OJS-bővítmény | `v1.8.7` |
-| OMP-bővítmény | `v1.5.1` |
-| Hordozható OMI-kéziratformátum | `OMI-SPEC-320@0.3.0` |
-
-Lásd az [RC2 csatornáit](/docs/studio/releases/1.0.0-rc.2) és a [november 23-i fejlesztési összefoglalót](/docs/studio/updates/2026-11-23). A forráskód frissülése önmagában nem jelent új Android APK-t, Microsoft Store-frissítést vagy asztali telepítőt.
+[Aktuális verziók és elérhetőség](/status) · [A Stúdió letöltése](/studio). A Stúdió és az önálló Office-szolgáltatás kiadásai egymástól függetlenül frissülnek.
 
 ## Intézményi üzemeltetőknek
 

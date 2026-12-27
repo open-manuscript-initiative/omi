@@ -2,6 +2,8 @@ import React from 'react';
 import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
+import status from '../content/studio-status.json';
+import {getSiteOrganization} from '../i18n/siteOrganization';
 import evidence from '../content/technical-test-results.json';
 import {getTechnicalTestCopy} from '../i18n/technicalTests.mjs';
 import styles from './technical-tests.module.css';
@@ -13,6 +15,23 @@ export default function TechnicalTestsPage() {
   const {i18n} = useDocusaurusContext();
   const locale = ['hu', 'de'].includes(i18n.currentLocale) ? i18n.currentLocale : 'en';
   const t = getTechnicalTestCopy(locale);
+  const c = getSiteOrganization(locale);
+  const review = status.candidateReview;
+  const store = status.windowsStore.package;
+  const checks = [
+    [t.webBuild, status.web.deploymentUrl, `Build ${status.web.build}`],
+    ['Web + API · amd64 / arm64', review.containers, status.web.sha.slice(0, 7)],
+    ['Windows · Linux · macOS', review.native, c.nativeResult],
+    ['Windows · MSIX x64', store.buildUrl, `${store.version} · ${t.msixChecks} · ${store.checks.packaging} / ${store.checks.receiver} / ${store.checks.native}`],
+    ['Android · APK', review.android, String(status.android.versionCode)],
+    [c.playInternal, status.googlePlay.internal.buildUrl, String(status.googlePlay.internal.versionCode)],
+    ['iOS / iPadOS · WebKit', status.ios.webkitUrl, `${status.ios.webkitChecks} · iPhone 13 · iPad (7) · Linux`],
+    ['OJS / OMP', review.pkp, c.pkpResult],
+    [t.tools, review.localTools, c.toolsResult],
+    [t.workflows.press[0], review.press, t.workflows.press[1]],
+    ['OMI-SPEC-320', review.spec320, t.workflows.spec320[1]],
+    ['CodeQL', review.codeql, t.workflows.codeql[1]],
+  ];
   const number = new Intl.NumberFormat(locale);
   const decimal = new Intl.NumberFormat(locale, {minimumFractionDigits: 2, maximumFractionDigits: 2});
   const fmt = (n: number) => number.format(n);
@@ -34,16 +53,48 @@ export default function TechnicalTestsPage() {
             <h1>{t.title}</h1>
             <p className={styles.lead}>{t.intro}</p>
             <dl className={styles.identity}>
-              <div><dt>{t.candidate}</dt><dd>{candidate.version}</dd></div>
-              <div><dt>{t.date}</dt><dd><time dateTime={candidate.date}>{candidate.date}</time></dd></div>
-              <div><dt>{t.commit}</dt><dd><a href={`${repo}/commit/${candidate.sha}`}><code>{candidate.sha}</code></a></dd></div>
+              <div><dt>{t.candidate}</dt><dd>{status.source.version}</dd></div>
+              <div><dt>{c.checked}</dt><dd><time dateTime={status.checkedAt}>{status.checkedAt}</time></dd></div>
+              <div><dt>{t.commit}</dt><dd><a href={status.source.url}><code>{review.sha}</code></a></dd></div>
             </dl>
           </div>
         </header>
 
         <div className={styles.container}>
+          <section aria-labelledby="latest" className={styles.section}>
+            <h2 id="latest">{t.current} · {status.source.version}</h2>
+            <div className={styles.tableScroll} role="region" aria-labelledby="latest" tabIndex={0}>
+              <table className={styles.table}>
+                <thead><tr><th scope="col">{t.workflow}</th><th scope="col">{t.result}</th><th scope="col">{c.detail}</th></tr></thead>
+                <tbody>
+                  {checks.map(([name, url, detail]) => (
+                    <tr key={name}>
+                      <th scope="row"><a href={url}>{name}</a></th>
+                      <td className={styles.pass}>{t.pass}</td>
+                      <td>{detail}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <aside className={styles.notice}>
+              <p>{c.readinessResult}</p>
+              <a href={review.readiness}>1.0 Readiness</a> · <Link to="/status">{t.status}</Link>
+            </aside>
+          </section>
+
+          <section className={styles.section} aria-labelledby="previous">
+            <h2 id="previous">{t.earlier} · {candidate.version}</h2>
+            <p>{t.earlierDetail}</p>
+            <dl className={styles.identity}>
+              <div><dt>{t.candidate}</dt><dd>{candidate.version}</dd></div>
+              <div><dt>{t.date}</dt><dd><time dateTime={candidate.date}>{candidate.date}</time></dd></div>
+              <div><dt>{t.commit}</dt><dd><a href={`${repo}/commit/${candidate.sha}`}><code>{candidate.sha}</code></a></dd></div>
+            </dl>
+          </section>
+
           <section aria-labelledby="e02" className={styles.section}>
-            <h2 id="e02">{t.e02}</h2>
+            <h2 id="e02">{t.e02} · {candidate.version}</h2>
             <div className={styles.metrics}>
               {counts.map(([passed, total, label]) => (
                 <div className={styles.metric} key={label}>
@@ -71,7 +122,7 @@ export default function TechnicalTestsPage() {
           </section>
 
           <section className={styles.section} aria-labelledby="docx">
-            <h2 id="docx">{t.docx}</h2>
+            <h2 id="docx">{t.docx} · {candidate.version}</h2>
             <p>{t.docxIntro} <code>{docx.environment}</code></p>
             <div className={styles.tableScroll} role="region" aria-labelledby="docx" tabIndex={0}>
               <table className={styles.table}>
@@ -91,7 +142,7 @@ export default function TechnicalTestsPage() {
           </section>
 
           <section className={styles.section} aria-labelledby="pagination">
-            <h2 id="pagination">{t.pagination}</h2>
+            <h2 id="pagination">{t.pagination} · {candidate.version}</h2>
             <p>{t.paginationIntro}</p>
             <div className={styles.tableScroll} role="region" aria-labelledby="pagination" tabIndex={0}>
               <table className={styles.table}>
@@ -106,7 +157,7 @@ export default function TechnicalTestsPage() {
           </section>
 
           <section className={styles.section} aria-labelledby="pkp">
-            <h2 id="pkp">{t.integrations}</h2>
+            <h2 id="pkp">{t.integrations} · {candidate.version}</h2>
             <div className={styles.tableScroll} role="region" aria-labelledby="pkp" tabIndex={0}>
               <table className={styles.table}>
                 <thead><tr>{[t.versions, t.ojs, t.writeback, t.omp].map(s => <th scope="col" key={s}>{s}</th>)}</tr></thead>
@@ -119,7 +170,7 @@ export default function TechnicalTestsPage() {
           </section>
 
           <section className={styles.section} aria-labelledby="dependencies">
-            <h2 id="dependencies">{t.security}</h2>
+            <h2 id="dependencies">{t.security} · {candidate.version}</h2>
             <div className={styles.cards}>
               <article className={styles.card}>
                 <h3>{t.glib}</h3>
@@ -139,7 +190,7 @@ export default function TechnicalTestsPage() {
           </section>
 
           <section className={styles.section} aria-labelledby="limits">
-            <h2 id="limits">{t.boundaries}</h2>
+            <h2 id="limits">{t.boundaries} · {candidate.version}</h2>
             <ul>{t.limits.map(item => <li key={item}>{item}</li>)}</ul>
             <Link to="/status" className="button button--secondary">{t.status}</Link>
           </section>

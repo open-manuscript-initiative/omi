@@ -5,7 +5,7 @@ sidebar_label: Platformuafhængigt studie
 
 # Platformsuafhængig Studio-arkitektur
 
-**20. november 2026 — RC2:** Web Studio og den signerede Android APK-kandidat bruger `1.0.0-rc.2`. Permanente desktopdownloads forbliver `0.3.0-beta.13`. Linux/macOS: Preview; iOS/iPadOS: eksperimentel. [Aktuelle versioner og dokumentation](/docs/studio/releases/1.0.0-rc.2).
+[Aktuelle versioner og tilgængelighed](/status)
 
 Open Manuscript Studio er udviklet som et samlet akademisk forfattermiljø, der fungerer på tværs af web-, desktop- og mobilplatforme uden at opdele manuskriptmodellen eller implementeringen af arbejdsgangen.
 
@@ -15,16 +15,16 @@ Projektet vedligeholder ikke separate applikationer til hvert operativsystem. St
 
 | Platform | Nuværende status | Leveringsretning |
 |---|---|---|
-| Web | **Driftsklar** | Hostet studie |
-| Windows | **I drift** | Tauri 2 EXE/MSI |
-| macOS | **Automatiseret build-mål** | DMG til Intel og Apple Silicon; sikkerhedsforanstaltningerne vedrørende signering/notarisering forbliver uændrede |
-| Linux | **Preview** | AppImage/DEB; current source locks glib 0.22.11; native acceptance remains separate |
-| Android | **Offentlig beta-version i drift** | Universel APK fra den fælles udgivelsesproces; pakning til app-butikkerne følger senere |
-| iOS / iPadOS | **Valideret native build-mål** | Kompilering til iPhone/iPad-simulatoren lykkes; distribution via TestFlight/App Store kræver signering via Apple Developer og endelig tilknytning til Universal Link |
+| Web | [Aktuelle versioner og tilgængelighed](/status) | [Studio](https://studio.openmanuscript.org) |
+| Windows | [Aktuelle versioner og tilgængelighed](/status) | [Microsoft Store](https://apps.microsoft.com/detail/9n3m18z50vm5) · x64 MSIX · [EXE / MSI](/studio) |
+| macOS | Preview | [DMG · Apple Silicon / Intel](/studio) |
+| Linux | Preview | [x64 · AppImage / DEB](/studio) |
+| Android | [Aktuelle versioner og tilgængelighed](/status) | [Google Play](https://play.google.com/store/apps/details?id=org.openmanuscript.studio) · [APK](/studio) |
+| iOS / iPadOS | Eksperimentel | [WebKit · iPhone / iPad](./ios-ipados-studio.md) |
 
-Android er ikke længere blot et arkitektonisk eller udviklingsmæssigt mål. Der genereres en offentlig, universel APK ud fra den fælles Tauri 2-kodelinje, og den anvender samme logik for konti, dokumenter, gennemgang, integration og eksport som de øvrige klienter, med en mobiloptimeret, responsiv præsentation og Android-indbygget filhåndtering via Documents/Storage Access Framework.
+Google Play opdaterer appen, når den er installeret derfra. Den signerede universelle APK kan hentes separat fra GitHub i en begrænset periode. Begge versioner bruger Androids systemdialog til valg af dokumenter.
 
-iOS/iPadOS er også gået videre end ren arkitekturplanlægning. CI genererer nu Tauri/Xcode-projektet, kompilerer Apple Silicon-simulatorapplikationen til iPhone/iPad og uploader den resulterende simulatorfil. Den eneste tilbageværende Apple-specifikke begrænsning er distribution til fysiske enheder og offentligheden: ægte Apple Developer-signering, provisionering, tilknytning af Universal Links samt validering via TestFlight og App Store er stadig påkrævet, før en offentlig iOS-udgivelse kan frigives.
+[WebKit-testene](https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/52001377815) bestod for iPhone og iPad i stående format og for iPad i liggende format. De kontrollerer login, redigering af manuskripter og vandret overløb på Linux. Simulatorversionen bygges separat på macOS efter en tidsplan eller efter anmodning. Udgivelse i App Store kræver yderligere kontrol af enheder og signering.
 
 ## En Studio-kerne
 
@@ -181,7 +181,7 @@ Fremtidige indbyggede funktioner kan omfatte mere omfattende offline-drift, mere
 
 ## Release-udvikling
 
-Automatiseret release-proces genererer artefakter til Windows, Linux, macOS og Android fra det fælles repository. For iOS/iPadOS findes der nu en PR-udløst simulator-smoke-build, der genererer Xcode-projektet, kompilerer Apple Silicon-simulatorapplikationen og gemmer app-artefakten. Der er forberedt en separat manuel Apple-udgivelsesworkflow til signering af enheder og App Store Connect-pakker, så snart Apple Developer-adgangsoplysningerne er angivet.
+Ved pull requests køres WebKit-test af brugerfladen. En separat arbejdsgang opretter Tauri/Xcode-projektet og bygger appen til Apple Silicon-simulatoren på macOS. En signeret enhedsversion kræver adgang til Apple Developer.
 
 Reproducerbarheden styrkes ved hjælp af en »JavaScript«, der styres af lockfiler, samt afhængighedsdiagrammer for Rust/Tauri og CI-installationsstier, der forhindrer afvigelser i lockfilerne.
 
@@ -195,6 +195,6 @@ I denne arkitektur er **det videnskabelige manuskript bevidst udformet, så det 
 
 ## Status for implementering
 
-Web- og Windows-udgivelser er operationelle dele af Studio, Android er et offentligt alfa-mål, Linux/macOS er automatiserede native build-mål, og iOS/iPadOS er nu et valideret native simulator-build-mål på den samme Tauri 2-arkitektur. Den fælles klient omfatter arbejdet med flere dokumenter på skrivebordet, enhedsbevidst native lagring, håndtering af Android Documents/SAF, håndtering af Apple Files/UIDocumentPicker, kontoidentitet på tværs af enheder og fødereret autentificering ud over browser-workflowet. Offentlig distribution til iOS/iPadOS er fortsat afhængig af Apple Developer-signering, provisionering, tilknytning til Universal Links samt validering via TestFlight og App Store.
+Webappen, Microsoft Store og Google Play har hver deres distributionskanal. Linux og macOS er tilgængelige som prøveversioner. iOS og iPadOS er fortsat eksperimentelle.
 
 For aktuelle oplysninger om implementeringen henvises til [Studio Implementation Status](/docs/governance/studio-implementation-status), [Open Manuscript Studio on iOS and iPadOS](./ios-ipados-studio.md), [Integration Implementation Status](../integrations/implementation-status.md) og [Institutional and Central Administration](../integrations/institutional-administration.md).

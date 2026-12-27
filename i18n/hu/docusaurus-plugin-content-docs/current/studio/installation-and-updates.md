@@ -8,6 +8,8 @@ description: A megfelelő telepítő kiválasztása, a felület nyelvének beál
 
 A [letöltési oldalon](/studio) ellenőrizd a [platformodhoz tartozó verziót](/status). Az **Asztali tesztcsomagok a GitHubon** részen válaszd ki az operációs rendszeredet. A letöltéshez jelentkezz be a GitHubra a csomag lejárata előtt. A tartósan elérhető telepítőket külön szakaszban találod. Frissítés előtt mentsd el a kéziratokat, a kutatási projekteket, az eredeti képeket és a helyben tanított kézírás-felismerő modelleket.
 
+Ha a [Microsoft Store-ból](https://apps.microsoft.com/detail/9n3m18z50vm5) telepítetted a Stúdiót, az áruházban frissítsd. Az alábbi EXE- és MSI-lépések a közvetlen letöltésekre vonatkoznak. Linuxon az x64-es AppImage és DEB közül választhatsz, macOS-en az Apple Silicon vagy az Intel processzorhoz tartozó DMG-t töltsd le. Az [iPhone és az iPad tesztjeit](/docs/foundations/ios-ipados-studio) külön ismertetjük.
+
 ## A kezelőfelület nyelvei Windows alatt
 
 1. Az EXE telepítőben név vagy nyelvkód alapján kereshetsz. Kattintással vagy a szóközbillentyűvel jelöld ki a kívánt nyelveket. A keresés törlése után az összes kijelölést látod.

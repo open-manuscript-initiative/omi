@@ -5,7 +5,7 @@ sidebar_label: Multiplatformní Studio
 
 # Multiplatformní architektura studia
 
-**20. listopadu 2026 — RC2:** Web Studio a podepsaný kandidát Android APK používají `1.0.0-rc.2`. Trvalé desktopové soubory zůstávají `0.3.0-beta.13`. Linux/macOS: Preview; iOS/iPadOS: experimentální. [Aktuální verze a důkazy](/docs/studio/releases/1.0.0-rc.2).
+[Aktuální verze a dostupnost](/status)
 
 Open Manuscript Studio je koncipován jako jednotné akademické autorské prostředí, které funguje na webu, na stolních počítačích i na mobilních zařízeních, aniž by docházelo k roztříštění modelu rukopisu nebo implementace pracovního postupu.
 
@@ -15,16 +15,16 @@ Projekt neudržuje pro každý operační systém samostatné aplikace. Studio v
 
 | Platforma | Aktuální stav | Směr dodání |
 |---|---|---|
-| Web | **Provozní** | Hostované studio |
-| Windows | **Funkční** | Tauri 2 EXE/MSI |
-| macOS | **Cíl automatizované kompilace** | DMG pro Intel a Apple Silicon; zabezpečení podepisování a notářského ověřování zůstává zachováno |
-| Linux | **Preview** | AppImage/DEB; current source locks glib 0.22.11; native acceptance remains separate |
-| Android | **Funkční veřejná beta verze** | Univerzální soubor APK vytvořený v rámci sdíleného procesu vydávání; balení určené pro obchody bude následovat |
-| iOS / iPadOS | **Ověřený cíl sestavení nativní aplikace** | Sestavení pro simulátor iPhone/iPad proběhlo úspěšně; distribuce prostřednictvím TestFlightu a App Store vyžaduje podepsání vývojářským certifikátem Apple a finální přiřazení univerzálního odkazu |
+| Web | [Aktuální verze a dostupnost](/status) | [Studio](https://studio.openmanuscript.org) |
+| Windows | [Aktuální verze a dostupnost](/status) | [Microsoft Store](https://apps.microsoft.com/detail/9n3m18z50vm5) · x64 MSIX · [EXE / MSI](/studio) |
+| macOS | Preview | [DMG · Apple Silicon / Intel](/studio) |
+| Linux | Preview | [x64 · AppImage / DEB](/studio) |
+| Android | [Aktuální verze a dostupnost](/status) | [Google Play](https://play.google.com/store/apps/details?id=org.openmanuscript.studio) · [APK](/studio) |
+| iOS / iPadOS | Experimentální | [WebKit · iPhone / iPad](./ios-ipados-studio.md) |
 
-Android již není pouze architektonickým cílem nebo cílem pro vývoj. Veřejný univerzální soubor APK se generuje ze sdílené kódové větve Tauri 2 a využívá stejnou logiku pro správu účtů, dokumentů, revizí, integrace a exportu jako ostatní klienti, a to s responzivním zobrazením přizpůsobeným pro mobilní zařízení a nativní správou souborů v rámci frameworku Documents/Storage Access Framework pro Android.
+Google Play zajišťuje aktualizace aplikací z tohoto obchodu. Podepsaný univerzální soubor APK je na GitHubu dostupný samostatně po omezenou dobu. Obě verze využívají systémový výběr dokumentů v Androidu.
 
-iOS/iPadOS již také překročil rámec plánování zaměřeného výhradně na architekturu. CI nyní generuje projekt Tauri/Xcode, kompiluje aplikaci pro simulátor iPhone/iPad s procesorem Apple Silicon a nahrává výsledný artefakt simulátoru. Zbývající omezení specifické pro Apple se týká fyzických zařízení a veřejné distribuce: před vydáním veřejné verze pro iOS je stále nutné provést skutečné podepsání Apple Developer, provisioning, přiřazení Universal Link a ověření v TestFlightu a App Store.
+[Testy WebKit](https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/52001377815) proběhly úspěšně pro iPhone a iPad na výšku a pro iPad na šířku. V Linuxu ověřují přihlášení, úpravu rukopisu a vodorovné přetékání stránky. Nativní sestavení pro simulátor probíhá samostatně v macOS podle plánu nebo na vyžádání. Vydání v App Storu vyžaduje další ověření podpisů a testy na zařízení.
 
 ## Jádro One Studio
 
@@ -181,7 +181,7 @@ Mezi budoucí nativní funkce mohou patřit rozšířený offline provoz, bohat�
 
 ## Inženýrství vydávání
 
-Automatizace vydávání sestavuje artefakty pro Windows, Linux, macOS a Android ze sdíleného repozitáře. Pro iOS/iPadOS je nyní k dispozici simulátorová testovací sestava spouštěná na základě žádosti o pull (PR), která vygeneruje projekt Xcode, zkompiluje aplikaci pro simulátor Apple Silicon a uloží artefakt aplikace. Po zadání přihlašovacích údajů Apple Developer je připraven samostatný manuální pracovní postup pro vydání Apple určený pro podepsané balíčky pro zařízení a App Store Connect.
+Při žádosti o sloučení se spustí testy rozhraní WebKit. Samostatná úloha v macOS vygeneruje projekt Tauri/Xcode a sestaví aplikaci pro simulátor Apple Silicon. Podepsaná verze pro zařízení vyžaduje přihlašovací údaje Apple Developer.
 
 Reprodukovatelnost je posílena díky grafům závislostí JavaScript a Rust/Tauri řízeným pomocí lockfile a cestám pro instalaci v rámci CI, které zabraňují odchylkám v lockfile.
 
@@ -195,6 +195,6 @@ V této architektuře je **vědecký rukopis ze své podstaty přenositelný a a
 
 ## Stav realizace
 
-Webové a Windows verze jsou funkčními součástmi Studia, Android je veřejnou alfa verzí, Linux a macOS jsou automatizovanými cíli pro nativní sestavení a iOS/iPadOS je nyní ověřeným cílem pro nativní sestavení v simulátoru na stejné architektuře Tauri 2. Sdílený klient zahrnuje práci s více dokumenty na ploše, nativní úložiště s podporou zařízení, práci s Android Documents/SAF, práci s Apple Files/UIDocumentPicker, identitu účtu napříč zařízeními a federované ověřování, a to vše navíc k pracovnímu postupu v prohlížeči. Veřejná distribuce pro iOS/iPadOS zůstává omezena podpisem Apple Developer, provisioningem, přiřazením Universal Link a validací v rámci TestFlight/App Store.
+Webová aplikace, Microsoft Store a Google Play mají vlastní distribuční kanály. Verze pro Linux a macOS jsou dostupné k vyzkoušení. Podpora iOS a iPadOS zůstává experimentální.
 
 Aktuální podrobnosti o implementaci najdete na stránkách [Studio Implementation Status](/docs/governance/studio-implementation-status), [Open Manuscript Studio on iOS and iPadOS](./ios-ipados-studio.md), [Integration Implementation Status](../integrations/implementation-status.md) a [Institutional and Central Administration](../integrations/institutional-administration.md).

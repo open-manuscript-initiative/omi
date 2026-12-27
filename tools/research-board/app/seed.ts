@@ -4,7 +4,7 @@ export const guide = 'https://openmanuscript.org/hu/docs/studio/research-modules
 export const github = 'https://github.com/open-manuscript-initiative/open-manuscript-studio';
 const source = github + '/blob/main/',
   doc = source + 'docs/',
-  snapshot = '2026-12-20T11:00:00Z';
+  snapshot = '2026-12-27T02:15:00Z';
 export const featured = ['mech', 'paleo', 'img', 'vec', 'calc'];
 export const seed: Row[] = [];
 function add(kind: Kind, id: string, mod: string, data: Partial<Item>, updated = snapshot) {
@@ -45,7 +45,7 @@ const modules = [
   ],
   [
     'Vektorgrafika',
-    'Studio RC14',
+    'Studio RC15',
     'Szerkeszthető SVG-objektumok és görbék megtartása a nyomdai kimenetig.',
     'Összetett szűrők raszterizálódhatnak. A PDF/X-4 maszkteszt korábbi eltérése újramérendő.',
     'Szerkeszthető SVG, betűkontúrok és Bézier-csomópontok. Kilencoldalas PDF-referenciasor.',
@@ -55,10 +55,10 @@ const modules = [
   ],
   [
     'Számítások',
-    'Studio RC14',
-    'Többfájlos projektek helyi futtatása, reprodukálható eredmények és szerkeszthető függvényábrák.',
-    'A #1585 ellenőrzése nem terjedt ki fizikai eszközre. A mintavétel keskeny szakadást kihagyhat.',
-    'OMI #392 · Kísérleti kódszerkesztési séma, eredménytörténet és forráskapcsolatok.',
+    'Studio RC15',
+    'Többfájlos kód és LaTeX-forrás szerkesztése, helyi futtatás, kapcsolt táblázatok és diagramok összevetése kulcsok alapján.',
+    'A helyi TeX-fordításhoz párosított eszközök szükségesek. A függvényábra mintavétele keskeny szakadást kihagyhat.',
+    'OMI #443 · Kísérleti LaTeX-profil. A forrás és a kódszerkesztő közös piszkozatát ellenőrzés után alkalmazhatod a kéziratra.',
     'WebAssembly, projektszerkesztő, Matematika, LCC-01–13',
     'code-editor.hu.md',
     'Fizikai eszközön ellenőrizd a többfájlos példát és az eredmények frissítését.',

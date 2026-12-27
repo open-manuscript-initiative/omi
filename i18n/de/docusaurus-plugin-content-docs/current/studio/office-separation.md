@@ -23,9 +23,7 @@ Es gibt **keinen eingebetteten Office-Editor und keine automatische Zwei-Wege-Sy
 
 ## Getrennte Versionsstände
 
-[Aktuelle Versionen und Verfügbarkeit](/status).
-
-Siehe [RC2-Kanäle](/docs/studio/releases/1.0.0-rc.2) und das [Update vom 23. November](/docs/studio/updates/2026-11-23). Eine neue Studio-Quellcodefassung ist nicht automatisch ein neuer Android-, Store- oder Desktop-Download.
+[Aktuelle Versionen und Verfügbarkeit](/status) · [Studio herunterladen](/studio). Studio und der eigenständige Office-Dienst haben voneinander unabhängige Veröffentlichungszyklen.
 
 ## Für Betreiber
 

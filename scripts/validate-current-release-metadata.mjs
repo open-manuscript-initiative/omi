@@ -17,27 +17,29 @@ assert.equal(
   status.candidateReview.sha, status.source.sha,
   'Recheck the roadmap evidence when the Studio source revision changes',
 );
-for (const key of ['readiness', 'native', 'pkp']) {
-  assert.match(status.candidateReview[key],
-    /^https:\/\/github\.com\/open-manuscript-initiative\/open-manuscript-studio\/actions\/runs\/\d+$/,
-    'Expected a Studio workflow run for ' + key);
-}
-for (const key of ['windows', 'androidPicker']) {
-  assert.match(status.candidateReview[key],
-    /^https:\/\/github\.com\/open-manuscript-initiative\/open-manuscript-studio\/actions\/runs\/\d+\/job\/\d+$/,
-    'Expected a Studio workflow job for ' + key);
-}
-assert.ok(status.candidateReview.windows.startsWith(status.candidateReview.native + '/job/'));
+const review = status.candidateReview;
+const build = /^https:\/\/github\.com\/open-manuscript-initiative\/open-manuscript-studio\/actions\/runs\/\d+$/;
+const job = /^https:\/\/github\.com\/open-manuscript-initiative\/open-manuscript-studio\/actions\/runs\/\d+\/job\/\d+$/;
+for (const key of ['readiness', 'native', 'pkp', 'localTools', 'press', 'spec320', 'codeql'])
+  assert.match(review[key], build, key);
+for (const key of ['windows', 'android', 'containers']) assert.match(review[key], job, key);
+for (const key of ['windows', 'android']) assert.ok(review[key].startsWith(review.native + '/job/'));
+assert.equal(status.desktop.candidate.buildUrl, review.native);
+assert.equal(status.android.buildUrl, review.native);
+assert.equal(status.android.sha, review.sha);
+assert.equal(status.android.version, status.desktop.candidate.version);
+assert.match(status.web.deploymentUrl, job);
+assert.equal(review.containers.split('/job/')[0], status.web.deploymentUrl.split('/job/')[0]);
 assert.match(status.desktop.candidate.version, semver);
 assert.match(status.desktop.candidate.windowsVersion, /^\d+\.\d+\.\d+\.\d+$/);
 assert.match(status.ios.marketingVersion, semver);
 assert.ok(Number.isSafeInteger(status.ios.build) && status.ios.build > 0);
-assert.match(status.ios.simulatorUrl, /\/actions\/runs\/\d+$/);
+assert.match(status.ios.webkitUrl, build);
+assert.ok(Number.isSafeInteger(status.ios.webkitChecks) && status.ios.webkitChecks > 0);
 assert.ok((await read('README.md')).includes(
   `/blob/${status.source.sha}/docs/release/${status.source.version}.md`,
 ), 'README must point to the source candidate release notes');
-assert.match(status.web.sha, /^[a-f0-9]{7,40}$/);
-assert.match(status.web.deploymentUrl, /\/actions\/runs\/\d+\/job\/\d+$/);
+assert.match(status.web.sha, /^[a-f0-9]{40}$/);
 assert.match(status.web.build, /^\d+$/);
 assert.ok(
   Date.parse(status.web.deployedAt) <= Date.parse(`${status.checkedAt}T23:59:59Z`),
@@ -51,14 +53,16 @@ assert.ok(ids.every(id => Number.isSafeInteger(id) && id > 0));
 assert.equal(new Set(ids).size, ids.length, 'Each desktop architecture needs its own archive');
 const {production, internal, marketCount, checkedAt} = status.googlePlay;
 assert.match(checkedAt, date);
-assert.match(production.publishedAt, date);
 assert.match(internal.uploadedAt, date);
-assert.ok(production.publishedAt <= checkedAt && checkedAt <= status.checkedAt);
+assert.match(internal.buildUrl, build);
+assert.ok(checkedAt <= status.checkedAt);
 assert.ok(internal.uploadedAt <= status.checkedAt);
 assert.ok(Number.isSafeInteger(marketCount) && marketCount > 0);
 for (const channel of [production, internal]) assert.match(channel.version, semver);
 for (const path of ['src/pages/studio.tsx', 'src/components/CurrentStudioStatus/index.tsx']) {
   const page = await read(path);
+  for (const field of ['windowsStore.package.version', 'ios.webkitUrl', 'candidateReview.containers'])
+    assert.ok(page.includes('status.' + field), path + ': missing ' + field);
   for (const track of ['production', 'internal']) {
     for (const field of ['version', 'versionCode'])
       assert.ok(page.includes('status.googlePlay.' + track + '.' + field + '}'), path + ': missing ' + track + ' ' + field);
@@ -80,9 +84,17 @@ assert.ok(
 );
 assert.ok(
   !Object.hasOwn(status.windowsStore, 'version'),
-  'An older Store confirmation must not become the current Store version',
+  'Track the submitted MSIX separately from the live Store listing',
 );
-assert.match(status.windowsStore.lastConfirmedAt, date);
+const msix = status.windowsStore.package;
+assert.match(msix.version, /^\d+\.\d+\.\d+\.0$/);
+assert.match(msix.submittedAt, date);
+assert.ok(msix.submittedAt <= status.checkedAt);
+assert.match(msix.buildUrl, build);
+assert.notEqual(msix.buildUrl, review.native);
+for (const key of ['packaging', 'receiver', 'native'])
+  assert.ok(Number.isSafeInteger(msix.checks[key]) && msix.checks[key] > 0);
+
 assert.equal(status.windowsStore.productId, '9n3m18z50vm5');
 assert.equal(
   status.windowsStore.url,

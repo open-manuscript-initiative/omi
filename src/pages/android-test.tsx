@@ -33,6 +33,7 @@ const copy = {
       'Use the private Google Play feedback channel or the project issue tracker to report bugs. Never publish documents or account details in public reports.',
     ],
     action: 'Accept Google Play test invitation',
+    publicRelease: 'Get the public version without joining the test',
     storeAction: 'Open app in Google Play (after acceptance)',
     storeHint: 'If the store reports that the application is unavailable, check that Google Play uses the same authorised account and that you accepted the test invitation.' ,
     accessTitle: 'No access yet?',
@@ -65,6 +66,7 @@ const copy = {
       'Visszajelzést a Google Play privát tesztelői felületén vagy a projekt hibakövetőjében küldhetsz. Nyilvános hibajegybe ne tölts fel személyes adatot vagy bizalmas kéziratot.',
     ],
     action: 'Google Play tesztmeghívó elfogadása',
+    publicRelease: 'Nyilvános kiadás tesztelői jelentkezés nélkül',
     storeAction: 'Alkalmazás megnyitása a Play Áruházban (elfogadás után)',
     storeHint: 'Ha az alkalmazás nem érhető el, ellenőrizd, hogy a Play Áruházban a jogosult Google-fiók van-e kiválasztva, és hogy elfogadtad-e a tesztmeghívást.',
     accessTitle: 'Még nem vagy jogosult?',
@@ -97,6 +99,7 @@ const copy = {
       'Melde Fehler über das private Feedback bei Google Play oder den Projekt-Issue-Tracker. Keine vertraulichen Manuskripte oder Kontodaten öffentlich teilen.',
     ],
     action: 'Google-Play-Testeinladung annehmen',
+    publicRelease: 'Öffentliche Version ohne Testanmeldung',
     storeAction: 'App bei Google Play öffnen (nach Annahme)',
     storeHint: 'Falls die App nicht verfügbar ist, überprüfe das freigeschaltete Google-Konto und die angenommene Testeinladung.',
     accessTitle: 'Noch kein Zugang?',
@@ -172,6 +175,7 @@ export default function AndroidTest(): React.ReactElement {
           <p className={styles.kicker}>Open Manuscript Studio · Android</p>
           <h1>{t.title}</h1>
           <p className={styles.lead}>{t.lead}</p>
+          <p><Link to={PLAY_STORE}>{t.publicRelease} · {studioStatus.googlePlay.production.version}</Link></p>
         </header>
         <aside className={styles.notice}>{t.note}</aside>
         <section aria-labelledby="join-form">

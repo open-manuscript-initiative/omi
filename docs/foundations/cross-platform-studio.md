@@ -15,16 +15,16 @@ The project does not maintain unrelated applications for each operating system. 
 
 | Platform | Current status | Delivery direction |
 |---|---|---|
-| Web | [Current version](/status) | Hosted Studio |
-| Windows | **Operational** | Tauri 2 EXE/MSI |
-| macOS | **Automated build target** | Intel and Apple Silicon DMG; signing/notarization hardening remains |
-| Linux | **Preview** | AppImage/DEB; current source locks glib 0.22.11; native acceptance remains separate |
-| Android | [Current version](/status) | Signed direct-install APK package; Google Play is a separate channel |
-| iOS / iPadOS | **Validated native build target** | iPhone/iPad simulator build succeeds; TestFlight/App Store distribution requires Apple Developer signing and final Universal Link association |
+| Web | [Current versions and availability](/status) | [Studio](https://studio.openmanuscript.org) |
+| Windows | [Current versions and availability](/status) | [Microsoft Store](https://apps.microsoft.com/detail/9n3m18z50vm5) · x64 MSIX · [EXE / MSI](/studio) |
+| macOS | Preview | [DMG · Apple Silicon / Intel](/studio) |
+| Linux | Preview | [x64 · AppImage / DEB](/studio) |
+| Android | [Current versions and availability](/status) | [Google Play](https://play.google.com/store/apps/details?id=org.openmanuscript.studio) · [APK](/studio) |
+| iOS / iPadOS | Experimental | [WebKit · iPhone / iPad](./ios-ipados-studio.md) |
 
-The signed Android candidate is a time-limited GitHub artifact. It uses the same account, document, review, integration and export logic as the other clients, with mobile-specific responsive presentation and Android-native Documents/Storage Access Framework file handling.
+Google Play delivers updates to Store installations. The signed universal APK on GitHub is a separate, time-limited download. Both use the Android system picker for documents.
 
-iOS/iPadOS has also moved beyond architecture-only planning. CI now generates the Tauri/Xcode project, compiles the Apple Silicon iPhone/iPad simulator application and uploads the resulting simulator artifact. The remaining Apple-specific boundary is physical-device/public distribution: real Apple Developer signing, provisioning, Universal Link association and TestFlight/App Store validation are still required before a public iOS release is claimed.
+The [WebKit tests](https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/52001377815) passed for the iPhone and iPad in portrait mode and the iPad in landscape mode. They check sign-in, manuscript editing and horizontal overflow on Linux. Native simulator builds run separately on macOS, on a schedule or by request. Public App Store distribution requires additional device and signing checks.
 
 ## One Studio core
 
@@ -189,7 +189,7 @@ Later native capabilities can include deeper offline operation, richer share/ope
 
 ## Release engineering
 
-Release automation builds Windows, Linux, macOS and Android artifacts from the shared repository. iOS/iPadOS now has a PR-triggered simulator smoke build that generates the Xcode project, compiles the Apple Silicon simulator application and stores the app artifact. A separate manual Apple release workflow is prepared for signed device/App Store Connect packaging once Apple Developer credentials are supplied.
+Pull requests run the WebKit interface tests. A separate workflow generates the Tauri/Xcode project and builds the Apple Silicon simulator app on macOS. A signed device archive requires Apple Developer credentials.
 
 Reproducibility is strengthened by lockfile-controlled JavaScript and Rust/Tauri dependency graphs and CI installation paths that reject lockfile drift.
 
@@ -203,6 +203,6 @@ In this architecture, **the scholarly manuscript is portable by design, and the 
 
 ## Implementation status
 
-Web and Windows delivery are operational parts of Studio, Android is a public beta target, Linux/macOS are automated native build targets, and iOS/iPadOS is now a validated native simulator build target on the same Tauri 2 architecture. The shared client includes multi-document desktop work, device-aware native storage, Android Documents/SAF handling, Apple Files/UIDocumentPicker handling, cross-device account identity and federated authentication in addition to the browser workflow. Public iOS/iPadOS distribution remains gated by Apple Developer signing, provisioning, Universal Link association and TestFlight/App Store validation.
+The web application, Microsoft Store and Google Play have separate delivery channels. The Linux and macOS builds are available for preview. iOS and iPadOS remain experimental.
 
 For current implementation details, see [Studio Implementation Status](/docs/governance/studio-implementation-status), [Open Manuscript Studio on iOS and iPadOS](./ios-ipados-studio.md), [Integration Implementation Status](../integrations/implementation-status.md) and [Institutional and Central Administration](../integrations/institutional-administration.md).

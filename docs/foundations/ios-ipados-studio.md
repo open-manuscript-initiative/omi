@@ -24,13 +24,10 @@ Open Manuscript Studio uses the same React/TypeScript application core, OMI manu
 
 ## Current status
 
-The iOS/iPadOS target has moved from architecture-only planning to a **validated native build target**.
+**Experimental.** The [WebKit tests](https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/52001377815) passed for the iPhone and iPad in portrait mode and the iPad in landscape mode. They check sign-in, manuscript editing and horizontal overflow on Linux. Native simulator builds run separately on macOS, on a schedule or by request. Public App Store distribution requires additional device and signing checks.
 
 Current development status:
 
-- Tauri iOS project generation succeeds in CI;
-- the application compiles successfully for the Apple Silicon iPhone/iPad simulator;
-- a simulator application artifact is produced by GitHub Actions;
 - iPhone and iPad orientations and iPad multitasking metadata are configured;
 - native Files/document-picker opening and saving are implemented;
 - mobile-native authentication handoff is shared with Android;
@@ -45,8 +42,8 @@ The iOS App Store bundle metadata uses an Apple-compatible short version/build p
 | Bundle identifier | `org.openmanuscript.studio` |
 | Minimum platform | iOS/iPadOS 14.0 |
 | App Store short version | `1.0.0` |
-| App Store build number | `39` |
-| Studio development line | `1.0.0-rc.14` |
+| App Store build number | `40` |
+| Studio development line | `1.0.0-rc.15` |
 
 The Apple short version/build numbering is packaging metadata. It does not change the OMI schema version or create a separate iOS document compatibility line.
 
@@ -153,7 +150,7 @@ This is a distribution/configuration boundary, not a change to Studio authentica
 
 ## Build validation
 
-The repository contains an iOS simulator smoke workflow running on macOS. Its purpose is to verify that iOS support remains a real compilable target rather than an untested configuration claim.
+Pull requests run the WebKit interface tests. A separate workflow generates the Tauri/Xcode project and builds the Apple Silicon simulator app on macOS. A signed device archive requires Apple Developer credentials.
 
 The smoke build performs the following sequence:
 

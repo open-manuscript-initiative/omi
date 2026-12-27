@@ -18,7 +18,7 @@ keywords:
 
 # Publikationsstile und Verlagsprofile
 
-**Aktualisiert am 20. November 2026:** [RC2-Versionen und Nachweise](/docs/studio/releases/1.0.0-rc.2). Neue Anleitungen: [Vorlagen, Umschlagbogen und OJS Production](/docs/studio/publication-editor), [Anmerkungen](/docs/studio/notes-and-formatting), [Stammbäume/Forschungsprojekte](/docs/studio/research-projects).
+[Aktuelle Versionen und Verfügbarkeit](/status). Neue Anleitungen: [Vorlagen, Umschlagbogen und OJS Production](/docs/studio/publication-editor), [Anmerkungen](/docs/studio/notes-and-formatting), [Stammbäume/Forschungsprojekte](/docs/studio/research-projects).
 
 Open Manuscript Studio trennt nun drei Aspekte voneinander, die in herkömmlichen Autorensystemen oft miteinander vermischt werden:
 
@@ -30,7 +30,7 @@ Diese Trennung ermöglicht es, dass dasselbe Manuskript unter OMI für verschied
 
 ## Aktueller Stand der Umsetzung
 
-Die auf dieser Seite beschriebenen Funktionen sind in der öffentlichen Studio-Version `0.3.0-beta.13` enthalten.
+Welche Funktionen in Ihrem Installationspaket verfügbar sind, hängt vom [Vertriebskanal](/studio) ab.
 
 ### Wiederverwendbare benannte Publikationsstile
 

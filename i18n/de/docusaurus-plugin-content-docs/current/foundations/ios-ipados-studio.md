@@ -18,19 +18,16 @@ keywords:
 
 # Open Manuscript Studio unter iOS und iPadOS
 
-**20. November 2026 — RC2-Stand:** Web Studio und der signierte Android-APK-Kandidat verwenden `1.0.0-rc.2`. CI/CD einschließlich Web-Bereitstellung, CodeQL und native Builds sind für den [dokumentierten Quellstand erfolgreich](/docs/studio/releases/1.0.0-rc.2). Dauerhafte Desktop-Downloads bleiben `0.3.0-beta.13`. Linux/macOS: Preview; iOS/iPadOS: Experimental. Frühere RC1-Nachweise bleiben historisch und bestätigen keine RC2-Geräteabnahme.
+[Aktuelle Versionen und Verfügbarkeit](/status).
 
 Open Manuscript Studio nutzt auf dem iPhone und iPad denselben Anwendungskern „React“ / „TypeScript“, dasselbe Manuskriptmodell „OMI“ und dieselbe native Shell-Architektur „Tauri 2“ wie auf den anderen unterstützten Plattformen. Die iOS/iPadOS-Version ist daher kein separater Produktzweig und führt kein Apple-spezifisches Manuskriptformat ein.
 
 ## Aktueller Stand
 
-Das iOS/iPadOS-Ziel ist von einer rein architektonischen Planung zu einem **validierten nativen Build-Ziel** übergegangen.
+**Experimentell.** Die [WebKit-Tests](https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/52001377815) waren für iPhone und iPad im Hochformat sowie für das iPad im Querformat erfolgreich. Sie prüfen unter Linux die Anmeldung, die Manuskriptbearbeitung und das Seitenlayout auf horizontalen Überlauf. Native Simulator-Builds laufen separat auf macOS nach Zeitplan oder auf Anforderung. Die Veröffentlichung im App Store erfordert weitere Geräte- und Signaturprüfungen.
 
 Aktueller Entwicklungsstand:
 
-- Die Generierung des Tauri-iOS-Projekts in der CI war erfolgreich;
-- Die Anwendung lässt sich für den Apple-Silicon-Simulator für iPhone/iPad erfolgreich kompilieren;
-- Ein Simulator-Anwendungsartefakt wird durch „GitHub“-Aktionen erzeugt;
 - Die Ausrichtungsmodi für iPhone und iPad sowie die Metadaten für das Multitasking auf dem iPad sind konfiguriert;
 - Das Öffnen und Speichern von Dateien über den nativen Dateiauswähler wurde implementiert;
 - Die Übergabe bei der mobil-nativen Authentifizierung erfolgt gemeinsam mit Android;
@@ -45,8 +42,8 @@ Die Metadaten des Bundles im iOS App Store verwenden ein Apple-kompatibles Paar 
 | Bundle-ID | `org.openmanuscript.studio` |
 | Mindestanforderungen an die Plattform | iOS/iPadOS 14.0 |
 | Kurzbeschreibung im App Store | `1.0.0` |
-| App Store-Build-Nummer | `39` |
-| Studio-Entwicklungsreihe | `1.0.0-rc.14` |
+| App Store-Build-Nummer | `40` |
+| Studio-Entwicklungsreihe | `1.0.0-rc.15` |
 
 Die Apple-Kurzbezeichnung bzw. die Build-Nummerierung ist eine Metadatenangabe zur Paketierung. Sie ändert weder die Schemaversion von „OMI“ noch führt sie zu einer separaten Kompatibilitätsreihe für iOS-Dokumente.
 
@@ -153,7 +150,7 @@ Hierbei handelt es sich um eine Grenze zwischen Distribution und Konfiguration, 
 
 ## Build-Validierung
 
-Das Repository enthält einen „Smoke“-Workflow für den iOS-Simulator, der unter macOS ausgeführt wird. Damit soll überprüft werden, ob die iOS-Unterstützung tatsächlich ein kompilierbares Ziel bleibt und nicht nur eine Behauptung über eine ungetestete Konfiguration ist.
+Bei Pull Requests laufen die WebKit-Oberflächentests. Ein eigener Workflow erzeugt das Tauri/Xcode-Projekt und baut die Simulator-App für Apple Silicon unter macOS. Eine signierte Geräteversion erfordert Apple-Developer-Zugangsdaten.
 
 Der Rauchaufbau führt die folgende Abfolge aus:
 

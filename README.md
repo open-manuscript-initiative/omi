@@ -12,11 +12,11 @@ OMI treats the scholarly manuscript — structure, metadata, contributors, citat
 
 **Open Manuscript Studio** is the OMI reference implementation.
 
-Studio **1.0.0-rc.14** lets researchers review local handwriting recognition line by line on scans and PDF pages. Editors can refine vector artwork and transfer static SVG figures in JATS to compatible OJS and OMP installations. See [installation and updates](docs/studio/installation-and-updates.md) and the [RC14 release notes](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/82d41af73c1a926bbbe94c3a36a5c58d708e93eb/docs/release/1.0.0-rc.14.md).
+Studio **1.0.0-rc.15** shares LaTeX drafts between the source view and the code editor. Work across multiple files, check bibliography keys and cross-references, and compare linked tables or charts before applying changes. See the [RC15 release notes](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/d4ede032105c1d35ba26713f304e474b64576296/docs/release/1.0.0-rc.15.md) and [installation guide](docs/studio/installation-and-updates.md).
 
-Use the [current status](https://openmanuscript.org/status) and [downloads](https://openmanuscript.org/studio) for channel-specific availability. Dated announcements and superseded plans are in the [archive](https://openmanuscript.org/archive). Android build artifacts require GitHub sign-in and expire; Google Play and Microsoft Store are independently verified channels.
+Use [current status](https://openmanuscript.org/status) and [downloads](https://openmanuscript.org/studio) to choose a channel. The [web app](https://studio.openmanuscript.org) runs build 5646. [Google Play](https://play.google.com/store/apps/details?id=org.openmanuscript.studio) distributes RC15 (7382). The separate GitHub APK uses code 7000.
 
-The [permanent desktop downloads](https://github.com/open-manuscript-initiative/open-manuscript-studio/releases/tag/v0.3.0-beta.13) are still 0.3.0-beta.13. The portable format remains `OMI-SPEC-320@0.3.0`. The public [Google Play release](https://play.google.com/store/apps/details?id=org.openmanuscript.studio) is 1.0.0-rc.14 (6788), available in 178 countries and regions since 17 December 2026. The separate GitHub APK uses version code 6500. iOS and iPadOS builds are experimental and tested in the simulator.
+For Windows, use the [Microsoft Store](https://apps.microsoft.com/detail/9n3m18z50vm5). The RC15 Store package is MSIX 1.0.14.0. [Temporary RC15 builds](https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/52001377862) cover Windows x64, Linux x64 and macOS on Intel and Apple Silicon. The [permanent GitHub installers](https://github.com/open-manuscript-initiative/open-manuscript-studio/releases/tag/v0.3.0-beta.13) remain at 0.3.0-beta.13. iOS and iPadOS are experimental. The portable format remains `OMI-SPEC-320@0.3.0`.
 
 ### Studio capabilities
 
@@ -82,12 +82,12 @@ Read the architecture: [OMI Cloud and Federated Infrastructure](https://openmanu
 | Platform | Current state |
 |---|---|
 | Web | Operational hosted Studio |
-| Windows x64 | Operational native packages |
+| Windows x64 | Microsoft Store MSIX and separate EXE/MSI installers |
 | Linux x64 | Automated AppImage/DEB builds |
 | macOS Apple Silicon | Automated DMG build target |
 | macOS Intel | Automated DMG build target |
-| Android | Operational public beta APK |
-| iOS / iPadOS | Validated native/simulator target; public distribution pending |
+| Android | Google Play and a separate signed APK |
+| iOS / iPadOS | Experimental · WebKit interface tests and separate native simulator builds |
 
 Hosted Studio: **https://studio.openmanuscript.org**  
 Downloads: **https://openmanuscript.org/studio/**

@@ -18,7 +18,7 @@ keywords:
 
 # Publication Styles and Publisher Profiles
 
-**Updated 20 November 2026:** [RC2 versions and build evidence](/docs/studio/releases/1.0.0-rc.2). See the new guides for [publication templates, cover sheets and OJS Production](/docs/studio/publication-editor), [editable notes](/docs/studio/notes-and-formatting) and [family trees/research projects](/docs/studio/research-projects).
+[Current versions and availability](/status). See the new guides for [publication templates, cover sheets and OJS Production](/docs/studio/publication-editor), [editable notes](/docs/studio/notes-and-formatting) and [family trees/research projects](/docs/studio/research-projects).
 
 Open Manuscript Studio now separates three concerns that are often mixed together in conventional authoring systems:
 
@@ -30,7 +30,7 @@ This separation allows the same OMI manuscript to be rendered for different jour
 
 ## Current implementation status
 
-The feature set described on this page is implemented in the current Studio beta development line and is part of the project's release-hardening work. Packaged release versions may lag behind the development branch; see [Studio Implementation Status](/docs/governance/studio-implementation-status) for the current snapshot.
+The feature set described on this page is implemented in the Studio release candidate and is part of the project's release-hardening work. Packaged release versions may lag behind the development branch; see [Studio Implementation Status](/docs/governance/studio-implementation-status) for the current snapshot.
 
 ### Reusable named publication styles
 
