@@ -259,3 +259,19 @@ test('keeps schema references local so validation needs no network lookup', asyn
   assert.ok(refs.length > 0);
   assert.ok(refs.every((ref) => ref.startsWith('#/')));
 });
+
+test('Draft annotation numbering admits literal values without changing its identity', async () => {
+  const base = JSON.parse(await readFile(join(fixtureRoot, 'valid-history-extension.omi.json'), 'utf8'));
+  const check = (number, custom) => {
+    const doc = structuredClone(base);
+    if (number !== undefined) doc.annotations[0].noteExplicitNumber = number;
+    if (custom !== undefined) doc.annotations[0].noteCustomMark = custom;
+    return validateDocument(doc);
+  };
+  assert.deepEqual(check(0), []);
+  assert.deepEqual(check(2147483647), []);
+  assert.deepEqual(check(undefined, '*'), []);
+  for (const [number, custom] of [[-1, undefined], [1.5, undefined], [2147483648, undefined], [1, '*'], [undefined, 'x']]) {
+    assert.ok(check(number, custom).some(item => item.instancePath.startsWith('/annotations/0')));
+  }
+});

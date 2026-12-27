@@ -78,7 +78,8 @@ export default function TechnicalTestsPage() {
               </table>
             </div>
             <aside className={styles.notice}>
-              <p>{c.readinessResult}</p>
+              {review.strictReadiness === 'skipped' && review.e02Acceptance === 'not-verified' &&
+                <p>{c.readinessResult}</p>}
               <a href={review.readiness}>1.0 Readiness</a> · <Link to="/status">{t.status}</Link>
             </aside>
           </section>
