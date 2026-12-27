@@ -17,7 +17,7 @@ const SERVER_API_PACKAGE_URL =
 const SERVER_WEB_PACKAGE_URL =
   'https://github.com/open-manuscript-initiative/open-manuscript-studio/pkgs/container/open-manuscript-studio-web';
 const SERVER_DEPLOYMENT_URL =
-  'https://github.com/open-manuscript-initiative/open-manuscript-studio/tree/main/deployment';
+  `https://github.com/open-manuscript-initiative/open-manuscript-studio/tree/${status.web.sha}/deployment`;
 const candidate = status.desktop.candidate;
 const candidatePackages = [
   ['Windows x64 · EXE / MSI', candidate.artifacts.windows],
@@ -72,9 +72,6 @@ export default function StudioDownloads() {
     i18n.currentLocale === 'hu'
       ? {
           ios: 'iOS és iPadOS — kísérleti',
-          iosText:
-            'A szimulátoros teszt sikerült. Nyilvános App Store-kiadás még nincs.',
-          server: 'Saját szerver',
           serverText:
             'Konténerképek és telepítési útmutató intézményi üzemeltetéshez.',
           api: 'API-konténer',
@@ -86,9 +83,6 @@ export default function StudioDownloads() {
       : i18n.currentLocale === 'de'
         ? {
             ios: 'iOS und iPadOS — Experimental',
-            iosText:
-              'Der Simulatortest war erfolgreich. Eine öffentliche App-Store-Version steht noch aus.',
-            server: 'Eigener Server',
             serverText:
               'Container-Images und Installationsanleitung für Einrichtungen.',
             api: 'API-Container',
@@ -99,9 +93,6 @@ export default function StudioDownloads() {
           }
         : {
             ios: 'iOS and iPadOS — Experimental',
-            iosText:
-              'The simulator test passed. App Store distribution is still pending.',
-            server: 'Self-hosted server',
             serverText:
               'Container images and deployment instructions for institutional operation.',
             api: 'API container',
@@ -128,7 +119,7 @@ export default function StudioDownloads() {
               className="button button--primary button--lg"
               to={status.web.url}
             >
-              {t.browserButton}
+              {t.browserButton} · {status.web.version}
             </Link>
             <Link className="button button--secondary button--lg" to="/status">
               {c.status}
@@ -145,7 +136,7 @@ export default function StudioDownloads() {
             <div className={styles.grid}>
               <DownloadCard
                 title={`Android · Google Play · ${status.googlePlay.production.version} (${status.googlePlay.production.versionCode})`}
-                description={`${c.playProduction} · ${status.googlePlay.production.publishedAt}. ${play.detail}`}>
+                description={`${c.playProduction}. ${play.detail}`}>
                 <DownloadButton href={status.googlePlay.url}>{play.button}</DownloadButton>
                 <small>{c.checked}: <time dateTime={status.googlePlay.checkedAt}>{status.googlePlay.checkedAt}</time></small>
                 <Link to={status.googlePlay.internal.buildUrl}>
@@ -153,9 +144,13 @@ export default function StudioDownloads() {
                 </Link>
                 <small>{c.internalDetail} · <time dateTime={status.googlePlay.internal.uploadedAt}>{status.googlePlay.internal.uploadedAt}</time></small>
               </DownloadCard>
-              <DownloadCard title={c.store} description={c.storeDetail}>
+              <DownloadCard
+                title={`${c.store} · ${status.windowsStore.production.version}`}
+                description={c.storeDetail}>
                 <MicrosoftStoreBadge locale={i18n.currentLocale} />
                 <Link to={status.windowsStore.url}>{c.storeButton}</Link>
+                <small>{c.checked}: <time dateTime={status.windowsStore.production.checkedAt}>{status.windowsStore.production.checkedAt}</time></small>
+                <Link to={status.windowsStore.package.buildUrl}>{c.storePackage} · {status.windowsStore.package.version}</Link>
                 <Link to="/docs/governance/code-signing-policy">
                   Code signing policy
                 </Link>
@@ -169,6 +164,12 @@ export default function StudioDownloads() {
                 </DownloadButton>
                 <small>{c.expires} · <time dateTime={status.android.expiresAt}>{status.android.expiresAt}</time></small>
                 <Link to="/android-test">{extra.test}</Link>
+              </DownloadCard>
+              <DownloadCard title={extra.ios} description={c.iosDetail}>
+                <Link to={status.ios.webkitUrl}>WebKit CI · {status.ios.marketingVersion} ({status.ios.build})</Link>
+                <Link to="/docs/foundations/ios-ipados-studio">
+                  {c.currentDocs}
+                </Link>
               </DownloadCard>
               <DownloadCard title={`${c.candidateBuilds} · ${candidate.version}`} description={c.candidateDetail}>
                 {candidatePackages.map(([label, id]) => (
@@ -220,12 +221,6 @@ export default function StudioDownloads() {
                   DEB
                 </DownloadButton>
               </DownloadCard>
-              <DownloadCard title={extra.ios} description={extra.iosText}>
-                <Link to={status.ios.simulatorUrl}>iOS CI · {status.ios.marketingVersion} ({status.ios.build})</Link>
-                <Link to="/docs/foundations/ios-ipados-studio">
-                  {c.currentDocs}
-                </Link>
-              </DownloadCard>
             </div>
             <p className="margin-top--lg">
               <Link to={status.desktop.releaseUrl}>{t.releases}</Link> ·{' '}
@@ -235,8 +230,9 @@ export default function StudioDownloads() {
         </section>
         <section className={styles.sectionAlt}>
           <div className={styles.container}>
-            <h2>{extra.server}</h2>
+            <h2>{c.server} · {status.web.version}</h2>
             <p>{extra.serverText}</p>
+            <p><Link to={status.candidateReview.containers}>Web + API · amd64 / arm64</Link> · <code>sha-{status.web.sha}</code></p>
             <div className={styles.actions}>
               <DownloadButton href={SERVER_API_PACKAGE_URL}>
                 {extra.api}

@@ -8,6 +8,8 @@ description: Choose a Studio download, set the interface language and move from 
 
 Check [Studio downloads](/studio) and the [version for your platform](/status). For a desktop release candidate, sign in to GitHub and select your system under **Desktop test packages on GitHub** before the archive expires. The permanent installers appear in a separate section. Back up manuscripts, research projects, original scans and any locally trained handwriting models before updating.
 
+For a Windows installation from the [Microsoft Store](https://apps.microsoft.com/detail/9n3m18z50vm5), use the Store to update. The EXE and MSI instructions below apply to direct downloads. On Linux, select an x64 AppImage or DEB. On macOS, choose the DMG for Apple Silicon or Intel. Check the [iPhone and iPad test status](/docs/foundations/ios-ipados-studio) separately.
+
 ## Choose interface languages on Windows
 
 1. In the interactive EXE installer, find a language by name or code. Click it or press Space. Clearing the search shows all selections.

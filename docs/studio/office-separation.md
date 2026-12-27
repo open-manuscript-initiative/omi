@@ -23,9 +23,7 @@ There is **no bundled Office editor or automatic two-way document synchronizatio
 
 ## Release versions are independent
 
-[Current versions and availability](/status).
-
-See [RC2 channel evidence](/docs/studio/releases/1.0.0-rc.2) and [23 November changes](/docs/studio/updates/2026-11-23). A version change in Studio source does not automatically publish an Android APK, Windows Store update or standalone desktop installer.
+[Current versions by channel](/status) · [Studio downloads](/studio). Studio and the separate Office service have independent release schedules.
 
 ## For institutional operators
 

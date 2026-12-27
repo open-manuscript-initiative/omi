@@ -89,7 +89,7 @@ test('research guides keep every module in one table and expose the same workflo
     const names = [...table.matchAll(/^\| \*\*(.+?)\*\* \|/gm)].map(m => m[1]);
     assert.equal(new Set(names).size, 20, locale);
     assert.equal(guide.match(/^\| \*\*/gm)?.length, names.length, locale);
-    for (const section of ['mechanics', 'code-results', 'readcube']) {
+    for (const section of ['mechanics', 'code-results', 'latex', 'readcube']) {
       assert.ok(guide.includes('{/* #' + section + ' */}'), locale + ' ' + section);
       assert.equal(copy.split("'/docs/studio/research-modules#" + section + "'").length - 1, 3);
     }

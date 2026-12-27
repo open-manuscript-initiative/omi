@@ -24,13 +24,13 @@ export default function CurrentStudioStatus() {
       c.web,
       status.web.version,
       status.web.url,
-      `Build ${status.web.build} · ${status.web.sha} · ${status.web.deployedAt}`,
+      `Build ${status.web.build} · ${status.web.sha.slice(0, 7)} · ${status.web.deployedAt}`,
     ],
     [
       'Android · Google Play',
       `${status.googlePlay.production.version} (${status.googlePlay.production.versionCode})`,
       status.googlePlay.url,
-      `${c.playProduction} · ${status.googlePlay.production.publishedAt}. ${play.detail} (${status.googlePlay.checkedAt})`,
+      `${c.playProduction}. ${play.detail} (${status.googlePlay.checkedAt})`,
     ],
     [
       c.playInternal,
@@ -53,7 +53,7 @@ export default function CurrentStudioStatus() {
     [
       'iOS / iPadOS',
       `${status.ios.marketingVersion} (${status.ios.build})`,
-      status.ios.simulatorUrl,
+      status.ios.webkitUrl,
       c.iosDetail,
     ],
     [
@@ -62,7 +62,18 @@ export default function CurrentStudioStatus() {
       status.desktop.releaseUrl,
       c.desktopDetail,
     ],
-    [c.store, c.storeVersion, status.windowsStore.url, c.storeDetail],
+    [
+      c.store,
+      status.windowsStore.production.version,
+      status.windowsStore.url,
+      `${c.storeDetail} (${status.windowsStore.production.checkedAt})`,
+    ],
+    [
+      c.server,
+      status.web.version,
+      status.candidateReview.containers,
+      `Web + API · amd64 / arm64 · sha-${status.web.sha}`,
+    ],
     [
       c.ojs,
       status.plugins.ojs.packageVersion,

@@ -15,10 +15,11 @@ export default function StudioCandidateReview() {
       <p>{c.releaseFeatures} <Link to={STUDIO_SOURCE_RELEASE_NOTES}>{c.releaseNotes}</Link></p>
       <ul>
         <li>{c.nativeResult} <Link to={review.windows}>Windows EXE → MSI</Link> · <Link to={review.native}>Tauri CI</Link></li>
-        <li>{c.pickerResult} <Link to={review.androidPicker}>Android · GraphML</Link></li>
-        <li>{c.pkpResult} <Link to={review.pkp}>OJS / OMP CI · {review.pkpSha.slice(0, 7)}</Link></li>
+        <li>{c.androidResult} <Link to={review.android}>APK · {status.android.versionCode}</Link> · <Link to={status.googlePlay.internal.buildUrl}>Google Play · {status.googlePlay.internal.versionCode}</Link></li>
+        <li>{c.toolsResult} <Link to={review.localTools}>Docker · TeX</Link></li>
+        <li>{c.pkpResult} <Link to={review.pkp}>OJS / OMP CI · {review.sha.slice(0, 7)}</Link></li>
         <li>{c.readinessResult} <Link to={review.readiness}>1.0 Readiness · {review.sha.slice(0, 7)}</Link></li>
-        <li>{c.previousReadiness} <Link to={review.previousReadiness}>1.0 Readiness · {review.previousSha.slice(0, 7)}</Link></li>
+        <li><Link to="/technical-tests">{c.testResults}</Link></li>
       </ul>
     </section>
   );

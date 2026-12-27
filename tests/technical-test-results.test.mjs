@@ -61,3 +61,17 @@ test('the evidence page is discoverable and explicitly separates current release
   assert.match(page, /t\.limits\.map/);
   assert.match(read('package.json'), /tests\/technical-test-results\.test\.mjs/);
 });
+
+test('current platform runs and the previous E02 report keep separate identities', () => {
+  const page = read('src/pages/technical-tests.tsx');
+  const current = JSON.parse(read('src/content/studio-status.json'));
+  const [latest, previous] = page.split('id="previous"');
+  assert.ok(latest.includes('status.source.version') && latest.includes('review.sha'));
+  assert.ok(previous.includes('candidate.version') && previous.includes('candidate.sha'));
+  assert.ok(previous.includes('e02.run') && !latest.includes('e02.run'));
+  assert.match(latest, /status\.windowsStore\.package/);
+  assert.match(latest, /status\.ios\.webkitUrl/);
+  assert.match(latest, /review\.readiness/);
+  assert.notEqual(current.windowsStore.package.buildUrl.split('/').at(-1), String(data.msix.run));
+  assert.ok(current.checkedAt >= data.candidate.date);
+});

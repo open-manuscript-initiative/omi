@@ -1,6 +1,11 @@
 const en = {
   title: 'Technical test results',
-  intro: 'Reproducible, commit-bound engineering evidence for Open Manuscript Studio. This dated report describes one release candidate, not the current distribution or deployment status.',
+  intro: 'Check the latest Studio builds and follow each link to the test run. The detailed performance measurements below identify the older build they cover.',
+  current: 'Current checks',
+  earlier: 'Earlier measurements and release checks',
+  earlierDetail: 'The following results apply only to this earlier build, including the DOCX and pagination timings.',
+  webBuild: 'Web deployment and container images',
+  tools: 'Local development tools',
   candidate: 'Release candidate',
   date: 'Evidence date',
   commit: 'Examined commit',
@@ -75,7 +80,12 @@ const en = {
 
 const hu = {
   title: 'Technikai teszteredmények',
-  intro: 'Az Open Manuscript Studio megismételhető, pontos commitra vonatkozó műszaki bizonyítékai. A dátumozott jelentés egy kiadásjelöltet mutat be, nem az aktuális terjesztési vagy telepítési állapotot.',
+  intro: 'A Stúdió legfrissebb teszteredményei mellett megtalálod a futások naplóit. A korábbi változat részletes méréseit külön közöljük.',
+  current: 'A jelenlegi változat ellenőrzései',
+  earlier: 'Korábbi mérések és kiadási ellenőrzések',
+  earlierDetail: 'Az alábbi eredmények, köztük a DOCX-import és a tördelés ideje, kizárólag erre a korábbi változatra vonatkoznak.',
+  webBuild: 'Webes telepítés és konténerképek',
+  tools: 'Helyi fejlesztőeszközök',
   candidate: 'Kiadásjelölt',
   date: 'Bizonyítékok dátuma',
   commit: 'Vizsgált commit',
@@ -150,7 +160,12 @@ const hu = {
 
 const de = {
   title: 'Technische Testergebnisse',
-  intro: 'Reproduzierbare, commitgebundene technische Nachweise für Open Manuscript Studio. Dieser datierte Bericht beschreibt einen Release Candidate, nicht den aktuellen Bereitstellungs- oder Vertriebsstatus.',
+  intro: 'Die jüngsten Studio-Prüfungen sind mit den Testläufen verknüpft. Die detaillierten Messwerte für die frühere Version folgen getrennt.',
+  current: 'Aktuelle Prüfungen',
+  earlier: 'Frühere Messungen und Freigabeprüfungen',
+  earlierDetail: 'Die folgenden Ergebnisse einschließlich der Zeiten für DOCX-Import und Seitenumbruch gelten nur für diese frühere Version.',
+  webBuild: 'Webbereitstellung und Container-Images',
+  tools: 'Lokale Entwicklungswerkzeuge',
   candidate: 'Release Candidate',
   date: 'Nachweisdatum',
   commit: 'Geprüfter Commit',

@@ -7,7 +7,7 @@ slug: /studio/research-modules
 
 # Research modules in Open Manuscript Studio
 
-**Updated 20 December 2026:** verified against the [Studio source](https://github.com/open-manuscript-initiative/open-manuscript-studio/tree/82d41af73c1a926bbbe94c3a36a5c58d708e93eb) (1.0.0-rc.14 development branch). This guide describes the implemented source capabilities; consult [current status](/status) for verified deployed and distributed builds.
+**Updated 27 December 2026:** verified against the [Studio source](https://github.com/open-manuscript-initiative/open-manuscript-studio/tree/d4ede032105c1d35ba26713f304e474b64576296) (1.0.0-rc.15 development branch). This guide describes the implemented source capabilities; consult [current status](/status) for verified deployed and distributed builds.
 
 Studio's optional research modules support discipline-specific work before and alongside manuscript authoring. Enable the modules you need in **Research → Modules** or the research module settings. The installation administrator controls the availability list; each account selects its active modules for the workspace. The manuscript toolbar's research icon also opens the research dock where supported: choose an active module and change its display order.
 
@@ -44,7 +44,7 @@ The current built-in catalogue contains **20 modules**. They are listed below al
 2. Duplicate the case. Remove the point load and apply a uniform downward load of −2 kN/m over the full span. The reactions stay the same while the maximum bending moment drops to 9 kN·m.
 3. Save the case with its source. Preview the excerpt under **Insert → Research modules**. If the load changes, insert a new snapshot. Keep the JSON file to reproduce the calculation.
 
-The linear finite element beam model assumes a solid rectangular section. The Euler load assumes an ideal straight member under concentric compression. These calculations alone cannot establish design code compliance. [Mechanics guide in Hungarian](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/82d41af73c1a926bbbe94c3a36a5c58d708e93eb/docs/mechanics.hu.md)
+The linear finite element beam model assumes a solid rectangular section. The Euler load assumes an ideal straight member under concentric compression. These calculations alone cannot establish design code compliance. [Mechanics guide in Hungarian](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/d4ede032105c1d35ba26713f304e474b64576296/docs/mechanics.hu.md)
 
 ## Project code and linked results {/* #code-results */}
 
@@ -59,7 +59,15 @@ omi.plot(["sin(x)", "cos(x)"], -6.28, 6.28)
 
 To draw the same plot without code, open **Insert → Research modules → Mathematics** and enter `sin(x)` and `cos(x)` on separate lines in the function plot editor. Up to four curves can share the same axes. Studio saves the expressions and samples with the manuscript. Check narrow peaks and discontinuities manually because sampling can miss them.
 
-Link a table or chart to a code block to compare results after a new run. Review the differences before applying an update. You can send selected source files to GitHub after approval. Uploading a complete `.omi` backup requires a private repository and your own local, unshared project. [Code editor guide in Hungarian](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/82d41af73c1a926bbbe94c3a36a5c58d708e93eb/docs/code-editor.hu.md)
+Link a table or chart to a code block to compare results after a new run. Review the differences before applying an update. You can send selected source files to GitHub after approval. Uploading a complete `.omi` backup requires a private repository and your own local, unshared project. [Code editor guide in Hungarian](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/d4ede032105c1d35ba26713f304e474b64576296/docs/code-editor.hu.md)
+
+## Edit a LaTeX project {/* #latex */}
+
+1. In **Workspace**, open **LaTeX source** or switch from the **Code editor**. Both views share the same draft. For a project ZIP, keep the original and choose the main `.tex` file. Check the list of chapters, figures and bibliography files.
+2. Edit a chapter, then review the preview. Check footnotes, cross-references, bibliography keys and the selected pages of linked PDF figures. Apply the changes to the manuscript when the preview is correct. Save an updated ZIP separately.
+3. For a local PDF, pair the [optional Docker tools](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/d4ede032105c1d35ba26713f304e474b64576296/scripts/code-tools/README.md) and compile only trusted projects. Choose pdfLaTeX, XeLaTeX or LuaLaTeX and, where needed, BibTeX or Biber.
+
+When comparing linked results, choose a key column or a combination of columns. A sort can change a line chart even when all values match. Review the plot before replacing it.
 
 ## Exchange references with ReadCube {/* #readcube */}
 

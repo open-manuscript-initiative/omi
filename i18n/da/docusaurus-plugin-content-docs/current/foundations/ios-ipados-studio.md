@@ -18,19 +18,16 @@ keywords:
 
 # Open Manuscript Studio på iOS og iPadOS
 
-**20. november 2026 — RC2:** Web Studio og den signerede Android APK-kandidat bruger `1.0.0-rc.2`. Permanente desktopdownloads forbliver `0.3.0-beta.13`. Linux/macOS: Preview; iOS/iPadOS: eksperimentel. [Aktuelle versioner og dokumentation](/docs/studio/releases/1.0.0-rc.2).
+[Aktuelle versioner og tilgængelighed](/status).
 
 Open Manuscript Studio bruger den samme applikationskerne fra React/TypeScript, manuskriptmodellen fra OMI og den indbyggede Tauri 2-shell-arkitektur på iPhone og iPad som på de øvrige understøttede platforme. iOS/iPadOS-versionen er derfor ikke en separat produktgren og indfører ikke et Apple-specifikt manuskriptformat.
 
 ## Nuværende status
 
-iOS/iPadOS-målet er gået fra at være en ren arkitekturplan til at være et **valideret native build-mål**.
+**Eksperimentel.** [WebKit-testene](https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/52001377815) bestod for iPhone og iPad i stående format og for iPad i liggende format. De kontrollerer login, redigering af manuskripter og vandret overløb på Linux. Simulatorversionen bygges separat på macOS efter en tidsplan eller efter anmodning. Udgivelse i App Store kræver yderligere kontrol af enheder og signering.
 
 Nuværende udviklingsstatus:
 
-- Genereringen af Tauri-iOS-projektet lykkes i CI;
-- Applikationen kompileres uden problemer til Apple Silicon-simulatoren til iPhone/iPad;
-- En simulatorapplikationsartefakt genereres af handlinger i GitHub;
 - iPhone- og iPad-retninger samt metadata for multitasking på iPad er konfigureret;
 - Åbning og gemning af native filer/dokumentvælger er implementeret;
 - Overførslen af mobil-native autentificering deles med Android;
@@ -45,8 +42,8 @@ Metadataene for iOS App Store-pakken anvender et Apple-kompatibelt par beståend
 | Bundle-identifikator | `org.openmanuscript.studio` |
 | Minimumskrav til platform | iOS/iPadOS 14.0 |
 | Kort version i App Store | `1.0.0` |
-| App Store-buildnummer | `39` |
-| Studio-udviklingsserie | `1.0.0-rc.14` |
+| App Store-buildnummer | `40` |
+| Studio-udviklingsserie | `1.0.0-rc.15` |
 
 Apples korte version/build-nummerering er metadata om pakken. Det ændrer ikke versionen af skemaet »OMI« og opretter heller ikke en separat linje for iOS-dokumentkompatibilitet.
 
@@ -153,7 +150,7 @@ Dette er en grænse mellem distribution og konfiguration, ikke en ændring af St
 
 ## Validering af build
 
-Repositoriet indeholder en »smoke«-workflow til iOS-simulatoren, der kører på macOS. Formålet er at kontrollere, at iOS-understøttelse fortsat er et reelt kompilerbart mål og ikke blot en påstand om en ikke-testet konfiguration.
+Ved pull requests køres WebKit-test af brugerfladen. En separat arbejdsgang opretter Tauri/Xcode-projektet og bygger appen til Apple Silicon-simulatoren på macOS. En signeret enhedsversion kræver adgang til Apple Developer.
 
 Røgsekvensen udfører følgende rækkefølge:
 

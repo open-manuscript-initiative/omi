@@ -81,6 +81,9 @@ export default function Home() {
             <Link className="button button--secondary button--lg" to={status.googlePlay.url}>
               {play.button}
             </Link>
+            <Link className="button button--secondary button--lg" to={status.windowsStore.url}>
+              {c.store}
+            </Link>
             <Link
               className="button button--secondary button--lg"
               to="/docs/vision"

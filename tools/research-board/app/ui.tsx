@@ -304,7 +304,7 @@ export function events(items: Row[]) {
                   ? seed.find((i) => i.id === x.id)?.updated || x.updated
                   : x.kind === 'test' && seed.find((i) => i.id === x.id)?.runs.length
                     ? x.runs[0].date
-                    : '2026-12-20T11:00:00Z',
+                    : '2026-12-27T02:15:00Z',
               action:
                 x.kind === 'pr'
                   ? 'Beolvasztás'

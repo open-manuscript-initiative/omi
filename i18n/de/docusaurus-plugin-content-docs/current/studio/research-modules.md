@@ -7,7 +7,7 @@ slug: /studio/research-modules
 
 # Forschungsmodule in Open Manuscript Studio
 
-**Aktualisiert am 20. Dezember 2026:** anhand des [Studio-Quellcodes](https://github.com/open-manuscript-initiative/open-manuscript-studio/tree/82d41af73c1a926bbbe94c3a36a5c58d708e93eb) (Entwicklungsstand 1.0.0-rc.14) geprüft. Diese Anleitung beschreibt implementierte Funktionen; der [aktuelle Status](/status) informiert über verifizierte bereitgestellte und verteilte Versionen.
+**Aktualisiert am 27. Dezember 2026:** anhand des [Studio-Quellcodes](https://github.com/open-manuscript-initiative/open-manuscript-studio/tree/d4ede032105c1d35ba26713f304e474b64576296) (Entwicklungsstand 1.0.0-rc.15) geprüft. Diese Anleitung beschreibt implementierte Funktionen; der [aktuelle Status](/status) informiert über verifizierte bereitgestellte und verteilte Versionen.
 
 Die optionalen Forschungsmodule unterstützen disziplinspezifische Aufgaben vor und während der Manuskripterstellung. Aktivieren Sie die benötigten Module unter **Research → Modules** oder in den Einstellungen für Forschungsmodule. Die Installationsadministration verwaltet die Verfügbarkeit; jedes Konto wählt die aktiven Module für den Arbeitsbereich. Das Forschungssymbol in der Manuskript-Werkzeugleiste öffnet auf unterstützten Oberflächen auch die Forschungs-Seitenleiste, in der aktive Module ausgewählt und umsortiert werden können.
 
@@ -44,7 +44,7 @@ Der integrierte Katalog umfasst derzeit **20 Forschungsmodule**. Die Liste ist n
 2. Kopieren Sie den Lastfall. Ersetzen Sie die Einzellast durch eine gleichmäßig verteilte Last von −2 kN/m über die gesamte Länge. Die Auflagerkräfte bleiben gleich, das maximale Biegemoment sinkt auf 9 kN·m.
 3. Speichern Sie den Lastfall mit Quellenangabe. Prüfen Sie den Auszug unter **Einfügen → Forschungsmodule**. Fügen Sie nach einer Laständerung den neuen Stand erneut ein. Bewahren Sie die JSON-Datei für spätere Berechnungen auf.
 
-Das lineare Finite-Elemente-Modell des Balkens setzt einen massiven Rechteckquerschnitt voraus. Die Euler-Knicklast gilt für einen ideal geraden, zentrisch gedrückten Stab. Die Berechnung allein belegt keine Normkonformität. [Anleitung zur Mechanik auf Ungarisch](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/82d41af73c1a926bbbe94c3a36a5c58d708e93eb/docs/mechanics.hu.md)
+Das lineare Finite-Elemente-Modell des Balkens setzt einen massiven Rechteckquerschnitt voraus. Die Euler-Knicklast gilt für einen ideal geraden, zentrisch gedrückten Stab. Die Berechnung allein belegt keine Normkonformität. [Anleitung zur Mechanik auf Ungarisch](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/d4ede032105c1d35ba26713f304e474b64576296/docs/mechanics.hu.md)
 
 ## Projektcode und verknüpfte Ergebnisse {/* #code-results */}
 
@@ -59,7 +59,15 @@ omi.plot(["sin(x)", "cos(x)"], -6.28, 6.28)
 
 Öffnen Sie alternativ **Einfügen → Forschungsmodule → Mathematik**. Geben Sie im Funktionseditor `sin(x)` und `cos(x)` in getrennten Zeilen ein. Bis zu vier Kurven teilen sich ein Koordinatensystem. Studio speichert Formeln und Stützpunkte im Manuskript. Prüfen Sie schmale Spitzen und Unstetigkeiten, die zwischen zwei Stützpunkten liegen können.
 
-Verknüpfen Sie eine Tabelle oder ein Diagramm mit einem Codeblock. Nach dem nächsten Lauf können Sie die Ergebnisse vergleichen und die Aktualisierung bestätigen. Ausgewählte Quelldateien lassen sich nach Freigabe an GitHub senden. Für eine vollständige `.omi`-Sicherung benötigen Sie ein privates Repository und ein eigenes lokales Projekt ohne Freigabe für andere. [Anleitung zum Code-Editor auf Ungarisch](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/82d41af73c1a926bbbe94c3a36a5c58d708e93eb/docs/code-editor.hu.md)
+Verknüpfen Sie eine Tabelle oder ein Diagramm mit einem Codeblock. Nach dem nächsten Lauf können Sie die Ergebnisse vergleichen und die Aktualisierung bestätigen. Ausgewählte Quelldateien lassen sich nach Freigabe an GitHub senden. Für eine vollständige `.omi`-Sicherung benötigen Sie ein privates Repository und ein eigenes lokales Projekt ohne Freigabe für andere. [Anleitung zum Code-Editor auf Ungarisch](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/d4ede032105c1d35ba26713f304e474b64576296/docs/code-editor.hu.md)
+
+## LaTeX-Projekte bearbeiten {/* #latex */}
+
+1. Öffnen Sie den **LaTeX-Quelltext** im Arbeitsbereich oder über den **Code-Editor**. Beide Ansichten verwenden denselben Entwurf. Bewahren Sie das ursprüngliche ZIP-Archiv auf, wählen Sie die Hauptdatei mit der Endung `.tex` und prüfen Sie die Kapitel, Abbildungen und Literaturdateien.
+2. Bearbeiten Sie ein Kapitel und kontrollieren Sie in der Vorschau Fußnoten, Querverweise, Literaturschlüssel und die ausgewählten Seiten von PDF-Abbildungen. Übernehmen Sie die Änderungen ins Manuskript und speichern Sie das aktualisierte ZIP-Archiv separat.
+3. Für lokale PDF-Ausgaben koppeln Sie die [optionalen Docker-Werkzeuge](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/d4ede032105c1d35ba26713f304e474b64576296/scripts/code-tools/README.md). Kompilieren Sie nur vertrauenswürdige Projekte. Zur Auswahl stehen pdfLaTeX, XeLaTeX und LuaLaTeX sowie bei Bedarf BibTeX und Biber.
+
+Wählen Sie für den Ergebnisvergleich eine oder mehrere Schlüsselspalten. Eine neue Reihenfolge kann den Verlauf eines Liniendiagramms auch bei gleichen Werten verändern. Prüfen Sie die Grafik vor dem Austausch.
 
 ## Literatur mit ReadCube austauschen {/* #readcube */}
 

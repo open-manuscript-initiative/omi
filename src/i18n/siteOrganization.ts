@@ -25,9 +25,7 @@ export const siteOrganization = {
     desktopDetail:
       'Latest permanent GitHub release. Linux and macOS remain Preview; direct Windows installers are unsigned.',
     store: 'Microsoft Store',
-    storeVersion: 'See the Store',
-    storeDetail:
-      'Install Studio for Windows from the Microsoft Store. The Store manages updates and lists the current version.',
+    storeDetail: 'Studio is available for Windows 10 and 11 (x64). The Microsoft Store manages updates.',
     plugins: 'Publishing integrations',
     ojs: 'OJS plugin',
     omp: 'OMP plugin — Preview',
@@ -49,15 +47,18 @@ export const siteOrganization = {
     verified: 'What has been verified',
     playProduction: 'Public release',
     playInternal: 'Google Play internal test',
-    releaseFeatures: 'In the web Studio, choose from 20 research modules, plot functions and run code on your device. Check each download separately for feature availability.',
+    releaseFeatures: 'Edit a multi-file LaTeX project in the source view or code editor. Both views share your draft. Compare linked tables and charts by key before updating your manuscript.',
     nativeResult: 'The installed Windows upgrade from EXE to MSI kept the user profile and local manuscripts. Interrupted saves passed on Windows, Linux and macOS.',
-    pickerResult: 'The Android emulator imported GraphML from Downloads through the system picker on the RC14 pull request.',
+    androidResult: 'The signed universal APK and the Google Play bundle have separate build numbers.',
+    toolsResult: 'The local tool tests covered TeX compilation, bibliographies and language servers.',
     installGuide: 'Installation and updates',
     expires: 'Download expires',
-    iosDetail: 'Experimental · Simulator test passed on the RC14 branch before merge.',
+    iosDetail: 'Experimental. Three WebKit tests passed for iPhone and iPad layouts on Linux. Native device testing and App Store distribution are separate steps.',
     pkpResult: 'All eight OJS and OMP integration jobs passed for 3.5.0-4, -5, -6 and -7. OMP retains Preview status.',
     readinessResult: 'The workflow generated release evidence. It skipped the strict readiness check for this revision.',
-    previousReadiness: 'The strict check passed for an earlier RC14 revision.',
+    testResults: 'Technical test results',
+    storePackage: 'MSIX build and checks',
+    server: 'Self-hosted server',
     releaseNotes: 'Release notes',
     standards: 'OMI standards on the path to 1.0',
     standardsState: 'The registry lists 26 active Drafts. SPEC-350 and SPEC-360 Draft 0.3.0 cover module-specific evidence and edits to individual project resources. SPEC-311 Draft 0.1.0 defines bounded local and remote document processing.',
@@ -79,8 +80,7 @@ export const siteOrganization = {
     currentDocs: 'Current documentation',
     preserved: 'Earlier status snapshot',
     capabilities: 'What you can do in Studio',
-    capabilitiesIntro:
-      'Explore the current guides. Dated development announcements are kept in the archive.',
+    capabilitiesIntro: 'Explore 20 research modules, edit vector figures and preserve manual page breaks and index entries when exchanging Word documents.',
     guides: [
       [
         'Write and review',
@@ -106,6 +106,11 @@ export const siteOrganization = {
         'Compare beam loads',
         'Move from a point load to a distributed load and see why the bending moment changes even when the reactions stay the same.',
         '/docs/studio/research-modules#mechanics',
+      ],
+      [
+        'Work with LaTeX projects',
+        'Choose the main file, check footnotes and bibliography keys, then apply the draft to your manuscript.',
+        '/docs/studio/research-modules#latex',
       ],
       [
         'Link code to results',
@@ -158,9 +163,7 @@ export const siteOrganization = {
     desktopDetail:
       'A legutóbbi állandó GitHub-kiadás. A Linux és a macOS Preview; a közvetlen Windows-telepítők nincsenek kódaláírva.',
     store: 'Microsoft Store',
-    storeVersion: 'A Store-ban ellenőrizhető',
-    storeDetail:
-      'A Stúdió Windows-verzióját a Microsoft Store-ból telepítheted. Az áruház kezeli a frissítéseket, és ott láthatod az aktuális verziót.',
+    storeDetail: 'A Stúdió elérhető a Windows 10 és 11 x64-es változatára. A frissítéseket a Microsoft Store kezeli.',
     plugins: 'Publikációs rendszerkapcsolatok',
     ojs: 'OJS-bővítmény',
     omp: 'OMP-bővítmény — Preview',
@@ -182,15 +185,18 @@ export const siteOrganization = {
     verified: 'Mit igazoltak az ellenőrzések?',
     playProduction: 'Éles kiadás',
     playInternal: 'Google Play belső teszt',
-    releaseFeatures: 'A webes Stúdióban 20 kutatási modul közül választhatsz, függvényeket ábrázolhatsz és a saját eszközödön futtathatsz kódot. A letölthető változatok funkciói eltérhetnek.',
+    releaseFeatures: 'A LaTeX-forrás és a kódszerkesztő ugyanazt a piszkozatot mutatja többfájlos projektekben is. A kézirat frissítése előtt kulcsok alapján összevetheted a kapcsolt táblázatokat és diagramokat.',
     nativeResult: 'A Windows-tesztben az EXE-ről MSI-re váltás után megmaradt a profil és a helyi kéziratok tartalma. A megszakított mentés próbája Windowson, Linuxon és macOS-en is sikerült.',
-    pickerResult: 'Az Android-emulátorban a rendszer fájlválasztójával sikerült GraphML-fájlt importálni a Letöltések mappából. A teszt az RC14 összevonása előtt futott.',
+    androidResult: 'A közvetlenül letölthető, aláírt APK és a Google Play-csomag eltérő verziókódot kapott.',
+    toolsResult: 'A helyi eszközök tesztjei a TeX-fordítást, a bibliográfiákat és a nyelvi kiszolgálókat is ellenőrizték.',
     installGuide: 'Telepítés és frissítés',
     expires: 'A letöltés lejárata',
-    iosDetail: 'Kísérleti változat. Az összevonás előtt az RC14 sikeresen lefutott az iOS-szimulátoron.',
+    iosDetail: 'Kísérleti változat. Az iPhone és az iPad elrendezése mindhárom WebKit-próbán megfelelt Linuxon. A készülékteszt és az App Store-kiadás külön lépés.',
     pkpResult: 'Mind a nyolc integrációs teszt sikerült az OJS és az OMP 3.5.0-4, -5, -6 és -7 verzióival. Az OMP támogatási szintje továbbra is Preview.',
     readinessResult: 'A munkafolyamat elkészítette a kiadási jelentést. Ennél a forrásváltozatnál a szigorú kiadási ellenőrzés kimaradt.',
-    previousReadiness: 'A szigorú ellenőrzés az RC14 egy korábbi változatán sikerült.',
+    testResults: 'Műszaki teszteredmények',
+    storePackage: 'Az MSIX-csomag összeállítása és ellenőrzése',
+    server: 'Saját szerver',
     releaseNotes: 'Kiadási jegyzetek',
     standards: 'Az OMI-szabványok útja az 1.0-ig',
     standardsState: 'A regiszterben 26 aktív tervezet szerepel. A SPEC-350 és a SPEC-360 0.3.0-s változata a modulonkénti teszteredményeket és a projektek egyes erőforrásainak szerkesztését szabályozza. A SPEC-311 0.1.0-s tervezete a helyi és távoli dokumentumfeldolgozás feltételeit rögzíti.',
@@ -212,8 +218,7 @@ export const siteOrganization = {
     currentDocs: 'Aktuális dokumentáció',
     preserved: 'Korábbi állapotkép',
     capabilities: 'Mire használható a Stúdió?',
-    capabilitiesIntro:
-      'Az aktuális munkafolyamatokat az útmutatók ismertetik. A dátumhoz kötött fejlesztési bejelentetések az archívumba kerültek.',
+    capabilitiesIntro: 'Fedezd fel a 20 kutatási modult, szerkessz vektoros ábrákat, és ellenőrizd a kézi oldaltöréseket és tárgymutató-bejegyzéseket a Word-dokumentumok átvitelekor.',
     guides: [
       [
         'Írás és szerkesztőségi munka',
@@ -239,6 +244,11 @@ export const siteOrganization = {
         'Mechanika és szilárdságtan',
         'Cseréld a gerenda közepén ható erőt megoszló teherre. Figyeld meg, hogyan változik a hajlítónyomaték azonos támaszerők mellett.',
         '/docs/studio/research-modules#mechanics',
+      ],
+      [
+        'LaTeX-projektek szerkesztése',
+        'Válaszd ki a főfájlt, ellenőrizd a lábjegyzeteket és a bibliográfiai kulcsokat, majd alkalmazd a módosításokat a kéziratra.',
+        '/docs/studio/research-modules#latex',
       ],
       [
         'Kód és kapcsolt eredmények',
@@ -291,9 +301,7 @@ export const siteOrganization = {
     desktopDetail:
       'Letztes dauerhaftes GitHub-Release. Linux und macOS bleiben Preview; direkte Windows-Installer sind nicht codesigniert.',
     store: 'Microsoft Store',
-    storeVersion: 'Im Store prüfen',
-    storeDetail:
-      'Installieren Sie Studio für Windows aus dem Microsoft Store. Der Store verwaltet Updates und zeigt die aktuelle Version an.',
+    storeDetail: 'Studio ist für Windows 10 und 11 (x64) verfügbar. Der Microsoft Store verwaltet die Updates.',
     plugins: 'Publikationsintegrationen',
     ojs: 'OJS-Plugin',
     omp: 'OMP-Plugin — Preview',
@@ -315,15 +323,18 @@ export const siteOrganization = {
     verified: 'Ergebnisse der Prüfung',
     playProduction: 'Öffentliche Version',
     playInternal: 'Interner Google-Play-Test',
-    releaseFeatures: 'Im Web-Studio stehen 20 Forschungsmodule zur Auswahl. Sie können Funktionen zeichnen und Code auf Ihrem Gerät ausführen. Der Funktionsumfang der Downloads kann abweichen.',
+    releaseFeatures: 'Quellansicht und Code-Editor verwenden auch bei LaTeX-Projekten mit mehreren Dateien denselben Entwurf. Vergleichen Sie verknüpfte Tabellen und Diagramme anhand von Schlüsseln, bevor Sie das Manuskript aktualisieren.',
     nativeResult: 'Der Windows-Test zum Wechsel von EXE auf MSI erhielt das Profil und die lokalen Manuskripte. Unterbrochene Speichervorgänge wurden unter Windows, Linux und macOS erfolgreich getestet.',
-    pickerResult: 'Im Android-Emulator gelang der GraphML-Import aus dem Download-Ordner über die Systemdateiauswahl im RC14-Pull-Request.',
+    androidResult: 'Die signierte Universal-APK und das Google-Play-Paket haben eigene Versionscodes.',
+    toolsResult: 'Die Tests der lokalen Werkzeuge umfassten TeX, Bibliografien und Sprachserver.',
     installGuide: 'Installation und Updates',
     expires: 'Download verfügbar bis',
-    iosDetail: 'Experimentell · Der Simulatortest für RC14 war vor dem Zusammenführen erfolgreich.',
+    iosDetail: 'Experimentell. Alle drei WebKit-Tests der iPhone- und iPad-Ansichten unter Linux waren erfolgreich. Gerätetests und App-Store-Veröffentlichung erfolgen separat.',
     pkpResult: 'Alle acht Integrationstests für OJS und OMP in den Versionen 3.5.0-4, -5, -6 und -7 waren erfolgreich. OMP bleibt in der Vorschau.',
     readinessResult: 'Der Workflow hat die Freigabeunterlagen erstellt. Die strenge Freigabeprüfung wurde für diese Revision übersprungen.',
-    previousReadiness: 'Die strenge Prüfung war bei einer früheren RC14-Revision erfolgreich.',
+    testResults: 'Technische Testergebnisse',
+    storePackage: 'MSIX-Build und Prüfungen',
+    server: 'Eigener Server',
     releaseNotes: 'Versionshinweise',
     standards: 'OMI-Spezifikationen auf dem Weg zu 1.0',
     standardsState: 'Das Register führt 26 aktive Entwürfe. SPEC-350 und SPEC-360 in Version 0.3.0 behandeln modulbezogene Nachweise und die Bearbeitung einzelner Projektressourcen. Der Entwurf SPEC-311 0.1.0 regelt die lokale und entfernte Verarbeitung von Dokumenten.',
@@ -345,8 +356,7 @@ export const siteOrganization = {
     currentDocs: 'Aktuelle Dokumentation',
     preserved: 'Früherer Statusbericht',
     capabilities: 'Was Studio bietet',
-    capabilitiesIntro:
-      'Die aktuellen Anleitungen beschreiben die Arbeitsabläufe. Datierte Entwicklungsankündigungen stehen im Archiv.',
+    capabilitiesIntro: 'Erkunden Sie 20 Forschungsmodule, bearbeiten Sie Vektorgrafiken und prüfen Sie manuelle Seitenumbrüche und Indexeinträge beim Austausch von Word-Dokumenten.',
     guides: [
       [
         'Schreiben und Begutachten',
@@ -372,6 +382,11 @@ export const siteOrganization = {
         'Mechanik und Festigkeitslehre',
         'Ersetzen Sie eine Einzellast durch eine Streckenlast. Beobachten Sie, wie sich das Biegemoment bei gleichen Auflagerkräften ändert.',
         '/docs/studio/research-modules#mechanics',
+      ],
+      [
+        'LaTeX-Projekte bearbeiten',
+        'Wählen Sie die Hauptdatei, prüfen Sie Fußnoten und Literaturverweise und übernehmen Sie die Änderungen ins Manuskript.',
+        '/docs/studio/research-modules#latex',
       ],
       [
         'Code mit Ergebnissen verknüpfen',

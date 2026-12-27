@@ -6,16 +6,20 @@ description: Current implementation status of Open Manuscript Studio integration
 
 # Integration Implementation Status
 
-**Status date** 2026-12-18
+**Status date** 2026-12-27
 
 **Scope:** Open Manuscript Studio reference implementation  
 **Authority:** Informative implementation report; the integration specifications remain normative where applicable.
 
 This page separates **implemented product behaviour** from **protocol design** and **planned connectors**. A documented integration profile does not by itself mean that the corresponding production connector is complete.
 
-## Studio RC14 and PKP integrations
+## Studio RC15 and PKP integrations
+
+[All eight integration jobs](https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/52001377831) passed for OJS and OMP 3.5.0-4 through 3.5.0-7. The plugins have independent release numbers.
 
 [OJS Studio Integration 1.16.0](/docs/integrations/ojs-plugin) accepts static SVG figures in article JATS. [OMP Studio Integration 1.9.0](/docs/integrations/omp-plugin) supports the same profile for standalone studies and chapter proofs. OMP remains in Preview. Check that the selected target advertises `omi-svg-static/1`. Where only raster images are supported, review the PNG output. Verify the destination and image receipts before publishing in the host system. See [current versions](/status).
+
+The [project editor](/docs/studio/research-modules#code-results) lets authors choose the source files they send to GitHub. [ReadCube](/docs/studio/research-modules#readcube) supports local file exchange and a configured, read-only Enterprise connection in Preview.
 
 ## Status vocabulary
 
@@ -36,14 +40,14 @@ The [eight integration jobs](https://github.com/open-manuscript-initiative/open-
 | Integration | Current status | Implemented evidence / current scope | Remaining work |
 |---|---|---|---|
 | **OJS** | **Operational / configuration-dependent; native E2E verified** | Signed author/editor/reviewer launch; metadata and assignment-scoped file exchange; DOCX import; double-anonymous reviewer projection; required native review forms; manuscript corrections; author-visible and editor-only feedback; HMAC-signed review writeback. Verified against a disposable native OJS 3.5 environment. | Continue publication-return hardening, compatibility testing across supported OJS versions and operator documentation. |
-| **OMP** | **Operational / configuration-dependent; native E2E verified** | Signed author/editor/reviewer launch; monograph and study mapping; reviewer projection restricted to the assigned study; assignment-scoped files; required native review forms; corrections; separated feedback; HMAC-signed writeback. Verified against a disposable native OMP 3.5 environment. | Continue broader OMP-version compatibility testing, production deployment guidance and publication-return hardening. |
+| **OMP** | **Preview, configuration-dependent** | Signed author/editor/reviewer launch; monograph and study mapping; reviewer projection restricted to the assigned study; assignment-scoped files; required native review forms; corrections; separated feedback; HMAC-signed writeback. Verified against a disposable native OMP 3.5 environment. | Continue broader OMP-version compatibility testing, production deployment guidance and publication-return hardening. |
 | **ORCID OAuth/OIDC** | **Configuration-dependent** | Account authentication/linking, personal/institutional credential routing, Sandbox/Production selection, native browser/App-Link handoff and direct ORCID verification from the author-signature flow are implemented. | Production credential registration, callback configuration, operational monitoring and broader cross-platform regression testing. |
 | **Google / Microsoft / institutional OIDC** | **Configuration-dependent** | Authorization Code + PKCE, state and nonce validation, discovery/JWKS verification, issuer/audience checks, explicit account linking and shared native handoff are implemented. | Production provider registration, tenant/provider-specific deployment testing and operational monitoring. |
 | **Connected identity management** | **Operational / provider-dependent** | Account settings list password, ORCID and OIDC identities, show connection/last-use metadata, support explicit linking/unlinking and prevent removal of the final usable sign-in method. | Broader provider UX and future SAML management surface. |
 | **Institutional administration** | **Configuration-dependent** | Institution memberships, `MEMBER`/`ADMIN`/`OWNER` roles, dedicated administrator sign-in, server-side role enforcement, central OMI administration and last-owner protection are implemented. | Production migration/configuration guidance, authorization regression coverage and institution integration-management expansion. |
 | **Institution Admin API** | **Configuration-dependent** | Institution-bound machine credentials use one-time token display, SHA-256 hashed storage, expiry/revocation, explicit scopes and append-only administration audit events. v1 member/context endpoints are implemented. | Add institution-scoped integration-management endpoints behind the reserved `integrations:read` / `integrations:write` scopes and broaden automation documentation. |
 | **Device-aware native storage** | **Operational on installed clients** | Installed clients distinguish own devices from shared/foreign devices. Own devices can retain native working paths; shared devices do not retain local paths and prefer profile-scoped cloud connections. One-off portable/removable storage remains available. | Continue recovery testing and platform-specific edge-case validation. |
-| **Android Documents / SAF storage** | **Operational public beta** | Android uses the system Documents / Storage Access Framework picker for opening, Save, Save As, portable OMI backup and supported exports instead of broad shared-storage permissions. | Device/vendor regression testing and store-distribution hardening. |
+| **Android Documents / SAF storage** | **Google Play and GitHub APK** | Android uses the system Documents / Storage Access Framework picker for opening, Save, Save As, portable OMI backup and supported exports instead of broad shared-storage permissions. | Device/vendor regression testing and store-distribution hardening. |
 | **Locally synchronized storage** | **Operational on desktop** | OneDrive, SharePoint, Google Drive, Dropbox, Nextcloud and iCloud Drive are represented as provider-specific locally synchronized folder methods. Studio writes portable OMI files locally while the provider client performs authentication/synchronization. Paths remain device-local. | Continue recovery testing for interrupted local/provider synchronization and broaden native-platform validation. |
 | **Profile-scoped WebDAV / Nextcloud** | **Configuration-dependent** | Direct connections support encrypted server-side credentials, connection testing, portable backup upload, integrity verification, restore and deletion. Connections are scoped to the authenticated Studio profile and can follow the user across devices. | Provider-specific UX polish, operational monitoring and broader interoperability testing. |
 | **Cloud provider catalogue** | **Operational foundation** | Provider → personal/business account type → connection-method selection is implemented for Nextcloud, WebDAV, OneDrive, SharePoint, Google Drive, Dropbox and iCloud Drive. Local synchronized folders are methods of the real provider rather than a pseudo-provider. | Add direct OAuth 2.0 connectors progressively where native/local synchronization is not the desired mode. |

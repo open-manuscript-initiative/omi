@@ -1,5 +1,158 @@
 {
   "prs": [
+      {
+        "number": 1648,
+        "mod": "calc",
+        "title": "RC15 a többfájlos projektekhez és a LaTeX-szerkesztéshez",
+        "date": "2026-12-26T20:04:28Z",
+        "sha": "fe19c997fc29f912484a5cd125b53741eea8c5d4",
+        "ci": 51997181082,
+        "ok": true
+      },
+      {
+        "number": 1647,
+        "mod": "calc",
+        "title": "Helyi eszközök és TeX-fordítók ellenőrzése Dockerben",
+        "date": "2026-12-26T19:21:08Z",
+        "sha": "7573286afd496e08d76f8a27b6907c0964d6d5f4",
+        "ci": 51993049539,
+        "ok": true
+      },
+      {
+        "number": 1646,
+        "mod": "calc",
+        "title": "Közös piszkozat a LaTeX-forrásban és a kódszerkesztőben",
+        "date": "2026-12-26T17:48:38Z",
+        "sha": "dd2916cea8565db8dbae4d086c94ee53f1b8e9de",
+        "ci": 51982991659,
+        "ok": true
+      },
+      {
+        "number": 1645,
+        "mod": "calc",
+        "title": "Kereszthivatkozások a jegyzetekben és a bibliográfiában",
+        "date": "2026-12-26T15:23:32Z",
+        "sha": "ac1e51026a6fd274f1d5419898514464d466433c",
+        "ci": 51965243221,
+        "ok": true
+      },
+      {
+        "number": 1644,
+        "mod": "calc",
+        "title": "Lábjegyzetek és szemantikus kereszthivatkozások átvitele",
+        "date": "2026-12-26T14:28:57Z",
+        "sha": "e393866e7ca69feb5e2798885ecbf1a9e45eafbe",
+        "ci": 51958626222,
+        "ok": true
+      },
+      {
+        "number": 1642,
+        "mod": "calc",
+        "title": "Importált LaTeX-projekt szerkesztése és visszaírása",
+        "date": "2026-12-26T10:28:07Z",
+        "sha": "5dc38a681f45eaffdb39034b1b5e3af700730f52",
+        "ci": 51932023181,
+        "ok": true
+      },
+      {
+        "number": 1640,
+        "mod": "calc",
+        "title": "Állapotfüggő makrók és PDF-ábrák kezelése",
+        "date": "2026-12-26T08:29:19Z",
+        "sha": "1b5082a1536a3c3fff9c18cc51d1cb489a058567",
+        "ci": 51919644905,
+        "ok": true
+      },
+      {
+        "number": 1638,
+        "mod": "calc",
+        "title": "LaTeX-projekt, helyi PDF-fordítás és kapcsolt kézirat",
+        "date": "2026-12-26T06:02:06Z",
+        "sha": "fb9dbab4107df1f34d076adebe7b9b09695e5f6c",
+        "ci": 51904120997,
+        "ok": true
+      },
+      {
+        "number": 1637,
+        "mod": "calc",
+        "title": "HTML- és CSS-hivatkozások kiegészítése a projektben",
+        "date": "2026-12-25T22:17:36Z",
+        "sha": "9e60ddcb21f34c430c1a5ed4c5b9cd17d12be8f9",
+        "ci": 51852880119,
+        "ok": true
+      },
+      {
+        "number": 1634,
+        "mod": "calc",
+        "title": "Importált fájlok feloldása a projektben",
+        "date": "2026-12-25T16:27:51Z",
+        "sha": "0db67127aff8b1105ffa96f5e974904327caf6c3",
+        "ci": 51810026149,
+        "ok": true
+      },
+      {
+        "number": 1630,
+        "mod": "calc",
+        "title": "A projekt nyelvi kiszolgálója és szemantikus kódelemzés",
+        "date": "2026-12-24T20:43:13Z",
+        "sha": "adafd23b08bb3ac74bd593efb35aa1cc9f4fbef4",
+        "ci": 51655971897,
+        "ok": true
+      },
+      {
+        "number": 1627,
+        "mod": "calc",
+        "title": "Sorrendváltozás elkülönítése a tartalmi eltéréstől",
+        "date": "2026-12-24T00:09:44Z",
+        "sha": "d29c8eef5559b141bef48ba4e04dbb29209a9061",
+        "ci": 51445646215,
+        "ok": true
+      },
+      {
+        "number": 1615,
+        "mod": "calc",
+        "title": "Ellenőrzött helyreállítási másolat az asztali alkalmazásban",
+        "date": "2026-12-23T08:35:14Z",
+        "sha": "ff0a05372316f16876f1ebdd8e37f230e290213f",
+        "ci": 51272666738,
+        "ok": true
+      },
+      {
+        "number": 1613,
+        "mod": "calc",
+        "title": "Ellenőrzött helyreállítási másolat a böngészőből",
+        "date": "2026-12-23T06:01:37Z",
+        "sha": "64d507412116c67c8a06cd72ed64426b63250b0d",
+        "ci": 51252952031,
+        "ok": true
+      },
+      {
+        "number": 1609,
+        "mod": "calc",
+        "title": "Mentett nyilvános táblázatok és diagramok összevetése",
+        "date": "2026-12-22T19:23:46Z",
+        "sha": "c34c3ee393bbd0cafa520af7e4766a5d1cbf8b2c",
+        "ci": 51143140232,
+        "ok": true
+      },
+      {
+        "number": 1603,
+        "mod": "vec",
+        "title": "PDF-vektorgrafikák ellenőrzése Pillow nélkül",
+        "date": "2026-12-22T07:09:36Z",
+        "sha": "37717f20049149f857c71305b8954e276bd768ea",
+        "ci": 50992506336,
+        "ok": true
+      },
+      {
+        "number": 1590,
+        "mod": "mech",
+        "title": "Mechanikai projektadatok verziózása és hordozhatósága",
+        "date": "2026-12-21T09:18:12Z",
+        "sha": "c10baa761c27b2e071c4d84434080a1c42ae47e4",
+        "ci": 50762947558,
+        "ok": true
+      },
     {
       "number": 1588,
       "mod": "mech",
