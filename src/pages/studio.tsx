@@ -18,6 +18,27 @@ const SERVER_WEB_PACKAGE_URL =
 const SERVER_DEPLOYMENT_URL =
   `https://github.com/open-manuscript-initiative/open-manuscript-studio/tree/${status.web.sha}/deployment`;
 
+// Google-hosted badge artwork; unsupported locales fall back to English.
+const GOOGLE_PLAY_BADGE_LOCALES = new Set([
+  'bg', 'cs', 'da', 'de', 'el', 'en', 'es', 'et', 'fi', 'fr', 'hr', 'hu',
+  'it', 'lt', 'lv', 'nl', 'pl', 'pt', 'ro', 'sk', 'sl', 'sv',
+]);
+
+function GooglePlayBadge({locale, label}: {locale: string; label: string}) {
+  const badgeLocale = GOOGLE_PLAY_BADGE_LOCALES.has(locale) ? locale : 'en';
+  return (
+    <Link to={status.googlePlay.url} className={styles.googlePlayBadge}>
+      <img
+        src={`https://play.google.com/intl/en_us/badges/static/images/badges/${badgeLocale}_badge_web_generic.png`}
+        alt={label}
+        width={646}
+        height={250}
+        referrerPolicy="no-referrer"
+      />
+    </Link>
+  );
+}
+
 function MicrosoftStoreBadge({locale}: {locale: string}) {
   const attributes = {
     productid: status.windowsStore.productId,
@@ -121,7 +142,8 @@ export default function StudioDownloads() {
               <DownloadCard
                 title={`Android · Google Play · ${status.googlePlay.production.version} (${status.googlePlay.production.versionCode})`}
                 description={`${c.playProduction} · ${play.detail}`}>
-                <DownloadButton href={status.googlePlay.url}>{play.button}</DownloadButton>
+                <GooglePlayBadge locale={i18n.currentLocale} label={play.button} />
+                <Link to={status.googlePlay.url}>{play.button}</Link>
                 <small>{c.checked}: <time dateTime={status.googlePlay.checkedAt}>{status.googlePlay.checkedAt}</time></small>
                 <Link to="/android-test">{extra.test}</Link>
               </DownloadCard>
