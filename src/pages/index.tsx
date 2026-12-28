@@ -76,7 +76,7 @@ export default function Home() {
           </p>
           <div className={styles.buttons}>
             <Link className="button button--primary button--lg" to="/studio">
-              {c.downloads}
+              {c.downloads} · {status.desktop.version}
             </Link>
             <Link className="button button--secondary button--lg" to={status.googlePlay.url}>
               {play.button}

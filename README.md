@@ -12,11 +12,11 @@ OMI treats the scholarly manuscript — structure, metadata, contributors, citat
 
 **Open Manuscript Studio** is the OMI reference implementation.
 
-Studio **1.0.0-rc.15** shares LaTeX drafts between the source view and the code editor. Work across multiple files, check bibliography keys and cross-references, and compare linked tables or charts before applying changes. See the [RC15 release notes](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/d4ede032105c1d35ba26713f304e474b64576296/docs/release/1.0.0-rc.15.md) and [installation guide](docs/studio/installation-and-updates.md).
+[**Studio 1.0.0**](https://github.com/open-manuscript-initiative/open-manuscript-studio/releases/tag/v1.0.0) is the first stable release. It reopens OMI files affected by an earlier save error and improves Word bookmarks, internal links, index entries and complex tables. The portable format remains `OMI-SPEC-320@0.3.0`.
 
-Use [current status](https://openmanuscript.org/status) and [downloads](https://openmanuscript.org/studio) to choose a channel. The [web app](https://studio.openmanuscript.org) runs build 5646. [Google Play](https://play.google.com/store/apps/details?id=org.openmanuscript.studio) distributes RC15 (7382). The separate GitHub APK uses code 7000.
+[Open the web app](https://studio.openmanuscript.org) · [Microsoft Store](https://apps.microsoft.com/detail/9n3m18z50vm5) · [Google Play](https://play.google.com/store/apps/details?id=org.openmanuscript.studio) · [All seven downloads](https://openmanuscript.org/studio) · [SHA-256 checksums](https://github.com/open-manuscript-initiative/open-manuscript-studio/releases/download/v1.0.0/SHA256SUMS.txt)
 
-The [Microsoft Store](https://apps.microsoft.com/detail/9n3m18z50vm5) distributes RC15 for Windows x64 (MSIX 1.0.14.0). [Temporary RC15 builds](https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/52001377862) cover Windows x64, Linux x64 and macOS on Intel and Apple Silicon. The [permanent GitHub installers](https://github.com/open-manuscript-initiative/open-manuscript-studio/releases/tag/v0.3.0-beta.13) remain at 0.3.0-beta.13. iOS and iPadOS are experimental. The portable format remains `OMI-SPEC-320@0.3.0`.
+The [release source](https://github.com/open-manuscript-initiative/open-manuscript-studio/tree/43a6f6363984c995edee4d226112ac8c0cc394f7) matches web build 5692. Windows 11 x64 uses MSI or Store MSIX 1.0.15.0. Android 10+ uses Google Play bundle 7901 or the separate GitHub APK 7500. The direct Windows installers are unsigned. Ubuntu x64 and macOS remain in Preview. iOS and iPadOS are experimental. See the [installation guide](docs/studio/installation-and-updates.md) and [current status](https://openmanuscript.org/status).
 
 ### Studio capabilities
 

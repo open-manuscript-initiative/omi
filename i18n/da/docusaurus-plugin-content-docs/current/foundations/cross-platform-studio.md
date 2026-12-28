@@ -22,9 +22,9 @@ Projektet vedligeholder ikke separate applikationer til hvert operativsystem. St
 | Android | [Aktuelle versioner og tilgængelighed](/status) | [Google Play](https://play.google.com/store/apps/details?id=org.openmanuscript.studio) · [APK](/studio) |
 | iOS / iPadOS | Eksperimentel | [WebKit · iPhone / iPad](./ios-ipados-studio.md) |
 
-Google Play opdaterer appen, når den er installeret derfra. Den signerede universelle APK kan hentes separat fra GitHub i en begrænset periode. Begge versioner bruger Androids systemdialog til valg af dokumenter.
+Google Play opdaterer appen, når den er installeret derfra. Den signerede universelle APK kan hentes separat fra GitHub i version 1.0.0. Begge versioner bruger Androids systemdialog til valg af dokumenter.
 
-[WebKit-testene](https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/52001377815) bestod for iPhone og iPad i stående format og for iPad i liggende format. De kontrollerer login, redigering af manuskripter og vandret overløb på Linux. Simulatorversionen bygges separat på macOS efter en tidsplan eller efter anmodning. Udgivelse i App Store kræver yderligere kontrol af enheder og signering.
+[WebKit-testene](https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/52279514076) bestod for iPhone og iPad i stående format og for iPad i liggende format. De kontrollerer login, redigering af manuskripter og vandret overløb på Linux. Simulatorversionen bygges separat på macOS efter en tidsplan eller efter anmodning. Udgivelse i App Store kræver yderligere kontrol af enheder og signering.
 
 ## En Studio-kerne
 

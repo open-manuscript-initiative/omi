@@ -30,7 +30,7 @@ This separation allows the same OMI manuscript to be rendered for different jour
 
 ## Current implementation status
 
-The feature set described on this page is implemented in the Studio release candidate and is part of the project's release-hardening work. Packaged release versions may lag behind the development branch; see [Studio Implementation Status](/docs/governance/studio-implementation-status) for the current snapshot.
+Studio 1.0 supports the publication styles and profiles described here. Check the [current versions and platform support](/status) before choosing a package.
 
 ### Reusable named publication styles
 

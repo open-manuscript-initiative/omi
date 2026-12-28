@@ -7,32 +7,16 @@ import {getSiteOrganization} from '../i18n/siteOrganization';
 import {getTechnicalTestCopy} from '../i18n/technicalTests.mjs';
 import {getGooglePlayCopy} from '../i18n/googlePlay';
 import status from '../content/studio-status.json';
-import {STUDIO_PUBLISHED_DOWNLOAD_BASE} from '../studioReleaseVersions';
+import {studioDownload} from '../studioReleaseVersions';
 import StudioReleaseStatus from '../components/StudioReleaseStatus';
 import PkpSupportStatus from '../components/PkpSupportStatus';
 import styles from './studio.module.css';
-const RELEASE_BASE = STUDIO_PUBLISHED_DOWNLOAD_BASE;
 const SERVER_API_PACKAGE_URL =
   'https://github.com/open-manuscript-initiative/open-manuscript-studio/pkgs/container/open-manuscript-studio-api';
 const SERVER_WEB_PACKAGE_URL =
   'https://github.com/open-manuscript-initiative/open-manuscript-studio/pkgs/container/open-manuscript-studio-web';
 const SERVER_DEPLOYMENT_URL =
   `https://github.com/open-manuscript-initiative/open-manuscript-studio/tree/${status.web.sha}/deployment`;
-const candidate = status.desktop.candidate;
-const candidatePackages = [
-  ['Windows x64 · EXE / MSI', candidate.artifacts.windows],
-  ['Linux x64 · AppImage / DEB', candidate.artifacts.linux],
-  ['macOS · Apple Silicon', candidate.artifacts.macArm],
-  ['macOS · Intel', candidate.artifacts.macIntel],
-] as const;
-const downloads = {
-  windowsExe: `${RELEASE_BASE}/Open-Manuscript-Studio-Windows-x64-Setup.exe`,
-  windowsMsi: `${RELEASE_BASE}/Open-Manuscript-Studio-Windows-x64.msi`,
-  macArm: `${RELEASE_BASE}/Open-Manuscript-Studio-macOS-Apple-Silicon.dmg`,
-  macIntel: `${RELEASE_BASE}/Open-Manuscript-Studio-macOS-Intel.dmg`,
-  linuxAppImage: `${RELEASE_BASE}/Open-Manuscript-Studio-Linux-x64.AppImage`,
-  linuxDeb: `${RELEASE_BASE}/Open-Manuscript-Studio-Linux-x64.deb`,
-};
 
 function MicrosoftStoreBadge({locale}: {locale: string}) {
   const attributes = {
@@ -99,7 +83,7 @@ export default function StudioDownloads() {
             web: 'Web container',
             guide: 'Deployment guide',
             unsigned:
-              'Direct Windows installers are not codesignature verified.',
+              'The EXE and MSI installers do not include an Authenticode signature.',
             test: 'Android testing',
           };
   return (
@@ -112,7 +96,7 @@ export default function StudioDownloads() {
             className={styles.icon}
           />
           <p className={styles.kicker}>Open Manuscript Initiative</p>
-          <h1>Open Manuscript Studio</h1>
+          <h1>Open Manuscript Studio {status.desktop.version}</h1>
           <p className={styles.lead}>{c.downloadIntro}</p>
           <div className={styles.actions}>
             <Link
@@ -136,47 +120,20 @@ export default function StudioDownloads() {
             <div className={styles.grid}>
               <DownloadCard
                 title={`Android · Google Play · ${status.googlePlay.production.version} (${status.googlePlay.production.versionCode})`}
-                description={`${c.playProduction}. ${play.detail}`}>
+                description={`${c.playProduction} · ${play.detail}`}>
                 <DownloadButton href={status.googlePlay.url}>{play.button}</DownloadButton>
                 <small>{c.checked}: <time dateTime={status.googlePlay.checkedAt}>{status.googlePlay.checkedAt}</time></small>
-                <Link to={status.googlePlay.internal.buildUrl}>
-                  {c.playInternal} · {status.googlePlay.internal.version} ({status.googlePlay.internal.versionCode})
-                </Link>
-                <small>{c.internalDetail} · <time dateTime={status.googlePlay.internal.uploadedAt}>{status.googlePlay.internal.uploadedAt}</time></small>
+                <Link to="/android-test">{extra.test}</Link>
               </DownloadCard>
               <DownloadCard
-                title={`${c.store} · ${status.windowsStore.production.version}`}
+                title={`${c.store} · Windows x64`}
                 description={c.storeDetail}>
                 <MicrosoftStoreBadge locale={i18n.currentLocale} />
                 <Link to={status.windowsStore.url}>{c.storeButton}</Link>
-                <small>{c.checked}: <time dateTime={status.windowsStore.production.checkedAt}>{status.windowsStore.production.checkedAt}</time></small>
                 <Link to={status.windowsStore.package.buildUrl}>{c.storePackage} · {status.windowsStore.package.version}</Link>
                 <Link to="/docs/governance/code-signing-policy">
-                  Code signing policy
+                  {c.signing}
                 </Link>
-              </DownloadCard>
-              <DownloadCard
-                title={`${c.androidTitle} · ${status.android.version} (${status.android.versionCode})`}
-                description={c.androidDetail}
-              >
-                <DownloadButton href={status.android.artifactUrl}>
-                  {c.buildArchive}
-                </DownloadButton>
-                <small>{c.expires} · <time dateTime={status.android.expiresAt}>{status.android.expiresAt}</time></small>
-                <Link to="/android-test">{extra.test}</Link>
-              </DownloadCard>
-              <DownloadCard title={extra.ios} description={c.iosDetail}>
-                <Link to={status.ios.webkitUrl}>WebKit CI · {status.ios.marketingVersion} ({status.ios.build})</Link>
-                <Link to="/docs/foundations/ios-ipados-studio">
-                  {c.currentDocs}
-                </Link>
-              </DownloadCard>
-              <DownloadCard title={`${c.candidateBuilds} · ${candidate.version}`} description={c.candidateDetail}>
-                {candidatePackages.map(([label, id]) => (
-                  <DownloadButton key={id} href={`${candidate.buildUrl}/artifacts/${id}`}>{label}</DownloadButton>
-                ))}
-                <small>{c.expires} · <time dateTime={candidate.expiresAt}>{candidate.expiresAt}</time></small>
-                <Link to={candidate.buildUrl}>Tauri CI · Windows MSI {candidate.windowsVersion}</Link>
               </DownloadCard>
             </div>
           </div>
@@ -187,50 +144,63 @@ export default function StudioDownloads() {
               {c.desktopTitle} · {status.desktop.version}
             </h2>
             <p>{c.desktopDetail}</p>
+            <p>{c.checksumHint} <Link to={studioDownload('checksums')}>SHA256SUMS.txt</Link></p>
             <div className={styles.grid}>
               <DownloadCard
-                title="Windows · EXE / MSI"
+                title={`Windows 11 x64 · EXE / MSI ${status.desktop.windowsVersion}`}
                 description={extra.unsigned}
               >
-                <DownloadButton href={downloads.windowsExe}>
+                <DownloadButton href={studioDownload('windowsExe')}>
                   {t.setup}
                 </DownloadButton>
-                <DownloadButton href={downloads.windowsMsi} secondary>
+                <DownloadButton href={studioDownload('windowsMsi')} secondary>
                   {t.msi}
                 </DownloadButton>
+              </DownloadCard>
+              <DownloadCard
+                title={`Android 10+ · APK (${status.android.versionCode})`}
+                description={c.androidDetail}
+              >
+                <DownloadButton href={studioDownload('androidApk')}>Android · APK</DownloadButton>
               </DownloadCard>
               <DownloadCard
                 title="macOS · Preview"
                 description="Intel / Apple Silicon"
               >
-                <DownloadButton href={downloads.macArm}>
+                <DownloadButton href={studioDownload('macArm')}>
                   Apple Silicon DMG
                 </DownloadButton>
-                <DownloadButton href={downloads.macIntel} secondary>
+                <DownloadButton href={studioDownload('macIntel')} secondary>
                   Intel DMG
                 </DownloadButton>
               </DownloadCard>
               <DownloadCard
-                title="Linux · Preview"
+                title="Ubuntu 22.04 / 24.04 · Preview"
                 description="x64 · AppImage / DEB"
               >
-                <DownloadButton href={downloads.linuxAppImage}>
+                <DownloadButton href={studioDownload('linuxAppImage')}>
                   AppImage
                 </DownloadButton>
-                <DownloadButton href={downloads.linuxDeb} secondary>
+                <DownloadButton href={studioDownload('linuxDeb')} secondary>
                   DEB
                 </DownloadButton>
               </DownloadCard>
             </div>
             <p className="margin-top--lg">
-              <Link to={status.desktop.releaseUrl}>{t.releases}</Link> ·{' '}
+              <Link to={status.desktop.releaseUrl}>{c.releaseNotes}</Link> ·{' '}
               <Link to="/archive">{c.archive}</Link>
             </p>
           </div>
         </section>
         <section className={styles.sectionAlt}>
           <div className={styles.container}>
-            <h2>{c.server} · {status.web.version}</h2>
+            <h2>{extra.ios}</h2>
+            <p>{c.iosDetail}</p>
+            <p>
+              <Link to={status.ios.webkitUrl}>WebKit CI · {status.ios.marketingVersion} ({status.ios.build})</Link> ·{' '}
+              <Link to="/docs/foundations/ios-ipados-studio">{c.currentDocs}</Link>
+            </p>
+            <h2 className="margin-top--xl">{c.server} · {status.web.version}</h2>
             <p>{extra.serverText}</p>
             <p><Link to={status.candidateReview.containers}>Web + API · amd64 / arm64</Link> · <code>sha-{status.web.sha}</code></p>
             <div className={styles.actions}>

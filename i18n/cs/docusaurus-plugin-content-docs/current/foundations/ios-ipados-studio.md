@@ -24,7 +24,7 @@ Open Manuscript Studio využívá stejné jádro aplikace React/TypeScript, mode
 
 ## Aktuální stav
 
-**Experimentální.** [Testy WebKit](https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/52001377815) proběhly úspěšně pro iPhone a iPad na výšku a pro iPad na šířku. V Linuxu ověřují přihlášení, úpravu rukopisu a vodorovné přetékání stránky. Nativní sestavení pro simulátor probíhá samostatně v macOS podle plánu nebo na vyžádání. Vydání v App Storu vyžaduje další ověření podpisů a testy na zařízení.
+**Experimentální.** [Testy WebKit](https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/52279514076) proběhly úspěšně pro iPhone a iPad na výšku a pro iPad na šířku. V Linuxu ověřují přihlášení, úpravu rukopisu a vodorovné přetékání stránky. Nativní sestavení pro simulátor probíhá samostatně v macOS podle plánu nebo na vyžádání. Vydání v App Storu vyžaduje další ověření podpisů a testy na zařízení.
 
 Aktuální stav vývoje:
 
@@ -42,8 +42,8 @@ Metadata balíčku v App Storu pro iOS používají zkrácenou verzi a číslo s
 | Identifikátor balíčku | `org.openmanuscript.studio` |
 | Minimální požadavky na platformu | iOS/iPadOS 14.0 |
 | Zkrácená verze v App Store | `1.0.0` |
-| Číslo sestavení v App Store | `40` |
-| Řada produktů Studio | `1.0.0-rc.15` |
+| Číslo sestavení v App Store | `41` |
+| Řada produktů Studio | `1.0.0` |
 
 Zkrácené označení verzí/číslování sestavení společnosti Apple představuje metadata balíčku. Nemění verzi schématu OMI ani nevytváří samostatnou řadu dokumentů o kompatibilitě s iOS.
 

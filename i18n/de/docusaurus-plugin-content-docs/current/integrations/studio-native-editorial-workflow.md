@@ -10,7 +10,7 @@ description: Einreichung, Begutachtung, Überarbeitung, redaktionelle Entscheidu
 
 Open Manuscript Studio kann den vollständigen redaktionellen Workflow für eine **DNS-verifizierte Zeitschrift oder einen Verlag ohne OJS/OMP** verwalten.
 
-> **Preview-Status.** Der Workflow wird für die Studio-1.0-Linie gehärtet. Die Autoritätsgrenze der OJS/OMP-Integrationen bleibt unverändert.
+> **Vorschau.** Studio 1.0 enthält einen eigenen Redaktionsworkflow. Bei Abläufen in OJS und OMP bleiben die jeweiligen Systeme für redaktionelle Entscheidungen zuständig.
 
 ## Autoritätsgrenze
 

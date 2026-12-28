@@ -6,7 +6,11 @@ description: Wählen Sie das passende Paket und die Oberflächensprachen und beh
 
 # Studio installieren und aktualisieren
 
-Prüfen Sie auf der [Downloadseite](/studio) die [Version für Ihre Plattform](/status). Für einen Release Candidate melden Sie sich bei GitHub an und wählen vor dem Ablaufdatum unter **Desktop-Testpakete auf GitHub** Ihr System. Die dauerhaft verfügbaren Installer stehen in einem eigenen Abschnitt. Sichern Sie vor dem Update Manuskripte, Forschungsprojekte, Originalscans und lokal trainierte Handschriftmodelle.
+Wählen Sie Ihr System auf der [Downloadseite](/studio) und prüfen Sie die [Versionsnummer](/status). Die sieben Pakete der [Version 1.0.0](https://github.com/open-manuscript-initiative/open-manuscript-studio/releases/tag/v1.0.0) sind ohne GitHub-Konto verfügbar. Vergleichen Sie die SHA-256-Prüfsumme mit dem Eintrag in [SHA256SUMS.txt](https://github.com/open-manuscript-initiative/open-manuscript-studio/releases/download/v1.0.0/SHA256SUMS.txt). Die direkten Windows-Downloads (EXE und MSI) enthalten keine Authenticode-Signatur.
+
+Sichern Sie vor dem Update Manuskripte, Projekte, Scans und lokal trainierte Handschriftmodelle. Falls sich eine OMI-Datei nach einem früheren Speicherfehler nicht mehr öffnen ließ, behalten Sie das Original und öffnen Sie die Datei mit Studio 1.0.0. Speichern Sie eine Kopie und überprüfen Sie nach dem erneuten Öffnen Anmerkungen, Tabellen und Verweise. Studio prüft weiterhin die Integrität des Versionsverlaufs.
+
+Windows 11 x64 und Android ab Version 10 werden stabil unterstützt. Ubuntu 22.04/24.04 x64 und macOS bleiben in der Vorschau.
 
 Aktualisieren Sie Installationen aus dem [Microsoft Store](https://apps.microsoft.com/detail/9n3m18z50vm5) direkt im Store. Die EXE- und MSI-Anleitungen gelten für direkte Downloads. Wählen Sie unter Linux das x64-AppImage oder das DEB-Paket und unter macOS das passende DMG für Apple Silicon oder Intel. Beachten Sie den [Teststand für iPhone und iPad](/docs/foundations/ios-ipados-studio).
 
@@ -26,6 +30,6 @@ Falls die Sprachinstallation fehlschlägt, prüfen Sie den freien Speicher und v
 
 ## Android aktualisieren
 
-Aktualisieren Sie eine Play-Installation über Google Play mit dem für den jeweiligen Kanal angemeldeten Konto. Der interne Test erfordert eine Einladung. Die signierte APK auf GitHub ist ein separater, zeitlich begrenzter Download. Vergleichen Sie auch die Versionscodes auf der Statusseite.
+Aktualisieren Sie Installationen aus [Google Play](https://play.google.com/store/apps/details?id=org.openmanuscript.studio) im Store. Studio 1.0.0 hat bei Google Play den Versionscode **7901** und als Universal-APK auf GitHub den Code **7500**. Bleiben Sie beim ursprünglichen Installationskanal.
 
 Testen Sie die Dateiauswahl mit der [GraphML-Anleitung](/docs/studio/research-projects#android-graphml). Zum Drucken ohne Internetverbindung siehe [Offline drucken](/docs/studio/publication-editor#offline-print).

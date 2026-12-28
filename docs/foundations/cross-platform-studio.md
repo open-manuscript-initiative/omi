@@ -22,9 +22,9 @@ The project does not maintain unrelated applications for each operating system. 
 | Android | [Current versions and availability](/status) | [Google Play](https://play.google.com/store/apps/details?id=org.openmanuscript.studio) · [APK](/studio) |
 | iOS / iPadOS | Experimental | [WebKit · iPhone / iPad](./ios-ipados-studio.md) |
 
-Google Play delivers updates to Store installations. The signed universal APK on GitHub is a separate, time-limited download. Both use the Android system picker for documents.
+Google Play delivers updates to Store installations. The signed universal APK on GitHub is a separate download from the [1.0.0 release](https://github.com/open-manuscript-initiative/open-manuscript-studio/releases/tag/v1.0.0). Both use the Android system picker for documents.
 
-The [WebKit tests](https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/52001377815) passed for the iPhone and iPad in portrait mode and the iPad in landscape mode. They check sign-in, manuscript editing and horizontal overflow on Linux. Native simulator builds run separately on macOS, on a schedule or by request. Public App Store distribution requires additional device and signing checks.
+The [WebKit tests](https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/52279514076) passed for the iPhone and iPad in portrait mode and the iPad in landscape mode. They check sign-in, manuscript editing and horizontal overflow on Linux. Native simulator builds run separately on macOS, on a schedule or by request. Public App Store distribution requires additional device and signing checks.
 
 ## One Studio core
 

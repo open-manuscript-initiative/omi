@@ -4,7 +4,7 @@ export const guide = 'https://openmanuscript.org/hu/docs/studio/research-modules
 export const github = 'https://github.com/open-manuscript-initiative/open-manuscript-studio';
 const source = github + '/blob/main/',
   doc = source + 'docs/',
-  snapshot = '2026-12-27T02:15:00Z';
+  snapshot = '2026-12-28T13:47:39Z';
 export const featured = ['mech', 'paleo', 'img', 'vec', 'calc'];
 export const seed: Row[] = [];
 function add(kind: Kind, id: string, mod: string, data: Partial<Item>, updated = snapshot) {
@@ -45,7 +45,7 @@ const modules = [
   ],
   [
     'Vektorgrafika',
-    'Studio RC15',
+    'Studio 1.0.0',
     'Szerkeszthető SVG-objektumok és görbék megtartása a nyomdai kimenetig.',
     'Összetett szűrők raszterizálódhatnak. A PDF/X-4 maszkteszt korábbi eltérése újramérendő.',
     'Szerkeszthető SVG, betűkontúrok és Bézier-csomópontok. Kilencoldalas PDF-referenciasor.',
@@ -55,7 +55,7 @@ const modules = [
   ],
   [
     'Számítások',
-    'Studio RC15',
+    'Studio 1.0.0',
     'Többfájlos kód és LaTeX-forrás szerkesztése, helyi futtatás, kapcsolt táblázatok és diagramok összevetése kulcsok alapján.',
     'A helyi TeX-fordításhoz párosított eszközök szükségesek. A függvényábra mintavétele keskeny szakadást kihagyhat.',
     'OMI #443 · Kísérleti LaTeX-profil. A forrás és a kódszerkesztő közös piszkozatát ellenőrzés után alkalmazhatod a kéziratra.',

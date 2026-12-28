@@ -6,6 +6,7 @@ import support from '../../pkpSupport.json';
 import status from '../../content/studio-status.json';
 import {getSiteOrganization} from '../../i18n/siteOrganization';
 import {getGooglePlayCopy} from '../../i18n/googlePlay';
+import {studioDownload} from '../../studioReleaseVersions';
 import styles from './styles.module.css';
 export default function CurrentStudioStatus() {
   const {i18n} = useDocusaurusContext();
@@ -30,25 +31,13 @@ export default function CurrentStudioStatus() {
       'Android · Google Play',
       `${status.googlePlay.production.version} (${status.googlePlay.production.versionCode})`,
       status.googlePlay.url,
-      `${c.playProduction}. ${play.detail} (${status.googlePlay.checkedAt})`,
-    ],
-    [
-      c.playInternal,
-      `${status.googlePlay.internal.version} (${status.googlePlay.internal.versionCode})`,
-      status.googlePlay.internal.buildUrl,
-      `${c.internalDetail} (${status.googlePlay.internal.uploadedAt})`,
+      `${c.playProduction} · ${play.detail} (${status.googlePlay.checkedAt})`,
     ],
     [
       c.android,
       `${status.android.version} (${status.android.versionCode})`,
-      status.android.artifactUrl,
-      `${c.androidDetail} ${c.expires} · ${status.android.expiresAt}`,
-    ],
-    [
-      c.candidateBuilds,
-      status.desktop.candidate.version,
-      status.desktop.candidate.buildUrl,
-      `Windows MSI ${status.desktop.candidate.windowsVersion} · Linux · macOS`,
+      studioDownload('androidApk'),
+      c.androidDetail,
     ],
     [
       'iOS / iPadOS',
@@ -60,13 +49,13 @@ export default function CurrentStudioStatus() {
       c.desktop,
       status.desktop.version,
       status.desktop.releaseUrl,
-      c.desktopDetail,
+      `MSI ${status.desktop.windowsVersion} · ${c.desktopDetail}`,
     ],
     [
-      c.store,
-      status.windowsStore.production.version,
+      c.store + ' · MSIX',
+      status.windowsStore.package.version,
       status.windowsStore.url,
-      `${c.storeDetail} (${status.windowsStore.production.checkedAt})`,
+      c.storeDetail,
     ],
     [
       c.server,
@@ -121,6 +110,8 @@ export default function CurrentStudioStatus() {
                 <td>
                   {name === c.web && <><Link to={status.web.deploymentUrl}>{c.webDetail}</Link>{' '}</>}
                   {detail}
+                  {url === status.windowsStore.url && <> <Link to={status.windowsStore.package.buildUrl}>{c.storePackage}</Link></>}
+                  {name === c.desktop && <> <Link to={studioDownload('checksums')}>SHA256SUMS.txt</Link></>}
                 </td>
               </tr>
             ))}

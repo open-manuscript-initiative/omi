@@ -75,3 +75,29 @@ test('current platform runs and the previous E02 report keep separate identities
   assert.notEqual(current.windowsStore.package.buildUrl.split('/').at(-1), String(data.msix.run));
   assert.ok(current.checkedAt >= data.candidate.date);
 });
+
+test('stable Studio release links bind the current E02 and readiness jobs to the published source', () => {
+  const {source, desktop, candidateReview: review} = JSON.parse(read('src/content/studio-status.json'));
+  const currentChecks = read('src/pages/technical-tests.tsx').split('id="previous"')[0];
+  assert.equal(review.sha, source.sha);
+  assert.notEqual(review.sha, data.candidate.sha);
+  assert.notEqual(review.e02.split('/').at(-1), String(data.e02.run));
+  assert.ok(review.strictReadiness.startsWith(review.readiness + '/job/'));
+  assert.ok(currentChecks.includes('review.strictReadiness') && currentChecks.includes('review.e02'));
+  assert.ok(desktop.releaseUrl.endsWith('/releases/tag/v' + source.version));
+  assert.doesNotMatch(read('src/i18n/siteOrganization.ts'), /Stable 1\.0 has not|stabil 1\.0 még nem|stabile Version 1\.0 wurde noch nicht|Strict readiness was skipped/);
+});
+
+test('public downloads use seven release assets and a checksum list, with distinct store records', () => {
+  const {desktop, googlePlay, android, windowsStore} = JSON.parse(read('src/content/studio-status.json'));
+  const page = read('src/pages/studio.tsx');
+  const keys = [...page.matchAll(/studioDownload\('([a-zA-Z]+)'\)/g)].map(match => match[1]);
+  assert.deepEqual(keys.sort(), Object.keys(desktop.assets).sort());
+  assert.equal(new Set(Object.values(desktop.assets)).size, 8);
+  assert.equal(desktop.assets.checksums, 'SHA256SUMS.txt');
+  assert.notEqual(android.versionCode, googlePlay.production.versionCode);
+  assert.notEqual(windowsStore.package.buildUrl, desktop.releaseUrl);
+  assert.ok(page.includes('status.windowsStore.url') && page.includes('status.googlePlay.url'));
+  assert.ok(page.includes('MicrosoftStoreBadge locale='));
+  assert.doesNotMatch(page, /\/artifacts\/|\.expiresAt|\.internal\./);
+});

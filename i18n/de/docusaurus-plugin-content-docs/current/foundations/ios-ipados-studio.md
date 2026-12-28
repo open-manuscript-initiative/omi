@@ -24,7 +24,7 @@ Open Manuscript Studio nutzt auf dem iPhone und iPad denselben Anwendungskern �
 
 ## Aktueller Stand
 
-**Experimentell.** Die [WebKit-Tests](https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/52001377815) waren für iPhone und iPad im Hochformat sowie für das iPad im Querformat erfolgreich. Sie prüfen unter Linux die Anmeldung, die Manuskriptbearbeitung und das Seitenlayout auf horizontalen Überlauf. Native Simulator-Builds laufen separat auf macOS nach Zeitplan oder auf Anforderung. Die Veröffentlichung im App Store erfordert weitere Geräte- und Signaturprüfungen.
+**Experimentell.** Die [WebKit-Tests](https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/52279514076) waren für iPhone und iPad im Hochformat sowie für das iPad im Querformat erfolgreich. Sie prüfen unter Linux die Anmeldung, die Manuskriptbearbeitung und das Seitenlayout auf horizontalen Überlauf. Native Simulator-Builds laufen separat auf macOS nach Zeitplan oder auf Anforderung. Die Veröffentlichung im App Store erfordert weitere Geräte- und Signaturprüfungen.
 
 Aktueller Entwicklungsstand:
 
@@ -42,8 +42,8 @@ Die Metadaten des Bundles im iOS App Store verwenden ein Apple-kompatibles Paar 
 | Bundle-ID | `org.openmanuscript.studio` |
 | Mindestanforderungen an die Plattform | iOS/iPadOS 14.0 |
 | Kurzbeschreibung im App Store | `1.0.0` |
-| App Store-Build-Nummer | `40` |
-| Studio-Entwicklungsreihe | `1.0.0-rc.15` |
+| App Store-Build-Nummer | `41` |
+| Studio-Version | `1.0.0` |
 
 Die Apple-Kurzbezeichnung bzw. die Build-Nummerierung ist eine Metadatenangabe zur Paketierung. Sie ändert weder die Schemaversion von „OMI“ noch führt sie zu einer separaten Kompatibilitätsreihe für iOS-Dokumente.
 

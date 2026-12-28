@@ -10,7 +10,7 @@ description: Submission, peer review, author revision, editorial decision and pu
 
 Open Manuscript Studio can manage the complete editorial workflow for a **DNS-verified journal or press that does not use OJS or OMP**.
 
-> The complete submission → review → author revision → editorial decision → publication path is implemented and is being hardened for the Studio 1.0 line. OJS/OMP integrations keep their existing authority boundary.
+> **Preview.** Studio 1.0 includes a native editorial workflow. OJS and OMP retain authority over editorial decisions in their own workflows.
 
 ## Authority boundary
 
