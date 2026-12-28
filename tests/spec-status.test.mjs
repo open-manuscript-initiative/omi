@@ -8,7 +8,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { collectRequirementInventory } from '../scripts/spec-requirement-inventory.mjs';
 import { composeStatus, collectStatus, interpretTap } from '../scripts/build-spec-status.mjs';
-import { releasePath } from '../scripts/validate-studio-spec-reconciliation.mjs';
+import { releasePath, followUpPath } from '../scripts/validate-studio-spec-reconciliation.mjs';
 import { suitesBySpec } from '../scripts/spec-status-suites.mjs';
 
 const inventory = await collectRequirementInventory();
@@ -131,11 +131,46 @@ test('release results retain their source links and cannot turn related-only rev
     assert.equal(entry.kind === 'related', !entry.requirements.length);
     assert.ok(model.suites.every(s => s.status === 'not-run'));
   }
-  // SPEC-220 has older partial evidence for 0.1.0. The successful lookup
-  // tests add a related observation without updating that original verdict.
-  const lookup = status.models.find(m => m.identifier === 'OMI-SPEC-220');
-  assert.equal(lookup.evidence.find(e => e.studioVersion === '1.0.0').kind, 'related');
-  assert.equal(lookup.implementation, 'historical');
+  const review = JSON.parse(await readFile(new URL('../' + releasePath, import.meta.url), 'utf8'));
+  const releaseFile = [releasePath.split('/').pop(), review];
+  const releaseOnly = composeStatus(inventory, [releaseFile]);
+  const older = 'readiness-2026-10-31.json';
+  const original = JSON.parse(await readFile(new URL('../static/evidence/' + older, import.meta.url), 'utf8'));
+  const historical = composeStatus(inventory, [[older, original], releaseFile]);
+  assert.equal(historical.models.find(m => m.identifier === 'OMI-SPEC-220').implementation, 'historical');
+  for (const id of ['OMI-SPEC-220', 'OMI-SPEC-310']) {
+    assert.equal(releaseOnly.models.find(m => m.identifier === id).implementation, 'related');
+  }
+});
+
+test('the two PR suites add bounded evidence separately from the original release totals', async () => {
+  const {models} = await collectStatus();
+  const expanded = models.filter(m => m.evidence.some(e => e.pullRequest === 1665));
+  assert.deepEqual(expanded.map(m => m.identifier), ['OMI-SPEC-220', 'OMI-SPEC-310']);
+  for (const [i, model] of expanded.entries()) {
+    const release = model.evidence.find(e => e.studioVersion === '1.0.0');
+    const followUp = model.evidence.find(e => e.pullRequest === 1665);
+    assert.equal(model.implementation, 'partial');
+    assert.equal(release.kind, 'related');
+    assert.equal(release.cases.pass, [10, 1][i]);
+    assert.equal(followUp.kind, 'bounded');
+    assert.equal(followUp.sourceMatch, true);
+    assert.equal(followUp.studioVersion, undefined);
+    assert.equal(followUp.cases.pass, [17, 9][i]);
+    assert.deepEqual(followUp.files.slice(0, 1), release.files);
+    assert.ok(followUp.requirements.length);
+    assert.notEqual(followUp.commit, release.commit);
+    assert.notEqual(followUp.job, release.job);
+  }
+});
+
+test('the PR results cannot cover a later source with the same version label', async () => {
+  const followUp = JSON.parse(await readFile(new URL('../' + followUpPath, import.meta.url), 'utf8'));
+  const changed = inventory.filter(m => followUp.models.some(row => row.identifier === m.identifier))
+    .map(m => ({...m, sourceSha256: '0'.repeat(64)}));
+  const result = composeStatus(changed, [[followUpPath.split('/').pop(), followUp]]);
+  assert.deepEqual(result.models.map(m => m.implementation), ['historical', 'historical']);
+  assert.ok(result.models.every(m => m.evidence[0].sourceMatch === false));
 });
 
 test('a later Draft keeps release counts historical and leaves new models unverified', async () => {

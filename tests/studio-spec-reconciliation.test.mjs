@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { collectRequirementInventory } from '../scripts/spec-requirement-inventory.mjs';
-import { december14Inventory, evidencePath, inspectReconciliation, verifyReconciliation, releasePath, inspectReleaseReview } from '../scripts/validate-studio-spec-reconciliation.mjs';
+import { december14Inventory, evidencePath, inspectReconciliation, verifyReconciliation, releasePath, inspectReleaseReview, followUpPath, inspectFollowUp } from '../scripts/validate-studio-spec-reconciliation.mjs';
 
 const reportUrl = new URL('../' + evidencePath, import.meta.url);
 
@@ -76,5 +76,27 @@ test('rejects mixed builds, wrong Drafts, missing or double-counted cases and in
     const report = structuredClone(original);
     change(report);
     assert.throws(() => inspectReleaseReview(report, inventory));
+  }
+});
+
+test('the post-release supplement binds two suites to one PR run and their respective Drafts', async () => {
+  const inventory = await collectRequirementInventory();
+  const original = JSON.parse(await readFile(new URL('../' + followUpPath, import.meta.url), 'utf8'));
+  assert.deepEqual(inspectFollowUp(original, inventory), {pullRequest: 1665, tests: 26});
+  for (const change of [
+    r => r.studioVersion = '1.0.0',
+    r => r.models.pop(),
+    r => r.models[0].suite.commit = r.studioCommit,
+    r => r.models[0].requirements = ['REQ-API-004'],
+    r => r.models[0].sourceSha256 = 'a'.repeat(64),
+    r => r.models[0].suite.files.reverse(),
+    r => r.models[0].suite.counts.skipped++,
+    r => r.models[1].suite.status = 'failed',
+    r => r.models[1].suite.counts.tests = r.models[1].suite.counts.pass = 10,
+    r => r.completeConformance = true,
+  ]) {
+    const changed = structuredClone(original);
+    change(changed);
+    assert.throws(() => inspectFollowUp(changed, inventory));
   }
 });

@@ -1,0 +1,95 @@
+{
+  "format": "omi-studio-specification-reconciliation",
+  "revision": "0.2.0",
+  "reviewDate": "2026-12-28",
+  "pullRequest": 1665,
+  "studioCommit": "49e9abe1ee8cda9af07e89351d679b1faa33d317",
+  "testedMerge": "82998c076275cd5a1666dae36ea502f718940467",
+  "sourceTree": "c5fe17f005a69c65d56ccd6add45d3822e195ba1",
+  "independent": false,
+  "completeConformance": false,
+  "run": 52363165270,
+  "attempt": 1,
+  "job": 161960050761,
+  "artifact": 18077199844,
+  "artifactSha256": "fa21211804ca1982ae1f1b3e43ea92977e1698ef4cf6ed798f37789a82ec2b87",
+  "models": [
+    {
+      "identifier": "OMI-SPEC-220",
+      "version": "0.2.0",
+      "sourceSha256": "4bf189fa59279ae77b5341f29edd3577de10432675220b800c66f265ecbdd598",
+      "classification": "bounded",
+      "studioSource": "tests/omi-spec-220-local-records.test.ts",
+      "requirements": [
+        "REQ-BIB-001",
+        "REQ-BIB-002",
+        "REQ-BIB-004",
+        "REQ-BIB-007",
+        "REQ-BIB-009",
+        "REQ-BIB-016",
+        "REQ-BIB-017",
+        "REQ-BIB-022"
+      ],
+      "note": {
+        "en": "Seven new tests cover DOI matches, reused local IDs, import and reopening. Citations keep their targets and page numbers. A skipped record count does not document individual rejected assertions.",
+        "hu": "Hét új próba vizsgálja a DOI-egyezést, a helyi azonosító ismételt használatát, az importot és az újranyitást. Az idézések célpontja és oldalszáma megmarad. A kihagyott rekordok száma nem azonosítja az egyes elutasított állításokat.",
+        "de": "Sieben neue Tests prüfen DOI-Treffer, erneut verwendete lokale IDs, Import und erneutes Öffnen. Zitatziele und Seitenzahlen bleiben erhalten. Die Anzahl übersprungener Datensätze gibt keinen Aufschluss über einzelne verworfene Angaben."
+      },
+      "suite": {
+        "format": "omi-studio-suite/1",
+        "commit": "82998c076275cd5a1666dae36ea502f718940467",
+        "files": [
+          "tests/bibliographic-lookup.test.ts",
+          "tests/omi-spec-220-local-records.test.ts"
+        ],
+        "status": "passed",
+        "counts": {
+          "tests": 17,
+          "pass": 17,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      }
+    },
+    {
+      "identifier": "OMI-SPEC-310",
+      "version": "0.2.0",
+      "sourceSha256": "43e0541d6c82f8092ee97de24f04444a865300c19503a2312f56d889b55b128c",
+      "classification": "bounded",
+      "studioSource": "tests/omi-spec-310-authorization.test.ts",
+      "requirements": [
+        "REQ-API-002",
+        "REQ-API-003",
+        "REQ-API-004",
+        "REQ-API-005",
+        "REQ-API-008",
+        "REQ-API-015",
+        "REQ-API-019"
+      ],
+      "note": {
+        "en": "Eight new tests exercise message routes and connection tickets after permission changes. Session lookup and storage use test doubles. Production authentication and atomic database writes remain outside scope.",
+        "hu": "Nyolc új próba ellenőrzi az üzenetkezelést és a kapcsolódási jegyeket jogosultságváltozás után. A munkamenetek lekérdezését és az adattárat tesztkód helyettesíti. Az éles hitelesítés és az adatbázisműveletek atomi végrehajtása külön vizsgálatot igényel.",
+        "de": "Acht neue Tests prüfen Nachrichten und Verbindungstickets nach Rechteänderungen. Sitzungsabfrage und Datenspeicher sind simuliert. Die produktive Authentifizierung und atomare Datenbankschreibvorgänge bleiben ungeprüft."
+      },
+      "suite": {
+        "format": "omi-studio-suite/1",
+        "commit": "82998c076275cd5a1666dae36ea502f718940467",
+        "files": [
+          "tests/studio-api-transport.test.ts",
+          "tests/omi-spec-310-authorization.test.ts"
+        ],
+        "status": "passed",
+        "counts": {
+          "tests": 9,
+          "pass": 9,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      }
+    }
+  ]
+}

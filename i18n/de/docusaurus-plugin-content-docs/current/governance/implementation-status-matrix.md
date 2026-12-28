@@ -16,6 +16,15 @@ Der [gesonderte Austausch von Publikationsdaten](https://github.com/open-manuscr
 
 <EvidenceLink file="studio-spec-reconciliation-2026-12-28.json">Bericht und Testergebnisse für Studio 1.0.0 (JSON)</EvidenceLink>. Die Tabelle am Seitenanfang trennt die Ergebnisse der stabilen Version von aktuellen Studio-Läufen und OMI-Referenztests.
 
+### Ergänzende Tests nach der stabilen Version {/* #studio-220-310 */}
+
+Im [Testlauf zu Studio-PR #1665](https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/52363165270/job/161960050761) bestanden alle 404 Tests. Die beiden erweiterten Testsuiten enthalten die bisherigen und die neuen Fälle.
+
+- **SPEC-220 · 17/17.** Die 7 neuen Tests prüfen unter anderem das erneute Öffnen eines Manuskripts mit zwei Datensätzen derselben DOI. Die Zitate behalten ihre lokalen Ziele und Seitenzahlen.
+- **SPEC-310 · 9/9.** Die 8 neuen Tests prüfen die Nachrichtenfunktionen des Servers und die Verbindungstickets nach Rechteänderungen. Sitzungsabfrage und Datenspeicher sind simuliert.
+
+Der <EvidenceLink file="studio-spec-220-310-2026-12-28.json">ergänzende Bericht (JSON)</EvidenceLink> nennt die berührten Anforderungen. Die Ergebnisse gelten nur für das geprüfte Verhalten.
+
 ## Änderungen in Studio {/* #studio-changes */}
 
 Der zuletzt angenommene Bericht zeigt, welche Spezifikationen redaktionell geprüft werden sollten. Die Anzahl geänderter Dateien und Tests belegt keine Konformität und ändert keinen Entwurfsstatus. Einzelne Pfade und ungeklärte Verweise stehen im JSON-Bericht.
