@@ -11,99 +11,79 @@ const semver = /^\d+\.\d+\.\d+(?:-[\w.]+)?$/;
 assert.match(status.checkedAt, date);
 for (const channel of ['source', 'web', 'android', 'desktop'])
   assert.match(status[channel].version, semver, channel);
-assert.match(status.source.sha, /^[a-f0-9]{7,40}$/);
-assert.ok(status.source.url.endsWith(`/tree/${status.source.sha}`));
-assert.equal(
-  status.candidateReview.sha, status.source.sha,
-  'Recheck the roadmap evidence when the Studio source revision changes',
-);
-const review = status.candidateReview;
-// The current candidate's ordinary evidence must not imply strict acceptance.
-// Changing these statuses requires reviewing the exact candidate and its evidence.
-assert.equal(review.strictReadiness, 'skipped');
-assert.equal(review.e02Acceptance, 'not-verified');
+const repo = 'https://github.com/open-manuscript-initiative/open-manuscript-studio';
+const {source, web, desktop, android, candidateReview: review} = status;
 const build = /^https:\/\/github\.com\/open-manuscript-initiative\/open-manuscript-studio\/actions\/runs\/\d+$/;
 const job = /^https:\/\/github\.com\/open-manuscript-initiative\/open-manuscript-studio\/actions\/runs\/\d+\/job\/\d+$/;
-for (const key of ['readiness', 'native', 'pkp', 'localTools', 'press', 'spec320', 'codeql'])
+const positive = n => Number.isSafeInteger(n) && n > 0;
+const checked = stamp => assert.ok(Date.parse(stamp) <= Date.parse(status.checkedAt + 'T23:59:59Z'), stamp);
+
+assert.match(source.sha, /^[a-f0-9]{40}$/);
+assert.equal(source.url, repo + '/tree/' + source.sha);
+assert.equal(review.sha, source.sha);
+for (const key of ['readiness', 'native', 'pkp', 'localTools', 'press', 'spec320', 'codeql', 'e02'])
   assert.match(review[key], build, key);
-for (const key of ['windows', 'android', 'containers']) assert.match(review[key], job, key);
+for (const key of ['windows', 'android', 'containers', 'strictReadiness']) assert.match(review[key], job, key);
 for (const key of ['windows', 'android']) assert.ok(review[key].startsWith(review.native + '/job/'));
-assert.equal(status.desktop.candidate.buildUrl, review.native);
-assert.equal(status.android.buildUrl, review.native);
-assert.equal(status.android.sha, review.sha);
-assert.equal(status.android.version, status.desktop.candidate.version);
-assert.match(status.web.deploymentUrl, job);
-assert.equal(review.containers.split('/job/')[0], status.web.deploymentUrl.split('/job/')[0]);
-assert.match(status.desktop.candidate.version, semver);
-assert.match(status.desktop.candidate.windowsVersion, /^\d+\.\d+\.\d+\.\d+$/);
+assert.ok(review.strictReadiness.startsWith(review.readiness + '/job/'));
+assert.notEqual(review.e02, review.readiness);
+assert.equal(android.buildUrl, review.native);
+assert.equal(android.sha, review.sha);
+assert.equal(web.sha, review.sha);
+assert.match(web.deploymentUrl, job);
+assert.equal(review.containers.split('/job/')[0], web.deploymentUrl.split('/job/')[0]);
+assert.match(web.build, /^\d+$/);
+checked(web.deployedAt);
 assert.match(status.ios.marketingVersion, semver);
-assert.ok(Number.isSafeInteger(status.ios.build) && status.ios.build > 0);
+assert.ok(positive(status.ios.build));
 assert.match(status.ios.webkitUrl, build);
-assert.ok(Number.isSafeInteger(status.ios.webkitChecks) && status.ios.webkitChecks > 0);
-assert.ok((await read('README.md')).includes(
-  `/blob/${status.source.sha}/docs/release/${status.source.version}.md`,
-), 'README must point to the source candidate release notes');
-assert.match(status.web.sha, /^[a-f0-9]{40}$/);
-assert.match(status.web.build, /^\d+$/);
-assert.ok(
-  Date.parse(status.web.deployedAt) <= Date.parse(`${status.checkedAt}T23:59:59Z`),
-);
-const desktop = status.desktop.candidate;
-assert.match(desktop.buildUrl, /\/actions\/runs\/\d+$/);
-assert.match(desktop.expiresAt, date);
-assert.ok(desktop.expiresAt > status.checkedAt);
-const ids = ['windows', 'linux', 'macArm', 'macIntel'].map(key => desktop.artifacts[key]);
-assert.ok(ids.every(id => Number.isSafeInteger(id) && id > 0));
-assert.equal(new Set(ids).size, ids.length, 'Each desktop architecture needs its own archive');
-const {production, internal, marketCount, checkedAt} = status.googlePlay;
+assert.ok(positive(status.ios.webkitChecks));
+
+assert.match(desktop.version, /^\d+\.\d+\.\d+$/, 'Direct downloads must use the stable release');
+for (const channel of [source, web, android]) assert.equal(channel.version, desktop.version);
+assert.equal(desktop.releaseUrl, repo + '/releases/tag/v' + desktop.version);
+checked(desktop.publishedAt);
+assert.ok((await read('README.md')).includes(desktop.releaseUrl));
+const files = {
+  windowsExe: 'Windows-x64-Setup.exe', windowsMsi: 'Windows-x64.msi',
+  macArm: 'macOS-Apple-Silicon.dmg', macIntel: 'macOS-Intel.dmg',
+  linuxAppImage: 'Linux-x64.AppImage', linuxDeb: 'Linux-x64.deb',
+  androidApk: 'Android-universal.apk',
+};
+const downloads = await read('src/pages/studio.tsx');
+assert.equal(Object.keys(desktop.assets).length, Object.keys(files).length + 1);
+for (const [key, name] of Object.entries(files))
+  assert.equal(desktop.assets[key], 'Open-Manuscript-Studio-' + name);
+assert.equal(desktop.assets.checksums, 'SHA256SUMS.txt');
+for (const key of Object.keys(desktop.assets))
+  assert.ok(downloads.includes("studioDownload('" + key + "')"), 'Missing public download: ' + key);
+assert.doesNotMatch(downloads, /\/artifacts\/|expiresAt|desktop\.candidate/);
+const {production, marketCount, checkedAt} = status.googlePlay;
 assert.match(checkedAt, date);
-assert.match(internal.uploadedAt, date);
-assert.match(internal.buildUrl, build);
-assert.ok(checkedAt <= status.checkedAt);
-assert.ok(internal.uploadedAt <= status.checkedAt);
-assert.ok(Number.isSafeInteger(marketCount) && marketCount > 0);
-for (const channel of [production, internal]) assert.match(channel.version, semver);
+checked(checkedAt);
+assert.ok(positive(marketCount));
+assert.equal(production.version, source.version);
+assert.match(production.buildUrl, build);
+assert.match(production.submissionUrl, build);
+assert.notEqual(production.submissionUrl, production.buildUrl);
+assert.ok(positive(production.versionCode) && positive(android.versionCode));
+assert.ok(production.versionCode > android.versionCode, 'Play bundle and direct APK use distinct version codes');
+assert.equal(status.googlePlay.url, 'https://play.google.com/store/apps/details?id=org.openmanuscript.studio');
 for (const path of ['src/pages/studio.tsx', 'src/components/CurrentStudioStatus/index.tsx']) {
   const page = await read(path);
-  for (const field of ['windowsStore.production.version', 'windowsStore.production.checkedAt', 'windowsStore.url', 'ios.webkitUrl', 'candidateReview.containers'])
+  for (const field of ['windowsStore.package.version', 'windowsStore.url', 'ios.webkitUrl',
+    'candidateReview.containers', 'googlePlay.production.version', 'googlePlay.production.versionCode', 'android.versionCode'])
     assert.ok(page.includes('status.' + field), path + ': missing ' + field);
-  for (const track of ['production', 'internal']) {
-    for (const field of ['version', 'versionCode'])
-      assert.ok(page.includes('status.googlePlay.' + track + '.' + field + '}'), path + ': missing ' + track + ' ' + field);
-  }
 }
-for (const channel of [status.android, production, internal])
-  assert.ok(Number.isSafeInteger(channel.versionCode) && channel.versionCode > 0);
-assert.match(status.android.sha, /^[a-f0-9]{40}$/);
-assert.match(status.android.buildUrl, /\/actions\/runs\/\d+$/);
-assert.ok(
-  status.android.artifactUrl.startsWith(
-    `${status.android.buildUrl}/artifacts/`,
-  ),
-);
-assert.match(status.android.expiresAt, date);
-assert.ok(status.android.expiresAt > status.android.builtAt);
-assert.ok(
-  status.desktop.releaseUrl.endsWith(`/tag/v${status.desktop.version}`),
-);
-assert.ok(
-  !Object.hasOwn(status.windowsStore, 'version'),
-  'Track the submitted MSIX separately from the live Store listing',
-);
-const storeRelease = status.windowsStore.production;
-assert.match(storeRelease.version, /^\d+\.\d+\.\d+\.0$/);
-assert.match(storeRelease.checkedAt, date);
-assert.ok(storeRelease.checkedAt <= status.checkedAt);
+// The package number identifies the submitted MSIX. Its build date cannot establish a Store publication date.
 const msix = status.windowsStore.package;
 assert.match(msix.version, /^\d+\.\d+\.\d+\.0$/);
+assert.equal(desktop.windowsVersion, msix.version);
 assert.match(msix.submittedAt, date);
-assert.ok(msix.submittedAt <= status.checkedAt);
-if (storeRelease.version === msix.version)
-  assert.ok(msix.submittedAt <= storeRelease.checkedAt, 'Verify the Store release after submission');
+checked(msix.submittedAt);
 assert.match(msix.buildUrl, build);
 assert.notEqual(msix.buildUrl, review.native);
-for (const key of ['packaging', 'receiver', 'native'])
-  assert.ok(Number.isSafeInteger(msix.checks[key]) && msix.checks[key] > 0);
+for (const key of ['packaging', 'receiver', 'native']) assert.ok(positive(msix.checks[key]));
 
 assert.equal(status.windowsStore.productId, '9n3m18z50vm5');
 assert.equal(
@@ -121,20 +101,9 @@ for (const platform of ['ojs', 'omp']) {
   );
 }
 const derivedVersions = await read('src/studioReleaseVersions.ts');
-for (const identity of [
-  'desktop.version',
-  'source.version',
-  'web.version',
-  'android.version',
-  'windowsStore.url',
-  'android.artifactUrl',
-  'checkedAt',
-]) {
-  assert.ok(
-    derivedVersions.includes(`status.${identity}`),
-    `Missing shared identity: ${identity}`,
-  );
-}
+for (const identity of ['desktop.releaseUrl', 'desktop.version', 'desktop.assets'])
+  assert.ok(derivedVersions.includes('status.' + identity), 'Missing shared identity: ' + identity);
+assert.ok(derivedVersions.includes(repo + '/releases/download/v${status.desktop.version}'));
 const compact = await read('src/components/StudioReleaseStatus/index.tsx');
 const detailed = await read('src/components/CurrentStudioStatus/index.tsx');
 for (const [name, content] of [

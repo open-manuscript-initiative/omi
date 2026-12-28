@@ -1,10 +1,10 @@
 ---
-title: Weg zur stabilen Version 1.0
-description: "Weg zur stabilen Version 1.0"
+title: Studio 1.0 und weitere Entwicklung
+description: "Studio 1.0 und weitere Entwicklung"
 ---
 
 import CurrentStudioRoadmap from '@site/src/components/CurrentStudioRoadmap';
 
-# Weg zur stabilen Version 1.0
+# Studio 1.0 und weitere Entwicklung
 
 <CurrentStudioRoadmap />

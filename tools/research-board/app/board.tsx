@@ -941,7 +941,7 @@ export default function Board() {
             </p>
             <h3>Források és adatkezelés</h3>
             <p>
-              A 2026. december 27-i összeállítás 20 beépített modult és 3 kapcsolódó szerkesztői
+              A 2026. december 28-i összeállítás 20 beépített modult és 3 kapcsolódó szerkesztői
               eszközt követ. A verziók a modulra, a profilra vagy a jelzett Studio-kiadásra
               vonatkoznak. A forráskód állapota eltérhet a telepített verziótól.
             </p>

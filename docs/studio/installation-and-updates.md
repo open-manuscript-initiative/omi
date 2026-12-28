@@ -6,7 +6,11 @@ description: Choose a Studio download, set the interface language and move from 
 
 # Installing and updating Studio
 
-Check [Studio downloads](/studio) and the [version for your platform](/status). For a desktop release candidate, sign in to GitHub and select your system under **Desktop test packages on GitHub** before the archive expires. The permanent installers appear in a separate section. Back up manuscripts, research projects, original scans and any locally trained handwriting models before updating.
+Choose your platform on the [Studio downloads page](/studio) and [check its version](/status). The [1.0.0 release](https://github.com/open-manuscript-initiative/open-manuscript-studio/releases/tag/v1.0.0) includes seven direct downloads. You can download them without a GitHub account. Compare the SHA-256 hash of the file with its entry in [SHA256SUMS.txt](https://github.com/open-manuscript-initiative/open-manuscript-studio/releases/download/v1.0.0/SHA256SUMS.txt). The direct Windows EXE and MSI installers have no embedded Authenticode signature.
+
+Back up manuscripts, projects, scans and local handwriting models before updating. If an earlier save error prevented an OMI file from opening, keep the original and try opening it in 1.0.0. Save a copy, reopen it and check the notes, tables and links. Studio still checks the integrity of the revision history.
+
+Windows 11 x64 and Android 10 or later have stable support. Ubuntu 22.04/24.04 x64 and macOS remain in Preview.
 
 For a Windows installation from the [Microsoft Store](https://apps.microsoft.com/detail/9n3m18z50vm5), use the Store to update. The EXE and MSI instructions below apply to direct downloads. On Linux, select an x64 AppImage or DEB. On macOS, choose the DMG for Apple Silicon or Intel. Check the [iPhone and iPad test status](/docs/foundations/ios-ipados-studio) separately.
 
@@ -26,6 +30,6 @@ If the language packs fail to install, check free space and retry with the same 
 
 ## Choose an Android channel
 
-For a Play installation, check for updates in Google Play with the account enrolled in the relevant track. An internal test build is available only to invited testers. The signed APK on GitHub is a separate, time-limited download. Check the version code on the status page before comparing two installations.
+Update a [Google Play](https://play.google.com/store/apps/details?id=org.openmanuscript.studio) installation in the store. Studio 1.0.0 uses version code **7901** on Play and **7500** for the separate universal APK on GitHub. Keep using the channel you installed from.
 
 To try the file picker, follow [Import a GraphML network on Android](/docs/studio/research-projects#android-graphml). For offline reading and printing, see [Print after a browser restart](/docs/studio/publication-editor#offline-print).

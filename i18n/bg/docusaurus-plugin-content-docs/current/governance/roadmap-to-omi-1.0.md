@@ -1,10 +1,10 @@
 ---
-title: Path to stable 1.0
-description: "Path to stable 1.0"
+title: Издание на Studio 1.0 и следващи стъпки
+description: "Издание на Studio 1.0 и следващи стъпки"
 ---
 
 import CurrentStudioRoadmap from '@site/src/components/CurrentStudioRoadmap';
 
-# Path to stable 1.0
+# Издание на Studio 1.0 и следващи стъпки
 
 <CurrentStudioRoadmap />

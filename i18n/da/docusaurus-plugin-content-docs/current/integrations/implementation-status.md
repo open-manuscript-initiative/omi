@@ -6,7 +6,7 @@ description: Aktuel status for implementeringen af »Open Manuscript Studio«-in
 
 # Status for implementering af integrationen
 
-[Aktuelle versioner](/status) · [OJS 1.16.0](/docs/integrations/ojs-plugin) · [OMP 1.9.0 (Preview)](/docs/integrations/omp-plugin) · [3.5.0-4 – 3.5.0-7 · CI](https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/52001377831)
+[Aktuelle versioner](/status) · [OJS 1.16.0](/docs/integrations/ojs-plugin) · [OMP 1.9.0 (Preview)](/docs/integrations/omp-plugin) · [3.5.0-4 – 3.5.0-7 · CI](https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/52279514006)
 
 **Omfang:** Referenceimplementering af »Open Manuscript Studio«  
 **Gyldighed:** Informativ implementeringsrapport; integrationsspecifikationerne er fortsat bindende, hvor det er relevant.

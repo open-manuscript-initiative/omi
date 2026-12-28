@@ -8,19 +8,19 @@ const copy = {
   en: {
     title: 'OJS and OMP compatibility',
     system: 'Publishing system', versions: 'Supported versions', tier: 'Support tier',
-    note: 'OJS versions are in the Stable acceptance scope. OMP remains Preview. Available functions depend on the installed OMI plugin, server capabilities and your permissions.',
+    note: 'Studio 1.0 provides stable support for the listed OJS versions. OMP remains in Preview. Available functions depend on the installed OMI plugin, server capabilities and your permissions.',
     details: 'Compatibility and acceptance details',
   },
   hu: {
     title: 'OJS- és OMP-kompatibilitás',
     system: 'Publikációs rendszer', versions: 'Támogatott verziók', tier: 'Támogatási szint',
-    note: 'Az OJS-verziók a Stable elfogadási körbe tartoznak. Az OMP továbbra is Preview. Az elérhető funkciókat a telepített OMI-bővítmény, a szerver képességei és a jogosultságaid határozzák meg.',
+    note: 'A felsorolt OJS-verziók támogatása a Stúdió 1.0-ban stabil. Az OMP támogatása továbbra is előzetes. Az elérhető funkciókat a telepített OMI-bővítmény, a szerver képességei és a jogosultságaid határozzák meg.',
     details: 'Kompatibilitási és elfogadási részletek',
   },
   de: {
     title: 'OJS- und OMP-Kompatibilität',
     system: 'Publikationssystem', versions: 'Unterstützte Versionen', tier: 'Supportstufe',
-    note: 'Die OJS-Versionen gehören zum Stable-Abnahmeumfang. OMP bleibt Preview. Verfügbare Funktionen hängen vom installierten OMI-Plugin, den Serverfähigkeiten und Ihren Berechtigungen ab.',
+    note: 'Studio 1.0 unterstützt die aufgeführten OJS-Versionen stabil. OMP bleibt in der Vorschau. Verfügbare Funktionen hängen vom installierten OMI-Plugin, den Serverfähigkeiten und Ihren Berechtigungen ab.',
     details: 'Kompatibilität und Abnahme im Detail',
   },
 };

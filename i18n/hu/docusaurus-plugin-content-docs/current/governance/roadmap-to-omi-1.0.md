@@ -1,10 +1,10 @@
 ---
-title: Út a stabil 1.0-hoz
-description: "Út a stabil 1.0-hoz"
+title: A Stúdió 1.0 kiadása és ütemterve
+description: "A Stúdió 1.0 kiadása és ütemterve"
 ---
 
 import CurrentStudioRoadmap from '@site/src/components/CurrentStudioRoadmap';
 
-# Út a stabil 1.0-hoz
+# A Stúdió 1.0 kiadása és ütemterve
 
 <CurrentStudioRoadmap />

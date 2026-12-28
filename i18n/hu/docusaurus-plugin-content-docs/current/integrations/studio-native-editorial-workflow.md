@@ -10,7 +10,7 @@ description: Beküldés, lektorálás, szerzői javítás, szerkesztői döntés
 
 Az Open Manuscript Studio a teljes szerkesztőségi folyamatot kezelheti olyan **DNS-hitelesített folyóirat vagy kiadó** számára, amely nem használ OJS vagy OMP rendszert.
 
-> **Preview állapot.** A workflow a Studio 1.0 fejlesztési ágában stabilizálás alatt áll. Az OJS/OMP-integrációk autoritási határa nem változik.
+> **Előzetes funkció.** A Stúdió 1.0 saját szerkesztőségi munkafolyamatot kínál. Az OJS-ben és az OMP-ben indított folyamatok szerkesztői döntéseit továbbra is az adott rendszer kezeli.
 
 ## Autoritási határ
 

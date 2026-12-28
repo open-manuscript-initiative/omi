@@ -6,7 +6,11 @@ description: A megfelelő telepítő kiválasztása, a felület nyelvének beál
 
 # A Stúdió telepítése és frissítése
 
-A [letöltési oldalon](/studio) ellenőrizd a [platformodhoz tartozó verziót](/status). Az **Asztali tesztcsomagok a GitHubon** részen válaszd ki az operációs rendszeredet. A letöltéshez jelentkezz be a GitHubra a csomag lejárata előtt. A tartósan elérhető telepítőket külön szakaszban találod. Frissítés előtt mentsd el a kéziratokat, a kutatási projekteket, az eredeti képeket és a helyben tanított kézírás-felismerő modelleket.
+Válaszd ki a rendszeredet a [letöltési oldalon](/studio), és ellenőrizd a [verziószámot](/status). Az [1.0.0 kiadás](https://github.com/open-manuscript-initiative/open-manuscript-studio/releases/tag/v1.0.0) hét csomagja GitHub-fiók nélkül letölthető. Telepítés előtt hasonlítsd össze a fájl SHA-256 összegét a [közzétett értékkel](https://github.com/open-manuscript-initiative/open-manuscript-studio/releases/download/v1.0.0/SHA256SUMS.txt). A közvetlenül letölthető Windows EXE és MSI nem tartalmaz beágyazott Authenticode-aláírást.
+
+Frissítés előtt készíts biztonsági másolatot a kéziratokról, a projektekről, a szkennelt képekről és a helyben tanított kézírás-felismerő modellekről. Ha egy korábbi mentési hiba miatt nem nyílt meg egy OMI-fájl, őrizd meg az eredetit, és próbáld megnyitni az 1.0.0-s Stúdióval. Mentsd másolatként, nyisd meg újra, majd ellenőrizd a jegyzeteket, a táblázatokat és a hivatkozásokat. A Stúdió továbbra is ellenőrzi a verzióelőzmények épségét.
+
+A Windows 11 x64 és az Android 10 vagy újabb rendszer támogatása stabil. Az Ubuntu 22.04/24.04 x64 és a macOS támogatása előzetes.
 
 Ha a [Microsoft Store-ból](https://apps.microsoft.com/detail/9n3m18z50vm5) telepítetted a Stúdiót, az áruházban frissítsd. Az alábbi EXE- és MSI-lépések a közvetlen letöltésekre vonatkoznak. Linuxon az x64-es AppImage és DEB közül választhatsz, macOS-en az Apple Silicon vagy az Intel processzorhoz tartozó DMG-t töltsd le. Az [iPhone és az iPad tesztjeit](/docs/foundations/ios-ipados-studio) külön ismertetjük.
 
@@ -26,6 +30,6 @@ Ha a nyelvi csomagok telepítése sikertelen, ellenőrizd a szabad tárhelyet, m
 
 ## Androidos frissítések
 
-A Playből telepített alkalmazást a megfelelő Google-fiókkal frissítsd az áruházban. A belső tesztverzióhoz meghívás szükséges. A GitHubról külön letölthető aláírt APK csak a megadott időpontig érhető el. Két telepítés összehasonlításakor a verziókódot is ellenőrizd az állapotoldalon.
+Ha a [Google Playről](https://play.google.com/store/apps/details?id=org.openmanuscript.studio) telepítetted a Stúdiót, ott frissítsd. Az 1.0.0 verziókódja a Google Playen **7901**, a GitHubról letölthető univerzális APK-ban **7500**. Frissítéskor maradj az eredeti telepítési csatornánál.
 
 A fájlválasztót a [GraphML-import útmutatója](/docs/studio/research-projects#android-graphml) alapján próbálhatod ki. A böngésző internet nélküli használatához lásd az [offline nyomtatás lépéseit](/docs/studio/publication-editor#offline-print).

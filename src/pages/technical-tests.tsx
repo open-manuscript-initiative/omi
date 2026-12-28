@@ -24,7 +24,9 @@ export default function TechnicalTestsPage() {
     ['Windows · Linux · macOS', review.native, c.nativeResult],
     ['Windows · MSIX x64', store.buildUrl, `${store.version} · ${t.msixChecks} · ${store.checks.packaging} / ${store.checks.receiver} / ${store.checks.native}`],
     ['Android · APK', review.android, String(status.android.versionCode)],
-    [c.playInternal, status.googlePlay.internal.buildUrl, String(status.googlePlay.internal.versionCode)],
+    ['Google Play · AAB', status.googlePlay.production.buildUrl, String(status.googlePlay.production.versionCode)],
+    [t.workflows.readiness[0], review.strictReadiness, review.sha.slice(0, 7)],
+    [t.e02, review.e02, c.e02Summary],
     ['iOS / iPadOS · WebKit', status.ios.webkitUrl, `${status.ios.webkitChecks} · iPhone 13 · iPad (7) · Linux`],
     ['OJS / OMP', review.pkp, c.pkpResult],
     [t.tools, review.localTools, c.toolsResult],
@@ -53,7 +55,7 @@ export default function TechnicalTestsPage() {
             <h1>{t.title}</h1>
             <p className={styles.lead}>{t.intro}</p>
             <dl className={styles.identity}>
-              <div><dt>{t.candidate}</dt><dd>{status.source.version}</dd></div>
+              <div><dt>{c.version}</dt><dd>{status.source.version}</dd></div>
               <div><dt>{c.checked}</dt><dd><time dateTime={status.checkedAt}>{status.checkedAt}</time></dd></div>
               <div><dt>{t.commit}</dt><dd><a href={status.source.url}><code>{review.sha}</code></a></dd></div>
             </dl>
@@ -78,8 +80,7 @@ export default function TechnicalTestsPage() {
               </table>
             </div>
             <aside className={styles.notice}>
-              {review.strictReadiness === 'skipped' && review.e02Acceptance === 'not-verified' &&
-                <p>{c.readinessResult}</p>}
+              <p>{c.readinessResult}</p>
               <a href={review.readiness}>1.0 Readiness</a> · <Link to="/status">{t.status}</Link>
             </aside>
           </section>

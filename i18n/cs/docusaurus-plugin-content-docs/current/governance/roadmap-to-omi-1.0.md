@@ -1,10 +1,10 @@
 ---
-title: Path to stable 1.0
-description: "Path to stable 1.0"
+title: Vydání Studia 1.0 a další vývoj
+description: "Vydání Studia 1.0 a další vývoj"
 ---
 
 import CurrentStudioRoadmap from '@site/src/components/CurrentStudioRoadmap';
 
-# Path to stable 1.0
+# Vydání Studia 1.0 a další vývoj
 
 <CurrentStudioRoadmap />

@@ -6,7 +6,7 @@ description: Executive summary of the Open Manuscript Studio 1.0 target architec
 
 # Open Manuscript Studio 1.0 — Executive Summary
 
-The [current 1.0 roadmap](../../roadmap-to-omi-1.0/) lists the evidence for the current candidate and the remaining acceptance work. The dated checkpoints below record the findings at the time of each review.
+The [stable 1.0.0 release](https://github.com/open-manuscript-initiative/open-manuscript-studio/releases/tag/v1.0.0) uses [commit 43a6f63](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/43a6f6363984c995edee4d226112ac8c0cc394f7). [Strict readiness](https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/52279513880/job/161681512991) and [E02](https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/52284999264) passed before manual approval. See the [current roadmap](../../roadmap-to-omi-1.0/). The dated checkpoints below preserve earlier findings.
 
 ## LaTeX note compatibility, exchange review and candidate evidence — 2026-12-27
 
