@@ -69,6 +69,12 @@ assert.notEqual(production.submissionUrl, production.buildUrl);
 assert.ok(positive(production.versionCode) && positive(android.versionCode));
 assert.ok(production.versionCode > android.versionCode, 'Play bundle and direct APK use distinct version codes');
 assert.equal(status.googlePlay.url, 'https://play.google.com/store/apps/details?id=org.openmanuscript.studio');
+assert.ok(downloads.includes('<GooglePlayBadge locale={i18n.currentLocale} label={play.button} />'));
+assert.ok(downloads.includes('<Link to={status.googlePlay.url} className={styles.googlePlayBadge}>'));
+assert.ok(downloads.includes('<Link to={status.googlePlay.url}>{play.button}</Link>'), 'Keep the direct Play link available without the badge image');
+assert.ok(downloads.includes('GOOGLE_PLAY_BADGE_LOCALES.has(locale) ? locale : \'en\''));
+assert.ok(downloads.includes('https://play.google.com/intl/en_us/badges/static/images/badges/${badgeLocale}_badge_web_generic.png'));
+assert.ok(downloads.includes('alt={label}'));
 for (const path of ['src/pages/studio.tsx', 'src/components/CurrentStudioStatus/index.tsx']) {
   const page = await read(path);
   for (const field of ['windowsStore.package.version', 'windowsStore.url', 'ios.webkitUrl',

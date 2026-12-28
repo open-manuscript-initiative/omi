@@ -92,9 +92,16 @@
   box-shadow: 0 6px 24px rgb(0 0 0 / 6%);
 }
 
+.googlePlayBadge,
 .storeBadge {
   width: 100%;
   max-width: 423px;
+}
+
+.googlePlayBadge img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .storeBadge::part(img) {
