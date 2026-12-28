@@ -121,3 +121,28 @@ this observation separately so a successful baseline cannot stand in for
 it. This is partial self-assessment under REQ-CON-025 and 039–041. It does
 not establish full requirement coverage, independent certification, author
 consent or the behaviour of a particular device.
+
+## Studio 1.0.0 release evidence
+
+The [2026-12-28 review](../static/evidence/studio-spec-reconciliation-2026-12-28.json)
+records the stable tag separately from the moving Studio CI feed. Each
+`models[].suite` is the unmodified JSON result from the corresponding
+`studio-spec-observations-1` file in [run 52279513833](https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/52279513833).
+The step names in the tagged workflow map each SPEC to the comma-separated
+test filenames. The downloaded ZIP digests are recorded before extraction.
+The `requirements` arrays are editorial links to selected behaviour. A suite
+result never assigns a verdict to each listed requirement.
+
+The other ZIP, `publication-exchange-1`, supplies
+`publicationExchange.report` for the two revisions recorded in that report.
+The separate row-order verdict comes from the named workflow step. Neither
+is part of the 389 Studio tests. The dated reviews from December 14 and 20
+keep their original scopes.
+
+To check the bindings against a Studio clone with the historical commits,
+run `node scripts/validate-studio-spec-reconciliation.mjs ../open-manuscript-studio`.
+To reproduce the test counts after artifact expiry, check out Studio
+`v1.0.0` and run the preparation and observation steps in
+`.github/workflows/omi-spec-observations.yml` with `GITHUB_SHA` set to the
+tagged commit. Compare each file in `.generated/spec-observations/` with
+its stored suite. For the exchange, use the OMI revision in the report.

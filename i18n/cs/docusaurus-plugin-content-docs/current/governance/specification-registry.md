@@ -123,7 +123,7 @@ Vývoj byl ukončen ještě předtím, než se specifikace stala stabilní. Iden
 
 ## 6. Registr kanonických specifikací
 
-Aktuální údaje z kanonického registru k 20. 12. 2026 (0.19.0). Zbytek překladu může odpovídat starší revizi; rozhodující je anglické znění. [English registry](https://openmanuscript.org/docs/governance/specification-registry/).
+Aktuální údaje z kanonického registru k 28. 12. 2026 (0.19.1). Zbytek překladu může odpovídat starší revizi; rozhodující je anglické znění. [English registry](https://openmanuscript.org/docs/governance/specification-registry/).
 
 OMI-SPEC-311 je aktivní návrh ve verzi 0.1.0. Nezávislé ověření interoperability dosud neproběhlo.
 

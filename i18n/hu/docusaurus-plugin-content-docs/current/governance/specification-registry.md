@@ -7,7 +7,7 @@ description: Az Open Manuscript Initiative specifikációinak azonosítóit, cí
 
 # Az Open Manuscript Initiative specifikációs regisztere
 
-**A fordítás alapja:** [az angol nyelvű kanonikus regiszter 0.19.0-s változata](https://openmanuscript.org/docs/governance/specification-registry/), 2026. december 20. Fordítási revízió: hu-4. A fordítás e forrásverzióhoz igazodik; eltérés esetén az angol normatív szöveg az irányadó.
+**A fordítás alapja:** [az angol nyelvű kanonikus regiszter 0.19.1-s változata](https://openmanuscript.org/docs/governance/specification-registry/), 2026. december 28. Fordítási revízió: hu-5. A fordítás e forrásverzióhoz igazodik; eltérés esetén az angol normatív szöveg az irányadó.
 
 ## A dokumentum metaadatai
 
@@ -15,11 +15,11 @@ description: Az Open Manuscript Initiative specifikációinak azonosítóit, cí
 |---|---|
 | Dokumentumtípus | Irányítási regiszter |
 | Állapot | Draft (tervezet) |
-| Verzió | 0.19.0 |
+| Verzió | 0.19.1 |
 | Normatív nyelv | Angol |
 | A regiszter névtere | `OMI-SPEC` |
 | Hatókör | Normatív OMI-specifikációk és fenntartott specifikációazonosítók |
-| Utolsó frissítés | 2026. december 20. (a számítási interfész tervezete) |
+| Utolsó frissítés | 2026. december 28. (a Stúdió 1.0.0 vizsgálata) |
 
 ## 1. Cél
 
@@ -129,7 +129,7 @@ Az [aktuális követelményjegyzék JSON-formátumban](https://openmanuscript.or
 
 A [hivatkozások és a bibliográfia közös adatcserepróbája](../specifications/reference-library-registry.md#citation-library-comparison) az OMI-SPEC-210, 220 és 221 modellt együtt vizsgálja. A két mintakézirat egyetlen idézett fólióban tér el.
 
-A [december 14-i összevetés](./implementation-status-matrix.md#studio-reconciliation-2026-12-14) minden aktív tervezetet a Studio rögzített revíziójához mér. A publikációs átadáshoz és a DOI szövegének és linkjének vizsgálatához új Draft-követelmények készültek; az életciklusállapot nem változott.
+[A Stúdió 1.0.0 értékelése](./implementation-status-matrix.md#studio-1-0-0) mind a 26 aktív tervezethez közli a vizsgálat eredményét és határait, beleértve a nyílt számítási interfészt (SPEC-311). A Stúdió stabil kiadása nem változtatja meg a specifikációk érettségi szintjét.
 
 ### 6.1 Alapok és alapvető szemantikai modellek
 
@@ -432,13 +432,15 @@ Ezek az artefaktumok az alkalmazandó OMI-irányítási szabályok alapján saj�
 
 A regiszterbejegyzésben **AJÁNLOTT (SHOULD)** az ilyen artefaktumokra hivatkozni, ha léteznek.
 
-A Studio javasolt megvalósítási profiljai (2026-12-15). Nem kapnak új specifikációazonosítót és nem módosítják az alapformátumot.
+A Stúdió 1.0.0 az alábbi kísérleti profilokat használja. A profilok megtartják saját verzióikat, az alapformátum változatlan marad.
 
 - ADR-040: [`visual.imageEditing` v1](/schemas/studio-image-authoring-1.schema.json)
 - ADR-040: [`visual.imageEditing` v2](/schemas/studio-image-authoring-2.schema.json) (2026-12-16)
 - ADR-040: [`visual.imageEditing` v3](/schemas/studio-image-authoring-3.schema.json) (2026-12-17)
 - SPEC-350: [`case-coverage-review/0.2.0`](https://openmanuscript.org/schemas/module-assessment-scope-1.schema.json) · [JSON](https://openmanuscript.org/examples/module-assessment/scope-1.json)
 - SPEC-360: [`org.omi.mechanics/1`](https://openmanuscript.org/examples/research-project/mechanics-1.json)
+- [`studio-latex-authoring/1`](https://openmanuscript.org/schemas/studio-latex-authoring-1.schema.json) · [JSON](https://openmanuscript.org/examples/studio-latex-authoring/1.json)
+- [`studio-latex-authoring/2`](https://openmanuscript.org/schemas/studio-latex-authoring-2.schema.json) · [JSON](https://openmanuscript.org/examples/studio-latex-authoring/2.json)
 - ADR-043: [`studio-code-authoring/1`](https://openmanuscript.org/schemas/studio-code-authoring-1.schema.json) · [JSON](https://openmanuscript.org/examples/studio-code-authoring/1.json)
 - ADR-041: [`omi-jats-images/1`](https://openmanuscript.org/schemas/omi-jats-images-1.schema.json) · [JSON](https://openmanuscript.org/examples/omi-jats-images-1.json)
 - ADR-041: [`omi-svg-static/1`](https://openmanuscript.org/profiles/omi-svg-static-v1.json) · [SVG tests](https://openmanuscript.org/examples/omi-svg-static-v1.json)
@@ -599,6 +601,7 @@ Az elfogadás önmagában egyetlen specifikáció életciklusállapotát sem mó
 
 | Verzió | Dátum | Összefoglaló |
 |---|---|---|
+| 0.19.1 | 2026-12-28 | A Stúdió 1.0.0 vizsgálata és a két kísérleti LaTeX-profil hivatkozásai. A tervezetek verziója és életciklusállapota változatlan. |
 | 0.19.0 | 2026-12-20 | Az OMI-SPEC-311 aktív tervezetté vált 0.1.0-s verzióval és 39 követelményazonosítóval. |
 | 0.18.0 | 2026-12-20 | A SPEC-350 és a SPEC-360 0.3.0-s tervezetének bejegyzése. A SPEC-311 azonosító továbbra is fenntartott, állapota feltáró. |
 | 0.17.0 | 2026-12-14 | Az OMI-SPEC-311, Open Compute Interface azonosító fenntartása Exploratory állapottal és informatív foglalási oldallal; normatív Draft aktiválása és a meglévő specifikációverziók módosítása nélkül. |

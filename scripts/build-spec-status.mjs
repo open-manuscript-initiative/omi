@@ -5,6 +5,7 @@ import { readFile, readdir, mkdir, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { collectRequirementInventory } from './spec-requirement-inventory.mjs';
+import { releasePath } from './validate-studio-spec-reconciliation.mjs';
 import { compareReferenceStatus } from './compare-reference-status.mjs';
 import { suitesBySpec } from './spec-status-suites.mjs';
 
@@ -71,8 +72,14 @@ export function composeStatus(inventory, documents, results = {}, { commit = nul
         add(m.id, { kind: m.studioEvidence, file, version: m.version, commit: doc.studioBaseCommit, date: date(doc.reviewDate) });
     }
     if (doc.format === 'omi-studio-specification-reconciliation' && sha(doc.studioCommit) && doc.completeConformance === false) {
+      const release = filePath(file) === releasePath;
+      // Validate the frozen review in the reconciliation suite. A newer
+      // source in the registry must remain renderable with sourceMatch=false.
       for (const m of doc.models || []) if (['bounded', 'related', 'unchanged'].includes(m.classification))
-        add(m.identifier, { kind: m.classification, file, version: m.version, sourceSha256: m.sourceSha256 || null, commit: doc.studioCommit, date: date(doc.reviewDate), note: m.note || null });
+        add(m.identifier, { kind: m.classification, file, version: m.version, sourceSha256: m.sourceSha256 || null,
+          commit: doc.studioCommit, date: date(doc.reviewDate), note: m.note || null,
+          ...(release ? { studioVersion: doc.studioVersion, run: doc.run, job: doc.job,
+            files: m.suite.files, cases: m.suite.counts, requirements: m.requirements || [] } : {}) });
     }
     if (doc.format === 'omi-studio-core-implementation-evidence' && sha(doc.sourceCommit) && doc.approved === false) {
       // The old core reports identify requirements but not their current source

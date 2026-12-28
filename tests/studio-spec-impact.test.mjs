@@ -159,3 +159,13 @@ test('graph model and project reader changes request a scoped SPEC-360 rerun', a
   }
   assert.doesNotMatch(summary(await report(['docs/genealogy-networks.md'])), /gráfmódosítások összevezetését/);
 });
+
+test('Studio 1.0 exchange paths and previously observed test files trigger review without transferring verdicts', async () => {
+  const files = ['src/editor/latexNotePairs.ts', 'tests/latex-native.test.ts', 'src/services/wordCellMedia.ts',
+    'src/services/exchangeSession.ts', 'tests/notes-model.test.ts', 'src/i18n/latex.ts'];
+  const r = await report(files);
+  assert.deepEqual(hits(r, '340')[0].paths, files.slice(0, 4));
+  assert.deepEqual(hits(r, '130')[0].paths, [files[0], files[4]]);
+  assert.deepEqual(hits(r, '130')[0].candidates, []);
+  assert.deepEqual(r.revisions[0].unmatched, [files[5]]);
+});

@@ -9,14 +9,21 @@ description: Az OMI-SPEC-240 0.4.0 tervezetének 58 követelménye, a Stúdió m
 
 | Adat | Érték |
 |---|---|
-| A megvalósítási profil verziója | `0.3.0` |
+| A megvalósítási profil verziója | `0.3.1` |
 | Vizsgált specifikáció | `OMI-SPEC-240@0.4.0` – aktív tervezet |
-| Megfigyelt webes Stúdió | [1.0.0-rc.8, 4890-es build, `05e9171`](https://github.com/open-manuscript-initiative/open-manuscript-studio/tree/05e91718205b6ca80e945eab6ebe2c5ca0d70be5) |
-| Felülvizsgálat | 2026. december 14. |
+| Vizsgált Stúdió-kiadás | [1.0.0, `43a6f63`](https://github.com/open-manuscript-initiative/open-manuscript-studio/tree/43a6f6363984c995edee4d226112ac8c0cc394f7) · [5692-es webes build](https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/52279513799/job/161689318250) |
+| Korábbi webes megfigyelés | [1.0.0-rc.8, 4890-es build, `05e9171`](https://github.com/open-manuscript-initiative/open-manuscript-studio/tree/05e91718205b6ca80e945eab6ebe2c5ca0d70be5) |
+| Felülvizsgálat | 2026. december 28. |
 | Minősítés | **Részleges megvalósítás** |
 | Formális megfelelőségi nyilatkozat | Nincs. Jóváhagyott megfelelőségi tesztcsomag még nincs közzétéve. |
 
 A [megjelenítési és kiadványprofil-modell](../specifications/rendering-publication-profile-model.md) szabályozza, hogyan lesz a kéziratból a kiadói profil, a stílus és a célformátum alapján kiadvány. A Stúdió a nyomtatási és interaktív PDF-et, a szemantikus HTML-t és a CSS-stílusexportot külön kezeli. A JATS-kiadást is ellenőrzi. Az eredeti kézirat szövegétől elkülönítve tárolja a tördelési korrekciókat.
+
+## A Stúdió 1.0.0 eredményei
+
+Mind a [nyolc profilteszt](https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/52279513833/job/161676025861) sikerült. A [tesztek](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/43a6f6363984c995edee4d226112ac8c0cc394f7/tests/publication-profile.test.ts) ellenőrzik, hogy a profil alkalmazása megőrzi a kézirat szakaszait (REQ-RPP-001). Vizsgálják a hiányzó szerzői adatokat, a feloldatlan hivatkozásokat, a stílusbeállítások felülírását és a profilexport megismételhetőségét is.
+
+A [nyomdai teszt](https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/52279513958) PDF/X-4 és PDF/X-1a mintákat állított elő. Az elkészült fájlok [külön ellenőrzése](https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/52279513958/job/161676747844) részleges bizonyíték a REQ-RPP-243 követelményhez. Az alábbi geometriai mérések továbbra is az eredeti próbanyomatokra vonatkoznak. [A kiadás összesített értékelése](./implementation-status-matrix.md#studio-1-0-0) ismerteti a vizsgálat határait.
 
 ## Mit igazolnak a nyomdai próbák?
 
@@ -153,6 +160,8 @@ A fennmaradó feladatok közé tartozik az ismeretlen stílusbővítmények, a k
 A kiadvány munkafolyamatát az OMI-SPEC-230 írja le. Az itt szereplő minősítés az OMI-SPEC-240 szerinti megjelenítésre vonatkozik. A [részletes angol profil](https://openmanuscript.org/docs/governance/studio-omi-spec-240-implementation-profile/) felsorolja a vizsgált forrásfájlokat és a kiadási bizonyítékokra vonatkozó feltételeket is.
 
 ## Változások
+
+- **2026. december 28. · 0.3.1** – A stabil Stúdió 1.0.0 profiltesztjei és nyomdai vizsgálata. A korábbi mérések eredeti hatóköre változatlan.
 
 - **2026. december 14. · 0.3.0** – A 0.4.0 tervezet mind az 58 követelményének besorolása, a korábbi próbák változatlan megőrzésével.
 - **2026. december 8. · 0.2.0** – A profil az OMI-SPEC-240 0.3.0 tervezetének mind az 56 követelményét lefedi, a négy nyomdai próba eredetével és mérési eredményével együtt.

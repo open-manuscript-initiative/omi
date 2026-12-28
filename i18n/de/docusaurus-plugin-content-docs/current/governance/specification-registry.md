@@ -123,7 +123,9 @@ Die Entwicklung wurde beendet, bevor die Spezifikation den Status „Stable“ e
 
 ## 6. Register für kanonische Spezifikationen
 
-Aktuelle Daten aus dem kanonischen Register zum 20.12.2026 (0.19.0). Der übrige übersetzte Text kann eine ältere Revision wiedergeben; maßgeblich ist die englische Fassung. [English registry](https://openmanuscript.org/docs/governance/specification-registry/).
+Aktuelle Daten aus dem kanonischen Register zum 28.12.2026 (0.19.1). Der übrige übersetzte Text kann eine ältere Revision wiedergeben; maßgeblich ist die englische Fassung. [English registry](https://openmanuscript.org/docs/governance/specification-registry/).
+
+Der [Bericht für Studio 1.0.0](./implementation-status-matrix.md#studio-1-0-0) enthält die Ergebnisse für alle 26 aktiven Entwürfe. Der Reifegrad der Spezifikationen bleibt unverändert.
 
 OMI-SPEC-311 ist als Entwurf 0.1.0 aktiv. Die unabhängige Prüfung der Interoperabilität steht noch aus.
 

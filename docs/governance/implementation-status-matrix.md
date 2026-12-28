@@ -10,6 +10,16 @@ import EvidenceLink from '@site/src/components/EvidenceLink';
 
 # OMI Implementation Status Matrix
 
+## Studio 1.0.0 results {/* #studio-1-0-0 */}
+
+The [stable release](https://github.com/open-manuscript-initiative/open-manuscript-studio/tree/43a6f6363984c995edee4d226112ac8c0cc394f7) passed [389 tests in 26 suites](https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/52279513833/job/161676025861) on 28 December 2026. Each suite covers selected behaviour in one Draft. The registry lists **795 requirements**. A test may exercise several rules or only part of one.
+
+The review links 24 suites to selected requirements. **SPEC-220** covers bibliographic lookup with sample records. **SPEC-310** checks the client when it switches servers. Those two results are related evidence only. They leave local record conflicts and server authorization open.
+
+[The separate publication exchange](https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/52279513833/job/161676349363) passed 63 synthetic checks for REQ-PRJ-021 and REQ-PRJ-022 against [OMI 8cde89d](https://github.com/open-manuscript-initiative/omi/tree/8cde89d70a73264e264c3cbd3123f220d013a599). The selected-row ordering check also passed. Both results are separate from the 389 Studio tests.
+
+<EvidenceLink file="studio-spec-reconciliation-2026-12-28.json">Download the Studio 1.0.0 review and test counts (JSON)</EvidenceLink>. The table at the top of the page distinguishes the release from live Studio runs and OMI reference tests.
+
 ## Studio change review {/* #studio-changes */}
 
 The latest accepted Studio interval highlights specifications for editorial review. File and test counts describe changes. They do not establish conformance or change a Draft’s status. See the JSON for individual paths and unresolved references.
@@ -120,7 +130,7 @@ On 21 December 2026 the [Studio mechanics adapter](https://github.com/open-manus
 
 The cases cover parts of REQ-PRJ-011, 026 and 027. The SPEC-350 assessment applies only to this adapter revision and synthetic local data. The earlier process test excluded browsers, cloud storage and power loss. <EvidenceLink file="project-recovery-2026-12-21.json">Recovery report</EvidenceLink> · [Reproduction steps](https://github.com/open-manuscript-initiative/omi/tree/main/tests/project-recovery).
 
-## Current specification versions — 2026-12-20
+## Specification versions in Studio 1.0.0 review — 2026-12-28
 
 The 26 active Drafts below reflect the current registry. Historical evidence retains its original scope. [Canonical registry](https://openmanuscript.org/docs/governance/specification-registry/).
 
@@ -183,7 +193,7 @@ Each service has one active slot. Duration runs from the first upload through th
 
 ## Studio reconciliation — 2026-12-14 {/* #studio-reconciliation-2026-12-14 */}
 
-All 25 registered Drafts were compared with Studio main at [e18ddd5](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/e18ddd5df85357dfc3abd415a973ddd99058500c), including the [LCC-01–13 review](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/e18ddd5df85357dfc3abd415a973ddd99058500c/docs/architecture/lcc-program-review.md). The 14 December inventory contained 750 requirement IDs. This is a dated reconciliation of the affected boundaries, not a result for each requirement. Bounded evidence references specific Studio behavior; related behavior is not a new specification implementation claim. No new claim does not mean unsupported.
+All 25 Drafts registered on that date were compared with Studio main at [e18ddd5](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/e18ddd5df85357dfc3abd415a973ddd99058500c), including the [LCC-01–13 review](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/e18ddd5df85357dfc3abd415a973ddd99058500c/docs/architecture/lcc-program-review.md). The 14 December inventory contained 750 requirement IDs. This is a dated reconciliation of the affected boundaries, not a result for each requirement. Bounded evidence references specific Studio behavior; related behavior is not a new specification implementation claim. No new claim does not mean unsupported.
 
 <EvidenceLink file="studio-spec-reconciliation-2026-12-14.json">Machine-readable review with pinned source links</EvidenceLink>.
 
@@ -221,9 +231,9 @@ All 25 registered Drafts were compared with Studio main at [e18ddd5](https://git
 
 Local render traffic observations do not remove authentication, collaboration or publication traffic. A reference provider or institutional simulation does not establish a deployed institutional processor. A native galley receipt does not prove public availability or external JATS harvest. Test the actual destination with the exact installed versions before changing the implementation status.
 
-## Model review — 2026-12-08
+## Historical model review — 2026-12-08
 
-The canonical sources define 740 requirement IDs across 25 active Drafts. The table pairs the reference evidence inspected with a concrete next test for each model. SPEC-240, SPEC-350 and SPEC-360 have executable artifact, coverage and project checks. CI exports the source-bound inventory as `core-requirement-inventory.json`.
+On that date the canonical sources defined 740 requirement IDs across 25 active Drafts. The table pairs the reference evidence inspected with a concrete next test for each model. SPEC-240, SPEC-350 and SPEC-360 have executable artifact, coverage and project checks. CI exports the source-bound inventory as `core-requirement-inventory.json`.
 
 | SPEC | Requirement IDs | Reference evidence | Next test |
 |---|---:|---|---|
