@@ -19,16 +19,23 @@ keywords:
 | Field | Value |
 |---|---|
 | Document type | Reference implementation profile / implementation evidence report |
-| Profile version | `0.3.0` |
+| Profile version | `0.3.1` |
 | Status | Draft |
 | Target specification | `OMI-SPEC-240@0.4.0` — Rendering and Publication Profile Model |
 | Target specification status | Active Draft |
 | Reference implementation | Open Manuscript Studio |
-| Studio web build observed | [1.0.0-rc.8, build 4890, commit `05e9171`](https://github.com/open-manuscript-initiative/open-manuscript-studio/tree/05e91718205b6ca80e945eab6ebe2c5ca0d70be5) |
-| Evidence review date | 2026-12-14 |
+| Studio release reviewed | [1.0.0, commit `43a6f63`](https://github.com/open-manuscript-initiative/open-manuscript-studio/tree/43a6f6363984c995edee4d226112ac8c0cc394f7) · [web build 5692](https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/52279513799/job/161689318250) |
+| Historical web build | [1.0.0-rc.8, build 4890, commit `05e9171`](https://github.com/open-manuscript-initiative/open-manuscript-studio/tree/05e91718205b6ca80e945eab6ebe2c5ca0d70be5) |
+| Evidence review date | 2026-12-28 |
 | Formal conformance claim | **None** |
 | Approved conformance suite | Not published |
 | Evidence classification | **Partial implementation** |
+
+## Studio 1.0.0 results
+
+All [eight profile tests](https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/52279513833/job/161676025861) passed. The [test source](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/43a6f6363984c995edee4d226112ac8c0cc394f7/tests/publication-profile.test.ts) checks that applying a profile preserves scholarly sections (REQ-RPP-001). It also covers missing author metadata, unresolved references, overrides and deterministic profile export.
+
+The [press workflow](https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/52279513958) generated PDF/X-4 and PDF/X-1a specimens. A [separate check](https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/52279513958/job/161676747844) inspected those files. This is partial evidence for REQ-RPP-243. The earlier geometry measurements below still refer to the original specimens. The [release review](https://openmanuscript.org/docs/governance/implementation-status-matrix/#studio-1-0-0) distinguishes the tests from full conformance.
 
 ## 1. Purpose
 
@@ -372,6 +379,7 @@ Requirement statuses should be changed only when repository evidence supports th
 
 ## 11. Change history
 
+- **0.3.1 — 2026-12-28**. Added Studio 1.0.0 profile tests and press checks. Earlier measurements retain their original scope.
 - **0.3.0 — 2026-12-14**. Mapped all 58 Draft 0.4.0 requirements; added bounded identifier evidence without changing the historical proofs.
 - **0.2.0 — 2026-12-08**. Updated the target to Draft 0.3.0, mapped all 56 requirements and recorded the provenance of the four print proofs.
 

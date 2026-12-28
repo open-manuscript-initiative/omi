@@ -6,6 +6,16 @@ title: Megvalósítási állapotmátrix
 import StudioSpecChanges from '@site/src/components/StudioSpecChanges';
 import EvidenceLink from '@site/src/components/EvidenceLink';
 
+## A Stúdió 1.0.0 vizsgálati eredményei {/* #studio-1-0-0 */}
+
+A [stabil kiadás](https://github.com/open-manuscript-initiative/open-manuscript-studio/tree/43a6f6363984c995edee4d226112ac8c0cc394f7) 2026. december 28-án a [26 tesztcsomag mind a 389 próbáján](https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/52279513833/job/161676025861) megfelelt. A nyilvántartásban **795 követelmény** szerepel. Egy próba több szabályt is érinthet, de akár egyetlen követelménynek csupán egy részét vizsgálhatja.
+
+Az összevetés 24 tesztcsomaghoz rendel konkrét követelményeket. A **SPEC-220** próbái bibliográfiai mintarekordok keresését, a **SPEC-310** próbája a kliens szerverváltását ellenőrzi. Ez a két eredmény csak kapcsolódó bizonyíték. A helyi rekordütközések kezelése és a szerveroldali jogosultságvizsgálat külön ellenőrzést igényel.
+
+A [két tár közös közzétételi vizsgálatában](https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/52279513833/job/161676349363) az [OMI 8cde89d változatával](https://github.com/open-manuscript-initiative/omi/tree/8cde89d70a73264e264c3cbd3123f220d013a599) mind a 63 mesterséges próba sikerült a REQ-PRJ-021 és a REQ-PRJ-022 körében. A kijelölt sorok sorrendjének külön összehasonlítása is sikerült. Ezeket a próbákat a 389 stúdióbeli esettől elkülönítve számoljuk.
+
+<EvidenceLink file="studio-spec-reconciliation-2026-12-28.json">A Stúdió 1.0.0 értékelése és a részletes teszteredmények (JSON)</EvidenceLink>. Az oldal tetején minden modellnél külön láthatók a stabil kiadás, az aktuális fejlesztés és az OMI referenciatesztjeinek eredményei.
+
 ## A Stúdió változásainak vizsgálata {/* #studio-changes */}
 
 A legutóbb elfogadott jelentés azokat a specifikációkat emeli ki, amelyeket a Stúdió módosításai miatt érdemes felülvizsgálni. A megváltozott fájlok és tesztek száma önmagában nem igazol megfelelést, és nem módosítja a tervezet állapotát. A fájlok és a besorolatlan hivatkozások a JSON-jelentésben szerepelnek.
@@ -116,7 +126,7 @@ A teszt a Stúdió projektkezelőjét külön adatátviteli tesztprogrammal vizs
 
 A vizsgálat a REQ-PRJ-011, 026 és 027 követelmények egy részére terjedt ki. A SPEC-350 szerinti értékelés kizárólag erre a programváltozatra és a helyi próbaadatokra érvényes. Ez a korábbi folyamatpróba nem terjedt ki a böngészőre, a felhőre és az áramkimaradásra. <EvidenceLink file="project-recovery-2026-12-21.json">Mérési jelentés</EvidenceLink> · [A mérés megismétlése](https://github.com/open-manuscript-initiative/omi/tree/main/tests/project-recovery).
 
-## Aktuális specifikációverziók – 2026. december 20.
+## A Stúdió 1.0.0 vizsgálatához használt specifikációk – 2026. december 28.
 
 A nyilvántartásban 26 aktív tervezet szerepel. A korábbi vizsgálatok eredményei az akkor ellenőrzött verziókra vonatkoznak. [Canonical registry](https://openmanuscript.org/docs/governance/specification-registry/).
 
@@ -179,7 +189,7 @@ Mindegyik szolgáltató egyszerre egy feladatot dolgozott fel. Az időmérés az
 
 ## Összevetés a Studio fejlesztéseivel — 2026. december 14. {/* #studio-reconciliation-2026-12-14 */}
 
-Mind a 25 regisztrált tervezetet összevetettük a Studio főágának [e18ddd5](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/e18ddd5df85357dfc3abd415a973ddd99058500c) állapotával, az [LCC-01–13 felülvizsgálatával](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/e18ddd5df85357dfc3abd415a973ddd99058500c/docs/architecture/lcc-program-review.md) együtt. A december 14-i jegyzékben 750 követelményazonosító szerepelt. Ez dátumhoz kötött áttekintés, nem követelményenkénti megfelelőségi eredmény. A korlátozott bizonyíték konkrét Studio-viselkedésre mutat. A kapcsolódó változás nem új megvalósítási állítás. A „nincs új állítás” nem jelent támogatáshiányt.
+Mind a 25 akkor regisztrált tervezetet összevetettük a Studio főágának [e18ddd5](https://github.com/open-manuscript-initiative/open-manuscript-studio/commit/e18ddd5df85357dfc3abd415a973ddd99058500c) állapotával, az [LCC-01–13 felülvizsgálatával](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/e18ddd5df85357dfc3abd415a973ddd99058500c/docs/architecture/lcc-program-review.md) együtt. A december 14-i jegyzékben 750 követelményazonosító szerepelt. Ez dátumhoz kötött áttekintés, nem követelményenkénti megfelelőségi eredmény. A korlátozott bizonyíték konkrét Studio-viselkedésre mutat. A kapcsolódó változás nem új megvalósítási állítás. A „nincs új állítás” nem jelent támogatáshiányt.
 
 <EvidenceLink file="studio-spec-reconciliation-2026-12-14.json">Géppel olvasható áttekintés, rögzített forráshivatkozásokkal</EvidenceLink>.
 
@@ -219,7 +229,7 @@ A helyi renderelés forgalmi mérése nem szünteti meg a hitelesítés, együtt
 
 ## A 25 modell felülvizsgálata – 2026. december 8.
 
-A 25 aktív tervezetben 740 követelményazonosító szerepel. A táblázat modellenként mutatja a megvizsgált példákat és a következő ellenőrizhető lépést. A 240-es, 350-es és 360-as modellhez futtatható PDF-, lefedettségi és projektellenőrzés tartozik. A CI a forrásváltozathoz kötött követelményjegyzéket `core-requirement-inventory.json` néven teszi elérhetővé.
+Az akkor aktív 25 tervezetben 740 követelményazonosító szerepelt. A táblázat modellenként mutatja a megvizsgált példákat és a következő ellenőrizhető lépést. A 240-es, 350-es és 360-as modellhez futtatható PDF-, lefedettségi és projektellenőrzés tartozik. A CI a forrásváltozathoz kötött követelményjegyzéket `core-requirement-inventory.json` néven teszi elérhetővé.
 
 | SPEC | Követelményazonosítók | Vizsgált terület | Következő vizsgálat |
 |---|---:|---|---|

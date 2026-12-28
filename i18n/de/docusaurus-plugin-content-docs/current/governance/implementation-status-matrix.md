@@ -6,6 +6,16 @@ title: Implementierungsstatus
 import StudioSpecChanges from '@site/src/components/StudioSpecChanges';
 import EvidenceLink from '@site/src/components/EvidenceLink';
 
+## Prüfergebnisse für Studio 1.0.0 {/* #studio-1-0-0 */}
+
+Die [stabile Version](https://github.com/open-manuscript-initiative/open-manuscript-studio/tree/43a6f6363984c995edee4d226112ac8c0cc394f7) bestand am 28. Dezember 2026 [389 Tests in 26 Testsuiten](https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/52279513833/job/161676025861). Das Register enthält **795 Anforderungen**. Ein Test kann mehrere Regeln oder nur einen Teil einer Anforderung prüfen.
+
+Für 24 Testsuiten nennt der Bericht konkrete Anforderungen. **SPEC-220** prüft die Literaturrecherche mit Beispieldaten, **SPEC-310** den Serverwechsel im Client. Beide liefern nur ergänzende Hinweise. Konflikte zwischen lokalen Datensätzen und die serverseitige Autorisierung bleiben offen.
+
+Der [gesonderte Austausch von Publikationsdaten](https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/52279513833/job/161676349363) mit [OMI 8cde89d](https://github.com/open-manuscript-initiative/omi/tree/8cde89d70a73264e264c3cbd3123f220d013a599) bestand 63 synthetische Prüfungen zu REQ-PRJ-021 und REQ-PRJ-022. Auch der Vergleich der Reihenfolge ausgewählter Zeilen war erfolgreich. Beide Ergebnisse werden getrennt von den 389 Studio-Tests ausgewiesen.
+
+<EvidenceLink file="studio-spec-reconciliation-2026-12-28.json">Bericht und Testergebnisse für Studio 1.0.0 (JSON)</EvidenceLink>. Die Tabelle am Seitenanfang trennt die Ergebnisse der stabilen Version von aktuellen Studio-Läufen und OMI-Referenztests.
+
 ## Änderungen in Studio {/* #studio-changes */}
 
 Der zuletzt angenommene Bericht zeigt, welche Spezifikationen redaktionell geprüft werden sollten. Die Anzahl geänderter Dateien und Tests belegt keine Konformität und ändert keinen Entwurfsstatus. Einzelne Pfade und ungeklärte Verweise stehen im JSON-Bericht.
@@ -116,7 +126,7 @@ Am 21. Dezember 2026 bestand der [Mechanikadapter von Studio](https://github.com
 
 Die Prüfung deckt Teile von REQ-PRJ-011, 026 und 027 ab. Die Bewertung nach SPEC-350 gilt nur für diese Adapterversion und lokale Testdaten. Diese frühere Prüfung umfasste weder Browser noch Cloud oder Stromausfälle. <EvidenceLink file="project-recovery-2026-12-21.json">Prüfbericht</EvidenceLink> · [Anleitung](https://github.com/open-manuscript-initiative/omi/tree/main/tests/project-recovery).
 
-## Aktuelle Spezifikationsversionen – 20.12.2026
+## Spezifikationen der Prüfung von Studio 1.0.0 – 28.12.2026
 
 Das aktuelle Register enthält 26 aktive Entwürfe. Frühere Nachweise gelten für die damals geprüften Versionen. [Canonical registry](https://openmanuscript.org/docs/governance/specification-registry/).
 

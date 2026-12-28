@@ -3,7 +3,7 @@ import { appendFile, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
-import { evidencePath, supplementPath } from './validate-studio-spec-reconciliation.mjs';
+import { evidencePath, supplementPath, releasePath } from './validate-studio-spec-reconciliation.mjs';
 import { collectRequirementInventory } from './spec-requirement-inventory.mjs';
 
 const graphPin = JSON.parse(await readFile(new URL('../tests/project-graph/studio.json', import.meta.url), 'utf8'));
@@ -19,7 +19,7 @@ export const routes = {
   '100': /document|manuscript|editorstate|prosemirror|src\/model\//,
   '110': /anchor|textposition|textselection|rangeaddress/,
   '120': /scholarly|semantic|objectmodel|crossreference|footnote|endnote/,
-  '130': /annotat|comment|hypothes/,
+  '130': /annotat|comment|hypothes|latexnotepairs/,
   '140': /metadata|keywords|abstract|funding|imprint/,
   '150': /identity|contributor|affiliation|orcid|authenticat|\/auth[/.]/,
   '160': /revision|history|versioning|trackchanges|snapshot|undo/,
@@ -38,7 +38,7 @@ export const routes = {
   '311': /comput|provider|localfirst|localrender|localpdf|worker|coderun|\/code\/runtime|execution|lcc[0-9/]/,
   '320': /fileformat|omiformat|omischema|portableformat|serializ|schemas?\/|\.omi\b/,
   '330': /container|archive|zip|packageformat|bundlemanifest/,
-  '340': /import|export|docx|jats|idml|odt|epub|roundtrip/,
+  '340': /import|export|docx|jats|idml|odt|epub|roundtrip|exchange(?:adapters|session)|word(?:captionfields|cellmedia|tableregions)|\/(?:editor|tests)\/latex/,
   '350': /capabilit|conformance|compatibilit|implementationprofile|featureflag|\/modules\/|omispecimpact/,
   '360': /server\/src\/cloud\/|cloudstorage|project|research|codeauthor|codeeditor|\/code\/|\/modules\/|mechanics|genealogy|paleograph/,
 };
@@ -102,7 +102,10 @@ export async function assess(from, changes) {
   const readEvidence = async path => JSON.parse(await readFile(new URL('../' + path, import.meta.url), 'utf8'));
   const historical = await readEvidence(evidencePath);
   const modules = await readEvidence(supplementPath);
-  const reviewed = new Map(historical.models.filter(m => m.studioSource).map(m => [m.identifier, m.studioSource]));
+  const reviewed = new Map(historical.models.filter(m => m.studioSource).map(m => [m.identifier, [m.studioSource]]));
+  for (const {identifier, suite} of (await readEvidence(releasePath)).models) {
+    reviewed.set(identifier, [...(reviewed.get(identifier) || []), ...suite.files]);
+  }
   const revisions = changes.map(({ commit, files, markers }) => {
     sha(commit);
     const unmatched = new Set(files);
@@ -115,7 +118,7 @@ export async function assess(from, changes) {
       const pattern = routes[identifier.slice(-3)];
       const prior = modules.models.find(m => m.identifier === identifier);
       const priorPaths = prior ? files.filter(p => modules.reviewedPaths.includes(p)) : [];
-      const paths = files.filter(path => reviewed.get(identifier) === path || priorPaths.includes(path)
+      const paths = files.filter(path => reviewed.get(identifier)?.includes(path) || priorPaths.includes(path)
         || (['OMI-SPEC-300', 'OMI-SPEC-350', 'OMI-SPEC-360'].includes(identifier) && moduleTest(path))
         || pattern.test('/' + path.toLowerCase().replace(/[-_]/g, ''))
         || path.toLowerCase().includes(identifier.toLowerCase()));

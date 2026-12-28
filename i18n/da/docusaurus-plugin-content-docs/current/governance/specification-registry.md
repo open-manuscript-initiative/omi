@@ -123,7 +123,7 @@ Udviklingen blev afsluttet, før specifikationen blev »Stable«. Identifikatore
 
 ## 6. Register over kanoniske specifikationer
 
-Aktuelle data fra det kanoniske register pr. 20.12.2026 (0.19.0). Resten af oversættelsen kan afspejle en ældre revision; den engelske tekst er autoritativ. [English registry](https://openmanuscript.org/docs/governance/specification-registry/).
+Aktuelle data fra det kanoniske register pr. 28.12.2026 (0.19.1). Resten af oversættelsen kan afspejle en ældre revision; den engelske tekst er autoritativ. [English registry](https://openmanuscript.org/docs/governance/specification-registry/).
 
 OMI-SPEC-311 er et aktivt udkast i version 0.1.0. Uafhængig afprøvning af interoperabilitet udestår.
 

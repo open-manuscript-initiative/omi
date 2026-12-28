@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import {collectRequirementInventory} from './spec-requirement-inventory.mjs';
 import path from 'node:path';
+import { releasePath } from './validate-studio-spec-reconciliation.mjs';
 
 // The optimized HTML serializer can omit attribute quotes. Compare the
 // extracted href values, not a particular serialization of an anchor.
@@ -53,6 +54,11 @@ for (const locale of ['', 'hu']) {
 
 // Every registered specification must have the same accepted evidence summary
 // in the deployed English, Hungarian and German pages, independent of translation.
+const releaseName = path.basename(releasePath);
+const release = await readFile(releasePath);
+assert.deepEqual(await readFile(path.join('build', 'evidence', releaseName)), release);
+const {run, job} = JSON.parse(release);
+const releaseJob = 'https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/' + run + '/job/' + job;
 const status = JSON.parse(await readFile(path.join('build', 'evidence', 'current-spec-status.json'), 'utf8'));
 assert.equal(status.format, 'omi-spec-status/1');
 assert.ok(status.generatedAt);
@@ -66,7 +72,10 @@ for (const locale of ['', 'hu', 'de']) {
   ]) {
     const html = await readFile(path.join('build', locale, url, 'index.html'), 'utf8');
     assert.ok(new RegExp('data-omi-spec-status=["\\\']?' + id + '(?:["\\\']|[\\s>])').test(html), 'Missing status: ' + locale + url);
-    assert.ok(anchorHrefs(html).includes('https://openmanuscript.org/evidence/current-spec-status.json'), 'Missing status JSON link: ' + locale + url);
+    const links = anchorHrefs(html);
+    assert.ok(links.includes('https://openmanuscript.org/evidence/current-spec-status.json'), 'Missing status JSON link: ' + locale + url);
+    assert.ok(links.includes('https://openmanuscript.org/evidence/' + releaseName), 'Missing release review: ' + locale + url);
+    assert.ok(links.includes(releaseJob), 'Missing Studio release tests: ' + locale + url);
   }
 }
 console.log('Per-specification status panels and JSON verified.');

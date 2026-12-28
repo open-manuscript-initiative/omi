@@ -3,11 +3,12 @@ import test from 'node:test';
 import { spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
-import { mkdtemp, writeFile, rm } from 'node:fs/promises';
+import { mkdtemp, readFile, writeFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { collectRequirementInventory } from '../scripts/spec-requirement-inventory.mjs';
 import { composeStatus, collectStatus, interpretTap } from '../scripts/build-spec-status.mjs';
+import { releasePath } from '../scripts/validate-studio-spec-reconciliation.mjs';
 import { suitesBySpec } from '../scripts/spec-status-suites.mjs';
 
 const inventory = await collectRequirementInventory();
@@ -115,4 +116,34 @@ test('Docusaurus jiti loader reads native ESM status and validates CI snapshots'
     else process.env.OMI_SPEC_STATUS_REPORT = old;
     await rm(dir, {recursive: true, force: true});
   }
+});
+
+test('release results retain their source links and cannot turn related-only reviews into implementation claims', async () => {
+  const status = await collectStatus();
+  for (const model of status.models) {
+    const release = model.evidence.filter(e => e.studioVersion === '1.0.0');
+    assert.equal(release.length, 1, model.identifier);
+    const [entry] = release;
+    assert.equal(entry.sourceMatch, true);
+    assert.equal(entry.commit, '43a6f6363984c995edee4d226112ac8c0cc394f7');
+    assert.equal(entry.cases.pass, entry.cases.tests);
+    assert.ok(entry.files.length);
+    assert.equal(entry.kind === 'related', !entry.requirements.length);
+    assert.ok(model.suites.every(s => s.status === 'not-run'));
+  }
+  // SPEC-220 has older partial evidence for 0.1.0. The successful lookup
+  // tests add a related observation without updating that original verdict.
+  const lookup = status.models.find(m => m.identifier === 'OMI-SPEC-220');
+  assert.equal(lookup.evidence.find(e => e.studioVersion === '1.0.0').kind, 'related');
+  assert.equal(lookup.implementation, 'historical');
+});
+
+test('a later Draft keeps release counts historical and leaves new models unverified', async () => {
+  const review = JSON.parse(await readFile(new URL('../' + releasePath, import.meta.url), 'utf8'));
+  const next = [{...spec, sourceSha256: '0'.repeat(64)}, {...spec, identifier: 'OMI-SPEC-999', requirements: []}];
+  const [changed, added] = composeStatus(next, [[releasePath.split('/').pop(), review]]).models;
+  assert.equal(changed.implementation, 'historical');
+  assert.equal(changed.evidence[0].sourceMatch, false);
+  assert.equal(added.implementation, 'unverified');
+  assert.deepEqual(added.evidence, []);
 });

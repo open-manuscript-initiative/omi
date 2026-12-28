@@ -13,11 +13,11 @@ description: Authoritative registry of Open Manuscript Initiative specification 
 |---|---|
 | Document type | Governance registry |
 | Status | Draft |
-| Version | 0.19.0 |
+| Version | 0.19.1 |
 | Normative language | English |
 | Registry namespace | `OMI-SPEC` |
 | Applies to | Normative OMI specifications and reserved specification identifiers |
-| Last updated | 2026-12-20 (Open Compute Interface Draft) |
+| Last updated | 2026-12-28 (Studio 1.0.0 evidence) |
 
 ## 1. Purpose
 
@@ -127,7 +127,7 @@ The [current machine-readable requirement inventory](https://openmanuscript.org/
 
 The [citation and bibliography exchange check](../specifications/reference-library-registry.md#citation-library-comparison) exercises OMI-SPEC-210, 220 and 221 together. Its two sample manuscripts differ in a single cited folio.
 
-The [December 14 Studio reconciliation](./implementation-status-matrix.md#studio-reconciliation-2026-12-14) reviews every active Draft against a pinned Studio revision. It adds bounded publication checks with new Draft requirements for publication delivery and visible/link evidence. All lifecycle states remain unchanged.
+The [Studio 1.0.0 review](./implementation-status-matrix.md#studio-1-0-0) records test results and limitations for all 26 active Drafts. It includes the Open Compute Interface (SPEC-311) and distinguishes the stable Studio release from specification maturity.
 
 ### 6.1 Foundations and core semantic models
 
@@ -430,13 +430,15 @@ These artefacts require their own identifiers or versioned names under the appli
 
 A registry entry SHOULD link to such artefacts when they exist.
 
-Studio implementation profiles (proposed, 2026-12-15); these allocate no specification identifier and do not change the core format.
+Studio 1.0.0 uses the following experimental profiles. They retain their own versions and leave the core format unchanged.
 
 - ADR-040: [`visual.imageEditing` v1](/schemas/studio-image-authoring-1.schema.json)
 - ADR-040: [`visual.imageEditing` v2](/schemas/studio-image-authoring-2.schema.json) (2026-12-16)
 - ADR-040: [`visual.imageEditing` v3](/schemas/studio-image-authoring-3.schema.json) (2026-12-17)
 - SPEC-350: [`case-coverage-review/0.2.0`](https://openmanuscript.org/schemas/module-assessment-scope-1.schema.json) · [JSON](https://openmanuscript.org/examples/module-assessment/scope-1.json)
 - SPEC-360: [`org.omi.mechanics/1`](https://openmanuscript.org/examples/research-project/mechanics-1.json)
+- [`studio-latex-authoring/1`](https://openmanuscript.org/schemas/studio-latex-authoring-1.schema.json) · [JSON](https://openmanuscript.org/examples/studio-latex-authoring/1.json)
+- [`studio-latex-authoring/2`](https://openmanuscript.org/schemas/studio-latex-authoring-2.schema.json) · [JSON](https://openmanuscript.org/examples/studio-latex-authoring/2.json)
 - ADR-043: [`studio-code-authoring/1`](https://openmanuscript.org/schemas/studio-code-authoring-1.schema.json) · [JSON](https://openmanuscript.org/examples/studio-code-authoring/1.json)
 - ADR-041: [`omi-jats-images/1`](https://openmanuscript.org/schemas/omi-jats-images-1.schema.json) · [JSON](https://openmanuscript.org/examples/omi-jats-images-1.json)
 - ADR-041: [`omi-svg-static/1`](https://openmanuscript.org/profiles/omi-svg-static-v1.json) · [SVG tests](https://openmanuscript.org/examples/omi-svg-static-v1.json)
@@ -597,6 +599,7 @@ The adoption does not by itself change the lifecycle status of any specification
 
 | Version | Date | Summary |
 |---|---|---|
+| 0.19.1 | 2026-12-28 | Link the Studio 1.0.0 review and both experimental LaTeX profiles. All Draft versions and lifecycle states are unchanged. |
 | 0.19.0 | 2026-12-20 | Activate OMI-SPEC-311 as Draft 0.1.0 with 39 requirement IDs. |
 | 0.18.0 | 2026-12-20 | Register SPEC-350 and SPEC-360 Draft 0.3.0. SPEC-311 remains Reserved / Exploratory. |
 | 0.17.0 | 2026-12-14 | Reserve OMI-SPEC-311, Open Compute Interface, as Exploratory; record an informative allocation page without activating a normative Draft or changing existing specification versions. |

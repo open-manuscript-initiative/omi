@@ -1,0 +1,1103 @@
+{
+  "format": "omi-studio-specification-reconciliation",
+  "revision": "0.2.0",
+  "reviewDate": "2026-12-28",
+  "studioVersion": "1.0.0",
+  "studioCommit": "43a6f6363984c995edee4d226112ac8c0cc394f7",
+  "independent": false,
+  "completeConformance": false,
+  "run": 52279513833,
+  "attempt": 1,
+  "job": 161676025861,
+  "artifact": 18044540346,
+  "artifactSha256": "3d3583cd10999e8703fe1e67f0e73520be19cf92dcf89f60fb8a19d2b0516c1e",
+  "publicationExchange": {
+    "job": 161676349363,
+    "artifact": 18042349992,
+    "artifactSha256": "2517ed0d2348b2c0a89e119d28a30db6e7f605a08a6326a33cdb60a2cefdd4d2",
+    "rowOrderV1": "passed",
+    "report": {
+      "format": "omi-publication-exchange/1",
+      "scope": "synthetic self-assessment",
+      "coverage": "partial",
+      "requirements": [
+        "REQ-PRJ-021",
+        "REQ-PRJ-022"
+      ],
+      "studioCommit": "43a6f6363984c995edee4d226112ac8c0cc394f7",
+      "omiCommit": "8cde89d70a73264e264c3cbd3123f220d013a599",
+      "runnerSha256": "3b5d83530bfe42e7bbc270fa144a98858562db4e5b61ddc6460846e935df2725",
+      "at": "2026-12-28T10:52:39.848Z",
+      "environment": {
+        "node": "v24.24.0",
+        "os": "linux",
+        "arch": "x64"
+      },
+      "cases": [
+        {
+          "id": "fixture/public-row-comparison",
+          "status": "pass"
+        },
+        {
+          "id": "fixture/public-chart-comparison",
+          "status": "pass"
+        },
+        {
+          "id": "fixture/public-record-comparison",
+          "status": "pass"
+        },
+        {
+          "id": "fixture/fingerprint-mismatches",
+          "status": "pass"
+        },
+        {
+          "id": "fixture/source-impact",
+          "status": "pass"
+        },
+        {
+          "id": "fixture/result-source-impact",
+          "status": "pass"
+        },
+        {
+          "id": "producer/golden",
+          "status": "pass"
+        },
+        {
+          "id": "metadata/current",
+          "status": "pass"
+        },
+        {
+          "id": "metadata/fingerprint",
+          "status": "pass"
+        },
+        {
+          "id": "metadata/omitted-edit",
+          "status": "pass"
+        },
+        {
+          "id": "metadata/selected-edit",
+          "status": "pass"
+        },
+        {
+          "id": "metadata/tamper",
+          "status": "pass"
+        },
+        {
+          "id": "metadata/rejected",
+          "status": "pass"
+        },
+        {
+          "id": "metadata/privacy",
+          "status": "pass"
+        },
+        {
+          "id": "graph/current",
+          "status": "pass"
+        },
+        {
+          "id": "graph/fingerprint",
+          "status": "pass"
+        },
+        {
+          "id": "graph/omitted-edit",
+          "status": "pass"
+        },
+        {
+          "id": "graph/selected-edit",
+          "status": "pass"
+        },
+        {
+          "id": "graph/tamper",
+          "status": "pass"
+        },
+        {
+          "id": "graph/rejected",
+          "status": "pass"
+        },
+        {
+          "id": "graph/privacy",
+          "status": "pass"
+        },
+        {
+          "id": "mechanics/current",
+          "status": "pass"
+        },
+        {
+          "id": "mechanics/fingerprint",
+          "status": "pass"
+        },
+        {
+          "id": "mechanics/omitted-edit",
+          "status": "pass"
+        },
+        {
+          "id": "mechanics/selected-edit",
+          "status": "pass"
+        },
+        {
+          "id": "mechanics/tamper",
+          "status": "pass"
+        },
+        {
+          "id": "mechanics/rejected",
+          "status": "pass"
+        },
+        {
+          "id": "mechanics/privacy",
+          "status": "pass"
+        },
+        {
+          "id": "table/current",
+          "status": "pass"
+        },
+        {
+          "id": "table/fingerprint",
+          "status": "pass"
+        },
+        {
+          "id": "table/omitted-edit",
+          "status": "pass"
+        },
+        {
+          "id": "table/selected-edit",
+          "status": "pass"
+        },
+        {
+          "id": "table/tamper",
+          "status": "pass"
+        },
+        {
+          "id": "table/rejected",
+          "status": "pass"
+        },
+        {
+          "id": "table/privacy",
+          "status": "pass"
+        },
+        {
+          "id": "line/current",
+          "status": "pass"
+        },
+        {
+          "id": "line/fingerprint",
+          "status": "pass"
+        },
+        {
+          "id": "line/omitted-edit",
+          "status": "pass"
+        },
+        {
+          "id": "line/selected-edit",
+          "status": "pass"
+        },
+        {
+          "id": "line/tamper",
+          "status": "pass"
+        },
+        {
+          "id": "line/rejected",
+          "status": "pass"
+        },
+        {
+          "id": "line/privacy",
+          "status": "pass"
+        },
+        {
+          "id": "scatter/current",
+          "status": "pass"
+        },
+        {
+          "id": "scatter/fingerprint",
+          "status": "pass"
+        },
+        {
+          "id": "scatter/omitted-edit",
+          "status": "pass"
+        },
+        {
+          "id": "scatter/selected-edit",
+          "status": "pass"
+        },
+        {
+          "id": "scatter/tamper",
+          "status": "pass"
+        },
+        {
+          "id": "scatter/rejected",
+          "status": "pass"
+        },
+        {
+          "id": "scatter/privacy",
+          "status": "pass"
+        },
+        {
+          "id": "pie/current",
+          "status": "pass"
+        },
+        {
+          "id": "pie/fingerprint",
+          "status": "pass"
+        },
+        {
+          "id": "pie/omitted-edit",
+          "status": "pass"
+        },
+        {
+          "id": "pie/selected-edit",
+          "status": "pass"
+        },
+        {
+          "id": "pie/tamper",
+          "status": "pass"
+        },
+        {
+          "id": "pie/rejected",
+          "status": "pass"
+        },
+        {
+          "id": "pie/privacy",
+          "status": "pass"
+        },
+        {
+          "id": "donut/current",
+          "status": "pass"
+        },
+        {
+          "id": "donut/fingerprint",
+          "status": "pass"
+        },
+        {
+          "id": "donut/omitted-edit",
+          "status": "pass"
+        },
+        {
+          "id": "donut/selected-edit",
+          "status": "pass"
+        },
+        {
+          "id": "donut/tamper",
+          "status": "pass"
+        },
+        {
+          "id": "donut/rejected",
+          "status": "pass"
+        },
+        {
+          "id": "donut/privacy",
+          "status": "pass"
+        }
+      ],
+      "fixtureSha256": "5dbf59c2a2237ada36295ba53639a58329455a5bb9e6921b09e72bb853189fc0",
+      "passed": true
+    }
+  },
+  "models": [
+    {
+      "identifier": "OMI-SPEC-000",
+      "version": "0.3.0",
+      "sourceSha256": "5bd2491c778fe098849bd65c3b376af016708c06aa2909de7c8d406c4495a8ac",
+      "classification": "bounded",
+      "note": {
+        "en": "Changing the interface language leaves source metadata intact. The validator and the reference fixtures share code.",
+        "hu": "A kezelőfelület nyelvének váltása megőrzi a forrás metaadatait. Az ellenőrző közös kódot használ az OMI referenciamegoldásával.",
+        "de": "Ein Wechsel der Oberflächensprache lässt die Quelldaten unverändert. Die Prüfung verwendet gemeinsamen Referenzcode."
+      },
+      "requirements": [
+        "REQ-PRI-001"
+      ],
+      "studioSource": "tests/core-model-review.test.ts",
+      "suite": {
+        "format": "omi-studio-suite/1",
+        "commit": "43a6f6363984c995edee4d226112ac8c0cc394f7",
+        "files": [
+          "tests/core-model-review.test.ts"
+        ],
+        "status": "passed",
+        "counts": {
+          "tests": 5,
+          "pass": 5,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      }
+    },
+    {
+      "identifier": "OMI-SPEC-100",
+      "version": "0.2.0",
+      "sourceSha256": "8b7b8d4dbe33c375e3b08a07bde880b1162cb7192b9a0ddb46d949259f715b1a",
+      "classification": "bounded",
+      "note": {
+        "en": "Local editing and reopening work without an account. The author can remove an imported heading and correct its source metadata.",
+        "hu": "Fiók nélkül is szerkeszthető és újranyitható a kézirat. Az importált címsor törölhető, a forrásadatok javíthatók.",
+        "de": "Das Manuskript lässt sich lokal ohne Konto bearbeiten und erneut öffnen. Importierte Überschriften sind löschbar, Quellenangaben korrigierbar."
+      },
+      "requirements": [
+        "REQ-DOC-010",
+        "REQ-DOC-011"
+      ],
+      "studioSource": "tests/core-local-authoring.test.ts",
+      "suite": {
+        "format": "omi-studio-suite/1",
+        "commit": "43a6f6363984c995edee4d226112ac8c0cc394f7",
+        "files": [
+          "tests/document-structure.test.ts",
+          "tests/core-local-authoring.test.ts"
+        ],
+        "status": "passed",
+        "counts": {
+          "tests": 14,
+          "pass": 14,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      }
+    },
+    {
+      "identifier": "OMI-SPEC-110",
+      "version": "0.2.0",
+      "sourceSha256": "5f21dac1362b96305747abbd60759b5b412472dde4ea59f12bdd042b51452c01",
+      "classification": "bounded",
+      "note": {
+        "en": "Renaming a bookmark preserves its identity and target. Nested destinations resolve without flattening the document.",
+        "hu": "Átnevezéskor megmarad a könyvjelző azonosítója és célja. A beágyazott célpontok az eredeti szerkezetben is megtalálhatók.",
+        "de": "Beim Umbenennen bleiben Kennung und Ziel der Textmarke erhalten. Verschachtelte Ziele lassen sich in der ursprünglichen Struktur auflösen."
+      },
+      "requirements": [
+        "REQ-ANC-001"
+      ],
+      "studioSource": "tests/named-anchors.test.ts",
+      "suite": {
+        "format": "omi-studio-suite/1",
+        "commit": "43a6f6363984c995edee4d226112ac8c0cc394f7",
+        "files": [
+          "tests/named-anchors.test.ts"
+        ],
+        "status": "passed",
+        "counts": {
+          "tests": 6,
+          "pass": 6,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      }
+    },
+    {
+      "identifier": "OMI-SPEC-120",
+      "version": "0.3.0",
+      "sourceSha256": "116946516febaee643227a04fda2f6929ebaba9efcc8cdfe800b925bb24ecd11",
+      "classification": "bounded",
+      "note": {
+        "en": "JATS links distinguish notes, references and tables. The tests also check that visual proximity alone creates no relation.",
+        "hu": "A JATS-hivatkozások megkülönböztetik a jegyzetet, a forrást és a táblázatot. A puszta vizuális közelség nem hoz létre kapcsolatot.",
+        "de": "JATS-Verweise unterscheiden Anmerkungen, Quellen und Tabellen. Räumliche Nähe allein erzeugt keine Beziehung."
+      },
+      "requirements": [
+        "REQ-OBJ-007"
+      ],
+      "studioSource": "tests/core-relationships.test.ts",
+      "suite": {
+        "format": "omi-studio-suite/1",
+        "commit": "43a6f6363984c995edee4d226112ac8c0cc394f7",
+        "files": [
+          "tests/core-relationships.test.ts"
+        ],
+        "status": "passed",
+        "counts": {
+          "tests": 12,
+          "pass": 12,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      }
+    },
+    {
+      "identifier": "OMI-SPEC-130",
+      "version": "0.3.0",
+      "sourceSha256": "10bf0134db3472d0f410bfdcd7dac9e8f3e052dbe27c72edc3f2b9e63d42e220",
+      "classification": "bounded",
+      "note": {
+        "en": "The tests distinguish note bodies from anchors and check numbering and deletion in nested table cells.",
+        "hu": "A próbák külön kezelik a jegyzetszöveget és a horgonyt, valamint ellenőrzik a számozást és a törlést beágyazott táblázatcellákban.",
+        "de": "Die Tests trennen Anmerkungstext und Anker und prüfen Nummerierung und Löschung in verschachtelten Tabellenzellen."
+      },
+      "requirements": [
+        "REQ-ANN-002",
+        "REQ-ANN-005"
+      ],
+      "studioSource": "tests/notes-model.test.ts",
+      "suite": {
+        "format": "omi-studio-suite/1",
+        "commit": "43a6f6363984c995edee4d226112ac8c0cc394f7",
+        "files": [
+          "tests/notes-model.test.ts"
+        ],
+        "status": "passed",
+        "counts": {
+          "tests": 11,
+          "pass": 11,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      }
+    },
+    {
+      "identifier": "OMI-SPEC-140",
+      "version": "0.2.0",
+      "sourceSha256": "0bff436a280bf8eacf35db9b7beefdc93fb8f6894e2f4fbd6474f55fc3bd5fc1",
+      "classification": "bounded",
+      "note": {
+        "en": "Changing an ORCID or ROR identifier does not transfer verification from its previous value.",
+        "hu": "Az új ORCID- vagy ROR-azonosító nem örökli a korábbi érték ellenőrzött állapotát.",
+        "de": "Eine geänderte ORCID- oder ROR-Kennung übernimmt den Prüfstatus des früheren Werts nicht."
+      },
+      "requirements": [
+        "REQ-MET-005",
+        "REQ-MET-010",
+        "REQ-MET-012"
+      ],
+      "studioSource": "tests/core-metadata.test.ts",
+      "suite": {
+        "format": "omi-studio-suite/1",
+        "commit": "43a6f6363984c995edee4d226112ac8c0cc394f7",
+        "files": [
+          "tests/core-metadata.test.ts"
+        ],
+        "status": "passed",
+        "counts": {
+          "tests": 12,
+          "pass": 12,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      }
+    },
+    {
+      "identifier": "OMI-SPEC-150",
+      "version": "0.2.0",
+      "sourceSha256": "01ca045bcb8a4ebe42a037613e07fdf432b36a2eff1b3ec42b49d82a03709804",
+      "classification": "bounded",
+      "note": {
+        "en": "The model distinguishes the person from the account and records the contribution role separately.",
+        "hu": "A modell külön kezeli a személyt, a felhasználói fiókot és a közreműködő szerepét.",
+        "de": "Das Modell trennt die Person vom Konto und erfasst die Rolle bei der Mitwirkung gesondert."
+      },
+      "requirements": [
+        "REQ-IDN-001"
+      ],
+      "studioSource": "tests/identity-model.test.ts",
+      "suite": {
+        "format": "omi-studio-suite/1",
+        "commit": "43a6f6363984c995edee4d226112ac8c0cc394f7",
+        "files": [
+          "tests/identity-model.test.ts"
+        ],
+        "status": "passed",
+        "counts": {
+          "tests": 6,
+          "pass": 6,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      }
+    },
+    {
+      "identifier": "OMI-SPEC-160",
+      "version": "0.2.0",
+      "sourceSha256": "ad681b6240273fcb8b9412907cc2bbf497d32d55285201fe25deb949072daa5f",
+      "classification": "bounded",
+      "note": {
+        "en": "Reverting creates a new revision and keeps earlier history. The tests also check deletion records for nested blocks.",
+        "hu": "A visszaállítás új változatot hoz létre, az előzményeket megőrzi. A próbák a beágyazott blokkok törlési adatait is vizsgálják.",
+        "de": "Eine Wiederherstellung erzeugt eine neue Revision und erhält den Verlauf. Auch Löschvermerke verschachtelter Blöcke werden geprüft."
+      },
+      "requirements": [
+        "REQ-VCH-002"
+      ],
+      "studioSource": "tests/versioning-model.test.ts",
+      "suite": {
+        "format": "omi-studio-suite/1",
+        "commit": "43a6f6363984c995edee4d226112ac8c0cc394f7",
+        "files": [
+          "tests/versioning-model.test.ts"
+        ],
+        "status": "passed",
+        "counts": {
+          "tests": 15,
+          "pass": 15,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      }
+    },
+    {
+      "identifier": "OMI-SPEC-170",
+      "version": "0.3.0",
+      "sourceSha256": "7d294186862c0d9ef1c3251540ea9a6188f3643523376e7bdbb27929119fa18b",
+      "classification": "bounded",
+      "note": {
+        "en": "The tests check language pairs and partial block translations while preserving the original manuscript.",
+        "hu": "A vizsgálat a nyelvpárokra, a blokkok részleges fordítására és az eredeti kézirat megőrzésére terjed ki.",
+        "de": "Geprüft werden Sprachpaare, Teilübersetzungen von Blöcken und die Erhaltung des Originals."
+      },
+      "requirements": [
+        "REQ-TRN-001"
+      ],
+      "studioSource": "tests/translation-model.test.ts",
+      "suite": {
+        "format": "omi-studio-suite/1",
+        "commit": "43a6f6363984c995edee4d226112ac8c0cc394f7",
+        "files": [
+          "tests/translation-model.test.ts"
+        ],
+        "status": "passed",
+        "counts": {
+          "tests": 25,
+          "pass": 25,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      }
+    },
+    {
+      "identifier": "OMI-SPEC-180",
+      "version": "0.2.0",
+      "sourceSha256": "a01879accf4a7c4e89d229055bced9f3800f8cdb899022743ece4c5fdf91ecf7",
+      "classification": "bounded",
+      "note": {
+        "en": "The report identifies the validation profile. An untitled draft can pass authoring checks and fail exchange checks.",
+        "hu": "A jelentés megnevezi az ellenőrzési profilt. A cím nélküli kézirat szerkesztéskor elfogadható, adatcserekor hibát jelezhet.",
+        "de": "Der Bericht nennt das Prüfprofil. Ein Entwurf ohne Titel kann bei der Bearbeitung zulässig sein und beim Austausch scheitern."
+      },
+      "requirements": [
+        "REQ-VAL-001"
+      ],
+      "studioSource": "tests/validation-model.test.ts",
+      "suite": {
+        "format": "omi-studio-suite/1",
+        "commit": "43a6f6363984c995edee4d226112ac8c0cc394f7",
+        "files": [
+          "tests/validation-model.test.ts"
+        ],
+        "status": "passed",
+        "counts": {
+          "tests": 21,
+          "pass": 21,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      }
+    },
+    {
+      "identifier": "OMI-SPEC-190",
+      "version": "0.2.0",
+      "sourceSha256": "57ceb028904bddc30a65a917dc51d8c4a78368aecc18284e0aaec4cc7a0cf712",
+      "classification": "bounded",
+      "note": {
+        "en": "The local policy denies access based solely on a scholarly role or pending invitation. Enforcement on a live server needs a separate check.",
+        "hu": "A helyi szabályzat szerint a tudományos szerep vagy a függő meghívás önmagában nem ad hozzáférést. A szerveroldali érvényesítés külön vizsgálandó.",
+        "de": "Eine wissenschaftliche Rolle oder offene Einladung allein gewährt lokal keinen Zugriff. Die Durchsetzung auf dem Server ist gesondert zu prüfen."
+      },
+      "requirements": [
+        "REQ-COL-002"
+      ],
+      "studioSource": "tests/collaboration-policy.test.ts",
+      "suite": {
+        "format": "omi-studio-suite/1",
+        "commit": "43a6f6363984c995edee4d226112ac8c0cc394f7",
+        "files": [
+          "tests/collaboration-policy.test.ts"
+        ],
+        "status": "passed",
+        "counts": {
+          "tests": 4,
+          "pass": 4,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      }
+    },
+    {
+      "identifier": "OMI-SPEC-200",
+      "version": "0.2.0",
+      "sourceSha256": "1a7b471c8f9f51959efdb39357faf744e6015b2b180eadca09d8be760b1d0d67",
+      "classification": "bounded",
+      "note": {
+        "en": "The author view hides reviewer identifiers and separates review rounds. Attachments and other disclosure channels need separate checks.",
+        "hu": "A szerzői nézet elrejti a bíráló azonosítóit, és elkülöníti a bírálati fordulókat. A csatolmányokat és más közlési csatornákat külön kell vizsgálni.",
+        "de": "Die Autorenansicht verbirgt Gutachterkennungen und trennt Begutachtungsrunden. Anhänge und weitere Kanäle erfordern eigene Prüfungen."
+      },
+      "requirements": [
+        "REQ-REV-014"
+      ],
+      "studioSource": "tests/peer-review-model.test.ts",
+      "suite": {
+        "format": "omi-studio-suite/1",
+        "commit": "43a6f6363984c995edee4d226112ac8c0cc394f7",
+        "files": [
+          "tests/peer-review-model.test.ts"
+        ],
+        "status": "passed",
+        "counts": {
+          "tests": 10,
+          "pass": 10,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      }
+    },
+    {
+      "identifier": "OMI-SPEC-210",
+      "version": "0.3.0",
+      "sourceSha256": "343e19a459e35a48d40f1ea09f6a1eeb2d07e5e7a1e913bc32c82af6927ede42",
+      "classification": "bounded",
+      "note": {
+        "en": "Several citation occurrences can refer to one work. The bibliography also allows explicitly selected uncited records.",
+        "hu": "Több idézés ugyanarra a műre mutathat. Az irodalomjegyzékbe külön kijelölt, nem idézett tétel is felvehető.",
+        "de": "Mehrere Zitate können auf ein Werk verweisen. Ausgewählte unzitierte Titel können ebenfalls ins Literaturverzeichnis aufgenommen werden."
+      },
+      "requirements": [
+        "REQ-CIT-001"
+      ],
+      "studioSource": "tests/citation-model.test.ts",
+      "suite": {
+        "format": "omi-studio-suite/1",
+        "commit": "43a6f6363984c995edee4d226112ac8c0cc394f7",
+        "files": [
+          "tests/citation-model.test.ts"
+        ],
+        "status": "passed",
+        "counts": {
+          "tests": 8,
+          "pass": 8,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      }
+    },
+    {
+      "identifier": "OMI-SPEC-220",
+      "version": "0.2.0",
+      "sourceSha256": "4bf189fa59279ae77b5341f29edd3577de10432675220b800c66f265ecbdd598",
+      "classification": "related",
+      "note": {
+        "en": "The tests normalize DOI input and map sample records from MTMT and other providers. Conflicts between local records need a separate review.",
+        "hu": "A próbák DOI-alakokat egységesítenek, és MTMT-ből, illetve más szolgáltatóktól származó mintákat dolgoznak fel. A helyi rekordütközések külön vizsgálatot igényelnek.",
+        "de": "Geprüft werden DOI-Schreibweisen und Beispieldaten von MTMT und anderen Anbietern. Konflikte zwischen lokalen Datensätzen bleiben gesondert zu prüfen."
+      },
+      "suite": {
+        "format": "omi-studio-suite/1",
+        "commit": "43a6f6363984c995edee4d226112ac8c0cc394f7",
+        "files": [
+          "tests/bibliographic-lookup.test.ts"
+        ],
+        "status": "passed",
+        "counts": {
+          "tests": 10,
+          "pass": 10,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      }
+    },
+    {
+      "identifier": "OMI-SPEC-221",
+      "version": "0.2.0",
+      "sourceSha256": "7b6a1a1f2d035a22f0d35152f39cbde807470e2f7276ab55ce9b1aca97668725",
+      "classification": "bounded",
+      "note": {
+        "en": "Imported references keep their provider link and local identity on refresh. The tests use controlled inputs.",
+        "hu": "Frissítéskor az importált tétel megőrzi a szolgáltatói hivatkozást és a helyi azonosítót. A teszt ellenőrzött bemeneteket használ.",
+        "de": "Importierte Titel behalten beim Aktualisieren den Anbieterbezug und die lokale Kennung. Der Test verwendet kontrollierte Eingaben."
+      },
+      "requirements": [
+        "REQ-LIB-003"
+      ],
+      "studioSource": "tests/reference-manager-integrations.test.ts",
+      "suite": {
+        "format": "omi-studio-suite/1",
+        "commit": "43a6f6363984c995edee4d226112ac8c0cc394f7",
+        "files": [
+          "tests/reference-manager-integrations.test.ts"
+        ],
+        "status": "passed",
+        "counts": {
+          "tests": 9,
+          "pass": 9,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      }
+    },
+    {
+      "identifier": "OMI-SPEC-225",
+      "version": "0.3.0",
+      "sourceSha256": "cffd015b30881b2c39a859f26c68958ec58af740a6e82590d1ebaf88ee30a837",
+      "classification": "bounded",
+      "note": {
+        "en": "After a deletion, reopening preserves earlier source history. HTML and JATS report unsupported relationships without inventing citations.",
+        "hu": "Törlés után az újranyitott fájlban megmarad a forrás előzménye. A HTML- és JATS-export jelzi a nem támogatott kapcsolatokat, és nem hoz létre kitalált idézést.",
+        "de": "Nach einer Löschung bleibt der frühere Quellennachweis beim erneuten Öffnen erhalten. HTML und JATS melden nicht unterstützte Beziehungen ohne erfundene Zitate."
+      },
+      "requirements": [
+        "REQ-SRC-002"
+      ],
+      "studioSource": "tests/source-attribution-lifecycle.test.ts",
+      "suite": {
+        "format": "omi-studio-suite/1",
+        "commit": "43a6f6363984c995edee4d226112ac8c0cc394f7",
+        "files": [
+          "tests/source-attribution-lifecycle.test.ts"
+        ],
+        "status": "passed",
+        "counts": {
+          "tests": 3,
+          "pass": 3,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      }
+    },
+    {
+      "identifier": "OMI-SPEC-230",
+      "version": "0.4.0",
+      "sourceSha256": "af983e4ebe799f7e451adb7f28c073d7695ab5569436a23c2bbc6fbc04205963",
+      "classification": "bounded",
+      "note": {
+        "en": "A publication build identifies its committed revision. An extracted article PDF also records its parent issue and page range.",
+        "hu": "A kiadványhoz rögzített kéziratváltozat tartozik. A kiemelt cikk PDF-je a forráslapszámot és az oldaltartományt is azonosítja.",
+        "de": "Die Publikation verweist auf eine gespeicherte Revision. Ein ausgezogenes Artikel-PDF nennt zusätzlich die Ausgabe und den Seitenbereich."
+      },
+      "requirements": [
+        "REQ-PUB-002"
+      ],
+      "studioSource": "tests/publication-build.test.ts",
+      "suite": {
+        "format": "omi-studio-suite/1",
+        "commit": "43a6f6363984c995edee4d226112ac8c0cc394f7",
+        "files": [
+          "tests/publication-release-gates.test.ts",
+          "tests/publication-build.test.ts"
+        ],
+        "status": "passed",
+        "counts": {
+          "tests": 7,
+          "pass": 7,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      }
+    },
+    {
+      "identifier": "OMI-SPEC-240",
+      "version": "0.4.0",
+      "sourceSha256": "2bdda491c0fe9e98aaa83a23ba9ef21aa80df770cd998ffd52b31ac2d8271b61",
+      "classification": "bounded",
+      "note": {
+        "en": "Applying a publication profile leaves scholarly sections intact. The eight checks include missing metadata and unresolved cross-references.",
+        "hu": "A kiadványprofil alkalmazása megőrzi a kézirat szakaszait. A nyolc próba a hiányzó metaadatokra és a feloldatlan kereszthivatkozásokra is kiterjed.",
+        "de": "Ein Publikationsprofil lässt die Abschnitte des Manuskripts unverändert. Die acht Prüfungen erfassen auch fehlende Metadaten und offene Querverweise."
+      },
+      "requirements": [
+        "REQ-RPP-001"
+      ],
+      "studioSource": "tests/publication-profile.test.ts",
+      "suite": {
+        "format": "omi-studio-suite/1",
+        "commit": "43a6f6363984c995edee4d226112ac8c0cc394f7",
+        "files": [
+          "tests/publication-profile.test.ts"
+        ],
+        "status": "passed",
+        "counts": {
+          "tests": 8,
+          "pass": 8,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      }
+    },
+    {
+      "identifier": "OMI-SPEC-300",
+      "version": "0.2.0",
+      "sourceSha256": "22b4847ae049d64117ce163a5291cd0d61ad8094d5a077036da25b45c3d549a5",
+      "classification": "bounded",
+      "note": {
+        "en": "The module registry rejects unsupported API versions and duplicate IDs. Package isolation needs separate execution tests.",
+        "hu": "A modulnyilvántartás elutasítja a nem támogatott API-verziót és az ismétlődő azonosítót. A csomagok elkülönítése külön futtatási próbát igényel.",
+        "de": "Das Modulregister lehnt unbekannte API-Versionen und doppelte Kennungen ab. Die Isolation der Pakete erfordert eigene Laufzeittests."
+      },
+      "requirements": [
+        "REQ-PLG-004"
+      ],
+      "studioSource": "tests/studio-module-framework.test.ts",
+      "suite": {
+        "format": "omi-studio-suite/1",
+        "commit": "43a6f6363984c995edee4d226112ac8c0cc394f7",
+        "files": [
+          "tests/studio-module-framework.test.ts"
+        ],
+        "status": "passed",
+        "counts": {
+          "tests": 4,
+          "pass": 4,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      }
+    },
+    {
+      "identifier": "OMI-SPEC-310",
+      "version": "0.2.0",
+      "sourceSha256": "43e0541d6c82f8092ee97de24f04444a865300c19503a2312f56d889b55b128c",
+      "classification": "related",
+      "note": {
+        "en": "One simulated client test checks that switching servers drops the old access token. Server authorization remains outside this test.",
+        "hu": "Egy szimulált klienspróba ellenőrzi, hogy szerverváltáskor a régi hozzáférési token nem kerül át az új szerverre. A szerveroldali jogosultságvizsgálat külön feladat.",
+        "de": "Ein simulierter Clienttest prüft, dass beim Serverwechsel das alte Zugriffstoken nicht mitgesendet wird. Die serverseitige Autorisierung bleibt offen."
+      },
+      "suite": {
+        "format": "omi-studio-suite/1",
+        "commit": "43a6f6363984c995edee4d226112ac8c0cc394f7",
+        "files": [
+          "tests/studio-api-transport.test.ts"
+        ],
+        "status": "passed",
+        "counts": {
+          "tests": 1,
+          "pass": 1,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      }
+    },
+    {
+      "identifier": "OMI-SPEC-311",
+      "version": "0.1.0",
+      "sourceSha256": "114f40416c30ed363aa231790d2303479ddca921ca75d560ff6e9a4b6dded7ed",
+      "classification": "bounded",
+      "note": {
+        "en": "The PDF client rejects short, oversized, corrupt and non-PDF responses. These tests cover the client, leaving independent provider interoperability open.",
+        "hu": "A PDF-kliens elutasítja a hiányos, túlméretes, sérült és idegen formátumú választ. A független szolgáltatókkal való együttműködés további vizsgálatot igényel.",
+        "de": "Der PDF-Client verwirft zu kurze, zu große, beschädigte und formatfremde Antworten. Die Zusammenarbeit mit unabhängigen Anbietern bleibt gesondert zu prüfen."
+      },
+      "requirements": [
+        "REQ-OCI-027"
+      ],
+      "studioSource": "tests/pdf-compute-provider.test.ts",
+      "suite": {
+        "format": "omi-studio-suite/1",
+        "commit": "43a6f6363984c995edee4d226112ac8c0cc394f7",
+        "files": [
+          "tests/pdf-compute-provider.test.ts"
+        ],
+        "status": "passed",
+        "counts": {
+          "tests": 8,
+          "pass": 8,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      }
+    },
+    {
+      "identifier": "OMI-SPEC-320",
+      "version": "0.3.0",
+      "sourceSha256": "362f11580a6c4e28a71c9354f911fce6f60d5c5156dd1712ffaf9cb1ada502fa",
+      "classification": "bounded",
+      "note": {
+        "en": "The file tests check the 0.3.0 envelope, reopening and refusal of an obsolete experimental schema. Studio 1.0.0 keeps the existing format.",
+        "hu": "A fájlpróbák a 0.3.0-s formátumot, az újranyitást és az elavult kísérleti séma elutasítását vizsgálják. A Stúdió 1.0.0 megtartja az eddigi fájlformátumot.",
+        "de": "Die Dateitests prüfen das Format 0.3.0, das erneute Öffnen und die Ablehnung eines veralteten Versuchsschemas. Das Dateiformat bleibt mit Studio 1.0.0 erhalten."
+      },
+      "requirements": [
+        "REQ-FMT-001",
+        "REQ-FMT-002"
+      ],
+      "studioSource": "tests/omi-file-format.test.ts",
+      "suite": {
+        "format": "omi-studio-suite/1",
+        "commit": "43a6f6363984c995edee4d226112ac8c0cc394f7",
+        "files": [
+          "tests/omi-file-format.test.ts"
+        ],
+        "status": "passed",
+        "counts": {
+          "tests": 20,
+          "pass": 20,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      }
+    },
+    {
+      "identifier": "OMI-SPEC-330",
+      "version": "0.2.0",
+      "sourceSha256": "ad83f5eea7b1409c0a4121c2d4c586ed457fdc87e297c716e9eef10db9c9ad47",
+      "classification": "bounded",
+      "note": {
+        "en": "An edited JSON manuscript reopens as an OMI package. The tests preserve historical snapshots and digests on a second save and exercise import limits.",
+        "hu": "A szerkesztett JSON-kézirat OMI-csomagként újranyitható. A próbák ellenőrzik a korábbi állapotok és lenyomatok megőrzését ismételt mentéskor, valamint az importkorlátokat.",
+        "de": "Ein bearbeitetes JSON-Manuskript lässt sich als OMI-Paket erneut öffnen. Die Tests prüfen frühere Stände und Prüfsummen nach erneutem Speichern sowie Importgrenzen."
+      },
+      "requirements": [
+        "REQ-CTR-006",
+        "REQ-CTR-015"
+      ],
+      "studioSource": "tests/omi-container-limits.test.ts",
+      "suite": {
+        "format": "omi-studio-suite/1",
+        "commit": "43a6f6363984c995edee4d226112ac8c0cc394f7",
+        "files": [
+          "tests/asset-container.test.ts",
+          "tests/omi-container-limits.test.ts"
+        ],
+        "status": "passed",
+        "counts": {
+          "tests": 31,
+          "pass": 31,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      }
+    },
+    {
+      "identifier": "OMI-SPEC-340",
+      "version": "0.8.0",
+      "sourceSha256": "6e34e46085214f2e70a34993f2e4ee64cfee2489447437c898dd2080353813b8",
+      "classification": "bounded",
+      "note": {
+        "en": "The exchange tests distinguish import, export and publication mappings and tie reports to actual bytes. Fidelity depends on the format and feature.",
+        "hu": "A próbák elkülönítik az import, az export és a közzététel szabályait, és a jelentést a tényleges fájlhoz kötik. A megőrzés mértéke formátumonként és funkciónként eltér.",
+        "de": "Die Tests unterscheiden Import, Export und Veröffentlichung und binden Berichte an die geprüften Bytes. Die Wiedergabetreue hängt von Format und Funktion ab."
+      },
+      "requirements": [
+        "REQ-IO-001"
+      ],
+      "studioSource": "tests/exchange-conformance.test.ts",
+      "suite": {
+        "format": "omi-studio-suite/1",
+        "commit": "43a6f6363984c995edee4d226112ac8c0cc394f7",
+        "files": [
+          "tests/exchange-conformance.test.ts"
+        ],
+        "status": "passed",
+        "counts": {
+          "tests": 54,
+          "pass": 54,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      }
+    },
+    {
+      "identifier": "OMI-SPEC-350",
+      "version": "0.3.0",
+      "sourceSha256": "e7dcaf9d1c5a888ca7d04ed7197f144cb7c10bff6e1bc27d9452d26c2d289269",
+      "classification": "bounded",
+      "note": {
+        "en": "Missing connectivity, authentication or matching server capabilities leaves support unverified.",
+        "hu": "Kapcsolat, hitelesítés vagy egyező szerverképességek hiányában a támogatás igazolatlan marad.",
+        "de": "Ohne Verbindung, Authentifizierung oder übereinstimmende Serverfähigkeiten bleibt die Unterstützung unbestätigt."
+      },
+      "requirements": [
+        "REQ-CON-008"
+      ],
+      "studioSource": "tests/runtime-capabilities.test.ts",
+      "suite": {
+        "format": "omi-studio-suite/1",
+        "commit": "43a6f6363984c995edee4d226112ac8c0cc394f7",
+        "files": [
+          "tests/runtime-capabilities.test.ts"
+        ],
+        "status": "passed",
+        "counts": {
+          "tests": 5,
+          "pass": 5,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      }
+    },
+    {
+      "identifier": "OMI-SPEC-360",
+      "version": "0.3.0",
+      "sourceSha256": "8cd43011caf090114db77d861884079158c7fabc82dcc18f431e1c29e86ee4e2",
+      "classification": "bounded",
+      "note": {
+        "en": "The project tests preserve identity and unknown fields across edits and verify recovery copies against saved bytes. Cloud synchronization needs separate evidence.",
+        "hu": "A projektpróbák módosításkor megőrzik az azonosítót és az ismeretlen mezőket. A mentett bájtokkal összevetik a helyreállítási példányt. A felhőszinkron külön bizonyítékot igényel.",
+        "de": "Die Projekttests prüfen den Erhalt der Kennung und unbekannter Felder bei Änderungen sowie die Bytes der Rettungskopie. Die Cloud-Synchronisierung erfordert eigene Nachweise."
+      },
+      "requirements": [
+        "REQ-PRJ-026"
+      ],
+      "studioSource": "tests/research-project.test.ts",
+      "suite": {
+        "format": "omi-studio-suite/1",
+        "commit": "43a6f6363984c995edee4d226112ac8c0cc394f7",
+        "files": [
+          "tests/research-project.test.ts"
+        ],
+        "status": "passed",
+        "counts": {
+          "tests": 80,
+          "pass": 80,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      }
+    }
+  ]
+}
