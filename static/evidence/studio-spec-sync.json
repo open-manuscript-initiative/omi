@@ -1,7 +1,7 @@
 {
   "format": 1,
   "from": "d4ede032105c1d35ba26713f304e474b64576296",
-  "through": "760ed9a32939f8fd51d44923ee555e7390789610",
+  "through": "00c77ec78f317bf3a8019c71d33358ea081028d4",
   "revisions": [
     {
       "commit": "8d922bab8391d32d2d0f474eeffab0487aa7b41a",
@@ -114,6 +114,36 @@
         "src/services/exchangeAdapters.ts",
         "src/services/wordCellMedia.ts",
         "src/services/wordTableRegions.ts"
+      ],
+      "unknown": []
+    },
+    {
+      "commit": "00c77ec78f317bf3a8019c71d33358ea081028d4",
+      "files": 24,
+      "unmatched": [
+        ".github/workflows/android-release.yml",
+        ".github/workflows/tauri-desktop.yml",
+        "CHANGELOG.md",
+        "README.md",
+        "docs/release/1.0.0.md",
+        "docs/release/README.md",
+        "docs/release/rc-e02-evidence.md",
+        "docs/release/rc-evidence.md",
+        "package-lock.json",
+        "package.json",
+        "scripts/aggregate-rc-evidence.mjs",
+        "scripts/rc-evidence.mjs",
+        "src-tauri/Cargo.lock",
+        "src-tauri/Cargo.toml",
+        "src-tauri/tauri.android.conf.json",
+        "src-tauri/tauri.conf.json",
+        "src-tauri/tauri.ios.conf.json",
+        "tests/rc-evidence-aggregator.test.mjs",
+        "tests/rc-evidence.test.mjs",
+        "tests/release-version-coherence.test.mjs",
+        "tests/windows-studio-page.mjs",
+        "tests/windows-studio-page.test.mjs",
+        "tests/windows-upgrade-ui.mjs"
       ],
       "unknown": []
     }
@@ -885,6 +915,17 @@
           "references": [],
           "tests": [],
           "candidates": []
+        },
+        {
+          "commit": "00c77ec78f317bf3a8019c71d33358ea081028d4",
+          "paths": [
+            "tests/release-publication-policy.test.mjs"
+          ],
+          "references": [],
+          "tests": [
+            "tests/release-publication-policy.test.mjs"
+          ],
+          "candidates": []
         }
       ]
     },
@@ -1069,6 +1110,12 @@
             "OMI-SPEC-240",
             "OMI-SPEC-230"
           ]
+        },
+        {
+          "commit": "00c77ec78f317bf3a8019c71d33358ea081028d4",
+          "via": [
+            "OMI-SPEC-230"
+          ]
         }
       ]
     },
@@ -1155,6 +1202,15 @@
           "references": [],
           "tests": [],
           "candidates": []
+        },
+        {
+          "commit": "00c77ec78f317bf3a8019c71d33358ea081028d4",
+          "paths": [],
+          "references": [
+            "OMI-SPEC-320"
+          ],
+          "tests": [],
+          "candidates": []
         }
       ]
     },
@@ -1178,6 +1234,12 @@
         },
         {
           "commit": "760ed9a32939f8fd51d44923ee555e7390789610",
+          "via": [
+            "OMI-SPEC-320"
+          ]
+        },
+        {
+          "commit": "00c77ec78f317bf3a8019c71d33358ea081028d4",
           "via": [
             "OMI-SPEC-320"
           ]
@@ -1344,6 +1406,17 @@
             "tests/docx-field-destinations-contract.ts"
           ],
           "candidates": []
+        },
+        {
+          "commit": "00c77ec78f317bf3a8019c71d33358ea081028d4",
+          "paths": [
+            "tests/release-publication-policy.test.mjs"
+          ],
+          "references": [],
+          "tests": [
+            "tests/release-publication-policy.test.mjs"
+          ],
+          "candidates": []
         }
       ]
     },
@@ -1411,6 +1484,13 @@
         },
         {
           "commit": "760ed9a32939f8fd51d44923ee555e7390789610",
+          "via": [
+            "OMI-SPEC-320",
+            "OMI-SPEC-340"
+          ]
+        },
+        {
+          "commit": "00c77ec78f317bf3a8019c71d33358ea081028d4",
           "via": [
             "OMI-SPEC-320",
             "OMI-SPEC-340"
@@ -1484,6 +1564,12 @@
         },
         {
           "commit": "760ed9a32939f8fd51d44923ee555e7390789610",
+          "via": [
+            "OMI-SPEC-320"
+          ]
+        },
+        {
+          "commit": "00c77ec78f317bf3a8019c71d33358ea081028d4",
           "via": [
             "OMI-SPEC-320"
           ]
