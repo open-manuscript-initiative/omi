@@ -43,3 +43,100 @@ test('schema rejects manuscript locator, unsupported scheme and missing provenan
 test('Unicode and UTF-16 resource boundaries',()=>{check(s=>{s.records[0].titles[0].value=String.fromCharCode(0xd800);},'INVALID_UNICODE');const s=snapshot();s.records[0].titles[0].value='😀'.repeat(129);assert.equal(structural(s),true);assert.equal(validateBibliographicSnapshot(s).outcome,'indeterminate');});
 test('diagnostics omit private title and identifier values',()=>{const r=check(s=>{s.records[0].titles[0].value='PRIVATE-TITLE';s.records[0].identifiers.push(identifier('doi','PRIVATE-ID'));},'IDENTIFIER_INVALID_OR_UNSUPPORTED');assert.ok(!JSON.stringify(r).includes('PRIVATE'));});
 test('22 permanent requirements and Draft version',async()=>{const t=await readFile(new URL('../docs/specifications/bibliographic-record-model.md',import.meta.url),'utf8');assert.deepEqual([...t.matchAll(/\*\*REQ-BIB-(\d{3}):\*\*/g)].map(m=>m[1]),Array.from({length:22},(_,i)=>String(i+1).padStart(3,'0')));assert.ok(t.includes('| Version | '+String.fromCharCode(96)+'0.2.0'+String.fromCharCode(96)+' |'));assert.ok(t.includes('| Status | Draft |'));});
+
+// REQ-BIB-004, REQ-BIB-007. Different assertions and different owners are
+// independent dimensions, even when the comparison keys are identical.
+function withClaim(index, scheme, value, extra = {}) {
+  const item = record('record-' + index, 'title-' + index);
+  item.identifiers.push({ ...identifier(scheme, value, 'claim-' + index), ...extra });
+  return item;
+}
+
+test('three DOI owners are reported separately in either order without disclosing metadata', () => {
+  const records = ['Private', 'pRIVATE', 'PRIVATE'].map((suffix, index) =>
+    withClaim(index, 'doi', '10.1234/' + suffix));
+  for (const order of [records, [...records].reverse()]) {
+    const result = check(s => { s.records = order; }, undefined, 'not-ready');
+    assert.deepEqual(result.readinessFindings, [1, 2].map(i =>
+      ({ code: 'IDENTIFIER_COLLISION', path: '/records/' + i + '/identifiers/0' })));
+    assert.deepEqual(result.diagnostics, []);
+    assert.doesNotMatch(JSON.stringify(result), /private|10\.1234|record-|claim-|árvíztűrő/i);
+  }
+});
+
+test('rejecting one alias preserves the other active ISBN claim on the same record', () => {
+  for (const state of ['asserted', 'rejected']) {
+    const result = check(s => {
+      const first = withClaim(1, 'isbn', '0306406152', { state: 'rejected' });
+      first.identifiers.push({ ...identifier('isbn', '9780306406157', 'alias'), state });
+      s.records = [first, withClaim(2, 'isbn', '0306406152')];
+    }, undefined, state === 'asserted' ? 'not-ready' : 'ready-within-scope');
+    assert.deepEqual(result.readinessFindings, state === 'asserted'
+      ? [{ code: 'IDENTIFIER_COLLISION', path: '/records/1/identifiers/0' }] : []);
+  }
+});
+
+test('a verification reference does not resolve a conflict or promote a provisional record', () => {
+  const result = check(s => {
+    const a = withClaim(1, 'doi', '10.1234/Item', { state: 'registry-verified', evidenceRef: 'proof' });
+    const b = withClaim(2, 'doi', '10.1234/item');
+    b.status = 'provisional';
+    s.records = [a, b];
+  }, undefined, 'not-ready');
+  assert.deepEqual(result.readinessFindings, [
+    { code: 'RECORD_NOT_RESOLVED', path: '/records/1/status' },
+    { code: 'IDENTIFIER_COLLISION', path: '/records/1/identifiers/0' },
+  ]);
+});
+
+test('a rejected malformed DOI is still invalid and never becomes an active comparison key', () => {
+  const result = check(s => {
+    s.records = [1, 2].map(i => withClaim(i, 'doi', 'invalid', { state: 'rejected' }));
+  }, 'IDENTIFIER_INVALID_OR_UNSUPPORTED');
+  assert.deepEqual(result.readinessFindings, []);
+  assert.deepEqual(result.diagnostics, [0, 1].map(i =>
+    ({ code: 'IDENTIFIER_INVALID_OR_UNSUPPORTED', path: '/records/' + i + '/identifiers/0/value' })));
+});
+
+test('a duplicate local ID is a structural identity error even when the DOI matches', () => {
+  const result = check(s => {
+    s.records = [1, 2].map(i => withClaim(i, 'doi', '10.1234/same'));
+    s.records[1].id = s.records[0].id;
+  }, 'IDENTITY_COLLISION');
+  assert.deepEqual(result.diagnostics, [{ code: 'IDENTITY_COLLISION', path: '/records/1/id' }]);
+  assert.deepEqual(result.readinessFindings, []);
+});
+
+test('a shared ISSN identifies conflicting serial records and does not identify their articles', () => {
+  const result = check(s => {
+    s.records = [1, 2].map(i => ({ ...withClaim(i, 'issn', '2434-561X'), type: 'journal' }));
+    for (const i of [1, 2]) {
+      s.records.push(record('article-' + i, 'article-title-' + i, 'manifestation', 'journal-article'));
+      s.relations.push(edge('part-' + i, 'article-' + i, 'record-' + i, 'part-of'));
+    }
+  }, undefined, 'not-ready');
+  assert.deepEqual(result.readinessFindings, [{ code: 'IDENTIFIER_COLLISION', path: '/records/1/identifiers/0' }]);
+});
+
+test('archival comparison distinguishes missing collection, literal text and component boundaries', () => {
+  const result = check(s => {
+    const claims = [[undefined, '12'], ['null', '12'], ['A:B', '12'], ['A', 'B:12'], ['A:B', '12']];
+    s.records = claims.map(([collectionCode, value], i) => withClaim(i, 'archival-code', value,
+      { repositoryId: 'archive', ...(collectionCode === undefined ? {} : { collectionCode }) }));
+  }, undefined, 'not-ready');
+  assert.deepEqual(result.readinessFindings, [{ code: 'IDENTIFIER_COLLISION', path: '/records/4/identifiers/0' }]);
+});
+
+test('a collision at the record limit is inspected and overflow never gives a partial verdict', () => {
+  const records = Array.from({ length: 256 }, (_, i) =>
+    withClaim(i, 'doi', '10.1234/' + (i === 255 ? 0 : i)));
+  const result = check(s => { s.records = records; }, undefined, 'not-ready');
+  assert.equal(result.complete, true);
+  assert.deepEqual(result.readinessFindings, [{ code: 'IDENTIFIER_COLLISION', path: '/records/255/identifiers/0' }]);
+  const overflow = { ...snapshot(), records: [...records, record()] };
+  assert.equal(structural(overflow), false);
+  assert.deepEqual(validateBibliographicSnapshot(overflow), {
+    outcome: 'indeterminate', complete: false, diagnostics: [{ code: 'RESOURCE_LIMIT', path: '' }],
+    readiness: 'indeterminate', readinessFindings: [],
+  });
+});

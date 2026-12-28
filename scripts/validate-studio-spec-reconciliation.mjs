@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { collectRequirementInventory } from './spec-requirement-inventory.mjs';
 
 export const evidencePath = 'static/evidence/studio-spec-reconciliation-2026-12-14.json';
+export const followUpPath = 'static/evidence/studio-spec-220-310-2026-12-28.json';
 export const releasePath = 'static/evidence/studio-spec-reconciliation-2026-12-28.json';
 export const supplementPath = 'static/evidence/module-review-2026-12-20.json';
 export const matrixPaths = {
@@ -92,6 +93,52 @@ export function inspectReviews(report, supplement, inventory) {
   }
 }
 
+function inspectSuites(report, inventory, testedCommit) {
+  let tests = 0;
+  const files = new Set();
+  for (const [i, row] of report.models.entries()) {
+    assert.equal(row.sourceSha256, inventory[i].sourceSha256, row.identifier + ' source changed');
+    assert.ok(row.note.de?.trim().length > 15);
+    const { suite } = row;
+    assert.equal(suite.format, 'omi-studio-suite/1');
+    assert.equal(suite.commit, testedCommit);
+    assert.equal(suite.status, 'passed');
+    assert.ok(suite.files.length);
+    for (const path of suite.files) {
+      assert.match(path, /^tests\/[a-z0-9-]+\.test\.ts$/);
+      assert.ok(!files.has(path), 'Duplicate Studio test file ' + path);
+      files.add(path);
+    }
+    const n = suite.counts.tests;
+    assert.ok(Number.isSafeInteger(n) && n > 0);
+    assert.deepEqual(suite.counts, {tests: n, pass: n, fail: 0, cancelled: 0, skipped: 0, todo: 0});
+    tests += n;
+  }
+  return tests;
+}
+
+// GitHub tests the temporary PR merge. Preserve its exact suite metadata
+// while linking to the durable head commit with the same source tree.
+export function inspectFollowUp(report, inventory) {
+  const selected = inventory.filter(m => ['OMI-SPEC-220', 'OMI-SPEC-310'].includes(m.identifier));
+  inspectReconciliation(report, selected, { release: true });
+  assert.equal(report.studioVersion, undefined);
+  assert.equal(report.reviewDate, '2026-12-28');
+  assert.equal(report.studioCommit, '49e9abe1ee8cda9af07e89351d679b1faa33d317');
+  assert.equal(report.testedMerge, '82998c076275cd5a1666dae36ea502f718940467');
+  assert.equal(report.sourceTree, 'c5fe17f005a69c65d56ccd6add45d3822e195ba1');
+  assert.deepEqual([report.pullRequest, report.run, report.attempt, report.job, report.artifact],
+    [1665, 52363165270, 1, 161960050761, 18077199844]);
+  assert.equal(report.artifactSha256, 'fa21211804ca1982ae1f1b3e43ea92977e1698ef4cf6ed798f37789a82ec2b87');
+  const tests = inspectSuites(report, selected, report.testedMerge);
+  assert.deepEqual(report.models.map(m => [m.identifier, m.classification, m.suite.files, m.suite.counts.tests]), [
+    ['OMI-SPEC-220', 'bounded', ['tests/bibliographic-lookup.test.ts', 'tests/omi-spec-220-local-records.test.ts'], 17],
+    ['OMI-SPEC-310', 'bounded', ['tests/studio-api-transport.test.ts', 'tests/omi-spec-310-authorization.test.ts'], 9],
+  ]);
+  for (const row of report.models) assert.equal(row.studioSource, row.suite.files[1]);
+  return { pullRequest: report.pullRequest, tests };
+}
+
 // Preserve the two older reviews. The release pairs an editorial review with
 // the original CI results, including the precise test files and zero counters.
 export function inspectReleaseReview(report, inventory) {
@@ -102,26 +149,7 @@ export function inspectReleaseReview(report, inventory) {
   assert.deepEqual([report.run, report.attempt, report.job, report.artifact],
     [52279513833, 1, 161676025861, 18044540346]);
   assert.equal(report.artifactSha256, '3d3583cd10999e8703fe1e67f0e73520be19cf92dcf89f60fb8a19d2b0516c1e');
-  let tests = 0;
-  const files = new Set();
-  for (const [i, row] of report.models.entries()) {
-    assert.equal(row.sourceSha256, inventory[i].sourceSha256, row.identifier + ' source changed');
-    assert.ok(row.note.de?.trim().length > 15);
-    const { suite } = row;
-    assert.equal(suite.format, 'omi-studio-suite/1');
-    assert.equal(suite.commit, report.studioCommit);
-    assert.equal(suite.status, 'passed');
-    assert.ok(suite.files.length);
-    for (const path of suite.files) {
-      assert.match(path, /^tests\/[a-z0-9-]+\.test\.ts$/);
-      assert.ok(!files.has(path), 'Duplicate release test file ' + path);
-      files.add(path);
-    }
-    const n = suite.counts.tests;
-    assert.ok(Number.isSafeInteger(n) && n > 0);
-    assert.deepEqual(suite.counts, {tests: n, pass: n, fail: 0, cancelled: 0, skipped: 0, todo: 0});
-    tests += n;
-  }
+  const tests = inspectSuites(report, inventory, report.studioCommit);
   const {job, artifact, artifactSha256, rowOrderV1, report: exchange} = report.publicationExchange;
   assert.deepEqual([job, artifact, rowOrderV1], [161676349363, 18042349992, 'passed']);
   assert.equal(artifactSha256, '2517ed0d2348b2c0a89e119d28a30db6e7f605a08a6326a33cdb60a2cefdd4d2');
@@ -145,6 +173,8 @@ export async function verifyReconciliation(studioCheckout) {
   inspectReviews(report, supplement, inventory);
   const release = JSON.parse(await readFile(new URL(releasePath, root), 'utf8'));
   const releaseReview = inspectReleaseReview(release, inventory);
+  const followUp = JSON.parse(await readFile(new URL(followUpPath, root), 'utf8'));
+  const followUpReview = inspectFollowUp(followUp, inventory);
   for (const [locale, file] of Object.entries(matrixPaths)) {
     const contents = await readFile(new URL(file, root), 'utf8');
     assert.ok(contents.includes('file="' + supplementPath.split('/').pop() + '"'), 'Missing review supplement: ' + locale);
@@ -152,6 +182,12 @@ export async function verifyReconciliation(studioCheckout) {
       renderReviewTable(report, locale), 'Bilingual Studio reconciliation table drift: ' + locale);
   }
   if (studioCheckout) {
+    const git = (...args) => execFileSync('git', ['-C', studioCheckout, ...args], {encoding: 'utf8'});
+    assert.equal(git('rev-parse', followUp.studioCommit + '^{tree}').trim(), followUp.sourceTree);
+    for (const row of followUp.models) {
+      const source = git('show', followUp.studioCommit + ':' + row.studioSource);
+      assert.deepEqual([...new Set(source.match(/REQ-[A-Z]+-\d{3}/g))].sort(), row.requirements);
+    }
     const readStudio = path => execFileSync('git', ['-C', studioCheckout, 'show', release.studioCommit + ':' + path], {encoding: 'utf8'});
     assert.equal(JSON.parse(readStudio('package.json')).version, release.studioVersion);
     const workflow = readStudio('.github/workflows/omi-spec-observations.yml');
@@ -173,7 +209,7 @@ export async function verifyReconciliation(studioCheckout) {
       outsideSnapshot: inventory.map(spec => spec.identifier).filter(id => !reviewed.has(id)),
       sourceBoundObservations: review.models.filter(row => row.studioSource).length };
   };
-  return { ...releaseReview, ...scope(release), historical: { [report.reviewDate]: scope(report) },
+  return { ...releaseReview, ...scope(release), followUp: followUpReview, historical: { [report.reviewDate]: scope(report) },
     activeRequirementIds: inventory.reduce((n, spec) => n + spec.requirements.length, 0) };
 }
 

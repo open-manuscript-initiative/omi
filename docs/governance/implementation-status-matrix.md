@@ -20,6 +20,15 @@ The review links 24 suites to selected requirements. **SPEC-220** covers bibliog
 
 <EvidenceLink file="studio-spec-reconciliation-2026-12-28.json">Download the Studio 1.0.0 review and test counts (JSON)</EvidenceLink>. The table at the top of the page distinguishes the release from live Studio runs and OMI reference tests.
 
+### Additional tests after the stable release {/* #studio-220-310 */}
+
+All 404 tests passed in the [Studio PR #1665 run](https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/52363165270/job/161960050761). Each expanded suite includes both the earlier cases and the new ones.
+
+- **SPEC-220 · 17/17.** The 7 new tests include reopening a manuscript where two records share a DOI. Each citation keeps its local target and page number.
+- **SPEC-310 · 9/9.** The 8 new tests exercise server message routes and connection tickets after permission changes. Session lookup and storage are simulated.
+
+The <EvidenceLink file="studio-spec-220-310-2026-12-28.json">supplementary report (JSON)</EvidenceLink> lists the requirements touched by the two suites. The findings cover only the behaviour tested.
+
 ## Studio change review {/* #studio-changes */}
 
 The latest accepted Studio interval highlights specifications for editorial review. File and test counts describe changes. They do not establish conformance or change a Draft’s status. See the JSON for individual paths and unresolved references.

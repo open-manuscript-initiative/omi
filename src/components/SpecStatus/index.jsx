@@ -50,13 +50,15 @@ function Counts({ counts, t }) {
   return <span> · {Object.entries(counts).filter(([key]) => key !== 'tests')
     .map(([key, n]) => n + ' ' + (t[key] || key)).join(', ')}</span>;
 }
-function ReleaseTests({ model, t }) {
-  const entry = model.evidence.find(e => e.studioVersion);
-  if (!entry) return null;
-  return <div><small>
-    <a href={studio + '/actions/runs/' + entry.run + '/job/' + entry.job}>Studio {entry.studioVersion}</a>
-    {' · '}{entry.cases.pass}/{entry.cases.tests} {t.pass}
-  </small></div>;
+function studioLabel(entry) {
+  return entry.studioVersion ? 'Studio ' + entry.studioVersion : 'Studio PR #' + entry.pullRequest;
+}
+function StudioTests({ model, t }) {
+  return model.evidence.filter(e => e.studioVersion || e.pullRequest).map(entry =>
+    <div key={entry.file}><small>
+      <a href={studio + '/actions/runs/' + entry.run + '/job/' + entry.job}>{studioLabel(entry)}</a>
+      {' · '}{entry.cases.pass}/{entry.cases.tests} {t.pass}
+    </small></div>);
 }
 function Evidence({ model, t, locale }) {
   return model.evidence.length ? <ul>{model.evidence.map((entry, i) =>
@@ -67,8 +69,8 @@ function Evidence({ model, t, locale }) {
       {' · '}{entry.sourceMatch === true ? t.current : entry.sourceMatch === false ? t.different :
         entry.version ? t.versionOnly : t.unversioned}
       {entry.scope && <> · {entry.scope}</>}
-      {entry.studioVersion ? <>
-        <div>Studio {entry.studioVersion} · {entry.files.map((file, i) =>
+      {entry.studioVersion || entry.pullRequest ? <>
+        <div>{studioLabel(entry)} · {entry.files.map((file, i) =>
           <React.Fragment key={file}>{i > 0 && ', '}<a href={studio + '/blob/' + entry.commit + '/' + file}>{file.slice(6)}</a></React.Fragment>)}</div>
         {entry.requirements.length > 0 && <div>{entry.requirements.join(', ')}</div>}
       </> : <Counts counts={entry.cases} t={t} />}
@@ -127,7 +129,7 @@ export default function SpecStatus({ permalink }) {
       <tbody>{snapshot.models.map(m => <tr key={m.identifier}>
         <td><a href={localUrl(m.url)}>{m.identifier}</a><br />{m.title}<br /><small>{m.status} {m.version} · {m.requirementCount} {t.requirements}</small></td>
         <td>{t[m.implementation]}{m.changedInLatestInterval && <p><small>{t.changed}</small></p>}
-          <ReleaseTests model={m} t={t}/>
+          <StudioTests model={m} t={t}/>
           <details><summary>{t.review}</summary><Evidence model={m} t={t} locale={locale}/></details></td>
         <td><Tests model={m} t={t} commit={snapshot.commit}/><ReferenceChanges snapshot={snapshot} model={m} t={t} locale={locale}/></td>
         <td><StudioCiCell pageCommit={snapshot.commit} data={live.data} identifier={m.identifier} locale={locale}/></td>
@@ -135,7 +137,7 @@ export default function SpecStatus({ permalink }) {
     </table></div> : <>
       <p><strong>{model.identifier} · {model.status} {model.version}</strong> · {model.requirementCount} {t.requirements}<br />
         {t.implementation}: <strong>{t[model.implementation]}</strong>{model.changedInLatestInterval && <> · {t.changed}</>}</p>
-      <ReleaseTests model={model} t={t}/>
+      <StudioTests model={model} t={t}/>
       <h3>{liveLabels.title}</h3><StudioCiCell pageCommit={snapshot.commit} data={live.data} identifier={model.identifier} locale={locale}/>
       <h3>{t.tests}</h3><Tests model={model} t={t} commit={snapshot.commit}/><ReferenceChanges snapshot={snapshot} model={model} t={t} locale={locale}/>
       <details><summary>{t.evidence}</summary><Evidence model={model} t={t} locale={locale}/></details>

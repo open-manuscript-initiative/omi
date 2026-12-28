@@ -16,6 +16,15 @@ A [két tár közös közzétételi vizsgálatában](https://github.com/open-man
 
 <EvidenceLink file="studio-spec-reconciliation-2026-12-28.json">A Stúdió 1.0.0 értékelése és a részletes teszteredmények (JSON)</EvidenceLink>. Az oldal tetején minden modellnél külön láthatók a stabil kiadás, az aktuális fejlesztés és az OMI referenciatesztjeinek eredményei.
 
+### Kiegészítő vizsgálat a stabil kiadás után {/* #studio-220-310 */}
+
+A [Stúdió #1665-ös PR-jének futásában](https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/52363165270/job/161960050761) mind a 404 próba sikerült. A két bővített csomag a korábbi és az új eseteket együtt futtatta.
+
+- **SPEC-220 · 17/17.** A 7 új próba többek között azt ellenőrzi, hogy egyező DOI mellett az idézések újranyitás után is a megfelelő helyi rekordra és oldalra mutatnak-e.
+- **SPEC-310 · 9/9.** A 8 új próba a szerver üzenetkezelését és a kapcsolódási jegyeket vizsgálja jogosultságváltozáskor. A munkamenetek és az adattár mesterségesek.
+
+A <EvidenceLink file="studio-spec-220-310-2026-12-28.json">kiegészítő jelentés (JSON)</EvidenceLink> a két csomag érintett követelményeit sorolja fel. A vizsgálat csak a kipróbált viselkedést igazolja.
+
 ## A Stúdió változásainak vizsgálata {/* #studio-changes */}
 
 A legutóbb elfogadott jelentés azokat a specifikációkat emeli ki, amelyeket a Stúdió módosításai miatt érdemes felülvizsgálni. A megváltozott fájlok és tesztek száma önmagában nem igazol megfelelést, és nem módosítja a tervezet állapotát. A fájlok és a besorolatlan hivatkozások a JSON-jelentésben szerepelnek.
