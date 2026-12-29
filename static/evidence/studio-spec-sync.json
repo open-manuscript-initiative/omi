@@ -1,162 +1,39 @@
 {
   "format": 1,
-  "from": "d4ede032105c1d35ba26713f304e474b64576296",
-  "through": "43a6f6363984c995edee4d226112ac8c0cc394f7",
+  "from": "43a6f6363984c995edee4d226112ac8c0cc394f7",
+  "through": "b43eac98ac3cfdc49670af9bb1f2349c5ab32ef0",
   "revisions": [
     {
-      "commit": "8d922bab8391d32d2d0f474eeffab0487aa7b41a",
-      "files": 18,
+      "commit": "7dd885009fb0544f9b29b125537dbfef0b0da0c5",
+      "files": 6,
       "unmatched": [
-        "e2e/uws-workspace-switcher.spec.ts",
-        "src/i18n/latex.ts"
+        ".github/workflows/omi-spec-observations.yml",
+        "scripts/run-omi-spec-observation.mjs",
+        "tests/omi-spec-observation.test.mjs"
       ],
       "unknown": []
     },
     {
-      "commit": "de3a741b62b933740797c6422c70428bd13e9725",
-      "files": 18,
-      "unmatched": [
-        "src/i18n/latex.ts"
-      ],
-      "unknown": []
-    },
-    {
-      "commit": "03f687f1674465b1545b8e53e17802de242a8f68",
-      "files": 24,
-      "unmatched": [],
-      "unknown": []
-    },
-    {
-      "commit": "5e4e7d1b0c253c0e2b0307f12f651a1a7c007e28",
-      "files": 5,
-      "unmatched": [
-        ".github/workflows/android-release.yml",
-        "docs/android-release.md",
-        "docs/release/1.0.0-rc.15.md",
-        "scripts/android-release-plan.mjs"
-      ],
-      "unknown": []
-    },
-    {
-      "commit": "f44ec71672163b0476e2c5356581dea57130e87f",
-      "files": 20,
-      "unmatched": [
-        ".github/workflows/1.0-readiness.yml",
-        ".github/workflows/rc-e02-evidence.yml",
-        ".github/workflows/rc-e02-tests.yml",
-        "docs/release/1.0-scope.md",
-        "docs/release/README.md",
-        "docs/release/rc-e02-evidence.md",
-        "docs/release/rc-evidence.md",
-        "docs/release/readiness.config.json",
-        "scripts/aggregate-rc-evidence.mjs",
-        "scripts/rc-evidence.mjs",
-        "tests/rc-evidence-aggregator.test.mjs",
-        "tests/rc-evidence.test.mjs",
-        "tests/release-readiness.test.mjs"
-      ],
-      "unknown": []
-    },
-    {
-      "commit": "0cd5a9d1ef19c3293c41b217d677c1c2056ddcec",
-      "files": 3,
-      "unmatched": [],
-      "unknown": []
-    },
-    {
-      "commit": "aa2d0cf42164095a5fc32488215834f5d3101f1d",
-      "files": 7,
-      "unmatched": [],
-      "unknown": []
-    },
-    {
-      "commit": "8536c64dad05b2195ebb06c56bc6c828ca151762",
-      "files": 8,
-      "unmatched": [],
-      "unknown": []
-    },
-    {
-      "commit": "2ce68ce593215ab8c82fd445c25ae93acf4b743f",
-      "files": 9,
-      "unmatched": [],
-      "unknown": []
-    },
-    {
-      "commit": "d3aebc84f47ec5ee027aa708ba8343da5325cc58",
-      "files": 11,
-      "unmatched": [],
-      "unknown": []
-    },
-    {
-      "commit": "760ed9a32939f8fd51d44923ee555e7390789610",
-      "files": 22,
-      "unmatched": [
-        "src/components/VisualBlockEditor.tsx",
-        "src/components/WordCellPreview.tsx"
-      ],
-      "unknown": []
-    },
-    {
-      "commit": "00c77ec78f317bf3a8019c71d33358ea081028d4",
-      "files": 24,
-      "unmatched": [
-        ".github/workflows/android-release.yml",
-        ".github/workflows/tauri-desktop.yml",
-        "CHANGELOG.md",
-        "README.md",
-        "docs/release/1.0.0.md",
-        "docs/release/README.md",
-        "docs/release/rc-e02-evidence.md",
-        "docs/release/rc-evidence.md",
-        "package-lock.json",
-        "package.json",
-        "scripts/aggregate-rc-evidence.mjs",
-        "scripts/rc-evidence.mjs",
-        "src-tauri/Cargo.lock",
-        "src-tauri/Cargo.toml",
-        "src-tauri/tauri.android.conf.json",
-        "src-tauri/tauri.conf.json",
-        "src-tauri/tauri.ios.conf.json",
-        "tests/rc-evidence-aggregator.test.mjs",
-        "tests/rc-evidence.test.mjs",
-        "tests/release-version-coherence.test.mjs",
-        "tests/windows-studio-page.mjs",
-        "tests/windows-studio-page.test.mjs",
-        "tests/windows-upgrade-ui.mjs"
-      ],
-      "unknown": []
-    },
-    {
-      "commit": "e53f8069075457124afebb685222c6898aeb90fb",
-      "files": 3,
+      "commit": "b43eac98ac3cfdc49670af9bb1f2349c5ab32ef0",
+      "files": 46,
       "unmatched": [
         ".github/workflows/ci.yml",
-        "scripts/build-deployment-image.sh",
-        "tests/build-deployment-image.test.sh"
-      ],
-      "unknown": []
-    },
-    {
-      "commit": "6dab6ffac9351f41e5a6c028a3cedfff677ada23",
-      "files": 9,
-      "unmatched": [
-        "src/app/useStudioStore.ts"
-      ],
-      "unknown": []
-    },
-    {
-      "commit": "227cc68bfdbfb985a000ba9a0b4f275f3b97a4d3",
-      "files": 2,
-      "unmatched": [],
-      "unknown": []
-    },
-    {
-      "commit": "43a6f6363984c995edee4d226112ac8c0cc394f7",
-      "files": 3,
-      "unmatched": [
-        "package-lock.json",
-        "server/package-lock.json",
-        "server/package.json"
+        ".github/workflows/code-tools.yml",
+        "e2e/code-checks.spec.ts",
+        "scripts/code-tools/Dockerfile",
+        "scripts/code-tools/README.md",
+        "scripts/code-tools/bridge.mjs",
+        "scripts/code-tools/dap.mjs",
+        "scripts/code-tools/guest.mjs",
+        "scripts/code-tools/isolation-smoke.mjs",
+        "scripts/code-tools/lsp.mjs",
+        "scripts/code-tools/notebook-test.py",
+        "scripts/code-tools/notebook.py",
+        "scripts/code-tools/workspace-plan.d.mts",
+        "scripts/code-tools/workspace-plan.mjs",
+        "scripts/code-tools/workspace.mjs",
+        "tests/code-checks.test.ts",
+        "tests/code-tools.test.mjs"
       ],
       "unknown": []
     }
@@ -176,114 +53,13 @@
       "sourceSha256": "8b7b8d4dbe33c375e3b08a07bde880b1162cb7192b9a0ddb46d949259f715b1a",
       "hits": [
         {
-          "commit": "8d922bab8391d32d2d0f474eeffab0487aa7b41a",
+          "commit": "b43eac98ac3cfdc49670af9bb1f2349c5ab32ef0",
           "paths": [
-            "src/components/code/latex/LatexManuscript.tsx"
-          ],
-          "references": [],
-          "tests": [],
-          "candidates": []
-        },
-        {
-          "commit": "de3a741b62b933740797c6422c70428bd13e9725",
-          "paths": [
-            "src/components/code/latex/LatexManuscript.tsx",
-            "src/editor/latexManuscript.ts"
-          ],
-          "references": [],
-          "tests": [],
-          "candidates": []
-        },
-        {
-          "commit": "03f687f1674465b1545b8e53e17802de242a8f68",
-          "paths": [
-            "src/model/codeAuthoringProfile.ts",
-            "src/model/latexAuthoringProfile.ts",
-            "src/schemas/omi-manuscript-0.3.schema.json",
-            "src/services/generated/manuscript.js"
-          ],
-          "references": [
-            "OMI-SPEC-100"
-          ],
-          "tests": [],
-          "candidates": []
-        },
-        {
-          "commit": "0cd5a9d1ef19c3293c41b217d677c1c2056ddcec",
-          "paths": [
-            "src/services/docxManuscriptImport.ts",
-            "tests/docx-manuscript-fidelity.test.ts"
-          ],
-          "references": [],
-          "tests": [
-            "tests/docx-manuscript-fidelity.test.ts"
-          ],
-          "candidates": []
-        },
-        {
-          "commit": "aa2d0cf42164095a5fc32488215834f5d3101f1d",
-          "paths": [
-            "src/model/indexing.ts",
-            "tests/docx-manuscript-fidelity.test.ts"
-          ],
-          "references": [],
-          "tests": [
-            "tests/docx-manuscript-fidelity.test.ts"
-          ],
-          "candidates": []
-        },
-        {
-          "commit": "8536c64dad05b2195ebb06c56bc6c828ca151762",
-          "paths": [
-            "src/model/indexing.ts",
-            "src/services/docxManuscriptImport.ts",
-            "tests/docx-manuscript-fidelity.test.ts"
-          ],
-          "references": [],
-          "tests": [
-            "tests/docx-manuscript-fidelity.test.ts"
-          ],
-          "candidates": []
-        },
-        {
-          "commit": "2ce68ce593215ab8c82fd445c25ae93acf4b743f",
-          "paths": [
-            "src/model/atomicTextBlocks.ts",
-            "src/services/docxManuscriptImport.ts"
-          ],
-          "references": [],
-          "tests": [],
-          "candidates": []
-        },
-        {
-          "commit": "d3aebc84f47ec5ee027aa708ba8343da5325cc58",
-          "paths": [
-            "src/model/generatedLists.ts",
-            "src/model/wordSequence.ts",
-            "src/services/docxManuscriptImport.ts"
-          ],
-          "references": [],
-          "tests": [],
-          "candidates": []
-        },
-        {
-          "commit": "760ed9a32939f8fd51d44923ee555e7390789610",
-          "paths": [
-            "src/model/namedAnchors.ts",
-            "src/model/publicationAnnotations.ts",
-            "src/model/tableLayout.ts",
-            "src/model/wordCellContent.ts",
-            "src/services/docxManuscriptImport.ts"
-          ],
-          "references": [],
-          "tests": [],
-          "candidates": []
-        },
-        {
-          "commit": "6dab6ffac9351f41e5a6c028a3cedfff677ada23",
-          "paths": [
-            "src/model/versioning.ts",
-            "src/services/localManuscriptImport.ts"
+            "src/components/code/DocumentationPanel.tsx",
+            "src/components/code/RemoteDocumentationRelease.tsx",
+            "src/components/code/documentation.ts",
+            "src/components/code/nativeDocumentation.ts",
+            "src/model/codeFiles.ts"
           ],
           "references": [],
           "tests": [],
@@ -298,65 +74,7 @@
       "sourceSha256": "5f21dac1362b96305747abbd60759b5b412472dde4ea59f12bdd042b51452c01",
       "hits": [
         {
-          "commit": "8d922bab8391d32d2d0f474eeffab0487aa7b41a",
-          "via": [
-            "OMI-SPEC-100"
-          ]
-        },
-        {
-          "commit": "de3a741b62b933740797c6422c70428bd13e9725",
-          "via": [
-            "OMI-SPEC-100"
-          ]
-        },
-        {
-          "commit": "03f687f1674465b1545b8e53e17802de242a8f68",
-          "via": [
-            "OMI-SPEC-100",
-            "OMI-SPEC-120"
-          ]
-        },
-        {
-          "commit": "0cd5a9d1ef19c3293c41b217d677c1c2056ddcec",
-          "via": [
-            "OMI-SPEC-100"
-          ]
-        },
-        {
-          "commit": "aa2d0cf42164095a5fc32488215834f5d3101f1d",
-          "via": [
-            "OMI-SPEC-100"
-          ]
-        },
-        {
-          "commit": "8536c64dad05b2195ebb06c56bc6c828ca151762",
-          "via": [
-            "OMI-SPEC-100"
-          ]
-        },
-        {
-          "commit": "2ce68ce593215ab8c82fd445c25ae93acf4b743f",
-          "via": [
-            "OMI-SPEC-100"
-          ]
-        },
-        {
-          "commit": "d3aebc84f47ec5ee027aa708ba8343da5325cc58",
-          "via": [
-            "OMI-SPEC-100"
-          ]
-        },
-        {
-          "commit": "760ed9a32939f8fd51d44923ee555e7390789610",
-          "paths": [
-            "src/model/namedAnchors.ts"
-          ],
-          "references": [],
-          "tests": [],
-          "candidates": []
-        },
-        {
-          "commit": "6dab6ffac9351f41e5a6c028a3cedfff677ada23",
+          "commit": "b43eac98ac3cfdc49670af9bb1f2349c5ab32ef0",
           "via": [
             "OMI-SPEC-100"
           ]
@@ -368,17 +86,7 @@
       "version": "0.3.0",
       "url": "/docs/specifications/core/scholarly-object-model/",
       "sourceSha256": "116946516febaee643227a04fda2f6929ebaba9efcc8cdfe800b925bb24ecd11",
-      "hits": [
-        {
-          "commit": "03f687f1674465b1545b8e53e17802de242a8f68",
-          "paths": [],
-          "references": [
-            "OMI-SPEC-120"
-          ],
-          "tests": [],
-          "candidates": []
-        }
-      ]
+      "hits": []
     },
     {
       "identifier": "OMI-SPEC-130",
@@ -387,68 +95,7 @@
       "sourceSha256": "10bf0134db3472d0f410bfdcd7dac9e8f3e052dbe27c72edc3f2b9e63d42e220",
       "hits": [
         {
-          "commit": "8d922bab8391d32d2d0f474eeffab0487aa7b41a",
-          "paths": [
-            "src/editor/latexNotePairs.ts"
-          ],
-          "references": [],
-          "tests": [],
-          "candidates": []
-        },
-        {
-          "commit": "de3a741b62b933740797c6422c70428bd13e9725",
-          "via": [
-            "OMI-SPEC-100"
-          ]
-        },
-        {
-          "commit": "03f687f1674465b1545b8e53e17802de242a8f68",
-          "via": [
-            "OMI-SPEC-100",
-            "OMI-SPEC-120"
-          ]
-        },
-        {
-          "commit": "0cd5a9d1ef19c3293c41b217d677c1c2056ddcec",
-          "via": [
-            "OMI-SPEC-100"
-          ]
-        },
-        {
-          "commit": "aa2d0cf42164095a5fc32488215834f5d3101f1d",
-          "via": [
-            "OMI-SPEC-100"
-          ]
-        },
-        {
-          "commit": "8536c64dad05b2195ebb06c56bc6c828ca151762",
-          "via": [
-            "OMI-SPEC-100"
-          ]
-        },
-        {
-          "commit": "2ce68ce593215ab8c82fd445c25ae93acf4b743f",
-          "via": [
-            "OMI-SPEC-100"
-          ]
-        },
-        {
-          "commit": "d3aebc84f47ec5ee027aa708ba8343da5325cc58",
-          "via": [
-            "OMI-SPEC-100"
-          ]
-        },
-        {
-          "commit": "760ed9a32939f8fd51d44923ee555e7390789610",
-          "paths": [
-            "src/model/publicationAnnotations.ts"
-          ],
-          "references": [],
-          "tests": [],
-          "candidates": []
-        },
-        {
-          "commit": "6dab6ffac9351f41e5a6c028a3cedfff677ada23",
+          "commit": "b43eac98ac3cfdc49670af9bb1f2349c5ab32ef0",
           "via": [
             "OMI-SPEC-100"
           ]
@@ -460,47 +107,14 @@
       "version": "0.2.0",
       "url": "/docs/specifications/metadata-model/",
       "sourceSha256": "0bff436a280bf8eacf35db9b7beefdc93fb8f6894e2f4fbd6474f55fc3bd5fc1",
-      "hits": [
-        {
-          "commit": "03f687f1674465b1545b8e53e17802de242a8f68",
-          "paths": [],
-          "references": [
-            "OMI-SPEC-140"
-          ],
-          "tests": [],
-          "candidates": []
-        },
-        {
-          "commit": "6dab6ffac9351f41e5a6c028a3cedfff677ada23",
-          "paths": [
-            "src/services/publicationMetadataBytes.ts"
-          ],
-          "references": [],
-          "tests": [],
-          "candidates": []
-        }
-      ]
+      "hits": []
     },
     {
       "identifier": "OMI-SPEC-150",
       "version": "0.2.0",
       "url": "/docs/specifications/identity-contributor-model/",
       "sourceSha256": "01ca045bcb8a4ebe42a037613e07fdf432b36a2eff1b3ec42b49d82a03709804",
-      "hits": [
-        {
-          "commit": "03f687f1674465b1545b8e53e17802de242a8f68",
-          "via": [
-            "OMI-SPEC-120",
-            "OMI-SPEC-140"
-          ]
-        },
-        {
-          "commit": "6dab6ffac9351f41e5a6c028a3cedfff677ada23",
-          "via": [
-            "OMI-SPEC-140"
-          ]
-        }
-      ]
+      "hits": []
     },
     {
       "identifier": "OMI-SPEC-160",
@@ -509,70 +123,10 @@
       "sourceSha256": "ad681b6240273fcb8b9412907cc2bbf497d32d55285201fe25deb949072daa5f",
       "hits": [
         {
-          "commit": "8d922bab8391d32d2d0f474eeffab0487aa7b41a",
+          "commit": "b43eac98ac3cfdc49670af9bb1f2349c5ab32ef0",
           "via": [
             "OMI-SPEC-100"
           ]
-        },
-        {
-          "commit": "de3a741b62b933740797c6422c70428bd13e9725",
-          "via": [
-            "OMI-SPEC-100"
-          ]
-        },
-        {
-          "commit": "03f687f1674465b1545b8e53e17802de242a8f68",
-          "paths": [],
-          "references": [
-            "OMI-SPEC-160"
-          ],
-          "tests": [],
-          "candidates": []
-        },
-        {
-          "commit": "0cd5a9d1ef19c3293c41b217d677c1c2056ddcec",
-          "via": [
-            "OMI-SPEC-100"
-          ]
-        },
-        {
-          "commit": "aa2d0cf42164095a5fc32488215834f5d3101f1d",
-          "via": [
-            "OMI-SPEC-100"
-          ]
-        },
-        {
-          "commit": "8536c64dad05b2195ebb06c56bc6c828ca151762",
-          "via": [
-            "OMI-SPEC-100"
-          ]
-        },
-        {
-          "commit": "2ce68ce593215ab8c82fd445c25ae93acf4b743f",
-          "via": [
-            "OMI-SPEC-100"
-          ]
-        },
-        {
-          "commit": "d3aebc84f47ec5ee027aa708ba8343da5325cc58",
-          "via": [
-            "OMI-SPEC-100"
-          ]
-        },
-        {
-          "commit": "760ed9a32939f8fd51d44923ee555e7390789610",
-          "via": [
-            "OMI-SPEC-100"
-          ]
-        },
-        {
-          "commit": "6dab6ffac9351f41e5a6c028a3cedfff677ada23",
-          "paths": [
-            "src/model/versioning.ts"
-          ],
-          "references": [],
-          "tests": [],
-          "candidates": []
         }
       ]
     },
@@ -583,69 +137,9 @@
       "sourceSha256": "7d294186862c0d9ef1c3251540ea9a6188f3643523376e7bdbb27929119fa18b",
       "hits": [
         {
-          "commit": "8d922bab8391d32d2d0f474eeffab0487aa7b41a",
+          "commit": "b43eac98ac3cfdc49670af9bb1f2349c5ab32ef0",
           "via": [
             "OMI-SPEC-100"
-          ]
-        },
-        {
-          "commit": "de3a741b62b933740797c6422c70428bd13e9725",
-          "via": [
-            "OMI-SPEC-100"
-          ]
-        },
-        {
-          "commit": "03f687f1674465b1545b8e53e17802de242a8f68",
-          "via": [
-            "OMI-SPEC-100",
-            "OMI-SPEC-120",
-            "OMI-SPEC-140",
-            "OMI-SPEC-160"
-          ]
-        },
-        {
-          "commit": "0cd5a9d1ef19c3293c41b217d677c1c2056ddcec",
-          "via": [
-            "OMI-SPEC-100"
-          ]
-        },
-        {
-          "commit": "aa2d0cf42164095a5fc32488215834f5d3101f1d",
-          "via": [
-            "OMI-SPEC-100"
-          ]
-        },
-        {
-          "commit": "8536c64dad05b2195ebb06c56bc6c828ca151762",
-          "via": [
-            "OMI-SPEC-100"
-          ]
-        },
-        {
-          "commit": "2ce68ce593215ab8c82fd445c25ae93acf4b743f",
-          "via": [
-            "OMI-SPEC-100"
-          ]
-        },
-        {
-          "commit": "d3aebc84f47ec5ee027aa708ba8343da5325cc58",
-          "via": [
-            "OMI-SPEC-100"
-          ]
-        },
-        {
-          "commit": "760ed9a32939f8fd51d44923ee555e7390789610",
-          "via": [
-            "OMI-SPEC-100",
-            "OMI-SPEC-110"
-          ]
-        },
-        {
-          "commit": "6dab6ffac9351f41e5a6c028a3cedfff677ada23",
-          "via": [
-            "OMI-SPEC-100",
-            "OMI-SPEC-140",
-            "OMI-SPEC-160"
           ]
         }
       ]
@@ -657,82 +151,9 @@
       "sourceSha256": "a01879accf4a7c4e89d229055bced9f3800f8cdb899022743ece4c5fdf91ecf7",
       "hits": [
         {
-          "commit": "8d922bab8391d32d2d0f474eeffab0487aa7b41a",
-          "via": [
-            "OMI-SPEC-100",
-            "OMI-SPEC-130"
-          ]
-        },
-        {
-          "commit": "de3a741b62b933740797c6422c70428bd13e9725",
-          "paths": [
-            "src/components/code/latex/LatexPreflight.tsx",
-            "src/editor/latexPreflight.ts"
-          ],
-          "references": [],
-          "tests": [],
-          "candidates": []
-        },
-        {
-          "commit": "03f687f1674465b1545b8e53e17802de242a8f68",
-          "paths": [
-            "scripts/generate-schema-validators.mjs",
-            "src/components/code/latex/LatexPreflight.tsx",
-            "src/editor/latexPreflight.ts",
-            "src/schemas/fixtures/studio-latex-authoring-2.json",
-            "src/schemas/generated/latexAuthoringV2.d.ts",
-            "src/schemas/generated/latexAuthoringV2.js",
-            "src/schemas/omi-manuscript-0.3.schema.json",
-            "src/schemas/omi-schema-source.json",
-            "src/schemas/studio-latex-authoring-2.schema.json"
-          ],
-          "references": [],
-          "tests": [],
-          "candidates": []
-        },
-        {
-          "commit": "0cd5a9d1ef19c3293c41b217d677c1c2056ddcec",
+          "commit": "b43eac98ac3cfdc49670af9bb1f2349c5ab32ef0",
           "via": [
             "OMI-SPEC-100"
-          ]
-        },
-        {
-          "commit": "aa2d0cf42164095a5fc32488215834f5d3101f1d",
-          "via": [
-            "OMI-SPEC-100"
-          ]
-        },
-        {
-          "commit": "8536c64dad05b2195ebb06c56bc6c828ca151762",
-          "via": [
-            "OMI-SPEC-100"
-          ]
-        },
-        {
-          "commit": "2ce68ce593215ab8c82fd445c25ae93acf4b743f",
-          "via": [
-            "OMI-SPEC-100"
-          ]
-        },
-        {
-          "commit": "d3aebc84f47ec5ee027aa708ba8343da5325cc58",
-          "via": [
-            "OMI-SPEC-100"
-          ]
-        },
-        {
-          "commit": "760ed9a32939f8fd51d44923ee555e7390789610",
-          "via": [
-            "OMI-SPEC-100",
-            "OMI-SPEC-110",
-            "OMI-SPEC-130"
-          ]
-        },
-        {
-          "commit": "6dab6ffac9351f41e5a6c028a3cedfff677ada23",
-          "via": [
-            "OMI-SPEC-100",
-            "OMI-SPEC-140"
           ]
         }
       ]
@@ -744,66 +165,9 @@
       "sourceSha256": "57ceb028904bddc30a65a917dc51d8c4a78368aecc18284e0aaec4cc7a0cf712",
       "hits": [
         {
-          "commit": "8d922bab8391d32d2d0f474eeffab0487aa7b41a",
+          "commit": "b43eac98ac3cfdc49670af9bb1f2349c5ab32ef0",
           "via": [
             "OMI-SPEC-100"
-          ]
-        },
-        {
-          "commit": "de3a741b62b933740797c6422c70428bd13e9725",
-          "via": [
-            "OMI-SPEC-100"
-          ]
-        },
-        {
-          "commit": "03f687f1674465b1545b8e53e17802de242a8f68",
-          "via": [
-            "OMI-SPEC-100",
-            "OMI-SPEC-120",
-            "OMI-SPEC-160"
-          ]
-        },
-        {
-          "commit": "0cd5a9d1ef19c3293c41b217d677c1c2056ddcec",
-          "via": [
-            "OMI-SPEC-100"
-          ]
-        },
-        {
-          "commit": "aa2d0cf42164095a5fc32488215834f5d3101f1d",
-          "via": [
-            "OMI-SPEC-100"
-          ]
-        },
-        {
-          "commit": "8536c64dad05b2195ebb06c56bc6c828ca151762",
-          "via": [
-            "OMI-SPEC-100"
-          ]
-        },
-        {
-          "commit": "2ce68ce593215ab8c82fd445c25ae93acf4b743f",
-          "via": [
-            "OMI-SPEC-100"
-          ]
-        },
-        {
-          "commit": "d3aebc84f47ec5ee027aa708ba8343da5325cc58",
-          "via": [
-            "OMI-SPEC-100"
-          ]
-        },
-        {
-          "commit": "760ed9a32939f8fd51d44923ee555e7390789610",
-          "via": [
-            "OMI-SPEC-100"
-          ]
-        },
-        {
-          "commit": "6dab6ffac9351f41e5a6c028a3cedfff677ada23",
-          "via": [
-            "OMI-SPEC-100",
-            "OMI-SPEC-160"
           ]
         }
       ]
@@ -813,45 +177,7 @@
       "version": "0.2.0",
       "url": "/docs/specifications/review-model/",
       "sourceSha256": "1a7b471c8f9f51959efdb39357faf744e6015b2b180eadca09d8be760b1d0d67",
-      "hits": [
-        {
-          "commit": "8d922bab8391d32d2d0f474eeffab0487aa7b41a",
-          "via": [
-            "OMI-SPEC-130"
-          ]
-        },
-        {
-          "commit": "de3a741b62b933740797c6422c70428bd13e9725",
-          "paths": [
-            "src/i18n/latexReview.ts"
-          ],
-          "references": [],
-          "tests": [],
-          "candidates": []
-        },
-        {
-          "commit": "03f687f1674465b1545b8e53e17802de242a8f68",
-          "paths": [
-            "src/components/IssuePdfRangeReviewPanel.tsx"
-          ],
-          "references": [],
-          "tests": [],
-          "candidates": []
-        },
-        {
-          "commit": "760ed9a32939f8fd51d44923ee555e7390789610",
-          "via": [
-            "OMI-SPEC-110",
-            "OMI-SPEC-130"
-          ]
-        },
-        {
-          "commit": "6dab6ffac9351f41e5a6c028a3cedfff677ada23",
-          "via": [
-            "OMI-SPEC-160"
-          ]
-        }
-      ]
+      "hits": []
     },
     {
       "identifier": "OMI-SPEC-210",
@@ -860,15 +186,9 @@
       "sourceSha256": "343e19a459e35a48d40f1ea09f6a1eeb2d07e5e7a1e913bc32c82af6927ede42",
       "hits": [
         {
-          "commit": "03f687f1674465b1545b8e53e17802de242a8f68",
+          "commit": "7dd885009fb0544f9b29b125537dbfef0b0da0c5",
           "via": [
-            "OMI-SPEC-120"
-          ]
-        },
-        {
-          "commit": "760ed9a32939f8fd51d44923ee555e7390789610",
-          "via": [
-            "OMI-SPEC-110"
+            "OMI-SPEC-220"
           ]
         }
       ]
@@ -880,17 +200,25 @@
       "sourceSha256": "4bf189fa59279ae77b5341f29edd3577de10432675220b800c66f265ecbdd598",
       "hits": [
         {
-          "commit": "03f687f1674465b1545b8e53e17802de242a8f68",
-          "via": [
-            "OMI-SPEC-120",
-            "OMI-SPEC-140"
-          ]
-        },
-        {
-          "commit": "6dab6ffac9351f41e5a6c028a3cedfff677ada23",
-          "via": [
-            "OMI-SPEC-140"
-          ]
+          "commit": "7dd885009fb0544f9b29b125537dbfef0b0da0c5",
+          "paths": [
+            "tests/omi-spec-220-local-records.test.ts"
+          ],
+          "references": [
+            "OMI-SPEC-220",
+            "REQ-BIB-001",
+            "REQ-BIB-002",
+            "REQ-BIB-004",
+            "REQ-BIB-007",
+            "REQ-BIB-009",
+            "REQ-BIB-016",
+            "REQ-BIB-017",
+            "REQ-BIB-022"
+          ],
+          "tests": [
+            "tests/omi-spec-220-local-records.test.ts"
+          ],
+          "candidates": []
         }
       ]
     },
@@ -901,15 +229,9 @@
       "sourceSha256": "7b6a1a1f2d035a22f0d35152f39cbde807470e2f7276ab55ce9b1aca97668725",
       "hits": [
         {
-          "commit": "03f687f1674465b1545b8e53e17802de242a8f68",
+          "commit": "7dd885009fb0544f9b29b125537dbfef0b0da0c5",
           "via": [
-            "OMI-SPEC-140"
-          ]
-        },
-        {
-          "commit": "6dab6ffac9351f41e5a6c028a3cedfff677ada23",
-          "via": [
-            "OMI-SPEC-140"
+            "OMI-SPEC-220"
           ]
         }
       ]
@@ -921,9 +243,9 @@
       "sourceSha256": "cffd015b30881b2c39a859f26c68958ec58af740a6e82590d1ebaf88ee30a837",
       "hits": [
         {
-          "commit": "03f687f1674465b1545b8e53e17802de242a8f68",
+          "commit": "7dd885009fb0544f9b29b125537dbfef0b0da0c5",
           "via": [
-            "OMI-SPEC-120"
+            "OMI-SPEC-220"
           ]
         }
       ]
@@ -935,116 +257,10 @@
       "sourceSha256": "af983e4ebe799f7e451adb7f28c073d7695ab5569436a23c2bbc6fbc04205963",
       "hits": [
         {
-          "commit": "8d922bab8391d32d2d0f474eeffab0487aa7b41a",
+          "commit": "b43eac98ac3cfdc49670af9bb1f2349c5ab32ef0",
           "via": [
             "OMI-SPEC-100"
           ]
-        },
-        {
-          "commit": "de3a741b62b933740797c6422c70428bd13e9725",
-          "paths": [
-            "src/components/code/beforePublication.ts"
-          ],
-          "references": [],
-          "tests": [],
-          "candidates": []
-        },
-        {
-          "commit": "03f687f1674465b1545b8e53e17802de242a8f68",
-          "paths": [
-            "src/components/code/beforePublication.ts"
-          ],
-          "references": [],
-          "tests": [],
-          "candidates": []
-        },
-        {
-          "commit": "5e4e7d1b0c253c0e2b0307f12f651a1a7c007e28",
-          "paths": [
-            "tests/release-publication-policy.test.mjs"
-          ],
-          "references": [],
-          "tests": [
-            "tests/release-publication-policy.test.mjs"
-          ],
-          "candidates": []
-        },
-        {
-          "commit": "f44ec71672163b0476e2c5356581dea57130e87f",
-          "paths": [
-            ".github/workflows/pkp-integration-environment.yml",
-            "docs/architecture/adr-033-pkp-support-and-release-evidence.md",
-            "docs/release/ojs-3.5-stable-acceptance.md",
-            "scripts/pkp-release-policy.mjs",
-            "scripts/release-publication-policy.mjs",
-            "scripts/verify-pkp-acceptance.mjs",
-            "tests/verify-pkp-acceptance.test.mjs"
-          ],
-          "references": [],
-          "tests": [
-            "tests/verify-pkp-acceptance.test.mjs"
-          ],
-          "candidates": []
-        },
-        {
-          "commit": "0cd5a9d1ef19c3293c41b217d677c1c2056ddcec",
-          "via": [
-            "OMI-SPEC-100"
-          ]
-        },
-        {
-          "commit": "aa2d0cf42164095a5fc32488215834f5d3101f1d",
-          "via": [
-            "OMI-SPEC-100"
-          ]
-        },
-        {
-          "commit": "8536c64dad05b2195ebb06c56bc6c828ca151762",
-          "via": [
-            "OMI-SPEC-100"
-          ]
-        },
-        {
-          "commit": "2ce68ce593215ab8c82fd445c25ae93acf4b743f",
-          "via": [
-            "OMI-SPEC-100"
-          ]
-        },
-        {
-          "commit": "d3aebc84f47ec5ee027aa708ba8343da5325cc58",
-          "via": [
-            "OMI-SPEC-100"
-          ]
-        },
-        {
-          "commit": "760ed9a32939f8fd51d44923ee555e7390789610",
-          "paths": [
-            "src/model/publicationAnnotations.ts"
-          ],
-          "references": [],
-          "tests": [],
-          "candidates": []
-        },
-        {
-          "commit": "00c77ec78f317bf3a8019c71d33358ea081028d4",
-          "paths": [
-            "tests/release-publication-policy.test.mjs"
-          ],
-          "references": [],
-          "tests": [
-            "tests/release-publication-policy.test.mjs"
-          ],
-          "candidates": []
-        },
-        {
-          "commit": "6dab6ffac9351f41e5a6c028a3cedfff677ada23",
-          "paths": [
-            "src/services/publicationBuildManifest.ts",
-            "src/services/publicationMetadataBytes.ts"
-          ],
-          "references": [],
-          "tests": [],
-          "candidates": []
         }
       ]
     },
@@ -1055,76 +271,9 @@
       "sourceSha256": "2bdda491c0fe9e98aaa83a23ba9ef21aa80df770cd998ffd52b31ac2d8271b61",
       "hits": [
         {
-          "commit": "8d922bab8391d32d2d0f474eeffab0487aa7b41a",
+          "commit": "b43eac98ac3cfdc49670af9bb1f2349c5ab32ef0",
           "via": [
             "OMI-SPEC-100"
-          ]
-        },
-        {
-          "commit": "de3a741b62b933740797c6422c70428bd13e9725",
-          "paths": [
-            "src/services/latexPdfComparison.ts"
-          ],
-          "references": [],
-          "tests": [],
-          "candidates": []
-        },
-        {
-          "commit": "03f687f1674465b1545b8e53e17802de242a8f68",
-          "paths": [
-            "src/components/InstitutionalPdfExport.tsx",
-            "src/components/IssuePdfRangeReviewPanel.tsx",
-            "src/components/OmpChapterPrintedPagePanel.tsx",
-            "src/components/PrintProductionPanel.tsx"
-          ],
-          "references": [],
-          "tests": [],
-          "candidates": []
-        },
-        {
-          "commit": "0cd5a9d1ef19c3293c41b217d677c1c2056ddcec",
-          "via": [
-            "OMI-SPEC-100"
-          ]
-        },
-        {
-          "commit": "aa2d0cf42164095a5fc32488215834f5d3101f1d",
-          "via": [
-            "OMI-SPEC-100"
-          ]
-        },
-        {
-          "commit": "8536c64dad05b2195ebb06c56bc6c828ca151762",
-          "via": [
-            "OMI-SPEC-100"
-          ]
-        },
-        {
-          "commit": "2ce68ce593215ab8c82fd445c25ae93acf4b743f",
-          "via": [
-            "OMI-SPEC-100"
-          ]
-        },
-        {
-          "commit": "d3aebc84f47ec5ee027aa708ba8343da5325cc58",
-          "via": [
-            "OMI-SPEC-100"
-          ]
-        },
-        {
-          "commit": "760ed9a32939f8fd51d44923ee555e7390789610",
-          "paths": [
-            "src/model/tableLayout.ts"
-          ],
-          "references": [],
-          "tests": [],
-          "candidates": []
-        },
-        {
-          "commit": "6dab6ffac9351f41e5a6c028a3cedfff677ada23",
-          "via": [
-            "OMI-SPEC-100",
-            "OMI-SPEC-140"
           ]
         }
       ]
@@ -1134,7 +283,14 @@
       "version": "0.2.0",
       "url": "/docs/specifications/plugin-architecture/",
       "sourceSha256": "22b4847ae049d64117ce163a5291cd0d61ad8094d5a077036da25b45c3d549a5",
-      "hits": []
+      "hits": [
+        {
+          "commit": "7dd885009fb0544f9b29b125537dbfef0b0da0c5",
+          "via": [
+            "OMI-SPEC-350"
+          ]
+        }
+      ]
     },
     {
       "identifier": "OMI-SPEC-310",
@@ -1143,64 +299,33 @@
       "sourceSha256": "43e0541d6c82f8092ee97de24f04444a865300c19503a2312f56d889b55b128c",
       "hits": [
         {
-          "commit": "8d922bab8391d32d2d0f474eeffab0487aa7b41a",
-          "via": [
-            "OMI-SPEC-100"
-          ]
+          "commit": "7dd885009fb0544f9b29b125537dbfef0b0da0c5",
+          "paths": [
+            "tests/omi-spec-310-authorization.test.ts"
+          ],
+          "references": [
+            "OMI-SPEC-310",
+            "REQ-API-002",
+            "REQ-API-003",
+            "REQ-API-004",
+            "REQ-API-005",
+            "REQ-API-008",
+            "REQ-API-015",
+            "REQ-API-019"
+          ],
+          "tests": [
+            "tests/omi-spec-310-authorization.test.ts"
+          ],
+          "candidates": []
         },
         {
-          "commit": "de3a741b62b933740797c6422c70428bd13e9725",
-          "via": [
-            "OMI-SPEC-100"
-          ]
-        },
-        {
-          "commit": "03f687f1674465b1545b8e53e17802de242a8f68",
-          "via": [
-            "OMI-SPEC-100"
-          ]
-        },
-        {
-          "commit": "0cd5a9d1ef19c3293c41b217d677c1c2056ddcec",
-          "via": [
-            "OMI-SPEC-100"
-          ]
-        },
-        {
-          "commit": "aa2d0cf42164095a5fc32488215834f5d3101f1d",
-          "via": [
-            "OMI-SPEC-100"
-          ]
-        },
-        {
-          "commit": "8536c64dad05b2195ebb06c56bc6c828ca151762",
-          "via": [
-            "OMI-SPEC-100"
-          ]
-        },
-        {
-          "commit": "2ce68ce593215ab8c82fd445c25ae93acf4b743f",
-          "via": [
-            "OMI-SPEC-100"
-          ]
-        },
-        {
-          "commit": "d3aebc84f47ec5ee027aa708ba8343da5325cc58",
-          "via": [
-            "OMI-SPEC-100"
-          ]
-        },
-        {
-          "commit": "760ed9a32939f8fd51d44923ee555e7390789610",
-          "via": [
-            "OMI-SPEC-100"
-          ]
-        },
-        {
-          "commit": "6dab6ffac9351f41e5a6c028a3cedfff677ada23",
-          "via": [
-            "OMI-SPEC-100"
-          ]
+          "commit": "b43eac98ac3cfdc49670af9bb1f2349c5ab32ef0",
+          "paths": [
+            "src/integrations/github/client.ts"
+          ],
+          "references": [],
+          "tests": [],
+          "candidates": []
         }
       ]
     },
@@ -1211,49 +336,23 @@
       "sourceSha256": "114f40416c30ed363aa231790d2303479ddca921ca75d560ff6e9a4b6dded7ed",
       "hits": [
         {
-          "commit": "de3a741b62b933740797c6422c70428bd13e9725",
+          "commit": "7dd885009fb0544f9b29b125537dbfef0b0da0c5",
           "via": [
-            "OMI-SPEC-240",
-            "OMI-SPEC-230"
+            "OMI-SPEC-310",
+            "OMI-SPEC-350"
           ]
         },
         {
-          "commit": "03f687f1674465b1545b8e53e17802de242a8f68",
-          "via": [
-            "OMI-SPEC-240",
-            "OMI-SPEC-230"
-          ]
-        },
-        {
-          "commit": "5e4e7d1b0c253c0e2b0307f12f651a1a7c007e28",
-          "via": [
-            "OMI-SPEC-230"
-          ]
-        },
-        {
-          "commit": "f44ec71672163b0476e2c5356581dea57130e87f",
-          "via": [
-            "OMI-SPEC-230"
-          ]
-        },
-        {
-          "commit": "760ed9a32939f8fd51d44923ee555e7390789610",
-          "via": [
-            "OMI-SPEC-240",
-            "OMI-SPEC-230"
-          ]
-        },
-        {
-          "commit": "00c77ec78f317bf3a8019c71d33358ea081028d4",
-          "via": [
-            "OMI-SPEC-230"
-          ]
-        },
-        {
-          "commit": "6dab6ffac9351f41e5a6c028a3cedfff677ada23",
-          "via": [
-            "OMI-SPEC-230"
-          ]
+          "commit": "b43eac98ac3cfdc49670af9bb1f2349c5ab32ef0",
+          "paths": [
+            "src/components/code/runtime/toolchain.ts",
+            "tests/local-code-execution.test.ts"
+          ],
+          "references": [],
+          "tests": [
+            "tests/local-code-execution.test.ts"
+          ],
+          "candidates": []
         }
       ]
     },
@@ -1264,100 +363,10 @@
       "sourceSha256": "362f11580a6c4e28a71c9354f911fce6f60d5c5156dd1712ffaf9cb1ada502fa",
       "hits": [
         {
-          "commit": "8d922bab8391d32d2d0f474eeffab0487aa7b41a",
+          "commit": "b43eac98ac3cfdc49670af9bb1f2349c5ab32ef0",
           "via": [
             "OMI-SPEC-100"
           ]
-        },
-        {
-          "commit": "de3a741b62b933740797c6422c70428bd13e9725",
-          "via": [
-            "OMI-SPEC-100",
-            "OMI-SPEC-180"
-          ]
-        },
-        {
-          "commit": "03f687f1674465b1545b8e53e17802de242a8f68",
-          "paths": [
-            "scripts/check-omi-schema-source.mjs",
-            "src/schemas/fixtures/studio-latex-authoring-2.json",
-            "src/schemas/generated/latexAuthoringV2.d.ts",
-            "src/schemas/generated/latexAuthoringV2.js",
-            "src/schemas/omi-manuscript-0.3.schema.json",
-            "src/schemas/omi-schema-source.json",
-            "src/schemas/studio-latex-authoring-2.schema.json"
-          ],
-          "references": [
-            "OMI-SPEC-320"
-          ],
-          "tests": [],
-          "candidates": []
-        },
-        {
-          "commit": "f44ec71672163b0476e2c5356581dea57130e87f",
-          "paths": [],
-          "references": [
-            "OMI-SPEC-320"
-          ],
-          "tests": [],
-          "candidates": []
-        },
-        {
-          "commit": "0cd5a9d1ef19c3293c41b217d677c1c2056ddcec",
-          "via": [
-            "OMI-SPEC-100"
-          ]
-        },
-        {
-          "commit": "aa2d0cf42164095a5fc32488215834f5d3101f1d",
-          "via": [
-            "OMI-SPEC-100"
-          ]
-        },
-        {
-          "commit": "8536c64dad05b2195ebb06c56bc6c828ca151762",
-          "via": [
-            "OMI-SPEC-100"
-          ]
-        },
-        {
-          "commit": "2ce68ce593215ab8c82fd445c25ae93acf4b743f",
-          "via": [
-            "OMI-SPEC-100"
-          ]
-        },
-        {
-          "commit": "d3aebc84f47ec5ee027aa708ba8343da5325cc58",
-          "via": [
-            "OMI-SPEC-100"
-          ]
-        },
-        {
-          "commit": "760ed9a32939f8fd51d44923ee555e7390789610",
-          "paths": [
-            "src/services/omiPortableFormat.ts"
-          ],
-          "references": [],
-          "tests": [],
-          "candidates": []
-        },
-        {
-          "commit": "00c77ec78f317bf3a8019c71d33358ea081028d4",
-          "paths": [],
-          "references": [
-            "OMI-SPEC-320"
-          ],
-          "tests": [],
-          "candidates": []
-        },
-        {
-          "commit": "6dab6ffac9351f41e5a6c028a3cedfff677ada23",
-          "paths": [
-            "src/services/omiPortableFormat.ts"
-          ],
-          "references": [],
-          "tests": [],
-          "candidates": []
         }
       ]
     },
@@ -1366,45 +375,7 @@
       "version": "0.2.0",
       "url": "/docs/specifications/container-architecture/",
       "sourceSha256": "ad83f5eea7b1409c0a4121c2d4c586ed457fdc87e297c716e9eef10db9c9ad47",
-      "hits": [
-        {
-          "commit": "03f687f1674465b1545b8e53e17802de242a8f68",
-          "via": [
-            "OMI-SPEC-320"
-          ]
-        },
-        {
-          "commit": "f44ec71672163b0476e2c5356581dea57130e87f",
-          "via": [
-            "OMI-SPEC-320"
-          ]
-        },
-        {
-          "commit": "760ed9a32939f8fd51d44923ee555e7390789610",
-          "via": [
-            "OMI-SPEC-320"
-          ]
-        },
-        {
-          "commit": "00c77ec78f317bf3a8019c71d33358ea081028d4",
-          "via": [
-            "OMI-SPEC-320"
-          ]
-        },
-        {
-          "commit": "6dab6ffac9351f41e5a6c028a3cedfff677ada23",
-          "paths": [
-            "src/services/omiContainer.ts",
-            "src/services/omiContainerImport.ts",
-            "tests/asset-container.test.ts"
-          ],
-          "references": [],
-          "tests": [
-            "tests/asset-container.test.ts"
-          ],
-          "candidates": []
-        }
-      ]
+      "hits": []
     },
     {
       "identifier": "OMI-SPEC-340",
@@ -1413,217 +384,18 @@
       "sourceSha256": "6e34e46085214f2e70a34993f2e4ee64cfee2489447437c898dd2080353813b8",
       "hits": [
         {
-          "commit": "8d922bab8391d32d2d0f474eeffab0487aa7b41a",
-          "paths": [
-            "src/editor/latexFiles.ts",
-            "src/editor/latexLabels.ts",
-            "src/editor/latexMacroRuntime.ts",
-            "src/editor/latexMacroSyntax.ts",
-            "src/editor/latexMacros.ts",
-            "src/editor/latexNotePairs.ts",
-            "src/editor/latexObservation.ts",
-            "src/editor/latexPreservation.ts",
-            "src/editor/latexSource.ts",
-            "src/editor/latexStructures.ts",
-            "tests/latex-native.test.ts"
-          ],
-          "references": [],
-          "tests": [
-            "tests/latex-native.test.ts"
-          ],
-          "candidates": []
+          "commit": "7dd885009fb0544f9b29b125537dbfef0b0da0c5",
+          "via": [
+            "OMI-SPEC-220"
+          ]
         },
         {
-          "commit": "de3a741b62b933740797c6422c70428bd13e9725",
+          "commit": "b43eac98ac3cfdc49670af9bb1f2349c5ab32ef0",
           "paths": [
-            "src/components/ExportFormatsPanel.tsx",
-            "src/components/code/beforePublication.ts",
-            "src/editor/latexComparison.ts",
-            "src/editor/latexManuscript.ts",
-            "src/editor/latexPreflight.ts",
-            "src/editor/latexSource.ts",
-            "src/editor/latexSync.ts"
+            "src/components/code/checks/importDiscovery.ts"
           ],
           "references": [],
           "tests": [],
-          "candidates": []
-        },
-        {
-          "commit": "03f687f1674465b1545b8e53e17802de242a8f68",
-          "paths": [
-            "src/components/ExportFormatsPanel.tsx",
-            "src/components/HtmlExportPanel.tsx",
-            "src/components/InstitutionalPdfExport.tsx",
-            "src/components/JatsExportPanel.tsx",
-            "src/components/code/beforePublication.ts",
-            "src/editor/latexPreflight.ts",
-            "src/services/exchangeSession.ts"
-          ],
-          "references": [],
-          "tests": [],
-          "candidates": []
-        },
-        {
-          "commit": "5e4e7d1b0c253c0e2b0307f12f651a1a7c007e28",
-          "paths": [
-            "tests/release-publication-policy.test.mjs"
-          ],
-          "references": [],
-          "tests": [
-            "tests/release-publication-policy.test.mjs"
-          ],
-          "candidates": []
-        },
-        {
-          "commit": "f44ec71672163b0476e2c5356581dea57130e87f",
-          "paths": [
-            "scripts/release-publication-policy.mjs"
-          ],
-          "references": [],
-          "tests": [],
-          "candidates": []
-        },
-        {
-          "commit": "0cd5a9d1ef19c3293c41b217d677c1c2056ddcec",
-          "paths": [
-            "src/services/docxManuscriptImport.ts",
-            "src/services/docxMonographImport.ts",
-            "tests/docx-manuscript-fidelity.test.ts"
-          ],
-          "references": [],
-          "tests": [
-            "tests/docx-manuscript-fidelity.test.ts"
-          ],
-          "candidates": []
-        },
-        {
-          "commit": "aa2d0cf42164095a5fc32488215834f5d3101f1d",
-          "paths": [
-            "src/services/docxIndexImport.ts",
-            "src/services/docxIndexLocationImport.ts",
-            "src/services/docxNoteImport.ts",
-            "src/services/exportDocx.ts",
-            "tests/docx-index-locations.test.ts",
-            "tests/docx-manuscript-fidelity.test.ts"
-          ],
-          "references": [],
-          "tests": [
-            "tests/docx-index-locations.test.ts",
-            "tests/docx-manuscript-fidelity.test.ts"
-          ],
-          "candidates": []
-        },
-        {
-          "commit": "8536c64dad05b2195ebb06c56bc6c828ca151762",
-          "paths": [
-            "src/services/docxIndexLocationImport.ts",
-            "src/services/docxManuscriptImport.ts",
-            "src/services/docxMonographImport.ts",
-            "src/services/exportDocx.ts",
-            "src/services/exportJats.ts",
-            "tests/docx-field-destinations-contract.ts",
-            "tests/docx-manuscript-fidelity.test.ts"
-          ],
-          "references": [],
-          "tests": [
-            "tests/docx-field-destinations-contract.ts",
-            "tests/docx-manuscript-fidelity.test.ts"
-          ],
-          "candidates": []
-        },
-        {
-          "commit": "2ce68ce593215ab8c82fd445c25ae93acf4b743f",
-          "paths": [
-            "src/services/docxBreaks.ts",
-            "src/services/docxIndexImport.ts",
-            "src/services/docxIndexLocationImport.ts",
-            "src/services/docxManuscriptImport.ts",
-            "src/services/docxMonographImport.ts",
-            "src/services/exportHtml.ts",
-            "src/services/exportJats.ts",
-            "tests/docx-field-destinations-contract.ts"
-          ],
-          "references": [],
-          "tests": [
-            "tests/docx-field-destinations-contract.ts"
-          ],
-          "candidates": []
-        },
-        {
-          "commit": "d3aebc84f47ec5ee027aa708ba8343da5325cc58",
-          "paths": [
-            "src/app/docxImportActions.ts",
-            "src/services/docxGeneratedListImport.ts",
-            "src/services/docxGeneratedRows.ts",
-            "src/services/docxIndexImport.ts",
-            "src/services/docxManuscriptImport.ts",
-            "src/services/docxMonographImport.ts",
-            "src/services/exportDocx.ts",
-            "src/services/wordCaptionFields.ts",
-            "tests/docx-field-destinations-contract.ts"
-          ],
-          "references": [],
-          "tests": [
-            "tests/docx-field-destinations-contract.ts"
-          ],
-          "candidates": []
-        },
-        {
-          "commit": "760ed9a32939f8fd51d44923ee555e7390789610",
-          "paths": [
-            "src/components/ExportFormatsPanel.tsx",
-            "src/services/docxDrawingImport.ts",
-            "src/services/docxGeneratedListImport.ts",
-            "src/services/docxIndexImport.ts",
-            "src/services/docxManuscriptImport.ts",
-            "src/services/docxMonographImport.ts",
-            "src/services/docxNoteImport.ts",
-            "src/services/docxTocImport.ts",
-            "src/services/exchangeAdapters.ts",
-            "src/services/exportDocx.ts",
-            "src/services/wordCellExport.ts",
-            "src/services/wordCellImport.ts",
-            "src/services/wordCellMedia.ts",
-            "src/services/wordTableRegions.ts",
-            "tests/docx-field-destinations-contract.ts"
-          ],
-          "references": [],
-          "tests": [
-            "tests/docx-field-destinations-contract.ts"
-          ],
-          "candidates": []
-        },
-        {
-          "commit": "00c77ec78f317bf3a8019c71d33358ea081028d4",
-          "paths": [
-            "tests/release-publication-policy.test.mjs"
-          ],
-          "references": [],
-          "tests": [
-            "tests/release-publication-policy.test.mjs"
-          ],
-          "candidates": []
-        },
-        {
-          "commit": "6dab6ffac9351f41e5a6c028a3cedfff677ada23",
-          "paths": [
-            "src/services/localManuscriptImport.ts",
-            "src/services/omiContainerImport.ts"
-          ],
-          "references": [],
-          "tests": [],
-          "candidates": []
-        },
-        {
-          "commit": "227cc68bfdbfb985a000ba9a0b4f275f3b97a4d3",
-          "paths": [
-            "scripts/benchmark-docx-import.ts",
-            "tests/docx-performance-harness.test.ts"
-          ],
-          "references": [],
-          "tests": [
-            "tests/docx-performance-harness.test.ts"
-          ],
           "candidates": []
         }
       ]
@@ -1635,90 +407,16 @@
       "sourceSha256": "e7dcaf9d1c5a888ca7d04ed7197f144cb7c10bff6e1bc27d9452d26c2d289269",
       "hits": [
         {
-          "commit": "8d922bab8391d32d2d0f474eeffab0487aa7b41a",
-          "via": [
-            "OMI-SPEC-340"
-          ]
+          "commit": "7dd885009fb0544f9b29b125537dbfef0b0da0c5",
+          "paths": [
+            "docs/omi-spec-conformance.hu.md"
+          ],
+          "references": [],
+          "tests": [],
+          "candidates": []
         },
         {
-          "commit": "de3a741b62b933740797c6422c70428bd13e9725",
-          "via": [
-            "OMI-SPEC-340"
-          ]
-        },
-        {
-          "commit": "03f687f1674465b1545b8e53e17802de242a8f68",
-          "via": [
-            "OMI-SPEC-320",
-            "OMI-SPEC-340"
-          ]
-        },
-        {
-          "commit": "5e4e7d1b0c253c0e2b0307f12f651a1a7c007e28",
-          "via": [
-            "OMI-SPEC-340"
-          ]
-        },
-        {
-          "commit": "f44ec71672163b0476e2c5356581dea57130e87f",
-          "via": [
-            "OMI-SPEC-320",
-            "OMI-SPEC-340"
-          ]
-        },
-        {
-          "commit": "0cd5a9d1ef19c3293c41b217d677c1c2056ddcec",
-          "via": [
-            "OMI-SPEC-340"
-          ]
-        },
-        {
-          "commit": "aa2d0cf42164095a5fc32488215834f5d3101f1d",
-          "via": [
-            "OMI-SPEC-340"
-          ]
-        },
-        {
-          "commit": "8536c64dad05b2195ebb06c56bc6c828ca151762",
-          "via": [
-            "OMI-SPEC-340"
-          ]
-        },
-        {
-          "commit": "2ce68ce593215ab8c82fd445c25ae93acf4b743f",
-          "via": [
-            "OMI-SPEC-340"
-          ]
-        },
-        {
-          "commit": "d3aebc84f47ec5ee027aa708ba8343da5325cc58",
-          "via": [
-            "OMI-SPEC-340"
-          ]
-        },
-        {
-          "commit": "760ed9a32939f8fd51d44923ee555e7390789610",
-          "via": [
-            "OMI-SPEC-320",
-            "OMI-SPEC-340"
-          ]
-        },
-        {
-          "commit": "00c77ec78f317bf3a8019c71d33358ea081028d4",
-          "via": [
-            "OMI-SPEC-320",
-            "OMI-SPEC-340"
-          ]
-        },
-        {
-          "commit": "6dab6ffac9351f41e5a6c028a3cedfff677ada23",
-          "via": [
-            "OMI-SPEC-320",
-            "OMI-SPEC-340"
-          ]
-        },
-        {
-          "commit": "227cc68bfdbfb985a000ba9a0b4f275f3b97a4d3",
+          "commit": "b43eac98ac3cfdc49670af9bb1f2349c5ab32ef0",
           "via": [
             "OMI-SPEC-340"
           ]
@@ -1732,83 +430,42 @@
       "sourceSha256": "8cd43011caf090114db77d861884079158c7fabc82dcc18f431e1c29e86ee4e2",
       "hits": [
         {
-          "commit": "8d922bab8391d32d2d0f474eeffab0487aa7b41a",
+          "commit": "b43eac98ac3cfdc49670af9bb1f2349c5ab32ef0",
           "paths": [
             "docs/code-editor.hu.md",
-            "e2e/latex-project-editing.spec.ts",
-            "src/components/code/latex/LatexManuscript.tsx",
-            "src/components/code/latex/latex.css",
+            "e2e/code-editor.spec.ts",
+            "scripts/code-tools/project-lsp/index.mjs",
+            "scripts/code-tools/project-lsp/project.test.mjs",
+            "scripts/code-tools/project-lsp/server.mjs",
+            "src/components/code/ApiInspectionPanel.tsx",
+            "src/components/code/DocumentationPanel.tsx",
+            "src/components/code/ProjectGitHub.css",
+            "src/components/code/ProjectGitHub.tsx",
+            "src/components/code/ProjectSources.tsx",
+            "src/components/code/RemoteDocumentationRelease.tsx",
+            "src/components/code/ToolchainPanel.tsx",
+            "src/components/code/Workbook.tsx",
+            "src/components/code/WorkspaceTools.tsx",
+            "src/components/code/apiExpansion.ts",
+            "src/components/code/apiInspection.ts",
+            "src/components/code/apiMembers.ts",
+            "src/components/code/apiResolution.ts",
+            "src/components/code/apiSymbols.ts",
+            "src/components/code/checks/importDiscovery.ts",
+            "src/components/code/documentation.ts",
+            "src/components/code/nativeDocumentation.ts",
+            "src/components/code/notebook.ts",
+            "src/components/code/projectPage.ts",
+            "src/components/code/runtime/toolchain.ts",
             "tests/code-editor.test.ts"
           ],
           "references": [],
           "tests": [
-            "e2e/latex-project-editing.spec.ts",
+            "e2e/code-editor.spec.ts",
+            "scripts/code-tools/project-lsp/project.test.mjs",
             "tests/code-editor.test.ts"
           ],
           "candidates": []
-        },
-        {
-          "commit": "de3a741b62b933740797c6422c70428bd13e9725",
-          "paths": [
-            "docs/code-editor.hu.md",
-            "e2e/latex-project-editing.spec.ts",
-            "src/components/code/beforePublication.ts",
-            "src/components/code/latex/LatexComparison.tsx",
-            "src/components/code/latex/LatexManuscript.tsx",
-            "src/components/code/latex/LatexPreflight.tsx",
-            "src/components/code/latex/LatexResources.tsx",
-            "src/components/code/latex/latex.css",
-            "tests/code-editor.test.ts"
-          ],
-          "references": [],
-          "tests": [
-            "e2e/latex-project-editing.spec.ts",
-            "tests/code-editor.test.ts"
-          ],
-          "candidates": []
-        },
-        {
-          "commit": "03f687f1674465b1545b8e53e17802de242a8f68",
-          "paths": [
-            "src/components/code/beforePublication.ts",
-            "src/components/code/latex/LatexPreflight.tsx",
-            "src/model/codeAuthoringProfile.ts",
-            "tests/code-authoring-profile.test.ts",
-            "tests/code-editor.test.ts"
-          ],
-          "references": [],
-          "tests": [
-            "tests/code-authoring-profile.test.ts",
-            "tests/code-editor.test.ts"
-          ],
-          "candidates": []
-        },
-        {
-          "commit": "f44ec71672163b0476e2c5356581dea57130e87f",
-          "via": [
-            "OMI-SPEC-320"
-          ]
-        },
-        {
-          "commit": "760ed9a32939f8fd51d44923ee555e7390789610",
-          "via": [
-            "OMI-SPEC-320"
-          ]
-        },
-        {
-          "commit": "00c77ec78f317bf3a8019c71d33358ea081028d4",
-          "via": [
-            "OMI-SPEC-320"
-          ]
-        },
-        {
-          "commit": "6dab6ffac9351f41e5a6c028a3cedfff677ada23",
-          "via": [
-            "OMI-SPEC-140",
-            "OMI-SPEC-160",
-            "OMI-SPEC-320",
-            "OMI-SPEC-330"
-          ]
         }
       ]
     }
