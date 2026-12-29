@@ -1,7 +1,7 @@
 {
   "format": 1,
   "from": "43a6f6363984c995edee4d226112ac8c0cc394f7",
-  "through": "b43eac98ac3cfdc49670af9bb1f2349c5ab32ef0",
+  "through": "ec6e2d7975ee6af73810a4772ac7774ec308520c",
   "revisions": [
     {
       "commit": "7dd885009fb0544f9b29b125537dbfef0b0da0c5",
@@ -36,6 +36,82 @@
         "tests/code-tools.test.mjs"
       ],
       "unknown": []
+    },
+    {
+      "commit": "fa0a79f918e695d29b37fe826e45bd19378ef056",
+      "files": 20,
+      "unmatched": [
+        "package-lock.json",
+        "package.json",
+        "scripts/code-tools/Dockerfile",
+        "scripts/code-tools/README.md",
+        "scripts/code-tools/bridge.mjs",
+        "scripts/code-tools/guest.mjs",
+        "scripts/code-tools/isolation-smoke.mjs",
+        "scripts/code-tools/terminal-check.mjs",
+        "scripts/code-tools/terminal.mjs",
+        "scripts/code-tools/terminal.py",
+        "src/i18n/interactiveTerminal.ts",
+        "tests/code-tools.test.mjs"
+      ],
+      "unknown": []
+    },
+    {
+      "commit": "39823fac6c62a5309c69a1a37ffeef04ffeaca0c",
+      "files": 19,
+      "unmatched": [
+        "scripts/code-tools/Dockerfile",
+        "scripts/code-tools/README.md",
+        "scripts/code-tools/bridge.mjs",
+        "scripts/code-tools/dap-broker.mjs",
+        "scripts/code-tools/dap-check.mjs",
+        "scripts/code-tools/dap-guest.mjs",
+        "scripts/code-tools/dap.mjs",
+        "scripts/code-tools/guest.mjs",
+        "scripts/code-tools/isolation-smoke.mjs",
+        "src/i18n/pythonDebugger.ts",
+        "tests/code-tools.test.mjs"
+      ],
+      "unknown": []
+    },
+    {
+      "commit": "9334be11d077bd9348cb8f38a0654c588e8a142d",
+      "files": 26,
+      "unmatched": [
+        "package.json",
+        "server/.env.example",
+        "server/src/app.ts",
+        "server/src/config/env.ts",
+        "server/src/services/authService.ts",
+        "src/components/InstitutionalProfilesSettings.tsx",
+        "src/components/LinkedIdentitiesSettings.tsx",
+        "src/services/authApi.ts",
+        "src/services/centralAdminApi.ts",
+        "tests/github-auth-routes.test.mjs",
+        "tests/native-network/picker.py",
+        "tests/native-network/test_picker.py"
+      ],
+      "unknown": []
+    },
+    {
+      "commit": "b2076f2ee6caded3128e0adc51081f576310c77f",
+      "files": 8,
+      "unmatched": [
+        "scripts/code-tools/README.md",
+        "server/src/app.ts",
+        "src/services/authApi.ts",
+        "tests/github-auth-routes.test.mjs"
+      ],
+      "unknown": []
+    },
+    {
+      "commit": "ec6e2d7975ee6af73810a4772ac7774ec308520c",
+      "files": 4,
+      "unmatched": [
+        "scripts/production-rollback.sh",
+        "tests/production-rollback.test.mjs"
+      ],
+      "unknown": []
     }
   ],
   "models": [
@@ -64,6 +140,15 @@
           "references": [],
           "tests": [],
           "candidates": []
+        },
+        {
+          "commit": "b2076f2ee6caded3128e0adc51081f576310c77f",
+          "paths": [
+            "src/components/code/DocumentationPanel.tsx"
+          ],
+          "references": [],
+          "tests": [],
+          "candidates": []
         }
       ]
     },
@@ -75,6 +160,12 @@
       "hits": [
         {
           "commit": "b43eac98ac3cfdc49670af9bb1f2349c5ab32ef0",
+          "via": [
+            "OMI-SPEC-100"
+          ]
+        },
+        {
+          "commit": "b2076f2ee6caded3128e0adc51081f576310c77f",
           "via": [
             "OMI-SPEC-100"
           ]
@@ -99,6 +190,12 @@
           "via": [
             "OMI-SPEC-100"
           ]
+        },
+        {
+          "commit": "b2076f2ee6caded3128e0adc51081f576310c77f",
+          "via": [
+            "OMI-SPEC-100"
+          ]
         }
       ]
     },
@@ -114,7 +211,42 @@
       "version": "0.2.0",
       "url": "/docs/specifications/identity-contributor-model/",
       "sourceSha256": "01ca045bcb8a4ebe42a037613e07fdf432b36a2eff1b3ec42b49d82a03709804",
-      "hits": []
+      "hits": [
+        {
+          "commit": "9334be11d077bd9348cb8f38a0654c588e8a142d",
+          "paths": [
+            "docs/authentication-identities.md",
+            "server/prisma/identity/migrations/20261229090000_github_identity/migration.sql",
+            "server/prisma/identity/schema.prisma",
+            "server/src/routes/linkedIdentityRoutes.ts",
+            "server/src/services/githubIdentity.ts",
+            "src/auth/AuthGate.tsx",
+            "src/auth/LoginPage.tsx",
+            "src/services/linkedIdentityApi.ts"
+          ],
+          "references": [],
+          "tests": [],
+          "candidates": []
+        },
+        {
+          "commit": "b2076f2ee6caded3128e0adc51081f576310c77f",
+          "paths": [
+            "docs/authentication-identities.md"
+          ],
+          "references": [],
+          "tests": [],
+          "candidates": []
+        },
+        {
+          "commit": "ec6e2d7975ee6af73810a4772ac7774ec308520c",
+          "paths": [
+            "docs/authentication-identities.md"
+          ],
+          "references": [],
+          "tests": [],
+          "candidates": []
+        }
+      ]
     },
     {
       "identifier": "OMI-SPEC-160",
@@ -126,6 +258,25 @@
           "commit": "b43eac98ac3cfdc49670af9bb1f2349c5ab32ef0",
           "via": [
             "OMI-SPEC-100"
+          ]
+        },
+        {
+          "commit": "9334be11d077bd9348cb8f38a0654c588e8a142d",
+          "via": [
+            "OMI-SPEC-150"
+          ]
+        },
+        {
+          "commit": "b2076f2ee6caded3128e0adc51081f576310c77f",
+          "via": [
+            "OMI-SPEC-100",
+            "OMI-SPEC-150"
+          ]
+        },
+        {
+          "commit": "ec6e2d7975ee6af73810a4772ac7774ec308520c",
+          "via": [
+            "OMI-SPEC-150"
           ]
         }
       ]
@@ -141,6 +292,25 @@
           "via": [
             "OMI-SPEC-100"
           ]
+        },
+        {
+          "commit": "9334be11d077bd9348cb8f38a0654c588e8a142d",
+          "via": [
+            "OMI-SPEC-150"
+          ]
+        },
+        {
+          "commit": "b2076f2ee6caded3128e0adc51081f576310c77f",
+          "via": [
+            "OMI-SPEC-100",
+            "OMI-SPEC-150"
+          ]
+        },
+        {
+          "commit": "ec6e2d7975ee6af73810a4772ac7774ec308520c",
+          "via": [
+            "OMI-SPEC-150"
+          ]
         }
       ]
     },
@@ -152,6 +322,21 @@
       "hits": [
         {
           "commit": "b43eac98ac3cfdc49670af9bb1f2349c5ab32ef0",
+          "via": [
+            "OMI-SPEC-100"
+          ]
+        },
+        {
+          "commit": "fa0a79f918e695d29b37fe826e45bd19378ef056",
+          "paths": [
+            "scripts/code-tools/validate.mjs"
+          ],
+          "references": [],
+          "tests": [],
+          "candidates": []
+        },
+        {
+          "commit": "b2076f2ee6caded3128e0adc51081f576310c77f",
           "via": [
             "OMI-SPEC-100"
           ]
@@ -169,6 +354,25 @@
           "via": [
             "OMI-SPEC-100"
           ]
+        },
+        {
+          "commit": "9334be11d077bd9348cb8f38a0654c588e8a142d",
+          "via": [
+            "OMI-SPEC-150"
+          ]
+        },
+        {
+          "commit": "b2076f2ee6caded3128e0adc51081f576310c77f",
+          "via": [
+            "OMI-SPEC-100",
+            "OMI-SPEC-150"
+          ]
+        },
+        {
+          "commit": "ec6e2d7975ee6af73810a4772ac7774ec308520c",
+          "via": [
+            "OMI-SPEC-150"
+          ]
         }
       ]
     },
@@ -177,7 +381,29 @@
       "version": "0.2.0",
       "url": "/docs/specifications/review-model/",
       "sourceSha256": "1a7b471c8f9f51959efdb39357faf744e6015b2b180eadca09d8be760b1d0d67",
-      "hits": []
+      "hits": [
+        {
+          "commit": "9334be11d077bd9348cb8f38a0654c588e8a142d",
+          "via": [
+            "OMI-SPEC-150"
+          ]
+        },
+        {
+          "commit": "b2076f2ee6caded3128e0adc51081f576310c77f",
+          "via": [
+            "OMI-SPEC-150"
+          ]
+        },
+        {
+          "commit": "ec6e2d7975ee6af73810a4772ac7774ec308520c",
+          "paths": [
+            "scripts/reviewed-migration-status.mjs"
+          ],
+          "references": [],
+          "tests": [],
+          "candidates": []
+        }
+      ]
     },
     {
       "identifier": "OMI-SPEC-210",
@@ -219,6 +445,24 @@
             "tests/omi-spec-220-local-records.test.ts"
           ],
           "candidates": []
+        },
+        {
+          "commit": "9334be11d077bd9348cb8f38a0654c588e8a142d",
+          "via": [
+            "OMI-SPEC-150"
+          ]
+        },
+        {
+          "commit": "b2076f2ee6caded3128e0adc51081f576310c77f",
+          "via": [
+            "OMI-SPEC-150"
+          ]
+        },
+        {
+          "commit": "ec6e2d7975ee6af73810a4772ac7774ec308520c",
+          "via": [
+            "OMI-SPEC-150"
+          ]
         }
       ]
     },
@@ -261,6 +505,18 @@
           "via": [
             "OMI-SPEC-100"
           ]
+        },
+        {
+          "commit": "fa0a79f918e695d29b37fe826e45bd19378ef056",
+          "via": [
+            "OMI-SPEC-180"
+          ]
+        },
+        {
+          "commit": "b2076f2ee6caded3128e0adc51081f576310c77f",
+          "via": [
+            "OMI-SPEC-100"
+          ]
         }
       ]
     },
@@ -272,6 +528,12 @@
       "hits": [
         {
           "commit": "b43eac98ac3cfdc49670af9bb1f2349c5ab32ef0",
+          "via": [
+            "OMI-SPEC-100"
+          ]
+        },
+        {
+          "commit": "b2076f2ee6caded3128e0adc51081f576310c77f",
           "via": [
             "OMI-SPEC-100"
           ]
@@ -326,6 +588,35 @@
           "references": [],
           "tests": [],
           "candidates": []
+        },
+        {
+          "commit": "9334be11d077bd9348cb8f38a0654c588e8a142d",
+          "paths": [
+            "server/src/integrations/githubOAuth.ts",
+            "server/src/routes/centralAdminRoutes.ts",
+            "server/src/routes/federatedAuthRoutes.ts",
+            "server/src/routes/githubAuthRoutes.ts",
+            "server/src/routes/institutionalProfileRoutes.ts",
+            "server/src/routes/linkedIdentityRoutes.ts"
+          ],
+          "references": [],
+          "tests": [],
+          "candidates": []
+        },
+        {
+          "commit": "b2076f2ee6caded3128e0adc51081f576310c77f",
+          "paths": [
+            "server/src/integrations/githubOAuth.ts"
+          ],
+          "references": [],
+          "tests": [],
+          "candidates": []
+        },
+        {
+          "commit": "ec6e2d7975ee6af73810a4772ac7774ec308520c",
+          "via": [
+            "OMI-SPEC-150"
+          ]
         }
       ]
     },
@@ -353,6 +644,46 @@
             "tests/local-code-execution.test.ts"
           ],
           "candidates": []
+        },
+        {
+          "commit": "fa0a79f918e695d29b37fe826e45bd19378ef056",
+          "paths": [
+            "src/components/code/runtime/toolchain.ts",
+            "tests/local-code-execution.test.ts"
+          ],
+          "references": [],
+          "tests": [
+            "tests/local-code-execution.test.ts"
+          ],
+          "candidates": []
+        },
+        {
+          "commit": "39823fac6c62a5309c69a1a37ffeef04ffeaca0c",
+          "paths": [
+            "src/components/code/runtime/pythonDebugger.ts",
+            "src/components/code/runtime/toolchain.ts",
+            "tests/local-code-execution.test.ts"
+          ],
+          "references": [],
+          "tests": [
+            "tests/local-code-execution.test.ts"
+          ],
+          "candidates": []
+        },
+        {
+          "commit": "9334be11d077bd9348cb8f38a0654c588e8a142d",
+          "paths": [
+            "src/styles/auth-providers.css"
+          ],
+          "references": [],
+          "tests": [],
+          "candidates": []
+        },
+        {
+          "commit": "b2076f2ee6caded3128e0adc51081f576310c77f",
+          "via": [
+            "OMI-SPEC-310"
+          ]
         }
       ]
     },
@@ -364,6 +695,18 @@
       "hits": [
         {
           "commit": "b43eac98ac3cfdc49670af9bb1f2349c5ab32ef0",
+          "via": [
+            "OMI-SPEC-100"
+          ]
+        },
+        {
+          "commit": "fa0a79f918e695d29b37fe826e45bd19378ef056",
+          "via": [
+            "OMI-SPEC-180"
+          ]
+        },
+        {
+          "commit": "b2076f2ee6caded3128e0adc51081f576310c77f",
           "via": [
             "OMI-SPEC-100"
           ]
@@ -397,6 +740,18 @@
           "references": [],
           "tests": [],
           "candidates": []
+        },
+        {
+          "commit": "fa0a79f918e695d29b37fe826e45bd19378ef056",
+          "via": [
+            "OMI-SPEC-180"
+          ]
+        },
+        {
+          "commit": "b2076f2ee6caded3128e0adc51081f576310c77f",
+          "via": [
+            "OMI-SPEC-100"
+          ]
         }
       ]
     },
@@ -464,6 +819,49 @@
             "e2e/code-editor.spec.ts",
             "scripts/code-tools/project-lsp/project.test.mjs",
             "tests/code-editor.test.ts"
+          ],
+          "candidates": []
+        },
+        {
+          "commit": "fa0a79f918e695d29b37fe826e45bd19378ef056",
+          "paths": [
+            "docs/code-editor.hu.md",
+            "e2e/code-editor.spec.ts",
+            "src/components/code/CodeEditor.css",
+            "src/components/code/CodeEditor.tsx",
+            "src/components/code/InteractiveTerminal.tsx",
+            "src/components/code/runtime/toolchain.ts"
+          ],
+          "references": [],
+          "tests": [
+            "e2e/code-editor.spec.ts"
+          ],
+          "candidates": []
+        },
+        {
+          "commit": "39823fac6c62a5309c69a1a37ffeef04ffeaca0c",
+          "paths": [
+            "docs/code-editor.hu.md",
+            "src/components/code/CodeEditor.css",
+            "src/components/code/CodeEditor.tsx",
+            "src/components/code/InteractiveDebugger.tsx",
+            "src/components/code/WorkspaceTools.tsx",
+            "src/components/code/runtime/pythonDebugger.ts",
+            "src/components/code/runtime/toolchain.ts"
+          ],
+          "references": [],
+          "tests": [],
+          "candidates": []
+        },
+        {
+          "commit": "b2076f2ee6caded3128e0adc51081f576310c77f",
+          "paths": [
+            "e2e/code-editor.spec.ts",
+            "src/components/code/DocumentationPanel.tsx"
+          ],
+          "references": [],
+          "tests": [
+            "e2e/code-editor.spec.ts"
           ],
           "candidates": []
         }
