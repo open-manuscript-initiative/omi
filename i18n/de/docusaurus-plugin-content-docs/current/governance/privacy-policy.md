@@ -36,7 +36,7 @@ Rechtsgrundlage, Backups und begründete Ausnahmen veröffentlichen. Wissenschaf
 Publikations-, redaktionelle Entscheidungs- und Begutachtungsnachweise werden
 von der generischen Wartung nicht gelöscht und benötigen eigene Regeln.
 
-## Externe Identitätsanbieter (ORCID, Google, Microsoft)
+## Externe Identitätsanbieter
 
 Externe Anmeldung ist optional und muss vom jeweiligen Server aktiviert sein.
 ORCID verwendet den Bereich `openid` zur Verifikation der ORCID iD und kann
@@ -56,6 +56,17 @@ einschließlich erforderlicher Übermittlungsgarantien. Hinweise:
 [ORCID](https://info.orcid.org/privacy-policy/),
 [Google](https://policies.google.com/privacy),
 [Microsoft](https://www.microsoft.com/en-us/privacy/privacystatement).
+
+GitHub und die optionalen persönlichen Anbieter Apple, Facebook, LinkedIn,
+Discord, GitLab und X nutzen Aussteller, stabile Konto-ID, Anzeigenamen und
+bestätigte E-Mail, sofern vorhanden. Facebook und X fordern keine E-Mail an
+und erfordern zunächst eine Verknüpfung mit einem vorhandenen Konto. Studio
+tauscht einmalige Anmeldecodes aus, erhält keine externen Passwörter und
+speichert keine Zugriffs- oder Aktualisierungstoken der persönlichen Anmeldung.
+Diese Anmeldedaten verleihen weder wissenschaftliche Autorschaft, Repository-
+Zugang noch institutionelle oder Begutachtungsrechte. Die geprüfte Erklärung
+des gewählten Servers muss vor Aktivierung die tatsächlich aktiven Anbieter,
+Zwecke, Empfänger, Speicherfristen und Übermittlungsgarantien nennen.
 
 ## Verarbeitung und Rechte
 
