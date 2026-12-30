@@ -64,6 +64,15 @@ test('isolated locale builds retain the public language URL prefixes', async () 
   }
 });
 
+test('the Community footer links directly to the Studio LinkedIn page', async () => {
+  const {default: config} = await import('../docusaurus.config.js');
+  const community = config.themeConfig.footer.links.find(({title}) => title === 'Community');
+  const link = community.items.find(({label}) => label === 'LinkedIn');
+  assert.equal(link?.href, 'https://www.linkedin.com/company/open-manuscript-studio');
+  assert.match(link['aria-label'], /Open Manuscript Studio/);
+  assert.equal(link.className, 'omi-studio-linkedin');
+});
+
 test('English and Hungarian Studio profiles cover the current SPEC-240 draft', () => {
   const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
   const spec = read('docs/specifications/rendering-publication-profile-model.md');

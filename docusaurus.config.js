@@ -101,6 +101,13 @@ const config = {
             {label: 'GitHub', href: 'https://github.com/open-manuscript-initiative/omi'},
             {label: 'Wiki', href: 'https://github.com/open-manuscript-initiative/open-manuscript-studio/wiki'},
             {label: 'Facebook', href: 'https://www.facebook.com/share/19AmDMBVoe/'},
+            {
+              label: 'LinkedIn',
+              href: 'https://www.linkedin.com/company/open-manuscript-studio',
+              className: 'omi-studio-linkedin',
+              'aria-label': 'LinkedIn – Open Manuscript Studio',
+              title: 'Open Manuscript Studio',
+            },
           ]},
           {title: 'Project', items: [
             {label: 'Funding & Partnerships', to: '/docs/governance/funding-and-partnerships'},
