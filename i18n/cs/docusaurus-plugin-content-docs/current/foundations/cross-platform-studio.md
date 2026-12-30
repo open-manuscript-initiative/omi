@@ -24,7 +24,7 @@ Projekt neudržuje pro každý operační systém samostatné aplikace. Studio v
 
 Google Play zajišťuje aktualizace aplikací z tohoto obchodu. Podepsaný univerzální soubor APK je na GitHubu dostupný samostatně ve verzi 1.0.0. Obě verze využívají systémový výběr dokumentů v Androidu.
 
-[Testy WebKit](https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/52279514076) proběhly úspěšně pro iPhone a iPad na výšku a pro iPad na šířku. V Linuxu ověřují přihlášení, úpravu rukopisu a vodorovné přetékání stránky. Nativní sestavení pro simulátor probíhá samostatně v macOS podle plánu nebo na vyžádání. Vydání v App Storu vyžaduje další ověření podpisů a testy na zařízení.
+[Testy WebKit](https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/52817063043) proběhly úspěšně pro iPhone a iPad na výšku a pro iPad na šířku. V Linuxu ověřují přihlášení, úpravu rukopisu a vodorovné přetékání stránky. Nativní sestavení pro simulátor probíhá samostatně v macOS podle plánu nebo na vyžádání. Vydání v App Storu vyžaduje další ověření podpisů a testy na zařízení.
 
 ## Jádro One Studio
 

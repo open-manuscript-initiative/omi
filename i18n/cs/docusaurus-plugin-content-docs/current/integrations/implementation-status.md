@@ -6,7 +6,7 @@ description: Aktuální stav implementace integrací Open Manuscript Studio a ex
 
 # Stav implementace integrace
 
-[Aktuální verze](/status) · [OJS 1.16.0](/docs/integrations/ojs-plugin) · [OMP 1.9.0 (Preview)](/docs/integrations/omp-plugin) · [3.5.0-4 – 3.5.0-7 · CI](https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/52279514006)
+[Aktuální verze](/status) · [OJS 1.16.0](/docs/integrations/ojs-plugin) · [OMP 1.9.0 (Preview)](/docs/integrations/omp-plugin) · [3.5.0-4 – 3.5.0-7 · CI](https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/52817062554)
 
 **Rozsah:** Referenční implementace Open Manuscript Studio  
 **Právní síla:** Informační zpráva o provádění; integrační specifikace zůstávají v příslušných případech závazné.

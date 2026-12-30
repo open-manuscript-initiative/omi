@@ -12,11 +12,11 @@ OMI treats the scholarly manuscript — structure, metadata, contributors, citat
 
 **Open Manuscript Studio** is the OMI reference implementation.
 
-[**Studio 1.0.0**](https://github.com/open-manuscript-initiative/open-manuscript-studio/releases/tag/v1.0.0) is the first stable release. It reopens OMI files affected by an earlier save error and improves Word bookmarks, internal links, index entries and complex tables. The portable format remains `OMI-SPEC-320@0.3.0`.
+[**Studio 1.0.1**](docs/studio/installation-and-updates.md) is available on the web, on Google Play and in the Microsoft Store. It improves manuscript recovery, keeps local work separate by account and handles highly compressed Word files more reliably. The portable format remains `OMI-SPEC-320@0.3.0`.
 
 [Open the web app](https://studio.openmanuscript.org) · [Microsoft Store](https://apps.microsoft.com/detail/9n3m18z50vm5) · [Google Play](https://play.google.com/store/apps/details?id=org.openmanuscript.studio) · [All seven downloads](https://openmanuscript.org/studio) · [SHA-256 checksums](https://github.com/open-manuscript-initiative/open-manuscript-studio/releases/download/v1.0.0/SHA256SUMS.txt)
 
-The [release source](https://github.com/open-manuscript-initiative/open-manuscript-studio/tree/43a6f6363984c995edee4d226112ac8c0cc394f7) matches web build 5692. Windows 11 x64 uses MSI or Store MSIX 1.0.15.0. Android 10+ uses Google Play bundle 7901 or the separate GitHub APK 7500. The direct Windows installers are unsigned. Ubuntu x64 and macOS remain in Preview. iOS and iPadOS are experimental. See the [installation guide](docs/studio/installation-and-updates.md) and [current status](https://openmanuscript.org/status).
+[Web build 5753](https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/52817062960/job/163507200260) and the [Windows Store package 1.0.16.0](https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/52850619743) use the [1.0.1 source](https://github.com/open-manuscript-initiative/open-manuscript-studio/tree/4e5c8b76fc08cb9ebc9d06218574094c49c10833). Check [current availability](https://openmanuscript.org/status) before updating. The seven [direct GitHub downloads](https://github.com/open-manuscript-initiative/open-manuscript-studio/releases/tag/v1.0.0) remain at 1.0.0, including MSI 1.0.15.0 and APK 7500. The direct Windows installers are unsigned. Ubuntu x64 and macOS remain in Preview. iOS and iPadOS are experimental.
 
 ### Studio capabilities
 

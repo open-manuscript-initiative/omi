@@ -6,7 +6,7 @@ import support from '../../pkpSupport.json';
 import status from '../../content/studio-status.json';
 import {getSiteOrganization} from '../../i18n/siteOrganization';
 import {getGooglePlayCopy} from '../../i18n/googlePlay';
-import {studioDownload} from '../../studioReleaseVersions';
+import {studioDownload, windowsStoreVersion} from '../../studioReleaseVersions';
 import styles from './styles.module.css';
 export default function CurrentStudioStatus() {
   const {i18n} = useDocusaurusContext();
@@ -29,7 +29,7 @@ export default function CurrentStudioStatus() {
     ],
     [
       'Android · Google Play',
-      `${status.googlePlay.production.version} (${status.googlePlay.production.versionCode})`,
+      status.googlePlay.production.version,
       status.googlePlay.url,
       `${c.playProduction} · ${play.detail} (${status.googlePlay.checkedAt})`,
     ],
@@ -52,10 +52,10 @@ export default function CurrentStudioStatus() {
       `MSI ${status.desktop.windowsVersion} · ${c.desktopDetail}`,
     ],
     [
-      c.store + ' · MSIX',
-      status.windowsStore.package.version,
+      c.store + ' · Windows 11 x64',
+      windowsStoreVersion,
       status.windowsStore.url,
-      c.storeDetail,
+      `${c.storeUpdate} · ${c.storeDetail}`,
     ],
     [
       c.server,

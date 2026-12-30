@@ -6,16 +6,16 @@ description: Current implementation status of Open Manuscript Studio integration
 
 # Integration Implementation Status
 
-**Status date** 2026-12-28
+**Status date** 2026-12-30
 
 **Scope:** Open Manuscript Studio reference implementation  
 **Authority:** Informative implementation report; the integration specifications remain normative where applicable.
 
 This page separates **implemented product behaviour** from **protocol design** and **planned connectors**. A documented integration profile does not by itself mean that the corresponding production connector is complete.
 
-## Studio 1.0.0 and PKP integrations
+## Studio 1.0.1 and PKP integrations
 
-[All eight integration jobs](https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/52279514006) passed for OJS and OMP 3.5.0-4 through 3.5.0-7. The plugins have independent release numbers.
+[All eight integration jobs](https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/52817062554) passed for OJS and OMP 3.5.0-4 through 3.5.0-7. The plugins have independent release numbers.
 
 [OJS Studio Integration 1.16.0](/docs/integrations/ojs-plugin) accepts static SVG figures in article JATS. [OMP Studio Integration 1.9.0](/docs/integrations/omp-plugin) supports the same profile for standalone studies and chapter proofs. OMP remains in Preview. Check that the selected target advertises `omi-svg-static/1`. Where only raster images are supported, review the PNG output. Verify the destination and image receipts before publishing in the host system. See [current versions](/status).
 

@@ -76,15 +76,17 @@ test('current platform runs and the previous E02 report keep separate identities
   assert.ok(current.checkedAt >= data.candidate.date);
 });
 
-test('stable Studio release links bind the current E02 and readiness jobs to the published source', () => {
+test('current readiness and manuscript checks stay separate from the tagged downloads and E02', () => {
   const {source, desktop, candidateReview: review} = JSON.parse(read('src/content/studio-status.json'));
   const currentChecks = read('src/pages/technical-tests.tsx').split('id="previous"')[0];
   assert.equal(review.sha, source.sha);
   assert.notEqual(review.sha, data.candidate.sha);
-  assert.notEqual(review.e02.split('/').at(-1), String(data.e02.run));
+  assert.notEqual(desktop.e02.split('/').at(-1), String(data.e02.run));
   assert.ok(review.strictReadiness.startsWith(review.readiness + '/job/'));
-  assert.ok(currentChecks.includes('review.strictReadiness') && currentChecks.includes('review.e02'));
-  assert.ok(desktop.releaseUrl.endsWith('/releases/tag/v' + source.version));
+  assert.ok(currentChecks.includes('review.strictReadiness') && currentChecks.includes('review.manuscripts'));
+  assert.ok(currentChecks.includes('status.desktop.e02') && currentChecks.includes('status.desktop.sha'));
+  assert.doesNotMatch(currentChecks, /review\.e02|status\.android\.versionCode/);
+  assert.ok(desktop.releaseUrl.endsWith('/releases/tag/v' + desktop.version));
   assert.doesNotMatch(read('src/i18n/siteOrganization.ts'), /Stable 1\.0 has not|stabil 1\.0 még nem|stabile Version 1\.0 wurde noch nicht|Strict readiness was skipped/);
 });
 
@@ -95,9 +97,26 @@ test('public downloads use seven release assets and a checksum list, with distin
   assert.deepEqual(keys.sort(), Object.keys(desktop.assets).sort());
   assert.equal(new Set(Object.values(desktop.assets)).size, 8);
   assert.equal(desktop.assets.checksums, 'SHA256SUMS.txt');
-  assert.notEqual(android.versionCode, googlePlay.production.versionCode);
+  assert.notEqual(android.versionCode, googlePlay.bundle.versionCode);
   assert.notEqual(windowsStore.package.buildUrl, desktop.releaseUrl);
   assert.ok(page.includes('status.windowsStore.url') && page.includes('status.googlePlay.url'));
   assert.ok(page.includes('MicrosoftStoreBadge locale='));
   assert.doesNotMatch(page, /\/artifacts\/|\.expiresAt|\.internal\./);
+});
+
+test('web and store releases can move ahead without changing public GitHub assets', () => {
+  const {source, web, desktop, android, googlePlay, windowsStore} = JSON.parse(read('src/content/studio-status.json'));
+  assert.equal(web.version, source.version);
+  assert.equal(googlePlay.production.version, source.version);
+  assert.equal(windowsStore.package.studioVersion, source.version);
+  assert.equal(android.sha, desktop.sha);
+  const page = read('src/pages/studio.tsx');
+  assert.match(page, /<h1>Open Manuscript Studio \{status\.source\.version\}<\/h1>/);
+  assert.match(page, /c\.desktopTitle.*status\.desktop\.version/);
+  assert.match(page, /EXE \/ MSI.*status\.desktop\.windowsVersion/);
+  assert.doesNotMatch(page, /bundle\.versionCode|review\.apkVersionCode/);
+  const summary = read('src/components/StudioReleaseStatus/index.tsx');
+  assert.match(summary, /STUDIO_UPDATE_NOTES/);
+  assert.doesNotMatch(summary, /desktop\.publishedAt|desktop\.releaseUrl/);
+  assert.match(read('src/studioReleaseVersions.ts'), /availability === 'published'/);
 });

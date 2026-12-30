@@ -6,11 +6,22 @@ description: Wählen Sie das passende Paket und die Oberflächensprachen und beh
 
 # Studio installieren und aktualisieren
 
+## Neuerungen in Studio 1.0.1 {/* #studio-update */}
+
+**Speichern Sie jedes geöffnete Manuskript in einer eigenen `.omi`-Datei.** Sichern Sie vor dem Update Ihr Profil, Ihre Projekte, Scans und lokal trainierten Handschriftmodelle. Melden Sie sich danach mit demselben Konto an, öffnen Sie die Dateien und prüfen Sie Anmerkungen, Bilder und Verweise. Falls ein Manuskript fehlt, behalten Sie die Anwendungs- und Browserdaten und folgen Sie der [Anleitung zur Wiederherstellung](https://github.com/open-manuscript-initiative/open-manuscript-studio/blob/4e5c8b76fc08cb9ebc9d06218574094c49c10833/docs/office-recovery-validation.md#upgrading-from-studio-10).
+
+- Beim Schließen eines Tabs und beim Abmelden können Sie Änderungen speichern, verwerfen oder den Vorgang abbrechen. Schlägt das Speichern fehl, können Sie es erneut versuchen.
+- Studio trennt Wiederherstellungskopien nach Konto. Fehlende Bilder lassen sich aus einer geprüften Kopie desselben Manuskripts wiederherstellen. Neuere Textänderungen bleiben erhalten.
+- Beim Öffnen großer Word-Dateien berücksichtigt Studio die Größe des entpackten Inhalts. Die Wortzahl bleibt gleich, wenn Sie einen Absatz in ein Unterkapitel verschieben.
+- Der JATS-Export prüft auch Bilder in Unterkapiteln. Wenn ein OJS-Kommentar zu mehreren Textstellen passen könnte, können Sie ihn selbst zuordnen.
+
+## Download auswählen
+
 Wählen Sie Ihr System auf der [Downloadseite](/studio) und prüfen Sie die [Versionsnummer](/status). Die sieben Pakete der [Version 1.0.0](https://github.com/open-manuscript-initiative/open-manuscript-studio/releases/tag/v1.0.0) sind ohne GitHub-Konto verfügbar. Vergleichen Sie die SHA-256-Prüfsumme mit dem Eintrag in [SHA256SUMS.txt](https://github.com/open-manuscript-initiative/open-manuscript-studio/releases/download/v1.0.0/SHA256SUMS.txt). Die direkten Windows-Downloads (EXE und MSI) enthalten keine Authenticode-Signatur.
 
-Sichern Sie vor dem Update Manuskripte, Projekte, Scans und lokal trainierte Handschriftmodelle. Falls sich eine OMI-Datei nach einem früheren Speicherfehler nicht mehr öffnen ließ, behalten Sie das Original und öffnen Sie die Datei mit Studio 1.0.0. Speichern Sie eine Kopie und überprüfen Sie nach dem erneuten Öffnen Anmerkungen, Tabellen und Verweise. Studio prüft weiterhin die Integrität des Versionsverlaufs.
-
 Windows 11 x64 und Android ab Version 10 werden stabil unterstützt. Ubuntu 22.04/24.04 x64 und macOS bleiben in der Vorschau.
+
+Für Windows 11 x64 bietet der Microsoft Store Studio **1.0.1** als MSIX-Paket **1.0.16.0** an. Der direkte MSI-Download bleibt bei **1.0.15.0** (Studio 1.0.0).
 
 Aktualisieren Sie Installationen aus dem [Microsoft Store](https://apps.microsoft.com/detail/9n3m18z50vm5) direkt im Store. Die EXE- und MSI-Anleitungen gelten für direkte Downloads. Wählen Sie unter Linux das x64-AppImage oder das DEB-Paket und unter macOS das passende DMG für Apple Silicon oder Intel. Beachten Sie den [Teststand für iPhone und iPad](/docs/foundations/ios-ipados-studio).
 
@@ -30,6 +41,6 @@ Falls die Sprachinstallation fehlschlägt, prüfen Sie den freien Speicher und v
 
 ## Android aktualisieren
 
-Aktualisieren Sie Installationen aus [Google Play](https://play.google.com/store/apps/details?id=org.openmanuscript.studio) im Store. Studio 1.0.0 hat bei Google Play den Versionscode **7901** und als Universal-APK auf GitHub den Code **7500**. Bleiben Sie beim ursprünglichen Installationskanal.
+Bei [Google Play](https://play.google.com/store/apps/details?id=org.openmanuscript.studio) ist **1.0.1** verfügbar. Wenn Sie Studio dort installiert haben, aktualisieren Sie es auch dort. Die separate Universal-APK auf GitHub gehört zur Version **1.0.0** (7500).
 
 Testen Sie die Dateiauswahl mit der [GraphML-Anleitung](/docs/studio/research-projects#android-graphml). Zum Drucken ohne Internetverbindung siehe [Offline drucken](/docs/studio/publication-editor#offline-print).
