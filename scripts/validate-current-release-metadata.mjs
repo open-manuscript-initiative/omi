@@ -21,14 +21,14 @@ const checked = stamp => assert.ok(Date.parse(stamp) <= Date.parse(status.checke
 assert.match(source.sha, /^[a-f0-9]{40}$/);
 assert.equal(source.url, repo + '/tree/' + source.sha);
 assert.equal(review.sha, source.sha);
-for (const key of ['readiness', 'native', 'pkp', 'localTools', 'press', 'spec320', 'codeql', 'e02'])
+for (const key of ['readiness', 'native', 'pkp', 'localTools', 'press', 'spec320', 'codeql', 'manuscripts'])
   assert.match(review[key], build, key);
 for (const key of ['windows', 'android', 'containers', 'strictReadiness']) assert.match(review[key], job, key);
 for (const key of ['windows', 'android']) assert.ok(review[key].startsWith(review.native + '/job/'));
 assert.ok(review.strictReadiness.startsWith(review.readiness + '/job/'));
-assert.notEqual(review.e02, review.readiness);
-assert.equal(android.buildUrl, review.native);
-assert.equal(android.sha, review.sha);
+assert.ok(positive(review.apkVersionCode));
+assert.equal(web.version, source.version);
+assert.equal(status.ios.marketingVersion, source.version);
 assert.equal(web.sha, review.sha);
 assert.match(web.deploymentUrl, job);
 assert.equal(review.containers.split('/job/')[0], web.deploymentUrl.split('/job/')[0]);
@@ -40,7 +40,19 @@ assert.match(status.ios.webkitUrl, build);
 assert.ok(positive(status.ios.webkitChecks));
 
 assert.match(desktop.version, /^\d+\.\d+\.\d+$/, 'Direct downloads must use the stable release');
-for (const channel of [source, web, android]) assert.equal(channel.version, desktop.version);
+// The public APK, MSI and E02 checks belong to the tagged GitHub release.
+assert.match(desktop.sha, /^[a-f0-9]{40}$/);
+assert.match(desktop.native, build);
+assert.match(desktop.e02, build);
+assert.notEqual(desktop.e02, review.readiness);
+assert.match(desktop.windowsVersion, /^\d+\.\d+\.\d+\.0$/);
+assert.equal(android.buildUrl, desktop.native);
+assert.equal(android.sha, desktop.sha);
+assert.equal(android.version, desktop.version);
+if (source.version !== desktop.version) {
+  assert.notEqual(source.sha, desktop.sha);
+  assert.notEqual(review.native, desktop.native);
+}
 assert.equal(desktop.releaseUrl, repo + '/releases/tag/v' + desktop.version);
 checked(desktop.publishedAt);
 assert.ok((await read('README.md')).includes(desktop.releaseUrl));
@@ -58,16 +70,17 @@ assert.equal(desktop.assets.checksums, 'SHA256SUMS.txt');
 for (const key of Object.keys(desktop.assets))
   assert.ok(downloads.includes("studioDownload('" + key + "')"), 'Missing public download: ' + key);
 assert.doesNotMatch(downloads, /\/artifacts\/|expiresAt|desktop\.candidate/);
-const {production, marketCount, checkedAt} = status.googlePlay;
+const {production, bundle, marketCount, checkedAt} = status.googlePlay;
 assert.match(checkedAt, date);
 checked(checkedAt);
 assert.ok(positive(marketCount));
 assert.equal(production.version, source.version);
-assert.match(production.buildUrl, build);
-assert.match(production.submissionUrl, build);
-assert.notEqual(production.submissionUrl, production.buildUrl);
-assert.ok(positive(production.versionCode) && positive(android.versionCode));
-assert.ok(production.versionCode > android.versionCode, 'Play bundle and direct APK use distinct version codes');
+// An internal upload identifies the tested bundle, not the public Play version code.
+assert.equal(bundle.sha, source.sha);
+assert.match(bundle.buildUrl, build);
+assert.ok(positive(bundle.versionCode) && positive(android.versionCode));
+assert.ok(bundle.versionCode > review.apkVersionCode);
+assert.notEqual(bundle.versionCode, android.versionCode);
 assert.equal(status.googlePlay.url, 'https://play.google.com/store/apps/details?id=org.openmanuscript.studio');
 assert.ok(downloads.includes('<GooglePlayBadge locale={i18n.currentLocale} label={play.button} />'));
 assert.ok(downloads.includes('<Link to={status.googlePlay.url} className={styles.googlePlayBadge}>'));
@@ -77,14 +90,23 @@ assert.ok(downloads.includes('https://play.google.com/intl/en_us/badges/static/i
 assert.ok(downloads.includes('alt={label}'));
 for (const path of ['src/pages/studio.tsx', 'src/components/CurrentStudioStatus/index.tsx']) {
   const page = await read(path);
-  for (const field of ['windowsStore.package.version', 'windowsStore.url', 'ios.webkitUrl',
-    'candidateReview.containers', 'googlePlay.production.version', 'googlePlay.production.versionCode', 'android.versionCode'])
+  assert.ok(page.includes('windowsStoreVersion') && page.includes('c.storeUpdate'));
+  assert.doesNotMatch(page, /googlePlay\.bundle|candidateReview\.apkVersionCode/);
+  for (const field of ['windowsStore.package.buildUrl', 'windowsStore.url', 'ios.webkitUrl',
+    'candidateReview.containers', 'googlePlay.production.version', 'android.versionCode'])
     assert.ok(page.includes('status.' + field), path + ': missing ' + field);
 }
 // The package number identifies the submitted MSIX. Its build date cannot establish a Store publication date.
 const msix = status.windowsStore.package;
 assert.match(msix.version, /^\d+\.\d+\.\d+\.0$/);
-assert.equal(desktop.windowsVersion, msix.version);
+assert.equal(msix.studioVersion, source.version);
+assert.equal(msix.sha, source.sha);
+assert.ok(['submitted', 'published'].includes(msix.availability));
+if (msix.availability === 'published') {
+  assert.match(msix.verifiedAt, date);
+  checked(msix.verifiedAt);
+  assert.ok(msix.verifiedAt >= msix.submittedAt);
+}
 assert.match(msix.submittedAt, date);
 checked(msix.submittedAt);
 assert.match(msix.buildUrl, build);
@@ -107,7 +129,7 @@ for (const platform of ['ojs', 'omp']) {
   );
 }
 const derivedVersions = await read('src/studioReleaseVersions.ts');
-for (const identity of ['desktop.releaseUrl', 'desktop.version', 'desktop.assets'])
+for (const identity of ['windowsStore.package.studioVersion', 'windowsStore.package.version', 'windowsStore.package.availability', 'desktop.version', 'desktop.assets'])
   assert.ok(derivedVersions.includes('status.' + identity), 'Missing shared identity: ' + identity);
 assert.ok(derivedVersions.includes(repo + '/releases/download/v${status.desktop.version}'));
 const compact = await read('src/components/StudioReleaseStatus/index.tsx');
@@ -236,6 +258,9 @@ for (const locale of ['en', 'hu', 'de']) {
       ? 'docs'
       : `i18n/${locale}/docusaurus-plugin-content-docs/current`;
   const guide = await read(`${root}/studio/installation-and-updates.md`);
+  assert.ok(guide.includes('{/* #studio-update */}') && guide.includes(source.version), locale);
+  assert.ok(guide.includes(desktop.releaseUrl) && guide.includes(String(android.versionCode)), locale);
+  assert.ok(guide.includes(msix.version) && guide.includes(desktop.windowsVersion), locale);
   for (const [doc, anchor] of [['publication-editor', 'offline-print'], ['research-projects', 'android-graphml']]) {
     assert.ok(guide.includes(`/docs/studio/${doc}#${anchor}`));
     assert.ok((await read(`${root}/studio/${doc}.md`)).includes(`{/* #${anchor} */}`));

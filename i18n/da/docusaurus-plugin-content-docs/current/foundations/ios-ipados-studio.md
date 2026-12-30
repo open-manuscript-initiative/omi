@@ -24,7 +24,7 @@ Open Manuscript Studio bruger den samme applikationskerne fra React/TypeScript, 
 
 ## Nuværende status
 
-**Eksperimentel.** [WebKit-testene](https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/52279514076) bestod for iPhone og iPad i stående format og for iPad i liggende format. De kontrollerer login, redigering af manuskripter og vandret overløb på Linux. Simulatorversionen bygges separat på macOS efter en tidsplan eller efter anmodning. Udgivelse i App Store kræver yderligere kontrol af enheder og signering.
+**Eksperimentel.** [WebKit-testene](https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/52817063043) bestod for iPhone og iPad i stående format og for iPad i liggende format. De kontrollerer login, redigering af manuskripter og vandret overløb på Linux. Simulatorversionen bygges separat på macOS efter en tidsplan eller efter anmodning. Udgivelse i App Store kræver yderligere kontrol af enheder og signering.
 
 Nuværende udviklingsstatus:
 
@@ -41,9 +41,9 @@ Metadataene for iOS App Store-pakken anvender et Apple-kompatibelt par beståend
 |---|---|
 | Bundle-identifikator | `org.openmanuscript.studio` |
 | Minimumskrav til platform | iOS/iPadOS 14.0 |
-| Kort version i App Store | `1.0.0` |
-| App Store-buildnummer | `41` |
-| Studio-udviklingsserie | `1.0.0` |
+| Kort version i App Store | `1.0.1` |
+| App Store-buildnummer | `42` |
+| Studio-udviklingsserie | `1.0.1` |
 
 Apples korte version/build-nummerering er metadata om pakken. Det ændrer ikke versionen af skemaet »OMI« og opretter heller ikke en separat linje for iOS-dokumentkompatibilitet.
 

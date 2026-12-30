@@ -24,7 +24,7 @@ Open Manuscript Studio uses the same React/TypeScript application core, OMI manu
 
 ## Current status
 
-**Experimental.** The [WebKit tests](https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/52279514076) passed for the iPhone and iPad in portrait mode and the iPad in landscape mode. They check sign-in, manuscript editing and horizontal overflow on Linux. Native simulator builds run separately on macOS, on a schedule or by request. Public App Store distribution requires additional device and signing checks.
+**Experimental.** The [WebKit tests](https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/52817063043) passed for the iPhone and iPad in portrait mode and the iPad in landscape mode. They check sign-in, manuscript editing and horizontal overflow on Linux. Native simulator builds run separately on macOS, on a schedule or by request. Public App Store distribution requires additional device and signing checks.
 
 Current development status:
 
@@ -41,9 +41,9 @@ The iOS App Store bundle metadata uses an Apple-compatible short version/build p
 |---|---|
 | Bundle identifier | `org.openmanuscript.studio` |
 | Minimum platform | iOS/iPadOS 14.0 |
-| App Store short version | `1.0.0` |
-| App Store build number | `41` |
-| Studio release | `1.0.0` |
+| App Store short version | `1.0.1` |
+| App Store build number | `42` |
+| Studio release | `1.0.1` |
 
 The Apple short version/build numbering is packaging metadata. It does not change the OMI schema version or create a separate iOS document compatibility line.
 

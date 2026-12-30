@@ -7,7 +7,7 @@ import {getSiteOrganization} from '../i18n/siteOrganization';
 import {getTechnicalTestCopy} from '../i18n/technicalTests.mjs';
 import {getGooglePlayCopy} from '../i18n/googlePlay';
 import status from '../content/studio-status.json';
-import {studioDownload} from '../studioReleaseVersions';
+import {studioDownload, windowsStoreVersion} from '../studioReleaseVersions';
 import StudioReleaseStatus from '../components/StudioReleaseStatus';
 import PkpSupportStatus from '../components/PkpSupportStatus';
 import styles from './studio.module.css';
@@ -117,7 +117,7 @@ export default function StudioDownloads() {
             className={styles.icon}
           />
           <p className={styles.kicker}>Open Manuscript Initiative</p>
-          <h1>Open Manuscript Studio {status.desktop.version}</h1>
+          <h1>Open Manuscript Studio {status.source.version}</h1>
           <p className={styles.lead}>{c.downloadIntro}</p>
           <div className={styles.actions}>
             <Link
@@ -140,7 +140,7 @@ export default function StudioDownloads() {
             <h2>{c.channels}</h2>
             <div className={styles.grid}>
               <DownloadCard
-                title={`Android · Google Play · ${status.googlePlay.production.version} (${status.googlePlay.production.versionCode})`}
+                title={`Android · Google Play · ${status.googlePlay.production.version}`}
                 description={`${c.playProduction} · ${play.detail}`}>
                 <GooglePlayBadge locale={i18n.currentLocale} label={play.button} />
                 <Link to={status.googlePlay.url}>{play.button}</Link>
@@ -148,11 +148,11 @@ export default function StudioDownloads() {
                 <Link to="/android-test">{extra.test}</Link>
               </DownloadCard>
               <DownloadCard
-                title={`${c.store} · Windows x64`}
-                description={c.storeDetail}>
+                title={`${c.store} · ${windowsStoreVersion}`}
+                description={`${c.storeUpdate} · Windows 11 x64. ${c.storeDetail}`}>
                 <MicrosoftStoreBadge locale={i18n.currentLocale} />
                 <Link to={status.windowsStore.url}>{c.storeButton}</Link>
-                <Link to={status.windowsStore.package.buildUrl}>{c.storePackage} · {status.windowsStore.package.version}</Link>
+                <Link to={status.windowsStore.package.buildUrl}>{c.storePackage}</Link>
                 <Link to="/docs/governance/code-signing-policy">
                   {c.signing}
                 </Link>
@@ -163,7 +163,7 @@ export default function StudioDownloads() {
         <section className={styles.section}>
           <div className={styles.container}>
             <h2>
-              {c.desktopTitle} · {status.desktop.version}
+              {c.desktopTitle} · GitHub · {status.desktop.version}
             </h2>
             <p>{c.desktopDetail}</p>
             <p>{c.checksumHint} <Link to={studioDownload('checksums')}>SHA256SUMS.txt</Link></p>
@@ -209,7 +209,7 @@ export default function StudioDownloads() {
               </DownloadCard>
             </div>
             <p className="margin-top--lg">
-              <Link to={status.desktop.releaseUrl}>{c.releaseNotes}</Link> ·{' '}
+              <Link to={status.desktop.releaseUrl}>{c.releaseNotes} · {status.desktop.version}</Link> ·{' '}
               <Link to="/archive">{c.archive}</Link>
             </p>
           </div>

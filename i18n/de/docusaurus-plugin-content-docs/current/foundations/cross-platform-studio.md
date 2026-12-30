@@ -24,7 +24,7 @@ Das Projekt unterhält keine separaten Anwendungen für jedes Betriebssystem. St
 
 Google Play aktualisiert die dort installierte App. Die signierte Universal-APK auf GitHub ist ein separater Download der Version 1.0.0. Beide verwenden die Android-Systemauswahl für Dokumente.
 
-Die [WebKit-Tests](https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/52279514076) waren für iPhone und iPad im Hochformat sowie für das iPad im Querformat erfolgreich. Sie prüfen unter Linux die Anmeldung, die Manuskriptbearbeitung und das Seitenlayout auf horizontalen Überlauf. Native Simulator-Builds laufen separat auf macOS nach Zeitplan oder auf Anforderung. Die Veröffentlichung im App Store erfordert weitere Geräte- und Signaturprüfungen.
+Die [WebKit-Tests](https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/52817063043) waren für iPhone und iPad im Hochformat sowie für das iPad im Querformat erfolgreich. Sie prüfen unter Linux die Anmeldung, die Manuskriptbearbeitung und das Seitenlayout auf horizontalen Überlauf. Native Simulator-Builds laufen separat auf macOS nach Zeitplan oder auf Anforderung. Die Veröffentlichung im App Store erfordert weitere Geräte- und Signaturprüfungen.
 
 ## Ein Studio-Kern
 

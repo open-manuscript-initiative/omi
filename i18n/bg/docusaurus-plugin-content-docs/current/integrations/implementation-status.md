@@ -6,7 +6,7 @@ description: Текущо състояние на внедряването на 
 
 # Статус на внедряването на интеграцията
 
-[Текущи версии](/status) · [OJS 1.16.0](/docs/integrations/ojs-plugin) · [OMP 1.9.0 (Preview)](/docs/integrations/omp-plugin) · [3.5.0-4 – 3.5.0-7 · CI](https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/52279514006)
+[Текущи версии](/status) · [OJS 1.16.0](/docs/integrations/ojs-plugin) · [OMP 1.9.0 (Preview)](/docs/integrations/omp-plugin) · [3.5.0-4 – 3.5.0-7 · CI](https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/52817062554)
 
 **Обхват:** Референтна реализация на Open Manuscript Studio  
 **Правова основа:** Информативен доклад за прилагането; спецификациите за интегриране запазват нормативния си характер, където това е приложимо.

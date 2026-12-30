@@ -23,10 +23,10 @@ export default function TechnicalTestsPage() {
     ['Web + API · amd64 / arm64', review.containers, status.web.sha.slice(0, 7)],
     ['Windows · Linux · macOS', review.native, c.nativeResult],
     ['Windows · MSIX x64', store.buildUrl, `${store.version} · ${t.msixChecks} · ${store.checks.packaging} / ${store.checks.receiver} / ${store.checks.native}`],
-    ['Android · APK', review.android, String(status.android.versionCode)],
-    ['Google Play · AAB', status.googlePlay.production.buildUrl, String(status.googlePlay.production.versionCode)],
+    ['Android · APK', review.android, String(review.apkVersionCode)],
+    ['Android · AAB', status.googlePlay.bundle.buildUrl, String(status.googlePlay.bundle.versionCode)],
     [t.workflows.readiness[0], review.strictReadiness, review.sha.slice(0, 7)],
-    [t.e02, review.e02, c.e02Summary],
+    ['DOCX · Chromium', review.manuscripts, c.manuscriptChecks],
     ['iOS / iPadOS · WebKit', status.ios.webkitUrl, `${status.ios.webkitChecks} · iPhone 13 · iPad (7) · Linux`],
     ['OJS / OMP', review.pkp, c.pkpResult],
     [t.tools, review.localTools, c.toolsResult],
@@ -82,6 +82,10 @@ export default function TechnicalTestsPage() {
             <aside className={styles.notice}>
               <p>{c.readinessResult}</p>
               <a href={review.readiness}>1.0 Readiness</a> · <Link to="/status">{t.status}</Link>
+              <p>
+                <a href={status.desktop.releaseUrl}>{c.desktopTitle} · {status.desktop.version}</a>
+                {' · '}<a href={status.desktop.e02}>E02 · {status.desktop.sha.slice(0, 7)}</a> · {c.e02Summary}
+              </p>
             </aside>
           </section>
 
