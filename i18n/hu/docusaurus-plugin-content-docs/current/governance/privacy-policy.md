@@ -39,7 +39,7 @@ a mentések kezelését és az indokolt kivételeket. A tudományos
 publikálás, lektorálás és szerkesztői döntések eredetkövetési adatai
 nem tartoznak e rutinszerű törlésbe; rájuk külön megőrzési rend szükséges.
 
-## Külső azonosítószolgáltatók (ORCID, Google, Microsoft)
+## Külső azonosítószolgáltatók
 
 A külső belépés választható, és csak az adott szerveren engedélyezett
 szolgáltatóknál jelenik meg. Az ORCID a `openid` jogosultsággal az
@@ -63,6 +63,17 @@ Tájékoztatók: [ORCID](https://info.orcid.org/privacy-policy/),
 [Microsoft](https://www.microsoft.com/en-us/privacy/privacystatement).
 Az adatkezelőnek a ténylegesen bekapcsolt szolgáltatókat és szükséges
 adattovábbítási garanciákat külön meg kell neveznie.
+
+A GitHub és az opcionális Apple, Facebook, LinkedIn, Discord, GitLab és X
+személyes belépés a kibocsátót és a tartós fiókazonosítót, valamint ha elérhető,
+a nevet és a hitelesített e-mail-címet használja. Facebook és X nem kér e-mailt,
+és előzetes kapcsolást igényel meglévő fiókhoz. A Stúdió egyszer használatos
+belépési kódot vált be, külső jelszót nem kap; a személyes belépés hozzáférési
+és frissítési tokenjeit nem tárolja. Ezek a hitelesítők nem igazolnak tudományos
+szerzőséget, repository-hozzáférést, intézményi vagy bírálati jogosultságot.
+A kiválasztott szerver ellenőrzött tájékoztatójának aktiválás előtt meg kell
+neveznie a tényleges szolgáltatókat, adatkezelési célokat, címzetteket,
+megőrzést és a nemzetközi adattovábbítás garanciáit.
 
 ## Adatok és külső szolgáltatások
 

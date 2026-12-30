@@ -39,7 +39,7 @@ they actually apply, its legal basis, backup handling and any justified exceptio
 The task does not delete scientific publication, editorial or peer-review evidence;
 those categories require separate policies.
 
-## External identity providers (ORCID, Google and Microsoft)
+## External identity providers
 
 External sign-in is optional and only applies if enabled on the selected Studio
 server. ORCID uses the OpenID Connect `openid` scope to verify an ORCID iD;
@@ -63,6 +63,16 @@ receives. No blanket disclaimer can waive that responsibility. See
 [Microsoft privacy](https://www.microsoft.com/en-us/privacy/privacystatement).
 The operator must disclose which providers are enabled and provide an
 appropriate contact for rights requests.
+
+GitHub and the optional personal providers Apple, Facebook, LinkedIn, Discord,
+GitLab and X use the provider issuer and stable account identifier, name and
+verified email when supplied. Facebook and X do not request email and require
+linking to an existing account first. Studio uses one-time authorization codes,
+not external passwords, and does not retain access or refresh tokens from
+personal sign-in. These credentials confer no scholarly authorship, repository
+access or institutional/review authority. The selected server's reviewed notice
+must disclose the actually enabled providers and applicable recipients, purposes,
+retention and international-transfer safeguards before activation.
 
 ## Data and network-backed features
 
