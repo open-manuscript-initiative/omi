@@ -17,13 +17,24 @@ proposing normative changes. A test path only records a changed file.
 The OMI workflow checks Studio main twice an hour or when dispatched on main.
 The accepted JSON `through` is the last processed Studio commit. Each first-parent
 step is compared separately. Unmerged proposals accumulate from that same cursor.
-A changed history or stale OMI head stops the update. Inspect the history before
+If OMI main advances before publication, a scheduled run records a notice and
+writes nothing. The next schedule assesses the new main. A manual run fails
+in this case. Start a new run on main instead of retrying the old job.
+Changed Studio history still stops the update. Inspect the history before
 changing the cursor. Do not reset a branch over manual edits.
 
-Only the proposal job can write. It uses the OMI repository token and needs
-contents and pull-request write access plus the repository setting
-**Actions → General → Allow GitHub Actions to create and approve pull requests**.
-If PR creation is disabled, use the comparison link in the job summary.
+Only the proposal job can write. It uses the OMI repository token with contents
+and pull-request write access. GitHub also controls automatic PR creation under
+**Settings → Actions → General → Workflow permissions → Allow GitHub Actions to create and approve pull requests**.
+Organization policy may restrict that setting.
+
+If GitHub explicitly denies PR creation under this policy, the job issues a
+warning and links to the prepared branch in the job summary. Follow the link,
+check that only the generated JSON changes and open a PR against main. This
+works with the existing permissions. A later sync can update that same PR.
+An identical retry reuses the prepared commit. Other API errors, including
+unrecognized 403 responses, rate limits and failed PR updates, still fail the job.
+
 The workflow never approves or merges. Approve pending checks if requested.
 Merge the proposed JSON to refresh the matrix and advance the cursor. Git history
 preserves prior intervals. Rejecting a PR alone does not advance the cursor.

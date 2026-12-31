@@ -1,12 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, rmSync, writeFileSync, renameSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync, renameSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { assess, scan, routes, snapshot, summary } from '../scripts/studio-spec-impact.mjs';
-import { publish } from '../scripts/publish-studio-spec.mjs';
+import { github, publish, publicationSummary } from '../scripts/publish-studio-spec.mjs';
 
 const base = '1'.repeat(40);
 const head = '2'.repeat(40);
@@ -121,6 +121,70 @@ test('a stale base, manual edit or missing permission fails visibly', async () =
   await publish(api, main, base, first);
   await assert.rejects(publish(api, main, base, JSON.stringify(await report(['b']))), /edited/);
   await assert.rejects(publish(fixture({ reject: true }).api, main, base, first), /Forbidden/);
+});
+
+test('superseded schedules do not write, and a fresh run can still open the PR', async () => {
+  const { api, writes } = fixture();
+  const content = JSON.stringify(await report(['a']));
+  const scheduled = { scheduled: true };
+  const stale = await publish(api, head, base, content, scheduled);
+  assert.equal(stale.outcome, 'superseded');
+  assert.match(publicationSummary(stale), /No changes were written/);
+  await assert.rejects(publish(async () => ({ object: {} }), main, base, content, scheduled), /Invalid OMI/);
+  await assert.rejects(publish(api, head, head, content, scheduled), /interval/);
+  assert.deepEqual(writes, []);
+  assert.equal((await publish(api, main, base, content, scheduled)).number, 42);
+});
+
+const policyDenial = 'GitHub Actions is not permitted to create or approve pull requests.';
+
+test('a PR creation policy refusal leaves a reviewable branch and retries without another commit', async t => {
+  const { api, writes } = fixture();
+  const content = JSON.stringify(await report(['a']));
+  t.mock.method(globalThis, 'fetch', async (url, options) => {
+    assert.equal(url, 'https://api.github.com/repos/open-manuscript-initiative/omi/pulls');
+    assert.equal(options.method, 'POST');
+    return Response.json({ message: policyDenial }, { status: 403 });
+  });
+  const restricted = (path, ...args) => (path === 'pulls' ? github : api)(path, ...args);
+  const result = await publish(restricted, main, base, content, { scheduled: true });
+  assert.equal(result.outcome, 'manual');
+  const message = publicationSummary(result);
+  assert.ok(message.includes('https://github.com/open-manuscript-initiative/omi/compare/main...automation/studio-spec-' + base.slice(0, 16)));
+  assert.doesNotMatch(message, /PR #|undefined/);
+  assert.deepEqual(writes.map(w => w.path), ['git/refs', 'contents/' + snapshot]);
+  const opened = await publish(api, main, base, content);
+  assert.equal(opened.number, 42);
+  assert.match(publicationSummary({ ...opened, html_url: 'https://example.org/42' }), /PR #42/);
+  assert.deepEqual(writes.map(w => w.path), ['git/refs', 'contents/' + snapshot, 'pulls']);
+});
+
+test('unrelated API failures and rate limits cannot be reported as a manual handoff', async t => {
+  const content = JSON.stringify(await report(['a']));
+  const { api } = fixture();
+  const dir = mkdtempSync(join(tmpdir(), 'spec-summary-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const summaryFile = join(dir, 'summary.md');
+  let response;
+  t.mock.method(globalThis, 'fetch', async () => response);
+  const restricted = (path, ...args) => (path === 'pulls' ? github : api)(path, ...args);
+  for (const [status, message, headers] of [
+    [403, 'Resource not accessible by integration'], [403, 'API rate limit exceeded'],
+    [403, policyDenial, { 'retry-after': '60' }], [403, policyDenial, { 'x-ratelimit-remaining': '0' }],
+    [422, policyDenial], [500, policyDenial], [403, null],
+  ]) {
+    response = message ? Response.json({ message }, { status, headers }) : new Response('invalid', { status });
+    await assert.rejects(publish(restricted, main, base, content, { scheduled: true, summaryFile }),
+      { message: 'POST pulls returned ' + status });
+  }
+  const message = readFileSync(summaryFile, 'utf8');
+  assert.match(message, /PR creation failed.*compare\/main\.\.\.automation/);
+  assert.doesNotMatch(message, /Resource not accessible|rate limit|not permitted/);
+  assert.throws(() => publicationSummary({}), /Invalid review PR response/);
+  for (const [method, path] of [['PUT', 'contents/' + snapshot], ['PATCH', 'pulls/42'], ['GET', 'pulls']]) {
+    response = Response.json({ message: policyDenial }, { status: 403 });
+    await assert.rejects(github(path, undefined, method), { constructor: Error, message: method + ' ' + path + ' returned 403' });
+  }
 });
 
 test('reviewed sources contribute candidate requirements separately from diff references', async () => {
