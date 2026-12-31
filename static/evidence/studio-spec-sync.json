@@ -1,7 +1,7 @@
 {
   "format": 1,
   "from": "017d751ddaae2b9f07ce58ba32c15767ec62fdb8",
-  "through": "ec7b62def618da81f9906382fa163735dd868928",
+  "through": "de35c2691eb4616aa30c25d5f002e143247c2ac2",
   "revisions": [
     {
       "commit": "d0706a4cca4786c0fdb0dda267faf93e208cb80a",
@@ -58,6 +58,51 @@
         ".github/workflows/ci.yml",
         "deployment/README.md",
         "tests/build-deployment-image.test.sh"
+      ],
+      "unknown": []
+    },
+    {
+      "commit": "e0fcbb228f438967ba3a3afab5169d3e9b502a37",
+      "files": 13,
+      "unmatched": [
+        "src/i18n/pythonDebugger.ts",
+        "src/i18n/terminalSync.ts"
+      ],
+      "unknown": []
+    },
+    {
+      "commit": "97c5264e80dee9d879a50c44515e67def2d4ff7a",
+      "files": 15,
+      "unmatched": [
+        "src/i18n/pythonDebugger.ts",
+        "src/i18n/terminalSync.ts"
+      ],
+      "unknown": []
+    },
+    {
+      "commit": "82467442dda90b2d12cbda38f7d975661240a36a",
+      "files": 20,
+      "unmatched": [
+        "e2e/code-checks.spec.ts",
+        "src/i18n/pythonDebugger.ts",
+        "src/i18n/terminalSync.ts"
+      ],
+      "unknown": []
+    },
+    {
+      "commit": "de35c2691eb4616aa30c25d5f002e143247c2ac2",
+      "files": 22,
+      "unmatched": [
+        "scripts/code-tools/README.md",
+        "scripts/code-tools/bridge.mjs",
+        "scripts/code-tools/guest.mjs",
+        "scripts/code-tools/terminal-check.mjs",
+        "scripts/code-tools/terminal-files.py",
+        "scripts/code-tools/terminal-transfer.mjs",
+        "scripts/code-tools/terminal.mjs",
+        "src/i18n/pythonDebugger.ts",
+        "src/i18n/terminalSync.ts",
+        "tests/code-tools.test.mjs"
       ],
       "unknown": []
     }
@@ -198,6 +243,16 @@
           "via": [
             "OMI-SPEC-100"
           ]
+        },
+        {
+          "commit": "de35c2691eb4616aa30c25d5f002e143247c2ac2",
+          "paths": [
+            "src/components/code/DebugHistory.tsx",
+            "src/components/code/runtime/debugHistory.ts"
+          ],
+          "references": [],
+          "tests": [],
+          "candidates": []
         }
       ]
     },
@@ -211,6 +266,12 @@
           "commit": "8da97d0e3f4b5e576e37464001d1edf734f8ae00",
           "via": [
             "OMI-SPEC-100"
+          ]
+        },
+        {
+          "commit": "de35c2691eb4616aa30c25d5f002e143247c2ac2",
+          "via": [
+            "OMI-SPEC-160"
           ]
         }
       ]
@@ -255,6 +316,12 @@
           "via": [
             "OMI-SPEC-100"
           ]
+        },
+        {
+          "commit": "de35c2691eb4616aa30c25d5f002e143247c2ac2",
+          "via": [
+            "OMI-SPEC-160"
+          ]
         }
       ]
     },
@@ -268,6 +335,12 @@
           "commit": "8da97d0e3f4b5e576e37464001d1edf734f8ae00",
           "via": [
             "OMI-SPEC-130"
+          ]
+        },
+        {
+          "commit": "de35c2691eb4616aa30c25d5f002e143247c2ac2",
+          "via": [
+            "OMI-SPEC-160"
           ]
         }
       ]
@@ -415,6 +488,64 @@
           "via": [
             "OMI-SPEC-230"
           ]
+        },
+        {
+          "commit": "e0fcbb228f438967ba3a3afab5169d3e9b502a37",
+          "paths": [
+            "src/components/code/runtime/debugInspection.ts",
+            "src/components/code/runtime/terminalFiles.ts",
+            "tests/local-code-execution.test.ts"
+          ],
+          "references": [],
+          "tests": [
+            "tests/local-code-execution.test.ts"
+          ],
+          "candidates": []
+        },
+        {
+          "commit": "97c5264e80dee9d879a50c44515e67def2d4ff7a",
+          "paths": [
+            "src/components/code/runtime/debugInspection.ts",
+            "src/components/code/runtime/debugRules.ts",
+            "src/components/code/runtime/terminalChanges.ts",
+            "tests/local-code-execution.test.ts"
+          ],
+          "references": [],
+          "tests": [
+            "tests/local-code-execution.test.ts"
+          ],
+          "candidates": []
+        },
+        {
+          "commit": "82467442dda90b2d12cbda38f7d975661240a36a",
+          "paths": [
+            "src/components/code/runtime/debugCursor.ts",
+            "src/components/code/runtime/debugFrames.ts",
+            "src/components/code/runtime/debugRules.ts",
+            "src/components/code/runtime/live.worker.ts",
+            "src/components/code/runtime/terminalChanges.ts",
+            "tests/local-code-execution.test.ts"
+          ],
+          "references": [],
+          "tests": [
+            "tests/local-code-execution.test.ts"
+          ],
+          "candidates": []
+        },
+        {
+          "commit": "de35c2691eb4616aa30c25d5f002e143247c2ac2",
+          "paths": [
+            "src/components/code/runtime/debugHistory.ts",
+            "src/components/code/runtime/terminalChanges.ts",
+            "src/components/code/runtime/terminalFiles.ts",
+            "src/components/code/runtime/toolchain.ts",
+            "tests/local-code-execution.test.ts"
+          ],
+          "references": [],
+          "tests": [
+            "tests/local-code-execution.test.ts"
+          ],
+          "candidates": []
         }
       ]
     },
@@ -438,6 +569,12 @@
           "references": [],
           "tests": [],
           "candidates": []
+        },
+        {
+          "commit": "de35c2691eb4616aa30c25d5f002e143247c2ac2",
+          "via": [
+            "OMI-SPEC-160"
+          ]
         }
       ]
     },
@@ -556,6 +693,95 @@
           "references": [],
           "tests": [
             "tests/ojs-issue-project.test.ts"
+          ],
+          "candidates": []
+        },
+        {
+          "commit": "e0fcbb228f438967ba3a3afab5169d3e9b502a37",
+          "paths": [
+            "docs/code-editor.hu.md",
+            "e2e/code-editor.spec.ts",
+            "src/components/code/CodeEditor.css",
+            "src/components/code/CodeEditor.tsx",
+            "src/components/code/InteractiveDebugger.tsx",
+            "src/components/code/TerminalMerge.tsx",
+            "src/components/code/TerminalSync.tsx",
+            "src/components/code/checks/debugGutter.ts",
+            "src/components/code/runtime/debugInspection.ts",
+            "src/components/code/runtime/terminalFiles.ts"
+          ],
+          "references": [],
+          "tests": [
+            "e2e/code-editor.spec.ts"
+          ],
+          "candidates": []
+        },
+        {
+          "commit": "97c5264e80dee9d879a50c44515e67def2d4ff7a",
+          "paths": [
+            "docs/code-editor.hu.md",
+            "e2e/code-editor.spec.ts",
+            "src/components/code/CodeEditor.css",
+            "src/components/code/CodeEditor.tsx",
+            "src/components/code/InteractiveDebugger.tsx",
+            "src/components/code/TerminalChanges.tsx",
+            "src/components/code/TerminalSync.tsx",
+            "src/components/code/checks/BreakpointRows.tsx",
+            "src/components/code/checks/TracePanel.tsx",
+            "src/components/code/runtime/debugInspection.ts",
+            "src/components/code/runtime/debugRules.ts",
+            "src/components/code/runtime/terminalChanges.ts"
+          ],
+          "references": [],
+          "tests": [
+            "e2e/code-editor.spec.ts"
+          ],
+          "candidates": []
+        },
+        {
+          "commit": "82467442dda90b2d12cbda38f7d975661240a36a",
+          "paths": [
+            "docs/code-editor.hu.md",
+            "e2e/code-editor.spec.ts",
+            "src/components/code/CodeEditor.tsx",
+            "src/components/code/InteractiveDebugger.tsx",
+            "src/components/code/TerminalChanges.tsx",
+            "src/components/code/TerminalSync.tsx",
+            "src/components/code/checks/BreakpointRows.tsx",
+            "src/components/code/checks/TracePanel.tsx",
+            "src/components/code/checks/breakpoints.ts",
+            "src/components/code/checks/codeChecks.css",
+            "src/components/code/runtime/debugCursor.ts",
+            "src/components/code/runtime/debugFrames.ts",
+            "src/components/code/runtime/debugRules.ts",
+            "src/components/code/runtime/live.worker.ts",
+            "src/components/code/runtime/terminalChanges.ts",
+            "src/i18n/projectTools.ts"
+          ],
+          "references": [],
+          "tests": [
+            "e2e/code-editor.spec.ts"
+          ],
+          "candidates": []
+        },
+        {
+          "commit": "de35c2691eb4616aa30c25d5f002e143247c2ac2",
+          "paths": [
+            "docs/code-editor.hu.md",
+            "e2e/code-editor.spec.ts",
+            "src/components/code/CodeEditor.css",
+            "src/components/code/DebugHistory.tsx",
+            "src/components/code/InteractiveDebugger.tsx",
+            "src/components/code/TerminalSync.tsx",
+            "src/components/code/TerminalWatch.tsx",
+            "src/components/code/runtime/debugHistory.ts",
+            "src/components/code/runtime/terminalChanges.ts",
+            "src/components/code/runtime/terminalFiles.ts",
+            "src/components/code/runtime/toolchain.ts"
+          ],
+          "references": [],
+          "tests": [
+            "e2e/code-editor.spec.ts"
           ],
           "candidates": []
         }
