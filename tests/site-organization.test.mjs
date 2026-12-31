@@ -112,3 +112,24 @@ test('research guides keep every module in one table and expose the same workflo
     }
   }
 });
+
+test('footer share controls wait for the committed route on first load and navigation', async (t) => {
+  const share = await import('../src/client/socialShare.js');
+  const frames = [];
+  const original = Object.getOwnPropertyDescriptor(globalThis, 'window');
+  t.after(() => {
+    if (original) Object.defineProperty(globalThis, 'window', original);
+    else delete globalThis.window;
+  });
+  globalThis.window = {requestAnimationFrame: (fn) => frames.push(fn)};
+  let previousLocation = null;
+  for (const pathname of ['/', '/studio/']) {
+    const location = {pathname};
+    share.onRouteUpdate?.({previousLocation, location});
+    assert.equal(frames.length, 0, 'React still owns the server-rendered or previous footer');
+    share.onRouteDidUpdate({previousLocation, location});
+    assert.equal(frames.length, 1);
+    assert.equal(typeof frames.shift(), 'function');
+    previousLocation = location;
+  }
+});
