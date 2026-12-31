@@ -156,3 +156,68 @@ test('Cheerio adapter and raw HAST processing work with the patched parser', asy
   assert.equal(result.children[0].children[0].value, 'Árvíztűrő & 🔎');
   assert.doesNotThrow(() => raw(root('<p>' + malformed + '</p>')));
 });
+
+test('all YAML and WebSocket consumers resolve patched, compatible releases', () => {
+  const require = createRequire(import.meta.url);
+  const { packages } = require('../package-lock.json');
+  const versions = name => Object.entries(packages)
+    .filter(([path, pkg]) => !pkg.link && (pkg.name ?? path.split('node_modules/').at(-1)) === name)
+    .map(([, pkg]) => pkg.version).sort();
+  assert.deepEqual(versions('js-yaml'), ['4.3.3']);
+  assert.deepEqual(versions('ws'), ['7.5.16', '8.23.4']);
+  for (const [consumer, version] of [['webpack-bundle-analyzer', '7.5.16'], ['webpack-dev-server', '8.23.4']]) {
+    const fromConsumer = createRequire(require.resolve(consumer));
+    assert.equal(fromConsumer('ws/package.json').version, version);
+    assert.equal(typeof fromConsumer('ws').Server, 'function');
+  }
+  for (const consumer of ['@11ty/gray-matter', '@docusaurus/utils', '@docusaurus/plugin-content-docs',
+    '@docusaurus/utils-validation', 'cosmiconfig']) {
+    const fromConsumer = createRequire(require.resolve(consumer));
+    assert.equal(fromConsumer('js-yaml/package.json').version, '4.3.3');
+    assert.deepEqual(fromConsumer('js-yaml').load('title: Kézirat'), { title: 'Kézirat' });
+  }
+});
+
+test('both HTML consumers use the local SWC adapter without any registry minifier copies', async () => {
+  const require = createRequire(import.meta.url);
+  const { packages } = require('../package-lock.json');
+  const implementations = Object.entries(packages)
+    .filter(([path, pkg]) => path.endsWith('/node_modules/html-minifier-terser') ||
+      path === 'node_modules/html-minifier-terser' || pkg.name === 'html-minifier-terser')
+    .map(([, pkg]) => pkg);
+  assert.deepEqual(implementations, [{ resolved: 'tools/html-minifier-compat', link: true }]);
+  const adapter = require('../tools/html-minifier-compat');
+  for (const consumer of ['@docusaurus/bundler', 'html-webpack-plugin']) {
+    const fromConsumer = createRequire(require.resolve(consumer));
+    assert.equal(fromConsumer('html-minifier-terser'), adapter);
+  }
+  const input = '<!doctype html><html><head><title>OMI</title></head><body><!--note--><p>OMI</p></body></html>';
+  const output = await adapter.minify(input, { removeComments: true, collapseWhitespace: true });
+  assert.equal(typeof output, 'string');
+  assert.match(output, /<p>OMI<\/p>/);
+  assert.doesNotMatch(output, /<!--note-->/);
+});
+
+test('Docusaurus preserves translated text, React markers, code and metadata through HTML minification', async () => {
+  const require = createRequire(import.meta.url);
+  const { default: config } = await import('../docusaurus.config.js');
+  assert.equal(config.future.faster.swcHtmlMinimizer, true);
+  const { getHtmlMinifier } = require('@docusaurus/bundler');
+  const { load } = require('cheerio');
+  const input = '<!doctype html><html lang="hu"><head><title>OMI</title>' +
+    '<link rel="canonical" href="https://example.test/hu/"></head>' +
+    '<body><main>Árvíz<!-- --> &amp; szöveg</main><pre><code>let a = 1;\n  b();</code></pre>' +
+    '<script type="application/json">{"language":"hu"}</script></body></html>';
+  for (const type of ['swc', 'terser']) {
+    const minifier = await getHtmlMinifier({ type });
+    const { code, warnings } = await minifier.minify(input);
+    assert.deepEqual(warnings, []);
+    const page = load(code);
+    assert.equal(page('html').attr('lang'), 'hu');
+    assert.equal(page('head link[rel=canonical]').attr('href'), 'https://example.test/hu/');
+    assert.equal(page('main').text(), 'Árvíz & szöveg');
+    assert.match(page('main').html(), /<!-- -->/);
+    assert.equal(page('pre code').text(), 'let a = 1;\n  b();');
+    assert.deepEqual(JSON.parse(page('script').text()), { language: 'hu' });
+  }
+});

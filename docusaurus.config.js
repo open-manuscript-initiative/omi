@@ -13,7 +13,7 @@ const config = {
     {tagName: 'meta', attributes: {name: 'theme-color', content: '#ffffff'}},
   ],
 
-  future: {v4: true},
+  future: {v4: true, faster: {swcHtmlMinimizer: true}},
   url: 'https://openmanuscript.org',
   baseUrl: '/',
   trailingSlash: true,
