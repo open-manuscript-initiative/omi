@@ -69,10 +69,8 @@ function renderWidget() {
   );
 }
 
+// Docusaurus also calls onRouteUpdate before React hydrates the footer.
+// Add the share controls only after the current route has been committed.
 export function onRouteDidUpdate() {
-  window.requestAnimationFrame(renderWidget);
-}
-
-export function onRouteUpdate() {
   window.requestAnimationFrame(renderWidget);
 }
