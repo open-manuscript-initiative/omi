@@ -1,7 +1,7 @@
 {
   "format": 1,
   "from": "43a6f6363984c995edee4d226112ac8c0cc394f7",
-  "through": "40640f42bf894e71e52df9ff1f9a518cbfa42faa",
+  "through": "4e5c8b76fc08cb9ebc9d06218574094c49c10833",
   "revisions": [
     {
       "commit": "7dd885009fb0544f9b29b125537dbfef0b0da0c5",
@@ -398,6 +398,32 @@
         "docs/architecture/workstation-runtime-candidate.md",
         "package-lock.json",
         "package.json"
+      ],
+      "unknown": []
+    },
+    {
+      "commit": "4e5c8b76fc08cb9ebc9d06218574094c49c10833",
+      "files": 23,
+      "unmatched": [
+        ".github/workflows/android-release.yml",
+        ".github/workflows/release-regression.yml",
+        ".github/workflows/tauri-desktop.yml",
+        "CHANGELOG.md",
+        "README.md",
+        "docs/release/1.0.1.md",
+        "docs/release/README.md",
+        "docs/release/rc-e02-evidence.md",
+        "docs/release/readiness.config.json",
+        "package-lock.json",
+        "package.json",
+        "scripts/release-readiness.mjs",
+        "src-tauri/Cargo.lock",
+        "src-tauri/Cargo.toml",
+        "src-tauri/tauri.android.conf.json",
+        "src-tauri/tauri.conf.json",
+        "src-tauri/tauri.ios.conf.json",
+        "tests/release-readiness.test.mjs",
+        "tests/release-version-coherence.test.mjs"
       ],
       "unknown": []
     }
@@ -1746,6 +1772,20 @@
           "references": [],
           "tests": [],
           "candidates": []
+        },
+        {
+          "commit": "4e5c8b76fc08cb9ebc9d06218574094c49c10833",
+          "paths": [
+            "e2e/publication-performance.spec.ts",
+            "scripts/release-publication-policy.mjs",
+            "tests/release-publication-policy.test.mjs"
+          ],
+          "references": [],
+          "tests": [
+            "e2e/publication-performance.spec.ts",
+            "tests/release-publication-policy.test.mjs"
+          ],
+          "candidates": []
         }
       ]
     },
@@ -2167,6 +2207,12 @@
             "tests/computed-fields.test.ts"
           ],
           "candidates": []
+        },
+        {
+          "commit": "4e5c8b76fc08cb9ebc9d06218574094c49c10833",
+          "via": [
+            "OMI-SPEC-230"
+          ]
         }
       ]
     },
@@ -2255,6 +2301,15 @@
             "OMI-SPEC-100",
             "OMI-SPEC-180"
           ]
+        },
+        {
+          "commit": "4e5c8b76fc08cb9ebc9d06218574094c49c10833",
+          "paths": [],
+          "references": [
+            "OMI-SPEC-320"
+          ],
+          "tests": [],
+          "candidates": []
         }
       ]
     },
@@ -2298,6 +2353,12 @@
             "tests/zipFixture.ts"
           ],
           "candidates": []
+        },
+        {
+          "commit": "4e5c8b76fc08cb9ebc9d06218574094c49c10833",
+          "via": [
+            "OMI-SPEC-320"
+          ]
         }
       ]
     },
@@ -2445,6 +2506,19 @@
             "tests/jats-schema-validation.test.ts"
           ],
           "candidates": []
+        },
+        {
+          "commit": "4e5c8b76fc08cb9ebc9d06218574094c49c10833",
+          "paths": [
+            "scripts/release-docx-regression.py",
+            "scripts/release-publication-policy.mjs",
+            "tests/release-publication-policy.test.mjs"
+          ],
+          "references": [],
+          "tests": [
+            "tests/release-publication-policy.test.mjs"
+          ],
+          "candidates": []
         }
       ]
     },
@@ -2524,6 +2598,13 @@
         {
           "commit": "b412e970c33ca62b9679115280a9aefbf840ede3",
           "via": [
+            "OMI-SPEC-340"
+          ]
+        },
+        {
+          "commit": "4e5c8b76fc08cb9ebc9d06218574094c49c10833",
+          "via": [
+            "OMI-SPEC-320",
             "OMI-SPEC-340"
           ]
         }
@@ -2707,6 +2788,12 @@
           "commit": "b412e970c33ca62b9679115280a9aefbf840ede3",
           "via": [
             "OMI-SPEC-180"
+          ]
+        },
+        {
+          "commit": "4e5c8b76fc08cb9ebc9d06218574094c49c10833",
+          "via": [
+            "OMI-SPEC-320"
           ]
         }
       ]
