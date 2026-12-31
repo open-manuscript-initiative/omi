@@ -22,7 +22,7 @@ Open Manuscript Studio е проектирана като единна науч�
 | Android | [Текущи версии и наличност](/status) | [Google Play](https://play.google.com/store/apps/details?id=org.openmanuscript.studio) · [APK](/studio) |
 | iOS / iPadOS | Експериментална версия | [WebKit · iPhone / iPad](./ios-ipados-studio.md) |
 
-Google Play обновява инсталираните от магазина приложения. Подписаният универсален APK в GitHub е достъпен отделно във версия 1.0.0. И двете версии използват системния диалог на Android за избор на документи.
+Google Play обновява инсталираните от магазина приложения. Подписаният универсален APK в GitHub е достъпен отделно във версия [1.0.1](https://github.com/open-manuscript-initiative/open-manuscript-studio/releases/tag/v1.0.1) (versionCode 8000). И двете версии използват системния диалог на Android за избор на документи.
 
 [Тестовете с WebKit](https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/52817063043) преминаха успешно за iPhone и iPad в портретен режим и за iPad в пейзажен режим. Под Linux се проверяват входът, редактирането на ръкопис и хоризонталното препълване на страницата. Отделна задача за macOS компилира приложението за симулатор по график или при заявка. Публикуването в App Store изисква допълнителни проверки на устройства и подписи.
 

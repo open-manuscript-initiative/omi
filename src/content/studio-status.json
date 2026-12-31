@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-30",
+  "checkedAt": "2026-12-31",
   "source": {
     "version": "1.0.1",
     "sha": "4e5c8b76fc08cb9ebc9d06218574094c49c10833",
@@ -14,10 +14,10 @@
     "url": "https://studio.openmanuscript.org"
   },
   "android": {
-    "version": "1.0.0",
-    "sha": "43a6f6363984c995edee4d226112ac8c0cc394f7",
-    "versionCode": 7500,
-    "buildUrl": "https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/52279513922"
+    "version": "1.0.1",
+    "sha": "4e5c8b76fc08cb9ebc9d06218574094c49c10833",
+    "versionCode": 8000,
+    "buildUrl": "https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/52817062882"
   },
   "googlePlay": {
     "url": "https://play.google.com/store/apps/details?id=org.openmanuscript.studio",
@@ -33,10 +33,10 @@
     }
   },
   "desktop": {
-    "version": "1.0.0",
-    "windowsVersion": "1.0.15.0",
-    "releaseUrl": "https://github.com/open-manuscript-initiative/open-manuscript-studio/releases/tag/v1.0.0",
-    "publishedAt": "2026-12-28T13:47:39Z",
+    "version": "1.0.1",
+    "windowsVersion": "1.0.16.0",
+    "releaseUrl": "https://github.com/open-manuscript-initiative/open-manuscript-studio/releases/tag/v1.0.1",
+    "publishedAt": "2026-12-31T04:42:57Z",
     "assets": {
       "androidApk": "Open-Manuscript-Studio-Android-universal.apk",
       "linuxAppImage": "Open-Manuscript-Studio-Linux-x64.AppImage",
@@ -47,9 +47,10 @@
       "windowsMsi": "Open-Manuscript-Studio-Windows-x64.msi",
       "checksums": "SHA256SUMS.txt"
     },
-    "sha": "43a6f6363984c995edee4d226112ac8c0cc394f7",
-    "native": "https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/52279513922",
-    "e02": "https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/52284999264"
+    "sha": "4e5c8b76fc08cb9ebc9d06218574094c49c10833",
+    "native": "https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/52817062882",
+    "e02": "https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/52901985219",
+    "publication": "https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/52903099640"
   },
   "windowsStore": {
     "productId": "9n3m18z50vm5",

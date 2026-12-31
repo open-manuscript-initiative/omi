@@ -17,11 +17,11 @@ Before updating, **save each open manuscript to its own `.omi` file** and back u
 
 ## Choose a download
 
-Choose your platform on the [Studio downloads page](/studio) and [check its version](/status). The [1.0.0 release](https://github.com/open-manuscript-initiative/open-manuscript-studio/releases/tag/v1.0.0) includes seven direct downloads. You can download them without a GitHub account. Compare the SHA-256 hash of the file with its entry in [SHA256SUMS.txt](https://github.com/open-manuscript-initiative/open-manuscript-studio/releases/download/v1.0.0/SHA256SUMS.txt). The direct Windows EXE and MSI installers have no embedded Authenticode signature.
+Choose your platform on the [Studio downloads page](/studio) and [check its version](/status). The [1.0.1 release](https://github.com/open-manuscript-initiative/open-manuscript-studio/releases/tag/v1.0.1) includes seven direct downloads. You can download them without a GitHub account. Compare the SHA-256 hash of the file with its entry in [SHA256SUMS.txt](https://github.com/open-manuscript-initiative/open-manuscript-studio/releases/download/v1.0.1/SHA256SUMS.txt). The direct Windows EXE and MSI installers have no embedded Authenticode signature.
 
 Windows 11 x64 and Android 10 or later have stable support. Ubuntu 22.04/24.04 x64 and macOS remain in Preview.
 
-On Windows 11 x64, Studio **1.0.1** uses the **1.0.16.0** MSIX package in the Microsoft Store. The direct MSI installer is still **1.0.15.0** (Studio 1.0.0).
+On Windows 11 x64, both the Microsoft Store MSIX and the direct MSI for Studio **1.0.1** have package version **1.0.16.0**.
 
 For a Windows installation from the [Microsoft Store](https://apps.microsoft.com/detail/9n3m18z50vm5), use the Store to update. The EXE and MSI instructions below apply to direct downloads. On Linux, select an x64 AppImage or DEB. On macOS, choose the DMG for Apple Silicon or Intel. Check the [iPhone and iPad test status](/docs/foundations/ios-ipados-studio) separately.
 
@@ -41,6 +41,6 @@ If the language packs fail to install, check free space and retry with the same 
 
 ## Choose an Android channel
 
-Update Studio **1.0.1** on [Google Play](https://play.google.com/store/apps/details?id=org.openmanuscript.studio) if you installed it there. The separate GitHub download is the universal APK for **1.0.0** (7500). Keep using your original installation channel.
+If you installed Studio from [Google Play](https://play.google.com/store/apps/details?id=org.openmanuscript.studio), update to **1.0.1** there. The separate GitHub download is the universal APK for **1.0.1** (versionCode 8000).
 
 To try the file picker, follow [Import a GraphML network on Android](/docs/studio/research-projects#android-graphml). For offline reading and printing, see [Print after a browser restart](/docs/studio/publication-editor#offline-print).

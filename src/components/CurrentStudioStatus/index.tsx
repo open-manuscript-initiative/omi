@@ -49,7 +49,7 @@ export default function CurrentStudioStatus() {
       c.desktop,
       status.desktop.version,
       status.desktop.releaseUrl,
-      `MSI ${status.desktop.windowsVersion} · ${c.desktopDetail}`,
+      `${status.desktop.publishedAt.slice(0, 10)} · MSI ${status.desktop.windowsVersion} · ${c.desktopDetail}`,
     ],
     [
       c.store + ' · Windows 11 x64',
