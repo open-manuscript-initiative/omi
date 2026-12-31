@@ -1,7 +1,7 @@
 {
   "format": 1,
   "from": "43a6f6363984c995edee4d226112ac8c0cc394f7",
-  "through": "4e5c8b76fc08cb9ebc9d06218574094c49c10833",
+  "through": "017d751ddaae2b9f07ce58ba32c15767ec62fdb8",
   "revisions": [
     {
       "commit": "7dd885009fb0544f9b29b125537dbfef0b0da0c5",
@@ -424,6 +424,17 @@
         "src-tauri/tauri.ios.conf.json",
         "tests/release-readiness.test.mjs",
         "tests/release-version-coherence.test.mjs"
+      ],
+      "unknown": []
+    },
+    {
+      "commit": "017d751ddaae2b9f07ce58ba32c15767ec62fdb8",
+      "files": 4,
+      "unmatched": [
+        "CHANGELOG.md",
+        "README.md",
+        "docs/release/1.0.1.md",
+        "docs/release/README.md"
       ],
       "unknown": []
     }
