@@ -430,7 +430,7 @@ These artefacts require their own identifiers or versioned names under the appli
 
 A registry entry SHOULD link to such artefacts when they exist.
 
-Studio 1.0.0 uses the following experimental profiles. They retain their own versions and leave the core format unchanged.
+Studio 1.0 uses the following experimental profiles. They retain their own versions and leave the core format unchanged.
 
 - ADR-040: [`visual.imageEditing` v1](/schemas/studio-image-authoring-1.schema.json)
 - ADR-040: [`visual.imageEditing` v2](/schemas/studio-image-authoring-2.schema.json) (2026-12-16)
@@ -440,6 +440,7 @@ Studio 1.0.0 uses the following experimental profiles. They retain their own ver
 - [`studio-latex-authoring/1`](https://openmanuscript.org/schemas/studio-latex-authoring-1.schema.json) · [JSON](https://openmanuscript.org/examples/studio-latex-authoring/1.json)
 - [`studio-latex-authoring/2`](https://openmanuscript.org/schemas/studio-latex-authoring-2.schema.json) · [JSON](https://openmanuscript.org/examples/studio-latex-authoring/2.json)
 - ADR-043: [`studio-code-authoring/1`](https://openmanuscript.org/schemas/studio-code-authoring-1.schema.json) · [JSON](https://openmanuscript.org/examples/studio-code-authoring/1.json)
+- ADR-011: [`studio-pending-proofing/1`](https://openmanuscript.org/schemas/studio-pending-proofing-1.schema.json) · [JSON](https://openmanuscript.org/examples/studio-pending-proofing/1.json) (2026-12-31)
 - ADR-041: [`omi-jats-images/1`](https://openmanuscript.org/schemas/omi-jats-images-1.schema.json) · [JSON](https://openmanuscript.org/examples/omi-jats-images-1.json)
 - ADR-041: [`omi-svg-static/1`](https://openmanuscript.org/profiles/omi-svg-static-v1.json) · [SVG tests](https://openmanuscript.org/examples/omi-svg-static-v1.json)
 
