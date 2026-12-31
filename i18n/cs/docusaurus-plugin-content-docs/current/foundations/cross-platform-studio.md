@@ -22,7 +22,7 @@ Projekt neudržuje pro každý operační systém samostatné aplikace. Studio v
 | Android | [Aktuální verze a dostupnost](/status) | [Google Play](https://play.google.com/store/apps/details?id=org.openmanuscript.studio) · [APK](/studio) |
 | iOS / iPadOS | Experimentální | [WebKit · iPhone / iPad](./ios-ipados-studio.md) |
 
-Google Play zajišťuje aktualizace aplikací z tohoto obchodu. Podepsaný univerzální soubor APK je na GitHubu dostupný samostatně ve verzi 1.0.0. Obě verze využívají systémový výběr dokumentů v Androidu.
+Google Play zajišťuje aktualizace aplikací z tohoto obchodu. Podepsaný univerzální soubor APK je na GitHubu dostupný samostatně ve verzi [1.0.1](https://github.com/open-manuscript-initiative/open-manuscript-studio/releases/tag/v1.0.1) (versionCode 8000). Obě verze využívají systémový výběr dokumentů v Androidu.
 
 [Testy WebKit](https://github.com/open-manuscript-initiative/open-manuscript-studio/actions/runs/52817063043) proběhly úspěšně pro iPhone a iPad na výšku a pro iPad na šířku. V Linuxu ověřují přihlášení, úpravu rukopisu a vodorovné přetékání stránky. Nativní sestavení pro simulátor probíhá samostatně v macOS podle plánu nebo na vyžádání. Vydání v App Storu vyžaduje další ověření podpisů a testy na zařízení.
 

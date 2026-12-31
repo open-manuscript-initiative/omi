@@ -44,6 +44,9 @@ assert.match(desktop.version, /^\d+\.\d+\.\d+$/, 'Direct downloads must use the 
 assert.match(desktop.sha, /^[a-f0-9]{40}$/);
 assert.match(desktop.native, build);
 assert.match(desktop.e02, build);
+assert.match(desktop.publication, build);
+assert.equal(new Set([desktop.native, desktop.e02, desktop.publication]).size, 3,
+  'Build, E02 and publication must link to distinct runs');
 assert.notEqual(desktop.e02, review.readiness);
 assert.match(desktop.windowsVersion, /^\d+\.\d+\.\d+\.0$/);
 assert.equal(android.buildUrl, desktop.native);
@@ -53,9 +56,14 @@ if (source.version !== desktop.version) {
   assert.notEqual(source.sha, desktop.sha);
   assert.notEqual(review.native, desktop.native);
 }
+if (source.sha === desktop.sha) {
+  assert.equal(android.versionCode, review.apkVersionCode, 'Published APK must match the reviewed build');
+}
 assert.equal(desktop.releaseUrl, repo + '/releases/tag/v' + desktop.version);
 checked(desktop.publishedAt);
-assert.ok((await read('README.md')).includes(desktop.releaseUrl));
+const checksumsUrl = repo + '/releases/download/v' + desktop.version + '/' + desktop.assets.checksums;
+const readme = await read('README.md');
+assert.ok(readme.includes(desktop.releaseUrl) && readme.includes(checksumsUrl), 'README release and checksums');
 const files = {
   windowsExe: 'Windows-x64-Setup.exe', windowsMsi: 'Windows-x64.msi',
   macArm: 'macOS-Apple-Silicon.dmg', macIntel: 'macOS-Intel.dmg',
@@ -260,6 +268,7 @@ for (const locale of ['en', 'hu', 'de']) {
   const guide = await read(`${root}/studio/installation-and-updates.md`);
   assert.ok(guide.includes('{/* #studio-update */}') && guide.includes(source.version), locale);
   assert.ok(guide.includes(desktop.releaseUrl) && guide.includes(String(android.versionCode)), locale);
+  assert.ok(guide.includes(checksumsUrl), locale + ': checksums must match the tagged download');
   assert.ok(guide.includes(msix.version) && guide.includes(desktop.windowsVersion), locale);
   for (const [doc, anchor] of [['publication-editor', 'offline-print'], ['research-projects', 'android-graphml']]) {
     assert.ok(guide.includes(`/docs/studio/${doc}#${anchor}`));

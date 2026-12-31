@@ -1,6 +1,8 @@
 import status from '../content/studio-status.json';
 import {storePublished} from '../studioReleaseVersions';
 
+const githubCurrent = status.desktop.version === status.source.version;
+
 export const siteOrganization = {
   en: {
     status: 'Current status',
@@ -8,16 +10,18 @@ export const siteOrganization = {
     downloads: 'Studio & downloads',
     roadmap: 'Studio roadmap',
     checked: 'Checked',
-    summary: storePublished
-      ? `Studio ${status.source.version} is available on the web, on Google Play and in the Microsoft Store.`
-      : `Studio ${status.source.version} is available on the web and on Google Play. Microsoft is reviewing the Windows update.`,
+    summary: storePublished && githubCurrent
+      ? `Studio ${status.source.version} is available on the web, on Google Play, in the Microsoft Store and on GitHub.`
+      : storePublished
+        ? `Studio ${status.source.version} is available on the web, on Google Play and in the Microsoft Store.`
+        : `Studio ${status.source.version} is available on the web and on Google Play. Microsoft is reviewing the Windows update.`,
     intro: 'Compare the web app, store packages and direct downloads. The last column explains which platforms have stable support.',
     channels: 'Versions and availability',
     channel: 'Channel',
     version: 'Version',
     detail: 'What is verified',
     source: 'Studio source',
-    sourceDetail: 'Source for the web and store update',
+    sourceDetail: 'Source code for this version',
     web: 'Hosted web Studio',
     webDetail: 'Deployment record',
     android: 'Android · GitHub APK',
@@ -49,15 +53,17 @@ export const siteOrganization = {
     playProduction: 'Public release',
     releaseFeatures: 'If a save fails when you close a manuscript, you can retry it. You can also restore missing images from a verified copy without losing newer text edits.',
     wordExchange: 'Studio preserves supported notes, equations and images in merged and nested table cells. Public DOCX exports omit comments, deleted text and original attachments.',
-    nativeResult: 'Desktop packages built successfully. Interrupted saves were tested on Windows and Linux.',
-    androidResult: 'The APK and AAB numbers below identify test builds. Check the downloads page for the public packages.',
+    nativeResult: 'We tested interrupted saves on Windows, Linux and Apple Silicon Macs.',
+    internalTest: 'Internal test',
+    androidResult: 'The APK code identifies the build for direct download. The AAB code identifies an internal Google Play build.',
     toolsResult: 'The local tool tests covered TeX compilation, bibliographies and language servers.',
     installGuide: 'Installation and updates',
     iosDetail: 'Experimental. Three WebKit tests passed for iPhone and iPad layouts on Linux. Native device testing and App Store distribution are separate steps.',
     pkpResult: 'All eight OJS and OMP integration jobs passed for 3.5.0-4, -5, -6 and -7. OMP retains Preview status.',
     manuscriptChecks: '4 DOCX files and 6 typing tests',
     readinessResult: 'The automated checks passed. Both copies of the 900,000-word Word document used the same importer despite different compression levels.',
-    e02Summary: '7/7 workflows, 43/43 jobs, 15/15 archives',
+    e02Summary: '7/7 workflows, 43/43 jobs, 15/15 archives and 7/7 installer hashes verified',
+    publication: 'Publication run',
     testResults: 'Technical test results',
     storePackage: 'MSIX build and checks',
     server: 'Self-hosted server',
@@ -140,16 +146,18 @@ export const siteOrganization = {
     downloads: 'Stúdió és letöltések',
     roadmap: 'A Stúdió ütemterve',
     checked: 'Ellenőrizve',
-    summary: storePublished
-      ? `A Stúdió ${status.source.version} már a böngészőben, a Google Playen és a Microsoft Store-ban is elérhető.`
-      : `A Stúdió ${status.source.version} már a böngészőben és a Google Playen is elérhető. A Windows-frissítés tanúsítása folyamatban van.`,
+    summary: storePublished && githubCurrent
+      ? `A Stúdió ${status.source.version} a böngészőben, a Google Playen, a Microsoft Store-ban és a GitHubon is elérhető.`
+      : storePublished
+        ? `A Stúdió ${status.source.version} már a böngészőben, a Google Playen és a Microsoft Store-ban is elérhető.`
+        : `A Stúdió ${status.source.version} már a böngészőben és a Google Playen is elérhető. A Windows-frissítés tanúsítása folyamatban van.`,
     intro: 'A webes alkalmazás, az áruházi csomagok és a közvetlen letöltések azonosítói eltérhetnek. A táblázatból kiderül, melyik verzió tartozik az adott telepítéshez.',
     channels: 'Verziók és elérhetőség',
     channel: 'Csatorna',
     version: 'Verzió',
     detail: 'Mit igazoltunk?',
     source: 'A Stúdió forráskódja',
-    sourceDetail: 'A webes és az áruházi frissítés forráskódja',
+    sourceDetail: 'A verzió forráskódja',
     web: 'Webes Stúdió',
     webDetail: 'Telepítési napló',
     android: 'Android · GitHub APK',
@@ -181,15 +189,17 @@ export const siteOrganization = {
     playProduction: 'Éles kiadás',
     releaseFeatures: 'Ha bezáráskor nem sikerül menteni a kéziratot, újra próbálkozhatsz. A hiányzó képeket ellenőrzött másolatból állíthatod helyre úgy, hogy a későbbi szövegjavításaid is megmaradjanak.',
     wordExchange: 'Az összevont cellákban és az egymásba ágyazott táblázatokban megmaradnak a támogatott jegyzetek, egyenletek és képek. A nyilvános DOCX-exportból kimaradnak a megjegyzések, a törölt szövegek és az eredeti mellékletek.',
-    nativeResult: 'Az asztali csomagok elkészültek. A megszakított mentést Windowson és Linuxon is teszteltük.',
-    androidResult: 'Az alábbi APK- és AAB-kódok a tesztelt csomagokat azonosítják. A nyilvános verziókat a letöltési oldalon találod.',
+    nativeResult: 'A megszakított mentést Windowson, Linuxon és Apple Silicon processzoros Macen is teszteltük.',
+    internalTest: 'Belső teszt',
+    androidResult: 'Az APK kódja a közvetlen letöltésre készült csomagot, az AAB kódja a Google Play belső tesztcsomagját azonosítja.',
     toolsResult: 'A helyi eszközök tesztjei a TeX-fordítást, a bibliográfiákat és a nyelvi kiszolgálókat is ellenőrizték.',
     installGuide: 'Telepítés és frissítés',
     iosDetail: 'Kísérleti változat. Az iPhone és az iPad elrendezése mindhárom WebKit-próbán megfelelt Linuxon. A készülékteszt és az App Store-kiadás külön lépés.',
     pkpResult: 'Mind a nyolc integrációs teszt sikerült az OJS és az OMP 3.5.0-4, -5, -6 és -7 verzióival. Az OMP támogatási szintje továbbra is Preview.',
     manuscriptChecks: '4 DOCX-fájl és 6 gépelési próba',
     readinessResult: 'Az automatikus ellenőrzések sikerültek. A 900 ezer szavas Word-kézirat mindkét példányát ugyanaz az importáló olvasta be, a tömörítés mértékétől függetlenül.',
-    e02Summary: '7/7 munkafolyamat, 43/43 feladat, 15/15 archívum',
+    e02Summary: '7/7 munkafolyamat és 43/43 feladat sikeres. A 15 archívum és a 7 telepítő ellenőrzőösszege is egyezik.',
+    publication: 'Közzétételi napló',
     testResults: 'Műszaki teszteredmények',
     storePackage: 'Az MSIX-csomag összeállítása és ellenőrzése',
     server: 'Saját szerver',
@@ -272,16 +282,18 @@ export const siteOrganization = {
     downloads: 'Studio & Downloads',
     roadmap: 'Studio-Roadmap',
     checked: 'Geprüft',
-    summary: storePublished
-      ? `Studio ${status.source.version} ist im Browser, bei Google Play und im Microsoft Store verfügbar.`
-      : `Studio ${status.source.version} ist im Browser und bei Google Play verfügbar. Microsoft prüft das Windows-Update.`,
+    summary: storePublished && githubCurrent
+      ? `Studio ${status.source.version} ist im Browser, bei Google Play, im Microsoft Store und auf GitHub verfügbar.`
+      : storePublished
+        ? `Studio ${status.source.version} ist im Browser, bei Google Play und im Microsoft Store verfügbar.`
+        : `Studio ${status.source.version} ist im Browser und bei Google Play verfügbar. Microsoft prüft das Windows-Update.`,
     intro: 'Vergleichen Sie die Versionen der Webanwendung, der Store-Pakete und der direkten Downloads. Die letzte Spalte erläutert den jeweiligen Support.',
     channels: 'Versionen und Verfügbarkeit',
     channel: 'Kanal',
     version: 'Version',
     detail: 'Geprüfter Nachweis',
     source: 'Studio-Quellcode',
-    sourceDetail: 'Quellcode für das Web- und Store-Update',
+    sourceDetail: 'Quellcode dieser Version',
     web: 'Gehostetes Web-Studio',
     webDetail: 'Bereitstellungsprotokoll',
     android: 'Android · GitHub-APK',
@@ -313,15 +325,17 @@ export const siteOrganization = {
     playProduction: 'Öffentliche Version',
     releaseFeatures: 'Schlägt das Speichern beim Schließen eines Manuskripts fehl, können Sie es erneut versuchen. Fehlende Bilder lassen sich aus einer geprüften Kopie wiederherstellen. Neuere Textänderungen bleiben erhalten.',
     wordExchange: 'In verbundenen Zellen und verschachtelten Tabellen bleiben unterstützte Anmerkungen, Formeln und Bilder erhalten. Öffentliche DOCX-Exporte enthalten keine Kommentare, gelöschten Texte oder Originalanhänge.',
-    nativeResult: 'Die Desktop-Pakete wurden erstellt. Unterbrochene Speichervorgänge wurden unter Windows und Linux geprüft.',
-    androidResult: 'Die folgenden APK- und AAB-Nummern kennzeichnen die getesteten Pakete. Die öffentlichen Versionen finden Sie auf der Downloadseite.',
+    nativeResult: 'Unterbrochene Speichervorgänge wurden unter Windows, Linux und auf Macs mit Apple Silicon getestet.',
+    internalTest: 'Interner Test',
+    androidResult: 'Der APK-Code kennzeichnet das Paket für den direkten Download. Der AAB-Code bezeichnet einen internen Test-Build bei Google Play.',
     toolsResult: 'Die Tests der lokalen Werkzeuge umfassten TeX, Bibliografien und Sprachserver.',
     installGuide: 'Installation und Updates',
     iosDetail: 'Experimentell. Alle drei WebKit-Tests der iPhone- und iPad-Ansichten unter Linux waren erfolgreich. Gerätetests und App-Store-Veröffentlichung erfolgen separat.',
     pkpResult: 'Alle acht Integrationstests für OJS und OMP in den Versionen 3.5.0-4, -5, -6 und -7 waren erfolgreich. OMP bleibt in der Vorschau.',
     manuscriptChecks: '4 DOCX-Dateien und 6 Schreibtests',
     readinessResult: 'Die automatischen Prüfungen waren erfolgreich. Beide Kopien des Word-Dokuments mit 900.000 Wörtern nutzten trotz unterschiedlicher Komprimierung denselben Importer.',
-    e02Summary: '7/7 Workflows, 43/43 Jobs, 15/15 Archive',
+    e02Summary: '7/7 Workflows und 43/43 Jobs erfolgreich. Die Prüfsummen aller 15 Archive und 7 Installationspakete stimmen überein.',
+    publication: 'Veröffentlichungsprotokoll',
     testResults: 'Technische Testergebnisse',
     storePackage: 'MSIX-Build und Prüfungen',
     server: 'Eigener Server',

@@ -85,6 +85,7 @@ test('current readiness and manuscript checks stay separate from the tagged down
   assert.ok(review.strictReadiness.startsWith(review.readiness + '/job/'));
   assert.ok(currentChecks.includes('review.strictReadiness') && currentChecks.includes('review.manuscripts'));
   assert.ok(currentChecks.includes('status.desktop.e02') && currentChecks.includes('status.desktop.sha'));
+  assert.ok(currentChecks.includes('status.desktop.publication') && currentChecks.includes('status.desktop.publishedAt'));
   assert.doesNotMatch(currentChecks, /review\.e02|status\.android\.versionCode/);
   assert.ok(desktop.releaseUrl.endsWith('/releases/tag/v' + desktop.version));
   assert.doesNotMatch(read('src/i18n/siteOrganization.ts'), /Stable 1\.0 has not|stabil 1\.0 még nem|stabile Version 1\.0 wurde noch nicht|Strict readiness was skipped/);
