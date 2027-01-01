@@ -1,7 +1,7 @@
 {
   "format": 1,
   "from": "017d751ddaae2b9f07ce58ba32c15767ec62fdb8",
-  "through": "413ed709f3df3e1355d539fca343a84d280a28e3",
+  "through": "e545279de2d447016c7b1f5ff163642fd2a1ca7e",
   "revisions": [
     {
       "commit": "d0706a4cca4786c0fdb0dda267faf93e208cb80a",
@@ -246,6 +246,15 @@
         "src/services/signaturePreservation.ts",
         "src/services/signatureStorage.ts",
         "tests/hybrid-signatures.integration.mjs"
+      ],
+      "unknown": []
+    },
+    {
+      "commit": "e545279de2d447016c7b1f5ff163642fd2a1ca7e",
+      "files": 2,
+      "unmatched": [
+        "src-tauri/Cargo.lock",
+        "src-tauri/Cargo.toml"
       ],
       "unknown": []
     }
