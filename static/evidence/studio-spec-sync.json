@@ -1,7 +1,7 @@
 {
   "format": 1,
   "from": "017d751ddaae2b9f07ce58ba32c15767ec62fdb8",
-  "through": "b69993fcb28d597ea1452c24932dd3f4ed04c16f",
+  "through": "413ed709f3df3e1355d539fca343a84d280a28e3",
   "revisions": [
     {
       "commit": "d0706a4cca4786c0fdb0dda267faf93e208cb80a",
@@ -223,6 +223,29 @@
         "tests/hybrid-signatures.integration.mjs",
         "tests/production-rollback.test.mjs",
         "tests/rfc3161-fixture.mjs"
+      ],
+      "unknown": []
+    },
+    {
+      "commit": "01acde18ef12ae30ef35379dab7e75b4f45e3427",
+      "files": 8,
+      "unmatched": [
+        "src/i18n/terminalSync.ts"
+      ],
+      "unknown": []
+    },
+    {
+      "commit": "413ed709f3df3e1355d539fca343a84d280a28e3",
+      "files": 11,
+      "unmatched": [
+        "server/src/app.ts",
+        "src/components/AuthorSignaturePanel.tsx",
+        "src/components/SignatureMonitor.tsx",
+        "src/i18n/signatureSecurity.ts",
+        "src/services/authorSignatureApi.ts",
+        "src/services/signaturePreservation.ts",
+        "src/services/signatureStorage.ts",
+        "tests/hybrid-signatures.integration.mjs"
       ],
       "unknown": []
     }
@@ -673,6 +696,19 @@
             "tests/publication-lifecycle-fixture.mjs"
           ],
           "candidates": []
+        },
+        {
+          "commit": "413ed709f3df3e1355d539fca343a84d280a28e3",
+          "paths": [
+            "docs/publication-signatures.hu.md",
+            "src/services/publicationReceipt.ts",
+            "tests/publication-signature-verification.test.ts"
+          ],
+          "references": [],
+          "tests": [
+            "tests/publication-signature-verification.test.ts"
+          ],
+          "candidates": []
         }
       ]
     },
@@ -904,6 +940,23 @@
             "tests/signature-provider-acceptance.test.mjs"
           ],
           "candidates": []
+        },
+        {
+          "commit": "01acde18ef12ae30ef35379dab7e75b4f45e3427",
+          "paths": [
+            "tests/local-code-execution.test.ts"
+          ],
+          "references": [],
+          "tests": [
+            "tests/local-code-execution.test.ts"
+          ],
+          "candidates": []
+        },
+        {
+          "commit": "413ed709f3df3e1355d539fca343a84d280a28e3",
+          "via": [
+            "OMI-SPEC-230"
+          ]
         }
       ]
     },
@@ -1247,6 +1300,22 @@
           "via": [
             "OMI-SPEC-330"
           ]
+        },
+        {
+          "commit": "01acde18ef12ae30ef35379dab7e75b4f45e3427",
+          "paths": [
+            "docs/code-editor.hu.md",
+            "e2e/code-editor.spec.ts",
+            "src/components/code/CodeEditor.css",
+            "src/components/code/TerminalChanges.tsx",
+            "src/components/code/TerminalDiff.tsx",
+            "src/components/code/terminalLineDiff.ts"
+          ],
+          "references": [],
+          "tests": [
+            "e2e/code-editor.spec.ts"
+          ],
+          "candidates": []
         }
       ]
     }
