@@ -1,7 +1,7 @@
 {
   "format": 1,
   "from": "017d751ddaae2b9f07ce58ba32c15767ec62fdb8",
-  "through": "de35c2691eb4616aa30c25d5f002e143247c2ac2",
+  "through": "b69993fcb28d597ea1452c24932dd3f4ed04c16f",
   "revisions": [
     {
       "commit": "d0706a4cca4786c0fdb0dda267faf93e208cb80a",
@@ -105,6 +105,126 @@
         "tests/code-tools.test.mjs"
       ],
       "unknown": []
+    },
+    {
+      "commit": "15748b3178965f77494622003bf3b3966efc172e",
+      "files": 32,
+      "unmatched": [
+        "deployment/.env.example",
+        "deployment/Dockerfile.api",
+        "package-lock.json",
+        "package.json",
+        "server/package-lock.json",
+        "server/package.json",
+        "server/src/cli/signatureIssuer.ts",
+        "server/src/signatures/hybrid.ts",
+        "server/src/signatures/timestamp.ts",
+        "src/App.tsx",
+        "src/app/useStudioStore.ts",
+        "src/components/AuthorSignaturePanel.tsx",
+        "src/components/SignatureMonitor.tsx",
+        "src/i18n/signatureSecurity.ts",
+        "src/services/authorPqKey.ts",
+        "src/services/authorSignatureApi.ts",
+        "src/services/signatureStorage.ts",
+        "src/types/omi.ts",
+        "tests/hybrid-signatures.integration.mjs",
+        "tests/rfc3161-fixture.mjs",
+        "tests/signature-timestamp.test.mjs"
+      ],
+      "unknown": []
+    },
+    {
+      "commit": "8f1c060f1431ef8970643b1958e15d7735feb2f7",
+      "files": 23,
+      "unmatched": [
+        ".github/workflows/ci.yml",
+        "deployment/.env.example",
+        "server/package-lock.json",
+        "server/package.json",
+        "server/prisma/migrations/20261231225000_signature_preservation/migration.sql",
+        "server/src/signatures/qualified.ts",
+        "server/src/signatures/timestamp.ts",
+        "src/components/AuthorSignaturePanel.tsx",
+        "src/components/SignaturePreservation.tsx",
+        "src/i18n/signaturePreservation.ts",
+        "src/services/authorSignatureApi.ts",
+        "src/services/signaturePreservation.ts",
+        "src/services/signatureStorage.ts",
+        "tests/cades-fixture.mjs",
+        "tests/hybrid-signatures.integration.mjs",
+        "tests/rfc3161-fixture.mjs",
+        "tests/signature-preservation-harness.tsx",
+        "tests/signature-timestamp.test.mjs"
+      ],
+      "unknown": []
+    },
+    {
+      "commit": "837dfe69528e9fc9bf1a45642d8beb10cc44afd6",
+      "files": 17,
+      "unmatched": [
+        "deployment/.env.example",
+        "server/src/server.ts",
+        "server/src/signatures/renewalPolicy.ts",
+        "server/src/signatures/storedEvidence.ts",
+        "server/src/signatures/timestamp.ts",
+        "src/components/AuthorSignaturePanel.tsx",
+        "src/components/SignaturePreservation.tsx",
+        "src/i18n/signaturePreservation.ts",
+        "src/services/signaturePreservation.ts",
+        "tests/hybrid-signatures.integration.mjs",
+        "tests/rfc3161-fixture.mjs",
+        "tests/signature-timestamp.test.mjs"
+      ],
+      "unknown": []
+    },
+    {
+      "commit": "c860a821bdb1bdc6ce96a0597555816672afd324",
+      "files": 8,
+      "unmatched": [
+        "src/components/AuthorSignaturePanel.tsx",
+        "src/components/SignaturePreservation.tsx",
+        "src/i18n/signaturePreservation.ts",
+        "src/services/signaturePreservation.ts",
+        "tests/hybrid-signatures.integration.mjs",
+        "tests/signature-preservation-harness.tsx"
+      ],
+      "unknown": []
+    },
+    {
+      "commit": "835f72b5c66c29d91fbce29d02959d873e98ebed",
+      "files": 8,
+      "unmatched": [
+        "deployment/ADMIN_GUIDE.hu.md",
+        "deployment/ADMIN_GUIDE.md",
+        "server/package.json",
+        "server/src/cli/signatureAcceptance.ts",
+        "server/src/signatures/qualified.ts"
+      ],
+      "unknown": []
+    },
+    {
+      "commit": "b69993fcb28d597ea1452c24932dd3f4ed04c16f",
+      "files": 32,
+      "unmatched": [
+        "deployment/.env.example",
+        "deployment/ADMIN_GUIDE.hu.md",
+        "deployment/ADMIN_GUIDE.md",
+        "scripts/production-rollback.sh",
+        "server/src/server.ts",
+        "server/src/signatures/qualified.ts",
+        "server/src/signatures/storedEvidence.ts",
+        "server/src/signatures/timestamp.ts",
+        "src/components/SignaturePreservation.tsx",
+        "src/i18n/signaturePreservation.ts",
+        "src/services/authorSignatureApi.ts",
+        "src/services/signaturePreservation.ts",
+        "src/services/signatureStorage.ts",
+        "tests/hybrid-signatures.integration.mjs",
+        "tests/production-rollback.test.mjs",
+        "tests/rfc3161-fixture.mjs"
+      ],
+      "unknown": []
     }
   ],
   "models": [
@@ -157,6 +277,15 @@
           "references": [],
           "tests": [],
           "candidates": []
+        },
+        {
+          "commit": "15748b3178965f77494622003bf3b3966efc172e",
+          "paths": [
+            "src/model/versioning.ts"
+          ],
+          "references": [],
+          "tests": [],
+          "candidates": []
         }
       ]
     },
@@ -174,6 +303,12 @@
         },
         {
           "commit": "8da97d0e3f4b5e576e37464001d1edf734f8ae00",
+          "via": [
+            "OMI-SPEC-100"
+          ]
+        },
+        {
+          "commit": "15748b3178965f77494622003bf3b3966efc172e",
           "via": [
             "OMI-SPEC-100"
           ]
@@ -208,6 +343,12 @@
           "references": [],
           "tests": [],
           "candidates": []
+        },
+        {
+          "commit": "15748b3178965f77494622003bf3b3966efc172e",
+          "via": [
+            "OMI-SPEC-100"
+          ]
         }
       ]
     },
@@ -253,6 +394,15 @@
           "references": [],
           "tests": [],
           "candidates": []
+        },
+        {
+          "commit": "15748b3178965f77494622003bf3b3966efc172e",
+          "paths": [
+            "src/model/versioning.ts"
+          ],
+          "references": [],
+          "tests": [],
+          "candidates": []
         }
       ]
     },
@@ -271,6 +421,13 @@
         {
           "commit": "de35c2691eb4616aa30c25d5f002e143247c2ac2",
           "via": [
+            "OMI-SPEC-160"
+          ]
+        },
+        {
+          "commit": "15748b3178965f77494622003bf3b3966efc172e",
+          "via": [
+            "OMI-SPEC-100",
             "OMI-SPEC-160"
           ]
         }
@@ -302,6 +459,12 @@
           "references": [],
           "tests": [],
           "candidates": []
+        },
+        {
+          "commit": "15748b3178965f77494622003bf3b3966efc172e",
+          "via": [
+            "OMI-SPEC-100"
+          ]
         }
       ]
     },
@@ -320,6 +483,13 @@
         {
           "commit": "de35c2691eb4616aa30c25d5f002e143247c2ac2",
           "via": [
+            "OMI-SPEC-160"
+          ]
+        },
+        {
+          "commit": "15748b3178965f77494622003bf3b3966efc172e",
+          "via": [
+            "OMI-SPEC-100",
             "OMI-SPEC-160"
           ]
         }
@@ -342,6 +512,23 @@
           "via": [
             "OMI-SPEC-160"
           ]
+        },
+        {
+          "commit": "15748b3178965f77494622003bf3b3966efc172e",
+          "via": [
+            "OMI-SPEC-160"
+          ]
+        },
+        {
+          "commit": "b69993fcb28d597ea1452c24932dd3f4ed04c16f",
+          "paths": [
+            "scripts/reviewed-migration-status.mjs",
+            "server/src/contracts/editorialConnectorContract.ts",
+            "server/src/services/editorialConnectorService.ts"
+          ],
+          "references": [],
+          "tests": [],
+          "candidates": []
         }
       ]
     },
@@ -412,6 +599,80 @@
             "tests/release-publication-policy.test.mjs"
           ],
           "candidates": []
+        },
+        {
+          "commit": "15748b3178965f77494622003bf3b3966efc172e",
+          "paths": [
+            "docs/publication-signatures.hu.md",
+            "server/prisma/migrations/20261231210000_hybrid_publication_signatures/migration.sql",
+            "server/src/signatures/publicationSignatureCrypto.ts",
+            "src/services/publicationSignatureVerification.ts",
+            "tests/publication-signature-verification.test.ts"
+          ],
+          "references": [],
+          "tests": [
+            "tests/publication-signature-verification.test.ts"
+          ],
+          "candidates": []
+        },
+        {
+          "commit": "8f1c060f1431ef8970643b1958e15d7735feb2f7",
+          "paths": [
+            "docs/publication-signatures.hu.md",
+            "src/services/publicationSignatureVerification.ts"
+          ],
+          "references": [],
+          "tests": [],
+          "candidates": []
+        },
+        {
+          "commit": "837dfe69528e9fc9bf1a45642d8beb10cc44afd6",
+          "paths": [
+            "docs/publication-signatures.hu.md"
+          ],
+          "references": [],
+          "tests": [],
+          "candidates": []
+        },
+        {
+          "commit": "c860a821bdb1bdc6ce96a0597555816672afd324",
+          "paths": [
+            "docs/publication-signatures.hu.md",
+            "tests/publication-signature-verification.test.ts"
+          ],
+          "references": [],
+          "tests": [
+            "tests/publication-signature-verification.test.ts"
+          ],
+          "candidates": []
+        },
+        {
+          "commit": "835f72b5c66c29d91fbce29d02959d873e98ebed",
+          "paths": [
+            "docs/publication-signatures.hu.md"
+          ],
+          "references": [],
+          "tests": [],
+          "candidates": []
+        },
+        {
+          "commit": "b69993fcb28d597ea1452c24932dd3f4ed04c16f",
+          "paths": [
+            "docs/publication-signatures.hu.md",
+            "server/prisma/migrations/20270101013000_publication_signature_lifecycle/migration.sql",
+            "server/src/cli/publicationLifecycle.ts",
+            "server/src/integrations/publishing/nativePublishingClient.ts",
+            "server/src/signatures/publicationLifecycle.ts",
+            "server/src/signatures/publicationSignatureCrypto.ts",
+            "src/services/publicationReceipt.ts",
+            "src/services/publicationSignatureVerification.ts",
+            "tests/publication-lifecycle-fixture.mjs"
+          ],
+          "references": [],
+          "tests": [
+            "tests/publication-lifecycle-fixture.mjs"
+          ],
+          "candidates": []
         }
       ]
     },
@@ -423,6 +684,12 @@
       "hits": [
         {
           "commit": "8da97d0e3f4b5e576e37464001d1edf734f8ae00",
+          "via": [
+            "OMI-SPEC-100"
+          ]
+        },
+        {
+          "commit": "15748b3178965f77494622003bf3b3966efc172e",
           "via": [
             "OMI-SPEC-100"
           ]
@@ -454,6 +721,44 @@
           "via": [
             "OMI-SPEC-100"
           ]
+        },
+        {
+          "commit": "15748b3178965f77494622003bf3b3966efc172e",
+          "paths": [
+            "server/src/routes/authorSignatureRoutes.ts"
+          ],
+          "references": [],
+          "tests": [],
+          "candidates": []
+        },
+        {
+          "commit": "8f1c060f1431ef8970643b1958e15d7735feb2f7",
+          "paths": [
+            "server/src/routes/authorSignatureRoutes.ts",
+            "server/src/routes/signatureEvidenceRoutes.ts"
+          ],
+          "references": [],
+          "tests": [],
+          "candidates": []
+        },
+        {
+          "commit": "837dfe69528e9fc9bf1a45642d8beb10cc44afd6",
+          "paths": [
+            "server/src/routes/signatureEvidenceRoutes.ts"
+          ],
+          "references": [],
+          "tests": [],
+          "candidates": []
+        },
+        {
+          "commit": "b69993fcb28d597ea1452c24932dd3f4ed04c16f",
+          "paths": [
+            "server/src/integrations/publishing/nativePublishingClient.ts",
+            "server/src/routes/signatureEvidenceRoutes.ts"
+          ],
+          "references": [],
+          "tests": [],
+          "candidates": []
         }
       ]
     },
@@ -546,6 +851,59 @@
             "tests/local-code-execution.test.ts"
           ],
           "candidates": []
+        },
+        {
+          "commit": "15748b3178965f77494622003bf3b3966efc172e",
+          "via": [
+            "OMI-SPEC-310",
+            "OMI-SPEC-230"
+          ]
+        },
+        {
+          "commit": "8f1c060f1431ef8970643b1958e15d7735feb2f7",
+          "via": [
+            "OMI-SPEC-310",
+            "OMI-SPEC-230"
+          ]
+        },
+        {
+          "commit": "837dfe69528e9fc9bf1a45642d8beb10cc44afd6",
+          "paths": [
+            "server/src/signatures/renewalWorker.ts"
+          ],
+          "references": [],
+          "tests": [],
+          "candidates": []
+        },
+        {
+          "commit": "c860a821bdb1bdc6ce96a0597555816672afd324",
+          "via": [
+            "OMI-SPEC-230"
+          ]
+        },
+        {
+          "commit": "835f72b5c66c29d91fbce29d02959d873e98ebed",
+          "paths": [
+            "server/src/signatures/providerAcceptance.ts",
+            "tests/signature-provider-acceptance.test.mjs"
+          ],
+          "references": [],
+          "tests": [
+            "tests/signature-provider-acceptance.test.mjs"
+          ],
+          "candidates": []
+        },
+        {
+          "commit": "b69993fcb28d597ea1452c24932dd3f4ed04c16f",
+          "paths": [
+            "server/src/signatures/providerAcceptance.ts",
+            "tests/signature-provider-acceptance.test.mjs"
+          ],
+          "references": [],
+          "tests": [
+            "tests/signature-provider-acceptance.test.mjs"
+          ],
+          "candidates": []
         }
       ]
     },
@@ -575,6 +933,15 @@
           "via": [
             "OMI-SPEC-160"
           ]
+        },
+        {
+          "commit": "15748b3178965f77494622003bf3b3966efc172e",
+          "paths": [
+            "src/services/omiPortableFormat.ts"
+          ],
+          "references": [],
+          "tests": [],
+          "candidates": []
         }
       ]
     },
@@ -595,6 +962,44 @@
           "tests": [
             "tests/asset-container.test.ts"
           ],
+          "candidates": []
+        },
+        {
+          "commit": "15748b3178965f77494622003bf3b3966efc172e",
+          "paths": [
+            "src/services/omiContainer.ts",
+            "src/services/omiContainerImport.ts"
+          ],
+          "references": [],
+          "tests": [],
+          "candidates": []
+        },
+        {
+          "commit": "8f1c060f1431ef8970643b1958e15d7735feb2f7",
+          "paths": [
+            "server/src/signatures/archive.ts"
+          ],
+          "references": [],
+          "tests": [],
+          "candidates": []
+        },
+        {
+          "commit": "837dfe69528e9fc9bf1a45642d8beb10cc44afd6",
+          "paths": [
+            "server/prisma/migrations/20261231233500_archive_renewal_schedule/migration.sql",
+            "server/src/signatures/archive.ts"
+          ],
+          "references": [],
+          "tests": [],
+          "candidates": []
+        },
+        {
+          "commit": "b69993fcb28d597ea1452c24932dd3f4ed04c16f",
+          "paths": [
+            "server/src/signatures/archive.ts"
+          ],
+          "references": [],
+          "tests": [],
           "candidates": []
         }
       ]
@@ -624,6 +1029,25 @@
             "tests/release-publication-policy.test.mjs"
           ],
           "candidates": []
+        },
+        {
+          "commit": "15748b3178965f77494622003bf3b3966efc172e",
+          "paths": [
+            "src/services/exportOmi.ts",
+            "src/services/omiContainerImport.ts"
+          ],
+          "references": [],
+          "tests": [],
+          "candidates": []
+        },
+        {
+          "commit": "b69993fcb28d597ea1452c24932dd3f4ed04c16f",
+          "paths": [
+            "server/src/integrations/publishing/nativePublishingClient.ts"
+          ],
+          "references": [],
+          "tests": [],
+          "candidates": []
         }
       ]
     },
@@ -648,6 +1072,19 @@
         },
         {
           "commit": "ec7b62def618da81f9906382fa163735dd868928",
+          "via": [
+            "OMI-SPEC-340"
+          ]
+        },
+        {
+          "commit": "15748b3178965f77494622003bf3b3966efc172e",
+          "via": [
+            "OMI-SPEC-320",
+            "OMI-SPEC-340"
+          ]
+        },
+        {
+          "commit": "b69993fcb28d597ea1452c24932dd3f4ed04c16f",
           "via": [
             "OMI-SPEC-340"
           ]
@@ -784,6 +1221,32 @@
             "e2e/code-editor.spec.ts"
           ],
           "candidates": []
+        },
+        {
+          "commit": "15748b3178965f77494622003bf3b3966efc172e",
+          "via": [
+            "OMI-SPEC-160",
+            "OMI-SPEC-320",
+            "OMI-SPEC-330"
+          ]
+        },
+        {
+          "commit": "8f1c060f1431ef8970643b1958e15d7735feb2f7",
+          "via": [
+            "OMI-SPEC-330"
+          ]
+        },
+        {
+          "commit": "837dfe69528e9fc9bf1a45642d8beb10cc44afd6",
+          "via": [
+            "OMI-SPEC-330"
+          ]
+        },
+        {
+          "commit": "b69993fcb28d597ea1452c24932dd3f4ed04c16f",
+          "via": [
+            "OMI-SPEC-330"
+          ]
         }
       ]
     }
