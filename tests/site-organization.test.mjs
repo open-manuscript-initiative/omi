@@ -76,13 +76,17 @@ test('the Community footer links directly to the Studio LinkedIn page', async ()
 test('the Community footer links the local approval badge to Studio on SaaSHub', async () => {
   const {default: config} = await import('../docusaurus.config.js');
   const community = config.themeConfig.footer.links.find(({title}) => title === 'Community');
-  const badges = community.items.filter(({html}) => html?.includes('www.saashub.com'));
+  const badges = community.items.filter(({html}) => html?.includes('src="/img/saashub-approved.png"'));
   assert.equal(badges.length, 1);
   const {html} = badges[0];
-  assert.match(html, /href="https:\/\/www\.saashub\.com\/open-manuscript-studio\?[^"]*badge_kind=approved/);
+  const href = html.match(/\shref="([^"]+)"/)?.[1];
+  assert.equal(
+    href?.replaceAll('&amp;', '&'),
+    'https://www.saashub.com/open-manuscript-studio?utm_source=badge&utm_campaign=badge&utm_content=open-manuscript-studio&badge_variant=color&badge_kind=approved',
+  );
+  assert.match(html, /target="_blank"/);
   assert.match(html, /rel="noopener noreferrer"/);
   assert.match(html, /alt="Open Manuscript Studio – Approved on SaaSHub"/);
-  assert.ok(html.includes('src="/img/saashub-approved.png"'));
   assert.ok(readFileSync(new URL('../static/img/saashub-approved.png', import.meta.url)).length > 0);
 });
 
