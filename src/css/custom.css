@@ -176,8 +176,8 @@
   padding-bottom: 0.75rem;
 }
 
-/* Official XERJ contributor badge: external reference, not a certification. */
-.omi-xerj-badge {
+/* External directory and contributor badges */
+.omi-footer-badge {
   display: inline-flex;
   justify-content: center;
   align-items: center;
@@ -187,13 +187,13 @@
   text-decoration: none;
 }
 
-.omi-xerj-badge img {
+.omi-footer-badge img {
   display: block;
   max-width: min(100%, 18rem);
   height: auto;
 }
 
-.omi-xerj-badge:focus-visible {
+.omi-footer-badge:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 4px;
 }
