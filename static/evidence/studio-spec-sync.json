@@ -1,7 +1,7 @@
 {
   "format": 1,
   "from": "017d751ddaae2b9f07ce58ba32c15767ec62fdb8",
-  "through": "e545279de2d447016c7b1f5ff163642fd2a1ca7e",
+  "through": "1a605fd270c59394c90296b448ad3edbe21b758c",
   "revisions": [
     {
       "commit": "d0706a4cca4786c0fdb0dda267faf93e208cb80a",
@@ -255,6 +255,14 @@
       "unmatched": [
         "src-tauri/Cargo.lock",
         "src-tauri/Cargo.toml"
+      ],
+      "unknown": []
+    },
+    {
+      "commit": "1a605fd270c59394c90296b448ad3edbe21b758c",
+      "files": 9,
+      "unmatched": [
+        "src/i18n/terminalSync.ts"
       ],
       "unknown": []
     }
@@ -966,6 +974,18 @@
           "via": [
             "OMI-SPEC-230"
           ]
+        },
+        {
+          "commit": "1a605fd270c59394c90296b448ad3edbe21b758c",
+          "paths": [
+            "src/components/code/runtime/terminalChanges.ts",
+            "tests/local-code-execution.test.ts"
+          ],
+          "references": [],
+          "tests": [
+            "tests/local-code-execution.test.ts"
+          ],
+          "candidates": []
         }
       ]
     },
@@ -1319,6 +1339,23 @@
             "src/components/code/TerminalChanges.tsx",
             "src/components/code/TerminalDiff.tsx",
             "src/components/code/terminalLineDiff.ts"
+          ],
+          "references": [],
+          "tests": [
+            "e2e/code-editor.spec.ts"
+          ],
+          "candidates": []
+        },
+        {
+          "commit": "1a605fd270c59394c90296b448ad3edbe21b758c",
+          "paths": [
+            "docs/code-editor.hu.md",
+            "e2e/code-editor.spec.ts",
+            "src/components/code/TerminalChanges.tsx",
+            "src/components/code/TerminalDiff.tsx",
+            "src/components/code/TerminalMerge.tsx",
+            "src/components/code/TerminalSync.tsx",
+            "src/components/code/runtime/terminalChanges.ts"
           ],
           "references": [],
           "tests": [
