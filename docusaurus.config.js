@@ -108,6 +108,13 @@ const config = {
               'aria-label': 'LinkedIn – Open Manuscript Studio',
               title: 'Open Manuscript Studio',
             },
+            {
+              html: `
+                <a class="omi-footer-badge" href="https://www.saashub.com/open-manuscript-studio?utm_source=badge&amp;utm_campaign=badge&amp;utm_content=open-manuscript-studio&amp;badge_variant=color&amp;badge_kind=approved" target="_blank" rel="noopener noreferrer">
+                  <img src="/img/saashub-approved.png" alt="Open Manuscript Studio – Approved on SaaSHub" lang="en" width="150" height="50" loading="lazy" decoding="async" />
+                </a>
+              `,
+            },
           ]},
           {title: 'Project', items: [
             {label: 'Funding & Partnerships', to: '/docs/governance/funding-and-partnerships'},
@@ -127,7 +134,7 @@ const config = {
             <a href="mailto:contact@openmanuscript.org">contact@openmanuscript.org</a>
             <span>© ${new Date().getFullYear()} Open Manuscript Initiative Contributors.</span>
             <span>Built with Docusaurus.</span>
-            <a class="omi-xerj-badge" href="https://hub.xerj.org/contributors/vargaijanos" target="_blank" rel="noopener noreferrer" aria-label="OMI Studio source code selected for the XERJ Corpus Hub — contributor profile">
+            <a class="omi-footer-badge omi-xerj-badge" href="https://hub.xerj.org/contributors/vargaijanos" target="_blank" rel="noopener noreferrer" aria-label="OMI Studio source code selected for the XERJ Corpus Hub — contributor profile">
               <img src="https://hub.xerj.org/contributors/vargaijanos/badge.svg" alt="XERJ Corpus Hub contributor" loading="lazy" decoding="async" />
             </a>
           </div>

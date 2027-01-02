@@ -73,6 +73,23 @@ test('the Community footer links directly to the Studio LinkedIn page', async ()
   assert.equal(link.className, 'omi-studio-linkedin');
 });
 
+test('the Community footer links the local approval badge to Studio on SaaSHub', async () => {
+  const {default: config} = await import('../docusaurus.config.js');
+  const community = config.themeConfig.footer.links.find(({title}) => title === 'Community');
+  const badges = community.items.filter(({html}) => html?.includes('src="/img/saashub-approved.png"'));
+  assert.equal(badges.length, 1);
+  const {html} = badges[0];
+  const href = html.match(/\shref="([^"]+)"/)?.[1];
+  assert.equal(
+    href?.replaceAll('&amp;', '&'),
+    'https://www.saashub.com/open-manuscript-studio?utm_source=badge&utm_campaign=badge&utm_content=open-manuscript-studio&badge_variant=color&badge_kind=approved',
+  );
+  assert.match(html, /target="_blank"/);
+  assert.match(html, /rel="noopener noreferrer"/);
+  assert.match(html, /alt="Open Manuscript Studio – Approved on SaaSHub"/);
+  assert.ok(readFileSync(new URL('../static/img/saashub-approved.png', import.meta.url)).length > 0);
+});
+
 test('English and Hungarian Studio profiles cover the current SPEC-240 draft', () => {
   const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
   const spec = read('docs/specifications/rendering-publication-profile-model.md');
